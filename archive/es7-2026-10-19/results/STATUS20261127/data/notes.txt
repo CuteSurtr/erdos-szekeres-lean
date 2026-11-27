@@ -1,0 +1,64 @@
+# Hand-written notes read by tools/inventory.py. One line per folder of ~/research/data:
+#   folder | group | off-site copy | what it holds
+# Groups:
+#   302-lean   oleans listed in formalize-20261122/combined/data/closure3.tsv (the compiled proof of ES(8) <= 302)
+#   302-sat    kept SAT proofs and inputs of the 2,759 verdicts (LEANLRAT20261125/data/results.jsonl, n66-resolve)
+#   302-trees  inputs that regenerate the 302 chunk sources (uploaded as release trees-302-20261126)
+#   rows       data of other RESULTS.md rows (proofs, CNFs, Lean builds)
+#   310-data   data that the ES(8) <= 310 re-check reads
+#   keep-set   other items kept by owner policy
+#   older      data of older records (13-23 Nov); the cited_by column names them
+#   tool, admin, private
+# A folder under 100 MiB without a line here is listed as "small".
+formalize-20261122 | 302-lean | res-slices-fv/export only (trees-302-20261126) | res-slices-fv/olean (135.8 GiB): compiled residual slices; frozen printer binaries; res118-rowblocks, n66-l15-rows; combined/ (end theorem, closure3.tsv)
+fv302-20261124 | 302-lean | export/ctx only (trees-302-20261126) | olean/E302ZZ (98.6 GiB): compiled budget-69 tree; join sources; contexts302.jsonl
+fv304-20261120 | 302-lean | none | olean/E304Z (24.6 GiB): compiled budget-67 tree; FV304 logs
+n66-resolve-20261125 | 302-sat | none | out/: the 105 N66 cube proofs of H-N66C, re-solved 25-26 Nov, checked by cake_lpr only; the only copy
+n66-20261113 | 302-sat | none | vfy15/rows: 628 of the 629 H-N66R proofs (cert T 208 is a trimmed certificate checked separately); p2/c14, p2/c15: N66 cube trees with certified leaf dirs (never delete them as traces); base and row inputs
+fastbb-20261113 | 302-sat | none | p2/proofs (705) and killtools (107): the 812 H-ROWS proofs of block P; p2/runs (9.6 GiB): raw finder runs
+es308-20261114 | 302-trees | runs/, inputs/ (trees-302-20261126) | runs/ (39.7 GiB) and inputs/: residual-slice trees; cuts-*: the 1,213 H-ROWS proofs of blocks Q, U and A (only here); audit/
+bal186-20261119 | 302-trees | zrow/b69zs54, zrow/b67 (trees-302-20261126) | zrow/b69zs54 (32.0 GiB): the 302 certificate tree; zrow/b67 (8.2 GiB): the 304 tree; zrow/b66 (1.0 GiB); b69prep (0.4 GiB, keep-set)
+lo33-20261113 | keep-set | none | budget-33 slices (bb_66_55_leanrows, pinned by FORMAL20261122)
+verify-LO-20261113 | keep-set | none | checks of the budget-33 slices
+roadmap-20261115 | keep-set | none | pm1115/p307v: T4 cake_lpr outputs of the H-ROWS blocks; trimmed d48_m16 and class-N proofs; other ROADMAP20261115 and DELTA3N tracks
+e810-linux-20261121 | keep-set | none | Erdos #810 M(16) runs; m16-recheck/ledger.jsonl and m16-ledger-copy are the licence for the deleted M(16) proofs
+resolve-queue-20261126 | rows | none | d1/out: the 96 D1 (sixfold) proofs, re-solved 26 Nov byte-identical to the originals; the only copy
+c6upper-replay-20261106 | rows | none | D1 cube CNFs A/ and B/ (keep-set)
+c6upper-noty12-20261106 | rows | none | D1 NOT-Y(1,2) CNFs (keep-set)
+resolve-sym-20261125 | rows | none | out/: kept proofs of C4, C5 and D2 (RECERT20261125)
+gh-c2-20261125 | rows | proof in release c2-p8-1-9-2026-11-25 | work/: the two regenerated CNFs of the P8_1-9 check (hash-matched, regenerable)
+lb-k9oct-20261111 | rows | none | k = 9 SAT: base CNFs and cube units (the 251 proofs were deleted 25 Nov after a re-check)
+encblean-m9 | rows | none | ENCBLEAN Lean build (sixfold encoder)
+rot45-chord-20261105 | rows | none | ROT45CHORD20261105 data
+es8-b64-pilot-20261105 | 310-data | none | runs/: the budget-64 campaign data that the ES(8) <= 310 re-check reads
+zenodo-310-20261114 | 310-data | not uploaded | Zenodo package of that data (upload/); CHECK.md: files contain personal data, owner decision
+six10-linux-20261105 | tool | none | venv.disk (0.6 GiB): the project's Python, needed to regenerate the chunk sources; sixfold cegar and realize data
+agents-20261121 | tool | none | tools-20261122.md (installed tools), guard scripts and logs
+paper302-20261125 | private | none | private; not for this repository
+wrapup-20261126 | private | none | private; not for this repository
+upload-trees-20261126 | admin | file lists in trees-302-20261126 | file lists, checksums and logs of the trees upload
+cleanup-20261123 | admin | none | plan, bind list and manifest of the 23 Nov deletions
+cleanup-20261125 | admin | none | 25 Nov audits; fv302-regen and fv304-regen tests
+reorg-20261113 | admin | none | 14 Nov repository reorganization
+ledger-20261122 | admin | none | evidence ledger of 22 Nov (out of date)
+audit-20261125 | admin | none | 25 Nov theorem and citation audits
+lrat-lean-20261125 | admin | none | work dir of LEANLRAT20261125
+gh-archive-scan-20261125 | admin | none | listing of the private archive repository
+delta3-codex-20261113 | older | none |
+delta-recert-20261119 | older | none |
+etv7sat-20261113 | older | none |
+verify309-codex-20261113 | older | none |
+satopen-20261113 | older | none |
+verify-E2-20261113 | older | none |
+recheck-cake-20261105 | older | none |
+lfr-20261113 | older | none |
+res33-20261113 | older | none |
+verify308-20261114 | older | none |
+theory310-20261113 | older | none |
+delta2-20261113 | older | none |
+es308-resume-20261114-1104 | older | none |
+erdos810-20261106 | older | none |
+verify-D1-20261113 | older | none |
+etv5-20261113 | older | none |
+verify-N5-20261113 | older | none |
+lower-20261121 | older | none |
