@@ -1,0 +1,24 @@
+EncB4/OlitSome.lean:40:32: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  simp [orbKeyOk, insertBy, h1̵,̵ ̵h̵2, h3, h4, h5, ox, oy, oz, hxy, hxz, hyz, hxy.symm, hxz.symm,
+          hyz.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EncB4/OlitSome.lean:40:44: warning: This simp argument is unused:
+  h4
+
+Hint: Omit it from the simp argument list.
+  simp [orbKeyOk, insertBy, h1, h2, h3, h4̵,̵ ̵h̵5, ox, oy, oz, hxy, hxz, hyz, hxy.symm, hxz.symm,
+          hyz.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EncB4/OlitSome.lean:40:48: warning: This simp argument is unused:
+  h5
+
+Hint: Omit it from the simp argument list.
+  simp [orbKeyOk, insertBy, h1, h2, h3, h4, h̵5̵,̵ ̵ox, oy, oz, hxy, hxz, hyz, hxy.symm, hxz.symm,
+          hyz.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

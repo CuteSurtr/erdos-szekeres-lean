@@ -1,0 +1,15 @@
+name = "fourfold"
+version = "0.1.0"
+defaultTargets = ["cut478"]
+
+# Std-only (no [[require]]): the Lean compiler builds the printing executable from these modules.
+
+[[lean_lib]]
+name = "EncB"
+
+[[lean_lib]]
+name = "EncB4"
+
+[[lean_exe]]
+name = "cut478"
+root = "EncB4.CutMain"

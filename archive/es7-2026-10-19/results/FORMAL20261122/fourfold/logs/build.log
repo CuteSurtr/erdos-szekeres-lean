@@ -1,0 +1,67 @@
+=== 2026-11-30T11:26:49+09:00 std EncB4.CutDefs (e49dd762b2dcc7bf)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.21
+	Maximum resident set size (kbytes): 400652
+rc=0
+=== 2026-11-30T11:26:49+09:00 std EncB4.OlitSome (21284aa5fb6d3e63)
+EncB4/OlitSome.lean:40:32: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  simp [orbKeyOk, insertBy, h1̵,̵ ̵h̵2, h3, h4, h5, ox, oy, oz, hxy, hxz, hyz, hxy.symm, hxz.symm,
+          hyz.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EncB4/OlitSome.lean:40:44: warning: This simp argument is unused:
+  h4
+
+Hint: Omit it from the simp argument list.
+  simp [orbKeyOk, insertBy, h1, h2, h3, h4̵,̵ ̵h̵5, ox, oy, oz, hxy, hxz, hyz, hxy.symm, hxz.symm,
+          hyz.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EncB4/OlitSome.lean:40:48: warning: This simp argument is unused:
+  h5
+
+Hint: Omit it from the simp argument list.
+  simp [orbKeyOk, insertBy, h1, h2, h3, h4, h̵5̵,̵ ̵ox, oy, oz, hxy, hxz, hyz, hxy.symm, hxz.symm,
+          hyz.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.31
+	Maximum resident set size (kbytes): 402776
+rc=0
+=== 2026-11-30T11:26:50+09:00 std EncB4.CutData (5eae34651ab3a48e)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.90
+	Maximum resident set size (kbytes): 657336
+rc=0
+=== 2026-11-30T11:26:54+09:00 std EncB4.CutOk (2d6d281de81d252a)
+'EncB.Cut4.cuts_ok' depends on axioms: [propext]
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:23.86
+	Maximum resident set size (kbytes): 6982592
+rc=0
+=== 2026-11-30T11:27:17+09:00 std EncB4.CutCompose (1ef1ebf3730aed3a)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.13
+	Maximum resident set size (kbytes): 394584
+rc=0
+=== 2026-11-30T11:27:18+09:00 std EncB4.CutSat (5b21542369c59021)
+EncB4/CutSat.lean:42:29: warning: unused variable `hx`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+EncB4/CutSat.lean:42:43: warning: unused variable `hy`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.22
+	Maximum resident set size (kbytes): 401720
+rc=0
+=== 2026-11-30T11:27:18+09:00 geo Geo4.RealCut (365637806df63594)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.84
+	Maximum resident set size (kbytes): 2158720
+rc=0
+=== 2026-11-30T11:27:19+09:00 geo Geo4.CutSound (a5bed389d6d1e734)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.74
+	Maximum resident set size (kbytes): 2437408
+rc=0
+=== 2026-11-30T11:27:20+09:00 geo Geo4.Main4 (232e9f3dbd958be2)
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.54
+	Maximum resident set size (kbytes): 2398500
+rc=0

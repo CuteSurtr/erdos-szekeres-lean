@@ -1,0 +1,60 @@
+01:53:14Z start: 60020 gp cuts, 0 bq cuts
+01:53:14Z iter 0: 60020 gp + 0 bq cuts -> SATISFIABLE (0.2 s)
+01:53:15Z   subset of 12: 7920 comparisons, certificate: 152 rows
+01:53:15Z   bq cut 1: 55 literals, 152 comparisons, max weight 346124
+01:53:15Z iter 1: 60020 gp + 1 bq cuts -> SATISFIABLE (0.2 s)
+01:53:15Z   432 GP violations, added 108 gp clauses
+01:53:16Z iter 2: 60128 gp + 1 bq cuts -> SATISFIABLE (0.6 s)
+01:53:16Z   1984 GP violations, added 496 gp clauses
+01:53:16Z iter 3: 60624 gp + 1 bq cuts -> SATISFIABLE (0.2 s)
+01:53:17Z   subset of 12: 7920 comparisons, certificate: 148 rows
+01:53:17Z   bq cut 2: 55 literals, 148 comparisons, max weight 120742
+01:53:18Z iter 4: 60624 gp + 2 bq cuts -> SATISFIABLE (1.0 s)
+01:53:18Z   1184 GP violations, added 296 gp clauses
+01:53:19Z iter 5: 60920 gp + 2 bq cuts -> SATISFIABLE (1.1 s)
+01:53:19Z   3576 GP violations, added 894 gp clauses
+01:53:19Z iter 6: 61814 gp + 2 bq cuts -> SATISFIABLE (0.2 s)
+01:53:19Z   112 GP violations, added 28 gp clauses
+01:53:19Z iter 7: 61842 gp + 2 bq cuts -> SATISFIABLE (0.4 s)
+01:53:20Z   656 GP violations, added 164 gp clauses
+01:53:21Z iter 8: 62006 gp + 2 bq cuts -> SATISFIABLE (1.0 s)
+01:53:21Z   subset of 12: 7920 comparisons, certificate: 145 rows
+01:53:21Z   bq cut 3: 55 literals, 145 comparisons, max weight 18510
+01:53:22Z iter 9: 62006 gp + 3 bq cuts -> SATISFIABLE (1.1 s)
+01:53:22Z   920 GP violations, added 230 gp clauses
+01:53:23Z iter 10: 62236 gp + 3 bq cuts -> SATISFIABLE (0.6 s)
+01:53:23Z   4936 GP violations, added 1234 gp clauses
+01:53:24Z iter 11: 63470 gp + 3 bq cuts -> SATISFIABLE (0.5 s)
+01:53:24Z   subset of 12: 7920 comparisons, certificate: 143 rows
+01:53:24Z   bq cut 4: 55 literals, 143 comparisons, max weight 45665
+01:53:25Z iter 12: 63470 gp + 4 bq cuts -> SATISFIABLE (1.0 s)
+01:53:25Z   5648 GP violations, added 1412 gp clauses
+01:53:25Z iter 13: 64882 gp + 4 bq cuts -> SATISFIABLE (0.3 s)
+01:53:25Z   4720 GP violations, added 1180 gp clauses
+01:53:27Z iter 14: 66062 gp + 4 bq cuts -> SATISFIABLE (1.1 s)
+01:53:27Z   2560 GP violations, added 640 gp clauses
+01:53:27Z iter 15: 66702 gp + 4 bq cuts -> SATISFIABLE (0.7 s)
+01:53:27Z   824 GP violations, added 206 gp clauses
+01:53:29Z iter 16: 66908 gp + 4 bq cuts -> SATISFIABLE (1.1 s)
+01:53:29Z   subset of 12: 7920 comparisons, certificate: 147 rows
+01:53:29Z   bq cut 5: 55 literals, 147 comparisons, max weight 238775
+01:53:30Z iter 17: 66908 gp + 5 bq cuts -> SATISFIABLE (1.2 s)
+01:53:30Z   432 GP violations, added 108 gp clauses
+01:53:32Z iter 18: 67016 gp + 5 bq cuts -> SATISFIABLE (2.1 s)
+01:53:33Z   2032 GP violations, added 508 gp clauses
+01:53:34Z iter 19: 67524 gp + 5 bq cuts -> SATISFIABLE (1.2 s)
+01:53:34Z   992 GP violations, added 248 gp clauses
+01:53:34Z iter 20: 67772 gp + 5 bq cuts -> SATISFIABLE (0.2 s)
+01:53:34Z   2264 GP violations, added 566 gp clauses
+01:53:37Z iter 21: 68338 gp + 5 bq cuts -> SATISFIABLE (2.4 s)
+01:53:37Z   4664 GP violations, added 1166 gp clauses
+01:53:38Z iter 22: 69504 gp + 5 bq cuts -> SATISFIABLE (1.0 s)
+01:53:38Z   224 GP violations, added 56 gp clauses
+01:53:39Z iter 23: 69560 gp + 5 bq cuts -> SATISFIABLE (1.8 s)
+01:53:39Z   872 GP violations, added 218 gp clauses
+01:53:41Z iter 24: 69778 gp + 5 bq cuts -> SATISFIABLE (1.9 s)
+01:53:42Z   subset of 12: 7920 comparisons, certificate: 145 rows
+01:53:42Z   bq cut 6: 55 literals, 145 comparisons, max weight 26834
+01:53:45Z iter 25: 69778 gp + 6 bq cuts -> UNSATISFIABLE (2.8 s)
+01:53:45Z UNSAT: done
+01:53:45Z stop

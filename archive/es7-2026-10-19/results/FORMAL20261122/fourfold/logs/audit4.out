@@ -1,0 +1,42 @@
+EncB.Cut4.fourfold32_of_text : (∀ (nv : ℕ) (G : List (List ℤ)),
+    EncB.parseDimacs EncB.Cut4.cutText = some (nv, G) → ¬EncB.DimacsSatisfiable G) →
+  EncB.Cut4.Fourfold32
+EncB.Cut4.fourfold_heptagon_of_text : (∀ (nv : ℕ) (G : List (List ℤ)),
+    EncB.parseDimacs EncB.Cut4.cutText = some (nv, G) → ¬EncB.DimacsSatisfiable G) →
+  ∀ (S : Finset ErdosSzekeres.Point) (c : ErdosSzekeres.Point),
+    ErdosSzekeres.GeneralPosition S →
+      ErdosSzekeres.LayerLemma.Invariant (ErdosSzekeres.LayerLemma.rotAbout c (2 * Real.pi / 4)) S →
+        29 ≤ S.card → ErdosSzekeres.HasConvexNGon 7 S
+EncB.Cut4.fourfold_heptagon_order4_of_text : (∀ (nv : ℕ) (G : List (List ℤ)),
+    EncB.parseDimacs EncB.Cut4.cutText = some (nv, G) → ¬EncB.DimacsSatisfiable G) →
+  ∀ (S : Finset ErdosSzekeres.Point) (c : ErdosSzekeres.Point),
+    ErdosSzekeres.GeneralPosition S →
+      ∀ (j : ℕ),
+        j = 1 ∨ j = 3 →
+          ErdosSzekeres.LayerLemma.Invariant (ErdosSzekeres.LayerLemma.rotAbout c (2 * Real.pi * ↑j / 4)) S →
+            29 ≤ S.card → ErdosSzekeres.HasConvexNGon 7 S
+@EncB.Cut4.cut_clause_holds : ∀ {T : Finset ErdosSzekeres.Point} {c : ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition T →
+    c ∉ T →
+      ∀ (L : EncB.Geo.PolarLabelling 4 8 T c) (M : EncB.Model 4 7 8),
+        M.chi = L.chi → ∀ {C : EncB.Cut4.Cut}, C.ok = true → ∃ l ∈ C.clause, EncB.CodeLitHolds M.τc l
+EncB.Cut4.genCut_satisfiable : ∀ (M : EncB.Model 4 7 8),
+  (∀ C ∈ EncB.Cut4.cuts, ∃ x ∈ C.clause, EncB.CodeLitHolds M.τc x) → EncB.DimacsSatisfiable EncB.Cut4.encCut.clauses
+EncB.Cut4.parseDimacs_cutText : EncB.parseDimacs EncB.Cut4.cutText =
+  some (EncB.Cut4.encCut.nv, EncB.Cut4.encCut.clauses)
+EncB.Cut4.text478_iff : (∀ (nv : ℕ) (G : List (List ℤ)),
+    EncB.parseDimacs EncB.Cut4.cutText = some (nv, G) → ¬EncB.DimacsSatisfiable G) ↔
+  ¬EncB.DimacsSatisfiable EncB.Cut4.encCut.clauses
+def EncB.Cut4.Fourfold32 : Prop :=
+∀ (T : Finset ErdosSzekeres.Point) (c : ErdosSzekeres.Point),
+  ErdosSzekeres.GeneralPosition T →
+    c ∉ T →
+      ErdosSzekeres.LayerLemma.Invariant (ErdosSzekeres.LayerLemma.rotAbout c (2 * Real.pi / 4)) T →
+        T.card = 32 → ErdosSzekeres.HasConvexNGon 7 T
+'EncB.Cut4.fourfold_heptagon_order4_of_text' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Cut4.fourfold_heptagon_of_text' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Cut4.fourfold32_of_text' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Cut4.cut_clause_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Cut4.cuts_ok' depends on axioms: [propext]
+'EncB.Cut4.genCut_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0

@@ -1,0 +1,72 @@
+✔ [2/46] Built EncB.Dimacs (220ms)
+✔ [3/46] Built EncB.Dimacs:c.o (54ms)
+✔ [4/46] Built EncB.Gen (598ms)
+✔ [5/46] Built EncB.Coded (706ms)
+✔ [6/46] Built EncB.Cover (122ms)
+✔ [7/46] Built EncB.Model (230ms)
+✔ [8/46] Built EncB.Cover:c.o (73ms)
+✔ [9/46] Built EncB.Model:c.o (170ms)
+✔ [10/46] Built EncB.ModelLemmas (960ms)
+✔ [11/46] Built EncB.Coded:c.o (1.2s)
+✔ [12/46] Built EncB.ModelLemmas:c.o (25ms)
+✔ [13/46] Built EncB.SortLemmas (339ms)
+✔ [14/46] Built EncB.Render (1.4s)
+✔ [15/46] Built EncB.Gen:c.o (2.3s)
+✔ [16/46] Built EncB.SortLemmas:c.o (36ms)
+✔ [17/46] Built EncB.SoundOlit (668ms)
+✔ [18/46] Built EncB.Render:c.o (274ms)
+✔ [19/46] Built EncB.SoundOlit:c.o (43ms)
+✔ [20/46] Built EncB.SoundOrbit (785ms)
+✔ [21/46] Built EncB.SoundAng (752ms)
+✔ [22/46] Built EncB.SoundOrbit:c.o (19ms)
+✔ [23/46] Built EncB.SoundChain (907ms)
+✔ [24/46] Built EncB.SoundWord (1.2s)
+✔ [25/46] Built EncB.SoundChain:c.o (24ms)
+✔ [26/46] Built EncB.SoundAng:c.o (95ms)
+✔ [27/46] Built EncB.SoundWord:c.o (20ms)
+✔ [28/46] Built EncB.SoundRules (1.5s)
+✔ [29/46] Built EncB.SoundRules:c.o (85ms)
+✔ [30/46] Built EncB.Satisfiable (174ms)
+✔ [31/46] Built EncB.Satisfiable:c.o (21ms)
+✔ [32/46] Built EncB.Compose (246ms)
+✔ [33/46] Built EncB.Compose:c.o (25ms)
+✔ [34/46] Built EncB4.CutDefs (217ms)
+✔ [35/46] Built EncB4.CutDefs:c.o (190ms)
+⚠ [36/46] Built EncB4.OlitSome (312ms)
+warning: EncB4/OlitSome.lean:40:32: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  simp [orbKeyOk, insertBy, h1̵,̵ ̵h̵2, h3, h4, h5, ox, oy, oz, hxy, hxz, hyz, hxy.symm, hxz.symm,
+          hyz.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: EncB4/OlitSome.lean:40:44: This simp argument is unused:
+  h4
+
+Hint: Omit it from the simp argument list.
+  simp [orbKeyOk, insertBy, h1, h2, h3, h4̵,̵ ̵h̵5, ox, oy, oz, hxy, hxz, hyz, hxy.symm, hxz.symm,
+          hyz.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: EncB4/OlitSome.lean:40:48: This simp argument is unused:
+  h5
+
+Hint: Omit it from the simp argument list.
+  simp [orbKeyOk, insertBy, h1, h2, h3, h4, h̵5̵,̵ ̵ox, oy, oz, hxy, hxz, hyz, hxy.symm, hxz.symm,
+          hyz.symm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [37/46] Built EncB4.OlitSome:c.o (25ms)
+✔ [38/46] Built EncB4.CutData (3.0s)
+✔ [39/46] Built EncB4.CutData:c.o (6.2s)
+ℹ [40/46] Built EncB4.CutOk (24s)
+info: EncB4/CutOk.lean:18:0: 'EncB.Cut4.cuts_ok' depends on axioms: [propext]
+✔ [41/46] Built EncB4.CutOk:c.o (22ms)
+✔ [42/46] Built EncB4.CutCompose (128ms)
+✔ [43/46] Built EncB4.CutCompose:c.o (40ms)
+✔ [44/46] Built EncB4.CutMain (95ms)
+✔ [45/46] Built EncB4.CutMain:c.o (39ms)
+✔ [46/46] Built cut478:exe (55ms)
+Build completed successfully (46 jobs).
+rc=0

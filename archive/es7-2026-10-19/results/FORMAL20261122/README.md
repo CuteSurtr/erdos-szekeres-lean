@@ -36,6 +36,7 @@ cake_lpr enter only as named hypotheses on Lean-defined CNFs. The CNF bytes are 
 | s35_20 launch gate | `RS3520.U2080.root`: the context-level fact for ctx-4274, the largest context (320,422 leaves, 57 chunk modules), with no hypotheses; units 161 and 1793 also compile. That is 3 of 3,212 units (387,322 of 119,054,033 leaves); it is not `RS.s35_20`. The new exporter v3 writes the same bytes as the reference; the streamed pre-pass equals the T7 record on all 8,080 contexts | – (context-level fact only) | `s3520-gate/review`: 12 confirmed, 2 not confirmed: pre-registered acceptance item 3 was met only through re-prints (C208014, C208053); LAUNCH_PLAN §5's `FVR_JOBS=4` gives 4 compiles once the export ends, against its own §6.5. The 4 required fixes to LAUNCH_PLAN are not applied yet: apply them before any launch |
 | 7-fold octagon case (64) | `EncB.Geo7.sevenfold_es8_of_text` (and `_order7_of_text`) | one cake_lpr verdict (the 7-8-10 CNF text) | `sevenfold/review` |
 | 5-fold heptagon case (32; RESULTS C4; added 25 Nov 2026) | `EncB.Geo5.fivefold_heptagon_of_text` (and `_order5_of_text`, `_of_centre_not_mem_of_text`, `fivefold35_of_text`): the sevenfold's generic lemmas at (5,7,7) | one cake_lpr verdict (the 5-7-7 CNF text, CaDiCaL 2.1.3 on Linux, proof kept) | none beyond a negative control (`fivefold/README.md` §2); not reviewed |
+| 4-fold heptagon case (29; RESULTS C5; added 30 Nov 2026) | `EncB.Cut4.fourfold_heptagon_of_text` (and `_order4_of_text`, `fourfold32_of_text`): encoder B at (4,7,8) with 1,479 extra cut clauses; the cuts pass the kernel check `cuts_ok` (decide +kernel) and `cut_clause_holds` proves that every cut clause holds for a real labelling | one cake_lpr verdict (the `cut478` text 254f0686…, CaDiCaL 2.1.3, proof kept; the same proof accepted by Lean core's LRAT checker) | not reviewed; controls in `fourfold/README.md` §4 |
 | 182-vertex graph (#810) | `V182Geo.chiRainbow_eq_six : PieceVerdicts → chiRainbow = 6`; `rainbowColorable_six` has no hypothesis (kernel walk check) | the 4,404 piece verdicts | `v182-lean/review`: 5 of 5 confirmed |
 | AE33 radius 1 | `AE33Geo.ae33_pair`, `AE33Geo.ae33_radius1` (and `ae33_radius0`) | `TextsUnsat203` (203 verdicts; the record has 194 distinct CNFs) | `ae33-lean/review`: 5 of 5 confirmed |
 | 30x compositions | all 31 theorems of the nine composition files, rebuilt in one olean directory with an import audit | as stated per theorem | `comp-audit/review` |
@@ -72,7 +73,7 @@ Use each project's README ("Resume" or "rebuild" section). In short, compile the
 ## 5. What remains (for "Lean + cake_lpr" end to end)
 
 Done in wave 5: N66 without R0Parse (level 15), the T208 print (reproduced twice), the 302 plug (`Combined.es302_l15`,
-conditional). What remains:
+conditional). Done on 30 Nov 2026: the fourfold heptagon case (`fourfold/`). What remains:
 
 - **s35_19:** its Lean check runs unattended (`esr-fvr-drv`, 3 compiles; 626 of about 1,412 modules at 00:28 on 23 Nov,
   no root or final yet). When res-slices-fv accepts `RS.s35_19` (its README §9), compile
@@ -87,6 +88,8 @@ conditional). What remains:
 - `RS.s34_19`: its own review is still pending.
 - R0Parse remains in the level-14 theorem only. Plan M10 is no longer needed by the end theorems.
 - E3 (cake_lpr parses each file as `EncB.parseDimacs` does) is tested, not proved, as in ENCBLEAN.
+- Not yet in Lean: RESULTS rows C2, C3 (threefold, half-turn) and D11 (k = 9); their verdicts' proofs were deleted or
+  kept only for samples, so a Lean statement needs a re-solve campaign (owner decision; none is running).
 
 > **25 Nov 2026:** the 8,198 generated FV304 chunk sources were deleted on the owner's word (receipts and the
 > regeneration test in ES304N20261119); FV304's compiled proof (`fv304-20261120/olean/E304Z`), its non-chunk sources and

@@ -53,7 +53,9 @@ JSON line that certify_cnf.sh writes after hashing both (`data/certify.jsonl`), 
 ## What remains
 
 - An independent re-run of these proofs (house rule: keep each proof until an independent check has re-run it).
-- C4 and C5: Lean encoders (the owner's scope "302 + SAT results' encoders"); D2: nothing beyond this verdict.
+- C4 and C5: Lean encoders (the owner's scope "302 + SAT results' encoders"): done for C4 on 25 Nov
+  (FORMAL20261122/fivefold) and for C5 on 30 Nov (FORMAL20261122/fourfold; a different formula, also certified and
+  checked twice); D2: nothing beyond this verdict.
 
 ## Resume
 
