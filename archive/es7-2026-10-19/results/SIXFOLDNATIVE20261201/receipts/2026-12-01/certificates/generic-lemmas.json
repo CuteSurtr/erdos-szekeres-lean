@@ -1,0 +1,291 @@
+{
+  "modules": {
+    "CheckedQuadratic": {
+      "CheckedQuadratic.scaled_form": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CheckedQuadratic.check_sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SixfoldOrientationCuts": {
+      "SixfoldOrientationCuts.eval_vectors": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldOrientationCuts.form_outer": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldOrientationCuts.form_add": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldOrientationCuts.form_sub": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldOrientationCuts.form_product": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldOrientationCuts.form_area": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldOrientationCuts.form_signed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldOrientationCuts.excludes": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SixfoldOrbitClauses": {
+      "SixfoldOrientationCuts.oriented_standard": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldOrientationCuts.no_pattern": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldOrientationCuts.clause_holds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldOrientationCuts.batch_geometric": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldOrientationCuts.batch_clauses": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SixfoldArchiveCuts": {
+      "SixfoldOrientationCuts.weaken": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldOrientationCuts.historical_clauses": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SixfoldCutControls": {
+      "SixfoldCutControls.enumeration": [
+        "Lean.ofReduceBool",
+        "Lean.trustCompiler"
+      ],
+      "SixfoldCutControls.genuine_variable": [
+        "Lean.ofReduceBool",
+        "Lean.trustCompiler"
+      ],
+      "SixfoldCutControls.either_sign_possible_in_test": [
+        "propext",
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Lean.trustCompiler",
+        "Quot.sound"
+      ],
+      "SixfoldCutControls.invalid_inputs": [
+        "propext",
+        "Classical.choice",
+        "Lean.ofReduceBool",
+        "Lean.trustCompiler",
+        "Quot.sound"
+      ],
+      "SixfoldCutControls.elimination_controls": [
+        "propext",
+        "Lean.ofReduceBool",
+        "Lean.trustCompiler"
+      ]
+    },
+    "SixfoldNormalForms": {
+      "SixfoldNormalForms.Normal.b_nonnegative": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldNormalForms.standard_seed": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldNormalForms.euclidean_direction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldNormalForms.euclidean_radius": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldNormalForms.Q.form_mat": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldNormalForms.Rule.positive": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SixfoldChordCertificates": {
+      "SixfoldNormalForms.clause_holds": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldNormalForms.direct_clauses": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldNormalForms.inherited_clauses": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SixfoldBrackets": {
+      "SixfoldBrackets.rotated_point": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldBrackets.turn_area": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldBrackets.cycle_area": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldBrackets.flip_area": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldBrackets.cycles_area": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldBrackets.represented": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldBrackets.factor": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SixfoldPluecker": {
+      "SixfoldBrackets.Five.identity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldBrackets.Row.terms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldBrackets.gp_clause": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldBrackets.Comparison.increases": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SixfoldFinalPolynomial": {
+      "SixfoldBrackets.coefficient_sum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldBrackets.balanced_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldBrackets.Comparison.strict": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldBrackets.final_clause": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "SixfoldArchivedBrackets": {
+      "SixfoldBrackets.Certificate.sound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldBrackets.archived": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldBrackets.original_blocks": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "SixfoldBrackets.no_blocked_models": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "sources": {
+    "CheckedQuadratic": "8f451b9b362cd43cf0bcb6cdbe0865ffb8bb6219657cdca561f03be3bc7c2035",
+    "SixfoldOrientationCuts": "6b41ca37804528e55ecdcd27cad852dc40efb8db39030f4b0794ffdb0786e3fa",
+    "SixfoldOrbitClauses": "a32680a4d9b8d775d39e5b48fb1d2aceaf87ba85ded3ddc91f9d28631c1fc6d8",
+    "SixfoldArchiveCuts": "5c0175fc78607445cba3d3268bdf17793d22b3c00d39e2f298fca172c0a687a7",
+    "SixfoldCutControls": "e8e31b363a349c5560255898f904ca5cf31bd0b197ea5d7fd31d721267f7f5c0",
+    "SixfoldNormalForms": "8ce777bc0dfe7d6c7a9b23b694bad5d2c05425f82cac7a5fc4fe870b09860518",
+    "SixfoldChordCertificates": "71bf60d1051c6a7c24613c325b74212bf5590103a89fdb950477570bd030141a",
+    "SixfoldBrackets": "0e8af8affcdb22e09d33e18018d03f242fd0606f885c0f980aff2fb67b960654",
+    "SixfoldPluecker": "fdf65c5b20b30d2d1213e04816a3ab0dadce090636dbb3596fc37daa75108afc",
+    "SixfoldFinalPolynomial": "83438abfe7e575709d13fecc0c96c6ac024b6d8421f947b7afa8331abe6096e0",
+    "SixfoldArchivedBrackets": "dd77b0f662c457088ba48e25e940a5c821001ecf779701f940b39e1d1d102b81"
+  }
+}

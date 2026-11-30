@@ -1,0 +1,237 @@
+# theorem	module	class	axioms
+ArchivedLRATPages.check_sound	ArchivedLRATPages	standard	propext, Classical.choice, Quot.sound
+ArchivedLRATPages.consume_spec	ArchivedLRATPages	standard	propext, Classical.choice, Quot.sound
+ArchivedLRATPages.run_spec	ArchivedLRATPages	standard	propext, Classical.choice, Quot.sound
+ArchivedResearchCNF.selected_mem	PagedFormula	standard	propext, Quot.sound
+ArchivedResearchCNF.unsat_of_checked_blocks	PagedFormula	standard	propext, Classical.choice, Quot.sound
+ArchivedResearchCNF.unsat_of_direct_pages	ArchivePageSelection	standard	propext, Classical.choice, Quot.sound
+ArchivedResearchCNF.unsat_of_member_subset	ArchivePageSelection	standard	propext, Quot.sound
+ArchivedResearchCNF.unsat_of_selected_pages	ArchivePageSelection	standard	propext, Classical.choice, Quot.sound
+CompleteSixfoldSAT.b_cases	FiniteSixfoldAssembly	native	propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+CompleteSixfoldSAT.backward_of_positive	FiniteSixfoldAssembly	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+CompleteSixfoldSAT.counts	FiniteSixfoldAssembly	native	propext, Lean.ofReduceBool, Lean.trustCompiler
+CompleteSixfoldSAT.forward_of_positive	FiniteSixfoldAssembly	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+EncB.Geo.sixfold66_of_cubes64	PublicGeometry	standard	propext, Classical.choice, Quot.sound
+EncB.Geo.sixfold66_of_no_model	PublicGeometry	standard	propext, Classical.choice, Quot.sound
+EncB.Geo.sixfold66_of_unsat	PublicGeometry	standard	propext, Classical.choice, Quot.sound
+EncB.Geo.sixfold_es8	PublicGeometry	standard	propext, Classical.choice, Quot.sound
+EncB.Geo.sixfold_es8_order6	PublicGeometry	standard	propext, Classical.choice, Quot.sound
+EncB.encB_satisfiable_6811	PublicGeometry	standard	propext, Classical.choice, Quot.sound
+EncB.encB_unsat_of_cubesUnsat64	PublicGeometry	standard	propext, Classical.choice, Quot.sound
+Erdos810.CyclicArchive.all_exact_formulas_unsat	CyclicProofSoundness	standard	propext, Classical.choice, Quot.sound
+Erdos810.CyclicFrontier.covers	CyclicFrontierSoundness	standard	propext, Classical.choice, Quot.sound
+Erdos810.CyclicFrontier.eliminate_closed	CyclicFrontierSoundness	standard	propext
+ErdosSzekeres.LayerLemma.sixfold_octagon	PublicGeometry	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.advance_sector_val	OrbitTurns	standard	propext, Quot.sound
+ErdosSzekeres.SixfoldEncoding.angle_antipode	OrbitTurns	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.angle_next_turn	OrbitTurns	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.backward_extend	BackwardFan	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.backward_start	BackwardFan	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.backward_terminal_for_rings	BackwardFan	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.forward_of_backward_seven	BackwardFan	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.hex_edge_nonnegative	HexagonNesting	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.nested_hexagon_edge	HexagonNesting	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.next_hex_vertex	OrbitTurns	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.octagon_of_reach_seven	FanChain	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.orient_polar	PolarAngles	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.polar_next_turn	OrbitTurns	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.polar_outer_middle	PolarAngles	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.polar_radius	PolarAngles	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.polar_same_circle	HexagonNesting	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.polar_surrounding	PolarAngles	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.polygon_of_fan	FanChain	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.polygon_of_rotated_fan	FanChain	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.reach_extend	FanChain	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.reach_start	FanChain	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.sector_angle_lt_iff	OrbitTurns	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.sin_split_strict	PolarAngles	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.tangent_support	FanChain	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.terminal_clause	FanChain	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.terminal_clause_for_rings	PolarAngles	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.terminal_clause_in_disk	FanChain	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.turn_permutations	OrbitTurns	standard	propext, Classical.choice, Quot.sound
+ErdosSzekeres.SixfoldEncoding.turn_rotate_sectors	OrbitTurns	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.ConcentricHexagons.card_vertices	HexagonNormalization	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.archived_rotation	SixfoldExtremal	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.before_iff	AngularRays	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.closed_of_order_six	SixfoldRotationBridge	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.closed_under_inverse	SixfoldRotationBridge	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.concentric_octagon	ArchivedConcentricOctagon	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.concentric_octagon_of_refutation	HexagonNormalization	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.convex_octagon	ArchivedNormalizedOctagon	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.convex_octagon_of_refutation	AngularClauses	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.decompose_sixfold_set	SixfoldRotationSets	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.geometric_model	AngularClauses	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.greatest_order_six_size	ArchivedOrderSix	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.greatest_sixfold_size	ArchivedSixfoldExtremal	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.greatest_sixfold_size_of_refutation	SixfoldExtremal	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.historical_angular_clauses	AngularClauses	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.hulls_comparable_of_no_octagon	HexagonOrbitHulls	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.many_hexagons_of_refutation	HexagonOrbitHulls	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.nested_octagon_of_refutation	HexagonNormalization	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.normalized_family	HexagonNormalization	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.orbit_hull_alternatives	HexagonOrbitHulls	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.orderSixAvoidingSizes_eq	SixfoldRotationBridge	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.order_six_octagon	ArchivedOrderSix	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.permute_hex_sectors	HexagonNormalization	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.point_at_lift	AngularRays	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.positive_of_circle_order	AngularRays	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.radius_le_of_containment	HexagonNormalization	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.rank_eq_iff	AngularRays	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.rank_lt_iff	AngularRays	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.regular_hexagons	ArchivedSixfoldOctagon	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.regular_hexagons_of_refutation	HexagonOrbitHulls	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.rotAbout_five_sixths	SixfoldRotationBridge	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.sixfold_centre_absent	SixfoldRotationSets	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.sixfold_maximum	ArchivedSixfoldOctagon	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.sixfold_octagon	ArchivedSixfoldOctagon	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.sixfold_set_bound_of_refutation	SixfoldRotationSets	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.sixfold_set_upper_bound	ArchivedSixfoldExtremal	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.sixtyDegreeTurn_eq_rotAbout	SixfoldRotationBridge	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.sixtyDegreeTurn_vertex	SixfoldRotationSets	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.sixty_one_forces_octagon	ArchivedSixfoldExtremal	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.sixty_one_points_of_refutation	SixfoldRotationSets	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.sixty_vertices_of_no_octagon	HexagonOrbitHulls	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldAngles.sort_nested_hulls	HexagonOrbitHulls	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.two_hexagon_hulls	HexagonOrbitHulls	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.unequal_ring_phases	HexagonNormalization	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldAngles.witness_attains_sixty	SixfoldExtremal	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldBackward.archived_rule_count	ArchivedBackwardRows	native	propext, Lean.ofReduceBool, Lean.trustCompiler
+HistoricalSixfoldBackward.archived_rules	ArchivedBackwardRows	native	propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldBackward.auxiliary_true	BackwardClauses	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldBackward.checked_witness	BackwardRules	standard	propext
+HistoricalSixfoldBackward.historical_backward_clauses	BackwardClauses	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldBackward.negative_turn_true	BackwardClauses	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldBackward.rule_true	BackwardClauses	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldBackward.variable_layout	BackwardRules	native	propext, Lean.ofReduceBool, Lean.trustCompiler
+HistoricalSixfoldBothEncoders.A_unsat	HistoricalSixfoldBothEncoders	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldBothEncoders.B_unsat	HistoricalSixfoldBothEncoders	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldCubes.covered	HistoricalSixfoldCubes	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldCubes.rejected	HistoricalSixfoldCubes	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldCubes.selected_true	HistoricalSixfoldCubes	standard	propext, Quot.sound
+HistoricalSixfoldFiniteConclusions.B_unsat	HistoricalSixfoldFiniteConclusions	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldFiniteConclusions.positive_A_unsat	HistoricalSixfoldFiniteConclusions	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldGeometry.angular_block_of_refutation	SixfoldGeometryModel	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldGeometry.label_point	SixfoldGeometryModel	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldGeometry.model_nesting_clauses	SixfoldGeometryModel	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldGeometry.model_phase_clauses	SixfoldGeometryModel	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldGeometry.model_phase_pair	SixfoldGeometryModel	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldGeometry.model_positive_turn	SixfoldGeometryModel	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldGeometry.outside_angular_block	SixfoldGeometryModel	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldInverseModels.A_unsat_of_B	HistoricalSixfoldInverseModels	native	propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldInverseModels.invalid_reference_rejected	HistoricalSixfoldInverseModels	native	propext, Lean.ofReduceBool, Lean.trustCompiler
+HistoricalSixfoldInverseModels.model_of_A	HistoricalSixfoldInverseModels	native	propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldInverseModels.unsat_iff	HistoricalSixfoldInverseModels	native	propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldNesting.archived_B_nesting	NestingClauses	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldNesting.historical_order_and_nesting	NestingClauses	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldNesting.nested_edge_signs	NestingClauses	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldOrbits.all_literals_in_general_position	OrientationLiterals	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldOrbits.archived_literal_evaluates	OrientationLiterals	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldOrbits.dimacs_range	OrientationLiterals	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldOrbits.layout_count	OrientationLiterals	native	propext, Lean.ofReduceBool, Lean.trustCompiler
+HistoricalSixfoldOrbits.literal_truth	OrientationLiterals	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldOrbits.other_variables	OrientationLiterals	standard	propext, Classical.choice, Quot.sound
+HistoricalSixfoldOrbits.signed_turn	OrientationLiterals	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldOrbits.valid_witness	OrientationLiterals	native	propext, Lean.ofReduceBool, Lean.trustCompiler
+HistoricalSixfoldOrder.assign_outside	PhaseOrder	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldOrder.assign_pair	PhaseOrder	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldOrder.historical_order_clauses	PhaseOrder	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldOrder.order_true	PhaseOrder	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldOrder.rows_true	PhaseOrder	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldPhaseA.counts	HistoricalSixfoldPhaseA	native	propext, Lean.ofReduceBool, Lean.trustCompiler
+HistoricalSixfoldPhaseA.covers	HistoricalSixfoldPhaseA	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldPhaseA.covers_by_phase_orders	HistoricalSixfoldPhaseA	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldPhaseA.impossible_cases	HistoricalSixfoldPhaseA	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldPhaseB.counts	HistoricalSixfoldPhaseB	native	propext, Lean.ofReduceBool, Lean.trustCompiler
+HistoricalSixfoldPhaseB.covers	HistoricalSixfoldPhaseB	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldPhaseB.covers_by_phase_orders	HistoricalSixfoldPhaseB	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldPhaseB.impossible_cases	HistoricalSixfoldPhaseB	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldReflection.cube_count	HistoricalSixfoldReflection	native	propext, Lean.ofReduceBool, Lean.trustCompiler
+HistoricalSixfoldReflection.models	HistoricalSixfoldReflection	native	propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+HistoricalSixfoldReflection.phase_refutations	HistoricalSixfoldReflection	native	propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold00.attained	Sixfold00	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold00.gp	Sixfold00	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold00.no_octagon	Sixfold00	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold00.origin_absent	Sixfold00	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold00.original_set	Sixfold00	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold00.rotated	Sixfold00	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold00.size	Sixfold00	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold00.upper	Sixfold00	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold01.attained	Sixfold01	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold01.gp	Sixfold01	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold01.no_octagon	Sixfold01	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold01.origin_absent	Sixfold01	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold01.original_set	Sixfold01	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold01.rotated	Sixfold01	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold01.size	Sixfold01	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold01.upper	Sixfold01	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold02.attained	Sixfold02	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold02.gp	Sixfold02	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold02.no_octagon	Sixfold02	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold02.origin_absent	Sixfold02	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold02.original_set	Sixfold02	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold02.rotated	Sixfold02	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold02.size	Sixfold02	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold02.upper	Sixfold02	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold03.attained	Sixfold03	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold03.gp	Sixfold03	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold03.no_octagon	Sixfold03	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold03.origin_absent	Sixfold03	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold03.original_set	Sixfold03	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold03.rotated	Sixfold03	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold03.size	Sixfold03	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold03.upper	Sixfold03	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold04.attained	Sixfold04	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold04.gp	Sixfold04	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold04.no_octagon	Sixfold04	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold04.origin_absent	Sixfold04	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold04.original_set	Sixfold04	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold04.rotated	Sixfold04	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold04.size	Sixfold04	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold04.upper	Sixfold04	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold05.attained	Sixfold05	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold05.gp	Sixfold05	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold05.no_octagon	Sixfold05	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold05.origin_absent	Sixfold05	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold05.original_set	Sixfold05	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold05.rotated	Sixfold05	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold05.size	Sixfold05	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+Sixfold05.upper	Sixfold05	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldEncoderReflection.model_reflection	SixfoldEncoderReflection	standard	propext, Quot.sound
+SixfoldEncoderReflection.transfer_refutation	SixfoldEncoderReflection	standard	propext, Quot.sound
+SixfoldLeafAc00000.unsat	SixfoldLeafAc00000	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafAc00001.unsat	SixfoldLeafAc00001	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafAc00100.unsat	SixfoldLeafAc00100	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafAc01001.unsat	SixfoldLeafAc01001	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafAc01011.unsat	SixfoldLeafAc01011	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafAc10000.unsat	SixfoldLeafAc10000	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafAc10100.unsat	SixfoldLeafAc10100	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafAc11000.unsat	SixfoldLeafAc11000	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafAc11001.unsat	SixfoldLeafAc11001	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafAc11011.unsat	SixfoldLeafAc11011	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafAc11100.unsat	SixfoldLeafAc11100	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafAc11110.unsat	SixfoldLeafAc11110	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafAc11111.unsat	SixfoldLeafAc11111	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafBc00000.unsat	SixfoldLeafBc00000	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafBc00001.unsat	SixfoldLeafBc00001	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafBc01001.unsat	SixfoldLeafBc01001	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafBc01011.unsat	SixfoldLeafBc01011	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafBc10000.unsat	SixfoldLeafBc10000	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafBc10100.unsat	SixfoldLeafBc10100	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafBc11000.unsat	SixfoldLeafBc11000	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafBc11001.unsat	SixfoldLeafBc11001	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafBc11011.unsat	SixfoldLeafBc11011	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafBc11100.unsat	SixfoldLeafBc11100	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafBc11110.unsat	SixfoldLeafBc11110	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldLeafBc11111.unsat	SixfoldLeafBc11111	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldPublicBridge.decodeLit_eq	PublicEncoderBridge	standard	propext
+SixfoldPublicBridge.encB_unsat	PublicSixfoldTheorem	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldPublicBridge.encB_unsat_of_equal	PublicEncoderBridge	standard	propext, Classical.choice, Quot.sound
+SixfoldPublicBridge.greatest_sixfold_size	PublicSixfoldMaximum	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldPublicBridge.not_satisfiable_of_unsat	PublicEncoderBridge	standard	propext, Quot.sound
+SixfoldPublicBridge.same_formula	PublicEncoderFormula	native	propext, Lean.ofReduceBool, Lean.trustCompiler
+SixfoldPublicBridge.sixfold60	PublicSixtyPoints	standard	propext, Classical.choice, Quot.sound
+SixfoldPublicBridge.sixfold66	PublicSixfoldTheorem	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldPublicBridge.sixfold_es8	PublicSixfoldTheorem	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldPublicBridge.sixfold_es8_order6	PublicSixfoldTheorem	native	propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound
+SixfoldPublicBridge.sixty_attained	PublicSixfoldMaximum	standard	propext, Classical.choice, Quot.sound

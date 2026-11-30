@@ -1,0 +1,16 @@
+'HistoricalSixfoldBackward.auxiliary_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoricalSixfoldBackward.negative_turn_true' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'HistoricalSixfoldBackward.rule_true' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'HistoricalSixfoldBackward.historical_backward_clauses' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]

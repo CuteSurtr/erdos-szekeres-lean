@@ -1,0 +1,545 @@
+{
+  "original_formula_sha256": {
+    "A": "542c8a3a2c4484a7d60b5fdb8efc0f3506d782031fc4b4625604b360211ad51e",
+    "B": "479e31a9e8d58d752c86b9abf02fb799c10615a7e61a88f132c49734674f37fc"
+  },
+  "clauses_per_formula": 2387083,
+  "phase_order_rows_per_formula": 240,
+  "phase_order_variable_count": 45,
+  "phase_order_dimacs_first_variable": {
+    "A": 7635,
+    "B": 1
+  },
+  "fan_chain_vertices": 7,
+  "polygon_vertices": 8,
+  "nesting_rows_per_formula": 330,
+  "nesting_row_indices_zero_based": [
+    10327,
+    10657
+  ],
+  "geometric_axioms": {
+    "ErdosSzekeres.SixfoldEncoding.polygon_of_fan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.polygon_of_rotated_fan": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.reach_start": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.reach_extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.octagon_of_reach_seven": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.terminal_clause": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.tangent_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.terminal_clause_in_disk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "polar_axioms": {
+    "ErdosSzekeres.SixfoldEncoding.polar_radius": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.orient_polar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.sin_split_strict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.polar_outer_middle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.polar_surrounding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.terminal_clause_for_rings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "regular_hexagon_axioms": {
+    "ErdosSzekeres.SixfoldEncoding.polar_same_circle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.hex_edge_nonnegative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.nested_hexagon_edge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "phase_order_axioms": {
+    "HistoricalSixfoldOrder.assign_pair": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldOrder.assign_outside": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldOrder.rows_true": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldOrder.order_true": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldOrder.historical_order_clauses": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "archive_nesting_axioms": {
+    "HistoricalSixfoldNesting.nested_edge_signs": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldNesting.archived_B_nesting": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldNesting.historical_order_and_nesting": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "backward_fan_axioms": {
+    "ErdosSzekeres.SixfoldEncoding.backward_start": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.backward_extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.forward_of_backward_seven": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.backward_terminal_for_rings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "orientation_orbit_axioms": {
+    "ErdosSzekeres.SixfoldEncoding.sector_angle_lt_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.angle_antipode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.angle_next_turn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.polar_next_turn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.next_hex_vertex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.advance_sector_val": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.turn_rotate_sectors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ErdosSzekeres.SixfoldEncoding.turn_permutations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "archived_literal_axioms": {
+    "HistoricalSixfoldOrbits.layout_count": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "propext"
+    ],
+    "HistoricalSixfoldOrbits.valid_witness": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "propext"
+    ],
+    "HistoricalSixfoldOrbits.signed_turn": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldOrbits.literal_truth": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldOrbits.dimacs_range": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldOrbits.other_variables": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldOrbits.archived_literal_evaluates": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldOrbits.all_literals_in_general_position": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "independently_decoded_B_rows": {
+    "formula_sha256": "479e31a9e8d58d752c86b9abf02fb799c10615a7e61a88f132c49734674f37fc",
+    "variable_map_sha256": "d95551b674977b70f0f52f98c4844984e43d6f0c87c18dac1ccfbdc145a795a2",
+    "original_rows": 2387083,
+    "variables": 78059,
+    "unordered_triples": 45760,
+    "rotation_orbits": 7634,
+    "phase_rows": 240,
+    "nesting_rows": 330,
+    "signed_ordered_triples": 274560,
+    "first_chain_row_zero_based": {
+      "2": 10657,
+      "3": 13743,
+      "4": 126153,
+      "5": 238563,
+      "6": 350973,
+      "7": 463383
+    },
+    "angular_units": 2347,
+    "conditional_angles": 7740,
+    "chain_length_2": 14076,
+    "chain_length_3": 472470,
+    "chain_length_4": 472470,
+    "chain_length_5": 472470,
+    "chain_length_6": 472470,
+    "chain_length_7": 472470
+  },
+  "orientation_negative_control": {
+    "triple": [
+      0,
+      1,
+      2
+    ],
+    "changed_witness": [
+      1,
+      4
+    ],
+    "rejected_by": "all_triples",
+    "wrong_table_sha256": "6f16e3e3b8322def84234ee83b07ef8d8c02d66d326a0a98f1d755f013975466"
+  },
+  "backward_rule_axioms": {
+    "HistoricalSixfoldBackward.checked_witness": [
+      "propext"
+    ],
+    "HistoricalSixfoldBackward.variable_layout": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "propext"
+    ]
+  },
+  "archived_backward_layout_axioms": {
+    "HistoricalSixfoldBackward.archived_rule_count": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "propext"
+    ],
+    "HistoricalSixfoldBackward.archived_rules": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "archived_backward_geometry_axioms": {
+    "HistoricalSixfoldBackward.auxiliary_true": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldBackward.negative_turn_true": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldBackward.rule_true": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldBackward.historical_backward_clauses": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "backward_negative_controls": [
+    {
+      "chain_length": 2,
+      "zero_based_row": 10657,
+      "flipped_literal_index": 1
+    },
+    {
+      "chain_length": 3,
+      "zero_based_row": 13743,
+      "flipped_literal_index": 1
+    },
+    {
+      "chain_length": 7,
+      "zero_based_row": 463383,
+      "flipped_literal_index": 0
+    }
+  ],
+  "backward_rows_B": 2376426,
+  "common_assignment_axioms": {
+    "HistoricalSixfoldGeometry.label_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldGeometry.model_phase_clauses": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldGeometry.model_phase_pair": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldGeometry.model_positive_turn": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldGeometry.model_nesting_clauses": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldGeometry.outside_angular_block": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldGeometry.angular_block_of_refutation": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "common_assignment_B_rows": 2387083,
+  "angular_witnesses": {
+    "rows": 10087,
+    "slots_per_row": 27,
+    "witness_sha256": "baf0c77609ced728a8c14603ded03decf58e6ca2b7882a06ca57d54836862f88",
+    "controls": {
+      "unit": 0,
+      "conditional": 963
+    },
+    "inconsistent": 215583,
+    "phase_literal": 37620,
+    "positive_turn": 19146
+  },
+  "angular_ray_axioms": {
+    "HistoricalSixfoldAngles.rank_lt_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldAngles.rank_eq_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldAngles.point_at_lift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldAngles.before_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldAngles.positive_of_circle_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "archived_angular_geometry_axioms": {
+    "HistoricalSixfoldAngles.historical_angular_clauses": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldAngles.geometric_model": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldAngles.convex_octagon_of_refutation": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "angular_negative_controls": {
+    "unit": {
+      "zero_based_row": 240,
+      "flipped": "orientation conclusion"
+    },
+    "conditional": {
+      "zero_based_row": 1203,
+      "flipped": "orientation conclusion"
+    }
+  },
+  "angular_block_zero_based": [
+    240,
+    10327
+  ],
+  "backward_variable_table_sha256": "f9cf3b025e2eff77f5c5501e2fe1bfc847ba505dbfc4cb5fa1956288ed2b1adc",
+  "orientation_table_sha256": {
+    "OrbitRepresentatives.txt": "2591bb2382f3c21d4006f2da64eca29dd55c250acf9409b85df2e990b6d41a64",
+    "RotationWitnesses.txt": "46300ca33a305fc028eb41ba57ad8cbb96fc93831fdb8dc1e1b925c2c823cc5f"
+  },
+  "source_sha256": {
+    "FanChain.lean": "02c7a9190d8e80bb2aae8c77503ba3cc4d51629a7d8dbfb35ea90b82f128008c",
+    "PolarAngles.lean": "6b3766e88c3678590c51e0c6e6abda890b127f15ac9182bea3df61e2e77db4a2",
+    "HexagonNesting.lean": "520ae55756f7962f38424bfea264792b510070652ecafa11e0998802c17b2bfe",
+    "PhaseOrder.lean": "4f0f6394e273eeb1dcd6b83a76263f22c64abd470418057a6f9be76db197faad",
+    "NestingClauses.lean": "9ca50a3862aca602db7c3ed3703cf39296cc5319251af36fd25a47a889477998",
+    "BackwardFan.lean": "0f64c7974f08dc61f83958ea75e465e9c96019d456d2e22584b292360817e24c",
+    "OrbitTurns.lean": "11d635251ddf56dd2f6293cd0bdfaa6cc985f51e0005301f3ab49fe6189bfa90",
+    "OrientationLiterals.lean": "9124841fc43437a1dc4d3c6073ee591d932412ac9b6a958a26a4d056b2879460",
+    "BackwardRules.lean": "793ae1778dea364ebcb5018c357aed6382008776c855cb91f6e17d51657ccb36",
+    "ArchivedBackwardRows.lean": "a3d245e94e931d42749ae49a6dd5b5cd87f7a8eee8c74aa59bda94787dee6421",
+    "BackwardClauses.lean": "bce1c8771ff07f57897a190161928cdaa56a38f095a14db03dfc9aaaeecaea05",
+    "SixfoldGeometryModel.lean": "6a917ea38ab0146dc7e61955bfe2e77a5538acece7ee59ec9a62fb521da64b0b",
+    "AngularRays.lean": "9ef5f8344fa064e6938938f76ab20aaed06447a235d46509014b3259085a5435",
+    "AngularClauses.lean": "3a15c8bceee305e14ba413b25a7127533e58806393af7c17183b806ef98fe809",
+    "Check angular encoder rows.py": "d81402f3bac09a457343b1e6539a9eced95a0afd1d8f014920c1180656f7bcc7",
+    "Check backward encoder rows.py": "4b9720dd05b2ead2a1705b764447fe803114cde04629c87100aa75f4130d4443",
+    "Check fan and phase clauses.py": "1c0399cbecebfdb668120aeab87b59c2f34cb60734bd43af4722f21e92464ca4"
+  }
+}

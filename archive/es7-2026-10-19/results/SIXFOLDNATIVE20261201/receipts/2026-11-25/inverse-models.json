@@ -1,0 +1,42 @@
+{
+  "source_formula": "A",
+  "target_formula": "B",
+  "original_formula_sha256": {
+    "A": "542c8a3a2c4484a7d60b5fdb8efc0f3506d782031fc4b4625604b360211ad51e",
+    "B": "479e31a9e8d58d752c86b9abf02fb799c10615a7e61a88f132c49734674f37fc"
+  },
+  "variables": 78059,
+  "verified_target_clauses": 2387083,
+  "unit_variables": 9209,
+  "forward_map_sha256": "e4764a94e5b772918df56a34fa7f219034362eb014bb81bbe5bf2a4f830f031f",
+  "inverse_map_sha256": "69daae26c0fcdaddf9150dd71cdd203a0fc16d30b503ae72b9afdb29f7ade2a2",
+  "clause_references_sha256": "d6c053aeb9a544dc91cb5890d3b79ee7eed23f2a9f46e940be9e9bb6d4a4f875",
+  "derivation_program_output": "A rows 2387083 B rows 2387083 original units 144767 tautologies 1848 original clauses modulo units 2240468 with one transitivity step 0 unmatched 0",
+  "source_sha256": "1f7d6032280837f60ccc91ff4e10eccf656ac1ccf5ffc244ffc4dcff465f75ed",
+  "invalid_reference": 2387084,
+  "independent_import": {
+    "HistoricalSixfoldInverseModels.model_of_A": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldInverseModels.A_unsat_of_B": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldInverseModels.unsat_iff": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldInverseModels.invalid_reference_rejected": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "propext"
+    ]
+  }
+}

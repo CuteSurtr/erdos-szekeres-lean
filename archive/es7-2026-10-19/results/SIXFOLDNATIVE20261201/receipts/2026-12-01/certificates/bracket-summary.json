@@ -1,0 +1,31 @@
+{
+  "completed": "2026-12-01T05:24:18+09:00",
+  "certificates_by_kind": {
+    "gp": 436,
+    "final": 55
+  },
+  "weighted_comparisons": 5396,
+  "blocked_rows": 101,
+  "distinct_historical_models": 101,
+  "full_orientation_literals_per_model": 5710,
+  "independent_groups": 21,
+  "input_pins": {
+    "gp_witness_sha256": "e5bd51790f34dd9886e2d7acd0abf7eb6510be187cb2db6ba93be30c8d1e824f",
+    "gp_clause_file_sha256": "48ff3e3eb6a0963dc03b68a20e14bc1eefac6449ba012d666099980c5de04c8d",
+    "historical_hash_ledger": "1473eeb225259952c5821212909c6b67592f10a48989f868bee1c6fa4649d3e3",
+    "blocked_file_sha256": "ffdb434ed42a89c4042b34c367217353fda1ef2f78f55d652615ae0c0c2587b2"
+  },
+  "generic_sources": {
+    "CheckedQuadratic": "8f451b9b362cd43cf0bcb6cdbe0865ffb8bb6219657cdca561f03be3bc7c2035",
+    "SixfoldOrientationCuts": "6b41ca37804528e55ecdcd27cad852dc40efb8db39030f4b0794ffdb0786e3fa",
+    "SixfoldOrbitClauses": "a32680a4d9b8d775d39e5b48fb1d2aceaf87ba85ded3ddc91f9d28631c1fc6d8",
+    "SixfoldArchiveCuts": "5c0175fc78607445cba3d3268bdf17793d22b3c00d39e2f298fca172c0a687a7",
+    "SixfoldBrackets": "0e8af8affcdb22e09d33e18018d03f242fd0606f885c0f980aff2fb67b960654",
+    "SixfoldPluecker": "fdf65c5b20b30d2d1213e04816a3ab0dadce090636dbb3596fc37daa75108afc",
+    "SixfoldFinalPolynomial": "83438abfe7e575709d13fecc0c96c6ac024b6d8421f947b7afa8331abe6096e0",
+    "SixfoldArchivedBrackets": "dd77b0f662c457088ba48e25e940a5c821001ecf779701f940b39e1d1d102b81"
+  },
+  "checker_sha256": "610d64e1a823387b51fa124a6ced245131d36dddefb13d8da6d84dca1ecf6650",
+  "group_template_sha256": "c6bb6735725b86dc428205758d7b4e25e9f36c9826d121f30302a5bba0753088",
+  "lean_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)"
+}

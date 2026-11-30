@@ -1,0 +1,71 @@
+== build_library.py
+61 library modules compiled
+29 geometric lemmas with standard axioms only
+== formulas.py
+96 cube formula hashes and both base hashes agree with the public ledgers
+== check_public_hashes.py
+24 of 24 raw trace hashes and sizes are in the public list; 24 of 24 cube formula hashes; 0 of them are among the 69 distinct proof hashes of the 6 November replay
+== shared_modules.py
+A rows 2387083 B rows 2387083 original units 2767 tautologies 1870 original clauses modulo units 2375246 with one transitivity step 7200 unmatched 0
+A rows 2387083 B rows 2387083 original units 144767 tautologies 1848 original clauses modulo units 2240468 with one transitivity step 0 unmatched 0
+302 of 302 files equal the 25 November record
+== geometry.py
+decoded 2387083 rows of encoder B; equal to the record: {'decoded_rows': True, 'angular': True, 'orbit_tables': True, 'chain_table': True}
+compiled and imported OrientationLiterals
+compiled and imported PhaseOrder
+compiled and imported NestingClauses
+compiled and imported BackwardRules
+compiled and imported ArchivedBackwardRows
+compiled and imported BackwardClauses
+compiled and imported SixfoldGeometryModel
+compiled and imported AngularRays
+compiled and imported AngularClauses
+compiled and imported HexagonNormalization
+compiled and imported HexagonOrbitHulls
+compiled and imported SixfoldRotationSets
+Sixfold00 c6_60pts_A.pts 60 points, largest convex subset 7; equal to the receipt: True
+Sixfold01 c6_60pts_A_scale2p40.pts 60 points, largest convex subset 7; equal to the receipt: True
+Sixfold02 c6_60pts_B.pts 60 points, largest convex subset 7; equal to the receipt: True
+Sixfold03 c6_60pts_C.pts 60 points, largest convex subset 7; equal to the receipt: True
+Sixfold04 c6_60pts_C2.pts 60 points, largest convex subset 7; equal to the receipt: True
+Sixfold05 c6_60pts_D.pts 60 points, largest convex subset 7; equal to the receipt: True
+compiled and imported SixfoldRotationBridge
+51 lemmas with standard axioms only, 39 native; axioms equal to the record: True
+== cores.py
+24 cores ready
+== full_formulas.py
+24 of 24 complete cube formulas accepted by cake_lpr
+== negative_controls.py
+last_step_without_its_last_hint rejected: c Checking failed at line: 1648722. Reason: pivot must be non-zero
+literal_negated rejected: c Checking failed at line: 878072. Reason: clause not empty or singleton after reduction
+used_step_removed rejected: c Checking failed at line: 7857. Reason: clause index unavailable: 628815
+used_input_clause_replaced_by_a_tautology rejected: c Checking failed at line: 1998. Reason: clause not empty or singleton after reduction
+full_formula_last_step_without_its_last_hint rejected: c Checking failed at line: 1648722. Reason: pivot must be non-zero
+full_formula_with_one_cube_unit_negated rejected: c Checking failed at line: 49682. Reason: clause index has no reduction sequence: 2397902
+all 6 damaged proofs rejected
+== leaves.py
+all requested leaves compiled
+== conclude.py
+imported B_unsat and positive_A_unsat
+imported A_unsat and B_unsat for both encoders
+imported HistoricalSixfoldAngles.convex_octagon
+imported HistoricalSixfoldAngles.concentric_octagon
+imported HistoricalSixfoldAngles.regular_hexagons, HistoricalSixfoldAngles.sixfold_octagon, HistoricalSixfoldAngles.sixfold_maximum
+imported HistoricalSixfoldAngles.sixfold_set_upper_bound, HistoricalSixfoldAngles.sixty_one_forces_octagon, HistoricalSixfoldAngles.greatest_sixfold_size
+imported HistoricalSixfoldAngles.order_six_octagon, HistoricalSixfoldAngles.greatest_order_six_size
+final axioms: ['propext', 'Classical.choice', 'Lean.ofReduceBool', 'Lean.trustCompiler', 'Quot.sound'] equal to the record: {'HistoricalSixfoldFiniteConclusions.lean': True, 'HistoricalSixfoldBothEncoders.lean': True, 'ArchivedNormalizedOctagon.lean': True, 'ArchivedConcentricOctagon.lean': True, 'ArchivedSixfoldOctagon.lean': True, 'ArchivedSixfoldExtremal.lean': True, 'axioms': True}
+== public_bridge.py
+public theorems, the public 60-point set and the bridge lemmas have standard axioms only
+the base formula equals the public encoder's clause list
+imported SixfoldPublicBridge.encB_unsat, SixfoldPublicBridge.sixfold66, SixfoldPublicBridge.sixfold_es8, SixfoldPublicBridge.sixfold_es8_order6, SixfoldPublicBridge.sixty_attained, SixfoldPublicBridge.greatest_sixfold_size
+== print_statements.py
+95 lines written to logs/statements.txt
+== collect_axioms.py
+agrees with axioms.tsv on 236 rows; recorded but not found here: 0 ; found here only: 0
+236 theorems: 85 standard, 151 native; geometry folder: 98 of 98 found, 51 of the 51 lemmas standard
+== record_environment.py
+environment recorded; package revisions equal the manifest: True
+
+real	6m27.216s
+user	4m47.313s
+sys	1m32.097s

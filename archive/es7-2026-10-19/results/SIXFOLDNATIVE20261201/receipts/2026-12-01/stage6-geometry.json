@@ -1,0 +1,1139 @@
+{
+ "lean": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+ "decoded_rows": {
+  "formula_sha256": "479e31a9e8d58d752c86b9abf02fb799c10615a7e61a88f132c49734674f37fc",
+  "variable_map_sha256": "d95551b674977b70f0f52f98c4844984e43d6f0c87c18dac1ccfbdc145a795a2",
+  "original_rows": 2387083,
+  "variables": 78059,
+  "unordered_triples": 45760,
+  "rotation_orbits": 7634,
+  "phase_rows": 240,
+  "nesting_rows": 330,
+  "signed_ordered_triples": 274560,
+  "first_chain_row_zero_based": {
+   "2": 10657,
+   "3": 13743,
+   "4": 126153,
+   "5": 238563,
+   "6": 350973,
+   "7": 463383
+  },
+  "angular_units": 2347,
+  "conditional_angles": 7740,
+  "chain_length_2": 14076,
+  "chain_length_3": 472470,
+  "chain_length_4": 472470,
+  "chain_length_5": 472470,
+  "chain_length_6": 472470,
+  "chain_length_7": 472470
+ },
+ "angular_witnesses": {
+  "rows": 10087,
+  "slots_per_row": 27,
+  "witness_sha256": "baf0c77609ced728a8c14603ded03decf58e6ca2b7882a06ca57d54836862f88",
+  "controls": {
+   "unit": 0,
+   "conditional": 963
+  },
+  "inconsistent": 215583,
+  "phase_literal": 37620,
+  "positive_turn": 19146
+ },
+ "tables": {
+  "OrbitRepresentatives.txt": "2591bb2382f3c21d4006f2da64eca29dd55c250acf9409b85df2e990b6d41a64",
+  "RotationWitnesses.txt": "46300ca33a305fc028eb41ba57ad8cbb96fc93831fdb8dc1e1b925c2c823cc5f"
+ },
+ "equal_to_25_november": {
+  "decoded_rows": true,
+  "angular": true,
+  "orbit_tables": true,
+  "chain_table": true,
+  "axioms": true
+ },
+ "negative_controls": {
+  "orientation": {
+   "rejected_by_lean": true,
+   "returncode": 1,
+   "triple": [
+    0,
+    1,
+    2
+   ],
+   "changed_witness": [
+    1,
+    4
+   ]
+  },
+  "chain": [
+   {
+    "rejected_by_lean": true,
+    "returncode": 1,
+    "chain_length": 2,
+    "zero_based_row": 10657,
+    "flipped_literal_index": 1
+   },
+   {
+    "rejected_by_lean": true,
+    "returncode": 1,
+    "chain_length": 3,
+    "zero_based_row": 13743,
+    "flipped_literal_index": 1
+   },
+   {
+    "rejected_by_lean": true,
+    "returncode": 1,
+    "chain_length": 7,
+    "zero_based_row": 463383,
+    "flipped_literal_index": 0
+   }
+  ],
+  "angles": {
+   "unit": {
+    "rejected_by_lean": true,
+    "returncode": 1,
+    "zero_based_row": 240,
+    "flipped": "orientation conclusion"
+   },
+   "conditional": {
+    "rejected_by_lean": true,
+    "returncode": 1,
+    "zero_based_row": 1203,
+    "flipped": "orientation conclusion"
+   }
+  }
+ },
+ "sixty_point_sets": [
+  {
+   "case": "Sixfold00",
+   "file": "c6_60pts_A.pts",
+   "points_sha256": "614469e928dbc68cdacb50b1ce20e74b7697ceea0f6689dfc95da7bf245f28b2",
+   "witness_indices": [
+    0,
+    1,
+    3,
+    5,
+    7,
+    9,
+    10
+   ],
+   "source_sha256": "ccb35962e194758fa665aa419798c6a2f33757279fb14118dd8373db328c9c4c",
+   "equal_to_receipt": true
+  },
+  {
+   "case": "Sixfold01",
+   "file": "c6_60pts_A_scale2p40.pts",
+   "points_sha256": "7d67447ebea6e789c1cca134c292df310083594b41285bfd30a0c152bb3b88d3",
+   "witness_indices": [
+    0,
+    1,
+    3,
+    5,
+    7,
+    9,
+    10
+   ],
+   "source_sha256": "bad90d123a099f7d88d6f5ce162c88a356f6941e124f02bddb3a2ff8194afd71",
+   "equal_to_receipt": true
+  },
+  {
+   "case": "Sixfold02",
+   "file": "c6_60pts_B.pts",
+   "points_sha256": "2a0c981e6e240207a3a7ac20d7556b9c7899c1f7ce84521e12a6ad9fa1371ab7",
+   "witness_indices": [
+    0,
+    1,
+    2,
+    3,
+    9,
+    13,
+    15
+   ],
+   "source_sha256": "b908af917bfd39a7b947e177ff9ab7fcefd05e37f1d8dfec1312fec9e0a86d98",
+   "equal_to_receipt": true
+  },
+  {
+   "case": "Sixfold03",
+   "file": "c6_60pts_C.pts",
+   "points_sha256": "61ed920d90debaee7d231d7f88879bc558ca57d1a817aeb42076e62395d14ece",
+   "witness_indices": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7,
+    8
+   ],
+   "source_sha256": "f39b8c042600ee0b01453285e88f22c077b01d0b90b9c6036fe4e3399b9ed8d2",
+   "equal_to_receipt": true
+  },
+  {
+   "case": "Sixfold04",
+   "file": "c6_60pts_C2.pts",
+   "points_sha256": "8ba0b2e964dc5135d66abcd2ab76efdddfcd362220819301d751e1189b5b9480",
+   "witness_indices": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7,
+    8
+   ],
+   "source_sha256": "af50eca44b08e3802b4fec24b214ad7edae77773fa16210e9792185dfba6c229",
+   "equal_to_receipt": true
+  },
+  {
+   "case": "Sixfold05",
+   "file": "c6_60pts_D.pts",
+   "points_sha256": "e2eaceb9e6483b461a72fc330a5d05b0ad6d7e238bfc557f5eed412d95d133c2",
+   "witness_indices": [
+    0,
+    1,
+    3,
+    5,
+    7,
+    9,
+    10
+   ],
+   "source_sha256": "ba8ff23c991c2af1bd3a996ba6b25c4eb7227742dcfcade0192cc55a2cfe8e8a",
+   "equal_to_receipt": true
+  }
+ ],
+ "axioms": {
+  "HistoricalSixfoldOrbits.layout_count": [
+   "propext",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler"
+  ],
+  "HistoricalSixfoldOrbits.valid_witness": [
+   "propext",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler"
+  ],
+  "HistoricalSixfoldOrbits.signed_turn": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldOrbits.literal_truth": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldOrbits.dimacs_range": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldOrbits.other_variables": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldOrbits.archived_literal_evaluates": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldOrbits.all_literals_in_general_position": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldOrder.assign_pair": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldOrder.assign_outside": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldOrder.rows_true": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldOrder.order_true": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldOrder.historical_order_clauses": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldNesting.nested_edge_signs": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldNesting.archived_B_nesting": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldNesting.historical_order_and_nesting": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldBackward.checked_witness": [
+   "propext"
+  ],
+  "HistoricalSixfoldBackward.variable_layout": [
+   "propext",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler"
+  ],
+  "HistoricalSixfoldBackward.archived_rule_count": [
+   "propext",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler"
+  ],
+  "HistoricalSixfoldBackward.archived_rules": [
+   "propext",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldBackward.auxiliary_true": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldBackward.negative_turn_true": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldBackward.rule_true": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldBackward.historical_backward_clauses": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldGeometry.label_point": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldGeometry.model_phase_clauses": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldGeometry.model_phase_pair": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldGeometry.model_positive_turn": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldGeometry.model_nesting_clauses": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldGeometry.outside_angular_block": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldGeometry.angular_block_of_refutation": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.rank_lt_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.rank_eq_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.point_at_lift": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.before_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.positive_of_circle_order": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.historical_angular_clauses": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.geometric_model": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.convex_octagon_of_refutation": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.unequal_ring_phases": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.permute_hex_sectors": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.normalized_family": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.radius_le_of_containment": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.ConcentricHexagons.card_vertices": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.nested_octagon_of_refutation": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.concentric_octagon_of_refutation": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.orbit_hull_alternatives": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.two_hexagon_hulls": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.sort_nested_hulls": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.hulls_comparable_of_no_octagon": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.regular_hexagons_of_refutation": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.many_hexagons_of_refutation": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.sixty_vertices_of_no_octagon": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.sixtyDegreeTurn_vertex": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.sixfold_centre_absent": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.decompose_sixfold_set": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.sixfold_set_bound_of_refutation": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.sixty_one_points_of_refutation": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.archived_rotation": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.witness_attains_sixty": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.greatest_sixfold_size_of_refutation": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.polygon_of_fan": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.polygon_of_rotated_fan": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.reach_start": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.reach_extend": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.octagon_of_reach_seven": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.terminal_clause": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.tangent_support": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.terminal_clause_in_disk": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.polar_radius": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.orient_polar": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.sin_split_strict": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.polar_outer_middle": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.polar_surrounding": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.terminal_clause_for_rings": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.backward_start": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.backward_extend": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.forward_of_backward_seven": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.backward_terminal_for_rings": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.polar_same_circle": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.hex_edge_nonnegative": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.nested_hexagon_edge": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.sector_angle_lt_iff": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.angle_antipode": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.angle_next_turn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.polar_next_turn": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.next_hex_vertex": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.advance_sector_val": [
+   "propext",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.turn_rotate_sectors": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.SixfoldEncoding.turn_permutations": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ },
+ "sixty_point_axioms": {
+  "Sixfold00.original_set": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold00.size": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold00.gp": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold00.upper": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold00.attained": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold00.no_octagon": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold00.rotated": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold00.origin_absent": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold01.original_set": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold01.size": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold01.gp": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold01.upper": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold01.attained": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold01.no_octagon": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold01.rotated": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold01.origin_absent": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold02.original_set": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold02.size": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold02.gp": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold02.upper": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold02.attained": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold02.no_octagon": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold02.rotated": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold02.origin_absent": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold03.original_set": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold03.size": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold03.gp": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold03.upper": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold03.attained": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold03.no_octagon": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold03.rotated": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold03.origin_absent": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold04.original_set": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold04.size": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold04.gp": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold04.upper": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold04.attained": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold04.no_octagon": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold04.rotated": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold04.origin_absent": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold05.original_set": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold05.size": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold05.gp": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold05.upper": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold05.attained": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold05.no_octagon": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold05.rotated": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "Sixfold05.origin_absent": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ]
+ },
+ "standard_axioms_only": [
+  "ErdosSzekeres.SixfoldEncoding.advance_sector_val",
+  "ErdosSzekeres.SixfoldEncoding.angle_antipode",
+  "ErdosSzekeres.SixfoldEncoding.angle_next_turn",
+  "ErdosSzekeres.SixfoldEncoding.backward_extend",
+  "ErdosSzekeres.SixfoldEncoding.backward_start",
+  "ErdosSzekeres.SixfoldEncoding.backward_terminal_for_rings",
+  "ErdosSzekeres.SixfoldEncoding.forward_of_backward_seven",
+  "ErdosSzekeres.SixfoldEncoding.hex_edge_nonnegative",
+  "ErdosSzekeres.SixfoldEncoding.nested_hexagon_edge",
+  "ErdosSzekeres.SixfoldEncoding.next_hex_vertex",
+  "ErdosSzekeres.SixfoldEncoding.octagon_of_reach_seven",
+  "ErdosSzekeres.SixfoldEncoding.orient_polar",
+  "ErdosSzekeres.SixfoldEncoding.polar_next_turn",
+  "ErdosSzekeres.SixfoldEncoding.polar_outer_middle",
+  "ErdosSzekeres.SixfoldEncoding.polar_radius",
+  "ErdosSzekeres.SixfoldEncoding.polar_same_circle",
+  "ErdosSzekeres.SixfoldEncoding.polar_surrounding",
+  "ErdosSzekeres.SixfoldEncoding.polygon_of_fan",
+  "ErdosSzekeres.SixfoldEncoding.polygon_of_rotated_fan",
+  "ErdosSzekeres.SixfoldEncoding.reach_extend",
+  "ErdosSzekeres.SixfoldEncoding.reach_start",
+  "ErdosSzekeres.SixfoldEncoding.sector_angle_lt_iff",
+  "ErdosSzekeres.SixfoldEncoding.sin_split_strict",
+  "ErdosSzekeres.SixfoldEncoding.tangent_support",
+  "ErdosSzekeres.SixfoldEncoding.terminal_clause",
+  "ErdosSzekeres.SixfoldEncoding.terminal_clause_for_rings",
+  "ErdosSzekeres.SixfoldEncoding.terminal_clause_in_disk",
+  "ErdosSzekeres.SixfoldEncoding.turn_permutations",
+  "ErdosSzekeres.SixfoldEncoding.turn_rotate_sectors",
+  "HistoricalSixfoldAngles.ConcentricHexagons.card_vertices",
+  "HistoricalSixfoldAngles.archived_rotation",
+  "HistoricalSixfoldAngles.before_iff",
+  "HistoricalSixfoldAngles.decompose_sixfold_set",
+  "HistoricalSixfoldAngles.hulls_comparable_of_no_octagon",
+  "HistoricalSixfoldAngles.normalized_family",
+  "HistoricalSixfoldAngles.orbit_hull_alternatives",
+  "HistoricalSixfoldAngles.permute_hex_sectors",
+  "HistoricalSixfoldAngles.point_at_lift",
+  "HistoricalSixfoldAngles.positive_of_circle_order",
+  "HistoricalSixfoldAngles.radius_le_of_containment",
+  "HistoricalSixfoldAngles.rank_eq_iff",
+  "HistoricalSixfoldAngles.rank_lt_iff",
+  "HistoricalSixfoldAngles.sixfold_centre_absent",
+  "HistoricalSixfoldAngles.sixtyDegreeTurn_vertex",
+  "HistoricalSixfoldAngles.sort_nested_hulls",
+  "HistoricalSixfoldAngles.two_hexagon_hulls",
+  "HistoricalSixfoldAngles.unequal_ring_phases",
+  "HistoricalSixfoldBackward.auxiliary_true",
+  "HistoricalSixfoldBackward.checked_witness",
+  "HistoricalSixfoldGeometry.label_point",
+  "HistoricalSixfoldOrbits.other_variables"
+ ],
+ "bridge_axioms": {
+  "HistoricalSixfoldAngles.sixtyDegreeTurn_eq_rotAbout": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.rotAbout_five_sixths": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.closed_under_inverse": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.closed_of_order_six": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "HistoricalSixfoldAngles.orderSixAvoidingSizes_eq": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ]
+ }
+}

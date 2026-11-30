@@ -1,0 +1,103 @@
+HistoricalSixfoldAngles.greatest_sixfold_size : IsGreatest HistoricalSixfoldAngles.sixfoldAvoidingSizes 60
+HistoricalSixfoldAngles.sixfold_set_upper_bound : ∀ (S : Finset ErdosSzekeres.Point) (o : ErdosSzekeres.Point),
+  ErdosSzekeres.GeneralPosition S →
+    (∀ p ∈ S, HistoricalSixfoldAngles.sixtyDegreeTurn o p ∈ S) → ¬ErdosSzekeres.HasConvexNGon 8 S → Finset.card S ≤ 60
+HistoricalSixfoldAngles.sixty_one_forces_octagon : ∀ (S : Finset ErdosSzekeres.Point) (o : ErdosSzekeres.Point),
+  ErdosSzekeres.GeneralPosition S →
+    (∀ p ∈ S, HistoricalSixfoldAngles.sixtyDegreeTurn o p ∈ S) → 61 ≤ Finset.card S → ErdosSzekeres.HasConvexNGon 8 S
+HistoricalSixfoldAngles.greatest_order_six_size : IsGreatest HistoricalSixfoldAngles.orderSixAvoidingSizes 60
+HistoricalSixfoldAngles.order_six_octagon : ∀ (S : Finset ErdosSzekeres.Point) (o : ErdosSzekeres.Point),
+  ErdosSzekeres.GeneralPosition S →
+    HistoricalSixfoldAngles.ClosedOfOrderSix S o → 61 ≤ Finset.card S → ErdosSzekeres.HasConvexNGon 8 S
+SixfoldPublicBridge.sixfold_es8 : ∀ (S : Finset ErdosSzekeres.Point) (c : ErdosSzekeres.Point),
+  ErdosSzekeres.GeneralPosition S →
+    ErdosSzekeres.LayerLemma.Invariant (ErdosSzekeres.LayerLemma.rotAbout c (2 * Real.pi / 6)) S →
+      61 ≤ Finset.card S → ErdosSzekeres.HasConvexNGon 8 S
+SixfoldPublicBridge.sixfold_es8_order6 : ∀ (S : Finset ErdosSzekeres.Point) (c : ErdosSzekeres.Point),
+  ErdosSzekeres.GeneralPosition S →
+    ErdosSzekeres.LayerLemma.Invariant (ErdosSzekeres.LayerLemma.rotAbout c (2 * Real.pi / 6)) S ∨
+        ErdosSzekeres.LayerLemma.Invariant (ErdosSzekeres.LayerLemma.rotAbout c (2 * Real.pi * 5 / 6)) S →
+      61 ≤ Finset.card S → ErdosSzekeres.HasConvexNGon 8 S
+HistoricalSixfoldFiniteConclusions.B_unsat : Std.Sat.CNF.Unsat
+  (ArchivedResearchCNF.formula HistoricalSixfoldPhaseB.base)
+HistoricalSixfoldBothEncoders.A_unsat : Std.Sat.CNF.Unsat (ArchivedResearchCNF.formula HistoricalSixfoldPhaseA.base)
+HistoricalSixfoldInverseModels.unsat_iff : Std.Sat.CNF.Unsat
+    (ArchivedResearchCNF.formula HistoricalSixfoldPhaseA.base) ↔
+  Std.Sat.CNF.Unsat (ArchivedResearchCNF.formula HistoricalSixfoldPhaseB.base)
+HistoricalSixfoldAngles.geometric_model : ∀ (c : HistoricalSixfoldBackward.Configuration),
+  HistoricalSixfoldAngles.Normalized c →
+    HistoricalSixfoldGeometry.nestedHexagons c →
+      ∀ (rest : ℕ → Bool),
+        Std.Sat.CNF.eval (HistoricalSixfoldGeometry.model c rest)
+            (ArchivedResearchCNF.formula ArchivedBase479e31a9e8d58d752c86.pages) =
+          true
+SixfoldPublicBridge.same_formula : ArchivedResearchCNF.formula HistoricalSixfoldPhaseB.base =
+  SixfoldPublicBridge.toCNF (EncB.encB 6 8 11)
+SixfoldPublicBridge.greatest_sixfold_size : IsGreatest SixfoldPublicBridge.sixfoldSizes 60
+def HistoricalSixfoldAngles.sixfoldAvoidingSizes : Set ℕ :=
+{n |
+  ∃ S o,
+    Finset.card S = n ∧
+      ErdosSzekeres.GeneralPosition S ∧
+        (∀ p ∈ S, HistoricalSixfoldAngles.sixtyDegreeTurn o p ∈ S) ∧ ¬ErdosSzekeres.HasConvexNGon 8 S}
+def HistoricalSixfoldAngles.orderSixAvoidingSizes : Set ℕ :=
+{n |
+  ∃ S o,
+    Finset.card S = n ∧
+      ErdosSzekeres.GeneralPosition S ∧ HistoricalSixfoldAngles.ClosedOfOrderSix S o ∧ ¬ErdosSzekeres.HasConvexNGon 8 S}
+def HistoricalSixfoldAngles.ClosedOfOrderSix : Finset ErdosSzekeres.Point → ErdosSzekeres.Point → Prop :=
+fun S o =>
+  (∀ p ∈ S, HistoricalSixfoldAngles.rotAbout o (2 * Real.pi / 6) p ∈ S) ∨
+    ∀ p ∈ S, HistoricalSixfoldAngles.rotAbout o (2 * Real.pi * 5 / 6) p ∈ S
+def HistoricalSixfoldAngles.sixtyDegreeTurn : ErdosSzekeres.Point → ErdosSzekeres.Point → ErdosSzekeres.Point :=
+fun o x =>
+  ![o 0 + Real.cos (Real.pi / 3) * (x 0 - o 0) - Real.sin (Real.pi / 3) * (x 1 - o 1),
+    o 1 + Real.sin (Real.pi / 3) * (x 0 - o 0) + Real.cos (Real.pi / 3) * (x 1 - o 1)]
+def HistoricalSixfoldAngles.rotAbout : ErdosSzekeres.Point → ℝ → ErdosSzekeres.Point → ErdosSzekeres.Point :=
+fun c θ p =>
+  ![c 0 + Real.cos θ * (p 0 - c 0) - Real.sin θ * (p 1 - c 1),
+    c 1 + Real.sin θ * (p 0 - c 0) + Real.cos θ * (p 1 - c 1)]
+def ErdosSzekeres.LayerLemma.rotAbout : ErdosSzekeres.Point → ℝ → ErdosSzekeres.Point → ErdosSzekeres.Point :=
+fun c θ p =>
+  ![c 0 + Real.cos θ * (p 0 - c 0) - Real.sin θ * (p 1 - c 1),
+    c 1 + Real.sin θ * (p 0 - c 0) + Real.cos θ * (p 1 - c 1)]
+def ErdosSzekeres.LayerLemma.Invariant : (ErdosSzekeres.Point → ErdosSzekeres.Point) →
+  Finset ErdosSzekeres.Point → Prop :=
+fun f S => ∀ p ∈ S, f p ∈ S
+@[reducible] def ErdosSzekeres.Point : Type :=
+Fin 2 → ℝ
+def ErdosSzekeres.GeneralPosition : Finset ErdosSzekeres.Point → Prop :=
+fun s => ∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s, a ≠ b → a ≠ c → b ≠ c → ¬Collinear ℝ {a, b, c}
+def ErdosSzekeres.ConvexPosition : Finset ErdosSzekeres.Point → Prop :=
+fun s => ConvexIndependent ℝ fun p => ↑p
+def ErdosSzekeres.HasConvexNGon : ℕ → Finset ErdosSzekeres.Point → Prop :=
+fun n s => ∃ t ⊆ s, Finset.card t = n ∧ ErdosSzekeres.ConvexPosition t
+def IsGreatest.{u_1} : {α : Type u_1} → [LE α] → Set α → α → Prop :=
+fun {α} [LE α] s a => a ∈ s ∧ a ∈ upperBounds s
+def ArchivedResearchCNF.formula : Array String → Std.Sat.CNF ℕ :=
+fun blocks => List.flatMap Erdos810.SixteenCertificate.readDimacs (Array.toList blocks)
+def Erdos810.SixteenCertificate.readDimacs : String → Std.Sat.CNF ℕ :=
+fun input =>
+  List.map
+    (fun row =>
+      List.filterMap (fun token => Option.bind (String.toInt? token) Erdos810.SixteenCertificate.decodeLit)
+        (String.splitOn row))
+    (List.filter (fun row => !String.isEmpty row && !String.startsWith row "p" && !String.startsWith row "c")
+      (String.splitOn input "\n"))
+def Erdos810.SixteenCertificate.decodeLit : ℤ → Option (Std.Sat.Literal ℕ) :=
+fun i => if i = 0 then none else some (Int.natAbs i - 1, decide (0 < i))
+def HistoricalSixfoldPhaseA.base : Array String :=
+ArchivedBase542c8a3a2c4484a7d60b.pages
+def HistoricalSixfoldPhaseB.base : Array String :=
+ArchivedBase479e31a9e8d58d752c86.pages
+def SixfoldPublicBridge.toCNF : List (List ℤ) → Std.Sat.CNF ℕ :=
+fun F => List.map (List.map SixfoldPublicBridge.literal) F
+def SixfoldPublicBridge.literal : ℤ → Std.Sat.Literal ℕ :=
+fun i => (Int.natAbs i - 1, decide (0 < i))
+def SixfoldPublicBridge.sixfoldSizes : Set ℕ :=
+{n |
+  ∃ S c,
+    Finset.card S = n ∧
+      ErdosSzekeres.GeneralPosition S ∧
+        ErdosSzekeres.LayerLemma.Invariant (ErdosSzekeres.LayerLemma.rotAbout c (2 * Real.pi / 6)) S ∧
+          ¬ErdosSzekeres.HasConvexNGon 8 S}

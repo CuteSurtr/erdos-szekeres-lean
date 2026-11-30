@@ -1,0 +1,40 @@
+{
+  "encoder": "A",
+  "cube": "c00100",
+  "signed_literals": [
+    7635,
+    -7636,
+    -7637,
+    7644,
+    -7645,
+    -7652
+  ],
+  "original_base_sha256": "542c8a3a2c4484a7d60b5fdb8efc0f3506d782031fc4b4625604b360211ad51e",
+  "original_cnf": "es8-c6c7-review-2026-11-04/A6_cubes/c00100.cnf.zst",
+  "original_cnf_sha256": "ecbf39353c74fa3afdd32dc49b5e404096d46188b5c4f0b7c0337b8e28b4af71",
+  "archived_proof": "es8-c6-octagon-2026-11-03/lrat/c00100.lrat.zst",
+  "archived_proof_sha256": "da2179cb4bc289c169c1a6e36f9de3c897fb88c463b391785c7f0e443319db02",
+  "historical_raw_proof_bytes": 6864520,
+  "selected_clauses": 4,
+  "derived_clauses": 2,
+  "positions_sha256": "2e4f5242f10f5d02e0ff387e716f7219aa86f9c635a4d24f2fc52b32810b012c",
+  "selection_sha256": "957c215362feb7a4c18c0a6279cbcb64e588ccb9a5d471aa5b0bdfdbc5e679da",
+  "core_lrat_sha256": "54c7072f0b4b249cc967334befcb25771e5991991b625c35fb253f3a4573a84e",
+  "page_sha256": [
+    "54c7072f0b4b249cc967334befcb25771e5991991b625c35fb253f3a4573a84e"
+  ],
+  "module_source_sha256": {
+    "SixfoldLeafAc00100TextPart0": "de0c9f469a869729037ada2d7a1fba6ad8c058c3b6c91439024a6c16b6bc117a"
+  },
+  "leaf_source_sha256": "197fcc08caa2b89c4955d033367693d512d448803b6344c47bb8080240972202",
+  "theorem": "SixfoldLeafAc00100.unsat",
+  "independent_import": {
+    "SixfoldLeafAc00100.unsat": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

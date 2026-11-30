@@ -1,0 +1,122 @@
+{
+  "completed": "2026-12-01T05:21:36+09:00",
+  "module": "SixfoldHistoricalBracketPilot",
+  "independent_import": true,
+  "input_sha256": "72920d2ec67e19c6e920514d7b4e69a641a14881bd2f931f460016b3a573785f",
+  "blocked_input_sha256": "75d6fc6c35bb4e7077b60af42e1b5f70bb5817bd0dabaa58b4f4c9936cbae456",
+  "source_sha256": "732e26290fdb75f7c8888acfe89cb676bae6b7c485ce47932fed97071dd91d2a",
+  "compiled_sha256": "0bd6eb6a711fed8ec0dbea1b4a9d544deaddd29716a1c6aa091bd1b37594e7f1",
+  "axioms": {
+    "SixfoldHistoricalBracketPilot.counts": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "propext"
+    ],
+    "SixfoldHistoricalBracketPilot.valid": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "SixfoldHistoricalBracketPilot.bindings": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "propext"
+    ],
+    "SixfoldHistoricalBracketPilot.geometric_clauses": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "SixfoldHistoricalBracketPilot.blocked_clauses": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "SixfoldHistoricalBracketPilot.excluded_models": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "SixfoldHistoricalBracketPilot.rejects": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "certificates": [
+    {
+      "name": "gp_all_witness.jsonl#1",
+      "kind": "gp",
+      "historical_sha256": "530fb0ad170975a9ec83bc42afa08c6590a0acd210e80faf05048d0a26097199",
+      "comparisons": 1,
+      "clause_sha256": "5f625485ae250a4ec71cef9bbd7b912354545fcaa7da1570670870f38dc53b8e"
+    },
+    {
+      "name": "bfp_c10000_L259.json",
+      "kind": "final",
+      "historical_sha256": "cf3f0e3773f7f9308e7544c609b025bda0355496033b44108ca01134d6d9f1f1",
+      "comparisons": 11,
+      "clause_sha256": "352a7c38006fd3ad4330a4123a04e4970fd46a3cb9e3e36e36f2597816b555e5"
+    }
+  ],
+  "blocked_rows": [
+    {
+      "row": 51,
+      "model_sha256": "08e6fb6fcb7a51e7d9c090d270e6793cadeec286c5110f6d36c886e99c1f5044",
+      "sha256": "051f7be9c509e400da9fca7b243e2737fba20b6d6be586ad642722f8da7f0973",
+      "certificate": "gp_all_witness.jsonl#1"
+    },
+    {
+      "row": 65,
+      "model_sha256": "fac9ca3d6745d3411ce1878a414157e13e3cd753f8dff797493bf4ce28368031",
+      "sha256": "b8998349414b850e0b2b1fac57e2815560f6e343aa85489269c3827953dcde14",
+      "certificate": "gp_all_witness.jsonl#1"
+    },
+    {
+      "row": 81,
+      "model_sha256": "da3f2287694b01dc9c1c783ba9ebfbe5b8a7f9ccc10d29dc062249db05603eaa",
+      "sha256": "1d291842e323e4164115e6a0ec055d327837f4d81c08b10e6c9688d02575ee40",
+      "certificate": "gp_all_witness.jsonl#1"
+    },
+    {
+      "row": 44,
+      "model_sha256": "4abab3b836653b577ea20159ca9c78d94e19628409f85706439aea46c6c8a3ec",
+      "sha256": "4497a0b6a56ed601bc804d7ff378a96e479056a1e2c9ba2618e13e43f2e3ff34",
+      "certificate": "bfp_c10000_L259.json"
+    },
+    {
+      "row": 58,
+      "model_sha256": "4f1e46c6ce7d0f0ea6d5f2170f0d90c37432e107a7f6f32e3f2826dcec24e3a2",
+      "sha256": "a1d3b3afadc6cb00f2742f5ae9a56b54f5f5f203becc4ffc2882369c780f2785",
+      "certificate": "bfp_c10000_L259.json"
+    },
+    {
+      "row": 72,
+      "model_sha256": "0d115e51ca99fc5c8a93335f3e5c42683126e08ddff30806f5b228259609b018",
+      "sha256": "b0b533e7c98b8743c29c13a842f2b0aa0488d32ca5f02ea237b0de09de644002",
+      "certificate": "bfp_c10000_L259.json"
+    },
+    {
+      "row": 90,
+      "model_sha256": "560e0bf01b7febbd6be4b5625434bf9baec3adf02f5926ff391713c09a9b6468",
+      "sha256": "b7452d5374039fbe2f3a394ffb5a0737e76cb60fe046f6efb1b4ebd9ea80fd72",
+      "certificate": "bfp_c10000_L259.json"
+    },
+    {
+      "row": 99,
+      "model_sha256": "0b02632dd2b8953a5b4bb21bb1b9d2b0a54f5365cc2317b7a1f5933df720a7e2",
+      "sha256": "75c231607bea9dc0877045118831900b56703ee273aa4e887d6e85a7d474c05e",
+      "certificate": "bfp_c10000_L259.json"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+import SixfoldCoordinates
+
+namespace CHECKEDNAME
+open ErdosSzekeres EightfoldCoordinates EightfoldVerifiedChains SixfoldCoordinates
+
+def raw := SixfoldCoordinates.sourceRows (include_str "cases/CHECKEDNAME/historical.pts")
+def coords := SixfoldCoordinates.rows (include_str "cases/CHECKEDNAME/sorted.txt")
+theorem original_rows : coords.toList.Perm raw.toList := by native_decide
+theorem row_count : coords.size=60 := by native_decide
+def xy (i : Fin 60) := coords[i.val]?.getD (0,0)
+def a (i : Fin 60) := chart (xy i)
+def bits := (include_str "cases/CHECKEDNAME/orientations.hex").toUTF8
+def hi := (include_str "cases/CHECKEDNAME/heights.hex").toUTF8
+def en := (include_str "cases/CHECKEDNAME/ends.hex").toUTF8
+def witness : Finset (Fin 60) := {WITNESSES}
+
+theorem coordinates : checked a bits := by native_decide
+theorem checked_heights : valid 60 7 bits hi en=true := by native_decide
+
+noncomputable def T : Finset Point := Finset.univ.image (fun i ↦ point (a i))
+noncomputable def W : Finset Point := Finset.univ.image (fun i ↦ euclidean (xy i))
+
+theorem original_set : W=(raw.toList.map euclidean).toFinset := by
+  classical
+  ext p
+  simp only [W,Finset.mem_image,Finset.mem_univ,true_and,List.mem_toFinset,List.mem_map]
+  constructor
+  · rintro ⟨i,rfl⟩
+    apply Exists.intro (xy i)
+    refine ⟨(original_rows.mem_iff).1 ?_,rfl⟩
+    have idx : i.val<coords.size := by rw [row_count];exact i.isLt
+    simp [xy,idx]
+  · rintro ⟨u,hu,rfl⟩
+    have inSorted := (original_rows.mem_iff).2 hu
+    obtain ⟨i,hi,eq⟩ := List.mem_iff_getElem.mp inSorted
+    have lt : i<coords.size := by simpa using hi
+    refine ⟨⟨i,row_count ▸ lt⟩,?_⟩
+    apply congrArg euclidean
+    simpa [xy,lt] using eq
+
+theorem chart_image : T.image toEuclidean=W := by
+  classical
+  simp [T,W,a,Finset.image_image,Function.comp_def]
+
+theorem size : W.card=60 := by
+  have inj : Function.Injective (fun i ↦ point (a i)) := fun i j eq ↦
+    (sorted_x coordinates).injective (congrArg (fun q : Point ↦ q 0) eq)
+  rw [←chart_image,Finset.card_image_of_injective _ toEuclidean.injective]
+  simp [T,Finset.card_image_of_injective _ inj]
+
+theorem gp : GeneralPosition W := chart_image ▸ gp_image (general_position coordinates)
+theorem upper : LowerBound.ConvexBound 7 W := chart_image ▸ bound_image (convex_bound (by decide) coordinates checked_heights) toEuclidean
+theorem attained : HasConvexNGon 7 W := by
+  have h : HasConvexNGon 7 T := convex_witness coordinates (S:=witness) (by native_decide) (by decide) (by native_decide)
+  exact chart_image ▸ h.linearEquiv toEuclidean
+theorem no_octagon : ¬HasConvexNGon 8 W := LowerBound.not_hasConvexNGon_of_convexBound upper (by decide)
+theorem rotated : ∀ p∈W,sixtyDegrees p∈W := closed (xy:=xy) (by native_decide)
+theorem origin_absent : (0:Point)∉W := avoids_origin (xy:=xy) (by native_decide)
+
+end CHECKEDNAME

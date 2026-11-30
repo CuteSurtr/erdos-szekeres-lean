@@ -1,0 +1,18 @@
+import SixfoldArchivedBrackets
+
+set_option maxRecDepth 100000
+namespace GROUPNAME
+open SixfoldBrackets SixfoldOrientationCuts CheckedQuadratic
+
+def certs := readCertificates (include_str "certificates.txt")
+def blocks := readBlocks (include_str "blocked.txt")
+theorem counts : certs.length=CERTCOUNT ∧ blocks.length=BLOCKCOUNT := by native_decide
+theorem valid : certs.all Certificate.check=true := by native_decide
+theorem bindings : blocks.all (Block.check certs)=true := by native_decide
+theorem geometric_clauses : ∀ c∈certs,∀ x σ,Represents x σ → Satisfies c.clause σ := archived valid
+theorem blocked_clauses : ∀ b∈blocks,∀ x σ,Represents x σ → Satisfies b.literals.toList σ :=
+  original_blocks valid bindings
+theorem excluded_models : ∀ b∈blocks,∀ x,¬Represents x b.assignment :=
+  no_blocked_models valid bindings
+CONTROLPROOFS
+end GROUPNAME

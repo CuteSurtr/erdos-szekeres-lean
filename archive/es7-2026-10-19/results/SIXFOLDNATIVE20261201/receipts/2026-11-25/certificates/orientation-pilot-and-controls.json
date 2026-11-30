@@ -1,0 +1,64 @@
+{
+  "completed": "2026-11-25T00:49:59+09:00",
+  "decision_controls": {
+    "SixfoldCutControls.enumeration": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler"
+    ],
+    "SixfoldCutControls.genuine_variable": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler"
+    ],
+    "SixfoldCutControls.either_sign_possible_in_test": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "SixfoldCutControls.invalid_inputs": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "SixfoldCutControls.elimination_controls": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "propext"
+    ]
+  },
+  "pilot_import": {
+    "SixCutsPilot.count": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "propext"
+    ],
+    "SixCutsPilot.checked": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "SixCutsPilot.exclusions": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "SixCutsPilot.clauses": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "pilot_witnesses": 3,
+  "orbit_variables": 5710,
+  "control_source_sha256": "e8e31b363a349c5560255898f904ca5cf31bd0b197ea5d7fd31d721267f7f5c0",
+  "pilot_records_sha256": "67aec5b8cbdc0e0736791d754edb5b68f4797e0f0178a65ccc6f47946164a35b"
+}

@@ -1,0 +1,52 @@
+{
+  "original_formula_sha256": {
+    "A": "542c8a3a2c4484a7d60b5fdb8efc0f3506d782031fc4b4625604b360211ad51e",
+    "B": "479e31a9e8d58d752c86b9abf02fb799c10615a7e61a88f132c49734674f37fc"
+  },
+  "positive_cases": 24,
+  "unconditional_original_B": true,
+  "A_gate": 7635,
+  "source_sha256": "497e775ce9fe912fe813ae18f7296f2b0562478f9a0394eb4a568a7bb4a4d600",
+  "cases": {
+    "SixfoldLeafAc00000": "33bd4ffc955f31b957ca239bd44b743115ff1d45027f6f6c1abd8f7088678f2c",
+    "SixfoldLeafAc00001": "392e1dd4475943c12577063d169296118d8a7d691d5d6f395188727c0092278a",
+    "SixfoldLeafAc01001": "9be6d497bc83d480d23f12f77fcd1478b0e2eff5fc372492d49e7414efc9ca0c",
+    "SixfoldLeafAc01011": "9450436b3c45ee847e32475386b4c683747e610adff8456a53e524499c4714bd",
+    "SixfoldLeafAc10000": "6e5edda8309f7fe48b91a823251025764795c3ddc76f6ca8d84c5536da0172d2",
+    "SixfoldLeafAc10100": "856517f88d3f79121383dcdc7ac5e3631aff75208e3fe38d5664419fb72d9f4a",
+    "SixfoldLeafAc11000": "efa6dbae4482e0a4fa04bd8f2397b3becc97baa0463610590a2751b368f10be7",
+    "SixfoldLeafAc11001": "b0be9265e61c8a5628d77d4d7214617b363bf873d625ae338c4ca82ad1b8d58f",
+    "SixfoldLeafAc11011": "a0b5ccd81a53e75a3b404739b92b6756ad37aa089a9be5e459ebad6bcb2c3384",
+    "SixfoldLeafAc11100": "9952484c1f89d35691f501f1a3243ec930b37b378695732375d0c68176d2a2f4",
+    "SixfoldLeafAc11110": "1a0c5dc899a4e8f295c4efaffff5c6c25e1c8869a8c1000a7ab7b606b27de857",
+    "SixfoldLeafAc11111": "e3178c49d077e041a842952f6d9f21fb1319f65b2745b71cf965e62efe8e16a9",
+    "SixfoldLeafBc00000": "9c3b57e59561ac2139613c3db5fd61c161a38fcb836073cbf065c9b633c3d6e8",
+    "SixfoldLeafBc00001": "dde4d98b0a020fee81dba5623324f18b853af7f31f06ba016f56b792cd39f694",
+    "SixfoldLeafBc01001": "86a4f21a61064fdea0747eafb7b1c940bddf3cb357735ec58fe012cd8ca5105c",
+    "SixfoldLeafBc01011": "a2b3c44b2f862a11aa10f791b6fafa75e4d3304694fa8e9f35c3e824c5039553",
+    "SixfoldLeafBc10000": "9456530d77f8ee9dd55d5f5972ffa3761808e0a48a26870b731eded976d8c9d0",
+    "SixfoldLeafBc10100": "65bf4dd8af09dbe905910bbff3f8122a9753e0ec9b916113b69ad89be4fe4895",
+    "SixfoldLeafBc11000": "ee34c529a9e5b3c2a83192f76cea48af08c5b3f2be28ee194028544309030699",
+    "SixfoldLeafBc11001": "34432747500cff910ac09868d973ff4942adbba4369bc63546a282db81b2f79d",
+    "SixfoldLeafBc11011": "1fe67ff24ea09fbbefde711b67cbf0432cd7f12a819291bea17a30041eba7a5e",
+    "SixfoldLeafBc11100": "e3f3ec9561d0f7c5b66a172976a71ee75fe76d3bd4dc72965f0a709737392c23",
+    "SixfoldLeafBc11110": "2bc9df1e6b8bf456b46a0abfb6b5576741a1dd4a9b3feb8cae4c72de1c3c86a8",
+    "SixfoldLeafBc11111": "f6e9c42889713466a727e5a2b491de38546f4007cff26fe8af2c67576869cfbe"
+  },
+  "independent_import": {
+    "HistoricalSixfoldFiniteConclusions.positive_A_unsat": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldFiniteConclusions.B_unsat": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+ "positive": {
+  "case": "A/c00100",
+  "theorem": "SixfoldLeafAc00100.unsat",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "equal_to_receipt": {
+   "selection_sha256": true,
+   "core_lrat_sha256": true,
+   "positions_sha256": true,
+   "page_sha256": true,
+   "module_source_sha256": true,
+   "leaf_source_sha256": true,
+   "selected_clauses": true
+  }
+ },
+ "negative": {
+  "no_derivation": {
+   "rejected_by_lean": true,
+   "returncode": 1
+  },
+  "first_step_removed": {
+   "rejected_by_lean": true,
+   "returncode": 1
+  },
+  "selection_without_the_base_clause": {
+   "rejected_by_lean": true,
+   "returncode": 1
+  },
+  "cube_unit_negated": {
+   "rejected_by_lean": true,
+   "returncode": 1
+  }
+ }
+}

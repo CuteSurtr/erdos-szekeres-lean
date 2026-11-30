@@ -1,0 +1,125 @@
+{
+  "completed": "2026-11-25T01:26:26+09:00",
+  "module": "SixfoldChordPilot",
+  "independent_import": true,
+  "input_sha256": "85f998f2555e6e9a6478bb5996de472e6e1b1b5f7c72750f2236c786d5311eec",
+  "earlier_input_sha256": "9659888b8c8a4e81dc95d925192cfe1ea1ae2424f8b9fca389bbc54595a1692a",
+  "source_sha256": "5b77fe8432d2180686dacce0b11bea55429ea3da6f895d6de2f447c32c677ebd",
+  "compiled_sha256": "1bcf7e96310b783035a4f230b727f66dd0db8e7715e7a43a2c61e56b3fbe08b6",
+  "axioms": {
+    "SixfoldChordPilot.counts": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "propext"
+    ],
+    "SixfoldChordPilot.valid": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "SixfoldChordPilot.covered": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "SixfoldChordPilot.original": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "SixfoldChordPilot.earlier": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "SixfoldChordPilot.rejects": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "checked": [
+    {
+      "original": "CHORD20261105/data/chord_m6t10_certs.jsonl#1",
+      "kind": "chord",
+      "sha256": "c371a31c012351b027513ab8436e24c6917f75b1195846b43a830db0181935ef",
+      "weighted_terms": 1
+    },
+    {
+      "original": "CHORD20261105/data/chord_m6t10_certs.jsonl#4",
+      "kind": "chord",
+      "sha256": "e05c2f44c687c6928d1818cab9d52e1fd4a72bfd789998f60dcc33df6ebb2bd3",
+      "weighted_terms": 2
+    },
+    {
+      "original": "CHORD20261105/data/chord_m6t10_certs.jsonl#5",
+      "kind": "chord",
+      "sha256": "ea88c15433d22126f31ad9add74d1091b1c3f933e614d5f9b865e2b30b78148b",
+      "weighted_terms": 2
+    },
+    {
+      "original": "CHORD20261105/data/chord_m6t10_certs.jsonl#620",
+      "kind": "chord",
+      "sha256": "61a4c5d1d37aff67078620127c16ac393053846d55e079f5c65437e843bc4373",
+      "weighted_terms": 2
+    },
+    {
+      "original": "CHORD20261105/localrules/local_certs.jsonl#4",
+      "kind": "chord",
+      "sha256": "ea9b82c0a42d1f06cab7eea5505f074b56bdeab3a82068e4a2201ac99c6d2251",
+      "weighted_terms": 3
+    },
+    {
+      "original": "facial_clusters/c00000/witness.json",
+      "kind": "facial",
+      "sha256": "57befe77e975bea90899d525c101cc5371f4f75b4f22050e0575adac90f0f65d",
+      "weighted_terms": 111
+    }
+  ],
+  "earlier_clauses": [
+    {
+      "row": 311,
+      "witness": "CHORD20261105/data/chord_m6t10_certs.jsonl#620",
+      "historical_line_sha256": "fca0f8494869de6abdfa5e389ac7d4a014f80d3070aaa44c79f46765dfccf543"
+    },
+    {
+      "row": 318,
+      "witness": "CHORD20261105/data/chord_m6t10_certs.jsonl#620",
+      "historical_line_sha256": "be4ab11f0afc4693188a5a57b4d09947bc1ad98a4b5cc5f9bd9ec8ee7226a227"
+    },
+    {
+      "row": 2416,
+      "witness": "CHORD20261105/data/chord_m6t10_certs.jsonl#620",
+      "historical_line_sha256": "6a1c6f8b16bd7191493f2642b5b45071a1c9530c319f9334b6323085e43311e7"
+    },
+    {
+      "row": 2429,
+      "witness": "CHORD20261105/data/chord_m6t10_certs.jsonl#620",
+      "historical_line_sha256": "30ac142f3eb175853d5d81001d3aafdc27fbeab689b158ef2ececaf69a6697c8"
+    },
+    {
+      "row": 2443,
+      "witness": "CHORD20261105/data/chord_m6t10_certs.jsonl#620",
+      "historical_line_sha256": "3965374a5f5aa72ffa2f47a9ca51aff3db9c8907482dfa16b37b3febf442ccc3"
+    },
+    {
+      "row": 3212,
+      "witness": "CHORD20261105/data/chord_m6t10_certs.jsonl#620",
+      "historical_line_sha256": "e870b150cd8b3819c7e289a37091a51147f64a2d81e274c269e61aba4ccd3d37"
+    },
+    {
+      "row": 3270,
+      "witness": "CHORD20261105/data/chord_m6t10_certs.jsonl#620",
+      "historical_line_sha256": "00e61abdd2cdf9f569d23fb4d367c816878559f64666f8adab7dd271f1c87e7d"
+    }
+  ]
+}

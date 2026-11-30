@@ -1,0 +1,53 @@
+{
+  "geometric_model_sha256": "eeeaf986367d0d50424278716fc9b0e9d499dc443b616cfb28c9efa0d7a697d1",
+  "original_B_sha256": "479e31a9e8d58d752c86b9abf02fb799c10615a7e61a88f132c49734674f37fc",
+  "clauses": 2387083,
+  "hexagons": 11,
+  "vertices_per_hexagon": 6,
+  "distinct_vertices": 66,
+  "octagon_vertices": 8,
+  "arbitrary_real_phases": true,
+  "radial_order_from_hull_containment": true,
+  "independently_imported": {
+    "HistoricalSixfoldAngles.unequal_ring_phases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldAngles.permute_hex_sectors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldAngles.normalized_family": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldAngles.radius_le_of_containment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldAngles.ConcentricHexagons.card_vertices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldAngles.nested_octagon_of_refutation": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldAngles.concentric_octagon_of_refutation": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_sha256": "5293fbb70b7bb1bc25bb43348059f21acfd734f76f0fce09d8720c09269baf91"
+}

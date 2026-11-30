@@ -1,0 +1,29 @@
+{
+  "original_formula_sha256": {
+    "A": "542c8a3a2c4484a7d60b5fdb8efc0f3506d782031fc4b4625604b360211ad51e",
+    "B": "479e31a9e8d58d752c86b9abf02fb799c10615a7e61a88f132c49734674f37fc"
+  },
+  "variables": 78059,
+  "clauses_per_formula": 2387083,
+  "positive_cases": 24,
+  "extra_unit_clauses": 0,
+  "inverse_model_evidence_sha256": "29f8cbaecb3b50ed0a0e64b4d6250d738ea9af8c072ed419eca2697cad52804f",
+  "finite_case_evidence_sha256": "6ed71c4347d77dda4015192b7100e2896921ae88908f54ebc1138f5baa388716",
+  "source_sha256": "27d37a9b0063cb0e9ff2bb8a2a59726bfb64c01d75b4f265274ba8a2436dd321",
+  "independent_import": {
+    "HistoricalSixfoldBothEncoders.A_unsat": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "HistoricalSixfoldBothEncoders.B_unsat": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

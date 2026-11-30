@@ -1,0 +1,757 @@
+{
+  "encoder_checks": [
+    {
+      "encoder": "A",
+      "base_sha256": "542c8a3a2c4484a7d60b5fdb8efc0f3506d782031fc4b4625604b360211ad51e",
+      "metadata_sha256": "f8bf1cd8b0b1e8ab61ed4ed26439254ef40fdbb0850902f004b5db97ef2f9791",
+      "original_variables": 78059,
+      "original_base_clauses": 2387083,
+      "ordering_variables": [
+        7635,
+        7636,
+        7637,
+        7644,
+        7645,
+        7652
+      ],
+      "transitivity_positions": [
+        0,
+        1,
+        2,
+        3,
+        16,
+        17,
+        72,
+        73
+      ],
+      "transitivity_clause_count": 8,
+      "cases": [
+        {
+          "cube": "c00000",
+          "cnf_sha256": "85485df72f2bf5fe925906c702fc9a38870cb59ef3d85b8b60651edc0ef9f9ed",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c00001",
+          "cnf_sha256": "ef59da1b52dd890d3a9f84bc46ac6168693ccad14faa35484ca5e8fe8c12a11e",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c00010",
+          "cnf_sha256": "ce082c44cabd23ad1f93a0a212784c0fb60a617682f48a1473c7d482466751a1",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c00011",
+          "cnf_sha256": "93f3523a4ba3671ea4b1d904c7600fff15ad75e27dfafa4963fef548ccd069d7",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c00100",
+          "cnf_sha256": "ecbf39353c74fa3afdd32dc49b5e404096d46188b5c4f0b7c0337b8e28b4af71",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c00101",
+          "cnf_sha256": "d32d25ae6c7972c75d9b939b2932fc6ca4669c8967af21fe53b53ed07f4e61bd",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c00110",
+          "cnf_sha256": "e23bb96fc412858c1e91169171635ade2f27f56180c78fec1e9e1d80963dc5df",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c00111",
+          "cnf_sha256": "26a5f8d79aa72f1e31e0553904988973b862899ce7c59a27acc67559d766ab88",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c01000",
+          "cnf_sha256": "5b5f146494f6a785aa5c79fad1a6994d24ae4b29d61a21dcd8700da031cd8e85",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c01001",
+          "cnf_sha256": "bea187502a62aec47967efcfe83d455579368a481e761b9b58f9ff117faadc8f",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c01010",
+          "cnf_sha256": "be9936884ce4dcffb0fd46d05f85ea12fd65f30aae6191623fa61bb5ed200143",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c01011",
+          "cnf_sha256": "ccb712e46447c745d1f89e4d3150d39e85ff7e183151453f858a69af3fad8712",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c01100",
+          "cnf_sha256": "5f24c5fde87f2bce866b36ae3b9c54ad977f50d329287047c4311cb868a8b0e7",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c01101",
+          "cnf_sha256": "1ff7d3d3232c8581a10c5996ab9cd5ffdb5577820875b4d6f9e169890def2f4a",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c01110",
+          "cnf_sha256": "1b0c50feb60a9f5e68b164ba356309425aa0fb4284a47fd79e91f5e245c81cf0",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c01111",
+          "cnf_sha256": "6511fcda9462c5ac655156efce6a8ccdf8a71983fa2e56d7f077743252604738",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c10000",
+          "cnf_sha256": "9379eb4b1675d304d2931152605c08c0024dc2bbecf15a07ff81c829b5bce05d",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c10001",
+          "cnf_sha256": "2cabade9fdb2a48158fd6214783bbda3392886494d60fc30a79024b792fef673",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c10010",
+          "cnf_sha256": "f3a61a8f1bd7446cea20b443024d89c3f7d63d06a132f44d423c9528e276b25e",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c10011",
+          "cnf_sha256": "87033166b2f4258113e67033eb5bc23f3772a56cca937030b178a3bc5b5454f9",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c10100",
+          "cnf_sha256": "af394b04505211da83f35fe3188c9133ceb225a9244cf9ee9d729f38cd220009",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c10101",
+          "cnf_sha256": "93f3cbb33d893044facefb2ff0bf69a048dc8d1399312fbe20532cba1126c2ad",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c10110",
+          "cnf_sha256": "34e3f7a2da3fcb9db34b7ee52c53a9a267934d533b5dad4987af2eab551e9505",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c10111",
+          "cnf_sha256": "21e74a2498cfeca9c050582dccf7cc09101af8f48e362b718531fdec5d95cb9f",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c11000",
+          "cnf_sha256": "153f913a744a22507e518f59e7c2a6ea5f48a4aa294ec41e1f39f6aa50e26995",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c11001",
+          "cnf_sha256": "6235587deb0ce99c9286d1178a4dd7f30b42ac27581a628b225f8981b1e09cd2",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c11010",
+          "cnf_sha256": "d2b833c1dc16a93fe2647fe1db212a08a31ed55ace26a2d206858d23bedc30f0",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c11011",
+          "cnf_sha256": "8789c9f29b954c8fadcdd637d29cb70d5cf7e0ffd33d6fdcdf1b3f5dd566461c",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c11100",
+          "cnf_sha256": "98f9e9720cc7799cb5fbb91e8193d94e81b5199ff8338b44abe73f759b71840a",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c11101",
+          "cnf_sha256": "4761ce2331c29abadda8bb4f2623f4bdc7e45e2f455ba4a8a0911c7c4731709f",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c11110",
+          "cnf_sha256": "53bb2a1934e7f22422407178ef913751009936de270204fe2ad76c2b55da88ca",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c11111",
+          "cnf_sha256": "e5854419334e19e52b54b18330a36f7623aa3807237ff7828255f65f46791826",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        }
+      ],
+      "locally_stored_cube_files_checked": 32,
+      "sign_patterns": 32,
+      "possible_orders": 12,
+      "impossible_patterns": 20,
+      "rejected_names": [
+        "c00010",
+        "c00011",
+        "c00100",
+        "c00101",
+        "c00110",
+        "c00111",
+        "c01000",
+        "c01010",
+        "c01100",
+        "c01101",
+        "c01110",
+        "c01111",
+        "c10001",
+        "c10010",
+        "c10011",
+        "c10101",
+        "c10110",
+        "c10111",
+        "c11010",
+        "c11101"
+      ],
+      "small_lrat_sha256": {
+        "c00010": "45d514de39014437021a2178dd73e23590c6453e2a6063af163172cbc2f61bf2",
+        "c00011": "45d514de39014437021a2178dd73e23590c6453e2a6063af163172cbc2f61bf2",
+        "c00100": "46af4f9063ae7f1bb45269e08992553c6d195edf993edd136347f32c1be3c76a",
+        "c00101": "46af4f9063ae7f1bb45269e08992553c6d195edf993edd136347f32c1be3c76a",
+        "c00110": "46af4f9063ae7f1bb45269e08992553c6d195edf993edd136347f32c1be3c76a",
+        "c00111": "46af4f9063ae7f1bb45269e08992553c6d195edf993edd136347f32c1be3c76a",
+        "c01000": "4a4366a3c565432ecf36f86f13b19bb76a632d221f6480f6da858eda6a0e8564",
+        "c01010": "4a4366a3c565432ecf36f86f13b19bb76a632d221f6480f6da858eda6a0e8564",
+        "c01100": "5a3994a7f7ed03f015f89a34c37b90814f454ae3d4053e2e4e4eac507b404a82",
+        "c01101": "5a3994a7f7ed03f015f89a34c37b90814f454ae3d4053e2e4e4eac507b404a82",
+        "c01110": "5a3994a7f7ed03f015f89a34c37b90814f454ae3d4053e2e4e4eac507b404a82",
+        "c01111": "5a3994a7f7ed03f015f89a34c37b90814f454ae3d4053e2e4e4eac507b404a82",
+        "c10001": "984423d80e6bf7f2d141144ee1ff303289c962b62e438d07a9241599f5ce97ed",
+        "c10010": "10473eb40641f0bdcb42550931928a8f40a6261cb89eebb1274e01421b159639",
+        "c10011": "10473eb40641f0bdcb42550931928a8f40a6261cb89eebb1274e01421b159639",
+        "c10101": "984423d80e6bf7f2d141144ee1ff303289c962b62e438d07a9241599f5ce97ed",
+        "c10110": "10473eb40641f0bdcb42550931928a8f40a6261cb89eebb1274e01421b159639",
+        "c10111": "10473eb40641f0bdcb42550931928a8f40a6261cb89eebb1274e01421b159639",
+        "c11010": "dc020fe78ab5b3fe484d40a679986e9419ef53a8aa327d99530d1ecb29181b46",
+        "c11101": "c6d9f17a4f534763f7f61f6c51068246eae526bfc6270374fac632ecb9f0da2c",
+        "cover": "df616187439e7b700dafb62d3a27eb5d5ceb707a43018d2489e83431956e6737",
+        "orders": "37429df522da9cd91109bc4534ebfde93d189dcea62e011beaaa351dfb506eb0"
+      },
+      "base_module": "ArchivedBase542c8a3a2c4484a7d60b",
+      "base_pages": 292,
+      "axioms": {
+        "HistoricalSixfoldPhaseA.counts": [
+          "Lean.ofReduceBool",
+          "Lean.trustCompiler",
+          "propext"
+        ],
+        "HistoricalSixfoldPhaseA.covers": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Lean.trustCompiler",
+          "Quot.sound",
+          "propext"
+        ],
+        "HistoricalSixfoldPhaseA.covers_by_phase_orders": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Lean.trustCompiler",
+          "Quot.sound",
+          "propext"
+        ],
+        "HistoricalSixfoldPhaseA.impossible_cases": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Lean.trustCompiler",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source_sha256": "ecb394f3f511d86f9dd2220806b8eaf50d6704eef35713cc481c0075f98d3fc3",
+      "independent_import": true
+    },
+    {
+      "encoder": "B",
+      "base_sha256": "479e31a9e8d58d752c86b9abf02fb799c10615a7e61a88f132c49734674f37fc",
+      "metadata_sha256": "f7f56d2108524d3c3d67dabfbeff6f6085fb426b55bf5aa51263d032a01fbce6",
+      "original_variables": 78059,
+      "original_base_clauses": 2387083,
+      "ordering_variables": [
+        1,
+        2,
+        3,
+        10,
+        11,
+        18
+      ],
+      "transitivity_positions": [
+        0,
+        1,
+        2,
+        3,
+        16,
+        17,
+        72,
+        73
+      ],
+      "transitivity_clause_count": 8,
+      "cases": [
+        {
+          "cube": "c00000",
+          "cnf_sha256": "206f2b4f3ebfbcceb2ba5dc5eb6ec68bef51059a8ca734fac9d837567d19f396",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c00001",
+          "cnf_sha256": "acc3782cc69d3c2b24838e540fae75b4e285b43f05b5e8055a188bb21bd8fdb1",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c00010",
+          "cnf_sha256": "311ffa9818df6da841912ab4c87ba78ca8329e5a1a181f61e5af603069a24fa2",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c00011",
+          "cnf_sha256": "28674d8c46e74e2610d312ee9c856b91966494e1cc8354b0079685206c66ef62",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c00100",
+          "cnf_sha256": "67bd71875b89875c5126410c3f5d91a5ef4275dc172fa9f05bd6f1eba72109b2",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c00101",
+          "cnf_sha256": "51c8a0c32f37f9cd7250e41e6d1249f4088182e5703408893eecda907e697235",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c00110",
+          "cnf_sha256": "43a6d20edfc3e19f0862db3f20428c0a44b1dd498dde7e76b82ae850cb6dfaed",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c00111",
+          "cnf_sha256": "75ab435a818ae4303ceb0fad59ff909726cd5acb1c8b876e57d18653c54c26bd",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c01000",
+          "cnf_sha256": "a77aaf7b48bcafd85ace845a220d851324878658e2710cd736e061dd0e44cf39",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c01001",
+          "cnf_sha256": "46373120a1d313e11f3ad31913927c0a7e912dd3335ee8ed2638e5ee2eea2355",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c01010",
+          "cnf_sha256": "aa729a98282b57a1fb82b423efce11882d37d5125539582394f38d18139d7fd7",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c01011",
+          "cnf_sha256": "b8fde94c53af4def4d3d9d5d09620fe27c8f28eb2b771aa71a08d82382ce4e02",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c01100",
+          "cnf_sha256": "c7ba9ad204698ba888904757c0637f9b97ce205e3156795dd1797726981f3904",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c01101",
+          "cnf_sha256": "bc78f9d6ed0a5b3371a728144bd756c95708e6eb7d2318f55a28c771917b8dcd",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c01110",
+          "cnf_sha256": "89be9ca61143cfe442f631036220dd082c38fadc1593780b63894e8a052a104d",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c01111",
+          "cnf_sha256": "4d3d4a0d48e7f873757975d31e0e0af11a63e503908827839b7be31e3c3636e0",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c10000",
+          "cnf_sha256": "6d3767dfe087325cabc489c9f0a29fcf301298b10341182b347bcc80ebb848c7",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c10001",
+          "cnf_sha256": "d13c1912dd9f25c9da291436c811d65cdffb9512ebb3d15833c9da4eb6b8065b",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c10010",
+          "cnf_sha256": "34e29e7daf7aba3763a91f5fbbcfae72570164e0b0b4e5ab9b2cd8e3f98abc1d",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c10011",
+          "cnf_sha256": "e9ff2db215625925293606d6f6b3e43ccdee143932dfde1a984f635cc289f318",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c10100",
+          "cnf_sha256": "e2afaf9cf47dc2c8341f65b62438cc7c0a69bad10cc045610ee6b7d357a6eb54",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c10101",
+          "cnf_sha256": "5bfddfed9e280468eb3d616d7844886235bc5321ae94d44b8de8019cd7f68ec3",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c10110",
+          "cnf_sha256": "552628c34c2fa91b80093dde8243e16b454424ebf91a9a8e72f1de2c32e8b28a",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c10111",
+          "cnf_sha256": "a5b4c38c2bff4faaa8c9da9aa78fa0ae02040553426632e063f860105b8a753c",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c11000",
+          "cnf_sha256": "560a5f794fcffa8f5fcee06022b9c1e726a9090e4984fec704125c1a08ae865b",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c11001",
+          "cnf_sha256": "903f8aee3f3f039a28e7b93c5fa96d5980e1962c7066eb466cf7116c08d1891b",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c11010",
+          "cnf_sha256": "e5839d1f48f18f5976a518e9e3d71f644b8c91ad59883f5d19fcbf913ea82415",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c11011",
+          "cnf_sha256": "32bdbdc2a615a6a8b110de612f5a3138c74559ba8f45b6d2aecc055322f4ad45",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c11100",
+          "cnf_sha256": "62f92eddb78941e5215eb907282a296e9c6dc903b9992ce6fcc89589c366156c",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c11101",
+          "cnf_sha256": "2d7d0cc63f3f4f21dd4851f077d6c0b77cc2cb91aae0771f0f885d6aae6ac7ec",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c11110",
+          "cnf_sha256": "20587c9fe9f9b7c41f43f1a1bd65ede4a4e010ee413c371b5696aacbd9cd43ca",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "c11111",
+          "cnf_sha256": "0fa206f7b75f8653e8da78dd3b750294d3ddafd8b86da53a489d8cc63fa02a8e",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n00000",
+          "cnf_sha256": "33894742a77ef9fc56af7411d05c089d179bc2f5eb091a758d9bf94ee34d19d0",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n00001",
+          "cnf_sha256": "d8e2f2bed186519968f46f187736616cc868640244610c716a6853114cea3563",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n00010",
+          "cnf_sha256": "db00f3c7c05073871258ceb8a36184b12372a978acc9ef56d5327c07f9cc1135",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n00011",
+          "cnf_sha256": "ad5d1d6b643b1aff7b0fe7025b1465c60001987c4640d6ad53ce78ee3ad8af4d",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n00100",
+          "cnf_sha256": "34841baf2d7756894b4e918997a9cd824fd3cfabd284c5ab5f31fb805498b636",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n00101",
+          "cnf_sha256": "2c7f818460251b6e207c33234efe2123eab5f1b6bfcd4d3d4a65a349ea41928d",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n00110",
+          "cnf_sha256": "d617d0ef60f19700e759ae4d5f03cd2042da7a80ece07c5c7be0c552089598a1",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n00111",
+          "cnf_sha256": "23548d04a6152ece565a3f28b649c84b01e40633932731193c7538bedba70ee9",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n01000",
+          "cnf_sha256": "f3eba89aa651412f9e762d18bc5c0b45828f713f112d92bca71fa77f60f15239",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n01001",
+          "cnf_sha256": "f67ba2ea1f89af0de9698e8bb30681b1bd259a80e9424c8ea9904192973d7964",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n01010",
+          "cnf_sha256": "fab22841ba74210c89c4e0dabe9ef1782b81b26b9ecc3449bcd520bcfc9a7ce0",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n01011",
+          "cnf_sha256": "b32a2358a0778cc9f350a9634f35279ab4152ae615fe78a7ab7ce27d2067a795",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n01100",
+          "cnf_sha256": "32da787eddc25d517f8ddc5d58a9113dc519aebab50ab25567569c1b96866a61",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n01101",
+          "cnf_sha256": "54d7b613f942b677b9f979ea10a85ecc0e4390e88f9e0b34b665f704bd483950",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n01110",
+          "cnf_sha256": "8dd7fa5bcd2c1b7434d95033354c95902c6504b820291158ac785cb747fd8e54",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n01111",
+          "cnf_sha256": "b5c41bb222a6c2c04a939c92ad771e93cec1657095aee755cfb6a5eeb1f5826c",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n10000",
+          "cnf_sha256": "b5cc9acd16839be4db5a9c52290d196233f5ec58e8f213350ec189aaaf3a307f",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n10001",
+          "cnf_sha256": "988ab6f6acbb73fa02dbf24a8728736cea60003f51cf8877c089021486b34bcd",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n10010",
+          "cnf_sha256": "8f114891c5415d421f586811247b1bcad9b836db5a344038662156c5386f0846",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n10011",
+          "cnf_sha256": "6079d715ac3be64361d10ede5f3395c1a2896e014df72ba92403ff7813cc4096",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n10100",
+          "cnf_sha256": "96161b8ea82e6b365e6789294d19cf81ed7ce359aaf4025310e6410b5ea64ea7",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n10101",
+          "cnf_sha256": "252ae83bacb44da4fc5df6cbff1df8b49921cee35069632b415a9e7b8f2705a4",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n10110",
+          "cnf_sha256": "57aea44cc45af4072abe25a72ffee829006adc309f9158e214f9e1a2aa1e8f15",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n10111",
+          "cnf_sha256": "4c6fd46eb14fdb214e07513f907929234dc4fc824f1cbb6913c47b876d56e1d5",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n11000",
+          "cnf_sha256": "a312feb889ee8ad7ecca1433b6085a2eef123de715e07b581ae2137726d59b8b",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n11001",
+          "cnf_sha256": "293e387c9c502483dc926d5133b2844824096fe34bb8ae9f0a640b6179b09ef5",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n11010",
+          "cnf_sha256": "59230b0155ad9463f4484c4d448663325a395e57805cf4def58b5616521d9262",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n11011",
+          "cnf_sha256": "1095c73e2a0d081ced9c981ab63bbb1ddb7678ee21b392f59e19f32687b76b50",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n11100",
+          "cnf_sha256": "8d2166fc4683834887ffa4fc217b4187328fff16fc38ac8f480c40062f5e610d",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n11101",
+          "cnf_sha256": "f41433151de9553cd656d82583b61f88c5622b2326d68a964d67405c1373cc94",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n11110",
+          "cnf_sha256": "58c24c0db68cd6848078c27084a19db9bfe0329faf9870c278e31c6932e44729",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        },
+        {
+          "cube": "n11111",
+          "cnf_sha256": "efdf4681b3cfe45c5e0999fdf74cbce426bf627c53e71720b6a30e993e697d2d",
+          "historical_cake_verdict": "s VERIFIED UNSAT"
+        }
+      ],
+      "locally_stored_cube_files_checked": 32,
+      "sign_patterns": 64,
+      "possible_orders": 24,
+      "impossible_patterns": 40,
+      "rejected_names": [
+        "c00010",
+        "c00011",
+        "c00100",
+        "c00101",
+        "c00110",
+        "c00111",
+        "c01000",
+        "c01010",
+        "c01100",
+        "c01101",
+        "c01110",
+        "c01111",
+        "c10001",
+        "c10010",
+        "c10011",
+        "c10101",
+        "c10110",
+        "c10111",
+        "c11010",
+        "c11101",
+        "n00010",
+        "n00101",
+        "n01000",
+        "n01001",
+        "n01010",
+        "n01100",
+        "n01101",
+        "n01110",
+        "n10000",
+        "n10001",
+        "n10010",
+        "n10011",
+        "n10101",
+        "n10111",
+        "n11000",
+        "n11001",
+        "n11010",
+        "n11011",
+        "n11100",
+        "n11101"
+      ],
+      "small_lrat_sha256": {
+        "c00010": "8abbabceffe3b7b15f534271c2e682967f6f10348167300635f6e609d28944cc",
+        "c00011": "8abbabceffe3b7b15f534271c2e682967f6f10348167300635f6e609d28944cc",
+        "c00100": "37c08fcc9d28b5f70e55349125da26cd0b846cb3e1e1356f26ce0215734e85fd",
+        "c00101": "37c08fcc9d28b5f70e55349125da26cd0b846cb3e1e1356f26ce0215734e85fd",
+        "c00110": "37c08fcc9d28b5f70e55349125da26cd0b846cb3e1e1356f26ce0215734e85fd",
+        "c00111": "37c08fcc9d28b5f70e55349125da26cd0b846cb3e1e1356f26ce0215734e85fd",
+        "c01000": "c4a41eed1527cd4406f775ce5d917136481534d81e5a0bf2800c7356b9c145c8",
+        "c01010": "c4a41eed1527cd4406f775ce5d917136481534d81e5a0bf2800c7356b9c145c8",
+        "c01100": "dd9892a70652736fba1d84ecf2f25b3cbb5893d1b662c6b9b68f446af05e5958",
+        "c01101": "dd9892a70652736fba1d84ecf2f25b3cbb5893d1b662c6b9b68f446af05e5958",
+        "c01110": "dd9892a70652736fba1d84ecf2f25b3cbb5893d1b662c6b9b68f446af05e5958",
+        "c01111": "dd9892a70652736fba1d84ecf2f25b3cbb5893d1b662c6b9b68f446af05e5958",
+        "c10001": "d1a18335c0cd78c94eadb9f39a32bd5bdafa9c1fc270c7f4eb85a43298a9b253",
+        "c10010": "58714f6043dee99fbd8addb8623c0011176f7436cfaa9e5f5066af6403528ad2",
+        "c10011": "58714f6043dee99fbd8addb8623c0011176f7436cfaa9e5f5066af6403528ad2",
+        "c10101": "d1a18335c0cd78c94eadb9f39a32bd5bdafa9c1fc270c7f4eb85a43298a9b253",
+        "c10110": "58714f6043dee99fbd8addb8623c0011176f7436cfaa9e5f5066af6403528ad2",
+        "c10111": "58714f6043dee99fbd8addb8623c0011176f7436cfaa9e5f5066af6403528ad2",
+        "c11010": "7b8344fe46e01219864de7dd5b280a8a97c0712022333ef6d2c2dd3023116127",
+        "c11101": "2f6624e2493cc64e58f26404d2edcc0b4b142513c68b49b20e4702e2f2a01021",
+        "n00010": "7b8344fe46e01219864de7dd5b280a8a97c0712022333ef6d2c2dd3023116127",
+        "n00101": "2f6624e2493cc64e58f26404d2edcc0b4b142513c68b49b20e4702e2f2a01021",
+        "n01000": "9bc448b2e615938b0aa518e3f6d9ee613578123aedf58d005b74713c717e4244",
+        "n01001": "9bc448b2e615938b0aa518e3f6d9ee613578123aedf58d005b74713c717e4244",
+        "n01010": "1e09203d1cc79e9bb8cd23558b9785bbfd6e86ff22f83d5114ee201727b93ade",
+        "n01100": "9bc448b2e615938b0aa518e3f6d9ee613578123aedf58d005b74713c717e4244",
+        "n01101": "9bc448b2e615938b0aa518e3f6d9ee613578123aedf58d005b74713c717e4244",
+        "n01110": "1e09203d1cc79e9bb8cd23558b9785bbfd6e86ff22f83d5114ee201727b93ade",
+        "n10000": "2286237d001e4517de80ec73de571b776e37543760a01e18b9b3ebe3013d91f3",
+        "n10001": "2286237d001e4517de80ec73de571b776e37543760a01e18b9b3ebe3013d91f3",
+        "n10010": "2286237d001e4517de80ec73de571b776e37543760a01e18b9b3ebe3013d91f3",
+        "n10011": "2286237d001e4517de80ec73de571b776e37543760a01e18b9b3ebe3013d91f3",
+        "n10101": "c469b2163657f3fd8e5fee5c63c2508d2c38a6e465bbb972dcac4e0536b6edb0",
+        "n10111": "c469b2163657f3fd8e5fee5c63c2508d2c38a6e465bbb972dcac4e0536b6edb0",
+        "n11000": "d06944b3deafa19ea4e5cc206e916a9772b8c1d3178cf6d9e7ac1c9105dfc27c",
+        "n11001": "d06944b3deafa19ea4e5cc206e916a9772b8c1d3178cf6d9e7ac1c9105dfc27c",
+        "n11010": "d06944b3deafa19ea4e5cc206e916a9772b8c1d3178cf6d9e7ac1c9105dfc27c",
+        "n11011": "d06944b3deafa19ea4e5cc206e916a9772b8c1d3178cf6d9e7ac1c9105dfc27c",
+        "n11100": "3f9db3d2627e0e9fb64eb42cb9265704d7b8636c86746884e253f7d46bc626e5",
+        "n11101": "3f9db3d2627e0e9fb64eb42cb9265704d7b8636c86746884e253f7d46bc626e5",
+        "cover": "3779158e7f00d657c78e9a6a38e792685eefaf9f4555c9a6c1656d3ed69743d1",
+        "orders": "5c8dbda93dafa30416abc4667d483c72ea672fa00b7d3c8b04a9be7ad9337227"
+      },
+      "base_module": "ArchivedBase479e31a9e8d58d752c86",
+      "base_pages": 292,
+      "axioms": {
+        "HistoricalSixfoldPhaseB.counts": [
+          "Lean.ofReduceBool",
+          "Lean.trustCompiler",
+          "propext"
+        ],
+        "HistoricalSixfoldPhaseB.covers": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Lean.trustCompiler",
+          "Quot.sound",
+          "propext"
+        ],
+        "HistoricalSixfoldPhaseB.covers_by_phase_orders": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Lean.trustCompiler",
+          "Quot.sound",
+          "propext"
+        ],
+        "HistoricalSixfoldPhaseB.impossible_cases": [
+          "Classical.choice",
+          "Lean.ofReduceBool",
+          "Lean.trustCompiler",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source_sha256": "77fc0a836fc4aea2311ee3d56b7fad084fa55b8039b52173a03c6118f01483a8",
+      "independent_import": true
+    }
+  ],
+  "original_results_sha256": {
+    "replay-2026-11-06/results.tsv": "b8d4f6e61db28b909f6c1756fa70eb91f0c504328ba947378b9ee3e492cd92fa",
+    "noty12-2026-11-06/results.tsv": "19c8065a55a0fef5fddd4e56a4da81fe6aee1bbcf97493d86950ad30100759db",
+    "noty12-2026-11-06/cubes.sha256": "51c9ba32d4020be0bb547049e3ca94263ba48a6a726333f47edeb11f8d8b8f1f"
+  },
+  "generic_sha256": {
+    "PagedFormula.lean": "7189954d064f529f66ed9392b32a3c3a00498bf79d4a751892c5a77a2443e6f6",
+    "CyclicProofSoundness.lean": "d40694223b0d4919602995805201093aa61d1a5eee04f72f33e0a915d45c9816",
+    "CyclicFrontierSoundness.lean": "74a6d73871ea113b63df016bc5b4a569918d3ac412c1b886bca53352bc8561db",
+    "HistoricalSixfoldCubes.lean": "d7dc5b42818c715c6346ac3a826eba1e642323cfc0fda2ffaff8ce4c06b072a1"
+  },
+  "lean_version": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+  "completed": "2026-11-25T02:36:46+09:00"
+}

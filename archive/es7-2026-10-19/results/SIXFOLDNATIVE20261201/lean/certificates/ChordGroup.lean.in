@@ -1,0 +1,16 @@
+import SixfoldChordCertificates
+
+set_option maxRecDepth 100000
+namespace GROUPNAME
+open SixfoldNormalForms SixfoldOrientationCuts CheckedQuadratic
+
+def certs := certList (include_str "certificates.txt")
+def inherited := inheritedList (include_str "rows.txt")
+theorem counts : certs.length=CERTNUMBER ∧ inherited.length=ROWNUMBER := by native_decide
+theorem valid : certs.all Certificate.valid=true := by native_decide
+theorem covered : inherited.all (Inherited.valid certs)=true := by native_decide
+theorem original : ∀ c∈certs,∀ x σ,Normal x → RepresentsNormal x σ → Satisfies c.clause σ := direct_clauses valid
+theorem earlier : ∀ r∈inherited,∀ x σ,Normal x → RepresentsNormal x σ → Satisfies r.literals σ :=
+  inherited_clauses valid covered
+CONTROL
+end GROUPNAME

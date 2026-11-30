@@ -1,0 +1,12 @@
+imported B_unsat and positive_A_unsat
+imported A_unsat and B_unsat for both encoders
+imported HistoricalSixfoldAngles.convex_octagon
+imported HistoricalSixfoldAngles.concentric_octagon
+imported HistoricalSixfoldAngles.regular_hexagons, HistoricalSixfoldAngles.sixfold_octagon, HistoricalSixfoldAngles.sixfold_maximum
+imported HistoricalSixfoldAngles.sixfold_set_upper_bound, HistoricalSixfoldAngles.sixty_one_forces_octagon, HistoricalSixfoldAngles.greatest_sixfold_size
+imported HistoricalSixfoldAngles.order_six_octagon, HistoricalSixfoldAngles.greatest_order_six_size
+final axioms: ['propext', 'Classical.choice', 'Lean.ofReduceBool', 'Lean.trustCompiler', 'Quot.sound'] equal to the record: {'HistoricalSixfoldFiniteConclusions.lean': True, 'HistoricalSixfoldBothEncoders.lean': True, 'ArchivedNormalizedOctagon.lean': True, 'ArchivedConcentricOctagon.lean': True, 'ArchivedSixfoldOctagon.lean': True, 'ArchivedSixfoldExtremal.lean': True, 'axioms': True}
+
+real	1m4.416s
+user	0m32.997s
+sys	0m25.631s

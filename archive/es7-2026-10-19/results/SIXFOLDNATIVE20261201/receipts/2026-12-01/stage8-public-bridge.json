@@ -1,0 +1,114 @@
+{
+ "lean": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+ "axioms": {
+  "EncB.Geo.sixfold66_of_no_model": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "EncB.Geo.sixfold66_of_unsat": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "EncB.Geo.sixfold66_of_cubes64": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "EncB.Geo.sixfold_es8": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "EncB.Geo.sixfold_es8_order6": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "EncB.encB_satisfiable_6811": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "EncB.encB_unsat_of_cubesUnsat64": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "ErdosSzekeres.LayerLemma.sixfold_octagon": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SixfoldPublicBridge.decodeLit_eq": [
+   "propext"
+  ],
+  "SixfoldPublicBridge.not_satisfiable_of_unsat": [
+   "propext",
+   "Quot.sound"
+  ],
+  "SixfoldPublicBridge.encB_unsat_of_equal": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SixfoldPublicBridge.sixfold60": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SixfoldPublicBridge.same_formula": [
+   "propext",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler"
+  ],
+  "SixfoldPublicBridge.encB_unsat": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "SixfoldPublicBridge.sixfold66": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "SixfoldPublicBridge.sixfold_es8": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "SixfoldPublicBridge.sixfold_es8_order6": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ],
+  "SixfoldPublicBridge.sixty_attained": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "SixfoldPublicBridge.greatest_sixfold_size": [
+   "propext",
+   "Classical.choice",
+   "Lean.ofReduceBool",
+   "Lean.trustCompiler",
+   "Quot.sound"
+  ]
+ },
+ "sources": {
+  "PublicEncoderBridge.lean": "03d2acf74781404c7b08265adb0e67cce727a655df5656ec579aba503972ea17",
+  "PublicEncoderFormula.lean": "3499788f113f31788cf16337ee96bb892abcdc4be90cf62cabb5456edc9a16b7",
+  "PublicSixfoldMaximum.lean": "6ba1748e68606e3bf291d0e489d50306551cd6f2263639154cc278b54bd74db7",
+  "PublicSixfoldTheorem.lean": "89153c7ef9195ccfe1429c7adf9fd8905aad4fca3ba69dd5cf70b5ff3457e4ec",
+  "PublicSixtyPoints.lean": "0fd64b86fdabf178dc596ad6d38fc345916224c016c928f66391d6f3a6340f8e"
+ }
+}

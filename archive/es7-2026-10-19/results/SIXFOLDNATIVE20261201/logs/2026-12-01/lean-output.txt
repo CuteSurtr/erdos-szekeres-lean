@@ -1,0 +1,150 @@
+== ErdosSzekeres.Omission.ActualRanks
+'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== ErdosSzekeres.Omission.BalancedStates
+'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ErdosSzekeres.Omission.Ferrers
+'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ErdosSzekeres.Omission.BalancedCatalog
+'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ErdosSzekeres.Vendor.DilworthTheorem
+'DilworthTheorem.dilworth_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DilworthTheorem.dilworth_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DilworthTheorem.mirsky_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DilworthTheorem.mirsky_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SixteenPointCertificate
+SixteenPointCertificate.lean:20:37: error: cannot compute parent directory of `SixteenPointCertificate.lean`
+SixteenPointCertificate.lean:23:24: error: cannot compute parent directory of `SixteenPointCertificate.lean`
+SixteenPointCertificate.lean:28:2: error: Tactic `native_decide` failed: Could not evaluate decidable instance. Error: cannot evaluate code because 'Erdos810.SixteenCertificate.clauses' uses 'sorry' and/or contains errors
+SixteenPointCertificate.lean:32:0: error: Erdos810.SixteenCertificate.core_unsat contains sorry
+== PagedFormula
+'ArchivedResearchCNF.unsat_of_checked_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ArchivedLRATPages
+'ArchivedLRATPages.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ArchivePageSelection
+'ArchivedResearchCNF.unsat_of_direct_pages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArchivedResearchCNF.unsat_of_selected_pages' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CyclicProofSoundness
+'Erdos810.CyclicArchive.all_exact_formulas_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CyclicFrontierSoundness
+'Erdos810.CyclicFrontier.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos810.CyclicFrontier.eliminate_closed' depends on axioms: [propext]
+== SixfoldEncoderReflection
+'SixfoldEncoderReflection.model_reflection' depends on axioms: [propext, Quot.sound]
+'SixfoldEncoderReflection.transfer_refutation' depends on axioms: [propext, Quot.sound]
+== HistoricalSixfoldCubes
+'HistoricalSixfoldCubes.selected_true' depends on axioms: [propext, Quot.sound]
+'HistoricalSixfoldCubes.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoricalSixfoldCubes.rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+== FiniteSixfoldAssembly
+'CompleteSixfoldSAT.counts' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'CompleteSixfoldSAT.b_cases' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'CompleteSixfoldSAT.forward_of_positive' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'CompleteSixfoldSAT.backward_of_positive' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+== PlanarBoundaryChains
+'ConvexBoundaryChains.split_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ES8Geo.KeyOrder
+'KeyOrder.cell_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KeyOrder.cell_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KeyOrder.cell_lt_iff_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KeyOrder.cell_lt_iff_rank_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KeyOrder.reduce_mod_two_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KeyOrder.antipode_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KeyOrder.antipode_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KeyOrder.reduced_lt_iff_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ES8Geo.Labelling
+'EncB.Geo.labelling_of_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ES8Geo.ModelBasic
+'EncB.Geo.labelling_P_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.labelling_P_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.labelling_P_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.labelling_orient_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.labelling_psiLt_irrefl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.labelling_psiLt_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.labelling_psiLt_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.labelling_psiLt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.labelling_chi_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.labelling_chi_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.labelling_chi_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.labelling_nest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.labelling_noChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ES8Geo.ArcBridge
+'EncB.Geo.labelling_ruleA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.labelling_ruleB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.Arc.objLt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.Arc.rdir_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.Arc.ccwIn_iff_inArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.Arc.ccwIn_objLt_iff_inArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.Arc.ccwIn_objLt_iff_inArc_odir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.Arc.arcFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ES8Geo.ModelOfLabelling
+'EncB.Geo.modelOfLabelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.modelOfLabelling_chi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.modelOfLabelling_psiLt' depends on axioms: [propext, Classical.choice, Quot.sound]
+== ES8Geo.Main
+'EncB.Geo.sixfold66_of_no_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.sixfold66_of_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.sixfold66_of_cubes64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.sixfold_es8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.sixfold_es8_of_texts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.sixfold_es8_order6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.sixfold_es8_order6_of_texts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EncB.Geo.rotAbout_neg_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+== LeanLB.Geometry
+./Geometry.lean:138:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+== SixfoldEncoderReflection
+'SixfoldEncoderReflection.model_reflection' depends on axioms: [propext, Quot.sound]
+'SixfoldEncoderReflection.transfer_refutation' depends on axioms: [propext, Quot.sound]
+== HistoricalSixfoldCubes
+'HistoricalSixfoldCubes.selected_true' depends on axioms: [propext, Quot.sound]
+'HistoricalSixfoldCubes.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoricalSixfoldCubes.rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+== FiniteSixfoldAssembly
+'CompleteSixfoldSAT.counts' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'CompleteSixfoldSAT.b_cases' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'CompleteSixfoldSAT.forward_of_positive' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'CompleteSixfoldSAT.backward_of_positive' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+== PlanarBoundaryChains
+'ConvexBoundaryChains.split_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SixfoldEncoderReflection
+'SixfoldEncoderReflection.model_reflection' depends on axioms: [propext, Quot.sound]
+'SixfoldEncoderReflection.transfer_refutation' depends on axioms: [propext, Quot.sound]
+== HistoricalSixfoldCubes
+'HistoricalSixfoldCubes.selected_true' depends on axioms: [propext, Quot.sound]
+'HistoricalSixfoldCubes.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoricalSixfoldCubes.rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+== FiniteSixfoldAssembly
+'CompleteSixfoldSAT.counts' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'CompleteSixfoldSAT.b_cases' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'CompleteSixfoldSAT.forward_of_positive' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'CompleteSixfoldSAT.backward_of_positive' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+== PlanarBoundaryChains
+'ConvexBoundaryChains.split_chains' depends on axioms: [propext, Classical.choice, Quot.sound]

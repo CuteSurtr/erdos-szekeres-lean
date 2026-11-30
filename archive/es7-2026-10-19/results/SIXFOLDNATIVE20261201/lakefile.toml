@@ -1,0 +1,10 @@
+# Only used to fetch the pinned Mathlib: `lake exe cache get` (then PACKAGES=.lake/packages). That step needs the network and
+# was not run for this package; the rebuild of 1 December 2026 used an existing folder with the same revisions
+# (receipts/2026-12-01/environment.json). The modules are compiled by the scripts, see README.md.
+name = "erdos_szekeres"
+version = "0.1.0"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.24.0"

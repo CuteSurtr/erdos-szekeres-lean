@@ -1,0 +1,16 @@
+{
+ "case": "B/c00000",
+ "why": "the recorded trace was no longer stored; only a binary DRAT form of its core was",
+ "command": "cadical -q --lrat --binary=false cube.cnf raw.lrat",
+ "cadical_version": "3.0.1",
+ "cadical_sha256": "e12ecc8ce8a489394a2b7411e3fa264f037e4ceb2e615bab534158e19d04ac01",
+ "cnf_sha256": "206f2b4f3ebfbcceb2ba5dc5eb6ec68bef51059a8ca734fac9d837567d19f396",
+ "exit_code": 20,
+ "real_seconds": 2350.98,
+ "user_seconds": 2144.6,
+ "max_rss_bytes": 1320042496,
+ "raw_trace_bytes": 3896481971,
+ "raw_trace_sha256": "a76391d0ca6bb0a9dc6322eb0d4f92d5fadce187e78951a0444a832e450bc421",
+ "equal_to_recorded_trace": true,
+ "note": "hash and size were computed by cores.py from the file this run wrote (data folder, core.json); the field `source` of that core.json was then set by hand to say that the trace came from this run"
+}

@@ -1,0 +1,21 @@
+import SixfoldArchiveCuts
+namespace CHECKEDMODULE
+open SixfoldOrientationCuts
+
+def data := groups (include_str "INPUTFILE")
+theorem count : data.length=CASECOUNT := by native_decide
+theorem checked : data.all verified=true := by native_decide
+theorem exclusions : ∀ rs∈data,∀ x,¬Patterns rs x := batch_geometric checked
+theorem clauses : ∀ rs∈data,∀ x σ,Represents x σ → ∃ r∈rs,σ r.variableId≠r.positive := batch_clauses checked
+
+def archiveRows := cuts (include_str "historical-cuts.txt")
+theorem archive_count : archiveRows.length=ARCHIVECOUNT := by native_decide
+theorem linked : archiveRows.all (cutMatches data)=true := by native_decide
+theorem original_clauses : ∀ v∈archiveRows,∀ x σ,Represents x σ → Satisfies v.literals σ :=
+  historical_clauses checked linked
+
+end CHECKEDMODULE
+
+assert_no_sorry CHECKEDMODULE.exclusions
+assert_no_sorry CHECKEDMODULE.clauses
+assert_no_sorry CHECKEDMODULE.original_clauses

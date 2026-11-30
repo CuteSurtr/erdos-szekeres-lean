@@ -1,0 +1,5 @@
+'HistoricalSixfoldBackward.archived_rule_count' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'HistoricalSixfoldBackward.archived_rules' depends on axioms: [propext,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]

@@ -1,0 +1,19 @@
+'HistoricalSixfoldAngles.orbit_hull_alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoricalSixfoldAngles.two_hexagon_hulls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoricalSixfoldAngles.sort_nested_hulls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoricalSixfoldAngles.hulls_comparable_of_no_octagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoricalSixfoldAngles.regular_hexagons_of_refutation' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'HistoricalSixfoldAngles.many_hexagons_of_refutation' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'HistoricalSixfoldAngles.sixty_vertices_of_no_octagon' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]

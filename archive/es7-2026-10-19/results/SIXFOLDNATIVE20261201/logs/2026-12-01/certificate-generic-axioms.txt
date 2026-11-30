@@ -1,0 +1,69 @@
+== CheckedQuadratic
+'CheckedQuadratic.scaled_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckedQuadratic.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SixfoldOrientationCuts
+'SixfoldOrientationCuts.eval_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldOrientationCuts.form_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldOrientationCuts.form_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldOrientationCuts.form_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldOrientationCuts.form_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldOrientationCuts.form_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldOrientationCuts.form_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldOrientationCuts.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SixfoldOrbitClauses
+'SixfoldOrientationCuts.oriented_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldOrientationCuts.no_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldOrientationCuts.clause_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldOrientationCuts.batch_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldOrientationCuts.batch_clauses' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SixfoldArchiveCuts
+'SixfoldOrientationCuts.weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldOrientationCuts.historical_clauses' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SixfoldCutControls
+'SixfoldCutControls.enumeration' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'SixfoldCutControls.genuine_variable' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'SixfoldCutControls.either_sign_possible_in_test' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'SixfoldCutControls.invalid_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'SixfoldCutControls.elimination_controls' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+== SixfoldNormalForms
+'SixfoldNormalForms.Normal.b_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldNormalForms.standard_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldNormalForms.euclidean_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldNormalForms.euclidean_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldNormalForms.Q.form_mat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldNormalForms.Rule.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SixfoldChordCertificates
+'SixfoldNormalForms.clause_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldNormalForms.direct_clauses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldNormalForms.inherited_clauses' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SixfoldBrackets
+'SixfoldBrackets.rotated_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldBrackets.turn_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldBrackets.cycle_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldBrackets.flip_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldBrackets.cycles_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldBrackets.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldBrackets.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SixfoldPluecker
+'SixfoldBrackets.Five.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldBrackets.Row.terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldBrackets.gp_clause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldBrackets.Comparison.increases' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SixfoldFinalPolynomial
+'SixfoldBrackets.coefficient_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldBrackets.balanced_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldBrackets.Comparison.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldBrackets.final_clause' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SixfoldArchivedBrackets
+'SixfoldBrackets.Certificate.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldBrackets.archived' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldBrackets.original_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixfoldBrackets.no_blocked_models' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,41 @@
+open Std.Sat ArchivedResearchCNF SixfoldEncoderReflection
+namespace HistoricalSixfoldInverseModels
+
+private def inverse : Array Lit :=
+  ((Erdos810.SixteenCertificate.readDimacs (include_str "variables.txt")).flatMap id).toArray
+private def facts : Array Nat := (((include_str "units.txt").splitOn "\n").filterMap String.toNat?).toArray
+private def evidence := INVERSE_CLAUSE_PAGES
+
+private theorem checked :
+    pagesChecked (original (database HistoricalSixfoldPhaseA.base)) facts inverse
+      HistoricalSixfoldPhaseB.base.toList evidence = true := by native_decide
+
+theorem model_of_A (a : Nat → Bool) (h : CNF.eval a (formula HistoricalSixfoldPhaseA.base) = true) :
+    CNF.eval (reflected inverse a) (formula HistoricalSixfoldPhaseB.base) = true :=
+  model_reflection checked a h
+
+private theorem transfer {source target : CNF Nat} {assignment : (Nat → Bool) → (Nat → Bool)}
+    (models : ∀ a, CNF.eval a source = true → CNF.eval (assignment a) target = true)
+    (refuted : CNF.Unsat target) : CNF.Unsat source := by
+  intro a
+  cases h : CNF.eval a source with
+  | false => rfl
+  | true =>
+    have impossible : true = false := (models a h).symm.trans (refuted (assignment a))
+    cases impossible
+
+theorem A_unsat_of_B (h : CNF.Unsat (formula HistoricalSixfoldPhaseB.base)) :
+    CNF.Unsat (formula HistoricalSixfoldPhaseA.base) := transfer model_of_A h
+
+theorem unsat_iff : CNF.Unsat (formula HistoricalSixfoldPhaseA.base) ↔
+    CNF.Unsat (formula HistoricalSixfoldPhaseB.base) := by
+  constructor
+  · exact transfer HistoricalSixfoldReflection.models
+  · exact A_unsat_of_B
+
+theorem invalid_reference_rejected :
+    validHint (original (database HistoricalSixfoldPhaseA.base)) facts
+      (((database HistoricalSixfoldPhaseB.base)[0]!)[0]!.map (mapped inverse)) (2387084, 0) = false := by
+  native_decide
+
+end HistoricalSixfoldInverseModels

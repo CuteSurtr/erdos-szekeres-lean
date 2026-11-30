@@ -1,0 +1,66 @@
+{
+ "lean": "Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+ "lean_executable_sha256": "9544be237d91099efe1db8cb97d0c359fa13aa94f565e9972bfb8b63abbcb437",
+ "toolchain": "leanprover/lean4:v4.24.0",
+ "packages": {
+  "LeanSearchClient": {
+   "head": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "manifest": "99657ad92e23804e279f77ea6dbdeebaa1317b98",
+   "equal": true
+  },
+  "Qq": {
+   "head": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "manifest": "dea6a3361fa36d5a13f87333dc506ada582e025c",
+   "equal": true
+  },
+  "aesop": {
+   "head": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "manifest": "725ac8cd67acd70a7beaf47c3725e23484c1ef50",
+   "equal": true
+  },
+  "batteries": {
+   "head": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "manifest": "8da40b72fece29b7d3fe3d768bac4c8910ce9bee",
+   "equal": true
+  },
+  "importGraph": {
+   "head": "d768126816be17600904726ca7976b185786e6b9",
+   "manifest": "d768126816be17600904726ca7976b185786e6b9",
+   "equal": true
+  },
+  "mathlib": {
+   "head": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+   "manifest": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+   "equal": true
+  },
+  "plausible": {
+   "head": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "manifest": "dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805",
+   "equal": true
+  },
+  "proofwidgets": {
+   "head": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "manifest": "556caed0eadb7901e068131d1be208dd907d07a2",
+   "equal": true
+  }
+ },
+ "mathlib_olean_sha256": "b02f88768c04d30c2e03dac019563572b11fab124c4b8747316b40d00fd096fc",
+ "cadical": {
+  "version": "3.0.1",
+  "sha256": "e12ecc8ce8a489394a2b7411e3fa264f037e4ceb2e615bab534158e19d04ac01"
+ },
+ "lrat_trim": {
+  "version": "0.2.1-dev",
+  "sha256": "fcb4fef7d7572ee3e1e9907efc3c471919845f0718637f59cc8d556534cb3b5a"
+ },
+ "cake_lpr": {
+  "sha256": "2fee767af4478ed817f8bdf6feea5866e5e59f1f67c2a4477e98ee961612881d"
+ },
+ "zstd": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+ "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+ "python": "3.14.10",
+ "system": "Darwin",
+ "machine": "arm64",
+ "cpu_count": 15,
+ "memory_bytes": 51539607552
+}

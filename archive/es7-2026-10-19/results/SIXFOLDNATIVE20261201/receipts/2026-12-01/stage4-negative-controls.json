@@ -1,0 +1,48 @@
+{
+ "case": "A/c10000",
+ "cake_lpr_sha256": "2fee767af4478ed817f8bdf6feea5866e5e59f1f67c2a4477e98ee961612881d",
+ "controls": {
+  "last_step_without_its_last_hint": {
+   "note": "step 1597331",
+   "accepted": false,
+   "output": "c Checking failed at line: 1648722. Reason: pivot must be non-zero",
+   "cnf_sha256": "31f589c01fe5396f32ec80d14e61f7aaef7f8caf7fba23979966556cd801e6ba",
+   "proof_sha256": "175428e9e67dc108d83f21fc0166eadf3b9cb5667b3eb64f1740b929d9ea4381"
+  },
+  "literal_negated": {
+   "note": "step 1113068",
+   "accepted": false,
+   "output": "c Checking failed at line: 878072. Reason: clause not empty or singleton after reduction",
+   "cnf_sha256": "31f589c01fe5396f32ec80d14e61f7aaef7f8caf7fba23979966556cd801e6ba",
+   "proof_sha256": "5df0a5c0546066e391463db8f0cc3e3675eb21ad3b28825bf2bcbb9f18e6bb02"
+  },
+  "used_step_removed": {
+   "note": "step 628815",
+   "accepted": false,
+   "output": "c Checking failed at line: 7857. Reason: clause index unavailable: 628815",
+   "cnf_sha256": "31f589c01fe5396f32ec80d14e61f7aaef7f8caf7fba23979966556cd801e6ba",
+   "proof_sha256": "5d26de33c03198742a7fa9bfd52ed072f36fd9af06efdd4db8378825a3cc0bb6"
+  },
+  "used_input_clause_replaced_by_a_tautology": {
+   "note": "input clause 8999",
+   "accepted": false,
+   "output": "c Checking failed at line: 1998. Reason: clause not empty or singleton after reduction",
+   "cnf_sha256": "a4a43c988c5d7e15bc0810069b8021bf52a82f7490ae5d77b3c0a1cc81173d21",
+   "proof_sha256": "150d54534cc2f2725fbd070d116d601df012f618e249b6c0d707c5a6df8b9af6"
+  },
+  "full_formula_last_step_without_its_last_hint": {
+   "note": "step 3355616",
+   "accepted": false,
+   "output": "c Checking failed at line: 1648722. Reason: pivot must be non-zero",
+   "cnf_sha256": "9379eb4b1675d304d2931152605c08c0024dc2bbecf15a07ff81c829b5bce05d",
+   "proof_sha256": "f916222d609c5e4c5ac0228b79e5de6775e5a2214bbdd8493bcececbe0f33b8f"
+  },
+  "full_formula_with_one_cube_unit_negated": {
+   "note": "unit 7635",
+   "accepted": false,
+   "output": "c Checking failed at line: 49682. Reason: clause index has no reduction sequence: 2397902",
+   "cnf_sha256": "2a75657da969c206e79bcb29b8e9fc75ab9345f5acd6778acd263233c5646d63",
+   "proof_sha256": "de902549d23c64bd30497686ad410ca02017b8b4b4ef7cad6ca4f9b6df8bd761"
+  }
+ }
+}

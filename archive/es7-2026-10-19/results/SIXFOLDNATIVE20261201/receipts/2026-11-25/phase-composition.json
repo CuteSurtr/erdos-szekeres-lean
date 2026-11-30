@@ -1,0 +1,37 @@
+{
+  "original_cnf_sha256": {
+    "A": "542c8a3a2c4484a7d60b5fdb8efc0f3506d782031fc4b4625604b360211ad51e",
+    "B": "479e31a9e8d58d752c86b9abf02fb799c10615a7e61a88f132c49734674f37fc"
+  },
+  "source_sha256": "9f74a080db913da6b813433fa9926f295cf605aa58a9e2673b36921629f6b9d9",
+  "positive_cases_per_encoder": 12,
+  "derived_negative_cases": 12,
+  "imported": {
+    "CompleteSixfoldSAT.counts": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "propext"
+    ],
+    "CompleteSixfoldSAT.b_cases": [
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompleteSixfoldSAT.forward_of_positive": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ],
+    "CompleteSixfoldSAT.backward_of_positive": [
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Lean.trustCompiler",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "positive_refutations_are_hypotheses": true
+}

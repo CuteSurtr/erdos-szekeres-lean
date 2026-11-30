@@ -1,0 +1,16 @@
+'HistoricalSixfoldPhaseA.counts' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'HistoricalSixfoldPhaseA.covers' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'HistoricalSixfoldPhaseA.covers_by_phase_orders' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'HistoricalSixfoldPhaseA.impossible_cases' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]

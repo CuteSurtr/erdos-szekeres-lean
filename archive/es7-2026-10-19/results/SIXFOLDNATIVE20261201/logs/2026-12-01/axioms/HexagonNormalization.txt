@@ -1,0 +1,15 @@
+'HistoricalSixfoldAngles.unequal_ring_phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoricalSixfoldAngles.permute_hex_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoricalSixfoldAngles.normalized_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoricalSixfoldAngles.radius_le_of_containment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoricalSixfoldAngles.ConcentricHexagons.card_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoricalSixfoldAngles.nested_octagon_of_refutation' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'HistoricalSixfoldAngles.concentric_octagon_of_refutation' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]

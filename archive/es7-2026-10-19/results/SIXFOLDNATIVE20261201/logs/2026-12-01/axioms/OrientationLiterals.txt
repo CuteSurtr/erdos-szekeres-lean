@@ -1,0 +1,28 @@
+'HistoricalSixfoldOrbits.layout_count' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'HistoricalSixfoldOrbits.valid_witness' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'HistoricalSixfoldOrbits.signed_turn' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'HistoricalSixfoldOrbits.literal_truth' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'HistoricalSixfoldOrbits.dimacs_range' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'HistoricalSixfoldOrbits.other_variables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoricalSixfoldOrbits.archived_literal_evaluates' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'HistoricalSixfoldOrbits.all_literals_in_general_position' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
