@@ -1,0 +1,391 @@
+structure PlanarVerdicts.DeletionVerdicts : Prop
+number of parameters: 0
+fields:
+  PlanarVerdicts.DeletionVerdicts.small7 : (SmallDeletion.numbered (SmallDeletion.constraints 7)).Unsat
+  PlanarVerdicts.DeletionVerdicts.small8 : (SmallDeletion.numbered (SmallDeletion.constraints 8)).Unsat
+  PlanarVerdicts.DeletionVerdicts.deletion9 : (DeletionSystems.formula 9).Unsat
+  PlanarVerdicts.DeletionVerdicts.deletion10 : (DeletionSystems.formula 10).Unsat
+  PlanarVerdicts.DeletionVerdicts.deletion11 : (DeletionSystems.formula 11).Unsat
+  PlanarVerdicts.DeletionVerdicts.deletion12 : (DeletionSystems.formula 12).Unsat
+  PlanarVerdicts.DeletionVerdicts.deletion13 : (DeletionSystems.formula 13).Unsat
+  PlanarVerdicts.DeletionVerdicts.deletion14 : (DeletionSystems.formula 14).Unsat
+  PlanarVerdicts.DeletionVerdicts.deletion15 : (DeletionSystems.formula 15).Unsat
+  PlanarVerdicts.DeletionVerdicts.deletion16 : (DeletionSystems.formula 16).Unsat
+constructor:
+  PlanarVerdicts.DeletionVerdicts.mk (small7 : (SmallDeletion.numbered (SmallDeletion.constraints 7)).Unsat)
+    (small8 : (SmallDeletion.numbered (SmallDeletion.constraints 8)).Unsat)
+    (deletion9 : (DeletionSystems.formula 9).Unsat) (deletion10 : (DeletionSystems.formula 10).Unsat)
+    (deletion11 : (DeletionSystems.formula 11).Unsat) (deletion12 : (DeletionSystems.formula 12).Unsat)
+    (deletion13 : (DeletionSystems.formula 13).Unsat) (deletion14 : (DeletionSystems.formula 14).Unsat)
+    (deletion15 : (DeletionSystems.formula 15).Unsat) (deletion16 : (DeletionSystems.formula 16).Unsat) :
+    PlanarVerdicts.DeletionVerdicts
+structure PlanarVerdicts.TripleVerdicts : Prop
+number of parameters: 0
+fields:
+  PlanarVerdicts.TripleVerdicts.triple11 : (TripleSystems.formula 11).Unsat
+  PlanarVerdicts.TripleVerdicts.triple12 : (TripleSystems.formula 12).Unsat
+  PlanarVerdicts.TripleVerdicts.triple13 : (TripleSystems.formula 13).Unsat
+  PlanarVerdicts.TripleVerdicts.triple14 : (TripleSystems.formula 14).Unsat
+  PlanarVerdicts.TripleVerdicts.triple15 : (TripleSystems.formula 15).Unsat
+  PlanarVerdicts.TripleVerdicts.triple16 : (TripleSystems.formula 16).Unsat
+  PlanarVerdicts.TripleVerdicts.triple17 : (TripleSystems.formula 17).Unsat
+  PlanarVerdicts.TripleVerdicts.triple18 : (TripleSystems.formula 18).Unsat
+constructor:
+  PlanarVerdicts.TripleVerdicts.mk (triple11 : (TripleSystems.formula 11).Unsat)
+    (triple12 : (TripleSystems.formula 12).Unsat) (triple13 : (TripleSystems.formula 13).Unsat)
+    (triple14 : (TripleSystems.formula 14).Unsat) (triple15 : (TripleSystems.formula 15).Unsat)
+    (triple16 : (TripleSystems.formula 16).Unsat) (triple17 : (TripleSystems.formula 17).Unsat)
+    (triple18 : (TripleSystems.formula 18).Unsat) : PlanarVerdicts.TripleVerdicts
+structure PlanarVerdicts.Verdicts : Prop
+number of parameters: 0
+fields:
+  PlanarVerdicts.Verdicts.deletion : PlanarVerdicts.DeletionVerdicts
+  PlanarVerdicts.Verdicts.triple : PlanarVerdicts.TripleVerdicts
+constructor:
+  PlanarVerdicts.Verdicts.mk (deletion : PlanarVerdicts.DeletionVerdicts) (triple : PlanarVerdicts.TripleVerdicts) :
+    PlanarVerdicts.Verdicts
+PlanarUnconditional.verdicts : PlanarVerdicts.Verdicts
+PlanarLocalDeletion.plane_local_deletion : PlanarVerdicts.DeletionVerdicts →
+  ∀ (W : Finset ErdosSzekeres.Point),
+    ErdosSzekeres.GeneralPosition W →
+      7 ≤ W.card →
+        ¬ErdosSzekeres.HasConvexNGon (W.card - 1) W → ∃ v ∈ W, ¬ErdosSzekeres.HasConvexNGon (W.card - 2) (W.erase v)
+PlanarLocalDeletion.six_point_core : PlanarVerdicts.DeletionVerdicts →
+  ∀ {W : Finset ErdosSzekeres.Point},
+    ErdosSzekeres.GeneralPosition W →
+      6 ≤ W.card → ¬ErdosSzekeres.HasConvexNGon (W.card - 1) W → ∃ C ⊆ W, C.card = 6 ∧ ¬ErdosSzekeres.HasConvexNGon 5 C
+PlanarLocalDeletion.six_neighbours : PlanarVerdicts.DeletionVerdicts →
+  ∀ {W : Finset ErdosSzekeres.Point},
+    ErdosSzekeres.GeneralPosition W →
+      7 ≤ W.card →
+        ¬ErdosSzekeres.HasConvexNGon (W.card - 2) W →
+          ∀ {v : ErdosSzekeres.Point},
+            v ∈ W →
+              ∃ C ⊆ W.erase v,
+                C.card = 6 ∧
+                  ∀ (T : Finset ErdosSzekeres.Point),
+                    TenPointReduction.omission ErdosSzekeres.ConvexPosition W T → v ∈ T → T.erase v ⊆ C
+PlanarOmissionBound.plane_eighteen : PlanarVerdicts.DeletionVerdicts →
+  ∀ {W : Finset ErdosSzekeres.Point},
+    ErdosSzekeres.GeneralPosition W →
+      7 ≤ W.card →
+        ¬ErdosSzekeres.HasConvexNGon (W.card - 2) W →
+          (∀ v ∈ W, ErdosSzekeres.HasConvexNGon (W.card - 3) (W.erase v)) → W.card ≤ 18
+PlanarTransversals.first_bound : PlanarVerdicts.DeletionVerdicts →
+  ∀ {W : Finset ErdosSzekeres.Point} {n : ℕ},
+    ErdosSzekeres.GeneralPosition W →
+      6 ≤ n →
+        n + 1 ≤ W.card →
+          ¬ErdosSzekeres.HasConvexNGon n W → ∃ D ⊆ W, D.card = W.card - n ∧ ¬ErdosSzekeres.HasConvexNGon (n - 1) (W \ D)
+SharpPlanarObstruction.minimal_bound : PlanarVerdicts.Verdicts → TwoDeletions.MinimalBound 10
+SharpPlanarObstruction.sharp : PlanarVerdicts.Verdicts → IsLeast {k | SharpPlanarCertificate.BoundsAll k} 10
+SharpPlanarObstruction.small_obstruction : PlanarVerdicts.Verdicts →
+  ∀ {W : Finset ErdosSzekeres.Point},
+    ErdosSzekeres.GeneralPosition W → ¬TwoDeletions.Repairable W → ∃ C ⊆ W, C.card ≤ 10 ∧ ¬TwoDeletions.Repairable C
+SharpPlanarObstruction.ten_point_test : PlanarVerdicts.Verdicts →
+  ∀ {W : Finset ErdosSzekeres.Point},
+    ErdosSzekeres.GeneralPosition W →
+      10 ≤ W.card → ((∀ S ⊆ W, S.card = 10 → ErdosSzekeres.HasConvexNGon 8 S) ↔ TwoDeletions.Repairable W)
+SharpPlanarObstruction.common_vertices : PlanarVerdicts.Verdicts →
+  ∀ {W : Finset ErdosSzekeres.Point} {n : ℕ},
+    ErdosSzekeres.GeneralPosition W →
+      9 ≤ n →
+        W.card = n + 2 →
+          ¬ErdosSzekeres.HasConvexNGon n W →
+            ∃ B ⊆ W, W.card - 10 ≤ B.card ∧ ∀ Q ⊆ W, Q.card = n - 1 → ErdosSzekeres.ConvexPosition Q → B ⊆ Q
+SharpPlanarObstruction.transversal : PlanarVerdicts.Verdicts →
+  ∀ {W : Finset ErdosSzekeres.Point} {n : ℕ},
+    ErdosSzekeres.GeneralPosition W →
+      9 ≤ n →
+        n + 2 ≤ W.card →
+          ¬ErdosSzekeres.HasConvexNGon n W →
+            ∃ D ⊆ W, D.card = W.card - n - 1 ∧ ¬ErdosSzekeres.HasConvexNGon (n - 1) (W \ D)
+SharpPlanarObstruction.cup_extension : PlanarVerdicts.Verdicts →
+  ∀ {W K : Finset ErdosSzekeres.Point} {n : ℕ},
+    ErdosSzekeres.GeneralPosition W →
+      9 ≤ n →
+        ¬ErdosSzekeres.HasConvexNGon n W →
+          K ⊆ W →
+            PlanarCupExtension.Cup K →
+              (W \ K).card ≤ n + 2 → ∃ D, K ⊆ D ∧ (D \ K).card ≤ 1 ∧ PlanarCupExtension.WeakDelta n W D
+PlanarSmallCups.weak_delta_through_twice : PlanarVerdicts.Verdicts →
+  ∀ {W : Finset ErdosSzekeres.Point} {n : ℕ},
+    9 ≤ n →
+      ErdosSzekeres.GeneralPosition W →
+        ErdosSzekeres.LowerBound.DistinctX W →
+          ErdosSzekeres.LowerBound.ChainBound (-1) 4 W →
+            ¬ErdosSzekeres.HasConvexNGon n W → W.card ≤ 2 * n → ∃ D, PlanarCupExtension.WeakDelta n W D
+PlanarUnconditional.plane_local_deletion : ∀ (W : Finset ErdosSzekeres.Point),
+  ErdosSzekeres.GeneralPosition W →
+    7 ≤ W.card →
+      ¬ErdosSzekeres.HasConvexNGon (W.card - 1) W → ∃ v ∈ W, ¬ErdosSzekeres.HasConvexNGon (W.card - 2) (W.erase v)
+@PlanarUnconditional.six_point_core : ∀ {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W →
+    6 ≤ W.card → ¬ErdosSzekeres.HasConvexNGon (W.card - 1) W → ∃ C ⊆ W, C.card = 6 ∧ ¬ErdosSzekeres.HasConvexNGon 5 C
+@PlanarUnconditional.six_neighbours : ∀ {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W →
+    7 ≤ W.card →
+      ¬ErdosSzekeres.HasConvexNGon (W.card - 2) W →
+        ∀ {v : ErdosSzekeres.Point},
+          v ∈ W →
+            ∃ C ⊆ W.erase v,
+              C.card = 6 ∧
+                ∀ (T : Finset ErdosSzekeres.Point),
+                  TenPointReduction.omission ErdosSzekeres.ConvexPosition W T → v ∈ T → T.erase v ⊆ C
+@PlanarUnconditional.plane_eighteen : ∀ {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W →
+    7 ≤ W.card →
+      ¬ErdosSzekeres.HasConvexNGon (W.card - 2) W →
+        (∀ v ∈ W, ErdosSzekeres.HasConvexNGon (W.card - 3) (W.erase v)) → W.card ≤ 18
+@PlanarUnconditional.first_bound : ∀ {W : Finset ErdosSzekeres.Point} {n : ℕ},
+  ErdosSzekeres.GeneralPosition W →
+    6 ≤ n →
+      n + 1 ≤ W.card →
+        ¬ErdosSzekeres.HasConvexNGon n W → ∃ D ⊆ W, D.card = W.card - n ∧ ¬ErdosSzekeres.HasConvexNGon (n - 1) (W \ D)
+PlanarUnconditional.minimal_bound : TwoDeletions.MinimalBound 10
+PlanarUnconditional.sharp : IsLeast {k | SharpPlanarCertificate.BoundsAll k} 10
+@PlanarUnconditional.small_obstruction : ∀ {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W → ¬TwoDeletions.Repairable W → ∃ C ⊆ W, C.card ≤ 10 ∧ ¬TwoDeletions.Repairable C
+@PlanarUnconditional.ten_point_test : ∀ {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W →
+    10 ≤ W.card → ((∀ S ⊆ W, S.card = 10 → ErdosSzekeres.HasConvexNGon 8 S) ↔ TwoDeletions.Repairable W)
+@PlanarUnconditional.common_vertices : ∀ {W : Finset ErdosSzekeres.Point} {n : ℕ},
+  ErdosSzekeres.GeneralPosition W →
+    9 ≤ n →
+      W.card = n + 2 →
+        ¬ErdosSzekeres.HasConvexNGon n W →
+          ∃ B ⊆ W, W.card - 10 ≤ B.card ∧ ∀ Q ⊆ W, Q.card = n - 1 → ErdosSzekeres.ConvexPosition Q → B ⊆ Q
+@PlanarUnconditional.transversal : ∀ {W : Finset ErdosSzekeres.Point} {n : ℕ},
+  ErdosSzekeres.GeneralPosition W →
+    9 ≤ n →
+      n + 2 ≤ W.card →
+        ¬ErdosSzekeres.HasConvexNGon n W →
+          ∃ D ⊆ W, D.card = W.card - n - 1 ∧ ¬ErdosSzekeres.HasConvexNGon (n - 1) (W \ D)
+@PlanarUnconditional.cup_extension : ∀ {W K : Finset ErdosSzekeres.Point} {n : ℕ},
+  ErdosSzekeres.GeneralPosition W →
+    9 ≤ n →
+      ¬ErdosSzekeres.HasConvexNGon n W →
+        K ⊆ W →
+          PlanarCupExtension.Cup K →
+            (W \ K).card ≤ n + 2 → ∃ D, K ⊆ D ∧ (D \ K).card ≤ 1 ∧ PlanarCupExtension.WeakDelta n W D
+@PlanarUnconditional.weak_delta_through_twice : ∀ {W : Finset ErdosSzekeres.Point} {n : ℕ},
+  9 ≤ n →
+    ErdosSzekeres.GeneralPosition W →
+      ErdosSzekeres.LowerBound.DistinctX W →
+        ErdosSzekeres.LowerBound.ChainBound (-1) 4 W →
+          ¬ErdosSzekeres.HasConvexNGon n W → W.card ≤ 2 * n → ∃ D, PlanarCupExtension.WeakDelta n W D
+PlanarTenWitness.minimal_witness : ErdosSzekeres.GeneralPosition PlanarTenWitness.W ∧
+  PlanarTenWitness.W.card = 10 ∧
+    ¬TwoDeletions.Repairable PlanarTenWitness.W ∧ ∀ S ⊂ PlanarTenWitness.W, TwoDeletions.Repairable S
+@PlanarSmallCups.small_cup_delta : ∀ {W : Finset ErdosSzekeres.Point} {n : ℕ},
+  6 ≤ n →
+    ErdosSzekeres.GeneralPosition W →
+      ErdosSzekeres.LowerBound.DistinctX W →
+        ErdosSzekeres.LowerBound.ChainBound (-1) 4 W →
+          ErdosSzekeres.LowerBound.ChainBound 1 (n - 3) W →
+            PlanarCupExtension.WeakDelta n W (PlanarSmallCups.safeEnds W)
+@ConvexBoundaryChains.split_chains : ∀ {H : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition H →
+    ErdosSzekeres.LowerBound.DistinctX H →
+      ErdosSzekeres.ConvexPosition H →
+        ∀ {h e : ErdosSzekeres.Point},
+          h ∈ H →
+            e ∈ H →
+              h ≠ e →
+                (∀ p ∈ H, h 0 ≤ p 0) →
+                  (∀ p ∈ H, p 0 ≤ e 0) →
+                    ErdosSzekeres.LowerBound.IsChain 1 (ConvexBoundaryChains.side H h e true) ∧
+                      ErdosSzekeres.LowerBound.IsChain (-1) (ConvexBoundaryChains.side H h e false) ∧
+                        H.card + 2 ≤
+                          (ConvexBoundaryChains.side H h e true).card + (ConvexBoundaryChains.side H h e false).card
+@OmissionSearch.Covering : {α : Type u_1} → [DecidableEq α] → Finset α → Finset α → (Finset α → Prop) → Prop
+structure OmissionSearch.Covering.{u_1} {α : Type u_1} [DecidableEq α] (W C : Finset α) (T : Finset α → Prop) : Prop
+number of parameters: 5
+fields:
+  OmissionSearch.Covering.core : C ⊆ W
+  OmissionSearch.Covering.six : C.card = 6
+  OmissionSearch.Covering.three : ∀ (t : Finset α), T t → t.card = 3
+  OmissionSearch.Covering.inside : ∀ (t : Finset α), T t → t ⊆ W
+  OmissionSearch.Covering.meets : ∀ (t : Finset α), T t → 2 ≤ (C ∩ t).card
+  OmissionSearch.Covering.cover : ∀ a ∈ W, ∃ t, T t ∧ a ∈ t
+  OmissionSearch.Covering.exchange : ∀ a ∈ W,
+      ∀ b ∈ W,
+        a ≠ b →
+          ∀ u ∈ W, u ≠ a → u ≠ b → ∃ q, q.card = 4 ∧ u ∈ q ∧ a ∉ q ∧ b ∉ q ∧ ∀ (t : Finset α), T t → ∃ z ∈ t, z ∈ q
+constructor:
+  OmissionSearch.Covering.mk.{u_1} {α : Type u_1} [DecidableEq α] {W C : Finset α} {T : Finset α → Prop} (core : C ⊆ W)
+    (six : C.card = 6) (three : ∀ (t : Finset α), T t → t.card = 3) (inside : ∀ (t : Finset α), T t → t ⊆ W)
+    (meets : ∀ (t : Finset α), T t → 2 ≤ (C ∩ t).card) (cover : ∀ a ∈ W, ∃ t, T t ∧ a ∈ t)
+    (exchange :
+      ∀ a ∈ W,
+        ∀ b ∈ W,
+          a ≠ b →
+            ∀ u ∈ W, u ≠ a → u ≠ b → ∃ q, q.card = 4 ∧ u ∈ q ∧ a ∉ q ∧ b ∉ q ∧ ∀ (t : Finset α), T t → ∃ z ∈ t, z ∈ q) :
+    OmissionSearch.Covering W C T
+@OmissionSearch.card_le_ten : ∀ {α : Type u_1} [inst : DecidableEq α] {W C : Finset α} {T : Finset α → Prop},
+  OmissionSearch.Covering W C T → W.card ≤ 10
+PlanarDirect.minimal_bound : TwoDeletions.MinimalBound 10
+@PairModelBound.no_pair_model : ∀ {n : ℕ}, 9 ≤ n → ∀ (M : DeletionSystems.PairModel n), False
+@DeletionSystems.formula_unsat : ∀ {n : ℕ}, 9 ≤ n → (DeletionSystems.formula n).Unsat
+@TripleSystems.formula_unsat : ∀ {n : ℕ}, 11 ≤ n → (TripleSystems.formula n).Unsat
+SmallDeletion.unsat7 : (SmallDeletion.numbered (SmallDeletion.constraints 7)).Unsat
+SmallDeletion.unsat8 : (SmallDeletion.numbered (SmallDeletion.constraints 8)).Unsat
+def OctagonAnchor.coords : Fin 17 → Fin 2 → ℤ :=
+![![0, 34], ![4, 0], ![20, 6], ![26, 9], ![38, 20], ![43, 27], ![44, 14], ![45, 33], ![48, 25], ![49, 30], ![50, 4],
+  ![52, 7], ![56, 11], ![57, 17], ![59, 23], ![77, 53], ![80, 73]]
+def OctagonAnchor.Turns : Bool → Finset ErdosSzekeres.Point → Prop :=
+fun up K =>
+  ∀ a ∈ K,
+    ∀ b ∈ K,
+      ∀ c ∈ K,
+        a 0 < b 0 → b 0 < c 0 → if up = true then 0 < ErdosSzekeres.orient a b c else ErdosSzekeres.orient a b c < 0
+def OctagonAnchor.HasChain : Bool → ℕ → Finset ErdosSzekeres.Point → Prop :=
+fun up k P => ∃ Q ⊆ P, Q.card = k ∧ OctagonAnchor.Turns up Q
+def OctagonAnchor.Weak : Finset ErdosSzekeres.Point → Prop :=
+fun D => D ⊆ OctagonAnchor.W ∧ ¬OctagonAnchor.HasChain false 4 D ∧ ¬ErdosSzekeres.HasConvexNGon 7 (OctagonAnchor.W \ D)
+def OctagonAnchor.allowed : Finset OctagonAnchor.I → Prop :=
+fun s => (∀ q ∈ OctagonAnchor.chains false 4, ¬q ⊆ s) ∧ ∀ q ∈ OctagonAnchor.gons 7, ¬q ⊆ Finset.univ \ s
+OctagonAnchor.general_position : ErdosSzekeres.GeneralPosition OctagonAnchor.W
+OctagonAnchor.avoids : ¬ErdosSzekeres.HasConvexNGon 8 OctagonAnchor.W ∧ ¬OctagonAnchor.HasChain false 5 OctagonAnchor.W
+@OctagonAnchor.right_ending_cup : ∀ {Q : Finset ErdosSzekeres.Point},
+  Q ⊆ OctagonAnchor.W →
+    Q.card = 7 →
+      OctagonAnchor.Turns true Q →
+        OctagonAnchor.point 16 ∈ Q → Q = Finset.image OctagonAnchor.point OctagonAnchor.anchor
+OctagonAnchor.anchor_cup : (Finset.image OctagonAnchor.point OctagonAnchor.anchor).card = 7 ∧
+  OctagonAnchor.Turns true (Finset.image OctagonAnchor.point OctagonAnchor.anchor)
+OctagonAnchor.right_ending_cap : ∃ Q ⊆ OctagonAnchor.W,
+  Q.card = 4 ∧ OctagonAnchor.Turns false Q ∧ OctagonAnchor.point 16 ∈ Q
+OctagonAnchor.weak_repair : OctagonAnchor.Weak
+  (Finset.image OctagonAnchor.point (OctagonAnchor.anchor ∪ OctagonAnchor.repair))
+@OctagonAnchor.no_single_repair : ∀ {D : Finset ErdosSzekeres.Point},
+  D ⊆ OctagonAnchor.W →
+    Finset.image OctagonAnchor.point OctagonAnchor.anchor ⊆ D →
+      (D \ Finset.image OctagonAnchor.point OctagonAnchor.anchor).card ≤ 1 → ¬OctagonAnchor.Weak D
+OctagonAnchor.heptagon_counts : (OctagonAnchor.gons 7).card = 55 ∧
+  {x ∈ OctagonAnchor.gons 7 | x ⊆ OctagonAnchor.exterior}.card = 10
+OctagonAnchor.extension_counts : (OctagonAnchor.hitters 2).card = 25 ∧
+  (OctagonAnchor.repairs 2).card = 17 ∧
+    (OctagonAnchor.repairs 3).card = 34 ∧
+      (OctagonAnchor.repairs 4).card = 16 ∧
+        (OctagonAnchor.repairs 5).card = 3 ∧
+          ∀ s ∈ OctagonAnchor.exterior.powerset, 6 ≤ s.card → ¬OctagonAnchor.allowed (OctagonAnchor.anchor ∪ s)
+OctagonAnchor.shape_counts : OctagonAnchor.gons 8 = ∅ ∧
+  OctagonAnchor.chains false 5 = ∅ ∧
+    (OctagonAnchor.gons 7).card = 55 ∧
+      {x ∈ OctagonAnchor.gons 7 | x ⊆ OctagonAnchor.exterior}.card = 10 ∧
+        {s ∈ OctagonAnchor.chains true 7 | 16 ∈ s} = {OctagonAnchor.anchor} ∧ ∃ q ∈ OctagonAnchor.chains false 4, 16 ∈ q
+OctagonAnchor.repair_counts : (OctagonAnchor.hitters 2).card = 25 ∧
+  (OctagonAnchor.repairs 2).card = 17 ∧
+    (OctagonAnchor.repairs 3).card = 34 ∧
+      (OctagonAnchor.repairs 4).card = 16 ∧
+        (OctagonAnchor.repairs 5).card = 3 ∧
+          (∀ s ∈ OctagonAnchor.exterior.powerset, s.card ≤ 1 → ¬OctagonAnchor.allowed (OctagonAnchor.anchor ∪ s)) ∧
+            (∀ s ∈ OctagonAnchor.exterior.powerset, 6 ≤ s.card → ¬OctagonAnchor.allowed (OctagonAnchor.anchor ∪ s)) ∧
+              OctagonAnchor.allowed (OctagonAnchor.anchor ∪ OctagonAnchor.repair)
+PlanarSharpness.covering_attained : ∃ W C T, OmissionSearch.Covering W C T ∧ W.card = 10
+PlanarSharpness.transversal_fails_for_eight : ∃ W,
+  ErdosSzekeres.GeneralPosition W ∧
+    W.card = 8 + 2 ∧
+      ¬ErdosSzekeres.HasConvexNGon 8 W ∧
+        ¬∃ D ⊆ W, D.card = W.card - 8 - 1 ∧ ¬ErdosSzekeres.HasConvexNGon (8 - 1) (W \ D)
+PlanarSharpness.cup_extension_fails_for_eight : ∃ W K,
+  ErdosSzekeres.GeneralPosition W ∧
+    ¬ErdosSzekeres.HasConvexNGon 8 W ∧
+      K ⊆ W ∧
+        PlanarCupExtension.Cup K ∧
+          (W \ K).card ≤ 8 + 2 ∧ ¬∃ D, K ⊆ D ∧ (D \ K).card ≤ 1 ∧ PlanarCupExtension.WeakDelta 8 W D
+@[reducible] def ErdosSzekeres.Point : Type :=
+Fin 2 → ℝ
+def ErdosSzekeres.GeneralPosition : Finset ErdosSzekeres.Point → Prop :=
+fun s => ∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s, a ≠ b → a ≠ c → b ≠ c → ¬Collinear ℝ {a, b, c}
+def ErdosSzekeres.ConvexPosition : Finset ErdosSzekeres.Point → Prop :=
+fun s => ConvexIndependent ℝ fun p => ↑p
+def ErdosSzekeres.HasConvexNGon : ℕ → Finset ErdosSzekeres.Point → Prop :=
+fun n s => ∃ t ⊆ s, t.card = n ∧ ErdosSzekeres.ConvexPosition t
+def TwoDeletions.Repairable : Finset ErdosSzekeres.Point → Prop :=
+fun W => ∃ Q ⊆ W, ErdosSzekeres.ConvexPosition Q ∧ (W \ Q).card ≤ 2
+def TwoDeletions.MinimalBound : ℕ → Prop :=
+fun n =>
+  ∀ (W : Finset ErdosSzekeres.Point),
+    ErdosSzekeres.GeneralPosition W →
+      ¬ErdosSzekeres.HasConvexNGon (W.card - 2) W →
+        (∀ v ∈ W, ErdosSzekeres.HasConvexNGon (W.card - 3) (W.erase v)) → W.card ≤ n
+def SharpPlanarCertificate.BoundsAll : ℕ → Prop :=
+fun k =>
+  ∀ (W : Finset ErdosSzekeres.Point),
+    ErdosSzekeres.GeneralPosition W → ¬TwoDeletions.Repairable W → ∃ C ⊆ W, C.card ≤ k ∧ ¬TwoDeletions.Repairable C
+def PlanarCupExtension.Cup : Finset ErdosSzekeres.Point → Prop :=
+fun K => ∀ a ∈ K, ∀ b ∈ K, ∀ c ∈ K, a 0 < b 0 → b 0 < c 0 → 0 < ErdosSzekeres.orient a b c
+def PlanarCupExtension.HasFourCap : Finset ErdosSzekeres.Point → Prop :=
+fun D =>
+  ∃ a ∈ D,
+    ∃ b ∈ D,
+      ∃ c ∈ D,
+        ∃ d ∈ D,
+          a 0 < b 0 ∧
+            b 0 < c 0 ∧
+              c 0 < d 0 ∧
+                ErdosSzekeres.orient a b c < 0 ∧
+                  ErdosSzekeres.orient a b d < 0 ∧ ErdosSzekeres.orient a c d < 0 ∧ ErdosSzekeres.orient b c d < 0
+def PlanarCupExtension.WeakDelta : ℕ → Finset ErdosSzekeres.Point → Finset ErdosSzekeres.Point → Prop :=
+fun n W D => D ⊆ W ∧ ¬PlanarCupExtension.HasFourCap D ∧ ¬ErdosSzekeres.HasConvexNGon (n - 1) (W \ D)
+def ErdosSzekeres.LowerBound.DistinctX : Finset ErdosSzekeres.Point → Prop :=
+fun s => Set.InjOn (fun p => p 0) ↑s
+def ErdosSzekeres.LowerBound.IsChain : ℝ → Finset ErdosSzekeres.Point → Prop :=
+fun σ t => ∀ a ∈ t, ∀ b ∈ t, ∀ c ∈ t, a 0 < b 0 → b 0 < c 0 → 0 < σ * ErdosSzekeres.orient a b c
+def ErdosSzekeres.LowerBound.ChainBound : ℝ → ℕ → Finset ErdosSzekeres.Point → Prop :=
+fun σ m s => ∀ t ⊆ s, ErdosSzekeres.LowerBound.IsChain σ t → t.card ≤ m
+def PlanarTenWitness.coords : Fin 10 → Fin 2 → ℤ :=
+![![38, 20], ![43, 27], ![44, 14], ![45, 33], ![49, 30], ![50, 4], ![52, 7], ![56, 11], ![57, 17], ![59, 23]]
+'PlanarLocalDeletion.plane_local_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLocalDeletion.six_point_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLocalDeletion.six_neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarOmissionBound.plane_eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarTransversals.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpPlanarObstruction.minimal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpPlanarObstruction.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpPlanarObstruction.small_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpPlanarObstruction.ten_point_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpPlanarObstruction.common_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpPlanarObstruction.transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharpPlanarObstruction.cup_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarSmallCups.weak_delta_through_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarTenWitness.minimal_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarSmallCups.small_cup_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexBoundaryChains.split_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OmissionSearch.card_le_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarDirect.minimal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairModelBound.no_pair_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DeletionSystems.formula_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleSystems.formula_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallDeletion.unsat7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallDeletion.unsat8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctagonAnchor.general_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctagonAnchor.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctagonAnchor.right_ending_cup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctagonAnchor.anchor_cup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctagonAnchor.right_ending_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctagonAnchor.weak_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctagonAnchor.no_single_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctagonAnchor.heptagon_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctagonAnchor.extension_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctagonAnchor.shape_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OctagonAnchor.repair_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarSharpness.covering_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarSharpness.transversal_fails_for_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarSharpness.cup_extension_fails_for_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarUnconditional.verdicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarUnconditional.plane_local_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarUnconditional.six_point_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarUnconditional.six_neighbours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarUnconditional.plane_eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarUnconditional.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarUnconditional.minimal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarUnconditional.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarUnconditional.small_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarUnconditional.ten_point_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarUnconditional.common_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarUnconditional.transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarUnconditional.cup_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarUnconditional.weak_delta_through_twice' depends on axioms: [propext, Classical.choice, Quot.sound]

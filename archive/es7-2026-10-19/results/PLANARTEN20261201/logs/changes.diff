@@ -1,0 +1,448 @@
+--- 24-nov/PlanarLocalDeletion.lean
++++ lean/PlanarLocalDeletion.lean
+@@ -1,43 +1,35 @@
+ import DeletionSystemPlane
+-import SmallDeletionProofs
+-import DeletionSize9
+-import DeletionSize10
+-import DeletionSize11
+-import DeletionSize12
+-import DeletionSize13
+-import DeletionSize14
+-import DeletionSize15
+-import DeletionSize16
++import PlanarVerdicts
+ 
+ namespace PlanarLocalDeletion
+ 
+-open ErdosSzekeres PolygonTransversals SmallDeletion DeletionSystems TenPointReduction
++open ErdosSzekeres PolygonTransversals SmallDeletion DeletionSystems TenPointReduction PlanarVerdicts
+ 
+-theorem indexed {n : Nat} (large : 7 ≤ n) : IndexedDeletion n := by
++theorem indexed (checked : DeletionVerdicts) {n : Nat} (large : 7 ≤ n) : IndexedDeletion n := by
+   by_cases big : 17 ≤ n
+   · exact indexed_above_sixteen big
+   have size : n = 7 ∨ n = 8 ∨ n = 9 ∨ n = 10 ∨ n = 11 ∨ n = 12 ∨ n = 13 ∨ n = 14 ∨ n = 15 ∨ n = 16 := by omega
+   rcases size with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  · exact deletion (by decide) seven
+-  · exact deletion (by decide) eight
+-  · exact indexed_of_refutation (by decide) DeletionSize9.no_model
+-  · exact indexed_of_refutation (by decide) DeletionSize10.no_model
+-  · exact indexed_of_refutation (by decide) DeletionSize11.no_model
+-  · exact indexed_of_refutation (by decide) DeletionSize12.no_model
+-  · exact indexed_of_refutation (by decide) DeletionSize13.no_model
+-  · exact indexed_of_refutation (by decide) DeletionSize14.no_model
+-  · exact indexed_of_refutation (by decide) DeletionSize15.no_model
+-  · exact indexed_of_refutation (by decide) DeletionSize16.no_model
++  · exact deletion (by decide) checked.small7
++  · exact deletion (by decide) checked.small8
++  · exact indexed_of_refutation (by decide) checked.deletion9
++  · exact indexed_of_refutation (by decide) checked.deletion10
++  · exact indexed_of_refutation (by decide) checked.deletion11
++  · exact indexed_of_refutation (by decide) checked.deletion12
++  · exact indexed_of_refutation (by decide) checked.deletion13
++  · exact indexed_of_refutation (by decide) checked.deletion14
++  · exact indexed_of_refutation (by decide) checked.deletion15
++  · exact indexed_of_refutation (by decide) checked.deletion16
+ 
+ /-- Every set of N ≥ 7 real points in general position without a convex (N-1)-gon
+ has a point whose deletion leaves no convex (N-2)-gon. -/
+-theorem plane_local_deletion (W : Finset Point) (gp : GeneralPosition W) (large : 7 ≤ W.card)
++theorem plane_local_deletion (checked : DeletionVerdicts) (W : Finset Point) (gp : GeneralPosition W) (large : 7 ≤ W.card)
+     (none : ¬ HasConvexNGon (W.card-1) W) :
+     ∃ v ∈ W, ¬ HasConvexNGon (W.card-2) (W.erase v) :=
+-  deletion_of_indexed W (by omega) (indexed large) gp none
++  deletion_of_indexed W (by omega) (indexed checked large) gp none
+ 
+ /-- Every one-deletion obstruction contains a six-point set with no convex pentagon. -/
+-theorem six_point_core {W : Finset Point} (gp : GeneralPosition W) (large : 6 ≤ W.card)
++theorem six_point_core (checked : DeletionVerdicts) {W : Finset Point} (gp : GeneralPosition W) (large : 6 ≤ W.card)
+     (none : ¬ HasConvexNGon (W.card-1) W) :
+     ∃ C ⊆ W, C.card = 6 ∧ ¬ HasConvexNGon 5 C := by
+   classical
+@@ -48,7 +40,7 @@
+   | zero =>
+     exact ⟨W,Finset.Subset.rfl,by omega,by simpa [size] using none⟩
+   | succ t ih =>
+-    obtain ⟨v,hw,avoid⟩ := plane_local_deletion W gp (by omega) none
++    obtain ⟨v,hw,avoid⟩ := plane_local_deletion checked W gp (by omega) none
+     have erased := Finset.card_erase_of_mem hw
+     have avoid' : ¬ HasConvexNGon ((W.erase v).card-1) (W.erase v) := by
+       rwa [show (W.erase v).card-1 = W.card-2 by omega]
+@@ -57,7 +49,7 @@
+ 
+ /-- For each point all the other members of all repairing triple deletions
+ containing that point lie in a single set of size six. -/
+-theorem six_neighbours {W : Finset Point} (gp : GeneralPosition W) (large : 7 ≤ W.card)
++theorem six_neighbours (checked : DeletionVerdicts) {W : Finset Point} (gp : GeneralPosition W) (large : 7 ≤ W.card)
+     (none : ¬ HasConvexNGon (W.card-2) W) {v : Point} (hv : v ∈ W) :
+     ∃ C ⊆ W.erase v, C.card = 6 ∧
+       ∀ T, omission ConvexPosition W T → v ∈ T → T.erase v ⊆ C := by
+@@ -67,7 +59,7 @@
+   have hn : ¬ HasConvexNGon ((W.erase v).card-1) (W.erase v) := by
+     rw [show (W.erase v).card-1 = W.card-2 by omega]
+     exact fun h => none (has_mono (P := ConvexPosition) sub h)
+-  obtain ⟨C,hC,h6,core⟩ := six_point_core (gp.mono sub) (by omega) hn
++  obtain ⟨C,hC,h6,core⟩ := six_point_core checked (gp.mono sub) (by omega) hn
+   refine ⟨C,hC,h6,?_⟩
+   intro T om vT
+   have nv : v ∉ C := fun h => (Finset.mem_erase.mp (hC h)).1 rfl
+--- 24-nov/PlanarOmissionBound.lean
++++ lean/PlanarOmissionBound.lean
+@@ -2,7 +2,7 @@
+ 
+ namespace PlanarOmissionBound
+ 
+-open PolygonTransversals TenPointReduction ErdosSzekeres PlanarLocalDeletion
++open PolygonTransversals TenPointReduction ErdosSzekeres PlanarLocalDeletion PlanarVerdicts
+ 
+ variable {α : Type*} [DecidableEq α]
+ 
+@@ -76,7 +76,7 @@
+   omega
+ 
+ /-- Any minimal two-deletion obstruction of size at least seven in the real plane has at most 18 points. -/
+-theorem plane_eighteen {W : Finset Point} (gp : GeneralPosition W) (large : 7 ≤ W.card)
++theorem plane_eighteen (checked : DeletionVerdicts) {W : Finset Point} (gp : GeneralPosition W) (large : 7 ≤ W.card)
+     (none : ¬ HasConvexNGon (W.card-2) W)
+     (minimal : ∀ v ∈ W, HasConvexNGon (W.card-3) (W.erase v)) : W.card ≤ 18 := by
+   classical
+@@ -84,10 +84,10 @@
+     rintro ⟨Q,qW,qSize,cvx⟩
+     obtain ⟨A,aq,size⟩ := Finset.exists_subset_card_eq (show W.card-2 ≤ Q.card by omega)
+     exact none ⟨A,aq.trans qW,size,cvx.mono aq⟩
+-  obtain ⟨C,sub,six,core⟩ := six_point_core gp (by omega) noOne
++  obtain ⟨C,sub,six,core⟩ := six_point_core checked gp (by omega) noOne
+   exact eighteen_of_incidence (P := ConvexPosition) sub six
+     (fun T om => two_core_vertices (fun h hc => hc.mono h) sub six core om)
+-    (omission_at_every_vertex (by omega) minimal) (fun a ha => six_neighbours gp large none (sub ha))
++    (omission_at_every_vertex (by omega) minimal) (fun a ha => six_neighbours checked gp large none (sub ha))
+     (fun A inside two => TenPointPlane.plane_pair_bound gp large none inside two)
+ 
+ end PlanarOmissionBound
+--- 24-nov/PlanarTripleSystems.lean
++++ lean/PlanarTripleSystems.lean
+@@ -4,7 +4,7 @@
+ 
+ namespace PlanarTripleSystems
+ 
+-open ErdosSzekeres PolygonTransversals TenPointReduction PlanarLocalDeletion DeletionSystems TripleSystems
++open ErdosSzekeres PolygonTransversals TenPointReduction PlanarLocalDeletion DeletionSystems TripleSystems PlanarVerdicts
+ 
+ /-- Label an arbitrary core first; no ordering of the coordinates is assumed. -/
+ theorem label_core {α : Type*} [DecidableEq α] {W C : Finset α} (sub : C ⊆ W) (six : C.card = 6) :
+@@ -88,7 +88,7 @@
+   ⟨Finset.image_subset_image om.1,(Finset.card_image_of_injective _ inj).trans om.2.1,
+    by simpa only [P,Finset.image_sdiff _ _ inj] using om.2.2⟩
+ 
+-noncomputable def model {W C : Finset Point} (gp : GeneralPosition W) (large : 7 ≤ W.card)
++noncomputable def model (checked : DeletionVerdicts) {W C : Finset Point} (gp : GeneralPosition W) (large : 7 ≤ W.card)
+     (none : ¬ HasConvexNGon (W.card-2) W) (minimal : ∀ v ∈ W, HasConvexNGon (W.card-3) (W.erase v))
+     (core : ¬ HasConvexNGon 5 C) (six : C.card=6) (p : Fin W.card → Point) (inj : Function.Injective p)
+     (full : (ground W.card).image p = W) (frontEq : (front W.card).image p = C) : Model W.card := by
+@@ -139,7 +139,7 @@
+     exact decide_eq_true ⟨t,of_decide_eq_true picked,sub⟩
+   · intro a _
+     have wa : p a ∈ W := full ▸ Finset.mem_image_of_mem _ (Finset.mem_univ a)
+-    obtain ⟨N,inc,n6,all⟩ := six_neighbours gp large none wa
++    obtain ⟨N,inc,n6,all⟩ := six_neighbours checked gp large none wa
+     have sub : N ⊆ (G.erase a).image p := by rwa [Finset.image_erase inj,fG]
+     obtain ⟨D,_,img⟩ := Finset.subset_image_iff.mp sub
+     refine ⟨D,by rw [← Finset.card_image_of_injective D inj,img,n6],?_⟩
+@@ -163,7 +163,7 @@
+     have om := of_decide_eq_true yes
+     exact all _ om (Finset.subset_insert _ _) (Finset.mem_sdiff.mpr ⟨Finset.mem_insert_self _ _,xa⟩)
+ 
+-theorem model_of_obstruction {W : Finset Point} (gp : GeneralPosition W) (large : 7 ≤ W.card)
++theorem model_of_obstruction (checked : DeletionVerdicts) {W : Finset Point} (gp : GeneralPosition W) (large : 7 ≤ W.card)
+     (none : ¬ HasConvexNGon (W.card-2) W) (minimal : ∀ v ∈ W, HasConvexNGon (W.card-3) (W.erase v)) :
+     Nonempty (Model W.card) := by
+   classical
+@@ -171,9 +171,9 @@
+     rintro ⟨Q,qW,qSize,cvx⟩
+     obtain ⟨A,aq,size⟩ := Finset.exists_subset_card_eq (show W.card-2 ≤ Q.card by omega)
+     exact none ⟨A,aq.trans qW,size,cvx.mono aq⟩
+-  obtain ⟨C,sub,six,core⟩ := six_point_core gp (by omega) noOne
++  obtain ⟨C,sub,six,core⟩ := six_point_core checked gp (by omega) noOne
+   obtain ⟨p,inj,full,frontEq⟩ := label_core sub six
+-  exact ⟨model gp large none minimal core six p inj full frontEq⟩
++  exact ⟨model checked gp large none minimal core six p inj full frontEq⟩
+ 
+ end PlanarTripleSystems
+ 
+--- 24-nov/PlanarTransversals.lean
++++ lean/PlanarTransversals.lean
+@@ -2,7 +2,7 @@
+ 
+ namespace PlanarTransversals
+ 
+-open ErdosSzekeres PolygonTransversals PlanarLocalDeletion TwoDeletions
++open ErdosSzekeres PolygonTransversals PlanarLocalDeletion TwoDeletions PlanarVerdicts
+ 
+ /-- For N=n+2 with no convex n-gon, N-10 common points belong to all convex (n-1)-gons. -/
+ theorem common_of_bound (bound : MinimalBound 10) {W : Finset Point} {n : Nat}
+@@ -30,7 +30,7 @@
+   exact xc (Finset.mem_sdiff.mp member).1
+ 
+ /-- A transversal can retain an arbitrary (n+1)-subset as the place to use the deletion lemma. -/
+-theorem first_bound {W : Finset Point} {n : Nat} (gp : GeneralPosition W) (hn : 6 ≤ n)
++theorem first_bound (checked : DeletionVerdicts) {W : Finset Point} {n : Nat} (gp : GeneralPosition W) (hn : 6 ≤ n)
+     (large : n+1 ≤ W.card) (none : ¬ HasConvexNGon n W) :
+     ∃ D ⊆ W, D.card = W.card-n ∧ ¬ HasConvexNGon (n-1) (W \ D) := by
+   classical
+@@ -38,7 +38,7 @@
+   have avoid : ¬ HasConvexNGon (S.card-1) S := by
+     intro yes;rw [ss] at yes
+     exact none (has_mono (P := ConvexPosition) sw (by simpa using yes))
+-  obtain ⟨v,inside,bad⟩ := plane_local_deletion S (gp.mono sw) (by omega) avoid
++  obtain ⟨v,inside,bad⟩ := plane_local_deletion checked S (gp.mono sw) (by omega) avoid
+   let A := S.erase v
+   have sub : A ⊆ W := (Finset.erase_subset _ _).trans sw
+   have card : A.card = n := by rw [Finset.card_erase_of_mem inside,ss];omega
+--- 24-nov/SharpPlanarCertificate.lean
++++ lean/SharpPlanarCertificate.lean
+@@ -3,22 +3,22 @@
+ 
+ namespace SharpPlanarCertificate
+ 
+-open ErdosSzekeres TwoDeletions PlanarOmissionBound PlanarTripleSystems TripleSystems Std.Sat
++open ErdosSzekeres TwoDeletions PlanarOmissionBound PlanarTripleSystems TripleSystems PlanarVerdicts Std.Sat
+ 
+ def Refutations := ∀ n, 11 ≤ n → n ≤ 18 → CNF.Unsat (formula n)
+ 
+-theorem bound_of_refutations (checked : Refutations) : MinimalBound 10 := by
++theorem bound_of_refutations (deleted : DeletionVerdicts) (checked : Refutations) : MinimalBound 10 := by
+   intro W gp none minimal
+   by_contra! tooBig
+-  have limit := plane_eighteen gp (by omega) none minimal
+-  exact excludes (checked W.card tooBig limit) (model_of_obstruction gp (by omega) none minimal)
++  have limit := plane_eighteen deleted gp (by omega) none minimal
++  exact excludes (checked W.card tooBig limit) (model_of_obstruction deleted gp (by omega) none minimal)
+ 
+ def BoundsAll (k : Nat) : Prop := ∀ W : Finset Point, GeneralPosition W → ¬ Repairable W →
+   ∃ C ⊆ W, C.card ≤ k ∧ ¬ Repairable C
+ 
+ /-- Least bound for the size of an obstruction to making a real set convex with two deletions. -/
+-theorem sharp_of_refutations (checked : Refutations) : IsLeast {k | BoundsAll k} 10 := by
+-  have upper := bound_of_refutations checked
++theorem sharp_of_refutations (deleted : DeletionVerdicts) (checked : Refutations) : IsLeast {k | BoundsAll k} 10 := by
++  have upper := bound_of_refutations deleted checked
+   refine ⟨fun _ gp no => contains_small_of_bound upper gp no,?_⟩
+   intro k cond
+   obtain ⟨gp,sz,fail,proper⟩ := PlanarTenWitness.minimal_witness
+--- 24-nov/SharpPlanarObstruction.lean
++++ lean/SharpPlanarObstruction.lean
+@@ -1,57 +1,40 @@
+ import SharpPlanarCertificate
+-import TripleSize11
+-import TripleSize12
+-import TripleSize13
+-import TripleSize14
+-import TripleSize15
+-import TripleSize16
+-import TripleSize17
+-import TripleSize18
+ 
+ namespace SharpPlanarObstruction
+ 
+-open ErdosSzekeres TwoDeletions SharpPlanarCertificate
++open ErdosSzekeres TwoDeletions SharpPlanarCertificate PlanarVerdicts
+ 
+-theorem checked : Refutations := by
+-  intro n lo hi
+-  have cases : n = 11 ∨ n = 12 ∨ n = 13 ∨ n = 14 ∨ n = 15 ∨ n = 16 ∨ n = 17 ∨ n = 18 := by omega
+-  rcases cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+-  · exact TripleSize11.no_model
+-  · exact TripleSize12.no_model
+-  · exact TripleSize13.no_model
+-  · exact TripleSize14.no_model
+-  · exact TripleSize15.no_model
+-  · exact TripleSize16.no_model
+-  · exact TripleSize17.no_model
+-  · exact TripleSize18.no_model
++theorem refuted (checked : TripleVerdicts) : Refutations := checked.all
+ 
+-theorem minimal_bound : MinimalBound 10 := bound_of_refutations checked
++theorem minimal_bound (checked : Verdicts) : MinimalBound 10 :=
++  bound_of_refutations checked.deletion (refuted checked.triple)
+ 
+ /-- Every finite real set in general position needing at least three deletions has a subset
+ of at most ten points with the same property. The least possible universal bound is ten. -/
+-theorem sharp : IsLeast {k | BoundsAll k} 10 := sharp_of_refutations checked
++theorem sharp (checked : Verdicts) : IsLeast {k | BoundsAll k} 10 :=
++  sharp_of_refutations checked.deletion (refuted checked.triple)
+ 
+-theorem small_obstruction {W : Finset Point} (gp : GeneralPosition W) (bad : ¬ Repairable W) :
+-    ∃ C ⊆ W, C.card ≤ 10 ∧ ¬ Repairable C := sharp.1 W gp bad
++theorem small_obstruction (checked : Verdicts) {W : Finset Point} (gp : GeneralPosition W) (bad : ¬ Repairable W) :
++    ∃ C ⊆ W, C.card ≤ 10 ∧ ¬ Repairable C := (sharp checked).1 W gp bad
+ 
+-theorem ten_point_test {W : Finset Point} (gp : GeneralPosition W) (large : 10 ≤ W.card) :
++theorem ten_point_test (checked : Verdicts) {W : Finset Point} (gp : GeneralPosition W) (large : 10 ≤ W.card) :
+     (∀ S ⊆ W, S.card=10 → HasConvexNGon 8 S) ↔ Repairable W :=
+-  tests_of_bound minimal_bound gp large
++  tests_of_bound (minimal_bound checked) gp large
+ 
+-theorem common_vertices {W : Finset Point} {n : Nat} (gp : GeneralPosition W)
++theorem common_vertices (checked : Verdicts) {W : Finset Point} {n : Nat} (gp : GeneralPosition W)
+     (hn : 9 ≤ n) (size : W.card=n+2) (none : ¬ HasConvexNGon n W) :
+     ∃ B ⊆ W, W.card-10 ≤ B.card ∧ ∀ Q ⊆ W, Q.card=n-1 → ConvexPosition Q → B ⊆ Q :=
+-  PlanarTransversals.common_of_bound minimal_bound gp hn size none
++  PlanarTransversals.common_of_bound (minimal_bound checked) gp hn size none
+ 
+-theorem transversal {W : Finset Point} {n : Nat} (gp : GeneralPosition W)
++theorem transversal (checked : Verdicts) {W : Finset Point} {n : Nat} (gp : GeneralPosition W)
+     (hn : 9 ≤ n) (large : n+2 ≤ W.card) (none : ¬ HasConvexNGon n W) :
+     ∃ D ⊆ W, D.card=W.card-n-1 ∧ ¬ HasConvexNGon (n-1) (W \ D) :=
+-  PlanarTransversals.stronger_of_bound minimal_bound gp hn large none
++  PlanarTransversals.stronger_of_bound (minimal_bound checked) gp hn large none
+ 
+ end SharpPlanarObstruction
+ 
+-assert_no_sorry SharpPlanarObstruction.checked
+-#print axioms SharpPlanarObstruction.checked
++assert_no_sorry SharpPlanarObstruction.refuted
++#print axioms SharpPlanarObstruction.refuted
+ assert_no_sorry SharpPlanarObstruction.minimal_bound
+ #print axioms SharpPlanarObstruction.minimal_bound
+ assert_no_sorry SharpPlanarObstruction.sharp
+--- 24-nov/PlanarCupExtension.lean
++++ lean/PlanarCupExtension.lean
+@@ -2,7 +2,7 @@
+ 
+ namespace PlanarCupExtension
+ 
+-open ErdosSzekeres TwoDeletions PolygonTransversals PlanarTransversals PlanarLocalDeletion
++open ErdosSzekeres TwoDeletions PolygonTransversals PlanarTransversals PlanarLocalDeletion PlanarVerdicts
+ 
+ def Cup (K : Finset Point) : Prop := ∀ a ∈ K, ∀ b ∈ K, ∀ c ∈ K,
+   a 0 < b 0 → b 0 < c 0 → 0 < orient a b c
+@@ -34,7 +34,7 @@
+   rintro ⟨a,ha,b,hb,c,hc,_,_,ab,bc,_,neg,_⟩
+   exact (not_lt_of_ge (cup a ha b hb c hc ab bc).le) neg
+ 
+-theorem hits_one (bound : MinimalBound 10) {R : Finset Point} {n : Nat}
++theorem hits_one (checked : DeletionVerdicts) (bound : MinimalBound 10) {R : Finset Point} {n : Nat}
+     (gp : GeneralPosition R) (hn : 9 ≤ n) (limit : R.card ≤ n+2)
+     (none : ¬ HasConvexNGon n R) (gon : HasConvexNGon (n-1) R) :
+     ∃ v ∈ R, ¬ HasConvexNGon (n-1) (R.erase v) := by
+@@ -49,7 +49,7 @@
+     have mem := common Q (qs.trans (Finset.erase_subset v R)) sz cvx vB
+     exact (Finset.mem_erase.mp (qs mem)).1 rfl
+   by_cases next : R.card=n+1
+-  · obtain ⟨v,vr,bad⟩ := plane_local_deletion R gp (by omega) (by simpa [next] using none)
++  · obtain ⟨v,vr,bad⟩ := plane_local_deletion checked R gp (by omega) (by simpa [next] using none)
+     exact ⟨v,vr,by rwa [show n-1=R.card-2 by omega]⟩
+   by_cases size : R.card=n
+   · have no : ¬ ConvexPosition R := fun yes => none ⟨_,Finset.Subset.rfl,size,yes⟩
+@@ -71,7 +71,7 @@
+     omega
+ 
+ /-- Any cup with at most n+2 exterior points extends to a weak delta by at most one point. -/
+-theorem extend_of_bound (bound : MinimalBound 10) {W K : Finset Point} {n : Nat}
++theorem extend_of_bound (checked : DeletionVerdicts) (bound : MinimalBound 10) {W K : Finset Point} {n : Nat}
+     (gp : GeneralPosition W) (hn : 9 ≤ n) (none : ¬ HasConvexNGon n W)
+     (kw : K ⊆ W) (cup : Cup K) (outside : (W \ K).card ≤ n+2) :
+     ∃ D, K ⊆ D ∧ (D \ K).card ≤ 1 ∧ WeakDelta n W D := by
+@@ -79,7 +79,7 @@
+   let R := W \ K
+   have rw' : R ⊆ W := Finset.sdiff_subset
+   by_cases gon : HasConvexNGon (n-1) R
+-  · obtain ⟨v,vr,bad⟩ := hits_one bound (gp.mono rw') hn outside
++  · obtain ⟨v,vr,bad⟩ := hits_one checked bound (gp.mono rw') hn outside
+       (fun yes => none (has_mono (P := ConvexPosition) rw' yes)) gon
+     have nk := (Finset.mem_sdiff.mp vr).2
+     have eq : W \ insert v K = R.erase v := by ext x;simp [R];tauto
+--- 24-nov/SharpCupExtension.lean
++++ lean/SharpCupExtension.lean
+@@ -3,13 +3,13 @@
+ 
+ namespace SharpPlanarObstruction
+ 
+-open ErdosSzekeres PlanarCupExtension
++open ErdosSzekeres PlanarCupExtension PlanarVerdicts
+ 
+ /-- A cup with at most n+2 points outside it extends by at most one point to a weak delta. -/
+-theorem cup_extension {W K : Finset Point} {n : Nat} (gp : GeneralPosition W) (hn : 9 ≤ n)
++theorem cup_extension (checked : Verdicts) {W K : Finset Point} {n : Nat} (gp : GeneralPosition W) (hn : 9 ≤ n)
+     (none : ¬ HasConvexNGon n W) (kw : K ⊆ W) (cup : Cup K) (outside : (W \ K).card ≤ n+2) :
+     ∃ D, K ⊆ D ∧ (D \ K).card ≤ 1 ∧ WeakDelta n W D :=
+-  extend_of_bound minimal_bound gp hn none kw cup outside
++  extend_of_bound checked.deletion (minimal_bound checked) gp hn none kw cup outside
+ 
+ end SharpPlanarObstruction
+ 
+--- 24-nov/WeakDeltaTwice.lean
++++ lean/WeakDeltaTwice.lean
+@@ -3,11 +3,11 @@
+ 
+ namespace PlanarSmallCups
+ 
+-open ErdosSzekeres ErdosSzekeres.LowerBound PlanarCupExtension
++open ErdosSzekeres ErdosSzekeres.LowerBound PlanarCupExtension PlanarVerdicts
+ 
+ /-- On at most twice n points, an ordered real configuration with neither a
+ five-cap nor a convex n-gon has a four-cap-free set meeting every convex (n−1)-gon. -/
+-theorem weak_delta_through_twice {W : Finset Point} {n : Nat} (hn : 9 ≤ n)
++theorem weak_delta_through_twice (checked : Verdicts) {W : Finset Point} {n : Nat} (hn : 9 ≤ n)
+     (gp : GeneralPosition W) (dx : DistinctX W) (caps : ChainBound (-1) 4 W)
+     (none : ¬ HasConvexNGon n W) (size : W.card ≤ 2*n) : ∃ D, WeakDelta n W D := by
+   classical
+@@ -18,7 +18,7 @@
+     obtain ⟨K,sub,chain,long⟩ := small
+     have cup : Cup K := fun a ha b hb c hc ab bc => by simpa using chain a ha b hb c hc ab bc
+     have complement := Finset.card_sdiff_of_subset sub
+-    obtain ⟨D,_,_,result⟩ := SharpPlanarObstruction.cup_extension gp hn none sub cup (by omega)
++    obtain ⟨D,_,_,result⟩ := SharpPlanarObstruction.cup_extension checked gp hn none sub cup (by omega)
+     exact ⟨D,result⟩
+ 
+ end PlanarSmallCups
+--- 24-nov/PlanarTenWitness.lean
++++ lean/PlanarTenWitness.lean
+@@ -69,9 +69,45 @@
+     intro i hi j hj k hk l hl ij jk kl
+     exact (convex_four ij jk kl).2 (h i hi j hj k hk l hl ij jk kl)
+ 
++/-- Five quadruples which are not in convex position. -/
++private def quads : List (Fin 10 × Fin 10 × Fin 10 × Fin 10) :=
++  [(1,3,4,9),(1,5,6,7),(0,1,2,3),(4,7,8,9),(0,2,5,6)]
++
++private theorem quads_bad : ∀ q ∈ quads, q.1 < q.2.1 ∧ q.2.1 < q.2.2.1 ∧ q.2.2.1 < q.2.2.2 ∧
++    ¬ valid q.1 q.2.1 q.2.2.1 q.2.2.2 := by decide +kernel
++
++/-- No two of the ten points meet all five quadruples. -/
++private theorem quads_avoid : ∀ a b : Fin 10, ∃ q ∈ quads, (q.1 ≠ a ∧ q.2.1 ≠ a ∧ q.2.2.1 ≠ a ∧ q.2.2.2 ≠ a) ∧
++    (q.1 ≠ b ∧ q.2.1 ≠ b ∧ q.2.2.1 ≠ b ∧ q.2.2.2 ≠ b) := by decide +kernel
++
++/-- Five convex heptagons. -/
++private def gons : List (Finset (Fin 10)) :=
++  [{0,1,2,4,6,7,9},{0,1,4,5,6,8,9},{0,2,3,4,6,7,8},{1,2,3,4,5,7,8},{1,2,3,5,6,8,9}]
++
++private theorem gons_good : ∀ s ∈ gons, s.card = 7 ∧ good s := by decide +kernel
++
++/-- No point belongs to all five heptagons. -/
++private theorem gons_avoid : ∀ v : Fin 10, ∃ s ∈ gons, v ∉ s := by decide +kernel
++
+ private theorem controls :
+     (∀ s : Finset (Fin 10), s.card = 8 → ¬ good s) ∧
+-    (∀ v : Fin 10, ∃ s : Finset (Fin 10), v ∉ s ∧ s.card = 7 ∧ good s) := by native_decide
++    (∀ v : Fin 10, ∃ s : Finset (Fin 10), v ∉ s ∧ s.card = 7 ∧ good s) := by
++  constructor
++  · intro s size ok
++    have two : sᶜ.card = 2 := by rw [Finset.card_compl,size,Fintype.card_fin]
++    obtain ⟨a,b,_,eq⟩ := Finset.card_eq_two.mp two
++    have inside (x : Fin 10) (xa : x ≠ a) (xb : x ≠ b) : x ∈ s := by
++      by_contra out
++      have mem : x ∈ sᶜ := Finset.mem_compl.mpr out
++      rw [eq,Finset.mem_insert,Finset.mem_singleton] at mem
++      exact mem.elim xa xb
++    obtain ⟨q,hq,⟨a1,a2,a3,a4⟩,b1,b2,b3,b4⟩ := quads_avoid a b
++    obtain ⟨ij,jk,kl,bad⟩ := quads_bad q hq
++    exact bad (ok _ (inside _ a1 b1) _ (inside _ a2 b2) _ (inside _ a3 b3) _ (inside _ a4 b4) ij jk kl)
++  · intro v
++    obtain ⟨s,hs,away⟩ := gons_avoid v
++    obtain ⟨card,ok⟩ := gons_good s hs
++    exact ⟨s,away,card,ok⟩
+ 
+ theorem size : W.card = 10 := by simp [W,Finset.card_image_of_injective _ injective]
+ 

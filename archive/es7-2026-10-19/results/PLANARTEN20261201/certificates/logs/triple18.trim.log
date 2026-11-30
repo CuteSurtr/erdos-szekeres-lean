@@ -1,0 +1,24 @@
+c LRAT-TRIM Version 0.2.1-dev trims LRAT proofs
+c Copyright (c) 2023-2025 A. Biere, F. Pollitt, Univ. Freiburg
+c reading CNF and LRAT files and writing LRAT file
+c backward checking trimmed clauses after trimming proof
+c reading CNF from 'cnf/triple18.cnf'
+c found 'p cnf 983041 440730' header
+c parsed CNF with 440730 added clauses
+c parsing original CNF took 0.03 seconds and needed 25520 MB memory
+c reading proof from 'tmp/triple18.raw.lrat'
+c parsed original proof with 890695 added and 844036 deleted clauses
+c parsing original proof took 1.77 seconds and needed 741168 MB memory
+c trimmed 440730 original clauses in CNF to 322029 clauses 73%
+c trimmed 890695 added clauses in original proof to 422068 clauses 47%
+c trimming proof took 0.12 seconds
+c backward checking proof took 0.89 seconds
+c writing proof to 'proofs/triple18.lrat'
+c trimmed 1037536445 bytes 989.5 MB to 459986080 bytes 438.7 MB 44%
+c writing proof took 0.95 seconds
+s VERIFIED
+c checked 422068 clauses 111923 per second
+c resolved 42445686 clauses 100.57 per checked clause
+c assigned 66530174 literals 157.63 per checked clause
+c maximum memory usage of 756544 MB
+c total time of 3.77 seconds
