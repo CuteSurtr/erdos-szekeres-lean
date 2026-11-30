@@ -1,0 +1,15 @@
+import ErdosSzekeres.HalfTurn.Realization
+import ErdosSzekeres.HalfTurn.GeometricClauses
+
+open ErdosSzekeres.HalfTurn
+
+assert_no_sorry exists_hull_normal_form
+assert_no_sorry NormalAt.bijective
+assert_no_sorry Encoding.realizes_orientations
+assert_no_sorry Encoding.exists_geometric_tail
+assert_no_sorry Dimacs.covered_of_unsat
+
+#print axioms exists_hull_normal_form
+#print axioms Encoding.realizes_orientations
+#print axioms Encoding.exists_geometric_tail
+#print axioms Dimacs.covered_of_unsat

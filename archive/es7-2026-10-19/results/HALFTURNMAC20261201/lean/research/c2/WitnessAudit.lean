@@ -1,0 +1,5 @@
+import ErdosSzekeres.HalfTurn.Witness32
+import Mathlib.Util.AssertNoSorry
+
+assert_no_sorry ErdosSzekeres.HalfTurn.Witness32.exists_symmetric_32_without_heptagon
+#print axioms ErdosSzekeres.HalfTurn.Witness32.exists_symmetric_32_without_heptagon
