@@ -1,0 +1,7 @@
+command: cake_lpr --CML_HEAP_SIZE=1000 --CML_STACK_SIZE=200 E2-EXT30-core.cnf E2-EXT30-core.lrat
+sha256 f4b8f75f6206903bae3eb1c190631ee14db89f2de80072b63ff03fa0dba41d41  E2-EXT30-core.cnf
+sha256 fde849de3b5ff1065c5464a6d1867adc75c4e5355e228fd22a1bbf1f9925066c  E2-EXT30-core.lrat
+stdout:
+s VERIFIED UNSAT
+stderr:
+exit code 0

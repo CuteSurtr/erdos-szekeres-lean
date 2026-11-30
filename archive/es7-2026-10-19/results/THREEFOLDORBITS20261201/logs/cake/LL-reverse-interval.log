@@ -1,0 +1,7 @@
+command: cake_lpr --CML_HEAP_SIZE=1000 --CML_STACK_SIZE=200 LL-reverse-interval.cnf LL-reverse-interval.lrat
+sha256 5870489bf241f372a51aa07a26c881981f5bd0d909fb6484a561e8a6c3748477  LL-reverse-interval.cnf
+sha256 e6608dd008230c6b57f0565cf1941d8b2c14f49ad6eeef53578b1a11e5ec0b72  LL-reverse-interval.lrat
+stdout:
+s VERIFIED UNSAT
+stderr:
+exit code 0

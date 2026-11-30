@@ -1,0 +1,7 @@
+command: cake_lpr --CML_HEAP_SIZE=1000 --CML_STACK_SIZE=200 E2-LM-three-phase2.cnf E2-LM-three-phase2.lrat
+sha256 badadb910b619b4e2497a7ad6d723177a78adf9b1b1128a018b64ce6cf4d2266  E2-LM-three-phase2.cnf
+sha256 99469e54ca86a0da608a111e88c8bb5e9391c08d66d7f199494d5f27352835c6  E2-LM-three-phase2.lrat
+stdout:
+s VERIFIED UNSAT
+stderr:
+exit code 0

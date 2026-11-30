@@ -1,0 +1,7 @@
+command: cake_lpr --CML_HEAP_SIZE=1000 --CML_STACK_SIZE=200 AUX-cap-one.cnf AUX-cap-one.lrat
+sha256 97871e52446f23fd5f4c511a5f2ebc8387e44f4d6d70dea0286b5bbac8d7aa5f  AUX-cap-one.cnf
+sha256 7eb7ab03baa9500e119e82cd53af836f10d2110d0aa3539febdee290f13d72d3  AUX-cap-one.lrat
+stdout:
+s VERIFIED UNSAT
+stderr:
+exit code 0

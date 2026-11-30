@@ -1,0 +1,7 @@
+command: cake_lpr --CML_HEAP_SIZE=1000 --CML_STACK_SIZE=200 E2-LM-four-cycle.cnf E2-LM-four-cycle.lrat
+sha256 51eca55c07320fc1c9c053e796414a4b3224fc1e25ff2ae89aa38965dccb7715  E2-LM-four-cycle.cnf
+sha256 f57547e2fd18110aa2208d32305d10d71147ae2889a74ceedb5ee58ec1a6d5b9  E2-LM-four-cycle.lrat
+stdout:
+s VERIFIED UNSAT
+stderr:
+exit code 0

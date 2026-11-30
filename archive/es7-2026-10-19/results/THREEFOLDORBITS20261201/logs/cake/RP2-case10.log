@@ -1,0 +1,7 @@
+command: cake_lpr --CML_HEAP_SIZE=1000 --CML_STACK_SIZE=200 RP2-case10.cnf RP2-case10.lrat
+sha256 d6faf30783d1c990c674a3bee4e1b285bfda9a316e98796cb6b9d7b796aca7dd  RP2-case10.cnf
+sha256 03a27186a3d39de98f4aabf974a239dca94400de56e7b566a83a78db121c797b  RP2-case10.lrat
+stdout:
+s VERIFIED UNSAT
+stderr:
+exit code 0

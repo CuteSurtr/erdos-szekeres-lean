@@ -1,0 +1,7 @@
+command: cake_lpr --CML_HEAP_SIZE=1000 --CML_STACK_SIZE=200 AUX-orientation.cnf AUX-orientation.lrat
+sha256 505fca0b20e5be7ccac089b7267a988bec1e6bf0acda472faa74550ff1e44d3f  AUX-orientation.cnf
+sha256 8d9640fa8dee82f6417de8c7cf5328d744e5df1377793caec3636899e35ece15  AUX-orientation.lrat
+stdout:
+s VERIFIED UNSAT
+stderr:
+exit code 0

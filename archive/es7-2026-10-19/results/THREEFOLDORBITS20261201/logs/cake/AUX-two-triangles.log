@@ -1,0 +1,7 @@
+command: cake_lpr --CML_HEAP_SIZE=1000 --CML_STACK_SIZE=200 AUX-two-triangles.cnf AUX-two-triangles.lrat
+sha256 22fd790948c8890b615eddf3c146fb9b2de344cd2e18b6d26891fb8e304634f1  AUX-two-triangles.cnf
+sha256 4e9b75023d910d07eb0239f7111627cd64e0008bcf4d31915b286e0711e5af2c  AUX-two-triangles.lrat
+stdout:
+s VERIFIED UNSAT
+stderr:
+exit code 0

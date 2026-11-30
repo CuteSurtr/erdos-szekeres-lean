@@ -1,0 +1,7 @@
+command: cake_lpr --CML_HEAP_SIZE=1000 --CML_STACK_SIZE=200 CC2-chain.cnf CC2-chain.lrat
+sha256 b484419b29f26fc7d848e49a7e3729060fd03f8f9132aae1f253894de4170fee  CC2-chain.cnf
+sha256 04c93a3dcefc35549afb93d60152933e1008fc21fabe91963bd18c98f67ca392  CC2-chain.lrat
+stdout:
+s VERIFIED UNSAT
+stderr:
+exit code 0

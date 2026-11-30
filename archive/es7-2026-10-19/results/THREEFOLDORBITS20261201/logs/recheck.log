@@ -1,0 +1,523 @@
+== 1 hashes
+all files match SHA256SUMS
+== 2 specifications
+157 specifications
+specifications reproduced
+== 3 programs
+== 4 certificates
+W8-cap5 OK clause check ok
+W8-cap43 OK clause check ok
+W12-11-0 OK clause check ok
+W12-10-1 OK clause check ok
+W12-9-2 OK clause check ok
+W12-8-3 OK clause check ok
+W12-7-4 OK clause check ok
+W12-6-5 OK clause check ok
+EXT27-core2 OK clause check ok
+EXT30-core OK clause check ok
+EXT31-core OK clause check ok
+PW7-cap4 OK clause check ok
+PW7-33 OK clause check ok
+PW7-42 OK clause check ok
+NEST-chain10 OK clause check ok
+NEST-inc6abs OK clause check ok
+NEST-common6 OK clause check ok
+CC2-chain OK clause check ok
+CC2-antichain OK clause check ok
+EXT8-case01_n62_p21 OK clause check ok
+EXT8-case02_n62_p22 OK clause check ok
+EXT8-case03_n62_p31 OK clause check ok
+EXT8-case07_n53_p11 OK clause check ok
+EXT8-case08_n53_p12 OK clause check ok
+EXT8-case09_n53_p13 OK clause check ok
+EXT8-case10_n53_p21 OK clause check ok
+EXT8-case11_n53_p22 OK clause check ok
+EXT8-case12_n53_p23 OK clause check ok
+EXT8-case13_n53_p31 OK clause check ok
+EXT8-case16_n53_p41 OK clause check ok
+EXT8-case18_n44_p11 OK clause check ok
+EXT8-case19_n44_p21 OK clause check ok
+EXT8-case21_n44_p31 OK clause check ok
+EXT8-case22_n44_p32 OK clause check ok
+EXT8-case24_n44_p41 OK clause check ok
+CAP71-case01_n71_p31 OK clause check ok
+RP2-case00 OK 
+RP2-case01 OK 
+RP2-case02 OK 
+RP2-case03 OK 
+RP2-case04 OK 
+RP2-case05 OK 
+RP2-case06 OK 
+RP2-case07 OK 
+RP2-case08 OK 
+RP2-case09 OK 
+RP2-case10 OK 
+RP2-case11 OK 
+LL-chain3 OK clause check ok
+W8-cap2left OK clause check ok
+W8-cap2right OK clause check ok
+W8-cap3outward OK clause check ok
+LL-bowtie OK clause check ok
+LL-bowtie-same OK clause check ok
+LL-standard3 OK clause check ok
+LL-reverse-interval OK clause check ok
+AUX-cap-one OK 
+AUX-cap-some OK 
+AUX-designated5 OK 
+AUX-designated6 OK 
+AUX-designated7 OK 
+AUX-designated8 OK 
+AUX-dichotomy OK 
+AUX-orientation OK 
+AUX-two-triangles OK 
+E2-W8-direct9 OK rebuilt formula ok, core is a subset
+E2-EXT27-core2 OK rebuilt formula ok, core is a subset
+E2-EXT30-core OK rebuilt formula ok, core is a subset
+E2-EXT31-core OK rebuilt formula ok, core is a subset
+E2-PW7-direct8 OK rebuilt formula ok, core is a subset
+E2-NEST-chain10-free OK rebuilt formula ok, core is a subset
+E2-NEST-inc6-free OK rebuilt formula ok, core is a subset
+E2-NEST-inc6-nophase OK rebuilt formula ok, core is a subset
+E2-NEST-common6-free OK rebuilt formula ok, core is a subset
+E2-CC2-chain OK rebuilt formula ok, core is a subset
+E2-CC2-antichain OK rebuilt formula ok, core is a subset
+E2-LL-chain3 OK rebuilt formula ok, core is a subset
+E2-LL-bowtie OK rebuilt formula ok, core is a subset
+E2-LL-bowtie-same OK rebuilt formula ok, core is a subset
+E2-LL-standard3 OK rebuilt formula ok, core is a subset
+E2-LL-reverse-interval OK rebuilt formula ok, core is a subset
+E2-LM-opposite-phase1 OK rebuilt formula ok, core is a subset
+E2-LM-opposite-phase2 OK rebuilt formula ok, core is a subset
+E2-LM-three-phase2 OK rebuilt formula ok, core is a subset
+E2-LM-same-phase2 OK rebuilt formula ok, core is a subset
+E2-LM-same-cycle OK rebuilt formula ok, core is a subset
+E2-LM-four-cycle OK rebuilt formula ok, core is a subset
+E2-P8-n62_p21 OK rebuilt formula ok, core is a subset
+E2-P8-n62_p22 OK rebuilt formula ok, core is a subset
+E2-P8-n62_p31 OK rebuilt formula ok, core is a subset
+E2-P8-n53_p11 OK rebuilt formula ok, core is a subset
+E2-P8-n53_p12 OK rebuilt formula ok, core is a subset
+E2-P8-n53_p13 OK rebuilt formula ok, core is a subset
+E2-P8-n53_p21 OK rebuilt formula ok, core is a subset
+E2-P8-n53_p22 OK rebuilt formula ok, core is a subset
+E2-P8-n53_p23 OK rebuilt formula ok, core is a subset
+E2-P8-n53_p31 OK rebuilt formula ok, core is a subset
+E2-P8-n53_p41 OK rebuilt formula ok, core is a subset
+E2-P8-n44_p11 OK rebuilt formula ok, core is a subset
+E2-P8-n44_p21 OK rebuilt formula ok, core is a subset
+E2-P8-n44_p31 OK rebuilt formula ok, core is a subset
+E2-P8-n44_p32 OK rebuilt formula ok, core is a subset
+E2-P8-n44_p41 OK rebuilt formula ok, core is a subset
+E2-P8-n71_p31 OK rebuilt formula ok, core is a subset
+E2-W12-11-0 OK 
+E2-W12-10-1 OK 
+E2-W12-9-2 OK 
+E2-W12-8-3 OK 
+E2-W12-7-4 OK 
+E2-W12-6-5 OK 
+RESULT 110 rows, 0 failed
+== 5 clause check on the second-encoder cores (variable maps), controls of the clause check
+E2-W8-direct9 OK clauses 5304 header 5304 unjustified 0 : unit_hypothesis=57 unit_order=28 subsumed_by_unit=168 GP=2084 acyclic=31 convex_definition=2666 no_K=270
+E2-EXT27-core2 OK clauses 37471 header 37471 unjustified 0 : GP=20516 acyclic=1071 convex_definition=14774 no_K=1110
+E2-EXT30-core OK clauses 36692 header 36692 unjustified 0 : GP=23323 acyclic=1337 convex_definition=10919 no_K=1113
+E2-EXT31-core OK clauses 12498 header 12498 unjustified 0 : GP=6994 acyclic=443 convex_definition=4685 no_K=376
+E2-PW7-direct8 OK clauses 9201 header 9201 unjustified 0 : unit_hypothesis=74 unit_order=21 subsumed_by_unit=159 GP=5422 acyclic=171 convex_definition=2993 no_K=361
+E2-NEST-chain10-free OK clauses 27011 header 27011 unjustified 0 : unit_hypothesis=140 unit_order=18 GP=18400 acyclic=196 convex_definition=6620 no_K=1637
+E2-NEST-inc6-free OK clauses 2040 header 2040 unjustified 0 : unit_hypothesis=86 subsumed_by_unit=13 GP=1182 acyclic=8 convex_definition=626 no_K=125
+E2-NEST-inc6-nophase OK clauses 16608 header 16608 unjustified 0 : unit_hypothesis=49 subsumed_by_unit=48 GP=12312 acyclic=37 convex_definition=2836 no_K=1326
+E2-NEST-common6-free OK clauses 16910 header 16910 unjustified 0 : unit_hypothesis=94 unit_order=12 GP=11192 acyclic=73 convex_definition=4282 no_K=1257
+E2-CC2-chain OK clauses 2575 header 2575 unjustified 0 : unit_hypothesis=84 subsumed_by_unit=6 GP=1504 acyclic=19 convex_definition=843 no_K=119
+E2-CC2-antichain OK clauses 5583 header 5583 unjustified 0 : unit_hypothesis=122 subsumed_by_unit=23 GP=3469 acyclic=101 convex_definition=1649 no_K=219
+E2-LL-chain3 OK clauses 227 header 227 unjustified 0 : unit_hypothesis=38 subsumed_by_unit=4 GP=83 convex_definition=96 no_K=6
+E2-LL-bowtie OK clauses 79 header 79 unjustified 0 : unit_hypothesis=29 subsumed_by_unit=2 GP=19 convex_definition=28 no_K=1
+E2-LL-bowtie-same OK clauses 112 header 112 unjustified 0 : unit_hypothesis=32 subsumed_by_unit=11 GP=22 convex_definition=45 no_K=2
+E2-LL-standard3 OK clauses 1636 header 1636 unjustified 0 : unit_hypothesis=24 subsumed_by_unit=46 GP=998 acyclic=38 convex_definition=504 no_K=26
+E2-LL-reverse-interval OK clauses 131 header 131 unjustified 0 : unit_hypothesis=27 subsumed_by_unit=3 GP=35 convex_definition=63 no_K=3
+E2-LM-opposite-phase1 OK clauses 34 header 34 unjustified 0 : unit_hypothesis=20 GP=12 convex_definition=2
+E2-LM-opposite-phase2 OK clauses 21 header 21 unjustified 0 : unit_hypothesis=8 GP=8 acyclic=2 convex_definition=3
+E2-LM-three-phase2 OK clauses 17 header 17 unjustified 0 : unit_hypothesis=11 GP=4 acyclic=2
+E2-LM-same-phase2 OK clauses 21 header 21 unjustified 0 : unit_hypothesis=8 GP=8 acyclic=2 convex_definition=3
+E2-LM-same-cycle OK clauses 53 header 53 unjustified 0 : unit_hypothesis=28 GP=20 convex_definition=5
+E2-LM-four-cycle OK clauses 31 header 31 unjustified 0 : unit_hypothesis=23 GP=8
+E2-W12-11-0 OK clauses 47811 header 47811 unjustified 0 : unit_hypothesis=94 unit_order=55 subsumed_by_unit=558 GP=20445 acyclic=263 convex_definition=23876 no_K=2520
+E2-W12-10-1 OK clauses 44981 header 44981 unjustified 0 : unit_hypothesis=94 unit_order=45 subsumed_by_unit=470 GP=19700 acyclic=455 convex_definition=21910 no_K=2307
+E2-W12-9-2 OK clauses 45939 header 45939 unjustified 0 : unit_hypothesis=94 unit_order=37 subsumed_by_unit=477 GP=20392 acyclic=282 convex_definition=22295 no_K=2362
+E2-W12-8-3 OK clauses 41989 header 41989 unjustified 0 : unit_hypothesis=94 unit_order=31 subsumed_by_unit=448 GP=18027 acyclic=196 convex_definition=21137 no_K=2056
+E2-W12-7-4 OK clauses 37570 header 37570 unjustified 0 : unit_hypothesis=94 unit_order=27 subsumed_by_unit=410 GP=15043 acyclic=181 convex_definition=19905 no_K=1910
+E2-W12-6-5 OK clauses 20863 header 20863 unjustified 0 : unit_hypothesis=94 unit_order=25 subsumed_by_unit=351 GP=7854 acyclic=34 convex_definition=11765 no_K=740
+RESULT 28 cores, 0 failed
+W8-cap43 with its own hypotheses	accepted	as expected	clauses 6475 header 6475 unjustified 0 : unit_hypothesis=188 GP=1428 acyclic=4 convex_definition=4532 no_K=323
+W8-cap43 read with cap sizes 5+2	rejected	as expected	clauses 6475 header 6475 unjustified 1 : unit_hypothesis=187 subsumed_by_unit=30 GP=1417 acyclic=4 convex_definition=4515 no_K=321
+W8-cap5 read as 4+1	rejected	as expected	clauses 3163 header 3163 unjustified 1 : unit_hypothesis=117 subsumed_by_unit=15 GP=1252 acyclic=3 convex_definition=1680 no_K=95
+W12-6-5 without the order units	rejected	as expected	clauses 26343 header 26343 unjustified 25 : unit_hypothesis=461 subsumed_by_unit=1 GP=8454 acyclic=1367 convex_definition=14065 no_K=1970
+W12-6-5 read with K=9	rejected	as expected	clauses 26343 header 26343 unjustified 1959 : unit_hypothesis=461 unit_order=25 subsumed_by_unit=1 GP=8454 acyclic=1367 convex_definition=14065 no_K=11
+EXT27 with one old point moved	rejected	as expected	clauses 33882 header 33882 unjustified 654 : GP=16830 acyclic=580 convex_definition=14893 no_K=925
+NEST-chain10 without the containment of the innermost orbit	rejected	as expected	clauses 24479 header 24479 unjustified 836 : GP=16361 acyclic=216 convex_definition=5978 no_K=1088
+CC2-chain without the inner containment	rejected	as expected	clauses 2462 header 2462 unjustified 190 : subsumed_by_unit=307 GP=1193 acyclic=21 convex_definition=656 no_K=95
+W8-cap43 with the first literal of clause 1101 negated	rejected	as expected	clauses 6475 header 6475 unjustified 1 : unit_hypothesis=188 GP=1427 acyclic=4 convex_definition=4532 no_K=323
+W8-cap43 with the first literal of clause 4663 negated	rejected	as expected	clauses 6475 header 6475 unjustified 1 : unit_hypothesis=188 GP=1428 acyclic=4 convex_definition=4531 no_K=323
+W8-cap43 with the first literal of clause 6257 negated	rejected	as expected	clauses 6475 header 6475 unjustified 1 : unit_hypothesis=188 GP=1428 acyclic=4 convex_definition=4531 no_K=323
+RESULT all controls as expected
+== 6 auxiliary lemmas and projective planes rebuilt
+AUX-cap-one.cnf reproduced
+AUX-cap-some.cnf reproduced
+AUX-designated5.cnf reproduced
+AUX-designated6.cnf reproduced
+AUX-designated7.cnf reproduced
+AUX-designated8.cnf reproduced
+AUX-dichotomy.cnf reproduced
+AUX-orientation.cnf reproduced
+AUX-two-triangles.cnf reproduced
+labelled complexes 12
+case00 identical clause set 2030 3980 (125, 3980) 813f041ea729f59b9181e5e4fbdeda0e541c192d05f18a27e839c4a5265f41ea
+case01 identical clause set 2030 3980 (125, 3980) e27e6cfddd1656bdd554ad80f43bafcc9bf21d6b8a17c561bad8dc5573dfb9c6
+case02 identical clause set 2030 3980 (125, 3980) d0297c06387b1b8a091d2f37067c489651505f6c5cec5277373f9ebaadf1f7ff
+case03 identical clause set 2030 3980 (125, 3980) 713af31323e2d1bf94db089961d81475c97586d8f97388d5e83b4599d776dd7e
+case04 identical clause set 2030 3980 (125, 3980) 6187f0245a6b8a0288dbfd8bd68a2811d9f953042ef9f880944c41deca5921db
+case05 identical clause set 2030 3980 (125, 3980) 86dc6d29863b8cd68994e006c446416622e5a75d6723b2719f969e8ddb9dd778
+case06 identical clause set 2030 3980 (125, 3980) eaa617fc61d4415631346e345956a004b849765f395cb350fdd9544cce79daab
+case07 identical clause set 2030 3980 (125, 3980) 62e0221f9c714acbdc50a8dec7bb35f6e0460d788877f2d5a50ca800b9aa20e4
+case08 identical clause set 2030 3980 (125, 3980) 593b872da05b15da3e1a4832bc8b9335ad3bf71cadfab343da774e36ee09cb44
+case09 identical clause set 2030 3980 (125, 3980) 70235bad78dec09050d3d05af01703a51fd31059c6da1ed162da7c348a9a093d
+case10 identical clause set 2030 3980 (125, 3980) d6faf30783d1c990c674a3bee4e1b285bfda9a316e98796cb6b9d7b796aca7dd
+case11 identical clause set 2030 3980 (125, 3980) 7770eedd30eed7ff4c9ec016a9d392052611dafa166b4e6b9ae47ee515f37c6b
+RESULT all twelve formulas reconstructed
+== 7 constructions (two exact programs) and coordinate controls
+width8-24a OK | plain: 24 points, min |det| 2, largest convex subset 6; centre: 25 points, min |det| 2, largest convex subset 6
+width8-24b OK | plain: 24 points, min |det| 114, largest convex subset 6
+width8-27 OK | plain: 27 points, min |det| 33456474, largest convex subset 6; centre: 28 points, min |det| 14668563, largest convex subset 6
+width12-36 OK | plain: 36 points, min |det| 42000, largest convex subset 7; centre: 37 points, min |det| 42000, largest convex subset 7
+octagon-family8-30 OK | plain: 30 points, min |det| 100, largest convex subset 7; centre: 31 points, min |det| 100, largest convex subset 7
+extension-31 OK | centre: 31 points, min |det| 4, largest convex subset 6
+parent7-25 OK | centre: 25 points, min |det| 2766924, largest convex subset 6
+nested9-27 OK | plain: 27 points, min |det| 2, largest convex subset 6
+incomparable5-18 OK | plain: 18 points, min |det| 1129, largest convex subset 6
+ancestors6-24 OK | plain: 24 points, min |det| 904346, largest convex subset 6
+cap8-31 OK | centre: 31 points, min |det| 157, largest convex subset 6
+mixed71-31 OK | centre: 31 points, min |det| 1377, largest convex subset 6
+RESULT all constructions verified
+ancestors6-24-plain.txt n=24 K=7 collinear=0 convex4=4521 convex5=4011 convex6=1309 convex7=0 NO_CONVEX_K
+cap8-31-centre.txt n=31 K=7 collinear=0 convex4=20001 convex5=42993 convex6=36197 convex7=0 NO_CONVEX_K
+extension-31-centre.txt n=31 K=7 collinear=0 convex4=16017 convex5=17835 convex6=6493 convex7=0 NO_CONVEX_K
+incomparable5-18-plain.txt n=18 K=7 collinear=0 convex4=1743 convex5=1671 convex6=584 convex7=0 NO_CONVEX_K
+mixed71-31-centre.txt n=31 K=7 collinear=0 convex4=21411 convex5=52191 convex6=52326 convex7=0 NO_CONVEX_K
+nested9-27-plain.txt n=27 K=7 collinear=0 convex4=8034 convex5=7371 convex6=2016 convex7=0 NO_CONVEX_K
+octagon-family8-30-centre.txt n=31 K=8 collinear=0 convex4=22797 convex5=67905 convex6=101841 convex7=37545 convex8=0 NO_CONVEX_K
+octagon-family8-30-plain.txt n=30 K=8 collinear=0 convex4=20205 convex5=61614 convex6=97035 convex7=36492 convex8=0 NO_CONVEX_K
+parent7-25-centre.txt n=25 K=7 collinear=0 convex4=7158 convex5=11508 convex6=8976 convex7=0 NO_CONVEX_K
+width12-36-centre.txt n=37 K=8 collinear=0 convex4=47637 convex5=165132 convex6=272361 convex7=91002 convex8=0 NO_CONVEX_K
+width12-36-plain.txt n=36 K=8 collinear=0 convex4=43065 convex5=151758 convex6=260625 convex7=87654 convex8=0 NO_CONVEX_K
+width8-24a-centre.txt n=25 K=7 collinear=0 convex4=9264 convex5=20805 convex6=20674 convex7=0 NO_CONVEX_K
+width8-24a-plain.txt n=24 K=7 collinear=0 convex4=7938 convex5=18120 convex6=18964 convex7=0 NO_CONVEX_K
+width8-24b-plain.txt n=24 K=7 collinear=0 convex4=7938 convex5=18048 convex6=18784 convex7=0 NO_CONVEX_K
+width8-27-centre.txt n=28 K=7 collinear=0 convex4=14079 convex5=30942 convex6=27670 convex7=0 NO_CONVEX_K
+width8-27-plain.txt n=27 K=7 collinear=0 convex4=12324 convex5=27204 convex6=25096 convex7=0 NO_CONVEX_K
+CTRL-direct8 clauses 711193 violated 0 OK
+CTRL-direct8 clauses 711193 violated 0 OK
+CTRL-directparent7 clauses 710852 violated 0 OK
+CTRL-chain9-free clauses 1418449 violated 0 OK
+CTRL-inc5-free clauses 132934 violated 0 OK
+CTRL-ext27to31 clauses 1552536 violated 0 OK
+RESULT every coordinate control satisfies its formula
+cap split 5 5
+K=8: base clauses 159826 violated 0; transitivity or polygon clauses violated: 0 transitivity 0 polygons 0 as expected
+K=7: base clauses 159826 violated 0; transitivity or polygon clauses violated: 1000 transitivity 0 polygons 1000 as expected
+RESULT the 36-point set satisfies the octagon formula and not the heptagon formula
+== 8 damaged certificates must be rejected
+W8-cap43	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+W8-cap43	D1	REJECTED	as expected	c Checking failed at line: 11991. Reason: pivot must be non-zero
+W8-cap43	D2	REJECTED	as expected	c empty clause not derived at end of proof
+W8-cap43	D3	REJECTED	as expected	c Checking failed at line: 6121. Reason: clause not empty or singleton after reduction
+W8-cap43	D4	REJECTED	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+W8-cap5	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+W8-cap5	D1	REJECTED	as expected	c Checking failed at line: 1258. Reason: pivot must be non-zero
+W8-cap5	D2	REJECTED	as expected	c empty clause not derived at end of proof
+W8-cap5	D3	REJECTED	as expected	c Checking failed at line: 674. Reason: clause not empty or singleton after reduction
+W8-cap5	D4	REJECTED	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+W12-11-0	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+W12-11-0	D1	REJECTED	as expected	c Checking failed at line: 226193. Reason: pivot must be non-zero
+W12-11-0	D2	REJECTED	as expected	c empty clause not derived at end of proof
+W12-11-0	D3	REJECTED	as expected	c Checking failed at line: 115679. Reason: clause index has no reduction sequence: 99796
+W12-11-0	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+W12-8-3	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+W12-8-3	D1	REJECTED	as expected	c Checking failed at line: 189110. Reason: pivot must be non-zero
+W12-8-3	D2	REJECTED	as expected	c empty clause not derived at end of proof
+W12-8-3	D3	REJECTED	as expected	c Checking failed at line: 97288. Reason: clause index has no reduction sequence: 85020
+W12-8-3	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+EXT27-core2	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+EXT27-core2	D1	REJECTED	as expected	c Checking failed at line: 73778. Reason: pivot must be non-zero
+EXT27-core2	D2	REJECTED	as expected	c empty clause not derived at end of proof
+EXT27-core2	D3	REJECTED	as expected	c Checking failed at line: 38043. Reason: clause index has no reduction sequence: 54071
+EXT27-core2	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+EXT30-core	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+EXT30-core	D1	REJECTED	as expected	c Checking failed at line: 6246. Reason: pivot must be non-zero
+EXT30-core	D2	REJECTED	as expected	c empty clause not derived at end of proof
+EXT30-core	D3	REJECTED	as expected	c Checking failed at line: 2999. Reason: clause not empty or singleton after reduction
+EXT30-core	D4	REJECTED	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+PW7-33	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+PW7-33	D1	REJECTED	as expected	c Checking failed at line: 30889. Reason: pivot must be non-zero
+PW7-33	D2	REJECTED	as expected	c empty clause not derived at end of proof
+PW7-33	D3	REJECTED	as expected	c Checking failed at line: 16117. Reason: clause not empty or singleton after reduction
+PW7-33	D4	REJECTED	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+PW7-cap4	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+PW7-cap4	D1	REJECTED	as expected	c Checking failed at line: 5493. Reason: pivot must be non-zero
+PW7-cap4	D2	REJECTED	as expected	c empty clause not derived at end of proof
+PW7-cap4	D3	REJECTED	as expected	c Checking failed at line: 2761. Reason: clause not empty or singleton after reduction
+PW7-cap4	D4	REJECTED	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+NEST-chain10	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+NEST-chain10	D1	REJECTED	as expected	c Checking failed at line: 36010. Reason: pivot must be non-zero
+NEST-chain10	D2	REJECTED	as expected	c empty clause not derived at end of proof
+NEST-chain10	D3	REJECTED	as expected	c Checking failed at line: 18539. Reason: clause not empty or singleton after reduction
+NEST-chain10	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+NEST-inc6abs	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+NEST-inc6abs	D1	REJECTED	as expected	c Checking failed at line: 7056. Reason: pivot must be non-zero
+NEST-inc6abs	D2	REJECTED	as expected	c empty clause not derived at end of proof
+NEST-inc6abs	D3	REJECTED	as expected	c Checking failed at line: 3585. Reason: clause index has no reduction sequence: 4897
+NEST-inc6abs	D4	REJECTED	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+NEST-common6	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+NEST-common6	D1	REJECTED	as expected	c Checking failed at line: 23866. Reason: pivot must be non-zero
+NEST-common6	D2	REJECTED	as expected	c empty clause not derived at end of proof
+NEST-common6	D3	REJECTED	as expected	c Checking failed at line: 12556. Reason: clause not empty or singleton after reduction
+NEST-common6	D4	REJECTED	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+CC2-antichain	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+CC2-antichain	D1	REJECTED	as expected	c Checking failed at line: 5816. Reason: pivot must be non-zero
+CC2-antichain	D2	REJECTED	as expected	c empty clause not derived at end of proof
+CC2-antichain	D3	REJECTED	as expected	c Checking failed at line: 2983. Reason: clause index has no reduction sequence: 4333
+CC2-antichain	D4	REJECTED	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+CC2-chain	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+CC2-chain	D1	REJECTED	as expected	c Checking failed at line: 3170. Reason: pivot must be non-zero
+CC2-chain	D2	REJECTED	as expected	c empty clause not derived at end of proof
+CC2-chain	D3	REJECTED	as expected	c Checking failed at line: 1637. Reason: clause index has no reduction sequence: 3280
+CC2-chain	D4	REJECTED	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+EXT8-case01_n62_p21	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+EXT8-case01_n62_p21	D1	REJECTED	as expected	c Checking failed at line: 679. Reason: pivot must be non-zero
+EXT8-case01_n62_p21	D2	REJECTED	as expected	c empty clause not derived at end of proof
+EXT8-case01_n62_p21	D3	REJECTED	as expected	c Checking failed at line: 341. Reason: clause index has no reduction sequence: 1362
+EXT8-case01_n62_p21	D4	REJECTED	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+EXT8-case12_n53_p23	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+EXT8-case12_n53_p23	D1	REJECTED	as expected	c Checking failed at line: 2112. Reason: pivot must be non-zero
+EXT8-case12_n53_p23	D2	REJECTED	as expected	c empty clause not derived at end of proof
+EXT8-case12_n53_p23	D3	REJECTED	as expected	c Checking failed at line: 1065. Reason: clause index has no reduction sequence: 3999
+EXT8-case12_n53_p23	D4	REJECTED	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+RP2-case00	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+RP2-case00	D1	REJECTED	as expected	c Checking failed at line: 4967. Reason: pivot must be non-zero
+RP2-case00	D2	REJECTED	as expected	c empty clause not derived at end of proof
+RP2-case00	D3	REJECTED	as expected	c Checking failed at line: 1998. Reason: clause index has no reduction sequence: 5529
+RP2-case00	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+RP2-case06	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+RP2-case06	D1	REJECTED	as expected	c Checking failed at line: 5204. Reason: pivot must be non-zero
+RP2-case06	D2	REJECTED	as expected	c empty clause not derived at end of proof
+RP2-case06	D3	REJECTED	as expected	c Checking failed at line: 2170. Reason: clause not empty or singleton after reduction
+RP2-case06	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+LL-bowtie	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+LL-bowtie	D1	REJECTED	as expected	c Checking failed at line: 1. Reason: pivot must be non-zero
+LL-bowtie	D2	REJECTED	as expected	c empty clause not derived at end of proof
+LL-bowtie	D4	REJECTED	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+LL-chain3	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+LL-chain3	D1	REJECTED	as expected	c Checking failed at line: 57. Reason: pivot must be non-zero
+LL-chain3	D2	REJECTED	as expected	c empty clause not derived at end of proof
+LL-chain3	D3	REJECTED	as expected	c Checking failed at line: 29. Reason: clause index has no reduction sequence: 23
+LL-chain3	D4	REJECTED	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+AUX-cap-one	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+AUX-cap-one	D1	REJECTED	as expected	c Checking failed at line: 63. Reason: pivot must be non-zero
+AUX-cap-one	D2	REJECTED	as expected	c empty clause not derived at end of proof
+AUX-cap-one	D3	REJECTED	as expected	c Checking failed at line: 31. Reason: clause index has no reduction sequence: 1809
+AUX-cap-one	D4	REJECTED	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+AUX-designated7	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+AUX-designated7	D1	REJECTED	as expected	c Checking failed at line: 2527. Reason: pivot must be non-zero
+AUX-designated7	D2	REJECTED	as expected	c empty clause not derived at end of proof
+AUX-designated7	D3	REJECTED	as expected	c Checking failed at line: 1278. Reason: clause not empty or singleton after reduction
+AUX-designated7	D4	REJECTED	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+E2-W8-direct9	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+E2-W8-direct9	D1	REJECTED	as expected	c Checking failed at line: 10119. Reason: pivot must be non-zero
+E2-W8-direct9	D2	REJECTED	as expected	c empty clause not derived at end of proof
+E2-W8-direct9	D3	REJECTED	as expected	c Checking failed at line: 5092. Reason: clause index has no reduction sequence: 7850
+E2-W8-direct9	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+E2-EXT27-core2	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+E2-EXT27-core2	D1	REJECTED	as expected	c Checking failed at line: 64300. Reason: pivot must be non-zero
+E2-EXT27-core2	D2	REJECTED	as expected	c empty clause not derived at end of proof
+E2-EXT27-core2	D3	REJECTED	as expected	c Checking failed at line: 33106. Reason: clause index has no reduction sequence: 54643
+E2-EXT27-core2	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+E2-EXT30-core	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+E2-EXT30-core	D1	REJECTED	as expected	c Checking failed at line: 5437. Reason: pivot must be non-zero
+E2-EXT30-core	D2	REJECTED	as expected	c empty clause not derived at end of proof
+E2-EXT30-core	D3	REJECTED	as expected	c Checking failed at line: 2722. Reason: clause not empty or singleton after reduction
+E2-EXT30-core	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+E2-PW7-direct8	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+E2-PW7-direct8	D1	REJECTED	as expected	c Checking failed at line: 23161. Reason: pivot must be non-zero
+E2-PW7-direct8	D2	REJECTED	as expected	c empty clause not derived at end of proof
+E2-PW7-direct8	D3	REJECTED	as expected	c Checking failed at line: 11816. Reason: clause index has no reduction sequence: 15109
+E2-PW7-direct8	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+E2-NEST-chain10-free	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+E2-NEST-chain10-free	D1	REJECTED	as expected	c Checking failed at line: 75048. Reason: pivot must be non-zero
+E2-NEST-chain10-free	D2	REJECTED	as expected	c empty clause not derived at end of proof
+E2-NEST-chain10-free	D3	REJECTED	as expected	c Checking failed at line: 39516. Reason: clause index has no reduction sequence: 44911
+E2-NEST-chain10-free	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+E2-NEST-inc6-free	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+E2-NEST-inc6-free	D1	REJECTED	as expected	c Checking failed at line: 4933. Reason: pivot must be non-zero
+E2-NEST-inc6-free	D2	REJECTED	as expected	c empty clause not derived at end of proof
+E2-NEST-inc6-free	D3	REJECTED	as expected	c Checking failed at line: 2474. Reason: clause index has no reduction sequence: 1480
+E2-NEST-inc6-free	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+E2-NEST-inc6-nophase	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+E2-NEST-inc6-nophase	D1	REJECTED	as expected	c Checking failed at line: 45439. Reason: pivot must be non-zero
+E2-NEST-inc6-nophase	D2	REJECTED	as expected	c empty clause not derived at end of proof
+E2-NEST-inc6-nophase	D3	REJECTED	as expected	c Checking failed at line: 22800. Reason: clause not empty or singleton after reduction
+E2-NEST-inc6-nophase	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+E2-NEST-common6-free	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+E2-NEST-common6-free	D1	REJECTED	as expected	c Checking failed at line: 52926. Reason: pivot must be non-zero
+E2-NEST-common6-free	D2	REJECTED	as expected	c empty clause not derived at end of proof
+E2-NEST-common6-free	D3	REJECTED	as expected	c Checking failed at line: 27940. Reason: clause index has no reduction sequence: 30738
+E2-NEST-common6-free	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+E2-CC2-antichain	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+E2-CC2-antichain	D1	REJECTED	as expected	c Checking failed at line: 12137. Reason: pivot must be non-zero
+E2-CC2-antichain	D2	REJECTED	as expected	c empty clause not derived at end of proof
+E2-CC2-antichain	D3	REJECTED	as expected	c Checking failed at line: 6086. Reason: clause index has no reduction sequence: 8606
+E2-CC2-antichain	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+E2-CC2-chain	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+E2-CC2-chain	D1	REJECTED	as expected	c Checking failed at line: 5372. Reason: pivot must be non-zero
+E2-CC2-chain	D2	REJECTED	as expected	c empty clause not derived at end of proof
+E2-CC2-chain	D3	REJECTED	as expected	c Checking failed at line: 2700. Reason: clause index has no reduction sequence: 3925
+E2-CC2-chain	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+E2-LL-chain3	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+E2-LL-chain3	D1	REJECTED	as expected	c Checking failed at line: 468. Reason: pivot must be non-zero
+E2-LL-chain3	D2	REJECTED	as expected	c empty clause not derived at end of proof
+E2-LL-chain3	D3	REJECTED	as expected	c Checking failed at line: 234. Reason: clause index has no reduction sequence: 342
+E2-LL-chain3	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+E2-LM-opposite-phase1	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+E2-LM-opposite-phase1	D1	REJECTED	as expected	c Checking failed at line: 32. Reason: pivot must be non-zero
+E2-LM-opposite-phase1	D2	REJECTED	as expected	c empty clause not derived at end of proof
+E2-LM-opposite-phase1	D3	REJECTED	as expected	c Checking failed at line: 16. Reason: clause index has no reduction sequence: 27
+E2-LM-opposite-phase1	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+E2-P8-n53_p23	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+E2-P8-n53_p23	D1	REJECTED	as expected	c Checking failed at line: 4484. Reason: pivot must be non-zero
+E2-P8-n53_p23	D2	REJECTED	as expected	c empty clause not derived at end of proof
+E2-P8-n53_p23	D3	REJECTED	as expected	c Checking failed at line: 2242. Reason: clause index has no reduction sequence: 1494
+E2-P8-n53_p23	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+E2-P8-n62_p21	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+E2-P8-n62_p21	D1	REJECTED	as expected	c Checking failed at line: 2442. Reason: pivot must be non-zero
+E2-P8-n62_p21	D2	REJECTED	as expected	c empty clause not derived at end of proof
+E2-P8-n62_p21	D3	REJECTED	as expected	c Checking failed at line: 1220. Reason: clause index has no reduction sequence: 871
+E2-P8-n62_p21	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+E2-W12-11-0	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+E2-W12-11-0	D1	REJECTED	as expected	c Checking failed at line: 193879. Reason: pivot must be non-zero
+E2-W12-11-0	D2	REJECTED	as expected	c empty clause not derived at end of proof
+E2-W12-11-0	D3	REJECTED	as expected	c Checking failed at line: 98282. Reason: clause index has no reduction sequence: 86485
+E2-W12-11-0	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+E2-W12-8-3	D0	ACCEPTED	as expected	s VERIFIED UNSAT
+E2-W12-8-3	D1	REJECTED	as expected	c Checking failed at line: 157423. Reason: pivot must be non-zero
+E2-W12-8-3	D2	REJECTED	as expected	c empty clause not derived at end of proof
+E2-W12-8-3	D3	REJECTED	as expected	c Checking failed at line: 80679. Reason: clause index has no reduction sequence: 55373
+E2-W12-8-3	D4	REJECTED	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+RESULT 184 runs on 37 certificates, 0 unexpected
+== 9 optional: second checker (LRATS = the streaming checker of record LEANLRAT20261125/stream)
+AUX-cap-one s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 37720 steps 32
+AUX-cap-some s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 37339 steps 13
+AUX-designated5 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 2689 steps 42
+AUX-designated6 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 13987 steps 347
+AUX-designated7 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 46358 steps 1375
+AUX-designated8 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 120157 steps 6539
+AUX-dichotomy s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 4651 steps 75
+AUX-orientation s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 1312 steps 18
+AUX-two-triangles s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 10298 steps 2
+CAP71-case01_n71_p31 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 55641 steps 708
+CC2-antichain s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 126388 steps 2984
+CC2-chain s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 60272 steps 1638
+E2-CC2-antichain s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 159338 steps 6087
+E2-CC2-chain s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 69019 steps 2701
+E2-EXT27-core2 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 935820 steps 34346
+E2-EXT30-core s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 811663 steps 2752
+E2-EXT31-core s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 263899 steps 1071
+E2-LL-bowtie-same s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 1896 steps 99
+E2-LL-bowtie s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 1300 steps 54
+E2-LL-chain3 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 4964 steps 235
+E2-LL-reverse-interval s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 2589 steps 118
+E2-LL-standard3 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 44424 steps 726
+E2-LM-four-cycle s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 324 steps 11
+E2-LM-opposite-phase1 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 448 steps 17
+E2-LM-opposite-phase2 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 332 steps 18
+E2-LM-same-cycle s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 836 steps 32
+E2-LM-same-phase2 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 332 steps 18
+E2-LM-three-phase2 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 196 steps 9
+E2-NEST-chain10-free s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 928968 steps 39577
+E2-NEST-common6-free s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 565230 steps 27969
+E2-NEST-inc6-free s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 63917 steps 2476
+E2-NEST-inc6-nophase s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 563266 steps 24049
+E2-P8-n44_p11 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 27827 steps 918
+E2-P8-n44_p21 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 46649 steps 1527
+E2-P8-n44_p31 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 38685 steps 1278
+E2-P8-n44_p32 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 114398 steps 3293
+E2-P8-n44_p41 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 45963 steps 1505
+E2-P8-n53_p11 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 31036 steps 1029
+E2-P8-n53_p12 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 22936 steps 772
+E2-P8-n53_p13 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 19992 steps 680
+E2-P8-n53_p21 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 33058 steps 1030
+E2-P8-n53_p22 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 56240 steps 1735
+E2-P8-n53_p23 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 74165 steps 2243
+E2-P8-n53_p31 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 45730 steps 1441
+E2-P8-n53_p41 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 67102 steps 2234
+E2-P8-n62_p21 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 38217 steps 1222
+E2-P8-n62_p22 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 56747 steps 1951
+E2-P8-n62_p31 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 68887 steps 2269
+E2-P8-n71_p31 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 54342 steps 1695
+E2-PW7-direct8 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 279362 steps 11818
+E2-W12-10-1 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 1869503 steps 82663
+E2-W12-11-0 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 1994174 steps 98491
+E2-W12-6-5 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 781616 steps 36005
+E2-W12-7-4 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 1528298 steps 73024
+E2-W12-8-3 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 1700956 steps 80732
+E2-W12-9-2 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 1895537 steps 81875
+E2-W8-direct9 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 163260 steps 5093
+EXT27-core2 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 863618 steps 40380
+EXT30-core s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 515246 steps 3354
+EXT31-core s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 386625 steps 1283
+EXT8-case01_n62_p21 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 26553 steps 342
+EXT8-case02_n62_p22 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 46956 steps 355
+EXT8-case03_n62_p31 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 39246 steps 483
+EXT8-case07_n53_p11 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 9088 steps 32
+EXT8-case08_n53_p12 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 10211 steps 31
+EXT8-case09_n53_p13 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 9077 steps 33
+EXT8-case10_n53_p21 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 25334 steps 340
+EXT8-case11_n53_p22 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 41244 steps 986
+EXT8-case12_n53_p23 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 58886 steps 1066
+EXT8-case13_n53_p31 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 39250 steps 561
+EXT8-case16_n53_p41 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 34715 steps 490
+EXT8-case18_n44_p11 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 8257 steps 43
+EXT8-case19_n44_p21 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 26247 steps 346
+EXT8-case21_n44_p31 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 21195 steps 293
+EXT8-case22_n44_p32 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 69719 steps 1449
+EXT8-case24_n44_p41 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 25338 steps 247
+LL-bowtie-same s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 1819 steps 6
+LL-bowtie s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 1130 steps 1
+LL-chain3 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 5554 steps 29
+LL-reverse-interval s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 2967 steps 142
+LL-standard3 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 14254 steps 632
+NEST-chain10 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 730759 steps 20095
+NEST-common6 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 657059 steps 13029
+NEST-inc6abs s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 188117 steps 3622
+PW7-33 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 293544 steps 16275
+PW7-42 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 145480 steps 3868
+PW7-cap4 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 117514 steps 2785
+RP2-case00 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 50245 steps 3099
+RP2-case01 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 50245 steps 1300
+RP2-case02 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 50245 steps 2942
+RP2-case03 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 50245 steps 2940
+RP2-case04 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 50243 steps 4299
+RP2-case05 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 50243 steps 3318
+RP2-case06 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 50253 steps 3280
+RP2-case07 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 50253 steps 3357
+RP2-case08 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 50251 steps 3223
+RP2-case09 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 50251 steps 3475
+RP2-case10 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 50251 steps 3362
+RP2-case11 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 50251 steps 3363
+W12-10-1 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 2188857 steps 99518
+W12-11-0 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 2360470 steps 116018
+W12-6-5 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 1127812 steps 62873
+W12-7-4 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 1607660 steps 82801
+W12-8-3 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 1972168 steps 97605
+W12-9-2 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 1799361 steps 91350
+W8-cap2left s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 1177 steps 72
+W8-cap2right s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 1623 steps 101
+W8-cap3outward s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 2705 steps 1
+W8-cap43 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 193653 steps 6122
+W8-cap5 s VERIFIED UNSAT (LratS, streaming RUP checker proved sound in Lean: TextUnsat) bytes 87043 steps 680
+== done

@@ -1,0 +1,7 @@
+command: cake_lpr --CML_HEAP_SIZE=1000 --CML_STACK_SIZE=200 W8-cap3outward.cnf W8-cap3outward.lrat
+sha256 5faa203a019c1ab499d2302830b58ae28efe8e5dcaaac675bf6be6a43c9f3fa8  W8-cap3outward.cnf
+sha256 80a53cb905e58b43345501cc2d071753fd33d7f23a24e7b1f9aa92cd7386cd34  W8-cap3outward.lrat
+stdout:
+s VERIFIED UNSAT
+stderr:
+exit code 0

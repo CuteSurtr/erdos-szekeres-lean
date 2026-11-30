@@ -1,0 +1,347 @@
+kind	input	what	expected	obtained	verdict	checker_message
+damaged certificate (cake_lpr)	W8-cap43	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	W8-cap43	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 11991. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	W8-cap43	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	W8-cap43	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 6121. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	W8-cap43	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	W8-cap5	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	W8-cap5	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 1258. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	W8-cap5	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	W8-cap5	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 674. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	W8-cap5	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	W12-11-0	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	W12-11-0	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 226193. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	W12-11-0	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	W12-11-0	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 115679. Reason: clause index has no reduction sequence: 99796
+damaged certificate (cake_lpr)	W12-11-0	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	W12-8-3	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	W12-8-3	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 189110. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	W12-8-3	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	W12-8-3	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 97288. Reason: clause index has no reduction sequence: 85020
+damaged certificate (cake_lpr)	W12-8-3	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	EXT27-core2	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	EXT27-core2	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 73778. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	EXT27-core2	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	EXT27-core2	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 38043. Reason: clause index has no reduction sequence: 54071
+damaged certificate (cake_lpr)	EXT27-core2	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	EXT30-core	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	EXT30-core	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 6246. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	EXT30-core	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	EXT30-core	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 2999. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	EXT30-core	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	PW7-33	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	PW7-33	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 30889. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	PW7-33	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	PW7-33	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 16117. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	PW7-33	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	PW7-cap4	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	PW7-cap4	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 5493. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	PW7-cap4	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	PW7-cap4	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 2761. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	PW7-cap4	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	NEST-chain10	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	NEST-chain10	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 36010. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	NEST-chain10	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	NEST-chain10	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 18539. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	NEST-chain10	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	NEST-inc6abs	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	NEST-inc6abs	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 7056. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	NEST-inc6abs	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	NEST-inc6abs	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 3585. Reason: clause index has no reduction sequence: 4897
+damaged certificate (cake_lpr)	NEST-inc6abs	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	NEST-common6	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	NEST-common6	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 23866. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	NEST-common6	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	NEST-common6	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 12556. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	NEST-common6	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	CC2-antichain	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	CC2-antichain	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 5816. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	CC2-antichain	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	CC2-antichain	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 2983. Reason: clause index has no reduction sequence: 4333
+damaged certificate (cake_lpr)	CC2-antichain	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	CC2-chain	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	CC2-chain	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 3170. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	CC2-chain	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	CC2-chain	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 1637. Reason: clause index has no reduction sequence: 3280
+damaged certificate (cake_lpr)	CC2-chain	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	EXT8-case01_n62_p21	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	EXT8-case01_n62_p21	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 679. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	EXT8-case01_n62_p21	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	EXT8-case01_n62_p21	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 341. Reason: clause index has no reduction sequence: 1362
+damaged certificate (cake_lpr)	EXT8-case01_n62_p21	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	EXT8-case12_n53_p23	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	EXT8-case12_n53_p23	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 2112. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	EXT8-case12_n53_p23	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	EXT8-case12_n53_p23	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 1065. Reason: clause index has no reduction sequence: 3999
+damaged certificate (cake_lpr)	EXT8-case12_n53_p23	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	RP2-case00	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	RP2-case00	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 4967. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	RP2-case00	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	RP2-case00	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 1998. Reason: clause index has no reduction sequence: 5529
+damaged certificate (cake_lpr)	RP2-case00	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	RP2-case06	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	RP2-case06	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 5204. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	RP2-case06	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	RP2-case06	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 2170. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	RP2-case06	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	LL-bowtie	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	LL-bowtie	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 1. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	LL-bowtie	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	LL-bowtie	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	LL-chain3	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	LL-chain3	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 57. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	LL-chain3	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	LL-chain3	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 29. Reason: clause index has no reduction sequence: 23
+damaged certificate (cake_lpr)	LL-chain3	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	AUX-cap-one	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	AUX-cap-one	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 63. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	AUX-cap-one	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	AUX-cap-one	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 31. Reason: clause index has no reduction sequence: 1809
+damaged certificate (cake_lpr)	AUX-cap-one	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	AUX-designated7	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	AUX-designated7	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 2527. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	AUX-designated7	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	AUX-designated7	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 1278. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	AUX-designated7	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	E2-W8-direct9	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	E2-W8-direct9	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 10119. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	E2-W8-direct9	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	E2-W8-direct9	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 5092. Reason: clause index has no reduction sequence: 7850
+damaged certificate (cake_lpr)	E2-W8-direct9	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	E2-EXT27-core2	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	E2-EXT27-core2	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 64300. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	E2-EXT27-core2	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	E2-EXT27-core2	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 33106. Reason: clause index has no reduction sequence: 54643
+damaged certificate (cake_lpr)	E2-EXT27-core2	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	E2-EXT30-core	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	E2-EXT30-core	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 5437. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	E2-EXT30-core	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	E2-EXT30-core	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 2722. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	E2-EXT30-core	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	E2-PW7-direct8	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	E2-PW7-direct8	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 23161. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	E2-PW7-direct8	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	E2-PW7-direct8	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 11816. Reason: clause index has no reduction sequence: 15109
+damaged certificate (cake_lpr)	E2-PW7-direct8	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	E2-NEST-chain10-free	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	E2-NEST-chain10-free	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 75048. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	E2-NEST-chain10-free	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	E2-NEST-chain10-free	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 39516. Reason: clause index has no reduction sequence: 44911
+damaged certificate (cake_lpr)	E2-NEST-chain10-free	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	E2-NEST-inc6-free	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	E2-NEST-inc6-free	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 4933. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	E2-NEST-inc6-free	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	E2-NEST-inc6-free	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 2474. Reason: clause index has no reduction sequence: 1480
+damaged certificate (cake_lpr)	E2-NEST-inc6-free	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	E2-NEST-inc6-nophase	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	E2-NEST-inc6-nophase	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 45439. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	E2-NEST-inc6-nophase	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	E2-NEST-inc6-nophase	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 22800. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	E2-NEST-inc6-nophase	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	E2-NEST-common6-free	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	E2-NEST-common6-free	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 52926. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	E2-NEST-common6-free	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	E2-NEST-common6-free	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 27940. Reason: clause index has no reduction sequence: 30738
+damaged certificate (cake_lpr)	E2-NEST-common6-free	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	E2-CC2-antichain	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	E2-CC2-antichain	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 12137. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	E2-CC2-antichain	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	E2-CC2-antichain	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 6086. Reason: clause index has no reduction sequence: 8606
+damaged certificate (cake_lpr)	E2-CC2-antichain	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	E2-CC2-chain	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	E2-CC2-chain	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 5372. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	E2-CC2-chain	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	E2-CC2-chain	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 2700. Reason: clause index has no reduction sequence: 3925
+damaged certificate (cake_lpr)	E2-CC2-chain	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	E2-LL-chain3	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	E2-LL-chain3	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 468. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	E2-LL-chain3	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	E2-LL-chain3	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 234. Reason: clause index has no reduction sequence: 342
+damaged certificate (cake_lpr)	E2-LL-chain3	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	E2-LM-opposite-phase1	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	E2-LM-opposite-phase1	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 32. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	E2-LM-opposite-phase1	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	E2-LM-opposite-phase1	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 16. Reason: clause index has no reduction sequence: 27
+damaged certificate (cake_lpr)	E2-LM-opposite-phase1	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	E2-P8-n53_p23	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	E2-P8-n53_p23	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 4484. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	E2-P8-n53_p23	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	E2-P8-n53_p23	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 2242. Reason: clause index has no reduction sequence: 1494
+damaged certificate (cake_lpr)	E2-P8-n53_p23	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	E2-P8-n62_p21	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	E2-P8-n62_p21	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 2442. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	E2-P8-n62_p21	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	E2-P8-n62_p21	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 1220. Reason: clause index has no reduction sequence: 871
+damaged certificate (cake_lpr)	E2-P8-n62_p21	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	E2-W12-11-0	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	E2-W12-11-0	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 193879. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	E2-W12-11-0	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	E2-W12-11-0	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 98282. Reason: clause index has no reduction sequence: 86485
+damaged certificate (cake_lpr)	E2-W12-11-0	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	E2-W12-8-3	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	E2-W12-8-3	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 157423. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	E2-W12-8-3	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	E2-W12-8-3	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 80679. Reason: clause index has no reduction sequence: 55373
+damaged certificate (cake_lpr)	E2-W12-8-3	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	W8-abstract27	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	W8-abstract27	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 214312. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	W8-abstract27	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	W8-abstract27	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 112501. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	W8-abstract27	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	CAP9-case05_n72_p42	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	CAP9-case05_n72_p42	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 3421. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	CAP9-case05_n72_p42	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	CAP9-case05_n72_p42	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 1725. Reason: clause index has no reduction sequence: 4360
+damaged certificate (cake_lpr)	CAP9-case05_n72_p42	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	EXT8-case23_n44_p33	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	EXT8-case23_n44_p33	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 33042. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	EXT8-case23_n44_p33	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	EXT8-case23_n44_p33	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 16847. Reason: clause index has no reduction sequence: 46836
+damaged certificate (cake_lpr)	EXT8-case23_n44_p33	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	CAP8IN-cap8_plus_only0	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	CAP8IN-cap8_plus_only0	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 1124. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	CAP8IN-cap8_plus_only0	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	CAP8IN-cap8_plus_only0	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 565. Reason: clause index has no reduction sequence: 2980
+damaged certificate (cake_lpr)	CAP8IN-cap8_plus_only0	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	CAP8OUT-cap8_outside_contains_both	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	CAP8OUT-cap8_outside_contains_both	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 695. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	CAP8OUT-cap8_outside_contains_both	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	CAP8OUT-cap8_outside_contains_both	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 355. Reason: clause index has no reduction sequence: 1956
+damaged certificate (cake_lpr)	CAP8OUT-cap8_outside_contains_both	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	CAP71-free	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	CAP71-free	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 29780. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	CAP71-free	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	CAP71-free	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 15229. Reason: clause index has no reduction sequence: 37299
+damaged certificate (cake_lpr)	CAP71-free	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	CAP81-opposite	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	CAP81-opposite	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 325. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	CAP81-opposite	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	CAP81-opposite	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 163. Reason: clause index has no reduction sequence: 1687
+damaged certificate (cake_lpr)	CAP81-opposite	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	NEST-fixed24	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	NEST-fixed24	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 1. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	NEST-fixed24	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	NEST-fixed24	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	PAR-reor	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	PAR-reor	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 753. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	PAR-reor	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	PAR-reor	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 364. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	PAR-reor	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	PAR-reor-red-gp	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	PAR-reor-red-gp	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 4120. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	PAR-reor-red-gp	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	PAR-reor-red-gp	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 1957. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	PAR-reor-red-gp	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	PAR-strict	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	PAR-strict	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 411. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	PAR-strict	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	PAR-strict	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 209. Reason: clause index has no reduction sequence: 55559
+damaged certificate (cake_lpr)	PAR-strict	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	CEN-radial-order	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	CEN-radial-order	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 103. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	CEN-radial-order	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	CEN-radial-order	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 51. Reason: clause index has no reduction sequence: 11548
+damaged certificate (cake_lpr)	CEN-radial-order	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 1. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	FIX-antichain30to33+core	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	FIX-antichain30to33+core	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 1416. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	FIX-antichain30to33+core	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	FIX-antichain30to33+core	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 702. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	FIX-antichain30to33+core	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	SUP32-single00	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	SUP32-single00	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 31732. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	SUP32-single00	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	SUP32-single00	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 15865. Reason: clause index has no reduction sequence: 493796
+damaged certificate (cake_lpr)	SUP32-single00	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	SUP32-pair00	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	SUP32-pair00	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 15543. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	SUP32-pair00	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	SUP32-pair00	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 7767. Reason: clause index has no reduction sequence: 571147
+damaged certificate (cake_lpr)	SUP32-pair00	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	SUP28-case00	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	SUP28-case00	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 22033. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	SUP28-case00	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	SUP28-case00	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 11015. Reason: clause index has no reduction sequence: 399670
+damaged certificate (cake_lpr)	SUP28-case00	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	SUP28-case08g	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	SUP28-case08g	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 24436. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	SUP28-case08g	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	SUP28-case08g	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 12218. Reason: clause index has no reduction sequence: 285945
+damaged certificate (cake_lpr)	SUP28-case08g	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	SUP-hex15+core	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	SUP-hex15+core	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 148457. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	SUP-hex15+core	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	SUP-hex15+core	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 74073. Reason: clause index has no reduction sequence: 83379
+damaged certificate (cake_lpr)	SUP-hex15+core	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	CTRL-radial18	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	CTRL-radial18	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 176633. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	CTRL-radial18	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	CTRL-radial18	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 88178. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	CTRL-radial18	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+damaged certificate (cake_lpr)	ARE-pattern00+core	the certificate itself	accepted	accepted	as expected	s VERIFIED UNSAT
+damaged certificate (cake_lpr)	ARE-pattern00+core	hints of the final step removed	rejected	rejected	as expected	c Checking failed at line: 58. Reason: pivot must be non-zero
+damaged certificate (cake_lpr)	ARE-pattern00+core	final step removed	rejected	rejected	as expected	c empty clause not derived at end of proof
+damaged certificate (cake_lpr)	ARE-pattern00+core	one literal of a derived clause negated	rejected	rejected	as expected	c Checking failed at line: 28. Reason: clause index has no reduction sequence: 2
+damaged certificate (cake_lpr)	ARE-pattern00+core	one used input clause replaced by a tautology	rejected	rejected	as expected	c Checking failed at line: 0. Reason: clause not empty or singleton after reduction
+clause check	W8-cap43 with its own hypotheses	unchanged	accepted	accepted	as expected	clauses 6475 header 6475 unjustified 0 : unit_hypothesis=188 GP=1428 acyclic=4 convex_definition=4532 no_K=323
+clause check	W8-cap43 read with cap sizes 5+2	changed specification or changed clause	rejected	rejected	as expected	clauses 6475 header 6475 unjustified 1 : unit_hypothesis=187 subsumed_by_unit=30 GP=1417 acyclic=4 convex_definition=4515 no_K=321
+clause check	W8-cap5 read as 4+1	changed specification or changed clause	rejected	rejected	as expected	clauses 3163 header 3163 unjustified 1 : unit_hypothesis=117 subsumed_by_unit=15 GP=1252 acyclic=3 convex_definition=1680 no_K=95
+clause check	W12-6-5 without the order units	changed specification or changed clause	rejected	rejected	as expected	clauses 26343 header 26343 unjustified 25 : unit_hypothesis=461 subsumed_by_unit=1 GP=8454 acyclic=1367 convex_definition=14065 no_K=1970
+clause check	W12-6-5 read with K=9	changed specification or changed clause	rejected	rejected	as expected	clauses 26343 header 26343 unjustified 1959 : unit_hypothesis=461 unit_order=25 subsumed_by_unit=1 GP=8454 acyclic=1367 convex_definition=14065 no_K=11
+clause check	EXT27 with one old point moved	changed specification or changed clause	rejected	rejected	as expected	clauses 38583 header 38583 unjustified 675 : GP=19389 acyclic=675 convex_definition=16717 no_K=1127
+clause check	NEST-chain10 without the containment of the innermost orbit	changed specification or changed clause	rejected	rejected	as expected	clauses 70618 header 70618 unjustified 1489 : GP=44765 acyclic=517 convex_definition=16518 no_K=7329
+clause check	CC2-chain without the inner containment	changed specification or changed clause	rejected	rejected	as expected	clauses 2462 header 2462 unjustified 190 : subsumed_by_unit=307 GP=1193 acyclic=21 convex_definition=656 no_K=95
+clause check	W8-cap43 with the first literal of clause 1101 negated	changed specification or changed clause	rejected	rejected	as expected	clauses 6475 header 6475 unjustified 1 : unit_hypothesis=188 GP=1427 acyclic=4 convex_definition=4532 no_K=323
+clause check	W8-cap43 with the first literal of clause 4663 negated	changed specification or changed clause	rejected	rejected	as expected	clauses 6475 header 6475 unjustified 1 : unit_hypothesis=188 GP=1428 acyclic=4 convex_definition=4531 no_K=323
+clause check	W8-cap43 with the first literal of clause 6257 negated	changed specification or changed clause	rejected	rejected	as expected	clauses 6475 header 6475 unjustified 1 : unit_hypothesis=188 GP=1428 acyclic=4 convex_definition=4531 no_K=323
+satisfiable control (second encoder)	CTRL-cap42	labels 24 K 7 variables 4217 clauses 711176 polygon clauses 115368	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-cap33	labels 24 K 7 variables 4217 clauses 711176 polygon clauses 115368	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-cap40	labels 18 K 7 variables 1291 clauses 133406 polygon clauses 10608	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-chain2	labels 12 K 7 variables 236 clauses 12249 polygon clauses 264	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-parent22	labels 21 K 7 variables 2438 clauses 326319 polygon clauses 38760	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-common1	labels 15 K 7 variables 605 clauses 45926 polygon clauses 2145	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-common2anti	labels 18 K 7 variables 1291 clauses 133064 polygon clauses 10608	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-inc5	labels 19 K 7 variables 1342 clauses 173552 polygon clauses 10608	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-common5	labels 22 K 7 variables 2508 clauses 405330 polygon clauses 38760	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-direct8	labels 24 K 7 variables 4217 clauses 711193 polygon clauses 115368	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-directparent7	labels 24 K 7 variables 4217 clauses 710852 polygon clauses 115368	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-inc5-free	labels 18 K 7 variables 1291 clauses 132934 polygon clauses 10608	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-common5-free	labels 21 K 7 variables 2438 clauses 325639 polygon clauses 38760	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-LM-opposite-phase0	labels 12 K 7 variables 236 clauses 12302 polygon clauses 264	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-LM-same-phase0	labels 12 K 7 variables 236 clauses 12302 polygon clauses 264	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-LM-same-phase1	labels 12 K 7 variables 236 clauses 12302 polygon clauses 264	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-LM-three-phase0	labels 9 K 7 variables 67 clauses 2097 polygon clauses 12	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-parent32	labels 24 K 7 variables 4217 clauses 710847 polygon clauses 115368	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-nest9	labels 28 K 7 variables 6943 clauses 1652692 polygon clauses 296010	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-chain9-free	labels 27 K 7 variables 6826 clauses 1418449 polygon clauses 296010	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	CTRL-ext27to31	labels 31 K 7 variables 14964 clauses 1552536 polygon clauses 98539	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder, lazy)	CTRL-cap10-k8	hull hexagon and ten orbits in one cap family, no convex 8-set	satisfiable	satisfiable	as expected	a model that violates no clause after 75 rounds (36 labels)
+satisfiable control (second encoder, lazy)	CTRL-direct9-k8	the nine-orbit formula with K=8 in place of 7	satisfiable	satisfiable	as expected	a model that violates no clause after 10 rounds
+satisfiable control (second encoder)	P8-n62_p32	count pattern that Theorem 9 does not exclude, thirty points	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	P8-n62_p41	count pattern that Theorem 9 does not exclude, thirty points	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	P8-n62_p42	count pattern that Theorem 9 does not exclude, thirty points	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	P8-n53_p32	count pattern that Theorem 9 does not exclude, thirty points	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	P8-n53_p33	count pattern that Theorem 9 does not exclude, thirty points	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	P8-n53_p42	count pattern that Theorem 9 does not exclude, thirty points	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	P8-n44_p22	count pattern that Theorem 9 does not exclude, thirty points	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	P8-n44_p33	count pattern that Theorem 9 does not exclude, thirty points	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	P8-n44_p42	count pattern that Theorem 9 does not exclude, thirty points	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	P8-n71_p41	count pattern that Theorem 9 does not exclude, thirty points	satisfiable	satisfiable	as expected	
+satisfiable control (second encoder)	P8-n80_p40	count pattern that Theorem 9 does not exclude, thirty points	satisfiable	satisfiable	as expected	
+satisfiable control (auxiliary lemma)	AUX-cap-some	without the last 6 clause(s), that is without the negated conclusion	satisfiable	satisfiable	as expected	
+satisfiable control (auxiliary lemma)	AUX-cap-one	without the last 1 clause(s), that is without the negated conclusion	satisfiable	satisfiable	as expected	
+satisfiable control (auxiliary lemma)	AUX-designated5	without the last 1 clause(s), that is without the negated conclusion	satisfiable	satisfiable	as expected	
+satisfiable control (auxiliary lemma)	AUX-designated6	without the last 1 clause(s), that is without the negated conclusion	satisfiable	satisfiable	as expected	
+satisfiable control (auxiliary lemma)	AUX-designated7	without the last 1 clause(s), that is without the negated conclusion	satisfiable	satisfiable	as expected	
+satisfiable control (auxiliary lemma)	AUX-designated8	without the last 1 clause(s), that is without the negated conclusion	satisfiable	satisfiable	as expected	
+satisfiable control (auxiliary lemma)	AUX-dichotomy	without the last 1 clause(s), that is without the negated conclusion	satisfiable	satisfiable	as expected	
+satisfiable control (auxiliary lemma)	AUX-orientation	without the last 1 clause(s), that is without the negated conclusion	satisfiable	satisfiable	as expected	
+satisfiable control (auxiliary lemma)	AUX-two-triangles	without the last 12 clause(s), that is without the negated conclusion	satisfiable	satisfiable	as expected	
+coordinate control (second encoder)	CTRL-direct8	an actual point set satisfies every clause (711193 clauses)	0 violated	0 violated	as expected	
+coordinate control (second encoder)	CTRL-direct8	an actual point set satisfies every clause (711193 clauses)	0 violated	0 violated	as expected	
+coordinate control (second encoder)	CTRL-directparent7	an actual point set satisfies every clause (710852 clauses)	0 violated	0 violated	as expected	
+coordinate control (second encoder)	CTRL-chain9-free	an actual point set satisfies every clause (1418449 clauses)	0 violated	0 violated	as expected	
+coordinate control (second encoder)	CTRL-inc5-free	an actual point set satisfies every clause (132934 clauses)	0 violated	0 violated	as expected	
+coordinate control (second encoder)	CTRL-ext27to31	an actual point set satisfies every clause (1552536 clauses)	0 violated	0 violated	as expected	
+coordinate control (second encoder, lazy)	width12-36 in the 5+5 octagon specification, K=8	base clauses 159826 violated 0; transitivity or polygon clauses violated: 0 transitivity 0 polygons 0 as expected	no violation	no violation	as expected	
+coordinate control (second encoder, lazy)	width12-36 in the 5+5 octagon specification, K=7	base clauses 159826 violated 0; transitivity or polygon clauses violated: 1000 transitivity 0 polygons 1000 as expected	violations	violations	as expected	
+exact check	nested9-27 with the centre	the nine nested orbits and the centre	largest convex subset 7	largest convex subset 7	as expected	
