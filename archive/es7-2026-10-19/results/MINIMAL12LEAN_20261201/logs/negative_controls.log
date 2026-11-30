@@ -1,0 +1,20 @@
+undamaged copy: accepted by both programs
+rejected: note: one coordinate                       check_note: FAILED: certificate.json differs from the note's table
+rejected: note: tau reversed on one orbit            check_note: FAILED: Lean `turn` = the note's tau under sourceLabels
+rejected: note: rho                                  check_note: FAILED: Lean `reflectionTable` = the note's rho
+rejected: note: one GP sign                          check_note: FAILED: GP row
+rejected: note: one hull label                       check_note: FAILED: the note states the hull cycles (2,11,18,3,10,19), (4,20,12), (0,16,8)
+rejected: note: orbit product D                      check_note: FAILED: the note's definition of D
+rejected: certificate.json: one coordinate           check_note: FAILED: certificate.json differs from the note's table | lean_data: AssertionError
+rejected: c3-cut.json: one sign                      check_note: FAILED: Lean `cutSeeds` = the 28 sign requirements of c3-cut.json (negative ones with two  | lean_data: AssertionError
+rejected: Data.lean: one coordinate                  check_note: FAILED: Lean coordinates differ from the note's table | lean_data: Lean certificate data differ from the portable originals.
+rejected: Data.lean: one sign bit                    check_note: FAILED: positiveMasks | lean_data: Lean certificate data differ from the portable originals.
+rejected: Data.lean: one interior witness            check_note: FAILED: exactly 111 of the 495 four-subsets have an interior point; Lean `interiorWitnesse | lean_data: Lean certificate data differ from the portable originals.
+rejected: Data.lean: one seed reversed               check_note: FAILED: every Lean factor is positive in the sign table | lean_data: Lean certificate data differ from the portable originals.
+rejected: Data.lean: one comparison sign             check_note: FAILED: a Lean comparison is not a Pluecker relation | lean_data: Lean certificate data differ from the portable originals.
+rejected: Data.lean: larger and smaller exchanged    check_note: FAILED: a Lean comparison is not a Pluecker relation | lean_data: Lean certificate data differ from the portable originals.
+rejected: Data.lean: one contraction vector          check_note: FAILED: Lean `contractionVectors` represent all 12 one-element contractions (1,728 ordered | lean_data: Lean certificate data differ from the portable originals.
+rejected: Data.lean: reflection table                check_note: FAILED: Lean `reflectionTable` = the note's rho | lean_data: Lean certificate data differ from the portable originals.
+rejected: Data.lean: six-set                         check_note: FAILED: Lean `sixWitness` = the outer layer | lean_data: Lean certificate data differ from the portable originals.
+rejected: Data.lean: label order                     check_note: FAILED: Lean coordinates differ from the note's table | lean_data: Lean certificate data differ from the portable originals.
+ALL 18 DAMAGED INPUTS REJECTED

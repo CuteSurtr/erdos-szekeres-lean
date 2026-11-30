@@ -1,0 +1,283 @@
+$ python3 docs/certificates/minimal12/verify.py --self-test
+{
+  "verified": true,
+  "coordinate_overlap_comparisons": 660,
+  "derived_orientation_triples": 220,
+  "derived_sign_table_sha256": "390efa0357d7b8a78840606e42c1682e5977f1bcec9ee63f8df5c334b213f379",
+  "representative_margins": [
+    [
+      0,
+      4
+    ],
+    [
+      2,
+      12
+    ],
+    [
+      3,
+      11
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "translated_deletion_determinants": 1980,
+  "rank3_exchange_checks": 145200,
+  "acyclic_circuits_checked": 495,
+  "seven_subsets_checked": 792,
+  "abstract_convex_sevens": 0,
+  "convex_six_witness": [
+    2,
+    3,
+    10,
+    11,
+    18,
+    19
+  ],
+  "group_size": 6,
+  "gp_seed_inequalities": 4,
+  "lifted_gp_inequalities": 24,
+  "distinct_product_brackets": 48,
+  "factors_on_each_side": 48,
+  "individual_sign_brackets_used": 84,
+  "exact_individual_factor_cancellation": true,
+  "theorem": "A uniform acyclic rank-three twelve-point oriented matroid with no convex seven is nonrealizable, while every proper restriction is realized by integer coordinates. Every proper minor is realizable as well: any minor involving a contraction has rank at most 2.",
+  "portable_certificate_sha256": "43fce6d2662618a97d84403f3b4ff92db318734bca1d564cb5ef382ea8e3cace",
+  "negative_controls": [
+    {
+      "mutation": "duplicate_coordinate",
+      "rejected": true,
+      "reason": "A coordinate witness has a collinear triple."
+    },
+    {
+      "mutation": "reflect_one_witness",
+      "rejected": true,
+      "reason": "Coordinate witnesses disagree on an overlapping triple."
+    },
+    {
+      "mutation": "change_one_GP_comparison",
+      "rejected": true,
+      "reason": "The product factors do not cancel individually."
+    }
+  ]
+}
+exit 0
+$ python3 docs/certificates/minimal12/symmetry.py
+{
+  "verified": true,
+  "candidates": 264,
+  "permutation_group": "S3",
+  "group_order": 6,
+  "permutation_order_distribution": {
+    "1": 1,
+    "2": 3,
+    "3": 2
+  },
+  "derived_sign_table_sha256": "390efa0357d7b8a78840606e42c1682e5977f1bcec9ee63f8df5c334b213f379",
+  "symmetries": [
+    {
+      "images": [
+        0,
+        2,
+        3,
+        4,
+        8,
+        10,
+        11,
+        12,
+        16,
+        18,
+        19,
+        20
+      ],
+      "global_sign": 1,
+      "element_signs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "order": 1
+    },
+    {
+      "images": [
+        0,
+        19,
+        18,
+        12,
+        16,
+        11,
+        10,
+        4,
+        8,
+        3,
+        2,
+        20
+      ],
+      "global_sign": -1,
+      "element_signs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "order": 2
+    },
+    {
+      "images": [
+        8,
+        3,
+        2,
+        20,
+        0,
+        19,
+        18,
+        12,
+        16,
+        11,
+        10,
+        4
+      ],
+      "global_sign": -1,
+      "element_signs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "order": 2
+    },
+    {
+      "images": [
+        8,
+        10,
+        11,
+        12,
+        16,
+        18,
+        19,
+        20,
+        0,
+        2,
+        3,
+        4
+      ],
+      "global_sign": 1,
+      "element_signs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "order": 3
+    },
+    {
+      "images": [
+        16,
+        11,
+        10,
+        4,
+        8,
+        3,
+        2,
+        20,
+        0,
+        19,
+        18,
+        12
+      ],
+      "global_sign": -1,
+      "element_signs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "order": 2
+    },
+    {
+      "images": [
+        16,
+        18,
+        19,
+        20,
+        0,
+        2,
+        3,
+        4,
+        8,
+        10,
+        11,
+        12
+      ],
+      "global_sign": 1,
+      "element_signs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "order": 3
+    }
+  ]
+}
+exit 0
+$ python3 docs/certificates/minimal12/verify_cut.py
+{
+  "verified": true,
+  "required_signs": 28,
+  "C3_seed_rows": 8,
+  "ordinary_GP_comparisons": 24,
+  "ordinary_bracket_factors": 48,
+  "reflection_required_of_target": false
+}
+exit 0

@@ -1,6 +1,8 @@
 # A twelve-point minimal nonrealizability obstruction with threefold symmetry
 
-Technical note — 22 October 2026
+Technical note — 22 October 2026. Lean formalization written on 24 November
+2026, except the summary module of 1 December; rebuilt, audited and compared
+with this note on 1 December 2026 (KST).
 
 We give an explicit uniform acyclic rank-three oriented matroid on twelve
 elements that is not realizable over the reals, although every proper minor
@@ -8,15 +10,19 @@ is realizable. It has a free threefold symmetry and no abstract convex
 heptagon. Four comparisons of determinant orbit products prove
 nonrealizability; their expansion uses 24 ordinary Grassmann–Plücker
 inequalities. Four small integer coordinate tables prove deletion-minimality.
-The data and an offline exact verifier accompany this note.
+The data, an offline exact verifier and a Lean formalization accompany this
+note.
 
 **Status.** This is a reproducible example and a realizability filter for the
 present Erdős–Szekeres search. Minimal nonrealizable oriented matroids and
 product certificates are classical. The example is distinct from the two
 specific constructions compared below, but historical novelty of its
-reorientation class or short certificate is **not established**. No new
-general bound for ES(7), completed 33-point exclusion, or Lean formalization
-is claimed.
+reorientation class or short certificate is **not established**. The theorem
+of section 1 and both orientations of the filter of section 3 are
+**Lean-checked** (standard axioms only; a minor is given by its chirotope, see
+section 5, which also lists what is not in Lean). They were built and audited
+on one machine, and no person has reviewed them. No new general bound for ES(7)
+and no completed 33-point exclusion is claimed.
 
 ## 1. The order type and its proper deletions
 
@@ -225,9 +231,99 @@ families establishes a new reorientation class. The useful, verified content
 here is the explicit example, small deletion realizations, short certificate,
 and reusable filter.
 
-## 5. Reproduction and provenance
+## 5. Lean formalization
 
-From the repository root, Python 3.10 or later suffices:
+The modules of [ErdosSzekeres/Minimal12](../ErdosSzekeres/Minimal12) belong to
+the library ([entry point](../ErdosSzekeres/Minimal12.lean),
+[summary](../ErdosSzekeres/Minimal12/Summary.lean)). They use the labels
+$0,\ldots,11$, where $3i+t$ is phase $t$ of orbit $i$ as in section 3; the
+table `sourceLabels` lists the labels of this note in that order. The finite
+checks on the table are evaluated by the Lean kernel (`decide +kernel`). There
+is no native evaluation, no SAT input and no hypothesis.
+
+All names below are in the namespace `ErdosSzekeres.Minimal12`.
+
+| This note | Lean |
+| --- | --- |
+| The theorem of section 1 in one statement, with general definitions | `exists_minimal_nonrealizable` |
+| Chirotope axioms: alternating signs, basis exchange | `signs_alternate`, `rank_three_exchange` |
+| Uniform; acyclic | `uniform`; `acyclic` |
+| Maximum abstract convex subset size six; every seven labels contain an interior-point circuit | `convex_maximum`; `seven_has_interior` |
+| The free orientation-preserving action of $C_3$; the reversal by $\rho$ and $\rho\tau\rho=\tau^{-1}$ | `turn_preserves_table`, `dihedral_action`; `reflection_reverses_table` |
+| 1. Not realizable: by vectors in $\mathbf R^3$; by points of the plane; no member of the reorientation class | `vector_nonrealizable`; `nonrealizable`; `reorientation_nonrealizable` |
+| 2. Every proper minor: every proper restriction has integer plane points; every one-element contraction has integer vectors; all contractions with any later deletions | `proper_restriction_integer_realizable`; `contractions_realized`; `proper_minors_integral` |
+| 3. The group of the reorientation class is $S_3$; the orders $1,2,2,2,3,3$ | `preservesClass_iff`, `mem_symmetryGroup`, `symmetryEquivS3`; `motion_orders`, `class_orders` |
+| Every deletion as 11 real points in general position with largest convex polygon exactly 6; abstract and ordinary convexity agree on realized sets of at least four labels | `deletion_geometry`; `real_convex_iff` |
+| The filter of section 3 and its global reversal | `cyclic_cut_impossible`, `cyclic_reversed_cut_impossible` |
+
+How to read the statements:
+
+- A realization is a map from the labels to $\mathbf R^3$ whose determinants
+  are positive exactly where the table has $+1$ and negative exactly where it
+  has $-1$. The oriented matroid is the pair $`\{\chi,-\chi\}`$, and the
+  summary states both signs.
+- Mathlib v4.24.0 has no oriented matroids. The summary defines the rank-three
+  chirotope axioms, uniformity, acyclicity, realizability (also of the proper
+  minors), abstract convexity and the reorientation class for an arbitrary sign
+  map, without the table.
+- A minor is given by its chirotope in the usual way (see [5]; cited from
+  memory): $\chi$ with independent labels filled in, namely a basis of the
+  contracted set and, if a deletion lowers the rank, labels that restore it. No
+  filled-in label gives the proper restrictions, one or two give the minors of
+  rank two and one, and rank zero has nothing to realize. The rank-one part
+  holds for every sign table; the content is in ranks three and two.
+  `ProperMinorsRealizable` (in the summary) and `proper_minors_integral` are
+  stated in these terms; this description is taken as the definition and not
+  derived from another definition of minors.
+- The Lean proof of assertion 1 uses the 24 expanded comparisons of section 2,
+  not the four orbit products. The proof of assertion 2 gives explicit vectors
+  instead of the general rank-two theorem. The proof of assertion 3 does not
+  follow the 264-candidate computation of section 4: counts of adjacent pairs
+  in the twelve contractions identify the six permutations.
+
+Not in Lean: the comparison with prior work in section 4 and any statement about
+novelty; the minimum determinants, the hull cycles, and the count of 111 among
+the 495 four-subsets. Lean uses the list of 111 circuits but does not state that
+it is complete.
+
+The literals of [Data.lean](../ErdosSzekeres/Minimal12/Data.lean) are generated
+from the two JSON files by
+[lean_data.py](certificates/minimal12/lean_data.py); `--check`, which is also a
+unit test, compares them byte for byte. This link is checked in Python. On
+1 December 2026 a separately written program compared the table, permutations,
+hull cycles and product inequalities of this note with the JSON files and with
+the Lean literals, and recomputed the numbers of sections 1 to 3
+([program and log](../archive/es7-2026-10-19/results/MINIMAL12LEAN_20261201/README.md)).
+
+The Linux machine has a folder `formalize-20261122/minimal12` (8 files,
+[CLEANUP20261130](../archive/es7-2026-10-19/results/CLEANUP20261130/README.md)).
+It was not available for this work and **was not compared** with the modules
+above. Nothing here is claimed from it.
+
+A companion example is kept in a separate record,
+[CENTRAL14_20261201](../archive/es7-2026-10-19/results/CENTRAL14_20261201/README.md):
+a uniform acyclic rank-three sign table on 14 elements with a half-turn
+symmetry, no convex seven-subset (in Lean: every seven-subset contains a
+four-subset whose product of four signs is not 1; that this means a label inside
+the triangle of three others is checked in Python) and no realization by points
+of the plane.
+It is not part of the theorem above, and its minimality is not claimed.
+
+## 6. Reproduction and provenance
+
+The Lean proofs, from the repository root (Lean 4.24.0, Mathlib v4.24.0):
+
+```sh
+python3 docs/certificates/minimal12/lean_data.py --check
+lake build --wfail
+lake env python3 scripts/check_axioms.py
+```
+
+The records of the run of 1 December 2026 are in
+[VALIDATION.md](VALIDATION.md#minimal-twelve-element-obstruction--1-december-2026-kst)
+and in the [saved axiom report](validation/axiom-audit-minimal12-2026-12-01.txt).
+
+For the exact verifiers, Python 3.10 or later suffices:
 
 ```sh
 python3 docs/certificates/minimal12/verify.py --self-test

@@ -1,0 +1,27 @@
+ok    positiveMasks has 14 entries
+ok    central14_0.chirotope.json gives a sign for each of the 364 triples
+ok    Lean chi = the alternating extension of the 364 signs (all 2,744 ordered triples)
+ok    i -> 13-i preserves every sign; it is an involution without fixed points
+ok    all 1,001 circuits contain both signs (uniform and acyclic)
+ok    all 14*715 three-term Grassmann-Pluecker sign conditions hold
+ok    the full basis-exchange condition (B2') holds as well (14*78*364 choices; not stated in Lean)
+ok    Lean's convexFour (product of four signs) = no label inside the triangle of the other three, on all 1,001 four-sets
+ok    each of the 3,432 seven-subsets contains a non-convex four-subset
+info  largest abstractly convex subset: 6
+ok    the 12 prescribed area signs hold in the sign table
+ok    area_identity: the signed sum of 12 areas is identically zero (exact)
+ok    50 strict bracket-product comparisons with total weight 51 cancel exactly; 122 brackets are used
+ok    the 50 relations g0..g49 in no_realization are those of the certificate, in order
+ok    the final sum in no_realization uses each inequality with its weight
+ok    six named patterns
+ok    pattern00: 13 areas on 8 generators sum to zero identically
+ok    pattern01: 14 areas on 8 generators sum to zero identically
+ok    pattern02: 15 areas on 8 generators sum to zero identically
+ok    central14_0: 12 areas on 7 generators sum to zero identically
+ok    central14_1: 12 areas on 7 generators sum to zero identically
+ok    central14_2: 12 areas on 7 generators sum to zero identically
+ok    central14_0 and central14_1 are the same pattern (so five different patterns)
+ok    five different patterns
+ok    central14_0 is the area identity of Central14Witness
+ok    the six identities equal the pattern manifests
+ALL 25 CHECKS PASSED

@@ -1,0 +1,11 @@
+== the new files
+15 files, 1699 lines, 0 hits
+== the whole library and the audit
+ErdosSzekeres/Omission/CoupledLrat.lean:10: elab: elab "" name:ident ppSpace cnf:term:max ppSpace lrat:term:max : command => do
+ErdosSzekeres/Omission/CoupledLrat.lean:13: unsafe: let cnf ← unsafe evalTerm String (mkConst ``String) cnf
+ErdosSzekeres/Omission/CoupledLrat.lean:14: unsafe: let lrat ← unsafe evalTerm String (mkConst ``String) lrat
+ErdosSzekeres/Omission/CoupledSemantics.lean:22: constant: | constant (value : Bool)
+ErdosSzekeres/Omission/CoupledSemantics.lean:87: constant: | constant b => cases b <;> simp [Expr.neg, holds]
+226 files, 59291 lines, 5 hits
+== the companion modules (record CENTRAL14_20261201)
+4 files, 1390 lines, 0 hits

@@ -7,6 +7,39 @@ hashes are normalized. Earlier GitHub run/commit links refer to the original
 private repository and may not resolve in the public replacement. New hosted
 results are available in the [CI workflow](https://github.com/CuteSurtr/erdos-szekeres-lean/actions/workflows/ci.yml).
 
+## Minimal twelve-element obstruction — 1 December 2026 (KST)
+
+RESULTS row C11 is Lean-checked: the
+[note](MINIMAL12_OBSTRUCTION.md#5-lean-formalization) compares its statements
+with the Lean declarations, and
+`ErdosSzekeres.Minimal12.exists_minimal_nonrealizable` states the row in one
+theorem with general definitions. The thirteen Minimal12 modules were written
+on 24 November and copied unchanged; `Summary.lean` is new.
+`ErdosSzekeres/OmissionReplay.lean` (24 November, unchanged) adds three
+soundness lemmas of a packed arithmetic checker for omission trees. They change
+no RESULTS row.
+
+On one machine the maintained library was built from scratch in three stages:
+first the modules of about 3 GB or less, then the larger ones one at a time (one
+Lean process was ended there by the machine's memory guard, and the next command
+compiled its module), then
+`lake build --wfail` on the whole library, repeated after a last extension of
+`Summary.lean` (**3,324 jobs**, exit 0, no warning). Twenty-nine new audit
+lines extend the audit to **616 declarations** (615 theorems and the
+isomorphism `symmetryEquivS3`); the
+[saved audit](validation/axiom-audit-minimal12-2026-12-01.txt) uses only
+`propext`, `Classical.choice` and `Quot.sound`. The Python suite, run in an
+export of the repository, reports 130 tests: 103 pass and 27 optional tests
+skip. The literal tables of `Data.lean` were compared with the note and the two
+JSON certificates by the generator and by a separately written program; damaged
+inputs were rejected. The
+[record](../archive/es7-2026-10-19/results/MINIMAL12LEAN_20261201/README.md)
+has the logs.
+
+Not done: the hosted CI has not run this version, no person has reviewed it,
+and the folder `formalize-20261122/minimal12` of the Linux machine was not
+compared.
+
 ## ES(8) ≤ 311 — 19 October 2026
 
 The [311 record](../experiments/omission-final311-2026-10-14/README.md) lowers

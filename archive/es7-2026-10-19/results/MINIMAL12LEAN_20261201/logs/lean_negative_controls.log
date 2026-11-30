@@ -1,0 +1,13 @@
+undamaged copy: all 13 modules compile (144 s)
+rejected: one comparison sign                                in Cut           M12Neg/Cut.lean:114:69: error: Tactic `decide` proved that the proposition
+rejected: larger and smaller product exchanged in one row    in Cut           M12Neg/Cut.lean:114:69: error: Tactic `decide` proved that the proposition
+rejected: one factor of one row                              in Cut           M12Neg/Cut.lean:114:69: error: Tactic `decide` proved that the proposition
+rejected: one seed reversed                                  in Cut           M12Neg/Cut.lean:114:69: error: Tactic `decide` proved that the proposition
+rejected: one point of a deletion moved                      in OrderType     M12Neg/OrderType.lean:53:26: error: Tactic `decide` proved that the proposition
+rejected: one sign of the table                              in OrderType     M12Neg/OrderType.lean:25:55: error: Tactic `decide` proved that the proposition
+rejected: reflection table                                   in OrderType     M12Neg/OrderType.lean:94:63: error: Tactic `decide` proved that the proposition
+not counted: the first 60 interior witnesses removed         in Coverage      no object, but Lean aborted: Stack overflow detected. Aborting.
+rejected: one false interior witness                         in Combinatorics M12Neg/Combinatorics.lean:23:82: error: Tactic `decide` proved that the proposition
+rejected: a six-set that is not convex                       in Combinatorics M12Neg/Combinatorics.lean:39:5: error: Tactic `decide` proved that the proposition
+rejected: one contraction vector reversed                    in Combinatorics M12Neg/Combinatorics.lean:55:5: error: Tactic `decide` proved that the proposition
+10 DAMAGED TABLES REJECTED BY LEAN, NONE ACCEPTED, 1 NOT COUNTED

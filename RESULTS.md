@@ -10,7 +10,8 @@ labels lowered or qualified only, rows C2, C4, C5, D1, D2, D10 and D11). Later t
 back to CERTIFIED by a Linux re-certification with the proofs kept (RECERT20261125), and D11's floating-point steps were
 re-checked rigorously. On 26 November D1 was raised back to CERTIFIED by a re-solve of its 96 cube proofs
 (byte-identical to the deleted ones, kept; C6UPPER/receipts/resolve-20261126). On 30 November row C5 became Lean-checked
-modulo one CERTIFIED verdict (FORMAL20261122/fourfold). Results after 12 November (ES(8) ≤ 309 to
+modulo one CERTIFIED verdict (FORMAL20261122/fourfold). On 1 December row C11 became Lean-checked
+([MINIMAL12_OBSTRUCTION.md](docs/MINIMAL12_OBSTRUCTION.md), section 5). Results after 12 November (ES(8) ≤ 309 to
 302) are in the ES30xN records and the STATUS pages, not yet in this index.
 
 **The two ES(8) upper bounds (status of 26 November 2026; nothing is refereed):**
@@ -103,8 +104,8 @@ machine and 2,114 on another).
 ## B. Library theorems
 
 These are in the default library build, which the hosted CI workflow compiles. The theorems named in this section
-are among the 587 whose axioms the CI audit checks (`scripts/AxiomAudit.lean`). Check them with the commands of
-[README.md](README.md#build-and-verify).
+are among the 616 declarations whose axioms the CI audit checks (`scripts/AxiomAudit.lean`; 587 before 1 December
+2026; the 29 new ones were audited on one machine and have not yet been run by the hosted CI). Check them with the commands of [README.md](README.md#build-and-verify).
 
 | # | Result | Status | Lean declaration | Record | Reproduce |
 |---|---|---|---|---|---|
@@ -133,7 +134,7 @@ means only that none was found in the sources listed in
 | C8 | Mirror sets and the Erdős–Tuza–Valtr function N(n, a, b): N_mirror(2j) = 2 N(2j, j, 2j) + 2 and N_mirror(2j − 1) = 2 N(2j − 1, j, 2j − 1) for j ≥ 2; so N_mirror(k) = 2, 4, 8, 12, 32, 46 for k = 3, …, 8 | Upper bounds Lean-checked for every j, with N as a hypothesis; for k = 4, …, 8 the upper side is Lean-checked with no SAT input. Lower bounds: written proof (not refereed; independent AI-model reviews, not a person), its orientation estimates Lean-checked | `mirror_even_general`, `mirror_odd_general` | [MIRRORETV](archive/es7-2026-10-19/results/MIRRORETV/README.md) | MIRRORETV "Reproduction", from `$R` |
 | C9 | Splits of heptagon-free sets: in a heptagon-free set of at least 33 points every nontrivial z-split is unbalanced (one part a convex chain of at most 6 points, the other at least 27 points with no z-5-cap or no z-5-cup); such a split exists for some 33-point set if and only if N(7, 5, 7) ≥ 27 | Written proof, checked by an independent AI-model review (not a person); not refereed. Uses Baek's theorem as a black box. The 27-point witness and the split counts are EXACT | – | [ES7SPLIT](archive/es7-2026-10-19/results/ES7SPLIT/README.md) | ES7SPLIT "Reproduction", from `$R` |
 | C10 | Centrally symmetric sets of 2^(k−2) points with no convex k-gon exist for every k ≥ 3 except k = 4 | Existence follows from published work (Valtr's construction as described by Baek and Balko; the fourfold 16-point sets of Subercaseaux, Mackey, Qian and Heule). The records add EXACT instances (16, 32, 64 and 256 points for k = 6, 7, 8, 10) and a self-contained written proof for even k, reviewed | – | [SYM2](archive/es7-2026-10-19/results/SYM2/README.md), [SYMEVEN](archive/es7-2026-10-19/results/SYMEVEN/README.md) | `cd $R/SYM2 && python3 verify.py sym7_32points.txt 7`; SYMEVEN "Reproduction", from `$R` |
-| C11 | A minimal nonrealizable 12-element oriented matroid with a free threefold symmetry and no abstract convex 7-gon | EXACT (standard-library verifiers); not Lean-checked; novelty not established | `docs/certificates/minimal12/` | [MINIMAL12_OBSTRUCTION.md](docs/MINIMAL12_OBSTRUCTION.md) | `python3 docs/certificates/minimal12/verify.py --self-test` |
+| C11 | A minimal nonrealizable 12-element oriented matroid with a free threefold symmetry and no abstract convex 7-gon | **Lean-checked** since 1 Dec (library; standard axioms only, no SAT input; "minimal": every proper minor, given by its chirotope, is realizable). Built from scratch and audited on one machine; as of 1 Dec not run by the hosted CI and not reviewed by any person. Earlier, and still, EXACT (standard-library verifiers). Novelty not established. The Linux folder `formalize-20261122/minimal12` ([CLEANUP20261130](archive/es7-2026-10-19/results/CLEANUP20261130/README.md)) was not compared | `ErdosSzekeres.Minimal12.exists_minimal_nonrealizable` (the row in one statement); `vector_nonrealizable`, `reorientation_nonrealizable`, `proper_minors_integral`, `turn_preserves_table`, `dihedral_action`, `convex_maximum`, `symmetryEquivS3`; data `docs/certificates/minimal12/` | [MINIMAL12_OBSTRUCTION.md](docs/MINIMAL12_OBSTRUCTION.md) (§5: statement by statement), [MINIMAL12LEAN_20261201](archive/es7-2026-10-19/results/MINIMAL12LEAN_20261201/README.md) | `python3 docs/certificates/minimal12/lean_data.py --check`, `lake build --wfail`, `lake env python3 scripts/check_axioms.py`; `python3 docs/certificates/minimal12/verify.py --self-test` |
 
 ## D. Symmetric sets for octagons and beyond
 

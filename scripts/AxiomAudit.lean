@@ -601,3 +601,34 @@ import ErdosSzekeres
 #print axioms ErdosSzekeres.erdosSzekeresConjecture_iff_esNumber
 #print axioms ErdosSzekeres.esNumber_three
 #print axioms ErdosSzekeres.sixtyFive_le_esNumber_eight
+
+#print axioms ErdosSzekeres.Minimal12.cyclic_cut_impossible
+#print axioms ErdosSzekeres.Minimal12.cyclic_reversed_cut_impossible
+#print axioms ErdosSzekeres.Minimal12.nonrealizable
+#print axioms ErdosSzekeres.Minimal12.signs_alternate
+#print axioms ErdosSzekeres.Minimal12.uniform
+#print axioms ErdosSzekeres.Minimal12.acyclic
+#print axioms ErdosSzekeres.Minimal12.rank_three_exchange
+#print axioms ErdosSzekeres.Minimal12.proper_restriction_integer_realizable
+#print axioms ErdosSzekeres.Minimal12.contractions_realized
+#print axioms ErdosSzekeres.Minimal12.convex_maximum
+#print axioms ErdosSzekeres.Minimal12.seven_has_interior
+#print axioms ErdosSzekeres.Minimal12.real_convex_iff
+#print axioms ErdosSzekeres.Minimal12.deletion_geometry
+#print axioms ErdosSzekeres.Minimal12.affine_of_vectors
+#print axioms ErdosSzekeres.Minimal12.vector_nonrealizable
+#print axioms ErdosSzekeres.Minimal12.reorientation_nonrealizable
+#print axioms ErdosSzekeres.Minimal12.proper_minors_integral
+#print axioms ErdosSzekeres.Minimal12.preservesClass_iff
+#print axioms ErdosSzekeres.Minimal12.mem_symmetryGroup
+#print axioms ErdosSzekeres.Minimal12.symmetryEquivS3
+#print axioms ErdosSzekeres.Minimal12.motion_orders
+#print axioms ErdosSzekeres.Minimal12.class_orders
+#print axioms ErdosSzekeres.OmissionReplay.leaf_sound
+#print axioms ErdosSzekeres.OmissionReplay.run_sound
+#print axioms ErdosSzekeres.OmissionReplay.combine
+
+#print axioms ErdosSzekeres.Minimal12.turn_preserves_table
+#print axioms ErdosSzekeres.Minimal12.reflection_reverses_table
+#print axioms ErdosSzekeres.Minimal12.dihedral_action
+#print axioms ErdosSzekeres.Minimal12.exists_minimal_nonrealizable

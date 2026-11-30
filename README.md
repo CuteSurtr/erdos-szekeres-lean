@@ -54,7 +54,7 @@ lake env python3 scripts/check_residual32_continuation.py
 ```
 
 The [hosted CI](.github/workflows/ci.yml) runs these and further checks. The library has no `sorry` or `admit`, and
-the axiom audit covers 587 named theorems ([saved report](docs/validation/axiom-audit-lower-bound-2026-10-11.txt)).
+the axiom audit covers 616 named declarations ([saved report](docs/validation/axiom-audit-minimal12-2026-12-01.txt)).
 The finite ES(8) certificates are too large for CI: their records and the [validation guide](docs/VALIDATION.md) say
 how each check was run, and the ES(8) ≤ 310 check also needs search data kept outside Git
 ([RESULTS.md](RESULTS.md#a-es8-upper-bound), row A1).

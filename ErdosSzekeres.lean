@@ -65,3 +65,6 @@ import ErdosSzekeres.Omission.CoupledNineStructural
 import ErdosSzekeres.Omission.CoupledNineStructuralVariants
 import ErdosSzekeres.LowerBound.Construction
 import ErdosSzekeres.LowerBound.Number
+import ErdosSzekeres.Minimal12
+import ErdosSzekeres.Minimal12.Summary
+import ErdosSzekeres.OmissionReplay

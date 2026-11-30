@@ -1,0 +1,59 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+== compile Central14Witness
+'Central14Witness.triples_count' does not depend on any axioms
+'Central14Witness.seven_sets_count' does not depend on any axioms
+'Central14Witness.uniform_checked' depends on axioms: [propext]
+'Central14Witness.alternating_checked' depends on axioms: [propext]
+'Central14Witness.acyclic_checked' depends on axioms: [propext]
+'Central14Witness.gp_checked' depends on axioms: [propext]
+'Central14Witness.central_checked' depends on axioms: [propext]
+'Central14Witness.no_seven_checked' depends on axioms: [propext]
+'Central14Witness.no_translated_central_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Central14Witness.finite_checks' depends on axioms: [propext]
+'Central14Witness.uniform_checked' depends on axioms: [propext]
+'Central14Witness.alternating_checked' depends on axioms: [propext]
+'Central14Witness.acyclic_checked' depends on axioms: [propext]
+'Central14Witness.gp_checked' depends on axioms: [propext]
+'Central14Witness.central_checked' depends on axioms: [propext]
+'Central14Witness.no_seven_checked' depends on axioms: [propext]
+'Central14Witness.no_central_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Central14Witness.lean:1081:26: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Central14Witness.no_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+== compile CentralAreaObstructions
+'CentralAreaObstructions.pattern00_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralAreaObstructions.pattern01_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralAreaObstructions.pattern02_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralAreaObstructions.central14_0_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralAreaObstructions.central14_1_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralAreaObstructions.central14_2_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+== statements (written to statements.txt)
+== audit
+'Central14Witness.triples_count' does not depend on any axioms
+'Central14Witness.seven_sets_count' does not depend on any axioms
+'Central14Witness.uniform_checked' depends on axioms: [propext]
+'Central14Witness.alternating_checked' depends on axioms: [propext]
+'Central14Witness.acyclic_checked' depends on axioms: [propext]
+'Central14Witness.gp_checked' depends on axioms: [propext]
+'Central14Witness.central_checked' depends on axioms: [propext]
+'Central14Witness.no_seven_checked' depends on axioms: [propext]
+'Central14Witness.finite_checks' depends on axioms: [propext]
+'Central14Witness.area_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Central14Witness.no_central_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Central14Witness.area_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Central14Witness.no_translated_central_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Central14Witness.no_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralAreaObstructions.pattern00_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralAreaObstructions.pattern00_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralAreaObstructions.pattern01_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralAreaObstructions.pattern01_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralAreaObstructions.pattern02_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralAreaObstructions.pattern02_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralAreaObstructions.central14_0_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralAreaObstructions.central14_0_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralAreaObstructions.central14_1_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralAreaObstructions.central14_1_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralAreaObstructions.central14_2_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralAreaObstructions.central14_2_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 26 theorems: only standard Lean axioms.

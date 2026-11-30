@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "Lean": "4.24.0",
+  "mathlib_commit": "f897ebcf72cd16f89ab4577d0c826cd14afaafc7",
+  "allowed_reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "no_sorry_or_native_decide": true,
+  "records": [
+    {
+      "source": "Central14Witness.lean",
+      "log": "central14-lean.log",
+      "verified_exit_code": 0,
+      "theorems": [
+        "finite_checks",
+        "no_translated_central_realization",
+        "no_realization"
+      ],
+      "source_sha256": "bf63e8417180071d34dbcdc9018c422200c8a08bf00a89a0d0e62f2772cb6724",
+      "log_sha256": "2c0069ce9328f17f6f004606630e86f6b72e60747d8fe8d253d085cb9524728a"
+    },
+    {
+      "source": "CentralAreaObstructions.lean",
+      "log": "central-area-lean.log",
+      "verified_exit_code": 0,
+      "theorems": [
+        "pattern00_impossible",
+        "pattern01_impossible",
+        "pattern02_impossible",
+        "central14_0_impossible",
+        "central14_1_impossible",
+        "central14_2_impossible"
+      ],
+      "source_sha256": "17f823c9d6444e61531a3d7da9708fa8ebf0b60990c7e6bec39453e2d0ad06d6",
+      "log_sha256": "7ae83a37c1519a98fb7c97ac7baf8e501cb30f77e4098f8aff172112e50cc391"
+    }
+  ]
+}

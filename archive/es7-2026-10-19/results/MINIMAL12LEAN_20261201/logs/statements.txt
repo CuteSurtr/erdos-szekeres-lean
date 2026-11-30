@@ -1,0 +1,275 @@
+ErdosSzekeres.Minimal12.exists_minimal_nonrealizable: theorem
+ErdosSzekeres.Minimal12.bracket₃_eq_det: theorem
+ErdosSzekeres.Minimal12.cyclic_cut_impossible: theorem
+ErdosSzekeres.Minimal12.cyclic_reversed_cut_impossible: theorem
+ErdosSzekeres.Minimal12.nonrealizable: theorem
+ErdosSzekeres.Minimal12.signs_alternate: theorem
+ErdosSzekeres.Minimal12.uniform: theorem
+ErdosSzekeres.Minimal12.acyclic: theorem
+ErdosSzekeres.Minimal12.rank_three_exchange: theorem
+ErdosSzekeres.Minimal12.proper_restriction_integer_realizable: theorem
+ErdosSzekeres.Minimal12.contractions_realized: theorem
+ErdosSzekeres.Minimal12.convex_maximum: theorem
+ErdosSzekeres.Minimal12.seven_has_interior: theorem
+ErdosSzekeres.Minimal12.real_convex_iff: theorem
+ErdosSzekeres.Minimal12.deletion_geometry: theorem
+ErdosSzekeres.Minimal12.affine_of_vectors: theorem
+ErdosSzekeres.Minimal12.vector_nonrealizable: theorem
+ErdosSzekeres.Minimal12.reorientation_nonrealizable: theorem
+ErdosSzekeres.Minimal12.proper_minors_integral: theorem
+ErdosSzekeres.Minimal12.preservesClass_iff: theorem
+ErdosSzekeres.Minimal12.mem_symmetryGroup: theorem
+ErdosSzekeres.Minimal12.symmetryEquivS3: definition
+ErdosSzekeres.Minimal12.motion_orders: theorem
+ErdosSzekeres.Minimal12.class_orders: theorem
+ErdosSzekeres.Minimal12.turn_preserves_table: theorem
+ErdosSzekeres.Minimal12.reflection_reverses_table: theorem
+ErdosSzekeres.Minimal12.dihedral_action: theorem
+ErdosSzekeres.OmissionReplay.leaf_sound: theorem
+ErdosSzekeres.OmissionReplay.run_sound: theorem
+ErdosSzekeres.OmissionReplay.combine: theorem
+structure ErdosSzekeres.Minimal12.IsChirotope.{u_1} {E : Type u_1} (χ : E → E → E → ℤ) : Prop
+number of parameters: 2
+fields:
+  ErdosSzekeres.Minimal12.IsChirotope.sign : ∀ (a b c : E), χ a b c = -1 ∨ χ a b c = 0 ∨ χ a b c = 1
+  ErdosSzekeres.Minimal12.IsChirotope.nonzero : ∃ a b c, χ a b c ≠ 0
+  ErdosSzekeres.Minimal12.IsChirotope.swap : ∀ (a b c : E), χ a c b = -χ a b c
+  ErdosSzekeres.Minimal12.IsChirotope.cycle : ∀ (a b c : E), χ b c a = χ a b c
+  ErdosSzekeres.Minimal12.IsChirotope.exchange : ∀ (x₁ x₂ x₃ y₁ y₂ y₃ : E),
+      χ x₁ x₂ x₃ * χ y₁ y₂ y₃ ≠ 0 →
+        χ y₁ x₂ x₃ * χ x₁ y₂ y₃ = χ x₁ x₂ x₃ * χ y₁ y₂ y₃ ∨
+          χ y₂ x₂ x₃ * χ y₁ x₁ y₃ = χ x₁ x₂ x₃ * χ y₁ y₂ y₃ ∨ χ y₃ x₂ x₃ * χ y₁ y₂ x₁ = χ x₁ x₂ x₃ * χ y₁ y₂ y₃
+constructor:
+  ErdosSzekeres.Minimal12.IsChirotope.mk.{u_1} {E : Type u_1} {χ : E → E → E → ℤ}
+    (sign : ∀ (a b c : E), χ a b c = -1 ∨ χ a b c = 0 ∨ χ a b c = 1) (nonzero : ∃ a b c, χ a b c ≠ 0)
+    (swap : ∀ (a b c : E), χ a c b = -χ a b c) (cycle : ∀ (a b c : E), χ b c a = χ a b c)
+    (exchange :
+      ∀ (x₁ x₂ x₃ y₁ y₂ y₃ : E),
+        χ x₁ x₂ x₃ * χ y₁ y₂ y₃ ≠ 0 →
+          χ y₁ x₂ x₃ * χ x₁ y₂ y₃ = χ x₁ x₂ x₃ * χ y₁ y₂ y₃ ∨
+            χ y₂ x₂ x₃ * χ y₁ x₁ y₃ = χ x₁ x₂ x₃ * χ y₁ y₂ y₃ ∨ χ y₃ x₂ x₃ * χ y₁ y₂ x₁ = χ x₁ x₂ x₃ * χ y₁ y₂ y₃) :
+    IsChirotope χ
+def ErdosSzekeres.Minimal12.IsUniform.{u_1} : {E : Type u_1} → (E → E → E → ℤ) → Prop :=
+fun {E} χ => ∀ (a b c : E), a ≠ b → a ≠ c → b ≠ c → χ a b c ≠ 0
+def ErdosSzekeres.Minimal12.circuit.{u_1} : {E : Type u_1} → (E → E → E → ℤ) → E → E → E → E → Fin 4 → ℤ :=
+fun {E} χ a b c d => ![χ b c d, -χ a c d, χ a b d, -χ a b c]
+def ErdosSzekeres.Minimal12.IsAcyclic.{u_1} : {E : Type u_1} → (E → E → E → ℤ) → Prop :=
+fun {E} χ =>
+  ∀ (a b c d : E),
+    a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d → (∃ i, 0 < circuit χ a b c d i) ∧ ∃ i, circuit χ a b c d i < 0
+def ErdosSzekeres.Minimal12.SameSign : ℝ → ℤ → Prop :=
+fun x s => (0 < x ↔ 0 < s) ∧ (x < 0 ↔ s < 0)
+def ErdosSzekeres.Minimal12.Realizable.{u_1} : {E : Type u_1} → (E → E → E → ℤ) → Prop :=
+fun {E} χ => ∃ p, ∀ (a b c : E), SameSign (Matrix.det ![p a, p b, p c]) (χ a b c)
+structure ErdosSzekeres.Minimal12.ProperMinorsRealizable.{u_1} {E : Type u_1} (χ : E → E → E → ℤ) : Prop
+number of parameters: 2
+fields:
+  ErdosSzekeres.Minimal12.ProperMinorsRealizable.rank_three : ∀ (F : Set E),
+      F ≠ Set.univ → ∃ p, ∀ x ∈ F, ∀ y ∈ F, ∀ z ∈ F, SameSign (Matrix.det ![p x, p y, p z]) (χ x y z)
+  ErdosSzekeres.Minimal12.ProperMinorsRealizable.rank_two : ∀ (a : E),
+      ∃ p, ∀ (x y : E), SameSign (Matrix.det ![p x, p y]) (χ a x y)
+  ErdosSzekeres.Minimal12.ProperMinorsRealizable.rank_one : ∀ (a b : E), ∃ p, ∀ (x : E), SameSign (p x) (χ a b x)
+constructor:
+  ErdosSzekeres.Minimal12.ProperMinorsRealizable.mk.{u_1} {E : Type u_1} {χ : E → E → E → ℤ}
+    (rank_three :
+      ∀ (F : Set E), F ≠ Set.univ → ∃ p, ∀ x ∈ F, ∀ y ∈ F, ∀ z ∈ F, SameSign (Matrix.det ![p x, p y, p z]) (χ x y z))
+    (rank_two : ∀ (a : E), ∃ p, ∀ (x y : E), SameSign (Matrix.det ![p x, p y]) (χ a x y))
+    (rank_one : ∀ (a b : E), ∃ p, ∀ (x : E), SameSign (p x) (χ a b x)) : ProperMinorsRealizable χ
+def ErdosSzekeres.Minimal12.Inside.{u_1} : {E : Type u_1} → (E → E → E → ℤ) → E → E → E → E → Prop :=
+fun {E} χ p a b c => 0 < χ a b c * χ a b p ∧ 0 < χ a b c * χ b c p ∧ 0 < χ a b c * χ c a p
+def ErdosSzekeres.Minimal12.ConvexIn.{u_1} : {E : Type u_1} → (E → E → E → ℤ) → Finset E → Prop :=
+fun {E} χ s => ∀ p ∈ s, ∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s, ¬Inside χ p a b c
+def ErdosSzekeres.Minimal12.FreeThreefold.{u_1} : {E : Type u_1} → (E → E → E → ℤ) → Equiv.Perm E → Prop :=
+fun {E} χ τ =>
+  orderOf τ = 3 ∧ (∀ (k : ℕ), k % 3 ≠ 0 → ∀ (v : E), (τ ^ k) v ≠ v) ∧ ∀ (a b c : E), χ (τ a) (τ b) (τ c) = χ a b c
+def ErdosSzekeres.Minimal12.PreservesReorientationClass.{u_1} : {E : Type u_1} →
+  (E → E → E → ℤ) → Equiv.Perm E → Prop :=
+fun {E} χ f =>
+  ∃ γ ε,
+    (γ = 1 ∨ γ = -1) ∧
+      (∀ (i : E), ε i = 1 ∨ ε i = -1) ∧ ∀ (a b c : E), χ (f a) (f b) (f c) = γ * ε a * ε b * ε c * χ a b c
+exists_minimal_nonrealizable : ∃ χ,
+  IsChirotope χ ∧
+    IsUniform χ ∧
+      IsAcyclic χ ∧
+        (¬Realizable χ ∧ ¬Realizable fun a b c => -χ a b c) ∧
+          ProperMinorsRealizable χ ∧
+            (∃ τ, FreeThreefold χ τ) ∧
+              IsGreatest {k | ∃ s, s.card = k ∧ ConvexIn χ s} 6 ∧
+                ∃ G,
+                  (∀ (f : Equiv.Perm (Fin 12)), f ∈ G ↔ PreservesReorientationClass χ f) ∧
+                    Nonempty (↥G ≃* Equiv.Perm (Fin 3))
+@[reducible] def ErdosSzekeres.Minimal12.Vertex : Type :=
+Fin 12
+structure ErdosSzekeres.Minimal12.Triple : Type
+number of parameters: 0
+fields:
+  ErdosSzekeres.Minimal12.Triple.a : Vertex
+  ErdosSzekeres.Minimal12.Triple.b : Vertex
+  ErdosSzekeres.Minimal12.Triple.c : Vertex
+constructor:
+  ErdosSzekeres.Minimal12.Triple.mk (a b c : Vertex) : Triple
+def ErdosSzekeres.Minimal12.chi : Triple → ℤ :=
+fun t =>
+  if t.a = t.b ∨ t.a = t.c ∨ t.b = t.c then 0 else if positiveMasks[↑t.a]![↑t.b]!.testBit ↑t.c = true then 1 else -1
+def ErdosSzekeres.Minimal12.turn : Vertex → Vertex :=
+fun v => ⟨3 * (↑v / 3) + (↑v + 1) % 3, ⋯⟩
+def ErdosSzekeres.Minimal12.reflect : Vertex → Vertex :=
+fun v => reflectionTable[↑v]!
+def ErdosSzekeres.Minimal12.RealizesOn : Set Vertex → Plane → Prop :=
+fun S p =>
+  ∀ a ∈ S,
+    ∀ b ∈ S,
+      ∀ c ∈ S,
+        (0 < orient (p a) (p b) (p c) ↔ 0 < chi { a := a, b := b, c := c }) ∧
+          (orient (p a) (p b) (p c) < 0 ↔ chi { a := a, b := b, c := c } < 0)
+def ErdosSzekeres.Minimal12.VectorRealizes : (Vertex → Fin 3 → ℝ) → Prop :=
+fun p =>
+  ∀ (a b c : Vertex),
+    (0 < bracket₃ (p a) (p b) (p c) ↔ 0 < chi { a := a, b := b, c := c }) ∧
+      (bracket₃ (p a) (p b) (p c) < 0 ↔ chi { a := a, b := b, c := c } < 0)
+def ErdosSzekeres.Minimal12.bracket₃.{u_1} : {R : Type u_1} →
+  [CommRing R] → (Fin 3 → R) → (Fin 3 → R) → (Fin 3 → R) → R :=
+fun {R} [CommRing R] a b c =>
+  (a 1 * b 2 - a 2 * b 1) * c 0 + (a 2 * b 0 - a 0 * b 2) * c 1 + (a 0 * b 1 - a 1 * b 0) * c 2
+structure ErdosSzekeres.Minimal12.InteriorWitness : Type
+number of parameters: 0
+fields:
+  ErdosSzekeres.Minimal12.InteriorWitness.p : Vertex
+  ErdosSzekeres.Minimal12.InteriorWitness.a : Vertex
+  ErdosSzekeres.Minimal12.InteriorWitness.b : Vertex
+  ErdosSzekeres.Minimal12.InteriorWitness.c : Vertex
+constructor:
+  ErdosSzekeres.Minimal12.InteriorWitness.mk (p a b c : Vertex) : InteriorWitness
+def ErdosSzekeres.Minimal12.InteriorWitness.Strict : InteriorWitness → Prop :=
+fun r =>
+  have o := chi { a := r.a, b := r.b, c := r.c };
+  0 < o * chi { a := r.a, b := r.b, c := r.p } ∧
+    0 < o * chi { a := r.b, b := r.c, c := r.p } ∧ 0 < o * chi { a := r.c, b := r.a, c := r.p }
+def ErdosSzekeres.Minimal12.InteriorWitness.InSet : InteriorWitness → Finset Vertex → Prop :=
+fun r s => r.p ∈ s ∧ r.a ∈ s ∧ r.b ∈ s ∧ r.c ∈ s
+def ErdosSzekeres.Minimal12.AbstractlyConvex : Finset Vertex → Prop :=
+fun s => ∀ p ∈ s, ∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s, ¬{ p := p, a := a, b := b, c := c }.Strict
+def ErdosSzekeres.Minimal12.AcyclicCircuit : Vertex → Vertex → Vertex → Vertex → Prop :=
+fun a b c d =>
+  have coeff :=
+    [-chi { a := b, b := c, c := d }, chi { a := a, b := c, c := d }, -chi { a := a, b := b, c := d },
+      chi { a := a, b := b, c := c }];
+  1 ∈ coeff ∧ -1 ∈ coeff
+inductive ErdosSzekeres.Minimal12.ContractedBasis : Type
+number of parameters: 0
+constructors:
+ErdosSzekeres.Minimal12.ContractedBasis.empty : ContractedBasis
+ErdosSzekeres.Minimal12.ContractedBasis.one : Vertex → ContractedBasis
+ErdosSzekeres.Minimal12.ContractedBasis.two : (a b : Vertex) → a ≠ b → ContractedBasis
+ErdosSzekeres.Minimal12.ContractedBasis.three : (a b c : Vertex) → a ≠ b → a ≠ c → b ≠ c → ContractedBasis
+def ErdosSzekeres.Minimal12.IntegralMinor : Set Vertex → ContractedBasis → Prop :=
+fun s x =>
+  match x with
+  | ContractedBasis.empty =>
+    ∃ p, ∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s, (bracket₃ (p a) (p b) (p c)).sign = chi { a := a, b := b, c := c }
+  | ContractedBasis.one a => ∃ p, ∀ b ∈ s, ∀ c ∈ s, (det₂ (p b) (p c)).sign = chi { a := a, b := b, c := c }
+  | ContractedBasis.two a b hab => ∃ p, ∀ c ∈ s, (p c).sign = chi { a := a, b := b, c := c }
+  | ContractedBasis.three a b c hab hac hbc =>
+    ∃ orientation, (orientation = 1 ∨ orientation = -1) ∧ orientation * 1 = chi { a := a, b := b, c := c }
+def ErdosSzekeres.Minimal12.det₂ : ℤ × ℤ → ℤ × ℤ → ℤ :=
+fun u v => u.1 * v.2 - u.2 * v.1
+def ErdosSzekeres.Minimal12.PreservesClass : Equiv.Perm Vertex → Prop :=
+fun f =>
+  ∃ g e,
+    ∀ (a b c : Vertex),
+      chi { a := f a, b := f b, c := f c } =
+        ErdosSzekeres.Minimal12.unitSign✝ g * ErdosSzekeres.Minimal12.unitSign✝¹ (e a) *
+              ErdosSzekeres.Minimal12.unitSign✝² (e b) *
+            ErdosSzekeres.Minimal12.unitSign✝³ (e c) *
+          chi { a := a, b := b, c := c }
+def ErdosSzekeres.Minimal12.symmetryGroup : Subgroup (Equiv.Perm Vertex) :=
+{ carrier := Set.range motionPerm, mul_mem' := @symmetryGroup._proof_2, one_mem' := symmetryGroup._proof_3,
+  inv_mem' := @symmetryGroup._proof_4 }
+def ErdosSzekeres.Minimal12.motion : Fin 6 → Vertex → Vertex :=
+fun k x =>
+  have y := if ↑k < 3 then x else reflect x;
+  match ↑k % 3 with
+  | 0 => y
+  | 1 => turn y
+  | n.succ.succ => turn (turn y)
+def ErdosSzekeres.Minimal12.motionPerm : Fin 6 → Equiv.Perm Vertex :=
+fun k => { toFun := motion k, invFun := motion (ErdosSzekeres.Minimal12.undo✝ k), left_inv := ⋯, right_inv := ⋯ }
+def ErdosSzekeres.Minimal12.PreservesPositiveSigns : Plane → Prop :=
+fun p => ∀ (t : Triple), 0 < Triple.area p t → 0 < Triple.area p (Triple.map turn t)
+def ErdosSzekeres.Minimal12.HasCutSigns : Plane → Prop :=
+fun p => ∀ (i : Fin 28), 0 < Triple.area p (seed i)
+def ErdosSzekeres.Minimal12.seed : Fin 28 → Triple :=
+fun i => cutSeeds[↑i]!
+@bracket₃_eq_det : ∀ {R : Type u_1} [inst : CommRing R] (a b c : Fin 3 → R), bracket₃ a b c = Matrix.det ![a, b, c]
+signs_alternate : ∀ (t : Triple), chi t.swap = -chi t ∧ chi t.cycle = chi t
+uniform : ∀ (a b c : Vertex), chi { a := a, b := b, c := c } ≠ 0 ↔ a ≠ b ∧ a ≠ c ∧ b ≠ c
+acyclic : ∀ (a b c d : Vertex), a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d → AcyclicCircuit a b c d
+rank_three_exchange : ∀ (l : Fin 6 → Vertex),
+  have s := fun a b c => chi { a := l a, b := l b, c := l c };
+  have x := s 0 1 2 * s 3 4 5;
+  have y := s 3 1 2 * s 0 4 5;
+  have z := s 4 1 2 * s 3 0 5;
+  have w := s 5 1 2 * s 3 4 0;
+  (0 < x → 0 < y ∨ 0 < z ∨ 0 < w) ∧ (x < 0 → y < 0 ∨ z < 0 ∨ w < 0)
+nonrealizable : ∀ (p : Plane), ¬RealizesOn Set.univ p
+@affine_of_vectors : ∀ {p : Vertex → Fin 3 → ℝ}, VectorRealizes p → ∃ q, RealizesOn Set.univ q
+vector_nonrealizable : ∀ (p : Vertex → Fin 3 → ℝ), ¬VectorRealizes p
+reorientation_nonrealizable : ∀ (p : Vertex → Fin 3 → ℝ) (f : Equiv.Perm Vertex) (g : ℝ) (s : Vertex → ℝ),
+  ¬∀ (a b c : Vertex),
+      (0 < g * s a * s b * s c * bracket₃ (p (f a)) (p (f b)) (p (f c)) ↔ 0 < chi { a := a, b := b, c := c }) ∧
+        (g * s a * s b * s c * bracket₃ (p (f a)) (p (f b)) (p (f c)) < 0 ↔ chi { a := a, b := b, c := c } < 0)
+proper_restriction_integer_realizable : ∀ (S : Set Vertex),
+  S ≠ Set.univ → ∃ p, RealizesOn S fun v => integerToReal (p v)
+contractions_realized : ∀ (a b c : Vertex),
+  (det₂ (contractionVector a b) (contractionVector a c)).sign = chi { a := a, b := b, c := c }
+proper_minors_integral : ∀ (s : Set Vertex) (basis : ContractedBasis),
+  (basis = ContractedBasis.empty → s ≠ Set.univ) → IntegralMinor s basis
+seven_has_interior : ∀ (s : Finset Vertex), s.card = 7 → ∃ w, w.InSet s ∧ w.Strict
+convex_maximum : IsGreatest {k | ∃ s, s.card = k ∧ AbstractlyConvex s} 6
+@real_convex_iff : ∀ {s : Finset Vertex} {p : Plane},
+  RealizesOn (↑s) p → Set.InjOn p ↑s → 4 ≤ s.card → (ConvexPosition (Finset.image p s) ↔ AbstractlyConvex s)
+deletion_geometry : ∀ (v : Vertex),
+  (deletionConfiguration v).card = 11 ∧
+    GeneralPosition (deletionConfiguration v) ∧ IsGreatest {n | HasConvexNGon n (deletionConfiguration v)} 6
+turn_preserves_table : ∀ (t : Triple), chi (Triple.map turn t) = chi t
+reflection_reverses_table : ∀ (t : Triple), chi (Triple.map reflect t) = -chi t
+dihedral_action : ∀ (v : Vertex),
+  turn (turn (turn v)) = v ∧ turn v ≠ v ∧ reflect (reflect v) = v ∧ reflect (turn (reflect v)) = turn (turn v)
+preservesClass_iff : ∀ (f : Equiv.Perm Vertex), PreservesClass f ↔ ∃ k, motionPerm k = f
+mem_symmetryGroup : ∀ (f : Equiv.Perm Vertex), f ∈ symmetryGroup ↔ PreservesClass f
+symmetryEquivS3 : ↥symmetryGroup ≃* Equiv.Perm (Fin 3)
+motion_orders : ∀ (k : Fin 6), orderOf (motionPerm k) = if k = 0 then 1 else if ↑k < 3 then 3 else 2
+class_orders : ∀ (f : Equiv.Perm Vertex), PreservesClass f → orderOf f = 1 ∨ orderOf f = 2 ∨ orderOf f = 3
+cyclic_cut_impossible : ∀ (p : Plane), PreservesPositiveSigns p → ¬HasCutSigns p
+cyclic_reversed_cut_impossible : ∀ (p : Plane),
+  (∀ (t : Triple), Triple.area p t < 0 → Triple.area p (Triple.map turn t) < 0) →
+    ¬∀ (i : Fin 28), Triple.area p (seed i) < 0
+def ErdosSzekeres.OmissionReplay.Excluded : {n m : ℕ} →
+  (Fin m → Finset (Fin n)) → (Fin m → ℕ) → ℕ → Finset (Fin n) → Finset (Fin n) → Prop :=
+fun {n m} support demand budget missing occupied =>
+  ¬∃ holes,
+      (∀ (i : Fin n), holes i ≤ 1) ∧
+        (∀ (r : Fin m), demand r ≤ ∑ i ∈ support r, holes i) ∧
+          ∑ i, holes i ≤ budget ∧ (∀ i ∈ missing, holes i = 1) ∧ ∀ i ∈ occupied, holes i = 0
+@OmissionReplay.leaf_sound : ∀ {n m : ℕ} (bits : ℕ) (support : Fin m → Finset (Fin n)) (code demand : Fin m → ℕ)
+  (budget missing occupied capacity : ℕ) (entries : List (Fin m × ℕ)),
+  (∀ (r : Fin m), code r = OmissionCertificates.rowCode (2 ^ bits) (support r)) →
+    OmissionReplay.leaf bits code demand budget missing occupied capacity entries = true →
+      OmissionReplay.Excluded support demand budget (OmissionReplay.maskSet n missing)
+        (OmissionReplay.maskSet n occupied)
+@OmissionReplay.run_sound : ∀ {n m : ℕ} (t : OmissionReplay.Tape) (bits : ℕ) (support : Fin m → Finset (Fin n))
+  (code demand : Fin m → ℕ) (budget : ℕ),
+  (∀ (r : Fin m), code r = OmissionCertificates.rowCode (2 ^ bits) (support r)) →
+    ∀ (depth pos missing occupied after : ℕ),
+      OmissionReplay.run t bits code demand budget depth pos missing occupied = some after →
+        OmissionReplay.Excluded support demand budget (OmissionReplay.maskSet n missing)
+          (OmissionReplay.maskSet n occupied)
+@OmissionReplay.combine : ∀ {n m : ℕ} (support : Fin m → Finset (Fin n)) (demand : Fin m → ℕ)
+  (budget missing occupied : ℕ) (v : Fin n),
+  OmissionReplay.Excluded support demand budget (OmissionReplay.maskSet n missing)
+      (OmissionReplay.maskSet n (OmissionReplay.setBit occupied ↑v)) →
+    OmissionReplay.Excluded support demand budget (OmissionReplay.maskSet n (OmissionReplay.setBit missing ↑v))
+        (OmissionReplay.maskSet n occupied) →
+      OmissionReplay.Excluded support demand budget (OmissionReplay.maskSet n missing)
+        (OmissionReplay.maskSet n occupied)

@@ -1,0 +1,179 @@
+def Central14Witness.chi : ℕ → ℕ → ℕ → ℤ :=
+fun a b c =>
+  if (a == b || a == c || b == c) = true then 0
+  else if Central14Witness.positiveMasks[a]!.testBit (b * 14 + c) = true then 1 else -1
+def Central14Witness.points : List ℕ :=
+List.range 14
+def Central14Witness.choose : ℕ → List ℕ → List (List ℕ) :=
+fun k xs =>
+  List.brecOn (motive := fun xs => ℕ → List (List ℕ)) xs
+    (fun xs f k =>
+      (match (motive := ℕ → (xs : List ℕ) → List.below (motive := fun xs => ℕ → List (List ℕ)) xs → List (List ℕ)) k,
+          xs with
+        | 0, x => fun x => [[]]
+        | n.succ, [] => fun x => []
+        | k.succ, x :: xs => fun x_1 => List.map (fun x_2 => x :: x_2) (x_1.1 k) ++ x_1.1 (k + 1))
+        f)
+    k
+def Central14Witness.uniformCheck : Bool :=
+(Central14Witness.choose 3 Central14Witness.points).all fun q => Central14Witness.chi q[0]! q[1]! q[2]! != 0
+def Central14Witness.alternatingCheck : Bool :=
+Central14Witness.points.all fun a =>
+  Central14Witness.points.all fun b =>
+    Central14Witness.points.all fun c =>
+      if (a == b || a == c || b == c) = true then Central14Witness.chi a b c == 0
+      else
+        Central14Witness.chi a b c == -Central14Witness.chi b a c &&
+          Central14Witness.chi a b c == Central14Witness.chi b c a
+def Central14Witness.acyclicCheck : Bool :=
+(Central14Witness.choose 4 Central14Witness.points).all fun q =>
+  have a := q[0]!;
+  have b := q[1]!;
+  have c := q[2]!;
+  have d := q[3]!;
+  have circuit :=
+    [Central14Witness.chi b c d, -Central14Witness.chi a c d, Central14Witness.chi a b d, -Central14Witness.chi a b c];
+  (circuit.any fun x => decide (x > 0)) && circuit.any fun x => decide (x < 0)
+def Central14Witness.gpCheck : Bool :=
+Central14Witness.points.all fun a =>
+  (Central14Witness.choose 4 (List.filter (fun x => x != a) Central14Witness.points)).all fun q =>
+    have b := q[0]!;
+    have c := q[1]!;
+    have d := q[2]!;
+    have e := q[3]!;
+    have products :=
+      [Central14Witness.chi a b c * Central14Witness.chi a d e,
+        -(Central14Witness.chi a b d * Central14Witness.chi a c e),
+        Central14Witness.chi a b e * Central14Witness.chi a c d];
+    (products.any fun x => decide (x > 0)) && products.any fun x => decide (x < 0)
+def Central14Witness.centralCheck : Bool :=
+(Central14Witness.choose 3 Central14Witness.points).all fun q =>
+  Central14Witness.chi q[0]! q[1]! q[2]! == Central14Witness.chi (13 - q[0]!) (13 - q[1]!) (13 - q[2]!)
+def Central14Witness.convexFour : List ℕ → Bool :=
+fun q =>
+  have a := q[0]!;
+  have b := q[1]!;
+  have c := q[2]!;
+  have d := q[3]!;
+  Central14Witness.chi a b c * Central14Witness.chi a b d * Central14Witness.chi a c d * Central14Witness.chi b c d == 1
+def Central14Witness.noSevenCheck : Bool :=
+(Central14Witness.choose 7 Central14Witness.points).all fun q =>
+  (Central14Witness.choose 4 q).any fun r => !Central14Witness.convexFour r
+def Central14Witness.area : ℝ × ℝ → ℝ × ℝ → ℝ × ℝ → ℝ :=
+fun a b c => (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1)
+def Central14Witness.Realizes : (Fin 14 → ℝ × ℝ) → Prop :=
+fun p =>
+  ∀ (i j k : Fin 14),
+    i < j →
+      j < k →
+        if Central14Witness.chi ↑i ↑j ↑k > 0 then 0 < Central14Witness.area (p i) (p j) (p k)
+        else Central14Witness.area (p i) (p j) (p k) < 0
+Central14Witness.triples_count : (Central14Witness.choose 3 Central14Witness.points).length = 364
+Central14Witness.seven_sets_count : (Central14Witness.choose 7 Central14Witness.points).length = 3432
+Central14Witness.finite_checks : Central14Witness.uniformCheck = true ∧
+  Central14Witness.alternatingCheck = true ∧
+    Central14Witness.acyclicCheck = true ∧
+      Central14Witness.gpCheck = true ∧ Central14Witness.centralCheck = true ∧ Central14Witness.noSevenCheck = true
+Central14Witness.no_realization : ∀ (p : Fin 14 → ℝ × ℝ), ¬Central14Witness.Realizes p
+Central14Witness.no_central_realization : ∀ (u0 u1 u2 u3 u4 u5 u6 : ℝ × ℝ),
+  ¬Central14Witness.Realizes ![u0, u1, u2, u3, u4, u5, u6, -u6, -u5, -u4, -u3, -u2, -u1, -u0]
+Central14Witness.no_translated_central_realization : ∀ (z u0 u1 u2 u3 u4 u5 u6 : ℝ × ℝ),
+  ¬Central14Witness.Realizes fun i => z + ![u0, u1, u2, u3, u4, u5, u6, -u6, -u5, -u4, -u3, -u2, -u1, -u0] i
+Central14Witness.area_identity : ∀ (u0 u1 u2 u3 u4 u5 u6 : ℝ × ℝ),
+  Central14Witness.area u0 u5 (-u1) + Central14Witness.area u0 (-u5) (-u2) + Central14Witness.area u1 u2 u6 +
+                      Central14Witness.area u1 u4 (-u6) +
+                    Central14Witness.area u2 u5 u6 +
+                  Central14Witness.area u2 (-u4) (-u3) +
+                Central14Witness.area u3 u5 (-u4) +
+              -Central14Witness.area u0 u1 u4 +
+            -Central14Witness.area u0 u2 (-u4) +
+          -Central14Witness.area u1 u2 u3 +
+        -Central14Witness.area u1 u5 (-u3) +
+      -Central14Witness.area u4 u5 u6 =
+    0
+Central14Witness.area_translate : ∀ (z a b c : ℝ × ℝ),
+  Central14Witness.area (z + a) (z + b) (z + c) = Central14Witness.area a b c
+def CentralAreaObstructions.area : ℝ × ℝ → ℝ × ℝ → ℝ × ℝ → ℝ :=
+fun a b c => (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1)
+CentralAreaObstructions.pattern00_impossible : ∀ (u0 u1 u2 u3 u4 u5 u6 u7 : ℝ × ℝ),
+  0 < CentralAreaObstructions.area u0 u1 (-u4) →
+    0 < CentralAreaObstructions.area u1 u2 u3 →
+      0 < CentralAreaObstructions.area u1 u3 u6 →
+        0 < CentralAreaObstructions.area u1 (-u7) (-u6) →
+          0 < CentralAreaObstructions.area u2 u4 (-u4) →
+            0 < CentralAreaObstructions.area u3 (-u6) (-u5) →
+              0 < CentralAreaObstructions.area u5 u6 u7 →
+                CentralAreaObstructions.area u0 u1 (-u7) < 0 →
+                  CentralAreaObstructions.area u0 u4 u7 < 0 →
+                    CentralAreaObstructions.area u1 u2 u4 < 0 →
+                      CentralAreaObstructions.area u2 u3 u5 < 0 →
+                        CentralAreaObstructions.area u2 u4 (-u7) < 0 →
+                          CentralAreaObstructions.area u2 (-u7) (-u5) < 0 → False
+CentralAreaObstructions.pattern01_impossible : ∀ (u0 u1 u2 u3 u4 u5 u6 u7 : ℝ × ℝ),
+  0 < CentralAreaObstructions.area u0 u7 (-u2) →
+    0 < CentralAreaObstructions.area u0 (-u7) (-u4) →
+      0 < CentralAreaObstructions.area u1 u6 (-u4) →
+        0 < CentralAreaObstructions.area u1 (-u6) (-u5) →
+          0 < CentralAreaObstructions.area u2 u3 u4 →
+            0 < CentralAreaObstructions.area u2 (-u6) (-u4) →
+              CentralAreaObstructions.area u0 u2 (-u6) < 0 →
+                CentralAreaObstructions.area u0 u4 u6 < 0 →
+                  CentralAreaObstructions.area u1 u4 (-u7) < 0 →
+                    CentralAreaObstructions.area u1 u5 u7 < 0 →
+                      CentralAreaObstructions.area u2 u7 (-u3) < 0 →
+                        CentralAreaObstructions.area u3 (-u7) (-u5) < 0 →
+                          CentralAreaObstructions.area u3 (-u5) (-u4) < 0 →
+                            CentralAreaObstructions.area u4 (-u6) (-u5) < 0 → False
+CentralAreaObstructions.pattern02_impossible : ∀ (u0 u1 u2 u3 u4 u5 u6 u7 : ℝ × ℝ),
+  0 < CentralAreaObstructions.area u0 u1 (-u5) →
+    0 < CentralAreaObstructions.area u0 u4 u5 →
+      0 < CentralAreaObstructions.area u1 u2 u7 →
+        0 < CentralAreaObstructions.area u1 u6 (-u7) →
+          0 < CentralAreaObstructions.area u2 u3 u5 →
+            0 < CentralAreaObstructions.area u3 u4 u7 →
+              0 < CentralAreaObstructions.area u4 u5 u6 →
+                CentralAreaObstructions.area u0 u6 (-u1) < 0 →
+                  CentralAreaObstructions.area u0 (-u6) (-u4) < 0 →
+                    CentralAreaObstructions.area u1 (-u5) (-u2) < 0 →
+                      CentralAreaObstructions.area u2 u3 (-u7) < 0 →
+                        CentralAreaObstructions.area u3 u4 u5 < 0 →
+                          CentralAreaObstructions.area u3 u5 (-u5) < 0 →
+                            CentralAreaObstructions.area u4 u5 (-u7) < 0 →
+                              CentralAreaObstructions.area u5 u6 (-u7) < 0 → False
+CentralAreaObstructions.central14_0_impossible : ∀ (u0 u1 u2 u3 u4 u5 u6 : ℝ × ℝ),
+  0 < CentralAreaObstructions.area u0 u5 (-u1) →
+    0 < CentralAreaObstructions.area u0 (-u5) (-u2) →
+      0 < CentralAreaObstructions.area u1 u2 u6 →
+        0 < CentralAreaObstructions.area u1 u4 (-u6) →
+          0 < CentralAreaObstructions.area u2 u5 u6 →
+            0 < CentralAreaObstructions.area u2 (-u4) (-u3) →
+              0 < CentralAreaObstructions.area u3 u5 (-u4) →
+                CentralAreaObstructions.area u0 u1 u4 < 0 →
+                  CentralAreaObstructions.area u0 u2 (-u4) < 0 →
+                    CentralAreaObstructions.area u1 u2 u3 < 0 →
+                      CentralAreaObstructions.area u1 u5 (-u3) < 0 → CentralAreaObstructions.area u4 u5 u6 < 0 → False
+CentralAreaObstructions.central14_1_impossible : ∀ (u0 u1 u2 u3 u4 u5 u6 : ℝ × ℝ),
+  0 < CentralAreaObstructions.area u0 u5 (-u1) →
+    0 < CentralAreaObstructions.area u0 (-u5) (-u2) →
+      0 < CentralAreaObstructions.area u1 u2 u6 →
+        0 < CentralAreaObstructions.area u1 u4 (-u6) →
+          0 < CentralAreaObstructions.area u2 u5 u6 →
+            0 < CentralAreaObstructions.area u2 (-u4) (-u3) →
+              0 < CentralAreaObstructions.area u3 u5 (-u4) →
+                CentralAreaObstructions.area u0 u1 u4 < 0 →
+                  CentralAreaObstructions.area u0 u2 (-u4) < 0 →
+                    CentralAreaObstructions.area u1 u2 u3 < 0 →
+                      CentralAreaObstructions.area u1 u5 (-u3) < 0 → CentralAreaObstructions.area u4 u5 u6 < 0 → False
+CentralAreaObstructions.central14_2_impossible : ∀ (u0 u1 u2 u3 u4 u5 u6 : ℝ × ℝ),
+  0 < CentralAreaObstructions.area u0 u2 u3 →
+    0 < CentralAreaObstructions.area u0 (-u6) (-u3) →
+      0 < CentralAreaObstructions.area u1 u2 (-u6) →
+        0 < CentralAreaObstructions.area u1 u3 u6 →
+          0 < CentralAreaObstructions.area u3 u4 u5 →
+            CentralAreaObstructions.area u0 u5 u6 < 0 →
+              CentralAreaObstructions.area u0 (-u5) (-u2) < 0 →
+                CentralAreaObstructions.area u1 u5 (-u2) < 0 →
+                  CentralAreaObstructions.area u1 (-u5) (-u3) < 0 →
+                    CentralAreaObstructions.area u2 u3 u4 < 0 →
+                      CentralAreaObstructions.area u2 (-u6) (-u4) < 0 →
+                        CentralAreaObstructions.area u4 u5 (-u6) < 0 → False

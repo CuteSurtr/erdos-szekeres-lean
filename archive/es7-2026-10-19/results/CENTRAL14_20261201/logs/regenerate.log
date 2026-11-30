@@ -1,0 +1,12 @@
+Run in a copy of this directory, 1 December 2026 (KST), Python 3.14.10
+$ python3 generate_biquadratic_lean.py
+{"status": "PASS", "inequalities": 50, "total_positive_weight": 51, "brackets_used": 122, "all_GP_sign_implications_checked": true, "weighted_coefficients_cancel": true, "certificate_sha256": "4245481adcbc99ef3738ed55d7aa223e1fe5e22069879ed4eb56ef0666fd18a8", "scope": "Ordinary nonrealizability; no central symmetry assumption used."}
+exit 0
+$ python3 generate_area_lean.py
+exit 0
+bf63e8417180071d34dbcdc9018c422200c8a08bf00a89a0d0e62f2772cb6724  Central14Witness.lean
+17f823c9d6444e61531a3d7da9708fa8ebf0b60990c7e6bec39453e2d0ad06d6  CentralAreaObstructions.lean
+ebe09c098e7628e70da9f4dbb890205441beb05993ab3051bcebe38b552d69d7  biquadratic-audit.json
+Central14Witness.lean: byte-identical
+CentralAreaObstructions.lean: byte-identical
+biquadratic-audit.json: byte-identical to the receipt

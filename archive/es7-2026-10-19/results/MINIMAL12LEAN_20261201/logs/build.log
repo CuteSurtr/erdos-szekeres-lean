@@ -1,0 +1,1731 @@
+Lean: Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+start state: .lake/build is absent
+start 2026-12-01 04:48:09 KST
+command A: LEAN_NUM_THREADS=2 lake build --wfail ErdosSzekeres.ConvexCycleCuts ErdosSzekeres.DyadicModel ErdosSzekeres.HMPT.DyadicScale ErdosSzekeres.HMPT.EndpointBarrier ErdosSzekeres.HMPT.FactorialSaving ErdosSzekeres.HMPT.MixedCapGeometry ErdosSzekeres.LowerBound.Number ErdosSzekeres.Minimal12.Cut ErdosSzekeres.Omission.Baek ErdosSzekeres.Omission.BalancedCatalogData ErdosSzekeres.Omission.CoupledLrat ErdosSzekeres.Omission.CoverCuts ErdosSzekeres.OmissionReplay ErdosSzekeres.OrientationConvexity ErdosSzekeres.OrientationPackets ErdosSzekeres.VisibleEdgeInsertion
+✔ [1510/1526] Built ErdosSzekeres.Orientation (2.9s)
+✔ [1515/1526] Built ErdosSzekeres.Definitions (3.1s)
+✔ [1516/1526] Built ErdosSzekeres.OrientationGeometry (3.4s)
+✔ [1517/1526] Built ErdosSzekeres.DyadicModel (3.6s)
+✔ [1518/1526] Built ErdosSzekeres.Basic (3.5s)
+✔ [1519/1526] Built ErdosSzekeres.Suk.TriangleOrder (6.1s)
+✔ [1520/1568] Built ErdosSzekeres.Suk.FourPoint (4.4s)
+✔ [2686/2763] Built ErdosSzekeres.Suk.BaseChart (4.5s)
+✔ [3099/3107] Built ErdosSzekeres.Suk.BaseOrder (4.4s)
+✔ [3100/3110] Built ErdosSzekeres.Suk.CapGrowth (6.2s)
+✔ [3101/3120] Built ErdosSzekeres.Vendor.ETV.Lib.Core.Rel3 (2.4s)
+✔ [3102/3123] Built ErdosSzekeres.Suk.SupportingLines (4.8s)
+✔ [3104/3123] Built ErdosSzekeres.Vendor.ETV.Lib.List.Defs (4.7s)
+✔ [3105/3123] Built ErdosSzekeres.Suk.TriangleMembership (5.7s)
+✔ [3106/3123] Built ErdosSzekeres.Suk.OrientationClique (4.6s)
+✔ [3107/3123] Built ErdosSzekeres.Vendor.ETV.Lib.List.Lemmas (4.6s)
+✔ [3108/3123] Built ErdosSzekeres.Vendor.ETV.Lib.List.Chain3 (3.9s)
+✔ [3109/3132] Built ErdosSzekeres.Suk.SpikeGeometry (3.5s)
+✔ [3110/3132] Built ErdosSzekeres.Suk.Quadrilateral (7.4s)
+✔ [3111/3132] Built ErdosSzekeres.Suk.GlueOrientation (3.6s)
+✔ [3112/3132] Built ErdosSzekeres.ConvexCycleCuts (3.3s)
+✔ [3113/3132] Built ErdosSzekeres.Vendor.ETV.Lib.List.Default (5.4s)
+ℹ [3114/3132] Built ErdosSzekeres.Vendor.DilworthTheorem (7.2s)
+info: ErdosSzekeres/Vendor/DilworthTheorem.lean:392:0: 'DilworthTheorem.dilworth_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Vendor/DilworthTheorem.lean:393:0: 'DilworthTheorem.dilworth_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Vendor/DilworthTheorem.lean:495:0: 'DilworthTheorem.mirsky_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Vendor/DilworthTheorem.lean:496:0: 'DilworthTheorem.mirsky_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3116/3132] Built ErdosSzekeres.Suk.AdjacentSpikes (5.2s)
+✔ [3117/3132] Built ErdosSzekeres.Vendor.ETV.Config.Defs (3.9s)
+✔ [3118/3132] Built ErdosSzekeres.Suk.ChainAntichain (4.4s)
+✔ [3119/3132] Built ErdosSzekeres.Vendor.ETV.Config.Lemmas (7.6s)
+✔ [3120/3136] Built ErdosSzekeres.Suk.ChainEnumeration (4.4s)
+✔ [3121/3137] Built ErdosSzekeres.Suk.PairSupports (3.8s)
+✔ [3122/3138] Built ErdosSzekeres.Vendor.ETV.Main.CapCup (5.5s)
+✔ [3123/3142] Built ErdosSzekeres.Suk.CapSupports (2.9s)
+✔ [3124/3144] Built ErdosSzekeres.Suk.TransitiveColoring (4.7s)
+✔ [3125/3145] Built ErdosSzekeres.Vendor.ErdosSzekeresConvex.Orientation (6.2s)
+✔ [3126/3150] Built ErdosSzekeres.Suk.ChainColoring (5.0s)
+✔ [3127/3150] Built ErdosSzekeres.Vendor.ErdosSzekeresConvex.Sorting (5.5s)
+✔ [3128/3150] Built ErdosSzekeres.Suk.BaseOrientation (4.7s)
+✔ [3129/3150] Built ErdosSzekeres.Suk.RegionSelection (5.5s)
+✔ [3130/3150] Built ErdosSzekeres.Suk.ProductSelection (4.2s)
+✔ [3131/3154] Built ErdosSzekeres.Suk.ChainCaps (6.1s)
+✔ [3132/3161] Built ErdosSzekeres.Vendor.ErdosSzekeresConvex.CupCap (13s)
+✔ [3133/3164] Built ErdosSzekeres.Suk.AdjacentCaps (6.1s)
+✔ [3134/3166] Built ErdosSzekeres.Suk.SpikeChain (5.9s)
+✔ [3135/3166] Built ErdosSzekeres.Vendor.ErdosSzekeresConvex.ConvexPolygon (9.7s)
+✔ [3136/3166] Built ErdosSzekeres.Suk.Statement (4.8s)
+✔ [3137/3166] Built ErdosSzekeres.Suk.SpikeDichotomy (5.6s)
+✔ [3139/3166] Built ErdosSzekeres.Suk.ChainCase (5.1s)
+✔ [3140/3166] Built ErdosSzekeres.Suk.CupsCaps (4.1s)
+✔ [3141/3166] Built ErdosSzekeres.Suk.SupportSequence (4.3s)
+✔ [3142/3169] Built ErdosSzekeres.Suk.Reflection (5.4s)
+✔ [3143/3169] Built ErdosSzekeres.Suk.ExtractionCounting (6.5s)
+✔ [3144/3169] Built ErdosSzekeres.Suk.SpikeSeparation (7.6s)
+✔ [3145/3169] Built ErdosSzekeres.Suk.AlternatingAnchors (7.6s)
+✔ [3146/3169] Built ErdosSzekeres.Suk.CoordinateNormalization (4.9s)
+✔ [3147/3169] Built ErdosSzekeres.Suk.MonochromaticCounting (4.0s)
+✔ [3148/3169] Built ErdosSzekeres.Suk.AntichainCaps (4.3s)
+✔ [3149/3169] Built ErdosSzekeres.Suk.HorizontalSpike (4.1s)
+✔ [3150/3169] Built ErdosSzekeres.Suk.SupportFiber (4.6s)
+✔ [3151/3169] Built ErdosSzekeres.Suk.HorizontalCounting (4.8s)
+✔ [3152/3172] Built ErdosSzekeres.HMPT.Projective (25s)
+✔ [3153/3172] Built ErdosSzekeres.Suk.AntichainExtraction (4.8s)
+✔ [3154/3172] Built ErdosSzekeres.Suk.OrderedCounting (8.6s)
+✔ [3155/3172] Built ErdosSzekeres.HMPT.Maxima (7.1s)
+✔ [3156/3178] Built ErdosSzekeres.Suk.AntichainCase (4.5s)
+✔ [3157/3178] Built ErdosSzekeres.HMPT.ProjectedCaps (4.8s)
+✔ [3158/3178] Built ErdosSzekeres.HMPT.ChainCapacity (5.2s)
+✔ [3159/3178] Built ErdosSzekeres.HMPT.AntichainCapacity (5.6s)
+✔ [3161/3181] Built ErdosSzekeres.Suk.FiniteSupport (4.8s)
+✔ [3162/3181] Built ErdosSzekeres.HMPT.ConvexFan (4.0s)
+✔ [3163/3183] Built ErdosSzekeres.Counting (3.5s)
+✔ [3164/3187] Built ErdosSzekeres.Suk.SupportCoarsening (4.2s)
+✔ [3166/3188] Built ErdosSzekeres.Suk.DenseCapExtraction (3.9s)
+✔ [3167/3188] Built ErdosSzekeres.HMPT.RegionProduct (5.3s)
+✔ [3168/3194] Built ErdosSzekeres.HMPT.Statement (3.8s)
+✔ [3169/3194] Built ErdosSzekeres.Suk.FiniteDensityBound (4.3s)
+✔ [3170/3194] Built ErdosSzekeres.IntegerCertificates (3.1s)
+✔ [3171/3198] Built ErdosSzekeres.Suk.FiniteBound (3.7s)
+✔ [3172/3198] Built ErdosSzekeres.LowerBound.Defs (2.7s)
+✔ [3173/3201] Built ErdosSzekeres.HMPT.FiniteBound (3.0s)
+✔ [3174/3201] Built ErdosSzekeres.Suk.ExtractionEstimates (5.3s)
+✔ [3175/3201] Built ErdosSzekeres.HMPT.MixedCapData (13s)
+✔ [3176/3201] Built ErdosSzekeres.LowerBound.StackUnion (3.1s)
+✔ [3177/3201] Built ErdosSzekeres.LowerBound.Triangle (3.2s)
+✔ [3178/3201] Built ErdosSzekeres.HMPT.ConvexCounting (5.7s)
+✔ [3179/3201] Built ErdosSzekeres.HMPT.ExponentialBound (6.0s)
+✔ [3180/3201] Built ErdosSzekeres.LowerBound.Placement (3.4s)
+✔ [3181/3204] Built ErdosSzekeres.Suk.ExponentialBound (5.6s)
+✔ [3182/3204] Built ErdosSzekeres.HMPT.MixedCapObstruction (4.5s)
+✔ [3183/3204] Built ErdosSzekeres.LowerBound.Stacking (3.8s)
+✔ [3184/3204] Built ErdosSzekeres.HMPT.FanCounting (4.8s)
+✔ [3185/3204] Built ErdosSzekeres.Suk.IntegerParameters (4.4s)
+✔ [3186/3204] Built ErdosSzekeres.Minimal12.Types (3.0s)
+✔ [3187/3204] Built ErdosSzekeres.HMPT.MixedCapGeometry (4.7s)
+✔ [3188/3204] Built ErdosSzekeres.LowerBound.Construction (4.2s)
+✔ [3189/3204] Built ErdosSzekeres.HMPT.BootstrapBound (6.4s)
+✔ [3190/3207] Built ErdosSzekeres.Suk.Asymptotic (8.3s)
+✔ [3191/3207] Built ErdosSzekeres.Minimal12.Data (3.3s)
+✔ [3192/3207] Built ErdosSzekeres.LowerBound.Number (4.6s)
+✔ [3193/3207] Built ErdosSzekeres.HMPT.TwoScale (6.3s)
+✔ [3194/3207] Built ErdosSzekeres.HMPT.AsymptoticInput (5.4s)
+✔ [3195/3207] Built ErdosSzekeres.Vendor.ETV.Lib.List.Mirror (4.0s)
+✔ [3196/3207] Built ErdosSzekeres.HMPT.BinomialRefinement (5.7s)
+✔ [3197/3209] Built ErdosSzekeres.HMPT.Entropy (10s)
+✔ [3198/3209] Built ErdosSzekeres.HMPT.ScaleLimits (5.5s)
+✔ [3199/3209] Built ErdosSzekeres.Vendor.ETV.Config.Mirror (4.0s)
+✔ [3200/3210] Built ErdosSzekeres.Minimal12.Cut (26s)
+ℹ [3201/3210] Built ErdosSzekeres.HMPT.FactorialSaving (6.1s)
+info: ErdosSzekeres/HMPT/FactorialSaving.lean:95:0: 'ErdosSzekeres.HMPT.factorial_ge_two_pow_three_mul_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/HMPT/FactorialSaving.lean:96:0: 'ErdosSzekeres.HMPT.factorial_log_ge_scale_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/HMPT/FactorialSaving.lean:97:0: 'ErdosSzekeres.HMPT.twoScaleFactorialExponent_lt_of_counting_dominates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/HMPT/FactorialSaving.lean:98:0: 'ErdosSzekeres.HMPT.self_lt_twoScaleExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/HMPT/FactorialSaving.lean:99:0: 'ErdosSzekeres.HMPT.twoScaleFactorialExponent_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/HMPT/FactorialSaving.lean:100:0: 'ErdosSzekeres.HMPT.integer_two_scale_bound_one_bit_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3202/3213] Built ErdosSzekeres.HMPT.Asymptotic (6.6s)
+✔ [3203/3213] Built ErdosSzekeres.Vendor.ETV.Config.Default (4.7s)
+✔ [3204/3213] Built ErdosSzekeres.HMPT.ParameterBarrier (5.0s)
+✔ [3205/3215] Built ErdosSzekeres.Vendor.ETV.Etv.Label (6.6s)
+✔ [3206/3215] Built ErdosSzekeres.Vendor.ETV.Etv.Defs (5.8s)
+✔ [3207/3216] Built ErdosSzekeres.HMPT.DyadicScale (6.9s)
+✔ [3208/3218] Built ErdosSzekeres.HMPT.EndpointBarrier (8.7s)
+✔ [3209/3218] Built ErdosSzekeres.Vendor.ETV.Etv.Mirror (5.2s)
+✔ [3210/3227] Built ErdosSzekeres.Vendor.ETV.Main.Lemmas.JoinN2N2 (7.0s)
+✔ [3211/3227] Built ErdosSzekeres.Omission.StateInterface (773ms)
+✔ [3212/3229] Built ErdosSzekeres.Omission.CoupledLrat (1.7s)
+✔ [3213/3229] Built ErdosSzekeres.Vendor.ETV.Etv.AlphaBeta (6.9s)
+ℹ [3214/3229] Built ErdosSzekeres.Omission.ActualRanks (3.7s)
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3215/3232] Built ErdosSzekeres.Vendor.ETV.Etv.Default (3.5s)
+✔ [3216/3232] Built ErdosSzekeres.OmissionCertificates (4.0s)
+ℹ [3217/3232] Built ErdosSzekeres.Omission.BalancedStates (4.1s)
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3218/3232] Built ErdosSzekeres.Vendor.ETV.Main.Lemmas.InterweavedLacedNgon (4.3s)
+✔ [3219/3233] Built ErdosSzekeres.Vendor.ETV.Main.Defs (4.1s)
+✔ [3220/3233] Built ErdosSzekeres.Vendor.ETV.Main.Lemmas.JoinN2N3N2 (6.0s)
+✔ [3221/3233] Built ErdosSzekeres.OrientationConvexity (4.3s)
+✔ [3223/3234] Built ErdosSzekeres.OmissionPacking (5.2s)
+ℹ [3224/3234] Built ErdosSzekeres.Omission.CoverCuts (7.3s)
+info: ErdosSzekeres/Omission/CoverCuts.lean:70:0: 'ErdosSzekeres.OmissionCertificates.weighted_subset_capacity_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoverCuts.lean:71:0: 'ErdosSzekeres.OmissionCertificates.rounded_cover_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3225/3234] Built ErdosSzekeres.Omission.Ferrers (6.5s)
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3226/3234] Built ErdosSzekeres.OrientationPackets (3.9s)
+✔ [3227/3234] Built ErdosSzekeres.Vendor.ETV.Main.Lemmas.JoinN2N3JoinN3N2 (6.5s)
+ℹ [3228/3234] Built ErdosSzekeres.VisibleEdgeInsertion (5.4s)
+info: ErdosSzekeres/VisibleEdgeInsertion.lean:103:0: 'ErdosSzekeres.VisibleEdgeInsertion.convexPosition_insert_of_retained_pair_supports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/VisibleEdgeInsertion.lean:104:0: 'ErdosSzekeres.VisibleEdgeInsertion.convexPosition_insert_of_one_visible_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3229/3234] Built ErdosSzekeres.OmissionReplay (5.9s)
+✔ [3230/3234] Built ErdosSzekeres.Omission.BalancedCatalogData (6.4s)
+✔ [3231/3234] Built ErdosSzekeres.Vendor.ETV.Main.Lemmas.Default (4.9s)
+✔ [3232/3234] Built ErdosSzekeres.Vendor.ETV.Main.InductionStep (7.6s)
+✔ [3233/3234] Built ErdosSzekeres.Vendor.ETV.Main.Main (5.5s)
+✔ [3234/3234] Built ErdosSzekeres.Omission.Baek (5.3s)
+Build completed successfully (3234 jobs).
+      393.06 real       342.37 user       250.39 sys
+          3427860480  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            25970326  page reclaims
+               82647  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              298435  voluntary context switches
+             3304351  involuntary context switches
+         51340580642  instructions retired
+         32104759547  cycles elapsed
+           178105560  peak memory footprint
+exit=0 (command A)
+time 2026-12-01 04:55:57 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Minimal12.Coverage
+✔ [1524/1525] Built ErdosSzekeres.Minimal12.OrderType (37s)
+✔ [1525/1525] Built ErdosSzekeres.Minimal12.Coverage (67s)
+Build completed successfully (1525 jobs).
+      108.87 real        55.96 user        26.22 sys
+          5612929024  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             3541166  page reclaims
+                1503  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               33507  voluntary context switches
+              563180  involuntary context switches
+          9778187452  instructions retired
+          5332095581  cycles elapsed
+           138062848  peak memory footprint
+exit=0 (command B ErdosSzekeres.Minimal12.Coverage)
+time 2026-12-01 05:00:46 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Minimal12.Exchange
+✔ [1525/1525] Built ErdosSzekeres.Minimal12.Exchange (17s)
+Build completed successfully (1525 jobs).
+       20.22 real        16.16 user         2.83 sys
+          5122998272  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              409103  page reclaims
+                 768  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                7880  voluntary context switches
+               39714  involuntary context switches
+          9455850889  instructions retired
+          5367566700  cycles elapsed
+           137391104  peak memory footprint
+exit=0 (command B ErdosSzekeres.Minimal12.Exchange)
+time 2026-12-01 05:01:07 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Minimal12.Geometry
+✔ [1532/1533] Built ErdosSzekeres.Minimal12.Combinatorics (10s)
+✔ [1533/1533] Built ErdosSzekeres.Minimal12.Geometry (28s)
+Build completed successfully (1533 jobs).
+       41.76 real        35.18 user         3.72 sys
+          4792844288  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              601608  page reclaims
+                 201  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                5173  voluntary context switches
+               45057  involuntary context switches
+          9110877459  instructions retired
+          4906140396  cycles elapsed
+           139635808  peak memory footprint
+exit=0 (command B ErdosSzekeres.Minimal12.Geometry)
+time 2026-12-01 05:01:48 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Minimal12.OrderType
+Build completed successfully (1524 jobs).
+        1.55 real         0.66 user         0.88 sys
+           594034688  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               61873  page reclaims
+                 138  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  41  voluntary context switches
+               11622  involuntary context switches
+          8204212983  instructions retired
+          3780890735  cycles elapsed
+           136686592  peak memory footprint
+exit=0 (command B ErdosSzekeres.Minimal12.OrderType)
+time 2026-12-01 05:01:50 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Minimal12.Symmetry
+✔ [1526/1526] Built ErdosSzekeres.Minimal12.Symmetry (27s)
+Build completed successfully (1526 jobs).
+       29.21 real        26.35 user         2.47 sys
+          6853951488  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              513531  page reclaims
+                 152  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  53  voluntary context switches
+               40482  involuntary context switches
+          8388154001  instructions retired
+          4009995101  cycles elapsed
+           139439128  peak memory footprint
+exit=0 (command B ErdosSzekeres.Minimal12.Symmetry)
+time 2026-12-01 05:02:19 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.AdditionalResidualRows
+ℹ [3094/3103] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3095/3103] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3096/3103] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3100/3108] Built ErdosSzekeres.Omission.BalancedCatalog (9.8s)
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3102/3108] Built ErdosSzekeres.Omission.Domains (3.1s)
+✔ [3122/3125] Built ErdosSzekeres.Omission.Realization (2.6s)
+✔ [3124/3140] Built ErdosSzekeres.Omission.PlanarChains (2.9s)
+✔ [3131/3140] Built ErdosSzekeres.Omission.BoundaryGeometry (5.1s)
+✔ [3132/3143] Built ErdosSzekeres.Omission.ListGeometry (2.7s)
+✔ [3133/3144] Built ErdosSzekeres.Omission.Subsets (3.0s)
+✔ [3135/3145] Built ErdosSzekeres.Omission.ResidualRanks (3.0s)
+✔ [3138/3146] Built ErdosSzekeres.Omission.ResidualStates (3.4s)
+✔ [3141/3148] Built ErdosSzekeres.Omission.ResidualCatalogData (3.0s)
+✔ [3143/3150] Built ErdosSzekeres.Omission.ResidualCatalog (5.6s)
+✔ [3146/3151] Built ErdosSzekeres.Omission.ResidualDomains (3.1s)
+✔ [3149/3161] Built ErdosSzekeres.Omission.BlockCompression (3.4s)
+✔ [3158/3165] Built ErdosSzekeres.Omission.BoundingBoxes (2.7s)
+✔ [3159/3165] Built ErdosSzekeres.Omission.ResidualRealization (2.6s)
+✔ [3160/3165] Built ErdosSzekeres.Omission.CycleSigns (2.7s)
+✔ [3161/3165] Built ErdosSzekeres.Omission.BaekGeometry (2.8s)
+✔ [3162/3165] Built ErdosSzekeres.Omission.ResidualBoxes (2.6s)
+✔ [3163/3165] Built ErdosSzekeres.Omission.ResidualCycleGeometry (3.1s)
+✔ [3164/3165] Built ErdosSzekeres.Omission.BlockGeometry (3.0s)
+✔ [3165/3165] Built ErdosSzekeres.Omission.AdditionalResidualRows (12s)
+Build completed successfully (3165 jobs).
+       87.91 real        57.90 user        25.26 sys
+          4948410368  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             4770695  page reclaims
+                1011  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               23204  voluntary context switches
+               88186  involuntary context switches
+         21227587836  instructions retired
+         10637682595  cycles elapsed
+           167373872  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.AdditionalResidualRows)
+time 2026-12-01 05:03:47 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.BalancedCatalog
+ℹ [3095/3099] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3096/3099] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3097/3099] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3099/3099] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3099 jobs).
+        4.63 real         1.14 user         1.81 sys
+           609665024  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               62810  page reclaims
+                 213  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               15825  voluntary context switches
+               24928  involuntary context switches
+         14818457871  instructions retired
+          8236723716  cycles elapsed
+           152267704  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.BalancedCatalog)
+time 2026-12-01 05:03:52 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledCore13
+ℹ [3095/3167] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3096/3167] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3097/3167] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3099/3167] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3167/3172] Built ErdosSzekeres.OrientationObstructions (2.9s)
+✔ [3171/3172] Built ErdosSzekeres.Omission.CoupledSemantics (3.0s)
+ℹ [3172/3172] Built ErdosSzekeres.Omission.CoupledCore13 (43s)
+info: ErdosSzekeres/Omission/CoupledCore13.lean:2462:0: 'ErdosSzekeres.Omission.CoupledCore13.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3172 jobs).
+       52.93 real        44.75 user        31.57 sys
+          8997093376  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1195909  page reclaims
+                 415  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 331  voluntary context switches
+             1493528  involuntary context switches
+         15947167493  instructions retired
+          8364968898  cycles elapsed
+           165653504  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledCore13)
+time 2026-12-01 05:04:45 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledCoreEleven
+ℹ [3095/3140] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3096/3140] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3097/3140] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3099/3140] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3172] Built ErdosSzekeres.Omission.CoupledCoreEleven (62s)
+info: ErdosSzekeres/Omission/CoupledCoreEleven.lean:3565:0: 'ErdosSzekeres.Omission.CoupledCoreEleven.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3172 jobs).
+       66.52 real        57.89 user        69.07 sys
+         14093959168  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              974759  page reclaims
+                 343  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               16379  voluntary context switches
+             3111323  involuntary context switches
+         15280493449  instructions retired
+          8162019595  cycles elapsed
+           164326400  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledCoreEleven)
+time 2026-12-01 05:05:51 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledCoreFifth
+ℹ [3095/3102] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3096/3102] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3099/3172] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3101/3172] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3172] Built ErdosSzekeres.Omission.CoupledCoreFifth (44s)
+info: ErdosSzekeres/Omission/CoupledCoreFifth.lean:2546:0: 'ErdosSzekeres.Omission.CoupledCoreFifth.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3172 jobs).
+       50.53 real        41.47 user        36.35 sys
+         10425008128  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              756925  page reclaims
+                 342  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               16381  voluntary context switches
+             1647943  involuntary context switches
+         15562143025  instructions retired
+          8132277763  cycles elapsed
+           164326352  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledCoreFifth)
+time 2026-12-01 05:06:42 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledCoreFourth
+ℹ [3096/3172] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3097/3172] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3098/3172] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3100/3172] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3172] Built ErdosSzekeres.Omission.CoupledCoreFourth (56s)
+info: ErdosSzekeres/Omission/CoupledCoreFourth.lean:3183:0: 'ErdosSzekeres.Omission.CoupledCoreFourth.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3172 jobs).
+       61.28 real        51.84 user        52.73 sys
+         12464390144  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              874704  page reclaims
+                 353  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               29159  voluntary context switches
+             2488827  involuntary context switches
+         15314484948  instructions retired
+          8234474374  cycles elapsed
+           163834832  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledCoreFourth)
+time 2026-12-01 05:07:43 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledCoreNine
+ℹ [3096/3172] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3097/3172] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3098/3172] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3100/3172] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3172] Built ErdosSzekeres.Omission.CoupledCoreNine (28s)
+info: ErdosSzekeres/Omission/CoupledCoreNine.lean:1681:0: 'ErdosSzekeres.Omission.CoupledCoreNine.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3172 jobs).
+       33.84 real        26.08 user        15.32 sys
+          7226540032  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              553150  page reclaims
+                 351  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               21871  voluntary context switches
+              789417  involuntary context switches
+         15465093600  instructions retired
+          8306830077  cycles elapsed
+           159067256  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledCoreNine)
+time 2026-12-01 05:08:17 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledCoreSecond
+ℹ [3095/3110] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3096/3110] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3097/3110] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3099/3110] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3172] Built ErdosSzekeres.Omission.CoupledCoreSecond (58s)
+info: ErdosSzekeres/Omission/CoupledCoreSecond.lean:3067:0: 'ErdosSzekeres.Omission.CoupledCoreSecond.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3172 jobs).
+       62.74 real        53.19 user        49.55 sys
+         10292002816  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              918807  page reclaims
+                 146  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               21636  voluntary context switches
+             2252902  involuntary context switches
+         15211960478  instructions retired
+          7785188259  cycles elapsed
+           161803240  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledCoreSecond)
+time 2026-12-01 05:09:20 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledCoreThird
+ℹ [3095/3104] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3096/3104] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3097/3104] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3099/3104] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [3172/3172] Building ErdosSzekeres.Omission.CoupledCoreThird (52s)
+trace: .> LEAN_PATH=<packages>/Cli/.lake/build/lib/lean:<packages>/batteries/.lake/build/lib/lean:<packages>/Qq/.lake/build/lib/lean:<packages>/aesop/.lake/build/lib/lean:<packages>/proofwidgets/.lake/build/lib/lean:<packages>/importGraph/.lake/build/lib/lean:<packages>/LeanSearchClient/.lake/build/lib/lean:<packages>/plausible/.lake/build/lib/lean:<packages>/mathlib/.lake/build/lib/lean:<repository>/.lake/build/lib/lean <elan>/toolchains/leanprover--lean4---v4.24.0/bin/lean -j1 <repository>/ErdosSzekeres/Omission/CoupledCoreThird.lean -o <repository>/.lake/build/lib/lean/ErdosSzekeres/Omission/CoupledCoreThird.olean -i <repository>/.lake/build/lib/lean/ErdosSzekeres/Omission/CoupledCoreThird.ilean -c <repository>/.lake/build/ir/ErdosSzekeres/Omission/CoupledCoreThird.c --setup <repository>/.lake/build/ir/ErdosSzekeres/Omission/CoupledCoreThird.setup.json --json
+error: Lean exited with code 137
+Some required targets logged failures:
+- ErdosSzekeres.Omission.CoupledCoreThird
+error: build failed
+       57.71 real        47.83 user        61.88 sys
+         11306090496  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              949801  page reclaims
+                 221  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               21985  voluntary context switches
+             2666330  involuntary context switches
+         15340053452  instructions retired
+          7978712228  cycles elapsed
+           157658136  peak memory footprint
+exit=1 (command B ErdosSzekeres.Omission.CoupledCoreThird)
+time 2026-12-01 05:10:17 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledDemandTwo
+ℹ [3094/3142] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3095/3142] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3096/3142] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3098/3142] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3149/3180] Built ErdosSzekeres.Omission.TwoHoleAssembly (3.3s)
+ℹ [3173/3180] Replayed ErdosSzekeres.Omission.CoupledCore13
+info: ErdosSzekeres/Omission/CoupledCore13.lean:2462:0: 'ErdosSzekeres.Omission.CoupledCore13.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3174/3180] Built ErdosSzekeres.Omission.CoupledCoreThird (65s)
+info: ErdosSzekeres/Omission/CoupledCoreThird.lean:3443:0: 'ErdosSzekeres.Omission.CoupledCoreThird.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3175/3180] Built ErdosSzekeres.Omission.CoupledThirdObstruction (3.3s)
+info: ErdosSzekeres/Omission/CoupledThirdObstruction.lean:51:0: 'ErdosSzekeres.Omission.CoupledCoreThird.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledThirdObstruction.lean:52:0: 'ErdosSzekeres.Omission.CoupledCoreThird.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3176/3180] Built ErdosSzekeres.Omission.CoupledTemplate (34s)
+info: ErdosSzekeres/Omission/CoupledTemplate.lean:2330:0: 'ErdosSzekeres.Omission.CoupledTemplate.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3177/3180] Built ErdosSzekeres.Omission.CoupledTemplateCheck (2.3s)
+ℹ [3178/3180] Built ErdosSzekeres.Omission.CoupledTemplateGeometry (2.6s)
+info: ErdosSzekeres/Omission/CoupledTemplateGeometry.lean:44:0: 'ErdosSzekeres.Omission.CoupledTemplate.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3179/3180] Built ErdosSzekeres.Omission.CoupledVariants (172s)
+info: ErdosSzekeres/Omission/CoupledVariants.lean:129:0: ErdosSzekeres.Omission.CoupledVariants.checked009 : Function.Injective state009 ∧ Compatible state009
+info: ErdosSzekeres/Omission/CoupledVariants.lean:161:0: ErdosSzekeres.Omission.CoupledVariants.checked019 : Function.Injective state019 ∧ Compatible state019
+info: ErdosSzekeres/Omission/CoupledVariants.lean:193:0: ErdosSzekeres.Omission.CoupledVariants.checked029 : Function.Injective state029 ∧ Compatible state029
+info: ErdosSzekeres/Omission/CoupledVariants.lean:225:0: ErdosSzekeres.Omission.CoupledVariants.checked039 : Function.Injective state039 ∧ Compatible state039
+info: ErdosSzekeres/Omission/CoupledVariants.lean:233:0: ErdosSzekeres.Omission.CoupledVariants.checked041 : Function.Injective state041 ∧ Compatible state041
+info: ErdosSzekeres/Omission/CoupledVariants.lean:291:0: 'ErdosSzekeres.Omission.CoupledVariants.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledVariants.lean:292:0: 'ErdosSzekeres.Omission.CoupledVariants.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3180/3180] Built ErdosSzekeres.Omission.CoupledDemandTwo (5.5s)
+Build completed successfully (3180 jobs).
+      295.01 real       268.45 user       103.58 sys
+         12353601536  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             3034644  page reclaims
+                 836  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               28474  voluntary context switches
+             4562716  involuntary context switches
+         17588495115  instructions retired
+          8954055628  cycles elapsed
+           164211784  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledDemandTwo)
+time 2026-12-01 05:15:13 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledFifthVariants
+ℹ [3095/3159] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3096/3159] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3097/3159] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3099/3159] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3176] Replayed ErdosSzekeres.Omission.CoupledCoreFifth
+info: ErdosSzekeres/Omission/CoupledCoreFifth.lean:2546:0: 'ErdosSzekeres.Omission.CoupledCoreFifth.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3173/3176] Built ErdosSzekeres.Omission.CoupledTemplateFifth (38s)
+info: ErdosSzekeres/Omission/CoupledTemplateFifth.lean:2450:0: 'ErdosSzekeres.Omission.CoupledTemplateFifth.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3174/3176] Built ErdosSzekeres.Omission.CoupledTemplateFifthCheck (2.2s)
+ℹ [3175/3176] Built ErdosSzekeres.Omission.CoupledTemplateFifthGeometry (2.6s)
+info: ErdosSzekeres/Omission/CoupledTemplateFifthGeometry.lean:44:0: 'ErdosSzekeres.Omission.CoupledTemplateFifth.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3176/3176] Built ErdosSzekeres.Omission.CoupledFifthVariants (103s)
+info: ErdosSzekeres/Omission/CoupledFifthVariants.lean:101:0: ErdosSzekeres.Omission.CoupledFifthVariants.checked009 : Function.Injective state009 ∧ Compatible state009
+info: ErdosSzekeres/Omission/CoupledFifthVariants.lean:133:0: ErdosSzekeres.Omission.CoupledFifthVariants.checked019 : Function.Injective state019 ∧ Compatible state019
+info: ErdosSzekeres/Omission/CoupledFifthVariants.lean:159:0: ErdosSzekeres.Omission.CoupledFifthVariants.checked027 : Function.Injective state027 ∧ Compatible state027
+info: ErdosSzekeres/Omission/CoupledFifthVariants.lean:203:0: 'ErdosSzekeres.Omission.CoupledFifthVariants.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledFifthVariants.lean:204:0: 'ErdosSzekeres.Omission.CoupledFifthVariants.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3176 jobs).
+      152.77 real       138.72 user        43.55 sys
+          7892647936  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1405588  page reclaims
+                 369  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               23737  voluntary context switches
+             1801765  involuntary context switches
+         16434724441  instructions retired
+          8733782771  cycles elapsed
+           163179568  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledFifthVariants)
+time 2026-12-01 05:17:45 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledFourthVariants
+ℹ [3095/3159] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3096/3159] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3097/3159] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3099/3159] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3176] Replayed ErdosSzekeres.Omission.CoupledCoreFourth
+info: ErdosSzekeres/Omission/CoupledCoreFourth.lean:3183:0: 'ErdosSzekeres.Omission.CoupledCoreFourth.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3173/3176] Built ErdosSzekeres.Omission.CoupledTemplateFourth (50s)
+info: ErdosSzekeres/Omission/CoupledTemplateFourth.lean:3137:0: 'ErdosSzekeres.Omission.CoupledTemplateFourth.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3174/3176] Built ErdosSzekeres.Omission.CoupledTemplateFourthCheck (2.7s)
+ℹ [3175/3176] Built ErdosSzekeres.Omission.CoupledTemplateFourthGeometry (3.1s)
+info: ErdosSzekeres/Omission/CoupledTemplateFourthGeometry.lean:44:0: 'ErdosSzekeres.Omission.CoupledTemplateFourth.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3176/3176] Built ErdosSzekeres.Omission.CoupledFourthVariants (87s)
+info: ErdosSzekeres/Omission/CoupledFourthVariants.lean:93:0: ErdosSzekeres.Omission.CoupledFourthVariants.checked009 : Function.Injective state009 ∧ Compatible state009
+info: ErdosSzekeres/Omission/CoupledFourthVariants.lean:125:0: ErdosSzekeres.Omission.CoupledFourthVariants.checked019 : Function.Injective state019 ∧ Compatible state019
+info: ErdosSzekeres/Omission/CoupledFourthVariants.lean:139:0: ErdosSzekeres.Omission.CoupledFourthVariants.checked023 : Function.Injective state023 ∧ Compatible state023
+info: ErdosSzekeres/Omission/CoupledFourthVariants.lean:179:0: 'ErdosSzekeres.Omission.CoupledFourthVariants.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledFourthVariants.lean:180:0: 'ErdosSzekeres.Omission.CoupledFourthVariants.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3176 jobs).
+      148.09 real       132.82 user        63.87 sys
+          9271279616  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1542526  page reclaims
+                 395  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               16504  voluntary context switches
+             2664468  involuntary context switches
+         16562033529  instructions retired
+          9018460705  cycles elapsed
+           165211088  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledFourthVariants)
+time 2026-12-01 05:20:13 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledNineStructural
+ℹ [3094/3166] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3095/3166] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3096/3166] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3098/3166] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3173] Replayed ErdosSzekeres.VisibleEdgeInsertion
+info: ErdosSzekeres/VisibleEdgeInsertion.lean:103:0: 'ErdosSzekeres.VisibleEdgeInsertion.convexPosition_insert_of_retained_pair_supports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/VisibleEdgeInsertion.lean:104:0: 'ErdosSzekeres.VisibleEdgeInsertion.convexPosition_insert_of_one_visible_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3173/3173] Built ErdosSzekeres.Omission.CoupledNineStructural (6.4s)
+info: ErdosSzekeres/Omission/CoupledNineStructural.lean:309:0: 'ErdosSzekeres.Omission.StructuralNine.context_impossible_structural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructural.lean:310:0: 'ErdosSzekeres.Omission.StructuralNine.states_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructural.lean:311:0: 'ErdosSzekeres.Omission.StructuralNine.exists_missing_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructural.lean:312:0: 'ErdosSzekeres.Omission.StructuralNine.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3173 jobs).
+       12.55 real         6.28 user         3.09 sys
+          2995453952  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              295647  page reclaims
+                 237  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               22678  voluntary context switches
+               39266  involuntary context switches
+         16210837228  instructions retired
+          9371085935  cycles elapsed
+           159230952  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledNineStructural)
+time 2026-12-01 05:20:26 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledNineStructuralVariants
+ℹ [3095/3173] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3096/3173] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3097/3173] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3099/3173] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3173] Replayed ErdosSzekeres.VisibleEdgeInsertion
+info: ErdosSzekeres/VisibleEdgeInsertion.lean:103:0: 'ErdosSzekeres.VisibleEdgeInsertion.convexPosition_insert_of_retained_pair_supports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/VisibleEdgeInsertion.lean:104:0: 'ErdosSzekeres.VisibleEdgeInsertion.convexPosition_insert_of_one_visible_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3173/3173] Built ErdosSzekeres.Omission.CoupledNineStructuralVariants (8.5s)
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:309:0: 'ErdosSzekeres.Omission.StructuralNine111.context_impossible_structural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:310:0: 'ErdosSzekeres.Omission.StructuralNine111.states_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:311:0: 'ErdosSzekeres.Omission.StructuralNine111.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:312:0: 'ErdosSzekeres.Omission.StructuralNine111.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:621:0: 'ErdosSzekeres.Omission.StructuralNineShifted111.context_impossible_structural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:622:0: 'ErdosSzekeres.Omission.StructuralNineShifted111.states_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:623:0: 'ErdosSzekeres.Omission.StructuralNineShifted111.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:624:0: 'ErdosSzekeres.Omission.StructuralNineShifted111.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3173 jobs).
+       11.04 real         8.46 user         2.50 sys
+          3131654144  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              303756  page reclaims
+                 135  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  44  voluntary context switches
+               35132  involuntary context switches
+         15404119463  instructions retired
+          8206652775  cycles elapsed
+           156183528  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledNineStructuralVariants)
+time 2026-12-01 05:20:37 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledSecondVariants
+ℹ [3096/3176] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3097/3176] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3098/3176] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3100/3176] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3176] Replayed ErdosSzekeres.Omission.CoupledCoreSecond
+info: ErdosSzekeres/Omission/CoupledCoreSecond.lean:3067:0: 'ErdosSzekeres.Omission.CoupledCoreSecond.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3173/3176] Built ErdosSzekeres.Omission.CoupledTemplateSecond (38s)
+info: ErdosSzekeres/Omission/CoupledTemplateSecond.lean:2976:0: 'ErdosSzekeres.Omission.CoupledTemplateSecond.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3174/3176] Built ErdosSzekeres.Omission.CoupledTemplateSecondCheck (1.8s)
+ℹ [3175/3176] Built ErdosSzekeres.Omission.CoupledTemplateSecondGeometry (2.4s)
+info: ErdosSzekeres/Omission/CoupledTemplateSecondGeometry.lean:44:0: 'ErdosSzekeres.Omission.CoupledTemplateSecond.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3176/3176] Built ErdosSzekeres.Omission.CoupledSecondVariants (141s)
+info: ErdosSzekeres/Omission/CoupledSecondVariants.lean:115:0: ErdosSzekeres.Omission.CoupledSecondVariants.checked009 : Function.Injective state009 ∧ Compatible state009
+info: ErdosSzekeres/Omission/CoupledSecondVariants.lean:147:0: ErdosSzekeres.Omission.CoupledSecondVariants.checked019 : Function.Injective state019 ∧ Compatible state019
+info: ErdosSzekeres/Omission/CoupledSecondVariants.lean:179:0: ErdosSzekeres.Omission.CoupledSecondVariants.checked029 : Function.Injective state029 ∧ Compatible state029
+info: ErdosSzekeres/Omission/CoupledSecondVariants.lean:196:0: ErdosSzekeres.Omission.CoupledSecondVariants.checked034 : Function.Injective state034 ∧ Compatible state034
+info: ErdosSzekeres/Omission/CoupledSecondVariants.lean:247:0: 'ErdosSzekeres.Omission.CoupledSecondVariants.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledSecondVariants.lean:248:0: 'ErdosSzekeres.Omission.CoupledSecondVariants.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3176 jobs).
+      187.26 real       176.39 user        58.98 sys
+          9683943424  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1562665  page reclaims
+                 313  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 262  voluntary context switches
+             2577080  involuntary context switches
+         16151212258  instructions retired
+          8413054710  cycles elapsed
+           162278400  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledSecondVariants)
+time 2026-12-01 05:23:44 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledTemplate
+ℹ [3095/3102] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3096/3102] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3097/3102] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3101/3173] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3173] Replayed ErdosSzekeres.Omission.CoupledCore13
+info: ErdosSzekeres/Omission/CoupledCore13.lean:2462:0: 'ErdosSzekeres.Omission.CoupledCore13.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3173/3173] Replayed ErdosSzekeres.Omission.CoupledTemplate
+info: ErdosSzekeres/Omission/CoupledTemplate.lean:2330:0: 'ErdosSzekeres.Omission.CoupledTemplate.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3173 jobs).
+        2.59 real         1.05 user         1.49 sys
+           610746368  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               62926  page reclaims
+                 135  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  55  voluntary context switches
+               24262  involuntary context switches
+         14588349440  instructions retired
+          7938163714  cycles elapsed
+           153447496  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledTemplate)
+time 2026-12-01 05:23:47 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledTemplateFifth
+ℹ [3096/3173] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3097/3173] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3098/3173] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3100/3173] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3173] Replayed ErdosSzekeres.Omission.CoupledCoreFifth
+info: ErdosSzekeres/Omission/CoupledCoreFifth.lean:2546:0: 'ErdosSzekeres.Omission.CoupledCoreFifth.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3173/3173] Replayed ErdosSzekeres.Omission.CoupledTemplateFifth
+info: ErdosSzekeres/Omission/CoupledTemplateFifth.lean:2450:0: 'ErdosSzekeres.Omission.CoupledTemplateFifth.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3173 jobs).
+        3.06 real         1.06 user         1.81 sys
+           610926592  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               62912  page reclaims
+                 135  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  51  voluntary context switches
+               24212  involuntary context switches
+         15110326187  instructions retired
+          9342589709  cycles elapsed
+           153447352  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledTemplateFifth)
+time 2026-12-01 05:23:50 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledTemplateFourth
+ℹ [3096/3173] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3097/3173] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3098/3173] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3100/3173] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3173] Replayed ErdosSzekeres.Omission.CoupledCoreFourth
+info: ErdosSzekeres/Omission/CoupledCoreFourth.lean:3183:0: 'ErdosSzekeres.Omission.CoupledCoreFourth.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3173/3173] Replayed ErdosSzekeres.Omission.CoupledTemplateFourth
+info: ErdosSzekeres/Omission/CoupledTemplateFourth.lean:3137:0: 'ErdosSzekeres.Omission.CoupledTemplateFourth.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3173 jobs).
+        2.87 real         1.09 user         1.58 sys
+           610516992  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               62798  page reclaims
+                 135  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  50  voluntary context switches
+               24472  involuntary context switches
+         14545847773  instructions retired
+          8440371599  cycles elapsed
+           152955904  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledTemplateFourth)
+time 2026-12-01 05:23:53 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledTemplateNine
+ℹ [3096/3173] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3097/3173] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3098/3173] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3100/3173] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3173] Replayed ErdosSzekeres.Omission.CoupledCoreNine
+info: ErdosSzekeres/Omission/CoupledCoreNine.lean:1681:0: 'ErdosSzekeres.Omission.CoupledCoreNine.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3173/3173] Built ErdosSzekeres.Omission.CoupledTemplateNine (22s)
+info: ErdosSzekeres/Omission/CoupledTemplateNine.lean:1619:0: 'ErdosSzekeres.Omission.CoupledTemplateNine.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3173 jobs).
+       24.90 real        21.15 user        14.22 sys
+          5514756096  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              448481  page reclaims
+                 236  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  53  voluntary context switches
+              800278  involuntary context switches
+         14511350233  instructions retired
+          8401928642  cycles elapsed
+           159919152  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledTemplateNine)
+time 2026-12-01 05:24:18 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledTemplateSecond
+ℹ [3096/3173] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3097/3173] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3098/3173] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3100/3173] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3173] Replayed ErdosSzekeres.Omission.CoupledCoreSecond
+info: ErdosSzekeres/Omission/CoupledCoreSecond.lean:3067:0: 'ErdosSzekeres.Omission.CoupledCoreSecond.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3173/3173] Replayed ErdosSzekeres.Omission.CoupledTemplateSecond
+info: ErdosSzekeres/Omission/CoupledTemplateSecond.lean:2976:0: 'ErdosSzekeres.Omission.CoupledTemplateSecond.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3173 jobs).
+        2.93 real         1.11 user         1.62 sys
+           610254848  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               62976  page reclaims
+                 139  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 339  voluntary context switches
+               24566  involuntary context switches
+         14992658863  instructions retired
+          8460377088  cycles elapsed
+           152890368  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledTemplateSecond)
+time 2026-12-01 05:24:21 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledTemplateThird
+ℹ [3096/3173] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3097/3173] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3098/3173] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3100/3173] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3173] Replayed ErdosSzekeres.Omission.CoupledCoreThird
+info: ErdosSzekeres/Omission/CoupledCoreThird.lean:3443:0: 'ErdosSzekeres.Omission.CoupledCoreThird.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3173/3173] Built ErdosSzekeres.Omission.CoupledTemplateThird (57s)
+info: ErdosSzekeres/Omission/CoupledTemplateThird.lean:3319:0: 'ErdosSzekeres.Omission.CoupledTemplateThird.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3173 jobs).
+       60.38 real        52.59 user        61.81 sys
+         11283922944  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              802526  page reclaims
+                 334  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  54  voluntary context switches
+             2825334  involuntary context switches
+         15822375494  instructions retired
+          9770772091  cycles elapsed
+           164473856  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledTemplateThird)
+time 2026-12-01 05:25:21 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledThirdVariants
+ℹ [3095/3140] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3096/3140] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3097/3140] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3099/3140] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3176] Replayed ErdosSzekeres.Omission.CoupledCoreThird
+info: ErdosSzekeres/Omission/CoupledCoreThird.lean:3443:0: 'ErdosSzekeres.Omission.CoupledCoreThird.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3173/3176] Replayed ErdosSzekeres.Omission.CoupledTemplateThird
+info: ErdosSzekeres/Omission/CoupledTemplateThird.lean:3319:0: 'ErdosSzekeres.Omission.CoupledTemplateThird.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3174/3176] Built ErdosSzekeres.Omission.CoupledTemplateThirdCheck (2.9s)
+ℹ [3175/3176] Built ErdosSzekeres.Omission.CoupledTemplateThirdGeometry (2.8s)
+info: ErdosSzekeres/Omission/CoupledTemplateThirdGeometry.lean:44:0: 'ErdosSzekeres.Omission.CoupledTemplateThird.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3176/3176] Built ErdosSzekeres.Omission.CoupledThirdVariants (15s)
+info: ErdosSzekeres/Omission/CoupledThirdVariants.lean:30:0: ErdosSzekeres.Omission.CoupledThirdVariants.checked002 : Function.Injective state002 ∧ Compatible state002
+info: ErdosSzekeres/Omission/CoupledThirdVariants.lean:49:0: 'ErdosSzekeres.Omission.CoupledThirdVariants.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledThirdVariants.lean:50:0: 'ErdosSzekeres.Omission.CoupledThirdVariants.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3176 jobs).
+       27.35 real        18.72 user         5.71 sys
+          3795124224  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              762865  page reclaims
+                 356  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               21628  voluntary context switches
+               44511  involuntary context switches
+         16663433642  instructions retired
+          9836872598  cycles elapsed
+           156920952  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledThirdVariants)
+time 2026-12-01 05:25:49 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.CoupledVariants
+ℹ [3096/3176] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3097/3176] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3098/3176] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3100/3176] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3172/3176] Replayed ErdosSzekeres.Omission.CoupledCore13
+info: ErdosSzekeres/Omission/CoupledCore13.lean:2462:0: 'ErdosSzekeres.Omission.CoupledCore13.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3173/3176] Replayed ErdosSzekeres.Omission.CoupledTemplate
+info: ErdosSzekeres/Omission/CoupledTemplate.lean:2330:0: 'ErdosSzekeres.Omission.CoupledTemplate.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3174/3176] Replayed ErdosSzekeres.Omission.CoupledTemplateGeometry
+info: ErdosSzekeres/Omission/CoupledTemplateGeometry.lean:44:0: 'ErdosSzekeres.Omission.CoupledTemplate.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3176/3176] Replayed ErdosSzekeres.Omission.CoupledVariants
+info: ErdosSzekeres/Omission/CoupledVariants.lean:129:0: ErdosSzekeres.Omission.CoupledVariants.checked009 : Function.Injective state009 ∧ Compatible state009
+info: ErdosSzekeres/Omission/CoupledVariants.lean:161:0: ErdosSzekeres.Omission.CoupledVariants.checked019 : Function.Injective state019 ∧ Compatible state019
+info: ErdosSzekeres/Omission/CoupledVariants.lean:193:0: ErdosSzekeres.Omission.CoupledVariants.checked029 : Function.Injective state029 ∧ Compatible state029
+info: ErdosSzekeres/Omission/CoupledVariants.lean:225:0: ErdosSzekeres.Omission.CoupledVariants.checked039 : Function.Injective state039 ∧ Compatible state039
+info: ErdosSzekeres/Omission/CoupledVariants.lean:233:0: ErdosSzekeres.Omission.CoupledVariants.checked041 : Function.Injective state041 ∧ Compatible state041
+info: ErdosSzekeres/Omission/CoupledVariants.lean:291:0: 'ErdosSzekeres.Omission.CoupledVariants.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledVariants.lean:292:0: 'ErdosSzekeres.Omission.CoupledVariants.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3176 jobs).
+        2.47 real         0.96 user         1.20 sys
+           611074048  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               62840  page reclaims
+                 135  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  67  voluntary context switches
+               22993  involuntary context switches
+         14215895840  instructions retired
+          6800430970  cycles elapsed
+           153512936  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.CoupledVariants)
+time 2026-12-01 05:25:51 KST
+command B: LEAN_NUM_THREADS=1 lake build --wfail ErdosSzekeres.Omission.GeneralResidualBlocks
+ℹ [3095/3165] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3096/3165] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3097/3165] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3099/3165] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3165/3165] Built ErdosSzekeres.Omission.GeneralResidualBlocks (50s)
+Build completed successfully (3165 jobs).
+       52.82 real        45.50 user         5.88 sys
+         12787761152  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1649313  page reclaims
+                 136  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  46  voluntary context switches
+               76424  involuntary context switches
+         13709463124  instructions retired
+          6988865290  cycles elapsed
+           157051880  peak memory footprint
+exit=0 (command B ErdosSzekeres.Omission.GeneralResidualBlocks)
+time 2026-12-01 05:26:44 KST
+command C: LEAN_NUM_THREADS=3 lake build --wfail
+ℹ [3100/3324] Replayed ErdosSzekeres.Vendor.DilworthTheorem
+info: ErdosSzekeres/Vendor/DilworthTheorem.lean:392:0: 'DilworthTheorem.dilworth_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Vendor/DilworthTheorem.lean:393:0: 'DilworthTheorem.dilworth_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Vendor/DilworthTheorem.lean:495:0: 'DilworthTheorem.mirsky_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Vendor/DilworthTheorem.lean:496:0: 'DilworthTheorem.mirsky_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3156/3324] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3157/3324] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3158/3324] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3160/3324] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3178/3324] Replayed ErdosSzekeres.Omission.CoverCuts
+info: ErdosSzekeres/Omission/CoverCuts.lean:70:0: 'ErdosSzekeres.OmissionCertificates.weighted_subset_capacity_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoverCuts.lean:71:0: 'ErdosSzekeres.OmissionCertificates.rounded_cover_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3181/3324] Replayed ErdosSzekeres.VisibleEdgeInsertion
+info: ErdosSzekeres/VisibleEdgeInsertion.lean:103:0: 'ErdosSzekeres.VisibleEdgeInsertion.convexPosition_insert_of_retained_pair_supports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/VisibleEdgeInsertion.lean:104:0: 'ErdosSzekeres.VisibleEdgeInsertion.convexPosition_insert_of_one_visible_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3208/3324] Built ErdosSzekeres.Minimal12.Group (3.0s)
+✔ [3212/3324] Built ErdosSzekeres.Minimal12.Projective (3.5s)
+✔ [3216/3324] Built ErdosSzekeres.Omission.MinimumSlope (3.0s)
+✔ [3219/3324] Built ErdosSzekeres.Omission.CycleGeometry (3.0s)
+✔ [3221/3324] Built ErdosSzekeres.Omission.CupExtension (3.4s)
+✔ [3227/3324] Built ErdosSzekeres.Minimal12.Minors (4.8s)
+✔ [3228/3324] Built ErdosSzekeres.Omission.SlopePartition (3.5s)
+✔ [3231/3324] Built ErdosSzekeres.Omission.ProjectiveTransfer (3.6s)
+✔ [3233/3324] Built ErdosSzekeres.Omission.FirstCycle (3.3s)
+ℹ [3262/3324] Replayed ErdosSzekeres.Omission.CoupledCore13
+info: ErdosSzekeres/Omission/CoupledCore13.lean:2462:0: 'ErdosSzekeres.Omission.CoupledCore13.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3263/3324] Replayed ErdosSzekeres.Omission.CoupledCoreSecond
+info: ErdosSzekeres/Omission/CoupledCoreSecond.lean:3067:0: 'ErdosSzekeres.Omission.CoupledCoreSecond.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3264/3324] Replayed ErdosSzekeres.Omission.CoupledTemplate
+info: ErdosSzekeres/Omission/CoupledTemplate.lean:2330:0: 'ErdosSzekeres.Omission.CoupledTemplate.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3266/3324] Replayed ErdosSzekeres.Omission.CoupledCoreThird
+info: ErdosSzekeres/Omission/CoupledCoreThird.lean:3443:0: 'ErdosSzekeres.Omission.CoupledCoreThird.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3267/3324] Replayed ErdosSzekeres.Omission.CoupledCoreFourth
+info: ErdosSzekeres/Omission/CoupledCoreFourth.lean:3183:0: 'ErdosSzekeres.Omission.CoupledCoreFourth.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3268/3324] Replayed ErdosSzekeres.Omission.CoupledCoreFifth
+info: ErdosSzekeres/Omission/CoupledCoreFifth.lean:2546:0: 'ErdosSzekeres.Omission.CoupledCoreFifth.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3269/3324] Replayed ErdosSzekeres.Omission.CoupledCoreEleven
+info: ErdosSzekeres/Omission/CoupledCoreEleven.lean:3565:0: 'ErdosSzekeres.Omission.CoupledCoreEleven.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3270/3324] Replayed ErdosSzekeres.Omission.CoupledCoreNine
+info: ErdosSzekeres/Omission/CoupledCoreNine.lean:1681:0: 'ErdosSzekeres.Omission.CoupledCoreNine.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3271/3324] Replayed ErdosSzekeres.Omission.CoupledNineStructural
+info: ErdosSzekeres/Omission/CoupledNineStructural.lean:309:0: 'ErdosSzekeres.Omission.StructuralNine.context_impossible_structural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructural.lean:310:0: 'ErdosSzekeres.Omission.StructuralNine.states_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructural.lean:311:0: 'ErdosSzekeres.Omission.StructuralNine.exists_missing_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructural.lean:312:0: 'ErdosSzekeres.Omission.StructuralNine.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3272/3324] Replayed ErdosSzekeres.Omission.CoupledNineStructuralVariants
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:309:0: 'ErdosSzekeres.Omission.StructuralNine111.context_impossible_structural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:310:0: 'ErdosSzekeres.Omission.StructuralNine111.states_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:311:0: 'ErdosSzekeres.Omission.StructuralNine111.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:312:0: 'ErdosSzekeres.Omission.StructuralNine111.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:621:0: 'ErdosSzekeres.Omission.StructuralNineShifted111.context_impossible_structural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:622:0: 'ErdosSzekeres.Omission.StructuralNineShifted111.states_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:623:0: 'ErdosSzekeres.Omission.StructuralNineShifted111.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:624:0: 'ErdosSzekeres.Omission.StructuralNineShifted111.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3273/3324] Built ErdosSzekeres.Minimal12 (1.0s)
+ℹ [3274/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateSecond
+info: ErdosSzekeres/Omission/CoupledTemplateSecond.lean:2976:0: 'ErdosSzekeres.Omission.CoupledTemplateSecond.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3275/3324] Built ErdosSzekeres.Minimal12.Summary (3.4s)
+ℹ [3276/3324] Built ErdosSzekeres.Omission.CoupledObstruction (3.8s)
+info: ErdosSzekeres/Omission/CoupledObstruction.lean:51:0: 'ErdosSzekeres.Omission.CoupledCore13.exists_missing_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledObstruction.lean:52:0: 'ErdosSzekeres.Omission.CoupledCore13.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3277/3324] Replayed ErdosSzekeres.Omission.CoupledThirdObstruction
+info: ErdosSzekeres/Omission/CoupledThirdObstruction.lean:51:0: 'ErdosSzekeres.Omission.CoupledCoreThird.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledThirdObstruction.lean:52:0: 'ErdosSzekeres.Omission.CoupledCoreThird.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3278/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateThird
+info: ErdosSzekeres/Omission/CoupledTemplateThird.lean:3319:0: 'ErdosSzekeres.Omission.CoupledTemplateThird.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3279/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateFourth
+info: ErdosSzekeres/Omission/CoupledTemplateFourth.lean:3137:0: 'ErdosSzekeres.Omission.CoupledTemplateFourth.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [3280/3324] Built ErdosSzekeres.Omission.ThreeChain (4.4s)
+ℹ [3281/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateFifth
+info: ErdosSzekeres/Omission/CoupledTemplateFifth.lean:2450:0: 'ErdosSzekeres.Omission.CoupledTemplateFifth.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3282/3324] Built ErdosSzekeres.Omission.CoupledSecondObstruction (3.6s)
+info: ErdosSzekeres/Omission/CoupledSecondObstruction.lean:51:0: 'ErdosSzekeres.Omission.CoupledCoreSecond.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledSecondObstruction.lean:52:0: 'ErdosSzekeres.Omission.CoupledCoreSecond.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3283/3324] Built ErdosSzekeres.Omission.CoupledFourthObstruction (3.0s)
+info: ErdosSzekeres/Omission/CoupledFourthObstruction.lean:51:0: 'ErdosSzekeres.Omission.CoupledCoreFourth.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledFourthObstruction.lean:52:0: 'ErdosSzekeres.Omission.CoupledCoreFourth.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3284/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateNine
+info: ErdosSzekeres/Omission/CoupledTemplateNine.lean:1619:0: 'ErdosSzekeres.Omission.CoupledTemplateNine.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3287/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateGeometry
+info: ErdosSzekeres/Omission/CoupledTemplateGeometry.lean:44:0: 'ErdosSzekeres.Omission.CoupledTemplate.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3289/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateSecondGeometry
+info: ErdosSzekeres/Omission/CoupledTemplateSecondGeometry.lean:44:0: 'ErdosSzekeres.Omission.CoupledTemplateSecond.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3291/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateThirdGeometry
+info: ErdosSzekeres/Omission/CoupledTemplateThirdGeometry.lean:44:0: 'ErdosSzekeres.Omission.CoupledTemplateThird.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3293/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateFourthGeometry
+info: ErdosSzekeres/Omission/CoupledTemplateFourthGeometry.lean:44:0: 'ErdosSzekeres.Omission.CoupledTemplateFourth.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3295/3324] Built ErdosSzekeres.Omission.CoupledFifthObstruction (3.0s)
+info: ErdosSzekeres/Omission/CoupledFifthObstruction.lean:51:0: 'ErdosSzekeres.Omission.CoupledCoreFifth.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledFifthObstruction.lean:52:0: 'ErdosSzekeres.Omission.CoupledCoreFifth.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3296/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateFifthGeometry
+info: ErdosSzekeres/Omission/CoupledTemplateFifthGeometry.lean:44:0: 'ErdosSzekeres.Omission.CoupledTemplateFifth.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3298/3324] Built ErdosSzekeres.Omission.CoupledElevenObstruction (3.8s)
+info: ErdosSzekeres/Omission/CoupledElevenObstruction.lean:51:0: 'ErdosSzekeres.Omission.CoupledCoreEleven.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledElevenObstruction.lean:52:0: 'ErdosSzekeres.Omission.CoupledCoreEleven.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3299/3324] Built ErdosSzekeres.Omission.CoupledTemplateNineCheck (2.0s)
+ℹ [3300/3324] Built ErdosSzekeres.Omission.CoupledNineObstruction (3.7s)
+info: ErdosSzekeres/Omission/CoupledNineObstruction.lean:51:0: 'ErdosSzekeres.Omission.CoupledCoreNine.exists_missing_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineObstruction.lean:52:0: 'ErdosSzekeres.Omission.CoupledCoreNine.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3310/3324] Replayed ErdosSzekeres.Omission.CoupledVariants
+info: ErdosSzekeres/Omission/CoupledVariants.lean:129:0: ErdosSzekeres.Omission.CoupledVariants.checked009 : Function.Injective state009 ∧ Compatible state009
+info: ErdosSzekeres/Omission/CoupledVariants.lean:161:0: ErdosSzekeres.Omission.CoupledVariants.checked019 : Function.Injective state019 ∧ Compatible state019
+info: ErdosSzekeres/Omission/CoupledVariants.lean:193:0: ErdosSzekeres.Omission.CoupledVariants.checked029 : Function.Injective state029 ∧ Compatible state029
+info: ErdosSzekeres/Omission/CoupledVariants.lean:225:0: ErdosSzekeres.Omission.CoupledVariants.checked039 : Function.Injective state039 ∧ Compatible state039
+info: ErdosSzekeres/Omission/CoupledVariants.lean:233:0: ErdosSzekeres.Omission.CoupledVariants.checked041 : Function.Injective state041 ∧ Compatible state041
+info: ErdosSzekeres/Omission/CoupledVariants.lean:291:0: 'ErdosSzekeres.Omission.CoupledVariants.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledVariants.lean:292:0: 'ErdosSzekeres.Omission.CoupledVariants.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3311/3324] Replayed ErdosSzekeres.Omission.CoupledSecondVariants
+info: ErdosSzekeres/Omission/CoupledSecondVariants.lean:115:0: ErdosSzekeres.Omission.CoupledSecondVariants.checked009 : Function.Injective state009 ∧ Compatible state009
+info: ErdosSzekeres/Omission/CoupledSecondVariants.lean:147:0: ErdosSzekeres.Omission.CoupledSecondVariants.checked019 : Function.Injective state019 ∧ Compatible state019
+info: ErdosSzekeres/Omission/CoupledSecondVariants.lean:179:0: ErdosSzekeres.Omission.CoupledSecondVariants.checked029 : Function.Injective state029 ∧ Compatible state029
+info: ErdosSzekeres/Omission/CoupledSecondVariants.lean:196:0: ErdosSzekeres.Omission.CoupledSecondVariants.checked034 : Function.Injective state034 ∧ Compatible state034
+info: ErdosSzekeres/Omission/CoupledSecondVariants.lean:247:0: 'ErdosSzekeres.Omission.CoupledSecondVariants.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledSecondVariants.lean:248:0: 'ErdosSzekeres.Omission.CoupledSecondVariants.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3313/3324] Replayed ErdosSzekeres.Omission.CoupledThirdVariants
+info: ErdosSzekeres/Omission/CoupledThirdVariants.lean:30:0: ErdosSzekeres.Omission.CoupledThirdVariants.checked002 : Function.Injective state002 ∧ Compatible state002
+info: ErdosSzekeres/Omission/CoupledThirdVariants.lean:49:0: 'ErdosSzekeres.Omission.CoupledThirdVariants.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledThirdVariants.lean:50:0: 'ErdosSzekeres.Omission.CoupledThirdVariants.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3314/3324] Replayed ErdosSzekeres.Omission.CoupledFourthVariants
+info: ErdosSzekeres/Omission/CoupledFourthVariants.lean:93:0: ErdosSzekeres.Omission.CoupledFourthVariants.checked009 : Function.Injective state009 ∧ Compatible state009
+info: ErdosSzekeres/Omission/CoupledFourthVariants.lean:125:0: ErdosSzekeres.Omission.CoupledFourthVariants.checked019 : Function.Injective state019 ∧ Compatible state019
+info: ErdosSzekeres/Omission/CoupledFourthVariants.lean:139:0: ErdosSzekeres.Omission.CoupledFourthVariants.checked023 : Function.Injective state023 ∧ Compatible state023
+info: ErdosSzekeres/Omission/CoupledFourthVariants.lean:179:0: 'ErdosSzekeres.Omission.CoupledFourthVariants.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledFourthVariants.lean:180:0: 'ErdosSzekeres.Omission.CoupledFourthVariants.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3315/3324] Replayed ErdosSzekeres.Omission.CoupledFifthVariants
+info: ErdosSzekeres/Omission/CoupledFifthVariants.lean:101:0: ErdosSzekeres.Omission.CoupledFifthVariants.checked009 : Function.Injective state009 ∧ Compatible state009
+info: ErdosSzekeres/Omission/CoupledFifthVariants.lean:133:0: ErdosSzekeres.Omission.CoupledFifthVariants.checked019 : Function.Injective state019 ∧ Compatible state019
+info: ErdosSzekeres/Omission/CoupledFifthVariants.lean:159:0: ErdosSzekeres.Omission.CoupledFifthVariants.checked027 : Function.Injective state027 ∧ Compatible state027
+info: ErdosSzekeres/Omission/CoupledFifthVariants.lean:203:0: 'ErdosSzekeres.Omission.CoupledFifthVariants.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledFifthVariants.lean:204:0: 'ErdosSzekeres.Omission.CoupledFifthVariants.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3318/3324] Replayed ErdosSzekeres.HMPT.FactorialSaving
+info: ErdosSzekeres/HMPT/FactorialSaving.lean:95:0: 'ErdosSzekeres.HMPT.factorial_ge_two_pow_three_mul_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/HMPT/FactorialSaving.lean:96:0: 'ErdosSzekeres.HMPT.factorial_log_ge_scale_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/HMPT/FactorialSaving.lean:97:0: 'ErdosSzekeres.HMPT.twoScaleFactorialExponent_lt_of_counting_dominates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/HMPT/FactorialSaving.lean:98:0: 'ErdosSzekeres.HMPT.self_lt_twoScaleExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/HMPT/FactorialSaving.lean:99:0: 'ErdosSzekeres.HMPT.twoScaleFactorialExponent_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/HMPT/FactorialSaving.lean:100:0: 'ErdosSzekeres.HMPT.integer_two_scale_bound_one_bit_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3319/3324] Built ErdosSzekeres.Omission.Partition (4.2s)
+ℹ [3320/3324] Built ErdosSzekeres.Omission.CoupledTemplateNineGeometry (2.7s)
+info: ErdosSzekeres/Omission/CoupledTemplateNineGeometry.lean:44:0: 'ErdosSzekeres.Omission.CoupledTemplateNine.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3321/3324] Built ErdosSzekeres.Omission.PopulationBounds (2.2s)
+ℹ [3322/3324] Built ErdosSzekeres.Omission.CoupledNineVariant (4.9s)
+info: ErdosSzekeres/Omission/CoupledNineVariant.lean:34:0: 'ErdosSzekeres.Omission.CoupledNineVariant.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineVariant.lean:35:0: 'ErdosSzekeres.Omission.CoupledNineVariant.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineVariant.lean:36:0: 'ErdosSzekeres.Omission.CoupledNineVariant.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3323/3324] Built ErdosSzekeres (2.5s)
+Build completed successfully (3324 jobs).
+       36.11 real        52.30 user        30.84 sys
+          3193323520  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             4862721  page reclaims
+                3573  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               17263  voluntary context switches
+              112095  involuntary context switches
+         21122971269  instructions retired
+         10688355076  cycles elapsed
+           182316224  peak memory footprint
+exit=0 (command C)
+end 2026-12-01 05:27:20 KST
+time 2026-12-01 05:55:01 KST
+command D (Summary.lean extended after command C): LEAN_NUM_THREADS=3 lake build --wfail
+ℹ [3100/3324] Replayed ErdosSzekeres.Vendor.DilworthTheorem
+info: ErdosSzekeres/Vendor/DilworthTheorem.lean:392:0: 'DilworthTheorem.dilworth_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Vendor/DilworthTheorem.lean:393:0: 'DilworthTheorem.dilworth_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Vendor/DilworthTheorem.lean:495:0: 'DilworthTheorem.mirsky_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Vendor/DilworthTheorem.lean:496:0: 'DilworthTheorem.mirsky_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3171/3324] Replayed ErdosSzekeres.Omission.ActualRanks
+info: ErdosSzekeres/Omission/ActualRanks.lean:199:0: 'ErdosSzekeres.Omission.ActualRanks.actual_incoming_admissible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3172/3324] Replayed ErdosSzekeres.Omission.BalancedStates
+info: ErdosSzekeres/Omission/BalancedStates.lean:92:0: 'ErdosSzekeres.Omission.ActualRanks.balancedState_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3173/3324] Replayed ErdosSzekeres.Omission.Ferrers
+info: ErdosSzekeres/Omission/Ferrers.lean:94:0: 'ErdosSzekeres.Omission.Ferrers.profile_count' does not depend on any axioms
+info: ErdosSzekeres/Omission/Ferrers.lean:95:0: 'ErdosSzekeres.Omission.Ferrers.actual_states_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3175/3324] Replayed ErdosSzekeres.Omission.BalancedCatalog
+info: ErdosSzekeres/Omission/BalancedCatalog.lean:53:0: 'ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3213/3324] Replayed ErdosSzekeres.Omission.CoverCuts
+info: ErdosSzekeres/Omission/CoverCuts.lean:70:0: 'ErdosSzekeres.OmissionCertificates.weighted_subset_capacity_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoverCuts.lean:71:0: 'ErdosSzekeres.OmissionCertificates.rounded_cover_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3217/3324] Replayed ErdosSzekeres.VisibleEdgeInsertion
+info: ErdosSzekeres/VisibleEdgeInsertion.lean:103:0: 'ErdosSzekeres.VisibleEdgeInsertion.convexPosition_insert_of_retained_pair_supports' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/VisibleEdgeInsertion.lean:104:0: 'ErdosSzekeres.VisibleEdgeInsertion.convexPosition_insert_of_one_visible_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3277/3324] Replayed ErdosSzekeres.Omission.CoupledCore13
+info: ErdosSzekeres/Omission/CoupledCore13.lean:2462:0: 'ErdosSzekeres.Omission.CoupledCore13.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3278/3324] Replayed ErdosSzekeres.Omission.CoupledObstruction
+info: ErdosSzekeres/Omission/CoupledObstruction.lean:51:0: 'ErdosSzekeres.Omission.CoupledCore13.exists_missing_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledObstruction.lean:52:0: 'ErdosSzekeres.Omission.CoupledCore13.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3279/3324] Replayed ErdosSzekeres.Omission.CoupledCoreSecond
+info: ErdosSzekeres/Omission/CoupledCoreSecond.lean:3067:0: 'ErdosSzekeres.Omission.CoupledCoreSecond.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3280/3324] Replayed ErdosSzekeres.Omission.CoupledSecondObstruction
+info: ErdosSzekeres/Omission/CoupledSecondObstruction.lean:51:0: 'ErdosSzekeres.Omission.CoupledCoreSecond.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledSecondObstruction.lean:52:0: 'ErdosSzekeres.Omission.CoupledCoreSecond.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3281/3324] Replayed ErdosSzekeres.Omission.CoupledTemplate
+info: ErdosSzekeres/Omission/CoupledTemplate.lean:2330:0: 'ErdosSzekeres.Omission.CoupledTemplate.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3282/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateGeometry
+info: ErdosSzekeres/Omission/CoupledTemplateGeometry.lean:44:0: 'ErdosSzekeres.Omission.CoupledTemplate.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3284/3324] Replayed ErdosSzekeres.Omission.CoupledVariants
+info: ErdosSzekeres/Omission/CoupledVariants.lean:129:0: ErdosSzekeres.Omission.CoupledVariants.checked009 : Function.Injective state009 ∧ Compatible state009
+info: ErdosSzekeres/Omission/CoupledVariants.lean:161:0: ErdosSzekeres.Omission.CoupledVariants.checked019 : Function.Injective state019 ∧ Compatible state019
+info: ErdosSzekeres/Omission/CoupledVariants.lean:193:0: ErdosSzekeres.Omission.CoupledVariants.checked029 : Function.Injective state029 ∧ Compatible state029
+info: ErdosSzekeres/Omission/CoupledVariants.lean:225:0: ErdosSzekeres.Omission.CoupledVariants.checked039 : Function.Injective state039 ∧ Compatible state039
+info: ErdosSzekeres/Omission/CoupledVariants.lean:233:0: ErdosSzekeres.Omission.CoupledVariants.checked041 : Function.Injective state041 ∧ Compatible state041
+info: ErdosSzekeres/Omission/CoupledVariants.lean:291:0: 'ErdosSzekeres.Omission.CoupledVariants.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledVariants.lean:292:0: 'ErdosSzekeres.Omission.CoupledVariants.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3285/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateSecond
+info: ErdosSzekeres/Omission/CoupledTemplateSecond.lean:2976:0: 'ErdosSzekeres.Omission.CoupledTemplateSecond.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3286/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateSecondGeometry
+info: ErdosSzekeres/Omission/CoupledTemplateSecondGeometry.lean:44:0: 'ErdosSzekeres.Omission.CoupledTemplateSecond.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3288/3324] Replayed ErdosSzekeres.Omission.CoupledSecondVariants
+info: ErdosSzekeres/Omission/CoupledSecondVariants.lean:115:0: ErdosSzekeres.Omission.CoupledSecondVariants.checked009 : Function.Injective state009 ∧ Compatible state009
+info: ErdosSzekeres/Omission/CoupledSecondVariants.lean:147:0: ErdosSzekeres.Omission.CoupledSecondVariants.checked019 : Function.Injective state019 ∧ Compatible state019
+info: ErdosSzekeres/Omission/CoupledSecondVariants.lean:179:0: ErdosSzekeres.Omission.CoupledSecondVariants.checked029 : Function.Injective state029 ∧ Compatible state029
+info: ErdosSzekeres/Omission/CoupledSecondVariants.lean:196:0: ErdosSzekeres.Omission.CoupledSecondVariants.checked034 : Function.Injective state034 ∧ Compatible state034
+info: ErdosSzekeres/Omission/CoupledSecondVariants.lean:247:0: 'ErdosSzekeres.Omission.CoupledSecondVariants.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledSecondVariants.lean:248:0: 'ErdosSzekeres.Omission.CoupledSecondVariants.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3290/3324] Replayed ErdosSzekeres.Omission.CoupledCoreThird
+info: ErdosSzekeres/Omission/CoupledCoreThird.lean:3443:0: 'ErdosSzekeres.Omission.CoupledCoreThird.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3291/3324] Replayed ErdosSzekeres.Omission.CoupledThirdObstruction
+info: ErdosSzekeres/Omission/CoupledThirdObstruction.lean:51:0: 'ErdosSzekeres.Omission.CoupledCoreThird.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledThirdObstruction.lean:52:0: 'ErdosSzekeres.Omission.CoupledCoreThird.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3293/3324] Replayed ErdosSzekeres.Omission.CoupledCoreFourth
+info: ErdosSzekeres/Omission/CoupledCoreFourth.lean:3183:0: 'ErdosSzekeres.Omission.CoupledCoreFourth.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3294/3324] Replayed ErdosSzekeres.Omission.CoupledFourthObstruction
+info: ErdosSzekeres/Omission/CoupledFourthObstruction.lean:51:0: 'ErdosSzekeres.Omission.CoupledCoreFourth.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledFourthObstruction.lean:52:0: 'ErdosSzekeres.Omission.CoupledCoreFourth.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3295/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateThird
+info: ErdosSzekeres/Omission/CoupledTemplateThird.lean:3319:0: 'ErdosSzekeres.Omission.CoupledTemplateThird.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3296/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateThirdGeometry
+info: ErdosSzekeres/Omission/CoupledTemplateThirdGeometry.lean:44:0: 'ErdosSzekeres.Omission.CoupledTemplateThird.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3298/3324] Replayed ErdosSzekeres.Omission.CoupledThirdVariants
+info: ErdosSzekeres/Omission/CoupledThirdVariants.lean:30:0: ErdosSzekeres.Omission.CoupledThirdVariants.checked002 : Function.Injective state002 ∧ Compatible state002
+info: ErdosSzekeres/Omission/CoupledThirdVariants.lean:49:0: 'ErdosSzekeres.Omission.CoupledThirdVariants.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledThirdVariants.lean:50:0: 'ErdosSzekeres.Omission.CoupledThirdVariants.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3299/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateFourth
+info: ErdosSzekeres/Omission/CoupledTemplateFourth.lean:3137:0: 'ErdosSzekeres.Omission.CoupledTemplateFourth.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3300/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateFourthGeometry
+info: ErdosSzekeres/Omission/CoupledTemplateFourthGeometry.lean:44:0: 'ErdosSzekeres.Omission.CoupledTemplateFourth.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3302/3324] Replayed ErdosSzekeres.Omission.CoupledFourthVariants
+info: ErdosSzekeres/Omission/CoupledFourthVariants.lean:93:0: ErdosSzekeres.Omission.CoupledFourthVariants.checked009 : Function.Injective state009 ∧ Compatible state009
+info: ErdosSzekeres/Omission/CoupledFourthVariants.lean:125:0: ErdosSzekeres.Omission.CoupledFourthVariants.checked019 : Function.Injective state019 ∧ Compatible state019
+info: ErdosSzekeres/Omission/CoupledFourthVariants.lean:139:0: ErdosSzekeres.Omission.CoupledFourthVariants.checked023 : Function.Injective state023 ∧ Compatible state023
+info: ErdosSzekeres/Omission/CoupledFourthVariants.lean:179:0: 'ErdosSzekeres.Omission.CoupledFourthVariants.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledFourthVariants.lean:180:0: 'ErdosSzekeres.Omission.CoupledFourthVariants.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3303/3324] Replayed ErdosSzekeres.Omission.CoupledCoreFifth
+info: ErdosSzekeres/Omission/CoupledCoreFifth.lean:2546:0: 'ErdosSzekeres.Omission.CoupledCoreFifth.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3304/3324] Replayed ErdosSzekeres.Omission.CoupledFifthObstruction
+info: ErdosSzekeres/Omission/CoupledFifthObstruction.lean:51:0: 'ErdosSzekeres.Omission.CoupledCoreFifth.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledFifthObstruction.lean:52:0: 'ErdosSzekeres.Omission.CoupledCoreFifth.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3305/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateFifth
+info: ErdosSzekeres/Omission/CoupledTemplateFifth.lean:2450:0: 'ErdosSzekeres.Omission.CoupledTemplateFifth.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3306/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateFifthGeometry
+info: ErdosSzekeres/Omission/CoupledTemplateFifthGeometry.lean:44:0: 'ErdosSzekeres.Omission.CoupledTemplateFifth.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3308/3324] Replayed ErdosSzekeres.Omission.CoupledFifthVariants
+info: ErdosSzekeres/Omission/CoupledFifthVariants.lean:101:0: ErdosSzekeres.Omission.CoupledFifthVariants.checked009 : Function.Injective state009 ∧ Compatible state009
+info: ErdosSzekeres/Omission/CoupledFifthVariants.lean:133:0: ErdosSzekeres.Omission.CoupledFifthVariants.checked019 : Function.Injective state019 ∧ Compatible state019
+info: ErdosSzekeres/Omission/CoupledFifthVariants.lean:159:0: ErdosSzekeres.Omission.CoupledFifthVariants.checked027 : Function.Injective state027 ∧ Compatible state027
+info: ErdosSzekeres/Omission/CoupledFifthVariants.lean:203:0: 'ErdosSzekeres.Omission.CoupledFifthVariants.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledFifthVariants.lean:204:0: 'ErdosSzekeres.Omission.CoupledFifthVariants.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3309/3324] Replayed ErdosSzekeres.Omission.CoupledCoreEleven
+info: ErdosSzekeres/Omission/CoupledCoreEleven.lean:3565:0: 'ErdosSzekeres.Omission.CoupledCoreEleven.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3310/3324] Replayed ErdosSzekeres.Omission.CoupledElevenObstruction
+info: ErdosSzekeres/Omission/CoupledElevenObstruction.lean:51:0: 'ErdosSzekeres.Omission.CoupledCoreEleven.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledElevenObstruction.lean:52:0: 'ErdosSzekeres.Omission.CoupledCoreEleven.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3312/3324] Replayed ErdosSzekeres.Omission.CoupledCoreNine
+info: ErdosSzekeres/Omission/CoupledCoreNine.lean:1681:0: 'ErdosSzekeres.Omission.CoupledCoreNine.context_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3313/3324] Replayed ErdosSzekeres.Omission.CoupledNineObstruction
+info: ErdosSzekeres/Omission/CoupledNineObstruction.lean:51:0: 'ErdosSzekeres.Omission.CoupledCoreNine.exists_missing_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineObstruction.lean:52:0: 'ErdosSzekeres.Omission.CoupledCoreNine.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3315/3324] Replayed ErdosSzekeres.HMPT.FactorialSaving
+info: ErdosSzekeres/HMPT/FactorialSaving.lean:95:0: 'ErdosSzekeres.HMPT.factorial_ge_two_pow_three_mul_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/HMPT/FactorialSaving.lean:96:0: 'ErdosSzekeres.HMPT.factorial_log_ge_scale_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/HMPT/FactorialSaving.lean:97:0: 'ErdosSzekeres.HMPT.twoScaleFactorialExponent_lt_of_counting_dominates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/HMPT/FactorialSaving.lean:98:0: 'ErdosSzekeres.HMPT.self_lt_twoScaleExponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/HMPT/FactorialSaving.lean:99:0: 'ErdosSzekeres.HMPT.twoScaleFactorialExponent_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/HMPT/FactorialSaving.lean:100:0: 'ErdosSzekeres.HMPT.integer_two_scale_bound_one_bit_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3316/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateNine
+info: ErdosSzekeres/Omission/CoupledTemplateNine.lean:1619:0: 'ErdosSzekeres.Omission.CoupledTemplateNine.context_impossible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3317/3324] Replayed ErdosSzekeres.Omission.CoupledTemplateNineGeometry
+info: ErdosSzekeres/Omission/CoupledTemplateNineGeometry.lean:44:0: 'ErdosSzekeres.Omission.CoupledTemplateNine.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3319/3324] Replayed ErdosSzekeres.Omission.CoupledNineVariant
+info: ErdosSzekeres/Omission/CoupledNineVariant.lean:34:0: 'ErdosSzekeres.Omission.CoupledNineVariant.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineVariant.lean:35:0: 'ErdosSzekeres.Omission.CoupledNineVariant.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineVariant.lean:36:0: 'ErdosSzekeres.Omission.CoupledNineVariant.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3320/3324] Replayed ErdosSzekeres.Omission.CoupledNineStructural
+info: ErdosSzekeres/Omission/CoupledNineStructural.lean:309:0: 'ErdosSzekeres.Omission.StructuralNine.context_impossible_structural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructural.lean:310:0: 'ErdosSzekeres.Omission.StructuralNine.states_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructural.lean:311:0: 'ErdosSzekeres.Omission.StructuralNine.exists_missing_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructural.lean:312:0: 'ErdosSzekeres.Omission.StructuralNine.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3321/3324] Replayed ErdosSzekeres.Omission.CoupledNineStructuralVariants
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:309:0: 'ErdosSzekeres.Omission.StructuralNine111.context_impossible_structural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:310:0: 'ErdosSzekeres.Omission.StructuralNine111.states_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:311:0: 'ErdosSzekeres.Omission.StructuralNine111.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:312:0: 'ErdosSzekeres.Omission.StructuralNine111.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:621:0: 'ErdosSzekeres.Omission.StructuralNineShifted111.context_impossible_structural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:622:0: 'ErdosSzekeres.Omission.StructuralNineShifted111.states_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:623:0: 'ErdosSzekeres.Omission.StructuralNineShifted111.exists_missing_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: ErdosSzekeres/Omission/CoupledNineStructuralVariants.lean:624:0: 'ErdosSzekeres.Omission.StructuralNineShifted111.hole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3322/3324] Built ErdosSzekeres.Minimal12.Summary (2.6s)
+✔ [3323/3324] Built ErdosSzekeres (2.3s)
+Build completed successfully (3324 jobs).
+        7.07 real         3.69 user         3.14 sys
+          2695446528  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              413815  page reclaims
+                3835  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               26733  voluntary context switches
+               31612  involuntary context switches
+         16425387630  instructions retired
+          8854538941  cycles elapsed
+           164342904  peak memory footprint
+exit=0 (command D)
+end 2026-12-01 05:55:08 KST
