@@ -1,8 +1,9 @@
 # FORMAL20261122/fourfold: the fourfold heptagon theorem (RESULTS row C5) in Lean, modulo one cake_lpr verdict
 
 30 Nov 2026, KST. Work directory `~/research/data/formalize-20261122/fourfold` (sources, olean, logs, kept proof);
-the cut search is in `~/research/data/c5-cuts-20261130`. Not refereed; built and checked inside the project only, not
-reviewed by anyone else.
+the cut search is in `~/research/data/c5-cuts-20261130`. Not refereed; built and checked inside the project only. No
+person has reviewed it; an AI model (not a person) was consulted on the label and on this README's claims on 30 Nov, and
+the corrections of that day follow its findings.
 
 ## 1. Headline and label
 
@@ -132,7 +133,7 @@ different formula.
 
 ## 8. What remains
 
-- E3 (cake_lpr's DIMACS reading) is tested, not proved, as in ENCBLEAN. Row C5's verdict rests on one formula; the
+- E3 (cake_lpr's DIMACS reading) is tested on this text, not proved, as in ENCBLEAN. Row C5's verdict rests on one formula; the
   formula, proof and the two checkers' outputs are the only non-Lean inputs.
 - RESULTS rows C2, C3 (threefold, half-turn) and D11 (k = 9) still have no Lean encoder. Their SAT pieces' proofs were
   deleted or never kept (C2, D11) or kept only for samples (C3), so a Lean statement would have to be modulo verdicts
