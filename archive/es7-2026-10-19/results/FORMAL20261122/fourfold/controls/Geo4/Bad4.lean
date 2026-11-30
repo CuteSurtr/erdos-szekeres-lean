@@ -27,7 +27,9 @@ checks) are Lean (`cuts_ok`, `cut_clause_holds`).
 namespace EncB.Cut4
 open ErdosSzekeres ErdosSzekeres.LayerLemma EncB.Geo
 
-/-- `ErdosSzekeres.SymReduction.Fourfold32`-style statement (RESULTS C5, centre not in the set, exactly 32 points). -/
+/-- RESULTS C5, centre not in the set, exactly 32 points: the statement of SYMLEAN's `Fourfold32`
+(`SYMLEAN/SymmetricReduction.lean:496`) with the hypotheses in another order, restated here because the two files'
+definitions (`Invariant`, `rotAbout`) clash in one environment. -/
 def Fourfold32 : Prop :=
   ∀ (T : Finset Point) (c : Point), GeneralPosition T → c ∉ T →
     Invariant (rotAbout c (2 * Real.pi / 4)) T → T.card = 32 → HasConvexNGon 7 T

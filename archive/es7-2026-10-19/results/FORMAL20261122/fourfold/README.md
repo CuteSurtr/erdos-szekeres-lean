@@ -59,12 +59,15 @@ Everything else is existing library Lean (the sixfold/sevenfold development; not
   **`254f068643b407002f76237e880adae411ad3ae89702763c15828707947f8e2c`** (`out/cut478.cnf`, not copied).
 - Base: 155,199 encoder-B clauses (byte-identical to `gen_b2.py 4 7 8`, as before) and 1,479 cut clauses, then
   normalized: literals deduplicated, 512 tautologies dropped, nothing else. The numbers of the variables are those of
-  the unnormalized list (`allCodesOf 4 7 8 genCut`). Why normalized: Lean core's LRAT checker rejects hint clauses that
-  repeat a literal or contain a literal and its negation (the unnormalized text has 128 and 512 of them), so the second
-  checker would refuse an otherwise valid proof. Dropping them only weakens the formula. As a cross-check, the printed
-  file equals an independent Python normalization of the unnormalized text byte for byte.
+  the unnormalized list (`allCodesOf 4 7 8 genCut`). Why normalized: the unnormalized text (128 repeated-literal clauses
+  and 512 tautologies) has an LRAT proof that cake_lpr accepts but Lean core's checker `leanlrat` rejects. Measured on 30
+  Nov on variants of the same clause list: deduplication alone is still rejected, dropping the 512 tautologies alone is
+  accepted, so the tautologies cause the rejection, not the repeated literals (the fivefold text `encB_577.cnf` has 33 of
+  those and was accepted). The cause inside `LRAT.check` was not investigated; dropping clauses or repeated literals only
+  weakens the formula. As a cross-check, the printed file equals an independent Python normalization of the unnormalized
+  text byte for byte.
 - `out/certify.jsonl`: CaDiCaL 2.1.3 `--lrat` UNSAT (exit 20) in 2 s, LRAT 25,845,967 bytes, SHA-256 `1b92068d…`;
-  cake_lpr (`c14ff498…`, heap 4000 MiB) `s VERIFIED UNSAT` in 1 s. Proof kept: `out/cut478.lrat.zst` (7,732,698 bytes,
+  cake_lpr (`~/.local/bin/cake_lpr`, SHA-256 `c14ff49853e8…`, hashed today) `s VERIFIED UNSAT` in 1 s (heap 4000 MiB). Proof kept: `out/cut478.lrat.zst` (7,732,698 bytes,
   `95349557…`).
 - Second check (30 Nov): Lean core's `Std.Tactic.BVDecide.LRAT.check` (native `leanlrat`, `c92230f0…`, sound by
   `LRAT.check_sound`) on the same LRAT and text: `s VERIFIED UNSAT`, 292,414 actions, byte round trip of the parsed text
@@ -73,7 +76,8 @@ Everything else is existing library Lean (the sixfold/sevenfold development; not
 - Trust items, as ENCBLEAN E1–E6 read for this instance:
   - **E1** the exe printed the text (the hashes above); checked by running the compiled exe.
   - **E2** cake_lpr's verdict on the LRAT proof of exactly this file, plus Lean core's second check.
-  - **E3** cake_lpr reads the file as `parseDimacs` does (tested, not proved).
+  - **E3** cake_lpr reads the file as `parseDimacs` does (tested, not proved): `tools/e3_check.py` on this file, cake_lpr
+    with one argument parses and prints it; all 156,166 clause lines and the header counts are equal (`out/e3_check.out`).
   - **E4** the Lean compiler and runtime that printed the text; **E5** kernel, Mathlib `f897ebcf` and the definitions;
     **E6** SHA-256.
 
@@ -89,7 +93,9 @@ Everything else is existing library Lean (the sixfold/sevenfold development; not
 - `tools/cuts/realcheck.py`: on 300 random real fourfold integer sets (8 orbits under the 90° rotation, general
   position), the literal `olit` of every ordered triple has the sign of the integer orientation (8,928,000 triples, no
   mismatch) and all 1,479 cut clauses hold; the clause that excludes the set's own sign pattern on a random relation is
-  violated each time (negative control, 300 of 300).
+  violated each time (negative control, 300 of 300). It reads the clauses of `c5-cuts-20261130/cuts_core.jsonl`, the
+  search's list, not the printed file; the last 1,479 clauses of `out/cut478.cnf` equal them as literal sets, in order
+  (verified on 30 Nov).
 
 ## 5. How the cuts were found (HEURISTIC search; not evidence)
 
@@ -113,6 +119,8 @@ different formula.
 
 ## 7. Files
 
+- `tools/setup_geo.sh`: prepares the `ES8Geo` part of `olean/` (links to sevenfold's six oleans, sources verified equal;
+  compiles ModelBasic, ArcBridge, ModelOfLabelling from the verbatim ENCBLEAN copies). Run it once before `build_all.sh`.
 - `src/EncB4/`: `CutDefs` (data types, checkers, clauses), `OlitSome` (a literal exists for distinct labels),
   `CutData` (the numbers), `CutOk` (kernel check), `CutCompose` (extended formula, text, parse), `CutSat` (signs of a
   violated clause), `CutMain` (the exe); `src/Geo4/`: `RealCut` (real-number core), `CutSound` (cut soundness for a
@@ -134,13 +142,14 @@ different formula.
 
 ```bash
 cd ~/research/data/formalize-20261122/fourfold
-# 1. compile (first time: ES8Geo oleans, links to sevenfold's store; see tools/build_all.sh header)
-tools/build_all.sh                 # about 35 s; logs/build.log
+# 1. compile from an empty olean/ (the six ES8Geo links point to sevenfold's store)
+rm -rf olean && tools/setup_geo.sh && tools/build_all.sh   # about 46 s; logs/build.log
 # 2. print and certify
 cd src && lake build cut478 && cd .. && src/.lake/build/bin/cut478 > out/cut478.cnf && tools/certify.sh
 sha256sum out/cut478.cnf           # 254f068643b4…
 # 3. controls
 tools/ctl4.sh && cat logs/bad4.out logs/ctlcut.out
+tools/e3_check.py out/cut478.cnf && . tools/env.sh && (export LEAN_PATH="$LP_GEO"; cd controls && "$LEAN" -j1 Audit4.lean)
 ```
 Time and memory were measured on one machine (AMD Ryzen 9 9950X3D): Lean build 35 s, 6.3 GB peak (Mathlib import of
 the log module); kernel check 24 s; certification 3.4 s.

@@ -1,5 +1,8 @@
 # STATUS20261127: state after the wrap-up (27 November 2026)
 
+> **30 Nov 2026:** superseded by [STATUS20261130](../STATUS20261130/README.md) (RESULTS row C5 Lean-checked modulo one
+> verdict; the three idle watchers of §2 are gone since the 30 Nov reboot; the data inventory below is still valid).
+
 **Status (27 Nov 2026, 12:00 KST): compute is frozen.** The owner's wrap-up of 26 Nov says: no new mathematics or
 computation, start no new jobs, do not restart the budget-70 / ES(8) ≤ 301 search, no re-solves for D11, C3 or other
 rows. Nothing computes (§2).
