@@ -29,5 +29,7 @@ each `.lrat.zst` and compared its SHA-256 with the hash recorded before compress
 **Deviation:** JOBS 3 → 4 at 12:10:19, after an AI model review (not a person) (`PLAN.md`; peak memory measured by `measure_mem.sh`
 → `mem_samples.tsv`).
 
-**Not done:** no second LRAT check (Lean core's checker loads a whole proof); no review; nothing about encoder A's
-written soundness proof (gaps G1–G4 in P1) changes.
+**Second LRAT check:** not at the time; done on 30 Nov with a streaming checker proved sound in Lean: 96 of 96 accepted
+([LEANLRAT20261125/stream](../../../LEANLRAT20261125/stream/README.md)).
+
+**Not done:** no review; nothing about encoder A's written soundness proof (gaps G1–G4 in P1) changes.

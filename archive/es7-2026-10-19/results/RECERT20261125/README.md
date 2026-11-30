@@ -52,7 +52,9 @@ JSON line that certify_cnf.sh writes after hashing both (`data/certify.jsonl`), 
 
 ## What remains
 
-- An independent re-run of these proofs (house rule: keep each proof until an independent check has re-run it).
+- An independent re-run of these proofs (house rule: keep each proof until an independent check has re-run it). Second check
+  done on 30 Nov with a streaming checker proved sound in Lean: 3 of 3 accepted, formula and proof hashes equal
+  ([LEANLRAT20261125/stream](../LEANLRAT20261125/stream/README.md)); it is not a re-solve.
 - C4 and C5: Lean encoders (the owner's scope "302 + SAT results' encoders"): done for C4 on 25 Nov
   (FORMAL20261122/fivefold) and for C5 on 30 Nov (FORMAL20261122/fourfold; a different formula, also certified and
   checked twice); D2: nothing beyond this verdict.

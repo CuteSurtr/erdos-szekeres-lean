@@ -1,0 +1,67 @@
+✔ [2/42] Built EncB.Dimacs (535ms)
+✔ [3/42] Built EncB.Dimacs:c.o (133ms)
+✔ [4/42] Built EncB.Gen (1.5s)
+✔ [5/42] Built EncB.Coded (1.6s)
+✔ [6/42] Built EncB.Cover (398ms)
+✔ [7/42] Built EncB.Cover:c.o (166ms)
+✔ [8/42] Built EncB.Model (698ms)
+✔ [9/42] Built EncB.Model:c.o (379ms)
+✔ [10/42] Built EncB.Coded:c.o (2.8s)
+✔ [11/42] Built EncB.ModelLemmas (2.3s)
+✔ [12/42] Built EncB.ModelLemmas:c.o (80ms)
+✔ [13/42] Built EncB.SortLemmas (958ms)
+✔ [14/42] Built EncB.Gen:c.o (5.7s)
+✔ [15/42] Built EncB.SortLemmas:c.o (117ms)
+✔ [16/42] Built EncB.Render (3.8s)
+✔ [17/42] Built EncB.SoundOlit (1.8s)
+✔ [18/42] Built EncB.SoundOlit:c.o (211ms)
+✔ [19/42] Built EncB.Render:c.o (760ms)
+✔ [20/42] Built EncB.SoundAng (1.8s)
+✔ [21/42] Built EncB.SoundOrbit (1.9s)
+✔ [22/42] Built EncB.SoundOrbit:c.o (81ms)
+✔ [23/42] Built EncB.SoundAng:c.o (219ms)
+✔ [24/42] Built EncB.SoundWord (2.8s)
+✔ [25/42] Built EncB.SoundWord:c.o (63ms)
+✔ [26/42] Built EncB.SoundChain (2.1s)
+✔ [27/42] Built EncB.SoundChain:c.o (63ms)
+✔ [28/42] Built EncB.SoundRules (3.1s)
+✔ [29/42] Built EncB.SoundRules:c.o (191ms)
+✔ [30/42] Built EncB.Satisfiable (418ms)
+✔ [31/42] Built EncB.Satisfiable:c.o (49ms)
+✔ [32/42] Built EncB.Compose (538ms)
+✔ [33/42] Built EncB.Compose:c.o (64ms)
+✔ [34/42] Built HT.Text (347ms)
+✔ [35/42] Built HT.Text:c.o (82ms)
+✔ [36/42] Built LratS.Check (783ms)
+✔ [37/42] Built LratS.Check:c.o (318ms)
+✔ [38/42] Built LratS.Stream (434ms)
+✔ [39/42] Built LratS.Main (261ms)
+✔ [40/42] Built LratS.Stream:c.o (277ms)
+✔ [41/42] Built LratS.Main:c.o (60ms)
+✔ [42/42] Built lrats:exe (280ms)
+Build completed successfully (42 jobs).
+	Command being timed: "lake build lrats"
+	User time (seconds): 30.48
+	System time (seconds): 2.33
+	Percent of CPU this job got: 230%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:14.23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 510436
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 655
+	Minor (reclaiming a frame) page faults: 334381
+	Voluntary context switches: 36790
+	Involuntary context switches: 18935
+	Swaps: 0
+	File system inputs: 59704
+	File system outputs: 53712
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0
+79f0aa0291552ee23236e20d164a1ab2da5250ad8008b53e6caeb699fbbded66  .lake/build/bin/lrats

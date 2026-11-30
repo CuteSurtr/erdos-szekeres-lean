@@ -1,0 +1,18 @@
+name = "lratstream"
+version = "0.1.0"
+defaultTargets = ["lrats"]
+
+# Std-only (no [[require]]).
+
+[[lean_lib]]
+name = "EncB"
+
+[[lean_lib]]
+name = "HT"
+
+[[lean_lib]]
+name = "LratS"
+
+[[lean_exe]]
+name = "lrats"
+root = "LratS.Main"

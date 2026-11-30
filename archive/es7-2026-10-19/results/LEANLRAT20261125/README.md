@@ -23,9 +23,9 @@ by a checker whose soundness is proved in Lean: `LRAT.check_sound : check proof 
 `Std/Tactic/BVDecide/LRAT/Checker.lean`). Each verdict therefore rests on two independently verified checkers. The
 labels do not change: cake_lpr's line stays the certificate (es-research §2), this is a second check (E2).
 
-**Not covered:** the 105 N66 cube leaves (H-N66C): their proofs were deleted on 24 Nov; the re-solve of
+**Not covered by this checker:** the 105 N66 cube leaves (H-N66C): their proofs were deleted on 24 Nov; the re-solve of
 `n66-resolve-20261125` keeps the new ones, but at about 10 GB each they exceed this driver's memory (it loads a whole
-proof). The fivefold verdict of FORMAL20261122/fivefold was checked the same way (`../FORMAL20261122/fivefold/lrat-lean`).
+proof). They were checked on 30 Nov by a streaming checker proved sound in Lean (`stream/`, 105 of 105). The fivefold verdict of FORMAL20261122/fivefold was checked the same way (`../FORMAL20261122/fivefold/lrat-lean`).
 
 ## 2. Method and trust
 

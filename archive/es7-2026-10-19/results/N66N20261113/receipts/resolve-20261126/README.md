@@ -25,5 +25,6 @@ and the two leaves re-solved; their certified runs are the lines in `certify_all
 logs are kept in `aborted-20261126/` in the work directory.
 
 **Not done:**
-- No second LRAT check: Lean core's checker (LEANLRAT20261125) loads a whole proof, and these are up to about 10 GB raw.
+- Second LRAT check: not at the time (Lean core's checker loads a whole proof, and these are up to about 10 GB raw). Done on
+  30 Nov with a streaming checker proved sound in Lean: 105 of 105 accepted ([LEANLRAT20261125/stream](../../../LEANLRAT20261125/stream/README.md)).
 - No review.

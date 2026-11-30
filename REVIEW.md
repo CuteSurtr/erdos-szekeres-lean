@@ -1,10 +1,11 @@
 # Reviewing the ES(8) bounds (for readers who do not use Lean)
 
-Status on 26 November 2026. **Nothing is refereed.**
+Status on 26 November 2026, second checks updated on 30 November. **Nothing is refereed.**
 
 - **ES(8) ≤ 310**: Lean-checked, standard axioms only, no hypotheses.
-- **ES(8) ≤ 302**: Lean-checked modulo 2,759 SAT verdicts certified by cake_lpr. 2,654 of them were also accepted by
-  Lean core's LRAT checker; the 105 N66 cubes were checked by cake_lpr only. Not reviewed by any person.
+- **ES(8) ≤ 302**: Lean-checked modulo 2,759 SAT verdicts certified by cake_lpr. Each proof was also accepted
+  by a second checker: 2,654 by Lean core's LRAT checker, the 105 N66 cubes by a streaming checker proved sound in Lean
+  (LEANLRAT20261125/stream). Not reviewed by any person.
 
 "Lean-checked" means the Lean 4 kernel (v4.24.0, Mathlib `f897ebcf`) accepted the proof using only the axioms
 `propext`, `Classical.choice` and `Quot.sound`. Each theorem prints this with `#print axioms`.
@@ -78,6 +79,7 @@ Times and memory were measured on one machine: AMD Ryzen 9 9950X3D (16 cores), a
 | 302 from scratch | regenerate the generated chunk sources from the trees (generators in Git; tested byte-identical on samples), then compile: budget-69 tree 245 CPU-h (32,953 modules), slice s35_20 335 CPU-h (21,495), budget-67 tree 72 CPU-h (8,217), plus the other slices and libraries (not summed; s35_19 alone took 22 CPU-h) | at least 675 CPU-h (about 2–3 days on 16 cores) | 0.4–0.5 GB per module (median), up to 1.5 GB; build the s35_20 root as sub-roots (up to 2.6 GB each) |
 | SAT verdicts | cake_lpr `c14ff498` on the kept LRAT proofs. H-N66C: 105 proofs (121 GB compressed), 4.9 h of cake_lpr, or a re-solve with CaDiCaL 2.1.3 (36.5 h). H-N66R and H-ROWS: 2,654 kept proofs (per-job times in the T4 re-check tables). | as stated | cake_lpr heap 4–8 GB per proof |
 | second check of 2,654 verdicts | `LEANLRAT20261125` (Lean core's `LRAT.check`) | 4,016 s in total | 4.7 GB peak |
+| second check of the 105 cube verdicts (H-N66C) | `LEANLRAT20261125/stream` (`lrats`, proved sound in Lean) on the kept proofs | 9,215 s of checker time | 1.0 GB peak |
 | E1 bindings | the printers' hash checks (`res118-rowblocks` and `n66-l15-rows` M9) | minutes | up to 2.5 GB |
 
 The trees that regenerate the chunk sources are kept on the project machine and, since 26 Nov, in the owner's private
@@ -87,7 +89,8 @@ archive (release `trees-302-20261126`: 46 parts, 85.9 GB; GitHub's SHA-256 of ev
 ## 5. What is not checked
 
 - The Lean kernel does not check the 2,759 unsatisfiability facts. They rest on cake_lpr (E2), and E3 is tested but not
-  proved. The 105 cube verdicts have no second check.
+  proved. Every proof was also accepted by a second checker: 2,654 by Lean core's
+  `LRAT.check`, the 105 cubes by `lrats` (30 Nov); both run natively (E4). No person has reviewed either checker.
 - No person has reviewed the 302 proof. Records that mention review mean an AI model, not a person (see "AI model
   review" in RESULTS.md).
 - The proof was built once, on one machine. The final check imports compiled files pinned by hash; it does not

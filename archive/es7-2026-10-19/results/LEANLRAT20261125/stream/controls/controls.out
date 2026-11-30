@@ -1,0 +1,16 @@
+php43, its CaDiCaL proof           expected s VERIFIED UNSAT got s VERIFIED UNSAT OK
+php43, declares 50 variables       expected s VERIFIED UNSAT got s VERIFIED UNSAT OK
+php43, unused lemma dropped        expected s VERIFIED UNSAT got s VERIFIED UNSAT OK
+tiny, two steps                    expected s VERIFIED UNSAT got s VERIFIED UNSAT OK
+php43, one hint wrong              expected s NOT VERIFIED got s NOT VERIFIED OK
+php43, a hint that does not exist  expected s NOT VERIFIED got s NOT VERIFIED OK
+php43 minus a clause (satisfiable) expected s NOT VERIFIED got s NOT VERIFIED OK
+php43, a used clause deleted       expected s NOT VERIFIED got s NOT VERIFIED OK
+php43, empty proof                 expected s NOT VERIFIED got s NOT VERIFIED OK
+tiny satisfiable, the same proof   expected s NOT VERIFIED got s NOT VERIFIED OK
+tiny, step with a wrong literal    expected s NOT VERIFIED got s NOT VERIFIED OK
+RAT step on a satisfiable formula  expected s NOT VERIFIED got s NOT VERIFIED OK
+php43 with a comment line          expected s NOT CHECKED  got s NOT CHECKED  OK
+declares fewer variables than used expected s NOT CHECKED  got s NOT CHECKED  OK
+2^60 variables declared (the bug)  expected s NOT CHECKED  got s NOT CHECKED  OK
+same clauses, 600 variables        expected s NOT VERIFIED got s NOT VERIFIED OK
