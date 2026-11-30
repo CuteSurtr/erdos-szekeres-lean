@@ -36,9 +36,10 @@ inputs were rejected. The
 [record](../archive/es7-2026-10-19/results/MINIMAL12LEAN_20261201/README.md)
 has the logs.
 
-Not done: the hosted CI has not run this version, no person has reviewed it,
-and the folder `formalize-20261122/minimal12` of the Linux machine was not
-compared.
+The hosted CI passed on this version (branch `mac-finish-2026-12-01`, commit
+`b9a9cb8d8`, 1 December 2026 KST: library build, axiom audit of 616
+declarations, Python controls). Not done: no person has reviewed it, and the
+folder `formalize-20261122/minimal12` of the Linux machine was not compared.
 
 ## ES(8) ≤ 311 — 19 October 2026
 

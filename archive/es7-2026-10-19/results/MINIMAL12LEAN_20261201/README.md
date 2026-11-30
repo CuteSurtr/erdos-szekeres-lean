@@ -9,8 +9,9 @@ acyclic rank-three oriented matroid on twelve elements that is not realizable ov
 were audited: every one depends on a subset of `propext`, `Classical.choice` and `Quot.sound`.
 
 **Not claimed.**
-- Nothing here was run by the hosted CI or reviewed by any person. One machine: macOS on arm64, Lean 4.24.0 (commit
-  `797c613e`), Mathlib v4.24.0 (commit `f897ebcf`).
+- Nothing here was reviewed by any person. The checks of this record ran on one machine: macOS on arm64, Lean 4.24.0 (commit
+  `797c613e`), Mathlib v4.24.0 (commit `f897ebcf`). Afterwards the hosted CI passed on the commit that added the library files
+  (`b9a9cb8d8`, branch `mac-finish-2026-12-01`): library build and "Axiom audit passed for 616 theorems: only standard Lean axioms."
 - Novelty of the example is **not established**, and the comparison with prior work (section 4 of the note) is not in
   Lean. No bound for ES(7) or ES(8) changes.
 - The folder `formalize-20261122/minimal12` of the Linux machine (8 files, 908,274 bytes as a compressed archive part; see
