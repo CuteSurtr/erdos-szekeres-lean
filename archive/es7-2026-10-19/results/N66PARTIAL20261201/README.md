@@ -22,8 +22,8 @@ so at least six Z states are missing; with no 6-cap and no 6-cup every occupied 
   (`ErdosSzekeres.Omission.CycleGeometry`, `.Subsets`, `.SlopePartition`); axioms in `logs/`. A separate import
   (`lean/Audit.lean`) typechecks the statement and fails, as it should, when 63 is asked for.
 - `lean/N66Patterns.lean` classifies the missing sets at 64 points (22 patterns, `classified`, `extremal_64`,
-  `pattern_count`). It compiled on 26 November with standard axioms. It was **not** re-compiled today: one kernel computation
-  needs more than 14 GB of memory. Realizability of the 22 patterns is open.
+  `pattern_count`). It was compiled again on 1 December (85 s, 21 GB of memory in one kernel computation); all three theorems show
+  standard axioms only (`logs/N66Patterns.txt`). Realizability of the 22 patterns is open.
 
 Rebuild from a checkout: build the three library modules, then compile `LemmaZ`, `N66Partial`, `Audit` with
 `lean --root=lean -j1 -s 65536`, in this order, with the compiled folder on `LEAN_PATH`.
