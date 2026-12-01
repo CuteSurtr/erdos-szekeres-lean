@@ -1,0 +1,19 @@
+ 0 no change [Extension]: accepted (as expected) 
+ 1 wrong sign of the new element [Extension]: rejected (as expected) Extension: InvolutionCenter/Extension.lean:229:4: error: 'show' tactic failed, pattern
+ 2 opposite sign of the new element [Extension]: rejected (as expected) Extension: InvolutionCenter/Extension.lean:229:4: error: 'show' tactic failed, pattern
+ 3 one sign of axiom (B2) reversed [Chirotope]: rejected (as expected) Chirotope: InvolutionCenter/Chirotope.lean:127:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+ 4 acyclicity made empty [Chirotope]: rejected (as expected) Chirotope: InvolutionCenter/Chirotope.lean:260:8: error: Type mismatch
+ 5 uniformity for equal elements too [Chirotope]: rejected (as expected) Chirotope: InvolutionCenter/Chirotope.lean:333:21: error: Application type mismatch: The argument
+ 6 the involution need not preserve signs [Extension]: rejected (as expected) Extension: InvolutionCenter/Extension.lean:167:12: error: Function expected at
+ 7 the map need not be an involution [Extension]: rejected (as expected) Extension: InvolutionCenter/Extension.lean:168:4: error: Tactic `assumption` failed
+ 8 circuit signs (+, +, +) [Center]: rejected (as expected) Center: InvolutionCenter/Center.lean:331:4: error: unsolved goals
+ 9 uniqueness without acyclicity of the extension [Center]: rejected (as expected) Center: InvolutionCenter/Center.lean:244:58: error: Application type mismatch: The argument
+10 only c, p, p dependent in the uniform case [Center]: rejected (as expected) Center: InvolutionCenter/Center.lean:396:6: error: Type mismatch
+11 formula with q on the other side [General]: rejected (as expected) General: InvolutionCenter/General.lean:181:2: error: unsolved goals
+12 the extension is uniform [General]: rejected (as expected) General: InvolutionCenter/General.lean:481:58: error: Application type mismatch: The argument
+13 localization at p instead of h p [General]: rejected (as expected) General: InvolutionCenter/General.lean:257:4: error: 'show' tactic failed, pattern
+14 product moves elements [Commuting]: rejected (as expected) Commuting: InvolutionCenter/Commuting.lean:28:37: error: Type mismatch
+15 negative instead of nonnegative cocircuits [Covector]: rejected (as expected) Covector: InvolutionCenter/Covector.lean:194:15: error: Type mismatch
+16 integer form with another sign [IntegerForm]: rejected (as expected) IntegerForm: InvolutionCenter/IntegerForm.lean:242:4: error: Type mismatch
+17 the six points are uniform [PlanarInt]: rejected (as expected) PlanarInt: InvolutionCenter/PlanarInt.lean:253:10: error: Function expected at
+negative controls: 17 changed developments rejected, the unchanged one accepted

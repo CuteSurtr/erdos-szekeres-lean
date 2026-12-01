@@ -1,0 +1,306 @@
+structure InvolutionCenter.Chirotope3.{u_2} (E : Type u_2) : Type u_2
+number of parameters: 1
+fields:
+  InvolutionCenter.Chirotope3.χ : E → E → E → SignType
+  InvolutionCenter.Chirotope3.nonzero : ∃ a b c, self.χ a b c ≠ 0
+  InvolutionCenter.Chirotope3.swap12 : ∀ (a b c : E), self.χ b a c = -self.χ a b c
+  InvolutionCenter.Chirotope3.swap23 : ∀ (a b c : E), self.χ a c b = -self.χ a b c
+  InvolutionCenter.Chirotope3.exchange : ∀ (x₁ x₂ x₃ y₁ y₂ y₃ : E),
+      0 ≤ self.χ y₁ x₂ x₃ * self.χ x₁ y₂ y₃ →
+        0 ≤ self.χ y₂ x₂ x₃ * self.χ y₁ x₁ y₃ →
+          0 ≤ self.χ y₃ x₂ x₃ * self.χ y₁ y₂ x₁ → 0 ≤ self.χ x₁ x₂ x₃ * self.χ y₁ y₂ y₃
+constructor:
+  InvolutionCenter.Chirotope3.mk.{u_2} {E : Type u_2} (χ : E → E → E → SignType) (nonzero : ∃ a b c, χ a b c ≠ 0)
+    (swap12 : ∀ (a b c : E), χ b a c = -χ a b c) (swap23 : ∀ (a b c : E), χ a c b = -χ a b c)
+    (exchange :
+      ∀ (x₁ x₂ x₃ y₁ y₂ y₃ : E),
+        0 ≤ χ y₁ x₂ x₃ * χ x₁ y₂ y₃ →
+          0 ≤ χ y₂ x₂ x₃ * χ y₁ x₁ y₃ → 0 ≤ χ y₃ x₂ x₃ * χ y₁ y₂ x₁ → 0 ≤ χ x₁ x₂ x₃ * χ y₁ y₂ y₃) :
+    Chirotope3 E
+def InvolutionCenter.Chirotope3.Uniform.{u_1} : {E : Type u_1} → Chirotope3 E → Prop :=
+fun {E} M => ∀ (a b c : E), a ≠ b → a ≠ c → b ≠ c → M.χ a b c ≠ 0
+def InvolutionCenter.Chirotope3.Simple.{u_1} : {E : Type u_1} → Chirotope3 E → Prop :=
+fun {E} M => ∀ (a b : E), a ≠ b → ∃ c, M.χ a b c ≠ 0
+def InvolutionCenter.Chirotope3.IsCircuit.{u_1} : {E : Type u_1} → Chirotope3 E → (E → SignType) → Prop :=
+fun {E} M C => (∃ e, C e ≠ 0) ∧ ∃ a b c d, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧ C = M.circuitVec a b c d
+def InvolutionCenter.Chirotope3.IsCocircuit.{u_1} : {E : Type u_1} → Chirotope3 E → (E → SignType) → Prop :=
+fun {E} M X => (∃ e, X e ≠ 0) ∧ ∃ p q, X = M.χ p q
+def InvolutionCenter.Chirotope3.Acyclic.{u_1} : {E : Type u_1} → Chirotope3 E → Prop :=
+fun {E} M => ∀ (C : E → SignType), M.IsCircuit C → ¬∀ (e : E), 0 ≤ C e
+def InvolutionCenter.Chirotope3.Preserves.{u_1} : {E : Type u_1} → Chirotope3 E → (E → E) → Prop :=
+fun {E} M g => ∀ (a b c : E), M.χ (g a) (g b) (g c) = M.χ a b c
+def InvolutionCenter.Chirotope3.Reverses.{u_1} : {E : Type u_1} → Chirotope3 E → (E → E) → Prop :=
+fun {E} M g => ∀ (a b c : E), M.χ (g a) (g b) (g c) = -M.χ a b c
+def InvolutionCenter.Chirotope3.Extends.{u_1} : {E : Type u_1} → Chirotope3 (Option E) → Chirotope3 E → Prop :=
+fun {E} N M => ∀ (a b c : E), N.χ (some a) (some b) (some c) = M.χ a b c
+def InvolutionCenter.IsFixedExtension.{u_1} : {E : Type u_1} →
+  Chirotope3 E → Equiv.Perm E → Chirotope3 (Option E) → Prop :=
+fun {E} M h N => N.Extends M ∧ N.Acyclic ∧ (N.Preserves ⇑(Equiv.optionCongr h) ∨ N.Reverses ⇑(Equiv.optionCongr h))
+structure InvolutionCenter.CenterProperties.{u_1} {E : Type u_1} (M : Chirotope3 E) (h : Equiv.Perm E)
+  (N : Chirotope3 (Option E)) : Prop
+number of parameters: 4
+fields:
+  InvolutionCenter.CenterProperties.simple : N.Simple
+  InvolutionCenter.CenterProperties.preserves : N.Preserves ⇑(Equiv.optionCongr h)
+  InvolutionCenter.CenterProperties.sign : ∀ (p q : E), N.χ (some p) (some q) none = M.χ p q (h p)
+  InvolutionCenter.CenterProperties.zero : ∀ (X : E → SignType), M.IsCocircuit X → ∃ p, X p = 0
+  InvolutionCenter.CenterProperties.wellDefined : ∀ (X : E → SignType),
+      M.IsCocircuit X → ∀ (p q : E), X p = 0 → X q = 0 → X (h p) = X (h q)
+  InvolutionCenter.CenterProperties.localization : ∀ (X : E → SignType),
+      M.IsCocircuit X → ∀ (p : E), X p = 0 → N.IsCocircuit fun e => e.elim (X (h p)) X
+  InvolutionCenter.CenterProperties.localization_unique : ∀ (X : E → SignType),
+      M.IsCocircuit X →
+        ∀ (p : E),
+          X p = 0 → ∀ (Y : Option E → SignType), N.IsCocircuit Y → (∀ (e : E), Y (some e) = X e) → Y none = X (h p)
+  InvolutionCenter.CenterProperties.circuit : ∀ (p : E),
+      ∃ C,
+        N.IsCircuit C ∧ C (some p) = 1 ∧ C (some (h p)) = 1 ∧ C none = -1 ∧ ∀ (e : E), e ≠ p → e ≠ h p → C (some e) = 0
+  InvolutionCenter.CenterProperties.dependent : ∀ (p q : E), N.χ none (some p) (some q) = 0 ↔ M.χ p q (h p) = 0
+  InvolutionCenter.CenterProperties.line : ∀ (p q : E),
+      N.χ none (some p) (some q) = 0 ↔ ∀ (x : E), M.χ p q x = 0 → M.χ p q (h x) = 0
+  InvolutionCenter.CenterProperties.preserving : ∀ (g : Equiv.Perm E),
+      Commute g h → M.Preserves ⇑g → N.Preserves ⇑(Equiv.optionCongr g)
+  InvolutionCenter.CenterProperties.reversing : ∀ (g : Equiv.Perm E),
+      Commute g h → M.Reverses ⇑g → N.Reverses ⇑(Equiv.optionCongr g)
+  InvolutionCenter.CenterProperties.not_uniform : ¬N.Uniform
+constructor:
+  InvolutionCenter.CenterProperties.mk.{u_1} {E : Type u_1} {M : Chirotope3 E} {h : Equiv.Perm E}
+    {N : Chirotope3 (Option E)} (simple : N.Simple) (preserves : N.Preserves ⇑(Equiv.optionCongr h))
+    (sign : ∀ (p q : E), N.χ (some p) (some q) none = M.χ p q (h p))
+    (zero : ∀ (X : E → SignType), M.IsCocircuit X → ∃ p, X p = 0)
+    (wellDefined : ∀ (X : E → SignType), M.IsCocircuit X → ∀ (p q : E), X p = 0 → X q = 0 → X (h p) = X (h q))
+    (localization :
+      ∀ (X : E → SignType), M.IsCocircuit X → ∀ (p : E), X p = 0 → N.IsCocircuit fun e => e.elim (X (h p)) X)
+    (localization_unique :
+      ∀ (X : E → SignType),
+        M.IsCocircuit X →
+          ∀ (p : E),
+            X p = 0 → ∀ (Y : Option E → SignType), N.IsCocircuit Y → (∀ (e : E), Y (some e) = X e) → Y none = X (h p))
+    (circuit :
+      ∀ (p : E),
+        ∃ C,
+          N.IsCircuit C ∧
+            C (some p) = 1 ∧ C (some (h p)) = 1 ∧ C none = -1 ∧ ∀ (e : E), e ≠ p → e ≠ h p → C (some e) = 0)
+    (dependent : ∀ (p q : E), N.χ none (some p) (some q) = 0 ↔ M.χ p q (h p) = 0)
+    (line : ∀ (p q : E), N.χ none (some p) (some q) = 0 ↔ ∀ (x : E), M.χ p q x = 0 → M.χ p q (h x) = 0)
+    (preserving : ∀ (g : Equiv.Perm E), Commute g h → M.Preserves ⇑g → N.Preserves ⇑(Equiv.optionCongr g))
+    (reversing : ∀ (g : Equiv.Perm E), Commute g h → M.Reverses ⇑g → N.Reverses ⇑(Equiv.optionCongr g))
+    (not_uniform : ¬N.Uniform) : CenterProperties M h N
+@canonical_center_of_uniform : ∀ {E : Type u_1} (M : Chirotope3 E),
+  M.Uniform →
+    M.Acyclic →
+      ∀ (h : Equiv.Perm E),
+        h * h = 1 →
+          h ≠ 1 →
+            M.Preserves ⇑h →
+              ∃ N,
+                IsFixedExtension M h N ∧
+                  (∀ (N' : Chirotope3 (Option E)), IsFixedExtension M h N' → N' = N) ∧
+                    CenterProperties M h N ∧ ∀ (p q : E), N.χ none (some p) (some q) = 0 ↔ q = p ∨ q = h p
+@canonical_center_of_free : ∀ {E : Type u_1} (M : Chirotope3 E),
+  M.Simple →
+    M.Acyclic →
+      ∀ (h : Equiv.Perm E),
+        h * h = 1 →
+          (∀ (e : E), h e ≠ e) →
+            M.Preserves ⇑h →
+              ∃ N,
+                IsFixedExtension M h N ∧
+                  (∀ (N' : Chirotope3 (Option E)), IsFixedExtension M h N' → N' = N) ∧ CenterProperties M h N
+@existsUnique_of_uniform : ∀ {E : Type u_1} (M : Chirotope3 E),
+  M.Uniform → M.Acyclic → ∀ (h : Equiv.Perm E), h * h = 1 → h ≠ 1 → M.Preserves ⇑h → ∃! N, IsFixedExtension M h N
+@existsUnique_of_free : ∀ {E : Type u_1} (M : Chirotope3 E),
+  M.Simple →
+    M.Acyclic → ∀ (h : Equiv.Perm E), h * h = 1 → (∀ (e : E), h e ≠ e) → M.Preserves ⇑h → ∃! N, IsFixedExtension M h N
+@existsUnique_of_moves : ∀ {E : Type u_1} (M : Chirotope3 E),
+  M.Acyclic →
+    ∀ (h : Equiv.Perm E), h * h = 1 → (∃ p q, M.χ p (h p) q ≠ 0) → M.Preserves ⇑h → ∃! N, IsFixedExtension M h N
+@existsUnique_of_simple : ∀ {E : Type u_1} (M : Chirotope3 E),
+  M.Simple → M.Acyclic → ∀ (h : Equiv.Perm E), h * h = 1 → h ≠ 1 → M.Preserves ⇑h → ∃! N, IsFixedExtension M h N
+@IsFixedExtension.sign_formula : ∀ {E : Type u_1} {M : Chirotope3 E} {h : Equiv.Perm E} {N : Chirotope3 (Option E)},
+  M.Acyclic →
+    h * h = 1 →
+      (∃ p q, M.χ p (h p) q ≠ 0) →
+        M.Preserves ⇑h → IsFixedExtension M h N → ∀ (p q : E), N.χ (some p) (some q) none = M.χ p q (h p)
+@IsFixedExtension.localization : ∀ {E : Type u_1} {M : Chirotope3 E} {h : Equiv.Perm E} {N : Chirotope3 (Option E)},
+  M.Acyclic →
+    h * h = 1 →
+      (∃ p q, M.χ p (h p) q ≠ 0) →
+        M.Preserves ⇑h →
+          IsFixedExtension M h N →
+            ∀ {X : E → SignType},
+              M.IsCocircuit X →
+                (∃ p, X p = 0) ∧
+                  (∀ (p q : E), X p = 0 → X q = 0 → X (h p) = X (h q)) ∧
+                    ∀ (p : E),
+                      X p = 0 →
+                        (N.IsCocircuit fun e => e.elim (X (h p)) X) ∧
+                          ∀ (Y : Option E → SignType),
+                            N.IsCocircuit Y → (∀ (e : E), Y (some e) = X e) → Y none = X (h p)
+@IsFixedExtension.simple : ∀ {E : Type u_1} {M : Chirotope3 E} {h : Equiv.Perm E} {N : Chirotope3 (Option E)},
+  M.Simple → M.Acyclic → h * h = 1 → (∀ (e : E), h e ≠ e) → M.Preserves ⇑h → IsFixedExtension M h N → N.Simple
+@IsFixedExtension.circuit : ∀ {E : Type u_1} {M : Chirotope3 E} {h : Equiv.Perm E} {N : Chirotope3 (Option E)},
+  M.Simple →
+    M.Acyclic →
+      h * h = 1 →
+        (∀ (e : E), h e ≠ e) →
+          M.Preserves ⇑h →
+            IsFixedExtension M h N →
+              ∀ (p : E),
+                ∃ C,
+                  N.IsCircuit C ∧
+                    C (some p) = 1 ∧ C (some (h p)) = 1 ∧ C none = -1 ∧ ∀ (e : E), e ≠ p → e ≠ h p → C (some e) = 0
+@IsFixedExtension.dependent_iff : ∀ {E : Type u_1} {M : Chirotope3 E} {h : Equiv.Perm E} {N : Chirotope3 (Option E)},
+  M.Acyclic →
+    h * h = 1 →
+      (∃ p q, M.χ p (h p) q ≠ 0) →
+        M.Preserves ⇑h → IsFixedExtension M h N → ∀ (p q : E), N.χ none (some p) (some q) = 0 ↔ M.χ p q (h p) = 0
+@IsFixedExtension.dependent_iff_of_uniform : ∀ {E : Type u_1} {M : Chirotope3 E} {h : Equiv.Perm E}
+  {N : Chirotope3 (Option E)},
+  M.Uniform →
+    M.Acyclic →
+      h * h = 1 →
+        h ≠ 1 → M.Preserves ⇑h → IsFixedExtension M h N → ∀ (p q : E), N.χ none (some p) (some q) = 0 ↔ q = p ∨ q = h p
+@IsFixedExtension.line_iff : ∀ {E : Type u_1} {M : Chirotope3 E} {h : Equiv.Perm E} {N : Chirotope3 (Option E)},
+  M.Simple →
+    M.Acyclic →
+      h * h = 1 →
+        (∀ (e : E), h e ≠ e) →
+          M.Preserves ⇑h →
+            IsFixedExtension M h N →
+              ∀ (p q : E), N.χ none (some p) (some q) = 0 ↔ ∀ (x : E), M.χ p q x = 0 → M.χ p q (h x) = 0
+@IsFixedExtension.unique_up_to_sign : ∀ {E : Type u_1} {M : Chirotope3 E} {h : Equiv.Perm E}
+  {N : Chirotope3 (Option E)},
+  M.Acyclic →
+    h * h = 1 →
+      (∃ p q, M.χ p (h p) q ≠ 0) →
+        M.Preserves ⇑h →
+          IsFixedExtension M h N →
+            ∀ (N' : Chirotope3 (Option E)),
+              ((∀ (a b c : E), N'.χ (some a) (some b) (some c) = M.χ a b c) ∨
+                  ∀ (a b c : E), N'.χ (some a) (some b) (some c) = -M.χ a b c) →
+                N'.Acyclic →
+                  N'.Preserves ⇑(Equiv.optionCongr h) ∨ N'.Reverses ⇑(Equiv.optionCongr h) → N' = N ∨ N' = N.neg
+@IsFixedExtension.invariant : ∀ {E : Type u_1} {M : Chirotope3 E} {h : Equiv.Perm E} {N : Chirotope3 (Option E)},
+  M.Acyclic →
+    h * h = 1 →
+      (∃ p q, M.χ p (h p) q ≠ 0) →
+        M.Preserves ⇑h →
+          IsFixedExtension M h N →
+            ∀ (g : Equiv.Perm E),
+              Commute g h →
+                (M.Preserves ⇑g → N.Preserves ⇑(Equiv.optionCongr g)) ∧
+                  (M.Reverses ⇑g → N.Reverses ⇑(Equiv.optionCongr g))
+@IsFixedExtension.not_uniform : ∀ {E : Type u_1} {M : Chirotope3 E} {h : Equiv.Perm E} {N : Chirotope3 (Option E)},
+  M.Acyclic → h * h = 1 → (∃ p q, M.χ p (h p) q ≠ 0) → M.Preserves ⇑h → IsFixedExtension M h N → ¬N.Uniform
+@existsUnique_of_even_order : ∀ {E : Type u_1} (M : Chirotope3 E),
+  M.Simple →
+    M.Acyclic →
+      ∀ (g : Equiv.Perm E),
+        M.Preserves ⇑g →
+          ∀ (m : ℕ),
+            g ^ (2 * m) = 1 →
+              g ^ m ≠ 1 →
+                (∃! N, N.Extends M ∧ N.Acyclic ∧ N.Preserves ⇑(Equiv.optionCongr g)) ∧
+                  ∀ (N : Chirotope3 (Option E)),
+                    N.Extends M → N.Acyclic → N.Preserves ⇑(Equiv.optionCongr g) → ¬N.Uniform
+@sign_count : ∀ {E : Type u_1} {M : Chirotope3 E} [inst : Fintype E],
+  M.Acyclic →
+    ∀ {h : Equiv.Perm E},
+      h * h = 1 →
+        (∃ p q, M.χ p (h p) q ≠ 0) →
+          M.Preserves ⇑h →
+            ∀ {X : E → SignType},
+              M.IsCocircuit X →
+                ∀ {p : E}, X p = 0 → X (h p) = SignType.sign (↑{e | X e = 1}.card - ↑{e | X e = -1}.card)
+@involution_unique : ∀ {E : Type u_1} {M : Chirotope3 E} [Finite E],
+  M.Simple →
+    M.Acyclic → ∀ {h k : Equiv.Perm E}, h * h = 1 → h ≠ 1 → M.Preserves ⇑h → k * k = 1 → k ≠ 1 → M.Preserves ⇑k → h = k
+@existsUnique_of_group : ∀ {E : Type u_1} [Finite E] (M : Chirotope3 E),
+  M.Simple →
+    M.Acyclic →
+      ∀ (G : Subgroup (Equiv.Perm E)),
+        (∀ g ∈ G, M.Preserves ⇑g ∨ M.Reverses ⇑g) →
+          ∀ {h : Equiv.Perm E},
+            h ∈ G →
+              h * h = 1 →
+                h ≠ 1 →
+                  M.Preserves ⇑h →
+                    ∃! N,
+                      N.Extends M ∧
+                        N.Acyclic ∧ ∀ g ∈ G, N.Preserves ⇑(Equiv.optionCongr g) ∨ N.Reverses ⇑(Equiv.optionCongr g)
+@existsUnique_of_even_group : ∀ {E : Type u_1} [Finite E] (M : Chirotope3 E),
+  M.Simple →
+    M.Acyclic →
+      ∀ (G : Subgroup (Equiv.Perm E)),
+        (∀ g ∈ G, M.Preserves ⇑g ∨ M.Reverses ⇑g) →
+          2 ∣ Nat.card ↥(G ⊓ rotations M) →
+            ∃! N,
+              N.Extends M ∧ N.Acyclic ∧ ∀ g ∈ G, N.Preserves ⇑(Equiv.optionCongr g) ∨ N.Reverses ⇑(Equiv.optionCongr g)
+@IntegerForm.existsUnique_fixed_extension : ∀ {E : Type u_1} {χ : E → E → E → ℤ},
+  IntegerForm.IsChirotope χ →
+    IntegerForm.IsUniform χ →
+      IntegerForm.IsAcyclic χ →
+        ∀ (h : Equiv.Perm E),
+          h * h = 1 →
+            h ≠ 1 →
+              (∀ (a b c : E), χ (h a) (h b) (h c) = χ a b c) →
+                ∃! ψ,
+                  IntegerForm.IsChirotope ψ ∧
+                    IntegerForm.IsAcyclic ψ ∧
+                      (∀ (a b c : E), ψ (some a) (some b) (some c) = χ a b c) ∧
+                        ∀ (x y z : Option E),
+                          ψ ((Equiv.optionCongr h) x) ((Equiv.optionCongr h) y) ((Equiv.optionCongr h) z) = ψ x y z
+'InvolutionCenter.canonical_center_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.canonical_center_of_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.existsUnique_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.existsUnique_of_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.existsUnique_of_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.existsUnique_of_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.IsFixedExtension.sign_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.IsFixedExtension.localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.IsFixedExtension.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.IsFixedExtension.circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.IsFixedExtension.dependent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.IsFixedExtension.dependent_iff_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.IsFixedExtension.line_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.IsFixedExtension.unique_up_to_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.IsFixedExtension.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.IsFixedExtension.not_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.existsUnique_of_even_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.sign_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.involution_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.existsUnique_of_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.existsUnique_of_even_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.orth_of_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.bal4_of_gp3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.HalfTurn.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.HalfTurn.eq_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.SignInvolution.localization_wellDefined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.SignInvolution.localization_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.HalfTurn.center_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.SignInvolution.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.product_fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.SignInvolution.exists_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.SignInvolution.unique_up_to_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.SignInvolution.not_unique_without_acyclicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvolutionCenter.SignInvolution.fixed_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.even_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.Chirotope3.acyclic_iff_nonneg_cocircuits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.IntegerForm.exists_unique_fixed_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.IntegerForm.isAcyclic_iff_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.IntegerForm.existsUnique_fixed_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.planar_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.planar_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.planar_fixedExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.planar_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.square_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.cross_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.identity_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.PlanarInt.planar_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.PlanarInt.square_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.PlanarInt.cross_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.PlanarInt.identity_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

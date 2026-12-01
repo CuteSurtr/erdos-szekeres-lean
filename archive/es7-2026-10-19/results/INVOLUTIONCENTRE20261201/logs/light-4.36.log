@@ -1,0 +1,63 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SignTypeStandIn.lean:26:51: warning: Tactic `constructor` applied constructor `of_neg`, but `of_pos` also matches the goal.
+
+Hint: Use `constructor!` to apply the first matching constructor without this warning:
+  [apply] constructor!
+ok Signs
+ok Chirotope
+ok Extension
+InvolutionCenter/Center.lean:320:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+InvolutionCenter/Center.lean:320:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+InvolutionCenter/Center.lean:320:30: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+ok Center
+ok General
+ok Commuting
+ok Reorient
+ok Covector
+ok IntegerForm
+ok PlanarInt
+'InvolutionCenter.orth_of_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.bal4_of_gp3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.HalfTurn.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.HalfTurn.center_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.HalfTurn.eq_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.HalfTurn.center_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.HalfTurn.center_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.HalfTurn.center_line_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.HalfTurn.center_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.HalfTurn.center_reverses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.HalfTurn.of_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.HalfTurn.of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.HalfTurn.center_dependent_iff_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.SignInvolution.exists_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.SignInvolution.sign_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.SignInvolution.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.SignInvolution.localization_wellDefined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.SignInvolution.localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.SignInvolution.localization_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.SignInvolution.extension_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.SignInvolution.extension_reverses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.SignInvolution.not_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.SignInvolution.unique_up_to_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.SignInvolution.not_unique_without_acyclicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'InvolutionCenter.SignInvolution.fixed_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.even_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.product_fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.Chirotope3.acyclic_iff_nonneg_cocircuits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.IntegerForm.exists_unique_fixed_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.PlanarInt.planar_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.PlanarInt.square_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.PlanarInt.cross_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InvolutionCenter.PlanarInt.identity_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+audit: 33 declarations, only propext, Classical.choice, Quot.sound
