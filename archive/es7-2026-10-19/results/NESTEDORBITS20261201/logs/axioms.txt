@@ -1,0 +1,296 @@
+@[reducible] def ErdosSzekeres.Point : Type :=
+Fin 2 → ℝ
+def ErdosSzekeres.ConvexPosition : Finset Point → Prop :=
+fun s => ConvexIndependent ℝ fun p => ↑p
+def ErdosSzekeres.HasConvexNGon : ℕ → Finset Point → Prop :=
+fun n s => ∃ t ⊆ s, t.card = n ∧ ConvexPosition t
+def ErdosSzekeres.GeneralPosition : Finset Point → Prop :=
+fun s => ∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s, a ≠ b → a ≠ c → b ≠ c → ¬Collinear ℝ {a, b, c}
+def ErdosSzekeres.orient.{u_1} : {R : Type u_1} → [CommRing R] → (Fin 2 → R) → (Fin 2 → R) → (Fin 2 → R) → R :=
+fun {R} [CommRing R] a b c => (b 0 - a 0) * (c 1 - a 1) - (b 1 - a 1) * (c 0 - a 0)
+def ErdosSzekeres.NestedOrbits.rotAbout : Point → ℝ → Point → Point :=
+fun o θ p =>
+  ![o 0 + Real.cos θ * (p 0 - o 0) - Real.sin θ * (p 1 - o 1),
+    o 1 + Real.sin θ * (p 0 - o 0) + Real.cos θ * (p 1 - o 1)]
+def ErdosSzekeres.NestedOrbits.rot : Point → Point → Point :=
+fun o p => rotAbout o (2 * Real.pi / 3) p
+def ErdosSzekeres.NestedOrbits.orbit3 : Point → Point → Finset Point :=
+fun o p => {p, rot o p, rot o (rot o p)}
+def ErdosSzekeres.NestedOrbits.tri : Point → Point → Set Point :=
+fun o p => (convexHull ℝ) ↑(orbit3 o p)
+def ErdosSzekeres.NestedOrbits.StrictlyNested : Point → Point → Point → Prop :=
+fun o p q => tri o q ⊆ interior (tri o p)
+def ErdosSzekeres.NestedOrbits.config : Point → {h : ℕ} → (Fin h → Point) → Finset Point :=
+fun o {h} p => Finset.univ.biUnion fun i => orbit3 o (p i)
+def ErdosSzekeres.NestedOrbits.represented : Point → {h : ℕ} → (Fin h → Point) → Finset Point → Finset (Fin h) :=
+fun o {h} p T => {i | (T ∩ orbit3 o (p i)).Nonempty}
+structure ErdosSzekeres.NestedOrbits.AdmissibleCurve (q : ℝ → Point) : Prop
+number of parameters: 1
+fields:
+  ErdosSzekeres.NestedOrbits.AdmissibleCurve.nested : ∀ (t u : ℝ),
+      0 < t → t < u → u < 1 / 100 → StrictlyNested 0 (q t) (q u)
+  ErdosSzekeres.NestedOrbits.AdmissibleCurve.inside : ∀ (t : ℝ), 0 < t → t < 1 / 100 → StrictlyNested 0 (q t) inner
+  ErdosSzekeres.NestedOrbits.AdmissibleCurve.tangent : ∀ (t : ℝ),
+      0 < t →
+        t < 1 / 100 →
+          ∃ d,
+            (∀ (u : ℝ), 0 < u → u < 1 / 100 → u ≠ t → 0 < orient (q t) (q t + d) (q u)) ∧
+              ∀ z ∈ orbit3 0 inner, 0 < orient (q t) (q t + d) z
+  ErdosSzekeres.NestedOrbits.AdmissibleCurve.bounds : ∀ (t : ℝ),
+      0 < t → t < 1 / 100 → 0 < q t 0 ∧ -(√3 / 20) < q t 1 ∧ q t 1 < √3 / 20
+constructor:
+  ErdosSzekeres.NestedOrbits.AdmissibleCurve.mk {q : ℝ → Point}
+    (nested : ∀ (t u : ℝ), 0 < t → t < u → u < 1 / 100 → StrictlyNested 0 (q t) (q u))
+    (inside : ∀ (t : ℝ), 0 < t → t < 1 / 100 → StrictlyNested 0 (q t) inner)
+    (tangent :
+      ∀ (t : ℝ),
+        0 < t →
+          t < 1 / 100 →
+            ∃ d,
+              (∀ (u : ℝ), 0 < u → u < 1 / 100 → u ≠ t → 0 < orient (q t) (q t + d) (q u)) ∧
+                ∀ z ∈ orbit3 0 inner, 0 < orient (q t) (q t + d) z)
+    (bounds : ∀ (t : ℝ), 0 < t → t < 1 / 100 → 0 < q t 0 ∧ -(√3 / 20) < q t 1 ∧ q t 1 < √3 / 20) : AdmissibleCurve q
+def ErdosSzekeres.NestedOrbits.inner : Point :=
+![-(1 / 10), 0]
+def ErdosSzekeres.NestedOrbits.curve : ℝ → Point :=
+fun t => ![1 - 2 * t, t - t ^ 2]
+def ErdosSzekeres.NestedOrbits.spiral : ℝ → Point :=
+fun t => ![Real.exp (-(2 * t)) * Real.cos t, Real.exp (-(2 * t)) * Real.sin t]
+def ErdosSzekeres.NestedOrbits.family : (ℝ → Point) → {k : ℕ} → (Fin k → ℝ) → Fin (k + 1) → Point :=
+fun q {k} t => Fin.snoc (fun i => q (t i)) inner
+def ErdosSzekeres.NestedOrbits.pt : Point → {h : ℕ} → (Fin h → Point) → Fin h × Fin 3 → Point :=
+fun o {h} p x => (rot o)^[↑x.2] (p x.1)
+@no_three_pairs : ∀ {o a b c : Point},
+  StrictlyNested o a b →
+    StrictlyNested o b c →
+      c ≠ o →
+        ∀ {T : Finset Point}, ConvexPosition T → a ∈ T → rot o a ∈ T → b ∈ T → rot o b ∈ T → c ∈ T → rot o c ∈ T → False
+@full_outer : ∀ {o a b : Point},
+  StrictlyNested o a b →
+    ∀ {T : Finset Point}, ConvexPosition T → orbit3 o a ⊆ T → ∀ {y : Point}, y ∈ orbit3 o b → y ∈ T → False
+@full_inner : ∀ {o a b : Point},
+  StrictlyNested o a b → ∀ {T : Finset Point}, ConvexPosition T → orbit3 o b ⊆ T → b ≠ o → a ∈ T → rot o a ∈ T → False
+@multiplicities : ∀ {h : ℕ} {o : Point} {p : Fin h → Point},
+  (∀ (i j : Fin h), i < j → StrictlyNested o (p i) (p j)) →
+    ∀ {T : Finset Point},
+      ConvexPosition T →
+        (∀ (i : Fin h), (T ∩ orbit3 o (p i)).card ≤ 1) ∨
+          (∃ i, (T ∩ orbit3 o (p i)).card = 2 ∧ ∀ (k : Fin h), k ≠ i → (T ∩ orbit3 o (p k)).card ≤ 1) ∨
+            (∃ i,
+                (T ∩ orbit3 o (p i)).card = 3 ∧
+                  (∀ (k : Fin h), i < k → (T ∩ orbit3 o (p k)).card = 0) ∧
+                    ∀ (k : Fin h), k ≠ i → (T ∩ orbit3 o (p k)).card ≤ 1) ∨
+              ∃ i j,
+                i < j ∧
+                  (T ∩ orbit3 o (p i)).card = 2 ∧
+                    (T ∩ orbit3 o (p j)).card = 2 ∧ ∀ (k : Fin h), k ≠ i → k ≠ j → (T ∩ orbit3 o (p k)).card ≤ 1
+@card_le_represented_add_two : ∀ {h : ℕ} {o : Point} {p : Fin h → Point},
+  (∀ (i j : Fin h), i < j → StrictlyNested o (p i) (p j)) →
+    ∀ {T : Finset Point}, T ⊆ config o p → ConvexPosition T → T.card ≤ (represented o p T).card + 2
+@multiplicities_of_card_eq : ∀ {h : ℕ} {o : Point} {p : Fin h → Point},
+  (∀ (i j : Fin h), i < j → StrictlyNested o (p i) (p j)) →
+    ∀ {T : Finset Point},
+      T ⊆ config o p →
+        ConvexPosition T →
+          T.card = (represented o p T).card + 2 →
+            (∃ i,
+                (T ∩ orbit3 o (p i)).card = 3 ∧
+                  (∀ (k : Fin h), i < k → (T ∩ orbit3 o (p k)).card = 0) ∧
+                    ∀ (k : Fin h), k ≠ i → (T ∩ orbit3 o (p k)).card ≤ 1) ∨
+              ∃ i j,
+                i < j ∧
+                  (T ∩ orbit3 o (p i)).card = 2 ∧
+                    (T ∩ orbit3 o (p j)).card = 2 ∧ ∀ (k : Fin h), k ≠ i → k ≠ j → (T ∩ orbit3 o (p k)).card ≤ 1
+@card_le_add_two : ∀ {h : ℕ} {o : Point} {p : Fin h → Point},
+  (∀ (i j : Fin h), i < j → StrictlyNested o (p i) (p j)) →
+    ∀ {T : Finset Point}, T ⊆ config o p → ConvexPosition T → T.card ≤ h + 2
+@no_convex_hexagon : ∀ {o a b c : Point},
+  StrictlyNested o a b → StrictlyNested o b c → ¬HasConvexNGon 6 (orbit3 o a ∪ orbit3 o b ∪ orbit3 o c)
+@no_convex_hexagon_of_order_three : ∀ {o a b c : Point} {θ : ℝ},
+  (∀ (x : Point), rotAbout o θ (rotAbout o θ (rotAbout o θ x)) = x) →
+    (∃ x, rotAbout o θ x ≠ x) →
+      (convexHull ℝ) ↑{b, rotAbout o θ b, rotAbout o θ (rotAbout o θ b)} ⊆
+          interior ((convexHull ℝ) ↑{a, rotAbout o θ a, rotAbout o θ (rotAbout o θ a)}) →
+        (convexHull ℝ) ↑{c, rotAbout o θ c, rotAbout o θ (rotAbout o θ c)} ⊆
+            interior ((convexHull ℝ) ↑{b, rotAbout o θ b, rotAbout o θ (rotAbout o θ b)}) →
+          ¬HasConvexNGon 6
+              ({a, rotAbout o θ a, rotAbout o θ (rotAbout o θ a)} ∪ {b, rotAbout o θ b, rotAbout o θ (rotAbout o θ b)} ∪
+                {c, rotAbout o θ c, rotAbout o θ (rotAbout o θ c)})
+@card_le_add_two_of_order_three : ∀ {h : ℕ} {o : Point} {θ : ℝ} {p : Fin h → Point},
+  (∀ (x : Point), rotAbout o θ (rotAbout o θ (rotAbout o θ x)) = x) →
+    (∃ x, rotAbout o θ x ≠ x) →
+      (∀ (i j : Fin h),
+          i < j →
+            (convexHull ℝ) ↑{p j, rotAbout o θ (p j), rotAbout o θ (rotAbout o θ (p j))} ⊆
+              interior ((convexHull ℝ) ↑{p i, rotAbout o θ (p i), rotAbout o θ (rotAbout o θ (p i))})) →
+        ∀ {T : Finset Point},
+          (T ⊆ Finset.univ.biUnion fun i => {p i, rotAbout o θ (p i), rotAbout o θ (rotAbout o θ (p i))}) →
+            ConvexPosition T → T.card ≤ h + 2
+@nested_of_consecutive : ∀ {h : ℕ} {o : Point} {p : Fin h → Point},
+  (∀ (i : ℕ) (hi : i + 1 < h), StrictlyNested o (p ⟨i, ⋯⟩) (p ⟨i + 1, hi⟩)) →
+    ∀ (i j : Fin h), i < j → StrictlyNested o (p i) (p j)
+@no_convex_ngon : ∀ {h : ℕ} {o : Point} {p : Fin h → Point},
+  (∀ (i j : Fin h), i < j → StrictlyNested o (p i) (p j)) → ¬HasConvexNGon (h + 3) (config o p)
+@no_convex_heptagon_four : ∀ {o : Point} {p : Fin 4 → Point},
+  (∀ (i j : Fin 4), i < j → StrictlyNested o (p i) (p j)) → ¬HasConvexNGon 7 (config o p)
+@heptagon_meets_five : ∀ {h : ℕ} {o : Point} {p : Fin h → Point},
+  (∀ (i j : Fin h), i < j → StrictlyNested o (p i) (p j)) →
+    ∀ {T : Finset Point}, T ⊆ config o p → ConvexPosition T → T.card = 7 → 5 ≤ (represented o p T).card
+@heptagon_on_five : ∀ {h : ℕ} {o : Point} {p : Fin h → Point},
+  (∀ (i j : Fin h), i < j → StrictlyNested o (p i) (p j)) →
+    ∀ {T : Finset Point},
+      T ⊆ config o p →
+        ConvexPosition T →
+          T.card = 7 →
+            (represented o p T).card = 5 →
+              (∃ i,
+                  (T ∩ orbit3 o (p i)).card = 3 ∧
+                    (∀ (k : Fin h), i < k → (T ∩ orbit3 o (p k)).card = 0) ∧
+                      ∀ (k : Fin h), k ≠ i → (T ∩ orbit3 o (p k)).card ≤ 1) ∨
+                ∃ i j,
+                  i < j ∧
+                    (T ∩ orbit3 o (p i)).card = 2 ∧
+                      (T ∩ orbit3 o (p j)).card = 2 ∧ ∀ (k : Fin h), k ≠ i → k ≠ j → (T ∩ orbit3 o (p k)).card ≤ 1
+@card_le_add_two_weak : ∀ {h : ℕ} {o : Point} {p : Fin h → Point},
+  (∀ (i : Fin h), p i ≠ o) →
+    (∀ (i j : Fin h), i < j → tri o (p j) ⊆ tri o (p i)) →
+      ∀ {T : Finset Point}, T ⊆ config o p → ConvexPosition T → T.card ≤ h + 2
+@no_convex_hexagon_weak : ∀ {o a b c : Point},
+  c ≠ o → tri o b ⊆ tri o a → tri o c ⊆ tri o b → ¬HasConvexNGon 6 (orbit3 o a ∪ orbit3 o b ∪ orbit3 o c)
+@strictlyNested_iff_mem_interior : ∀ {o p q : Point}, StrictlyNested o p q ↔ q ∈ interior (tri o p)
+@strictlyNested_iff_orient : ∀ {o p q : Point},
+  StrictlyNested o p q ↔
+    0 < orient p (rot o p) q ∧ 0 < orient (rot o p) (rot o (rot o p)) q ∧ 0 < orient (rot o (rot o p)) p q
+orbit3_centre : ∀ (o : Point), orbit3 o o = {o}
+card_orbit3_eq_three_iff : ∀ (o p : Point), (orbit3 o p).card = 3 ↔ p ≠ o
+not_nested_centre : ∀ (o q : Point), ¬StrictlyNested o o q
+@centre_nested : ∀ {o p : Point}, p ≠ o → StrictlyNested o p o
+not_nested_self : ∀ (o p : Point), ¬StrictlyNested o p p
+@StrictlyNested.asymm : ∀ {o p q : Point}, StrictlyNested o p q → ¬StrictlyNested o q p
+@StrictlyNested.disjoint : ∀ {o a b : Point}, StrictlyNested o a b → Disjoint (orbit3 o a) (orbit3 o b)
+@config_card : ∀ {h : ℕ} {o : Point} {p : Fin h → Point},
+  (∀ (i j : Fin h), i < j → StrictlyNested o (p i) (p j)) → (∀ (i : Fin h), p i ≠ o) → (config o p).card = 3 * h
+inner_orbit : orbit3 0 inner = {![1 / 20, √3 / 20], ![-(1 / 10), 0], ![1 / 20, -(√3 / 20)]}
+sharp : ∀ (h : ℕ),
+  1 ≤ h →
+    ∃ p,
+      (∀ (i j : Fin h), i < j → StrictlyNested 0 (p i) (p j)) ∧
+        (∀ (i : Fin h), (orbit3 0 (p i)).card = 3) ∧
+          (config 0 p).card = 3 * h ∧
+            GeneralPosition (config 0 p) ∧ IsGreatest {n | HasConvexNGon n (config 0 p)} (h + 2)
+@family_nested : ∀ {q : ℝ → Point},
+  AdmissibleCurve q →
+    ∀ {k : ℕ} {t : Fin k → ℝ},
+      StrictMono t →
+        (∀ (i : Fin k), 0 < t i ∧ t i < 1 / 100) →
+          ∀ (i j : Fin (k + 1)), i < j → StrictlyNested 0 (family q t i) (family q t j)
+@family_greatest : ∀ {q : ℝ → Point},
+  AdmissibleCurve q →
+    ∀ {k : ℕ} {t : Fin k → ℝ},
+      StrictMono t →
+        (∀ (i : Fin k), 0 < t i ∧ t i < 1 / 100) → IsGreatest {n | HasConvexNGon n (config 0 (family q t))} (k + 3)
+@sharp_of_admissible : ∀ {q : ℝ → Point},
+  AdmissibleCurve q →
+    ∀ (k : ℕ),
+      ∃ t,
+        StrictMono t ∧
+          (∀ (i : Fin k), 0 < t i ∧ t i < 1 / 100) ∧
+            (∀ (i j : Fin (k + 1)), i < j → StrictlyNested 0 (family q t i) (family q t j)) ∧
+              (∀ (i : Fin (k + 1)), (orbit3 0 (family q t i)).card = 3) ∧
+                (config 0 (family q t)).card = 3 * (k + 1) ∧
+                  GeneralPosition (config 0 (family q t)) ∧
+                    IsGreatest {n | HasConvexNGon n (config 0 (family q t))} (k + 3)
+curve_admissible : AdmissibleCurve curve
+spiral_admissible : AdmissibleCurve spiral
+@spiral_all : ∀ {k : ℕ} {t : Fin k → ℝ},
+  StrictMono t →
+    (∀ (i : Fin k), 0 < t i ∧ t i < 1 / 100) →
+      (∀ (i j : Fin (k + 1)), i < j → StrictlyNested 0 (family spiral t i) (family spiral t j)) ∧
+        IsGreatest {n | HasConvexNGon n (config 0 (family spiral t))} (k + 3)
+sharp_spiral : ∀ (k : ℕ),
+  ∃ t,
+    StrictMono t ∧
+      (∀ (i : Fin k), 0 < t i ∧ t i < 1 / 100) ∧
+        (∀ (i j : Fin (k + 1)), i < j → StrictlyNested 0 (family spiral t i) (family spiral t j)) ∧
+          (∀ (i : Fin (k + 1)), (orbit3 0 (family spiral t i)).card = 3) ∧
+            (config 0 (family spiral t)).card = 3 * (k + 1) ∧
+              GeneralPosition (config 0 (family spiral t)) ∧
+                IsGreatest {n | HasConvexNGon n (config 0 (family spiral t))} (k + 3)
+@convexPosition_eventually : ∀ {X : Type u_1} {ι : Type u_2} [inst : TopologicalSpace X] {x₀ : X} {T : Finset ι}
+  {φ : X → ι → Point},
+  Set.InjOn (φ x₀) ↑T →
+    ConvexPosition (Finset.image (φ x₀) T) →
+      (∀ i ∈ T, ContinuousAt (fun x => φ x i) x₀) →
+        ∀ᶠ (x : X) in nhds x₀, Set.InjOn (φ x) ↑T ∧ ConvexPosition (Finset.image (φ x) T)
+@exists_generic_near : ∀ {h : ℕ} {o : Point} {p : Fin h → Point},
+  (∀ (i j : Fin h), i < j → StrictlyNested o (p i) (p j)) →
+    (∀ (i : Fin h), p i ≠ o) →
+      ∀ {ε : ℝ},
+        0 < ε →
+          ∃ q,
+            (∀ (i : Fin h), dist (q i) (p i) < ε) ∧
+              (∀ (i j : Fin h), i < j → StrictlyNested o (q i) (q j)) ∧
+                (∀ (i : Fin h), q i ≠ o) ∧
+                  GeneralPosition (config o q) ∧
+                    ∀ (A : Finset (Fin h × Fin 3)),
+                      ConvexPosition (Finset.image (pt o p) A) →
+                        Set.InjOn (pt o q) ↑A ∧ ConvexPosition (Finset.image (pt o q) A)
+@spiral_generic_near : ∀ {k : ℕ} {t : Fin k → ℝ},
+  StrictMono t →
+    (∀ (i : Fin k), 0 < t i ∧ t i < 1 / 100) →
+      ∀ {ε : ℝ},
+        0 < ε →
+          ∃ q,
+            (∀ (i : Fin (k + 1)), dist (q i) (family spiral t i) < ε) ∧
+              (∀ (i j : Fin (k + 1)), i < j → StrictlyNested 0 (q i) (q j)) ∧
+                (config 0 q).card = 3 * (k + 1) ∧
+                  GeneralPosition (config 0 q) ∧ IsGreatest {n | HasConvexNGon n (config 0 q)} (k + 3)
+control_not_nested : ∀ (c : Point), HasConvexNGon 6 (orbit3 0 ![1, 0] ∪ orbit3 0 ![-1, 0] ∪ orbit3 0 c)
+control_false_without_nesting : ¬∀ (a b c : Point), ¬HasConvexNGon 6 (orbit3 0 a ∪ orbit3 0 b ∪ orbit3 0 c)
+control_pentagon : ∃ a b c,
+  StrictlyNested 0 a b ∧ StrictlyNested 0 b c ∧ c ≠ 0 ∧ HasConvexNGon 5 (orbit3 0 a ∪ orbit3 0 b ∪ orbit3 0 c)
+'ErdosSzekeres.NestedOrbits.no_three_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.full_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.full_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.multiplicities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.card_le_represented_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.multiplicities_of_card_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.card_le_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.no_convex_hexagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.no_convex_hexagon_of_order_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.card_le_add_two_of_order_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.nested_of_consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.no_convex_ngon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.no_convex_heptagon_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.heptagon_meets_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.heptagon_on_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.card_le_add_two_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.no_convex_hexagon_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.strictlyNested_iff_mem_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.strictlyNested_iff_orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.orbit3_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.card_orbit3_eq_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.not_nested_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.centre_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.not_nested_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.StrictlyNested.asymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.StrictlyNested.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.config_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.inner_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.family_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.family_greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.sharp_of_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.curve_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.spiral_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.spiral_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.sharp_spiral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.convexPosition_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.exists_generic_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.spiral_generic_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.control_not_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.control_false_without_nesting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.NestedOrbits.control_pentagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+declarations of the seven files: 229; unsafe or partial: []; all axioms used by them: [propext,
+ Classical.choice,
+ Quot.sound]
