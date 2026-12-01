@@ -1,0 +1,164 @@
+@IsTwoChoice.exists_rep : ∀ {α : Type u_1} [inst : DecidableEq α] {ex : Finset α → Finset α} (E : Finset α),
+  IsTwoChoice E ex → ∃ l r, Rep E ex l r
+@OrbitFamily.anti_exchange : ∀ {f : ErdosSzekeres.Point →ᵃ[ℝ] ErdosSzekeres.Point}
+  {O S : Finset (Finset ErdosSzekeres.Point)},
+  OrbitFamily f O →
+    S ⊆ O →
+      ∀ {U V : Finset ErdosSzekeres.Point},
+        U ∈ O → V ∈ O → U ≠ V → ¬↑U ⊆ hull S → ↑U ⊆ hull (insert V S) → ¬↑V ⊆ hull (insert U S)
+@four_orbit_polygon : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {c : ErdosSzekeres.Point} {A B X Y : Finset ErdosSzekeres.Point},
+      IsOrbit c k A →
+        IsOrbit c k B →
+          IsOrbit c k X →
+            IsOrbit c k Y →
+              A ≠ B →
+                A ≠ X →
+                  A ≠ Y →
+                    B ≠ X →
+                      B ≠ Y →
+                        X ≠ Y →
+                          ¬↑A ⊆ (convexHull ℝ) ↑B →
+                            ¬↑B ⊆ (convexHull ℝ) ↑A →
+                              ¬↑A ⊆ (convexHull ℝ) ↑X →
+                                ¬↑X ⊆ (convexHull ℝ) ↑A →
+                                  ¬↑B ⊆ (convexHull ℝ) ↑X →
+                                    ¬↑X ⊆ (convexHull ℝ) ↑B →
+                                      ↑X ⊆ (convexHull ℝ) (↑A ∪ ↑B) →
+                                        ↑Y ⊆ (convexHull ℝ) (↑A ∪ ↑X) →
+                                          ↑Y ⊆ (convexHull ℝ) (↑B ∪ ↑X) →
+                                            ¬↑Y ⊆ (convexHull ℝ) ↑X →
+                                              ErdosSzekeres.HasConvexNGon (5 * k / 2) (A ∪ B ∪ X ∪ Y)
+@representable_or_polygon : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {c : ErdosSzekeres.Point} {O : Finset (Finset ErdosSzekeres.Point)},
+      (∀ T ∈ O, IsOrbit c k T) →
+        IntervalRepresentable O ∨ ∃ F ⊆ O, F.card ≤ 4 ∧ ErdosSzekeres.HasConvexNGon (5 * k / 2) (F.biUnion id)
+@four_orbits_of_not_representable : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {c : ErdosSzekeres.Point} {P : Finset ErdosSzekeres.Point},
+      ¬IntervalRepresentable (orbits c k P) →
+        ∃ F ⊆ orbits c k P, F.card ≤ 4 ∧ ErdosSzekeres.HasConvexNGon (5 * k / 2) (F.biUnion id)
+@four_orbits_of_not_byIntervals : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {c : ErdosSzekeres.Point} {P : Finset ErdosSzekeres.Point},
+      ¬RepresentableByIntervals (orbits c k P) →
+        ∃ F ⊆ orbits c k P, F.card ≤ 4 ∧ ErdosSzekeres.HasConvexNGon (5 * k / 2) (F.biUnion id)
+@interval_theorem : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {c : ErdosSzekeres.Point} {P : Finset ErdosSzekeres.Point},
+      Invariant (rotAbout c (2 * Real.pi / ↑k)) P →
+        ¬ErdosSzekeres.HasConvexNGon (5 * k / 2) P → IntervalRepresentable (orbits c k P)
+@interval_theorem_generalPosition : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {c : ErdosSzekeres.Point} {P : Finset ErdosSzekeres.Point},
+      ErdosSzekeres.GeneralPosition P →
+        Invariant (rotAbout c (2 * Real.pi / ↑k)) P →
+          ¬ErdosSzekeres.HasConvexNGon (5 * k / 2) P → IntervalRepresentable (orbits c k P)
+@interval_theorem_intervals : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {c : ErdosSzekeres.Point} {P : Finset ErdosSzekeres.Point},
+      Invariant (rotAbout c (2 * Real.pi / ↑k)) P →
+        ¬ErdosSzekeres.HasConvexNGon (5 * k / 2) P → RepresentableByIntervals (orbits c k P)
+@interval_theorem_halfTurn : ∀ {c : ErdosSzekeres.Point} {P : Finset ErdosSzekeres.Point},
+  Invariant (rotAbout c Real.pi) P → ¬ErdosSzekeres.HasConvexNGon 5 P → IntervalRepresentable (orbits c 2 P)
+@interval_theorem_threefold : ∀ {c : ErdosSzekeres.Point} {P : Finset ErdosSzekeres.Point},
+  Invariant (rotAbout c (2 * Real.pi / 3)) P → ¬ErdosSzekeres.HasConvexNGon 7 P → IntervalRepresentable (orbits c 3 P)
+@interval_theorem_order : ∀ {k m : ℕ},
+  2 ≤ k →
+    m.Coprime k →
+      ∀ {c : ErdosSzekeres.Point} {P : Finset ErdosSzekeres.Point},
+        Invariant (rotAbout c (2 * Real.pi * ↑m / ↑k)) P →
+          ¬ErdosSzekeres.HasConvexNGon (5 * k / 2) P →
+            IntervalRepresentable (Finset.image (orbitFS (rotAbout c (2 * Real.pi * ↑m / ↑k)) k) (P.erase c))
+@not_byIntervals_of_obstruction : ∀ {O : Finset (Finset ErdosSzekeres.Point)} {A B X Y : Finset ErdosSzekeres.Point},
+  A ∈ O →
+    B ∈ O →
+      X ∈ O →
+        Y ∈ O →
+          ¬↑X ⊆ (convexHull ℝ) ↑A →
+            ¬↑X ⊆ (convexHull ℝ) ↑B →
+              ↑X ⊆ (convexHull ℝ) (↑A ∪ ↑B) →
+                ↑Y ⊆ (convexHull ℝ) (↑A ∪ ↑X) →
+                  ↑Y ⊆ (convexHull ℝ) (↑B ∪ ↑X) → ¬↑Y ⊆ (convexHull ℝ) ↑X → ¬RepresentableByIntervals O
+@intervalRepresentable_iff_byIntervals : ∀ {k : ℕ},
+  0 < k →
+    ∀ {c : ErdosSzekeres.Point} {O : Finset (Finset ErdosSzekeres.Point)},
+      (∀ T ∈ O, IsOrbit c k T) → (IntervalRepresentable O ↔ RepresentableByIntervals O)
+@IntervalRepresentable.containment : ∀ {O : Finset (Finset ErdosSzekeres.Point)},
+  IntervalRepresentable O →
+    ∃ l r, Set.InjOn l ↑O ∧ Set.InjOn r ↑O ∧ ∀ T ∈ O, ∀ U ∈ O, ↑T ⊆ (convexHull ℝ) ↑U ↔ l T ≤ l U ∧ r T ≤ r U
+@sharpness : ∀ {k : ℕ},
+  2 ≤ k →
+    ∃ P,
+      P.card = 4 * k ∧
+        ErdosSzekeres.GeneralPosition P ∧
+          Invariant (rotAbout 0 (2 * Real.pi / ↑k)) P ∧
+            (orbits 0 k P).card = 4 ∧
+              ¬RepresentableByIntervals (orbits 0 k P) ∧
+                ¬IntervalRepresentable (orbits 0 k P) ∧
+                  ErdosSzekeres.HasConvexNGon (5 * k / 2) P ∧
+                    (∀ S ⊆ P, ErdosSzekeres.ConvexPosition S → S.card ≤ 5 * k / 2) ∧
+                      ¬ErdosSzekeres.HasConvexNGon (5 * k / 2 + 1) P
+@threshold_optimal : ∀ {k : ℕ},
+  2 ≤ k →
+    ¬∀ (c : ErdosSzekeres.Point) (P : Finset ErdosSzekeres.Point),
+        ErdosSzekeres.GeneralPosition P →
+          Invariant (rotAbout c (2 * Real.pi / ↑k)) P →
+            ¬ErdosSzekeres.HasConvexNGon (5 * k / 2 + 1) P → IntervalRepresentable (orbits c k P)
+explicit_example : exPts.card = 12 ∧
+  ErdosSzekeres.GeneralPosition exPts ∧
+    Invariant (rotAbout 0 (2 * Real.pi / 3)) exPts ∧
+      (orbits 0 3 exPts).card = 4 ∧
+        ¬RepresentableByIntervals (orbits 0 3 exPts) ∧
+          ¬IntervalRepresentable (orbits 0 3 exPts) ∧
+            ErdosSzekeres.HasConvexNGon 7 exPts ∧ ¬ErdosSzekeres.HasConvexNGon 8 exPts
+'ErdosSzekeres.RotationInterval.IsTwoChoice.exists_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.RotationInterval.OrbitFamily.anti_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.RotationInterval.four_orbit_polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.RotationInterval.representable_or_polygon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.RotationInterval.four_orbits_of_not_representable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosSzekeres.RotationInterval.four_orbits_of_not_byIntervals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosSzekeres.RotationInterval.interval_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.RotationInterval.interval_theorem_generalPosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosSzekeres.RotationInterval.interval_theorem_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.RotationInterval.interval_theorem_halfTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.RotationInterval.interval_theorem_threefold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.RotationInterval.interval_theorem_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.RotationInterval.not_byIntervals_of_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosSzekeres.RotationInterval.intervalRepresentable_iff_byIntervals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosSzekeres.RotationInterval.IntervalRepresentable.containment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ErdosSzekeres.RotationInterval.sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.RotationInterval.threshold_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.RotationInterval.explicit_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+        9.31 real         8.11 user         0.84 sys
+          2048999424  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              160718  page reclaims
+                 312  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                2699  voluntary context switches
+                7009  involuntary context switches
+         91683795396  instructions retired
+         34573813585  cycles elapsed
+           320762128  peak memory footprint
