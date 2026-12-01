@@ -1,0 +1,13 @@
+'NearMiss.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearMiss.exact_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearMiss.Best001.ok1' depends on axioms: [propext]
+'NearMiss.best001_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearMiss.best001_unique_heptagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearMiss.best001_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearMiss.best001_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearMiss.best001_no_octagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearMiss.best001_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMiss.best001_unique_heptagon : NearMiss.best001.card = 33 ∧
+  ErdosSzekeres.GeneralPosition NearMiss.best001 ∧
+    ∀ (T : Finset ErdosSzekeres.Point),
+      T ⊆ NearMiss.best001 ∧ T.card = 7 ∧ ErdosSzekeres.ConvexPosition T ↔ T = NearMiss.best001Heptagon

@@ -1,0 +1,14 @@
+'NearMiss.reps_ok' depends on axioms: [propext, Quot.sound]
+'NearMiss.reps_size' depends on axioms: [propext]
+'NearMiss.reps_one' depends on axioms: [propext]
+'NearMiss.representatives_length' does not depend on any axioms
+'NearMiss.representatives_labels' depends on axioms: [propext]
+'NearMiss.representativeNumbers_nodup' depends on axioms: [propext, Quot.sound]
+'NearMiss.every_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearMiss.every_representative_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMiss.every_representative : ∀ r ∈ NearMiss.representatives,
+  (NearMiss.pointSet r).card = 33 ∧
+    ErdosSzekeres.GeneralPosition (NearMiss.pointSet r) ∧
+      ∃! T, T ⊆ NearMiss.pointSet r ∧ T.card = 7 ∧ ErdosSzekeres.ConvexPosition T
+NearMiss.every_representative_exact : ∀ r ∈ NearMiss.representatives,
+  r.rows.length = 33 ∧ r.polys.length = 1 ∧ NearMiss.Exact r

@@ -1,0 +1,14 @@
+best: 1 modules, 1 records, 0 different
+exit 0  gen_records.py best work/points data/listing.tsv lean/Es7NearMiss/Data --check
+reps: 40 modules, 473 records, 0 different
+exit 0  gen_records.py reps work/points data/listing.tsv lean/Es7NearMiss/Data --check
+sets: 217 modules, 5196 records, 0 different
+exit 0  gen_records.py sets work/points data/listing.tsv lean/Es7NearMiss/Data --check
+keys: 40 modules, 0 different
+exit 0  gen_orders.py keys work/points data/listing.tsv data/maps.txt lean/Es7NearMiss/Data --check
+members: 217 modules, 0 different
+exit 0  gen_orders.py members work/points data/listing.tsv data/maps.txt lean/Es7NearMiss/Data --check
+index files: 7 0 different
+exit 0  gen_index.py data/listing.tsv lean/Es7NearMiss --check
+exit 0  gen_reject.py work/points data/listing.tsv lean/Es7NearMiss/Controls.lean --check
+exit 0  gen_reject_orders.py work/points data/listing.tsv data/maps.txt lean/Es7NearMiss/OrderControls.lean --check

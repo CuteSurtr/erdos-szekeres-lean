@@ -1,0 +1,13 @@
+'NearMiss.sets_ok' depends on axioms: [propext, Quot.sound]
+'NearMiss.sets_size' depends on axioms: [propext]
+'NearMiss.saved_labels' does not depend on any axioms
+'NearMiss.ones_length' does not depend on any axioms
+'NearMiss.twos_length' does not depend on any axioms
+'NearMiss.every_saved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearMiss.every_one_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearMiss.every_two_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMiss.every_saved : ∀ r ∈ NearMiss.saved, (NearMiss.pointSet r).card = 33 ∧ NearMiss.Exact r
+NearMiss.every_one_number : ∀ r ∈ NearMiss.ones,
+  {T | T ⊆ NearMiss.pointSet r ∧ T.card = 7 ∧ ErdosSzekeres.ConvexPosition T}.ncard = 1
+NearMiss.every_two_number : ∀ r ∈ NearMiss.twos,
+  {T | T ⊆ NearMiss.pointSet r ∧ T.card = 7 ∧ ErdosSzekeres.ConvexPosition T}.ncard = 2

@@ -1,0 +1,31 @@
+theorem NearMiss.every_representative (r : NearMiss.Record)
+  (a._@._internal._hyg.0 : Membership.mem NearMiss.representatives r) :
+  And (Eq (Finset.card (NearMiss.pointSet r)) (OfNat.ofNat 33))
+    (And (ErdosSzekeres.GeneralPosition (NearMiss.pointSet r))
+      (ExistsUnique
+        (fun (T : Finset ErdosSzekeres.Point) =>
+        And (HasSubset.Subset T (NearMiss.pointSet r))
+          (And (Eq (Finset.card T) (OfNat.ofNat 7)) (ErdosSzekeres.ConvexPosition T))))) :=
+  _
+
+theorem NearMiss.every_representative_exact (r : NearMiss.Record)
+  (a._@._internal._hyg.0 : Membership.mem NearMiss.representatives r) :
+  And (Eq (List.length (NearMiss.Record.rows r)) (OfNat.ofNat 33))
+    (And (Eq (List.length (NearMiss.Record.polys r)) (OfNat.ofNat 1)) (NearMiss.Exact r)) :=
+  _
+
+theorem NearMiss.representatives_length : Eq (List.length NearMiss.representatives) (OfNat.ofNat 473) := _
+
+theorem NearMiss.representatives_labels :
+  Eq (List.map NearMiss.Record.label NearMiss.representatives) NearMiss.representativeNumbers :=
+  _
+
+theorem NearMiss.representativeNumbers_nodup : List.Nodup NearMiss.representativeNumbers := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 17548 declarations with no errors

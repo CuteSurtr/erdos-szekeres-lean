@@ -1,0 +1,63 @@
+theorem NearMiss.best001_unique_heptagon :
+  And (Eq (Finset.card NearMiss.best001) (OfNat.ofNat 33))
+    (And (ErdosSzekeres.GeneralPosition NearMiss.best001)
+      (forall (T : Finset ErdosSzekeres.Point),
+      Iff
+        (And (HasSubset.Subset T NearMiss.best001)
+          (And (Eq (Finset.card T) (OfNat.ofNat 7)) (ErdosSzekeres.ConvexPosition T)))
+        (Eq T NearMiss.best001Heptagon))) :=
+  _
+
+theorem NearMiss.best001_existsUnique :
+  ExistsUnique
+    (fun (T : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset T NearMiss.best001)
+      (And (Eq (Finset.card T) (OfNat.ofNat 7)) (ErdosSzekeres.ConvexPosition T))) :=
+  _
+
+theorem NearMiss.best001_ncard :
+  Eq
+    (Set.ncard
+      (setOf
+        (fun (T : Finset ErdosSzekeres.Point) =>
+        And (HasSubset.Subset T NearMiss.best001)
+          (And (Eq (Finset.card T) (OfNat.ofNat 7)) (ErdosSzekeres.ConvexPosition T))))) (OfNat.ofNat 1) :=
+  _
+
+theorem NearMiss.best001_no_octagon : Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 8) NearMiss.best001) := _
+
+theorem NearMiss.best001_erase :
+  forall [inst._@.Es7NearMiss.Main.507156683._hygCtx._hyg.2 : DecidableEq ErdosSzekeres.Point]
+    {v : ErdosSzekeres.Point},
+  Membership.mem NearMiss.best001Heptagon v → Not
+    (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) (Finset.erase NearMiss.best001 v)) :=
+  _
+
+theorem NearMiss.exact_of_check :
+  forall {r : NearMiss.Record} {a : NearMiss.Aux}, Eq (NearMiss.check r a) Bool.true → NearMiss.Exact r :=
+  _
+
+theorem NearMiss.member_sound :
+  forall {q : NearMiss.Member},
+  Eq (NearMiss.memberOK (NearMiss.Member.m q) (NearMiss.Member.a q) (NearMiss.Member.b q) (NearMiss.Member.perm q))
+      Bool.true →
+  Eq (NearMiss.check (NearMiss.Member.r q) (NearMiss.Member.a q)) Bool.true → Eq
+      (NearMiss.check (NearMiss.Member.s q) (NearMiss.Member.b q)) Bool.true →
+  NearMiss.SameOrderType (NearMiss.pointSet (NearMiss.Member.r q)) (NearMiss.pointSet (NearMiss.Member.s q)) :=
+  _
+
+theorem NearMiss.not_sameOrderType :
+  forall {r s : NearMiss.Record} {a b : NearMiss.Aux} {k l : Nat},
+  Eq (NearMiss.check r a) Bool.true → Eq (NearMiss.check s b) Bool.true → Eq
+      (Nat.beq (NearMiss.key (NearMiss.Aux.m a) (NearMiss.Aux.L a)) k) Bool.true →
+  Eq (Nat.beq (NearMiss.key (NearMiss.Aux.m b) (NearMiss.Aux.L b)) l) Bool.true → Ne k l → Not
+    (NearMiss.SameOrderType (NearMiss.pointSet r) (NearMiss.pointSet s)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 15612 declarations with no errors

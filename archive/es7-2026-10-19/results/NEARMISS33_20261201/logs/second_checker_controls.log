@@ -1,0 +1,5 @@
+unchanged export (positive control): exit 0, accepted; ['-']
+changed coordinate in the auxiliary list: exit 101, rejected; ["thread 'thread_0' (8735166) panicked at src/tc.rs:1006:71:"]
+changed shift: exit 101, rejected; ["thread 'thread_0' (8735169) panicked at src/tc.rs:1006:71:"]
+row number 26 changed to 27 everywhere: exit 2, rejected; ['Attempted to insert duplicate Expr; not supported by this checker']
+wrongly accepted: 0

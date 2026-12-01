@@ -1,0 +1,14 @@
+'NearMiss.keyM_eq_of_sameOrderType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearMiss.member_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearMiss.representatives_pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearMiss.every_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NearMiss.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+NearMiss.representatives_pairwise : List.Pairwise
+  (fun r s => ¬NearMiss.SameOrderType (NearMiss.pointSet r) (NearMiss.pointSet s)) NearMiss.representatives
+NearMiss.classification : NearMiss.ones.length = 3819 ∧
+  NearMiss.representatives.length = 473 ∧
+    (∀ s ∈ NearMiss.representatives, s ∈ NearMiss.ones) ∧
+      List.Pairwise (fun r s => ¬NearMiss.SameOrderType (NearMiss.pointSet r) (NearMiss.pointSet s))
+          NearMiss.representatives ∧
+        ∀ r ∈ NearMiss.ones,
+          ∃ s ∈ NearMiss.representatives, NearMiss.SameOrderType (NearMiss.pointSet r) (NearMiss.pointSet s)

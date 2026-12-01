@@ -1,0 +1,12 @@
+ok   collinear: 60 sets, all rejected by A and B
+ok   duplicate: 60 sets, all rejected by A and B
+ok   missing: 60 sets, all rejected by A and B
+ok   broken vertex: 60 sets, A = B = brute force; numbers of heptagons [4, 52, 114, 125, 146, 240, 242, 303, 322, 397, 483, 552, 561, 786, 822, 1059, 1114, 1122, 1127, 1179, 1274, 1422, 1536, 1545, 1579, 1611, 1619, 1637, 1668, 1733, 1826, 1843, 1872, 1984, 1989, 2220, 2317, 2402, 2474, 2863, 3097, 3105, 3272, 3286, 3288, 3332, 3348, 4331, 4419, 5119, 5123, 5154, 5300, 5444, 6039, 8894, 8989, 9341, 9915, 11608]
+ok   broken vertex: the saved list is not reported for any of them
+ok   perturbed: 200 sets, A = B = brute force; largest number of heptagons 15959
+ok   perturbed: 137 of 200 sets no longer match the saved list
+ok   order types, A: 60 relabelled, reflected and sheared sets keep their word
+ok   order types, B: the same
+ok   order types: 53 different classes among them, separated by A and B as in the saved records
+ok   relabellings: 200 damaged relabellings, all rejected by B
+CONTROLS PASS
