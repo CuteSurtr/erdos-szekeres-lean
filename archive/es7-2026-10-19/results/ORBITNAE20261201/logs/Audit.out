@@ -1,0 +1,356 @@
+def ErdosSzekeres.orient.{u_1} : {R : Type u_1} → [CommRing R] → (Fin 2 → R) → (Fin 2 → R) → (Fin 2 → R) → R :=
+fun {R} [CommRing R] a b c => (b 0 - a 0) * (c 1 - a 1) - (b 1 - a 1) * (c 0 - a 0)
+def ErdosSzekeres.GeneralPosition : Finset ErdosSzekeres.Point → Prop :=
+fun s => ∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s, a ≠ b → a ≠ c → b ≠ c → ¬Collinear ℝ {a, b, c}
+@[reducible] def OrbitNAE.Point : Type :=
+Fin 2 → ℝ
+def OrbitNAE.GenPos.{u_1} : {ι : Type u_1} → (ι → ZMod 3 → Point) → Prop :=
+fun {ι} p =>
+  ∀ (x y z : ι × ZMod 3),
+    x ≠ y →
+      x ≠ z →
+        y ≠ z →
+          ErdosSzekeres.orient (p (Prod.fst x) (Prod.snd x)) (p (Prod.fst y) (Prod.snd y))
+              (p (Prod.fst z) (Prod.snd z)) ≠
+            0
+def OrbitNAE.ShiftInvariant.{u_1} : {ι : Type u_1} → (ι → ZMod 3 → Point) → Prop :=
+fun {ι} p =>
+  ∀ (a b c : ι) (i j k : ZMod 3),
+    SignType.sign (ErdosSzekeres.orient (p a (i + 1)) (p b (j + 1)) (p c (k + 1))) =
+      SignType.sign (ErdosSzekeres.orient (p a i) (p b j) (p c k))
+def OrbitNAE.triples : ℕ → List (ℕ × ℕ × ℕ) :=
+fun n =>
+  List.flatMap
+    (fun a =>
+      List.flatMap (fun b => List.map (fun c => (a, b, c)) (List.range' (b + 1) (n - (b + 1))))
+        (List.range' (a + 1) (n - (a + 1))))
+    (List.range n)
+def OrbitNAE.rot : ℕ → ℕ → ℕ :=
+fun m i => if i < m then i + 2 * m else i - m
+def OrbitNAE.sort3 : ℕ → ℕ → ℕ → (ℕ × ℕ × ℕ) × Bool :=
+fun x y z =>
+  if x < y then if y < z then ((x, y, z), false) else if x < z then ((x, z, y), true) else ((z, x, y), false)
+  else if x < z then ((y, x, z), true) else if y < z then ((y, z, x), false) else ((z, y, x), true)
+def OrbitNAE.code : ℕ → ℕ × ℕ × ℕ → ℕ :=
+fun n t => (Prod.fst t * n + Prod.fst (Prod.snd t)) * n + Prod.snd (Prod.snd t)
+def OrbitNAE.decode : ℕ → ℕ → ℕ × ℕ × ℕ :=
+fun n k => (k / n / n, k / n % n, k % n)
+def OrbitNAE.copy0 : ℕ → ℕ → ℕ → (ℕ × ℕ × ℕ) × Bool :=
+fun x y z => sort3 x y z
+def OrbitNAE.copy1 : ℕ → ℕ → ℕ → ℕ → (ℕ × ℕ × ℕ) × Bool :=
+fun m x y z => sort3 (rot m x) (rot m y) (rot m z)
+def OrbitNAE.copy2 : ℕ → ℕ → ℕ → ℕ → (ℕ × ℕ × ℕ) × Bool :=
+fun m x y z => sort3 (rot m (rot m x)) (rot m (rot m y)) (rot m (rot m z))
+def OrbitNAE.isFirst : ℕ → ℕ × ℕ × ℕ → Bool :=
+fun m t =>
+  Nat.ble (code (3 * m) t)
+      (code (3 * m) (Prod.fst (copy1 m (Prod.fst t) (Prod.fst (Prod.snd t)) (Prod.snd (Prod.snd t))))) &&
+    Nat.ble (code (3 * m) t)
+      (code (3 * m) (Prod.fst (copy2 m (Prod.fst t) (Prod.fst (Prod.snd t)) (Prod.snd (Prod.snd t)))))
+def OrbitNAE.firstCodes : ℕ → List ℕ :=
+fun m => List.map (code (3 * m)) (List.filter (isFirst m) (triples (3 * m)))
+def OrbitNAE.earlier : ℕ → (ℕ × ℕ × ℕ) × Bool → (ℕ × ℕ × ℕ) × Bool → (ℕ × ℕ × ℕ) × Bool :=
+fun n u v => if code n (Prod.fst v) < code n (Prod.fst u) then v else u
+def OrbitNAE.firstCopy : ℕ → ℕ → ℕ → ℕ → (ℕ × ℕ × ℕ) × Bool :=
+fun m x y z => earlier (3 * m) (earlier (3 * m) (copy0 x y z) (copy1 m x y z)) (copy2 m x y z)
+def OrbitNAE.tBase : ℕ → ℕ :=
+fun m => List.length (firstCodes m) + m + 3 * m * (3 * m - 1)
+def OrbitNAE.tVar : ℕ → ℕ → ℕ :=
+fun m k => tBase m + 1 + List.idxOf k (firstCodes m)
+def OrbitNAE.ccw : ℕ → ℕ → ℕ → ℕ → ℤ :=
+fun m x y z =>
+  if Prod.snd (firstCopy m x y z) = true then -↑(tVar m (code (3 * m) (Prod.fst (firstCopy m x y z))))
+  else ↑(tVar m (code (3 * m) (Prod.fst (firstCopy m x y z))))
+def OrbitNAE.label : ℕ → ℕ → ℕ → ℕ :=
+fun m b j => (b + (3 - j) * m) % (3 * m)
+def OrbitNAE.phase : ℕ → ℕ → ℕ → ℕ → ℕ → List ℤ :=
+fun m a b c s => List.map (fun j => ccw m a (label m b j) (label m c ((s + (3 - j)) % 3))) [0, 1, 2]
+def OrbitNAE.clauses : ℕ → List (List ℤ) :=
+fun m =>
+  List.flatMap
+    (fun t =>
+      List.flatMap
+        (fun s =>
+          [phase m (Prod.fst t) (Prod.fst (Prod.snd t)) (Prod.snd (Prod.snd t)) s,
+            List.map (fun l => -l) (phase m (Prod.fst t) (Prod.fst (Prod.snd t)) (Prod.snd (Prod.snd t)) s)])
+        [0, 1, 2])
+    (triples m)
+def OrbitNAE.litChars : ℤ → List Char :=
+fun x =>
+  match x with
+  | Int.ofNat n => Nat.toDigits 10 n
+  | Int.negSucc n => '-' :: Nat.toDigits 10 (n + 1)
+def OrbitNAE.clauseChars : List ℤ → List Char :=
+fun c => List.flatMap (fun l => litChars l ++ [' ']) c ++ ['0', '\n']
+def OrbitNAE.dimacs : List (List ℤ) → String :=
+fun cs => { data := List.flatMap clauseChars cs }
+def OrbitNAE.pt : {m : ℕ} → [NeZero m] → (Fin m → ZMod 3 → Point) → ℕ → Point :=
+fun {m} [NeZero m] p x => p ⟨x % m, ⋯⟩ (-↑(x / m))
+def OrbitNAE.LitTrue : (ℕ → Prop) → ℤ → Prop :=
+fun val l => if 0 < l then val (Int.natAbs l) else ¬val (Int.natAbs l)
+def OrbitNAE.varTriple : ℕ → ℕ → ℕ × ℕ × ℕ :=
+fun m v => decode (3 * m) (List.getD (firstCodes m) (v - (tBase m + 1)) 0)
+def OrbitNAE.geoVal : {m : ℕ} → [NeZero m] → (Fin m → ZMod 3 → Point) → ℕ → Prop :=
+fun {m} [NeZero m] p v =>
+  0 <
+    ErdosSzekeres.orient (pt p (Prod.fst (varTriple m v))) (pt p (Prod.fst (Prod.snd (varTriple m v))))
+      (pt p (Prod.snd (Prod.snd (varTriple m v))))
+def OrbitNAE.Reads : {m : ℕ} → [NeZero m] → (Fin m → ZMod 3 → Point) → (ℕ → Prop) → Prop :=
+fun {m} [NeZero m] p val =>
+  ∀ (x y z : ℕ),
+    x < 3 * m →
+      y < 3 * m →
+        z < 3 * m →
+          x ≠ y → x ≠ z → y ≠ z → (LitTrue val (ccw m x y z) ↔ 0 < ErdosSzekeres.orient (pt p x) (pt p y) (pt p z))
+def OrbitNAE.affineMap : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Point → Point :=
+fun α β γ δ e f v => ![α * v 0 + β * v 1 + e, γ * v 0 + δ * v 1 + f]
+nine_not_monochromatic : ∀ (A B C : ZMod 3 → Point),
+  ErdosSzekeres.orient (A 0) (A 1) (A 2) ≠ 0 →
+    (∀ (r j : ZMod 3), ErdosSzekeres.orient (A (r + 1)) (A (r + 2)) (B j) ≠ 0) →
+      (∀ (r k : ZMod 3), ErdosSzekeres.orient (A (r + 1)) (A (r + 2)) (C k) ≠ 0) →
+        (∀ (r j : ZMod 3),
+            SignType.sign (ErdosSzekeres.orient (A (r + 1 + 1)) (A (r + 1 + 2)) (B (j + 1))) =
+              SignType.sign (ErdosSzekeres.orient (A (r + 1)) (A (r + 2)) (B j))) →
+          (∀ (r k : ZMod 3),
+              SignType.sign (ErdosSzekeres.orient (A (r + 1 + 1)) (A (r + 1 + 2)) (C (k + 1))) =
+                SignType.sign (ErdosSzekeres.orient (A (r + 1)) (A (r + 2)) (C k))) →
+            ∀ (s : ZMod 3),
+              (¬∀ (i j : ZMod 3), 0 < ErdosSzekeres.orient (A i) (B j) (C (s - i - j))) ∧
+                ¬∀ (i j : ZMod 3), ErdosSzekeres.orient (A i) (B j) (C (s - i - j)) < 0
+@both_signs : ∀ {ι : Type u_1} (p : ι → ZMod 3 → Point),
+  GenPos p →
+    ShiftInvariant p →
+      ∀ {a b c : ι},
+        a ≠ b →
+          a ≠ c →
+            b ≠ c →
+              ∀ (i s : ZMod 3),
+                (∃ j, 0 < ErdosSzekeres.orient (p a i) (p b j) (p c (s - j))) ∧
+                  ∃ j, ErdosSzekeres.orient (p a i) (p b j) (p c (s - j)) < 0
+@three_orbit_nae : ∀ {ι : Type u_1} (p : ι → ZMod 3 → Point),
+  GenPos p →
+    ShiftInvariant p →
+      ∀ {a b c : ι},
+        a ≠ b →
+          a ≠ c →
+            b ≠ c →
+              ∀ (s : ZMod 3),
+                ¬∃ ε, ∀ (j : ZMod 3), SignType.sign (ErdosSzekeres.orient (p a 0) (p b j) (p c (s - j))) = ε
+@order_three_both_signs : ∀ {ι : Type u_1} (P : ι → Point),
+  (∀ (x y z : ι), x ≠ y → x ≠ z → y ≠ z → ErdosSzekeres.orient (P x) (P y) (P z) ≠ 0) →
+    ∀ (τ : ι → ι),
+      (∀ (x : ι), τ (τ (τ x)) = x) →
+        (∀ (x : ι), τ x ≠ x) →
+          (∀ (x y z : ι),
+              SignType.sign (ErdosSzekeres.orient (P (τ x)) (P (τ y)) (P (τ z))) =
+                SignType.sign (ErdosSzekeres.orient (P x) (P y) (P z))) →
+            ∀ {x y z : ι},
+              (∀ (n : ℕ), τ^[n] x ≠ y) →
+                (∀ (n : ℕ), τ^[n] x ≠ z) →
+                  (∀ (n : ℕ), τ^[n] y ≠ z) →
+                    ∀ (s : ZMod 3),
+                      (∃ j, 0 < ErdosSzekeres.orient (P x) (P (τ^[ZMod.val j] y)) (P (τ^[ZMod.val (s - j)] z))) ∧
+                        ∃ j, ErdosSzekeres.orient (P x) (P (τ^[ZMod.val j] y)) (P (τ^[ZMod.val (s - j)] z)) < 0
+@order_three_nae : ∀ {ι : Type u_1} (P : ι → Point),
+  (∀ (x y z : ι), x ≠ y → x ≠ z → y ≠ z → ErdosSzekeres.orient (P x) (P y) (P z) ≠ 0) →
+    ∀ (τ : ι → ι),
+      (∀ (x : ι), τ (τ (τ x)) = x) →
+        (∀ (x : ι), τ x ≠ x) →
+          (∀ (x y z : ι),
+              SignType.sign (ErdosSzekeres.orient (P (τ x)) (P (τ y)) (P (τ z))) =
+                SignType.sign (ErdosSzekeres.orient (P x) (P y) (P z))) →
+            ∀ {x y z : ι},
+              (∀ (n : ℕ), τ^[n] x ≠ y) →
+                (∀ (n : ℕ), τ^[n] x ≠ z) →
+                  (∀ (n : ℕ), τ^[n] y ≠ z) →
+                    ∀ (s : ZMod 3),
+                      ¬∃ ε,
+                          ∀ (j : ZMod 3),
+                            SignType.sign
+                                (ErdosSzekeres.orient (P x) (P (τ^[ZMod.val j] y)) (P (τ^[ZMod.val (s - j)] z))) =
+                              ε
+order_three_set : ∀ (S : Finset ErdosSzekeres.Point),
+  ErdosSzekeres.GeneralPosition S →
+    ∀ (τ : { x // x ∈ S } → { x // x ∈ S }),
+      (∀ (x : { x // x ∈ S }), τ (τ (τ x)) = x) →
+        (∀ (x : { x // x ∈ S }), τ x ≠ x) →
+          (∀ (x y z : { x // x ∈ S }),
+              SignType.sign (ErdosSzekeres.orient ↑(τ x) ↑(τ y) ↑(τ z)) =
+                SignType.sign (ErdosSzekeres.orient ↑x ↑y ↑z)) →
+            ∀ {x y z : { x // x ∈ S }},
+              (∀ (n : ℕ), τ^[n] x ≠ y) →
+                (∀ (n : ℕ), τ^[n] x ≠ z) →
+                  (∀ (n : ℕ), τ^[n] y ≠ z) →
+                    ∀ (s : ZMod 3),
+                      ¬∃ ε,
+                          ∀ (j : ZMod 3),
+                            SignType.sign (ErdosSzekeres.orient ↑x ↑(τ^[ZMod.val j] y) ↑(τ^[ZMod.val (s - j)] z)) = ε
+@shiftInvariant_of_affine : ∀ {ι : Type u_1} (p : ι → ZMod 3 → Point) (α β γ δ e f : ℝ),
+  0 < α * δ - β * γ → (∀ (a : ι) (i : ZMod 3), p a (i + 1) = affineMap α β γ δ e f (p a i)) → ShiftInvariant p
+@rot_eq_mod : ∀ {m x : ℕ}, x < 3 * m → rot m x = (x + 2 * m) % (3 * m)
+@label_spec : ∀ {m b j : ℕ}, b < m → j < 3 → label m b j < 3 * m ∧ (label m b j + j * m) % (3 * m) = b
+@pt_label : ∀ {m : ℕ} [inst : NeZero m] (p : Fin m → ZMod 3 → Point) (b : Fin m) {j : ℕ},
+  j < 3 → pt p (label m (↑b) j) = p b ↑j
+@geoVal_reads : ∀ {m : ℕ} [inst : NeZero m] {p : Fin m → ZMod 3 → Point},
+  GenPos p → ShiftInvariant p → Reads p (geoVal p)
+@clauses_true : ∀ {m : ℕ} [inst : NeZero m] {p : Fin m → ZMod 3 → Point},
+  GenPos p → ShiftInvariant p → ∀ (val : ℕ → Prop), Reads p val → ∀ cl ∈ clauses m, ∃ l ∈ cl, LitTrue val l
+@geoVal_clauses : ∀ {m : ℕ} [inst : NeZero m] {p : Fin m → ZMod 3 → Point},
+  GenPos p → ShiftInvariant p → ∀ cl ∈ clauses m, ∃ l ∈ cl, LitTrue (geoVal p) l
+rank_table : List.map (rankCode 11) (firstCodes 11) = List.range 1826
+clause_width : ∀ (m : ℕ), ∀ cl ∈ clauses m, List.length cl = 3
+clause_count : List.length (clauses 11) = 990
+clause_file : dimacs (clauses 11) = clauseFile
+@clauses_true_labels : ∀ {m : ℕ} [NeZero m] (P : ℕ → Point),
+  (∀ (x y z : ℕ),
+      x < 3 * m → y < 3 * m → z < 3 * m → x ≠ y → x ≠ z → y ≠ z → ErdosSzekeres.orient (P x) (P y) (P z) ≠ 0) →
+    (∀ (x y z : ℕ),
+        x < 3 * m →
+          y < 3 * m →
+            z < 3 * m →
+              SignType.sign (ErdosSzekeres.orient (P (rot m x)) (P (rot m y)) (P (rot m z))) =
+                SignType.sign (ErdosSzekeres.orient (P x) (P y) (P z))) →
+      ∀ (val : ℕ → Prop),
+        (∀ (x y z : ℕ),
+            x < 3 * m →
+              y < 3 * m →
+                z < 3 * m →
+                  x ≠ y → x ≠ z → y ≠ z → (LitTrue val (ccw m x y z) ↔ 0 < ErdosSzekeres.orient (P x) (P y) (P z))) →
+          ∀ cl ∈ clauses m, ∃ l ∈ cl, LitTrue val l
+eleven_labels : ∀ (P : ℕ → Point),
+  (∀ (x y z : ℕ), x < 33 → y < 33 → z < 33 → x ≠ y → x ≠ z → y ≠ z → ErdosSzekeres.orient (P x) (P y) (P z) ≠ 0) →
+    (∀ (x y z : ℕ),
+        x < 33 →
+          y < 33 →
+            z < 33 →
+              SignType.sign (ErdosSzekeres.orient (P ((x + 22) % 33)) (P ((y + 22) % 33)) (P ((z + 22) % 33))) =
+                SignType.sign (ErdosSzekeres.orient (P x) (P y) (P z))) →
+      ∀ (val : ℕ → Prop),
+        (∀ (x y z : ℕ),
+            x < 33 →
+              y < 33 →
+                z < 33 →
+                  x ≠ y → x ≠ z → y ≠ z → (LitTrue val (ccw 11 x y z) ↔ 0 < ErdosSzekeres.orient (P x) (P y) (P z))) →
+          dimacs (clauses 11) = clauseFile ∧ ∀ cl ∈ clauses 11, ∃ l ∈ cl, LitTrue val l
+eleven_orbits : ∀ (p : Fin 11 → ZMod 3 → Point),
+  GenPos p →
+    ShiftInvariant p →
+      dimacs (clauses 11) = clauseFile ∧
+        List.length (clauses 11) = 990 ∧
+          Reads p (geoVal p) ∧ ∀ (val : ℕ → Prop), Reads p val → ∀ cl ∈ clauses 11, ∃ l ∈ cl, LitTrue val l
+eleven_orbits_geoVal : ∀ (p : Fin 11 → ZMod 3 → Point),
+  GenPos p → ShiftInvariant p → ∀ cl ∈ clauses 11, ∃ l ∈ cl, LitTrue (geoVal p) l
+@orbit_equiv : ∀ {ι : Type u_1} {τ : ι → ι} [inst : Fintype ι],
+  (∀ (x : ι), τ (τ (τ x)) = x) →
+    (∀ (x : ι), τ x ≠ x) →
+      ∀ {m : ℕ}, Fintype.card ι = 3 * m → ∃ e, ∀ (a : Fin m) (i : ZMod 3), e (a, i + 1) = τ (e (a, i))
+@set_family : ∀ {m : ℕ} (S : Finset ErdosSzekeres.Point),
+  ErdosSzekeres.GeneralPosition S →
+    Finset.card S = 3 * m →
+      ∀ (τ : { x // x ∈ S } → { x // x ∈ S }),
+        (∀ (x : { x // x ∈ S }), τ (τ (τ x)) = x) →
+          (∀ (x : { x // x ∈ S }), τ x ≠ x) →
+            (∀ (x y z : { x // x ∈ S }),
+                SignType.sign (ErdosSzekeres.orient ↑(τ x) ↑(τ y) ↑(τ z)) =
+                  SignType.sign (ErdosSzekeres.orient ↑x ↑y ↑z)) →
+              ∃ p,
+                GenPos p ∧
+                  ShiftInvariant p ∧
+                    (Function.Injective fun x => p (Prod.fst x) (Prod.snd x)) ∧
+                      (Set.range fun x => p (Prod.fst x) (Prod.snd x)) = ↑S ∧
+                        ∀ (a : Fin m) (i : ZMod 3), ∃ (h : p a i ∈ S), p a (i + 1) = ↑(τ ⟨p a i, h⟩)
+thirty_three_points : ∀ (S : Finset ErdosSzekeres.Point),
+  ErdosSzekeres.GeneralPosition S →
+    Finset.card S = 33 →
+      ∀ (τ : { x // x ∈ S } → { x // x ∈ S }),
+        (∀ (x : { x // x ∈ S }), τ (τ (τ x)) = x) →
+          (∀ (x : { x // x ∈ S }), τ x ≠ x) →
+            (∀ (x y z : { x // x ∈ S }),
+                SignType.sign (ErdosSzekeres.orient ↑(τ x) ↑(τ y) ↑(τ z)) =
+                  SignType.sign (ErdosSzekeres.orient ↑x ↑y ↑z)) →
+              ∃ p,
+                (Set.range fun x => p (Prod.fst x) (Prod.snd x)) = ↑S ∧
+                  (∀ (a : Fin 11) (i : ZMod 3), ∃ (h : p a i ∈ S), p a (i + 1) = ↑(τ ⟨p a i, h⟩)) ∧
+                    Reads p (geoVal p) ∧ ∀ (val : ℕ → Prop), Reads p val → ∀ cl ∈ clauses 11, ∃ l ∈ cl, LitTrue val l
+area_balance : ∀ (α β γ δ : ℝ),
+  α + δ = -1 →
+    α * δ - β * γ = 1 →
+      ∀ (a b c : Point),
+        have R := affineMap α β γ δ 0 0;
+        ErdosSzekeres.orient a b c + ErdosSzekeres.orient a (R b) (R (R c)) + ErdosSzekeres.orient a (R (R b)) (R c) =
+            0 ∧
+          ErdosSzekeres.orient a b (R c) + ErdosSzekeres.orient a (R b) c + ErdosSzekeres.orient a (R (R b)) (R (R c)) =
+              0 ∧
+            ErdosSzekeres.orient a b (R (R c)) + ErdosSzekeres.orient a (R b) (R c) +
+                ErdosSzekeres.orient a (R (R b)) c =
+              0
+def OrbitNAE.LabelSymmetric : ℕ → (ℕ → Point) → Prop :=
+fun m P =>
+  (∀ (x y z : ℕ),
+      x < 3 * m → y < 3 * m → z < 3 * m → x ≠ y → x ≠ z → y ≠ z → ErdosSzekeres.orient (P x) (P y) (P z) ≠ 0) ∧
+    ∀ (x y z : ℕ),
+      x < 3 * m →
+        y < 3 * m →
+          z < 3 * m →
+            SignType.sign
+                (ErdosSzekeres.orient (P ((x + 2 * m) % (3 * m))) (P ((y + 2 * m) % (3 * m)))
+                  (P ((z + 2 * m) % (3 * m)))) =
+              SignType.sign (ErdosSzekeres.orient (P x) (P y) (P z))
+@phase_labels : ∀ {m : ℕ} [NeZero m] (P : ℕ → Point),
+  LabelSymmetric m P →
+    ∀ {a b c : ℕ},
+      a < b →
+        b < c →
+          c < m →
+            ∀ (s : ℕ),
+              (∃ j < 3, 0 < ErdosSzekeres.orient (P a) (P (label m b j)) (P (label m c ((s + (3 - j)) % 3)))) ∧
+                ∃ j < 3, ErdosSzekeres.orient (P a) (P (label m b j)) (P (label m c ((s + (3 - j)) % 3))) < 0
+model_m9_not_realizable : ∀ (P : ℕ → Point),
+  LabelSymmetric 9 P →
+    ¬(0 < ErdosSzekeres.orient (P 0) (P 1) (P 2) ∧
+        0 < ErdosSzekeres.orient (P 0) (P 19) (P 11) ∧ 0 < ErdosSzekeres.orient (P 0) (P 10) (P 20))
+model_m10_not_realizable : ∀ (P : ℕ → Point),
+  LabelSymmetric 10 P →
+    ¬(0 < ErdosSzekeres.orient (P 0) (P 5) (P 29) ∧
+        0 < ErdosSzekeres.orient (P 0) (P 25) (P 9) ∧ 0 < ErdosSzekeres.orient (P 0) (P 15) (P 19))
+model_m10_conv_not_realizable : ∀ (P : ℕ → Point),
+  LabelSymmetric 10 P →
+    ¬(ErdosSzekeres.orient (P 1) (P 3) (P 5) < 0 ∧
+        ErdosSzekeres.orient (P 1) (P 23) (P 15) < 0 ∧ ErdosSzekeres.orient (P 1) (P 13) (P 25) < 0)
+example_family : ∃ p,
+  GenPos p ∧ ShiftInvariant p ∧ ¬∃ α β γ δ e f, ∀ (a : Fin 11) (i : ZMod 3), p a (i + 1) = affineMap α β γ δ e f (p a i)
+needs_symmetry : ∃ p, GenPos p ∧ ∀ (j : ZMod 3), 0 < ErdosSzekeres.orient (p 0 0) (p 1 j) (p 2 (0 - j))
+18315
+'OrbitNAE.no_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.nine_not_monochromatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.both_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.three_orbit_nae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.order_three_both_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.order_three_nae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.order_three_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.shiftInvariant_of_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.GenPos.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.firstCopy_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.rank_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.tBase_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.clause_file' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.clause_count' does not depend on any axioms
+'OrbitNAE.clause_width' depends on axioms: [propext, Quot.sound]
+'OrbitNAE.pt_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.geoVal_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.clauses_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.geoVal_clauses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.clauses_true_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.eleven_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.eleven_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.eleven_orbits_geoVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.phase_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.model_m9_not_realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.model_m10_not_realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.model_m10_conv_not_realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.orbit_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.set_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.thirty_three_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.area_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.example_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitNAE.needs_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
