@@ -22,6 +22,11 @@ Needed from the system: `bash`, `python3`, `git`, `zstd`, `tar`, GNU `time` (`/u
 2. `env-20261201/bin` has cake_lpr, cadical, leanlrat, lrat_trim, lrat_renum, zstd and rclone (hashes in `bin.sha256`); the checker `lrats` is in the folder `formalize-20261122__lratstream` (`bin/lrats`). Original places: the toolchain lies in `~/.elan/toolchains/`, `cake_lpr` in
    `~/research/sat/tools/`, `packages` (Mathlib and its dependencies, compiled) in `REPOSITORY/.lake/`.
 3. Repository: `git clone --branch main env-20261201/repo-20261201.bundle repo` (or the newest bundle).
+   Commits made after `c397989e9` (the commit of that bundle) are in `_bundles/` as incremental bundles; its `README.txt` says how to
+   `git fetch` them into `repo`. If you do, skip the patch of step 4 (it belongs to `c397989e9`; every file it changes was committed
+   afterwards) and take only `.claude` and `AGENTS.md` from the untracked tar:
+   `zstd -dc TIME/repo-untracked.tar.zst | tar -xf - .claude AGENTS.md`; every other file in it was committed later, some in a newer
+   version. (`bundle-*` folders are archived like the others and hold a full bundle.)
 4. Overlay: in `repo`, `git apply --index TIME/repo-diff.patch` and `zstd -dc TIME/repo-untracked.tar.zst | tar -xf -`; `TIME/git-head.txt` names the commit it belongs to.
 5. Link or move `packages` to `repo/.lake/packages`. Rebuild a record with the commands of its README; `build.py` takes `--repo`, `--mathlib` and `--toolchain`.
 

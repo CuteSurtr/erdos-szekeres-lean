@@ -35,11 +35,12 @@ for f in sorted(S):
 with open(f'{REC}/data/folders.tsv', 'w') as o:
     o.write('folder\tparts\tarchive_bytes\tnames\tfile_entries\tmanifest_sha256\taudit\tread_back\tuploaded\tproposal\n')
     for r in rows: o.write('\t'.join(map(str, r)) + '\n')
-for x in ('approved.txt', 'delete.log'):   # the owner's approval and the log of guarded_delete.py
+for x in ('approved.txt', 'delete.log'):   # the owner's approval and the deletion log
     if os.path.exists(f'{W}/cleanup/{x}'): shutil.copyfile(f'{W}/cleanup/{x}', f'{REC}/data/{x}')
+if os.path.exists(W + '/../leftovers-20261202/leftover_check.out'): shutil.copyfile(W + '/../leftovers-20261202/leftover_check.out', f'{REC}/data/leftover_check.out')
 for x in ('audit.jsonl', 'restore.jsonl', 'readback.jsonl', 'summary.jsonl'):
     if os.path.exists(f'{W}/{x}'): shutil.copyfile(f'{W}/{x}', f'{REC}/data/{x}')
-for x in ('archive_one.py', 'run_archive.sh', 'queue2.sh', 'queue3.sh', 'queue4.sh', 'queue5.sh', 'queue6.sh', 'queue7.sh', 'queue8.sh', 'queue9.sh', 'backup_sources.sh', 'restore_env.sh', 'restore_functional.sh', 'restore_d11.sh', 'auto_readback.sh', 'audit.py', 'restore_test.sh', 'stream_check.py', 'guarded_delete.py', 'build_record.py', 'fill_readme.py', 'auto_audit.sh'):
+for x in ('archive_one.py', 'run_archive.sh', 'queue2.sh', 'queue3.sh', 'queue4.sh', 'queue5.sh', 'queue6.sh', 'queue7.sh', 'queue8.sh', 'queue9.sh', 'queue10.sh', 'leftover_check.py', 'backup_sources.sh', 'restore_env.sh', 'restore_functional.sh', 'restore_d11.sh', 'auto_readback.sh', 'audit.py', 'restore_test.sh', 'stream_check.py', 'guarded_delete.py', 'build_record.py', 'fill_readme.py', 'auto_audit.sh'):
     if os.path.exists(f'{W}/tools/{x}'): shutil.copyfile(f'{W}/tools/{x}', f'{REC}/tools/{x}')
 print(len(rows), 'folders,', sum(r[2] for r in rows), 'bytes,', sum(1 for r in rows if r[6] == 'OK'), 'audited,', sum(1 for r in rows if r[7] == 'OK'), 'read back')
 for r in rows: print('\t'.join(map(str, r[:5] + r[6:])))

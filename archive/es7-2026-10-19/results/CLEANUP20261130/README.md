@@ -1,7 +1,9 @@
 # CLEANUP20261130: verified folders copied to the owner's Google Drive; list of folders to delete
 
-30 Nov 2026, KST (tables: state of 2 Dec, about 12:30). Work directory `~/research/data/drive-archive-20261130`. **On 2 Dec the three folders of §4 were deleted**
-with the owner's approval, after the guard of §5 had checked each of them again (§6). No other folder was deleted.
+30 Nov 2026, KST (tables: state of 2 Dec, about 15:35). Work directory `~/research/data/drive-archive-20261130`. **On 2 Dec the three folders of §4 were deleted**
+with the owner's approval, after the guard of §5 had checked each of them again (§6). Later that day, also with the owner's approval, three scratch
+folders of the restore tests and of a review run were deleted after every file in them had been found on Drive or copied there (end of §6). No other
+folder was deleted.
 
 Owner, 30 Nov: "can you archive in my google drive whichever ones that has been verified on this pc?", "or important ones* and
 delete things that has been deleted to google drive i guess", "upload verified/important thing first then clean up this pc then
@@ -11,11 +13,14 @@ reviewers read the checker, the half-turn and threefold encoders and the cleanup
 
 ## 1. What is on Drive
 
-143 folders, 560,032,402,019 bytes of archive, in the owner's private Drive (`gdrive:erdos-szekeres-archive`, scope
+144 folders, 561,744,788,454 bytes of archive, in the owner's private Drive (`gdrive:erdos-szekeres-archive`, scope
 `drive.file`). `data/folders.tsv` has one line per folder: parts, archive bytes, entries of the manifest, SHA-256 of the
 manifest, audit and read-back result, upload time, and `deleted` for the folders of §4 (`proposed` until 2 Dec). `parts/NAME.tsv` lists every part
 with SHA-256, MD5 and upload time. The manifests of the proposed folders are in `manifests/` (SHA-256 of every file); those of
-the other folders are on Drive (`_manifests/`) and in the work directory (their SHA-256 is in `data/folders.tsv`).
+the other folders are on Drive (`_manifests/`) and in the work directory (their SHA-256 is in `data/folders.tsv`). Besides these
+folders, `_bundles` on Drive holds the repository commits made after the bundle of `env-20261201` (`c397989e9`) as incremental git
+bundles (plain files, with `README.txt` and `SHA256SUMS`). It was first named `bundle-20261202` and was renamed on 2 Dec, because
+`restore_env.sh` and step 1 of `RESTORE.md` take the newest `bundle-*` folder for an archived folder with a full bundle.
 
 Format and tools (`tools/`): `tar --sort=name --format=posix | zstd -3 | parts of 2 GiB`. `archive_one.py` writes a part,
 takes SHA-256 and MD5, uploads it, compares Drive's MD5 and size, and computes the SHA-256 of every file **from the tar stream**;
@@ -93,6 +98,20 @@ was consulted before the deletion.
 pointed at the local folders (N66N20261113/receipts/resolve-20261126, C6UPPER/receipts/resolve-20261126, RECERT20261125) carry a note
 of 2 Dec.
 
+**Scratch folders, 2 Dec.** The owner then asked about three folders that were not on the list of §1: "can we do 1? but the thing is
+that are they uploaded to our gdrive tho" (item 1 of a list of next steps was removing them), and later "ok now can we delete them or
+no?". They were `restore-test-20261201` and `restore-test-20261202` (the folders of the restore tests of §2, items 4 and 5) and
+`review-20261201` (logs and a partial build of a review run that was started on 1 Dec without the owner's OK and stopped after about
+three minutes; it reported nothing). They had no manifest, so the guard of §5 could not be used. Instead `tools/leftover_check.py`
+hashed every regular file in them (211,963) and looked for its SHA-256 among the files known to be on Drive: the manifests and part
+lists of all archived folders, the `_sources` lists, and the git blobs of the pushed history, which the repository bundles on Drive
+hold. 211,375 files (73,483,894,331 bytes) were found (`data/leftover_check.out`). The other 588 files (1,741,535,936 bytes: 1.72 GB
+from the `.git` folders of the two clones, which were made from the repository bundle on Drive; the rest logs and build outputs) were
+copied into a new folder `leftovers-20261202`, together with their list `leftover_not_on_drive.tsv` (588 lines with SHA-256; its own
+SHA-256 is `dd62cce7dc0d88ee…`), and archived like every other folder (`tools/queue10.sh`; audit OK, `READ BACK OK` with 592 of 592
+members; its line in `data/folders.tsv`). Then the three folders were removed with `rm -rf` (about 15:34; 75,225,448,020 bytes by
+`du --apparent-size`; last line of `data/delete.log`). An AI model (not a person) was consulted before this deletion too.
+
 ## 7. Incident: power loss on 1 Dec
 
 At 01:09:57 on 1 Dec the PC switched off during the uploads (cause unknown: the system log stops without a shutdown, the machine
@@ -111,5 +130,8 @@ added; that folder passes the audit (`BASE=` the repository).
   (Google's documentation) and then needs `rclone config reconnect gdrive:`.
 - The restore tests ran on this computer; another computer, another operating system and the 302 chain (hundreds of CPU-hours) were not tested.
 - Added on 1 and 2 Dec after the list of §1 of the first version: the environment folders; all of `formalize-20261201` (on 1 Dec `d11`, the 68 proofs of row D11 solved again, and `d11second`; on 2 Dec the
-  other subfolders, among them `d11lean` with the 38 proofs of OCT9LEAN20261201, and `top` with the notes `PLAN.md` and `resume.sh`); `oldsecond-20261201`; `oldsecond2-20261201`.
+  other subfolders, among them `d11lean` with the 38 proofs of OCT9LEAN20261201, and `top` with the notes `PLAN.md` and `resume.sh`); `oldsecond-20261201`; `oldsecond2-20261201`;
+  on 2 Dec at 15:31 `leftovers-20261202` (§6).
+- The check before the scratch folders were deleted compared hashes with the lists recorded at upload and read-back; it did not download
+  anything again, it matched contents only (not paths), and it skipped symbolic links.
 - No person has reviewed the tools or the checker.
