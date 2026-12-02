@@ -1,0 +1,92 @@
+# Full-formula cake_lpr check of the two mirror-heptagon formulas (verdicts.tsv rows es7-symmetry/mirror33/m33_def and
+# es7-symmetry/mirror34/mr34_def). This run was made by the independent check of 1 December 2026 (KST), not by the run of this
+# record, with the same cake_lpr build. The lines after the comments are copied from the logs of that check; only the
+# directory parts of file names were removed. SHA-256 of the original logs (with directory names): full checks
+# 7170ab586a0a6a6e574bedcbd062ac07b2df547c7969afd5bd38e88b1dc94504, stack-600 attempt
+# 20e78b191bff39044a415759497c7149be45393fc42a37f8315e9dbba17f6f2e, controls 65bbd5015c6198461a6527cfdea968c09e1d3743ed9399b777ef5f5b92f17413.
+# m33.lrat: lrat-trim of the stored complete trace (674,538,706 bytes); m34.lrat: the stored core of mr34_def renumbered to the
+# full formula by the check's own program (265,020,332 bytes, 618,387 steps, 617 merged copies). Times are KST, under time -l.
+#
+# Full checks: cake_lpr --CML_HEAP_SIZE=7000 --CML_STACK_SIZE=1600 m_t16k7a1.cnf m33.lrat
+#              cake_lpr --CML_HEAP_SIZE=8200 --CML_STACK_SIZE=1800 m_t17k7.cnf m34.lrat
+2fee767af4478ed817f8bdf6feea5866e5e59f1f67c2a4477e98ee961612881d  cake_lpr
+e45464edd52e06a31de4bbb664f444789540bad19039989679d76f7173739d02  m_t16k7a1.cnf
+9e854e842155e1d78ca30ad86bcc7ede3a1cb5e9e97585967367064ffd1b9892  m33.lrat
+b175eac0e7c000f533506ea6931774f4969a0e0415011ba0c4fb47e7f09a6c5b  m_t17k7.cnf
+7933eabe598fb70c431f3a7b184aaab85da25d6dd230dd58dbf6cacb1b183ccb  m34.lrat
+m33 start 10:05:45
+s VERIFIED UNSAT
+       34.24 real        33.38 user         0.58 sys
+          8317124608  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              507810  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                6313  involuntary context switches
+        777279185722  instructions retired
+        139555938423  cycles elapsed
+          8320473208  peak memory footprint
+m33 exit 0 10:06:19
+m34 start 10:06:19
+s VERIFIED UNSAT
+       31.97 real        31.28 user         0.54 sys
+          8600190976  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              525087  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                7326  involuntary context switches
+        764973368628  instructions retired
+        132309051247  cycles elapsed
+          8603687248  peak memory footprint
+m34 exit 0 10:06:51
+#
+# Earlier attempt on m_t16k7a1 with heap 7000 MB and stack 600 MB (stopped on resources, not a verdict):
+#              cake_lpr --CML_HEAP_SIZE=7000 --CML_STACK_SIZE=600 m_t16k7a1.cnf m33.lrat
+2fee767af4478ed817f8bdf6feea5866e5e59f1f67c2a4477e98ee961612881d  cake_lpr
+e45464edd52e06a31de4bbb664f444789540bad19039989679d76f7173739d02  m_t16k7a1.cnf
+9e854e842155e1d78ca30ad86bcc7ede3a1cb5e9e97585967367064ffd1b9892  m33.lrat
+m33 start 10:03:32
+CakeML stack space exhausted.
+       20.36 real        19.79 user         0.46 sys
+          7970930688  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              486680  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                4845  involuntary context switches
+        497107018561  instructions retired
+         83722834078  cycles elapsed
+          7974131568  peak memory footprint
+m33 exit 2 10:03:52
+#
+# Controls on the two full pairs (same heap and stack as the full checks): a negated literal in a clause that the proof
+# cites, and a proof that is only the empty clause. 4 of 4 refused (no line "s VERIFIED UNSAT"):
+10:08:10 m34 first literal of cited clause 16642339 negated:  | c Checking failed at line: 1887. Reason: clause index has no reduction sequence: 13179774
+10:08:34 m34 proof = empty clause only:  | c Checking failed at line: 0. Reason: pivot must be non-zero
+10:08:59 m33 first literal of cited clause 14080541 negated:  | c Checking failed at line: 1309. Reason: clause index has no reduction sequence: 14080661
+10:09:19 m33 proof = empty clause only:  | c Checking failed at line: 0. Reason: pivot must be non-zero
