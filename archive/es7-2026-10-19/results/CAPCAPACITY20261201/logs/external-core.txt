@@ -1,0 +1,110 @@
+theorem ErdosSzekeres.CapOrbit.ext_list_le_eight :
+  forall {Pt : Type 0} {G : ErdosSzekeres.CapOrbit.HullGeo Pt} {a b : Pt},
+  ErdosSzekeres.CapOrbit.Config G a b → (forall (L : List Pt),
+  List.Nodup L → (forall (x : Pt), Membership.mem L x → ErdosSzekeres.CapOrbit.Ext G a b x) → LE.le
+    (List.length L) (OfNat.ofNat 8)) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.antichain_le_eight :
+  forall {Pt : Type 0} {G : ErdosSzekeres.CapOrbit.HullGeo Pt} (F : List Pt),
+  (forall (x : Pt),
+    Membership.mem F x → And (ErdosSzekeres.CapOrbit.HullGeo.mem G x)
+      (ErdosSzekeres.CapOrbit.Geo.Pos (ErdosSzekeres.CapOrbit.HullGeo.toGeo G)
+        (ErdosSzekeres.CapOrbit.Geo.O (ErdosSzekeres.CapOrbit.HullGeo.toGeo G)) x
+        (ErdosSzekeres.CapOrbit.Geo.R (ErdosSzekeres.CapOrbit.HullGeo.toGeo G) x))) →
+  List.Pairwise (ErdosSzekeres.CapOrbit.Incomp G) F → LE.le (List.length F) (OfNat.ofNat 8) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.antichain_linear_order :
+  forall {Pt : Type 0} {G : ErdosSzekeres.CapOrbit.HullGeo Pt} (F : List Pt),
+  (forall (x : Pt),
+    Membership.mem F x → And (ErdosSzekeres.CapOrbit.HullGeo.mem G x)
+      (ErdosSzekeres.CapOrbit.Geo.Pos (ErdosSzekeres.CapOrbit.HullGeo.toGeo G)
+        (ErdosSzekeres.CapOrbit.Geo.O (ErdosSzekeres.CapOrbit.HullGeo.toGeo G)) x
+        (ErdosSzekeres.CapOrbit.Geo.R (ErdosSzekeres.CapOrbit.HullGeo.toGeo G) x))) →
+  List.Pairwise (ErdosSzekeres.CapOrbit.Incomp G) F → Exists
+    (fun (lt : Pt → Pt → Prop) =>
+    And (forall (x : Pt), Membership.mem F x → Not (lt x x))
+      (And
+        (forall (x : Pt),
+        Membership.mem F x → (forall (y : Pt),
+        Membership.mem F y → (forall (z : Pt),
+        Membership.mem F z → lt x y → lt y z → lt x z)))
+        (And
+          (forall (x : Pt),
+          Membership.mem F x → (forall (y : Pt),
+          Membership.mem F y → Ne x y → Or (lt x y) (lt y x)))
+          (forall (x : Pt),
+          Membership.mem F x → (forall (y : Pt),
+          Membership.mem F y → (forall (z : Pt),
+          Membership.mem F z → lt x y → lt y z → ErdosSzekeres.CapOrbit.HullGeo.In2 G x z y)))))) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.hull_intersection_general :
+  forall {Pt : Type 0} {G : ErdosSzekeres.CapOrbit.HullGeo Pt} {a b x y : Pt},
+  ErdosSzekeres.CapOrbit.HullGeo.mem G a → ErdosSzekeres.CapOrbit.HullGeo.mem G b →
+  ErdosSzekeres.CapOrbit.HullGeo.mem G x → ErdosSzekeres.CapOrbit.HullGeo.mem G y → ErdosSzekeres.CapOrbit.Geo.Pos
+      (ErdosSzekeres.CapOrbit.HullGeo.toGeo G) (ErdosSzekeres.CapOrbit.Geo.O (ErdosSzekeres.CapOrbit.HullGeo.toGeo G)) a
+      (ErdosSzekeres.CapOrbit.Geo.R (ErdosSzekeres.CapOrbit.HullGeo.toGeo G) a) →
+  ErdosSzekeres.CapOrbit.Geo.Pos (ErdosSzekeres.CapOrbit.HullGeo.toGeo G)
+      (ErdosSzekeres.CapOrbit.Geo.O (ErdosSzekeres.CapOrbit.HullGeo.toGeo G)) b
+      (ErdosSzekeres.CapOrbit.Geo.R (ErdosSzekeres.CapOrbit.HullGeo.toGeo G) b) →
+  ErdosSzekeres.CapOrbit.Geo.Pos (ErdosSzekeres.CapOrbit.HullGeo.toGeo G)
+      (ErdosSzekeres.CapOrbit.Geo.O (ErdosSzekeres.CapOrbit.HullGeo.toGeo G)) x
+      (ErdosSzekeres.CapOrbit.Geo.R (ErdosSzekeres.CapOrbit.HullGeo.toGeo G) x) →
+  ErdosSzekeres.CapOrbit.Incomp G a b → ErdosSzekeres.CapOrbit.Incomp G a x → ErdosSzekeres.CapOrbit.Incomp G b
+      x →
+  ErdosSzekeres.CapOrbit.HullGeo.In2 G a b x → ErdosSzekeres.CapOrbit.HullGeo.In2 G a x y →
+  ErdosSzekeres.CapOrbit.HullGeo.In2 G b x y → ErdosSzekeres.CapOrbit.HullGeo.In1 G x y :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.parent_width :
+  forall {Pt : Type 0} {G : ErdosSzekeres.CapOrbit.HullGeo Pt} (F : List Pt),
+  (forall (x : Pt),
+    Membership.mem F x → And (ErdosSzekeres.CapOrbit.HullGeo.mem G x)
+      (ErdosSzekeres.CapOrbit.Geo.Pos (ErdosSzekeres.CapOrbit.HullGeo.toGeo G)
+        (ErdosSzekeres.CapOrbit.Geo.O (ErdosSzekeres.CapOrbit.HullGeo.toGeo G)) x
+        (ErdosSzekeres.CapOrbit.Geo.R (ErdosSzekeres.CapOrbit.HullGeo.toGeo G) x))) →
+  List.Pairwise (ErdosSzekeres.CapOrbit.Incomp G) F → (forall {y : Pt},
+  ErdosSzekeres.CapOrbit.HullGeo.mem G y → (forall (x : Pt),
+    Membership.mem F x → ErdosSzekeres.CapOrbit.HullGeo.In1 G y x) →
+  LE.le (List.length F) (OfNat.ofNat 7)) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.common_core :
+  forall {Pt : Type 0} {G : ErdosSzekeres.CapOrbit.HullGeo Pt} {a b : Pt},
+  ErdosSzekeres.CapOrbit.Config G a b → (forall {c d : Pt},
+  ErdosSzekeres.CapOrbit.InC G a b c → ErdosSzekeres.CapOrbit.InD G a b d → (forall (E : List Pt),
+  (forall (x : Pt),
+    Membership.mem E x → And (ErdosSzekeres.CapOrbit.HullGeo.mem G x)
+      (ErdosSzekeres.CapOrbit.Geo.Pos (ErdosSzekeres.CapOrbit.HullGeo.toGeo G)
+        (ErdosSzekeres.CapOrbit.Geo.O (ErdosSzekeres.CapOrbit.HullGeo.toGeo G)) x
+        (ErdosSzekeres.CapOrbit.Geo.R (ErdosSzekeres.CapOrbit.HullGeo.toGeo G) x))) →
+  List.Pairwise (fun (x y : Pt) => Not (ErdosSzekeres.CapOrbit.Rot (ErdosSzekeres.CapOrbit.HullGeo.toGeo G) x y)) E →
+  (forall (x : Pt),
+    Membership.mem E x → And (ErdosSzekeres.CapOrbit.HullGeo.In1 G a x)
+      (And (ErdosSzekeres.CapOrbit.HullGeo.In1 G b x)
+        (And (ErdosSzekeres.CapOrbit.HullGeo.In1 G c x) (ErdosSzekeres.CapOrbit.HullGeo.In1 G d x)))) →
+  And (List.Pairwise (ErdosSzekeres.CapOrbit.Incomp G) E) (LE.le (List.length E) (OfNat.ofNat 2)))) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.Sys.equality_levels :
+  forall {α : Type 0} (S : ErdosSzekeres.CapOrbit.Sys α) (L : List α),
+  List.Nodup L → Eq (List.length L) (OfNat.ofNat 8) → Or
+    (ErdosSzekeres.CapOrbit.Sys.EqualityPattern (List.length (ErdosSzekeres.CapOrbit.Sys.maxOf S L Bool.true))
+      (List.length (ErdosSzekeres.CapOrbit.Sys.nonmaxOf S L Bool.true))
+      (List.length (ErdosSzekeres.CapOrbit.Sys.maxOf S L Bool.false))
+      (List.length (ErdosSzekeres.CapOrbit.Sys.nonmaxOf S L Bool.false)))
+    (ErdosSzekeres.CapOrbit.Sys.EqualityPattern (List.length (ErdosSzekeres.CapOrbit.Sys.maxOf S L Bool.false))
+      (List.length (ErdosSzekeres.CapOrbit.Sys.nonmaxOf S L Bool.false))
+      (List.length (ErdosSzekeres.CapOrbit.Sys.maxOf S L Bool.true))
+      (List.length (ErdosSzekeres.CapOrbit.Sys.nonmaxOf S L Bool.true))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 3194 declarations with no errors

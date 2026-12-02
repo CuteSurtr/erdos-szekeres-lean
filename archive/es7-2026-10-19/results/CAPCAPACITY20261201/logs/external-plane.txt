@@ -1,0 +1,365 @@
+theorem ErdosSzekeres.CapOrbit.external_orbits_centre (c : ErdosSzekeres.Point) (P : Finset ErdosSzekeres.Point)
+  (hgp : ErdosSzekeres.GeneralPosition P)
+  (hR : (forall (p : ErdosSzekeres.Point), Membership.mem P p → Membership.mem P (ErdosSzekeres.CapOrbit.rotAt c p)))
+  (h7 : Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) P)) :
+  forall {a b : ErdosSzekeres.Point},
+  Membership.mem P a → Membership.mem P b → Not
+      (Membership.mem (DFunLike.coe (convexHull Real) (Finset.toSet (ErdosSzekeres.CapOrbit.orbAt c a))) b) →
+  Not (Membership.mem (DFunLike.coe (convexHull Real) (Finset.toSet (ErdosSzekeres.CapOrbit.orbAt c b))) a) → LE.le
+    (Finset.card
+      (Finset.image (ErdosSzekeres.CapOrbit.orbAt c)
+        (Finset.filter (fun (x : ErdosSzekeres.Point) => ErdosSzekeres.CapOrbit.ExternalAt c a b x) P)))
+    (OfNat.ofNat 8) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.external_orbits_le_eight (T : ErdosSzekeres.CapOrbit.TriRot)
+  (P : Finset ErdosSzekeres.Point) (hgp : ErdosSzekeres.GeneralPosition P)
+  (hR :
+    (forall (p : ErdosSzekeres.Point),
+    Membership.mem P p → Membership.mem P (DFunLike.coe (ErdosSzekeres.CapOrbit.TriRot.R T) p)))
+  (h7 : Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) P)) :
+  forall {a b : ErdosSzekeres.Point},
+  Membership.mem P a → Membership.mem P b → Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T a) b) → Not
+      (Membership.mem (ErdosSzekeres.CapOrbit.H1 T b) a) →
+  LE.le
+    (Finset.card
+      (Finset.image (ErdosSzekeres.CapOrbit.orbF T)
+        (Finset.filter (fun (x : ErdosSzekeres.Point) => ErdosSzekeres.CapOrbit.External T a b x) P)))
+    (OfNat.ofNat 8) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.antichain_orbits_le_eight (T : ErdosSzekeres.CapOrbit.TriRot)
+  (P : Finset ErdosSzekeres.Point) (hgp : ErdosSzekeres.GeneralPosition P)
+  (hR :
+    (forall (p : ErdosSzekeres.Point),
+    Membership.mem P p → Membership.mem P (DFunLike.coe (ErdosSzekeres.CapOrbit.TriRot.R T) p)))
+  (h7 : Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) P)) (S : Finset ErdosSzekeres.Point)
+  (hS : HasSubset.Subset S P) (h0 : Not (Membership.mem S (OfNat.ofNat 0)))
+  (hinc :
+    (forall (x : ErdosSzekeres.Point),
+    Membership.mem S x → (forall (y : ErdosSzekeres.Point),
+    Membership.mem S y → Ne x y → Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T x) y)))) :
+  LE.le (Finset.card S) (OfNat.ofNat 8) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.antichain_betweenness (T : ErdosSzekeres.CapOrbit.TriRot)
+  (P : Finset ErdosSzekeres.Point) (hgp : ErdosSzekeres.GeneralPosition P)
+  (hR :
+    (forall (p : ErdosSzekeres.Point),
+    Membership.mem P p → Membership.mem P (DFunLike.coe (ErdosSzekeres.CapOrbit.TriRot.R T) p)))
+  (h7 : Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) P)) (S : Finset ErdosSzekeres.Point)
+  (hS : HasSubset.Subset S P) (h0 : Not (Membership.mem S (OfNat.ofNat 0)))
+  (hinc :
+    (forall (x : ErdosSzekeres.Point),
+    Membership.mem S x → (forall (y : ErdosSzekeres.Point),
+    Membership.mem S y → Ne x y → Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T x) y)))) :
+  Exists
+    (fun (lt : ErdosSzekeres.Point → ErdosSzekeres.Point → Prop) =>
+    And (forall (x : ErdosSzekeres.Point), Membership.mem S x → Not (lt x x))
+      (And
+        (forall (x : ErdosSzekeres.Point),
+        Membership.mem S x → (forall (y : ErdosSzekeres.Point),
+        Membership.mem S y → (forall (z : ErdosSzekeres.Point),
+        Membership.mem S z → lt x y → lt y z → lt x z)))
+        (And
+          (forall (x : ErdosSzekeres.Point),
+          Membership.mem S x → (forall (y : ErdosSzekeres.Point),
+          Membership.mem S y → Ne x y → Or (lt x y) (lt y x)))
+          (forall (x : ErdosSzekeres.Point),
+          Membership.mem S x → (forall (y : ErdosSzekeres.Point),
+          Membership.mem S y → (forall (z : ErdosSzekeres.Point),
+          Membership.mem S z → lt x y → lt y z → Membership.mem (ErdosSzekeres.CapOrbit.H2 T x z) y)))))) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.hull_intersection_plane (T : ErdosSzekeres.CapOrbit.TriRot)
+  (P : Finset ErdosSzekeres.Point) (hgp : ErdosSzekeres.GeneralPosition P)
+  (hR :
+    (forall (p : ErdosSzekeres.Point),
+    Membership.mem P p → Membership.mem P (DFunLike.coe (ErdosSzekeres.CapOrbit.TriRot.R T) p)))
+  (h7 : Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) P)) :
+  forall {a b x y : ErdosSzekeres.Point},
+  Membership.mem P a → Membership.mem P b → Membership.mem P x → Membership.mem P y → Not
+      (Membership.mem (ErdosSzekeres.CapOrbit.H1 T a) b) →
+  Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T b) a) → Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T a) x) →
+  Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T x) a) → Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T b) x) →
+  Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T x) b) → Membership.mem (ErdosSzekeres.CapOrbit.H2 T a b) x →
+  Membership.mem (ErdosSzekeres.CapOrbit.H2 T a x) y → Membership.mem (ErdosSzekeres.CapOrbit.H2 T b x) y →
+  Membership.mem (ErdosSzekeres.CapOrbit.H1 T x) y :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.opposite_caps_incomparable (T : ErdosSzekeres.CapOrbit.TriRot) :
+  forall {a b x y : ErdosSzekeres.Point},
+  Ne a (OfNat.ofNat 0) → Ne b (OfNat.ofNat 0) → ErdosSzekeres.CapOrbit.Hx (ErdosSzekeres.CapOrbit.geo T) a b →
+  ErdosSzekeres.CapOrbit.Ccap (ErdosSzekeres.CapOrbit.geo T) a b x → ErdosSzekeres.CapOrbit.Dcap
+      (ErdosSzekeres.CapOrbit.geo T) a b y →
+  And (Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T x) y))
+    (Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T y) x)) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.cap_height_two (T : ErdosSzekeres.CapOrbit.TriRot) (P : Finset ErdosSzekeres.Point)
+  (hgp : ErdosSzekeres.GeneralPosition P)
+  (hR :
+    (forall (p : ErdosSzekeres.Point),
+    Membership.mem P p → Membership.mem P (DFunLike.coe (ErdosSzekeres.CapOrbit.TriRot.R T) p)))
+  (h7 : Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) P)) :
+  forall {a b x y z : ErdosSzekeres.Point},
+  ErdosSzekeres.CapOrbit.Config (ErdosSzekeres.CapOrbit.hullGeo T P _ _ _) a b → Membership.mem P x → Membership.mem
+      P y →
+  Membership.mem P z → ErdosSzekeres.CapOrbit.Ccap (ErdosSzekeres.CapOrbit.geo T) a b x →
+  ErdosSzekeres.CapOrbit.Ccap (ErdosSzekeres.CapOrbit.geo T) a b y → ErdosSzekeres.CapOrbit.Ccap
+      (ErdosSzekeres.CapOrbit.geo T) a b z →
+  Ne z y → Ne y x → Membership.mem (ErdosSzekeres.CapOrbit.H1 T y) z → Membership.mem
+      (ErdosSzekeres.CapOrbit.H1 T x) y →
+  False :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.cap_width_four (T : ErdosSzekeres.CapOrbit.TriRot) (P : Finset ErdosSzekeres.Point)
+  (hgp : ErdosSzekeres.GeneralPosition P)
+  (hR :
+    (forall (p : ErdosSzekeres.Point),
+    Membership.mem P p → Membership.mem P (DFunLike.coe (ErdosSzekeres.CapOrbit.TriRot.R T) p)))
+  (h7 : Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) P)) :
+  forall {a b : ErdosSzekeres.Point},
+  ErdosSzekeres.CapOrbit.Config (ErdosSzekeres.CapOrbit.hullGeo T P _ _ _) a b → (forall (S :
+      Finset ErdosSzekeres.Point),
+  (forall (x : ErdosSzekeres.Point),
+    Membership.mem S x → And (Membership.mem P x)
+      (ErdosSzekeres.CapOrbit.Ccap (ErdosSzekeres.CapOrbit.geo T) a b x)) →
+  (forall (x : ErdosSzekeres.Point),
+    Membership.mem S x → (forall (y : ErdosSzekeres.Point),
+    Membership.mem S y → Ne x y → Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T x) y))) →
+  LE.le (Finset.card S) (OfNat.ofNat 4)) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.cap_pair_count (T : ErdosSzekeres.CapOrbit.TriRot) (P : Finset ErdosSzekeres.Point)
+  (hgp : ErdosSzekeres.GeneralPosition P)
+  (hR :
+    (forall (p : ErdosSzekeres.Point),
+    Membership.mem P p → Membership.mem P (DFunLike.coe (ErdosSzekeres.CapOrbit.TriRot.R T) p)))
+  (h7 : Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) P)) :
+  forall {a b : ErdosSzekeres.Point},
+  ErdosSzekeres.CapOrbit.Config (ErdosSzekeres.CapOrbit.hullGeo T P _ _ _) a b → LE.le
+    (HAdd.hAdd
+      (Finset.card
+        (Finset.filter
+          (fun (x : ErdosSzekeres.Point) => ErdosSzekeres.CapOrbit.Ccap (ErdosSzekeres.CapOrbit.geo T) a b x) P))
+      (Finset.card
+        (Finset.filter
+          (fun (x : ErdosSzekeres.Point) => ErdosSzekeres.CapOrbit.Dcap (ErdosSzekeres.CapOrbit.geo T) a b x) P)))
+    (OfNat.ofNat 8) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.restricted_size (T : ErdosSzekeres.CapOrbit.TriRot) (P : Finset ErdosSzekeres.Point)
+  (hgp : ErdosSzekeres.GeneralPosition P)
+  (hR :
+    (forall (p : ErdosSzekeres.Point),
+    Membership.mem P p → Membership.mem P (DFunLike.coe (ErdosSzekeres.CapOrbit.TriRot.R T) p)))
+  (h7 : Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) P)) :
+  forall {a b : ErdosSzekeres.Point},
+  Membership.mem P a → Membership.mem P b → Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T a) b) → Not
+      (Membership.mem (ErdosSzekeres.CapOrbit.H1 T b) a) →
+  (forall (p : ErdosSzekeres.Point),
+    Membership.mem P p → Or (Eq p (OfNat.ofNat 0))
+      (Or (Membership.mem (ErdosSzekeres.CapOrbit.orbF T a) p)
+        (Or (Membership.mem (ErdosSzekeres.CapOrbit.orbF T b) p) (ErdosSzekeres.CapOrbit.External T a b p)))) →
+  LE.le (Finset.card P) (OfNat.ofNat 31) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.parent_phase (T : ErdosSzekeres.CapOrbit.TriRot) (P : Finset ErdosSzekeres.Point)
+  (hgp : ErdosSzekeres.GeneralPosition P)
+  (hR :
+    (forall (p : ErdosSzekeres.Point),
+    Membership.mem P p → Membership.mem P (DFunLike.coe (ErdosSzekeres.CapOrbit.TriRot.R T) p)))
+  (h7 : Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) P)) :
+  forall {a b c1 c2 c3 c4 t : ErdosSzekeres.Point},
+  ErdosSzekeres.CapOrbit.Config (ErdosSzekeres.CapOrbit.hullGeo T P _ _ _) a b → ErdosSzekeres.CapOrbit.InC
+      (ErdosSzekeres.CapOrbit.hullGeo T P _ _ _) a b c1 →
+  ErdosSzekeres.CapOrbit.InC (ErdosSzekeres.CapOrbit.hullGeo T P _ _ _) a b c2 → ErdosSzekeres.CapOrbit.InC
+      (ErdosSzekeres.CapOrbit.hullGeo T P _ _ _) a b c3 →
+  ErdosSzekeres.CapOrbit.InC (ErdosSzekeres.CapOrbit.hullGeo T P _ _ _) a b c4 → ErdosSzekeres.CapOrbit.Prec
+      (ErdosSzekeres.CapOrbit.hullGeo T P _ _ _) a b c1 c2 →
+  ErdosSzekeres.CapOrbit.Prec (ErdosSzekeres.CapOrbit.hullGeo T P _ _ _) a b c2 c3 → ErdosSzekeres.CapOrbit.Prec
+      (ErdosSzekeres.CapOrbit.hullGeo T P _ _ _) a b c3 c4 →
+  Membership.mem P t → Membership.mem (ErdosSzekeres.CapOrbit.H1 T t) a → Membership.mem
+      (ErdosSzekeres.CapOrbit.H1 T t) b →
+  (forall {l m : Real},
+  LE.le (OfNat.ofNat 0) l → LE.le (OfNat.ofNat 0) m → Eq t (HAdd.hAdd (HSMul.hSMul l a) (HSMul.hSMul m b)) →
+  False) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.parent_width_plane (T : ErdosSzekeres.CapOrbit.TriRot) (P : Finset ErdosSzekeres.Point)
+  (hgp : ErdosSzekeres.GeneralPosition P)
+  (hR :
+    (forall (p : ErdosSzekeres.Point),
+    Membership.mem P p → Membership.mem P (DFunLike.coe (ErdosSzekeres.CapOrbit.TriRot.R T) p)))
+  (h7 : Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) P)) (S : Finset ErdosSzekeres.Point)
+  (hS : HasSubset.Subset S P) (h0 : Not (Membership.mem S (OfNat.ofNat 0)))
+  (hinc :
+    (forall (x : ErdosSzekeres.Point),
+    Membership.mem S x → (forall (y : ErdosSzekeres.Point),
+    Membership.mem S y → Ne x y → Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T x) y)))) :
+  forall {y : ErdosSzekeres.Point},
+  Membership.mem P y → (forall (x : ErdosSzekeres.Point),
+    Membership.mem S x → Membership.mem (ErdosSzekeres.CapOrbit.H1 T y) x) →
+  LE.le (Finset.card S) (OfNat.ofNat 7) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.common_core_plane (T : ErdosSzekeres.CapOrbit.TriRot) (P : Finset ErdosSzekeres.Point)
+  (hgp : ErdosSzekeres.GeneralPosition P)
+  (hR :
+    (forall (p : ErdosSzekeres.Point),
+    Membership.mem P p → Membership.mem P (DFunLike.coe (ErdosSzekeres.CapOrbit.TriRot.R T) p)))
+  (h7 : Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) P)) :
+  forall {a b c d : ErdosSzekeres.Point},
+  ErdosSzekeres.CapOrbit.Config (ErdosSzekeres.CapOrbit.hullGeo T P _ _ _) a b → Membership.mem P c →
+  ErdosSzekeres.CapOrbit.Ccap (ErdosSzekeres.CapOrbit.geo T) a b c → Membership.mem P d →
+  ErdosSzekeres.CapOrbit.Dcap (ErdosSzekeres.CapOrbit.geo T) a b d → (forall (E : Finset ErdosSzekeres.Point),
+  HasSubset.Subset E P → Not (Membership.mem E (OfNat.ofNat 0)) → (forall (x : ErdosSzekeres.Point),
+    Membership.mem E x → (forall (y : ErdosSzekeres.Point),
+    Membership.mem E y → Ne x y → Not (Membership.mem (ErdosSzekeres.CapOrbit.orb T x) y))) →
+  (forall (x : ErdosSzekeres.Point),
+    Membership.mem E x → And (Membership.mem (ErdosSzekeres.CapOrbit.H1 T a) x)
+      (And (Membership.mem (ErdosSzekeres.CapOrbit.H1 T b) x)
+        (And (Membership.mem (ErdosSzekeres.CapOrbit.H1 T c) x)
+          (Membership.mem (ErdosSzekeres.CapOrbit.H1 T d) x)))) →
+  LE.le (Finset.card E) (OfNat.ofNat 2)) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.antichain_eight_core_plane (T : ErdosSzekeres.CapOrbit.TriRot)
+  (P : Finset ErdosSzekeres.Point) (hgp : ErdosSzekeres.GeneralPosition P)
+  (hR :
+    (forall (p : ErdosSzekeres.Point),
+    Membership.mem P p → Membership.mem P (DFunLike.coe (ErdosSzekeres.CapOrbit.TriRot.R T) p)))
+  (h7 : Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) P)) (S : Finset ErdosSzekeres.Point)
+  (hS : HasSubset.Subset S P) (hS0 : Not (Membership.mem S (OfNat.ofNat 0)))
+  (hinc :
+    (forall (x : ErdosSzekeres.Point),
+    Membership.mem S x → (forall (y : ErdosSzekeres.Point),
+    Membership.mem S y → Ne x y → Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T x) y))))
+  (h8 : LE.le (OfNat.ofNat 8) (Finset.card S)) (E : Finset ErdosSzekeres.Point) (hE : HasSubset.Subset E P)
+  (h0 : Not (Membership.mem E (OfNat.ofNat 0)))
+  (horb :
+    (forall (x : ErdosSzekeres.Point),
+    Membership.mem E x → (forall (y : ErdosSzekeres.Point),
+    Membership.mem E y → Ne x y → Not (Membership.mem (ErdosSzekeres.CapOrbit.orb T x) y))))
+  (hin :
+    (forall (x : ErdosSzekeres.Point),
+    Membership.mem E x → (forall (y : ErdosSzekeres.Point),
+    Membership.mem S y → Membership.mem (ErdosSzekeres.CapOrbit.H1 T y) x))) :
+  LE.le (Finset.card E) (OfNat.ofNat 2) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.below_interval_plane (T : ErdosSzekeres.CapOrbit.TriRot) (P : Finset ErdosSzekeres.Point)
+  (hgp : ErdosSzekeres.GeneralPosition P)
+  (hR :
+    (forall (p : ErdosSzekeres.Point),
+    Membership.mem P p → Membership.mem P (DFunLike.coe (ErdosSzekeres.CapOrbit.TriRot.R T) p)))
+  (h7 : Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) P)) :
+  forall {x y z w : ErdosSzekeres.Point},
+  Membership.mem P x → Membership.mem P y → Membership.mem P z → Membership.mem P w → Not
+      (Membership.mem (ErdosSzekeres.CapOrbit.H1 T x) y) →
+  Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T y) x) → Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T x) z) →
+  Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T z) x) → Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T y) z) →
+  Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T z) y) → Membership.mem (ErdosSzekeres.CapOrbit.H2 T x z) y →
+  Membership.mem (ErdosSzekeres.CapOrbit.H1 T x) w → Membership.mem (ErdosSzekeres.CapOrbit.H1 T z) w →
+  Membership.mem (ErdosSzekeres.CapOrbit.H1 T y) w :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.Sharp.sharp :
+  Exists
+    (fun (T : ErdosSzekeres.CapOrbit.TriRot) =>
+    Exists
+      (fun (P : Finset ErdosSzekeres.Point) =>
+      Exists
+        (fun (a : ErdosSzekeres.Point) =>
+        Exists
+          (fun (b : ErdosSzekeres.Point) =>
+          And (Eq (Finset.card P) (OfNat.ofNat 30))
+            (And (ErdosSzekeres.GeneralPosition P)
+              (And
+                (forall (p : ErdosSzekeres.Point),
+                Membership.mem P p → Membership.mem P (DFunLike.coe (ErdosSzekeres.CapOrbit.TriRot.R T) p))
+                (And (Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) P))
+                  (And (Membership.mem P a)
+                    (And (Membership.mem P b)
+                      (And (Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T a) b))
+                        (And (Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T b) a))
+                          (Eq (ErdosSzekeres.CapOrbit.externalCount T P a b) (OfNat.ofNat 8))))))))))))) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.Sharp7.sharp :
+  Exists
+    (fun (T : ErdosSzekeres.CapOrbit.TriRot) =>
+    Exists
+      (fun (P : Finset ErdosSzekeres.Point) =>
+      Exists
+        (fun (S : Finset ErdosSzekeres.Point) =>
+        Exists
+          (fun (y : ErdosSzekeres.Point) =>
+          And (Eq (Finset.card P) (OfNat.ofNat 24))
+            (And (ErdosSzekeres.GeneralPosition P)
+              (And
+                (forall (p : ErdosSzekeres.Point),
+                Membership.mem P p → Membership.mem P (DFunLike.coe (ErdosSzekeres.CapOrbit.TriRot.R T) p))
+                (And (Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) P))
+                  (And (Membership.mem P y)
+                    (And (HasSubset.Subset S P)
+                      (And (Eq (Finset.card S) (OfNat.ofNat 7))
+                        (And (Not (Membership.mem S (OfNat.ofNat 0)))
+                          (And
+                            (forall (u : ErdosSzekeres.Point),
+                            Membership.mem S u → (forall (v : ErdosSzekeres.Point),
+                            Membership.mem S v → Ne u v → Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T u) v)))
+                            (forall (u : ErdosSzekeres.Point),
+                            Membership.mem S u → Membership.mem (ErdosSzekeres.CapOrbit.H1 T y) u))))))))))))) :=
+  _
+
+theorem ErdosSzekeres.CapOrbit.antichain_hull_membership (T : ErdosSzekeres.CapOrbit.TriRot)
+  (P : Finset ErdosSzekeres.Point) (hgp : ErdosSzekeres.GeneralPosition P)
+  (hR :
+    (forall (p : ErdosSzekeres.Point),
+    Membership.mem P p → Membership.mem P (DFunLike.coe (ErdosSzekeres.CapOrbit.TriRot.R T) p)))
+  (h7 : Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) P)) (S : Finset ErdosSzekeres.Point)
+  (hS : HasSubset.Subset S P) (h0 : Not (Membership.mem S (OfNat.ofNat 0)))
+  (hinc :
+    (forall (x : ErdosSzekeres.Point),
+    Membership.mem S x → (forall (y : ErdosSzekeres.Point),
+    Membership.mem S y → Ne x y → Not (Membership.mem (ErdosSzekeres.CapOrbit.H1 T x) y)))) :
+  Exists
+    (fun (lt : ErdosSzekeres.Point → ErdosSzekeres.Point → Prop) =>
+    And (forall (x : ErdosSzekeres.Point), Membership.mem S x → Not (lt x x))
+      (And
+        (forall (x : ErdosSzekeres.Point),
+        Membership.mem S x → (forall (y : ErdosSzekeres.Point),
+        Membership.mem S y → (forall (z : ErdosSzekeres.Point),
+        Membership.mem S z → lt x y → lt y z → lt x z)))
+        (And
+          (forall (x : ErdosSzekeres.Point),
+          Membership.mem S x → (forall (y : ErdosSzekeres.Point),
+          Membership.mem S y → Ne x y → Or (lt x y) (lt y x)))
+          (And
+            (forall (x : ErdosSzekeres.Point),
+            Membership.mem S x → (forall (y : ErdosSzekeres.Point),
+            Membership.mem S y → (forall (z : ErdosSzekeres.Point),
+            Membership.mem S z → lt x y → lt y z → Membership.mem (ErdosSzekeres.CapOrbit.H2 T x z) y)))
+            (forall (x : ErdosSzekeres.Point),
+            Membership.mem S x → (forall (z : ErdosSzekeres.Point),
+            Membership.mem S z → lt x z → (forall (w : ErdosSzekeres.Point),
+            Membership.mem P w → Exists
+                (fun (m : ErdosSzekeres.Point) =>
+                And (Membership.mem S m) (Membership.mem (ErdosSzekeres.CapOrbit.H1 T m) w)) →
+            Iff (Membership.mem (ErdosSzekeres.CapOrbit.H2 T x z) w)
+              (Exists
+                (fun (y : ErdosSzekeres.Point) =>
+                And (Membership.mem S y)
+                  (And (Or (Eq y x) (Or (Eq y z) (And (lt x y) (lt y z))))
+                    (Membership.mem (ErdosSzekeres.CapOrbit.H1 T y) w))))))))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 19820 declarations with no errors

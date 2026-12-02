@@ -1,0 +1,242 @@
+external_orbits_centre : ∀ (c : Point) (P : Finset Point),
+  GeneralPosition P →
+    (∀ p ∈ P, rotAt c p ∈ P) →
+      ¬HasConvexNGon 7 P →
+        ∀ {a b : Point},
+          a ∈ P →
+            b ∈ P →
+              b ∉ (convexHull ℝ) ↑(orbAt c a) →
+                a ∉ (convexHull ℝ) ↑(orbAt c b) → (Finset.image (orbAt c) ({x ∈ P | ExternalAt c a b x})).card ≤ 8
+external_orbits_rot120 : ∀ (P : Finset Point),
+  GeneralPosition P →
+    (∀ p ∈ P, rot120 p ∈ P) →
+      ¬HasConvexNGon 7 P →
+        ∀ {a b : Point},
+          a ∈ P →
+            b ∈ P → b ∉ H1 T120 a → a ∉ H1 T120 b → (Finset.image (orbF T120) ({x ∈ P | External T120 a b x})).card ≤ 8
+external_orbits_le_eight : ∀ (T : TriRot) (P : Finset Point),
+  GeneralPosition P →
+    (∀ p ∈ P, T.R p ∈ P) →
+      ¬HasConvexNGon 7 P →
+        ∀ {a b : Point},
+          a ∈ P → b ∈ P → b ∉ H1 T a → a ∉ H1 T b → (Finset.image (orbF T) ({x ∈ P | External T a b x})).card ≤ 8
+external_points_le : ∀ (T : TriRot) (P : Finset Point),
+  GeneralPosition P →
+    (∀ p ∈ P, T.R p ∈ P) →
+      ¬HasConvexNGon 7 P →
+        ∀ {a b : Point}, a ∈ P → b ∈ P → b ∉ H1 T a → a ∉ H1 T b → {x ∈ P | External T a b x}.card ≤ 24
+antichain_orbits_le_eight : ∀ (T : TriRot) (P : Finset Point),
+  GeneralPosition P →
+    (∀ p ∈ P, T.R p ∈ P) → ¬HasConvexNGon 7 P → ∀ S ⊆ P, 0 ∉ S → (∀ x ∈ S, ∀ y ∈ S, x ≠ y → y ∉ H1 T x) → S.card ≤ 8
+antichain_betweenness : ∀ (T : TriRot) (P : Finset Point),
+  GeneralPosition P →
+    (∀ p ∈ P, T.R p ∈ P) →
+      ¬HasConvexNGon 7 P →
+        ∀ S ⊆ P,
+          0 ∉ S →
+            (∀ x ∈ S, ∀ y ∈ S, x ≠ y → y ∉ H1 T x) →
+              ∃ lt,
+                (∀ x ∈ S, ¬lt x x) ∧
+                  (∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S, lt x y → lt y z → lt x z) ∧
+                    (∀ x ∈ S, ∀ y ∈ S, x ≠ y → lt x y ∨ lt y x) ∧
+                      ∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S, lt x y → lt y z → y ∈ H2 T x z
+hull_intersection_plane : ∀ (T : TriRot) (P : Finset Point),
+  GeneralPosition P →
+    (∀ p ∈ P, T.R p ∈ P) →
+      ¬HasConvexNGon 7 P →
+        ∀ {a b x y : Point},
+          a ∈ P →
+            b ∈ P →
+              x ∈ P →
+                y ∈ P →
+                  b ∉ H1 T a →
+                    a ∉ H1 T b →
+                      x ∉ H1 T a →
+                        a ∉ H1 T x → x ∉ H1 T b → b ∉ H1 T x → x ∈ H2 T a b → y ∈ H2 T a x → y ∈ H2 T b x → y ∈ H1 T x
+opposite_caps_incomparable : ∀ (T : TriRot) {a b x y : Point},
+  a ≠ 0 → b ≠ 0 → Hx (geo T) a b → Ccap (geo T) a b x → Dcap (geo T) a b y → y ∉ H1 T x ∧ x ∉ H1 T y
+cap_height_two : ∀ (T : TriRot) (P : Finset Point) (hgp : GeneralPosition P) (hR : ∀ p ∈ P, T.R p ∈ P)
+  (h7 : ¬HasConvexNGon 7 P) {a b x y z : Point},
+  Config (hullGeo T P hgp hR h7) a b →
+    x ∈ P →
+      y ∈ P →
+        z ∈ P →
+          Ccap (geo T) a b x → Ccap (geo T) a b y → Ccap (geo T) a b z → z ≠ y → y ≠ x → z ∈ H1 T y → y ∈ H1 T x → False
+cap_width_four : ∀ (T : TriRot) (P : Finset Point) (hgp : GeneralPosition P) (hR : ∀ p ∈ P, T.R p ∈ P)
+  (h7 : ¬HasConvexNGon 7 P) {a b : Point},
+  Config (hullGeo T P hgp hR h7) a b →
+    ∀ (S : Finset Point), (∀ x ∈ S, x ∈ P ∧ Ccap (geo T) a b x) → (∀ x ∈ S, ∀ y ∈ S, x ≠ y → y ∉ H1 T x) → S.card ≤ 4
+cap_pair_count : ∀ (T : TriRot) (P : Finset Point) (hgp : GeneralPosition P) (hR : ∀ p ∈ P, T.R p ∈ P)
+  (h7 : ¬HasConvexNGon 7 P) {a b : Point},
+  Config (hullGeo T P hgp hR h7) a b → {x ∈ P | Ccap (geo T) a b x}.card + {x ∈ P | Dcap (geo T) a b x}.card ≤ 8
+restricted_size : ∀ (T : TriRot) (P : Finset Point),
+  GeneralPosition P →
+    (∀ p ∈ P, T.R p ∈ P) →
+      ¬HasConvexNGon 7 P →
+        ∀ {a b : Point},
+          a ∈ P →
+            b ∈ P →
+              b ∉ H1 T a → a ∉ H1 T b → (∀ p ∈ P, p = 0 ∨ p ∈ orbF T a ∨ p ∈ orbF T b ∨ External T a b p) → P.card ≤ 31
+parent_phase : ∀ (T : TriRot) (P : Finset Point) (hgp : GeneralPosition P) (hR : ∀ p ∈ P, T.R p ∈ P)
+  (h7 : ¬HasConvexNGon 7 P) {a b c1 c2 c3 c4 t : Point},
+  Config (hullGeo T P hgp hR h7) a b →
+    InC (hullGeo T P hgp hR h7) a b c1 →
+      InC (hullGeo T P hgp hR h7) a b c2 →
+        InC (hullGeo T P hgp hR h7) a b c3 →
+          InC (hullGeo T P hgp hR h7) a b c4 →
+            Prec (hullGeo T P hgp hR h7) a b c1 c2 →
+              Prec (hullGeo T P hgp hR h7) a b c2 c3 →
+                Prec (hullGeo T P hgp hR h7) a b c3 c4 →
+                  t ∈ P → a ∈ H1 T t → b ∈ H1 T t → ∀ {l m : ℝ}, 0 ≤ l → 0 ≤ m → t = l • a + m • b → False
+parent_width_plane : ∀ (T : TriRot) (P : Finset Point),
+  GeneralPosition P →
+    (∀ p ∈ P, T.R p ∈ P) →
+      ¬HasConvexNGon 7 P →
+        ∀ S ⊆ P,
+          0 ∉ S → (∀ x ∈ S, ∀ y ∈ S, x ≠ y → y ∉ H1 T x) → ∀ {y : Point}, y ∈ P → (∀ x ∈ S, x ∈ H1 T y) → S.card ≤ 7
+common_core_plane : ∀ (T : TriRot) (P : Finset Point) (hgp : GeneralPosition P) (hR : ∀ p ∈ P, T.R p ∈ P)
+  (h7 : ¬HasConvexNGon 7 P) {a b c d : Point},
+  Config (hullGeo T P hgp hR h7) a b →
+    c ∈ P →
+      Ccap (geo T) a b c →
+        d ∈ P →
+          Dcap (geo T) a b d →
+            ∀ E ⊆ P,
+              0 ∉ E →
+                (∀ x ∈ E, ∀ y ∈ E, x ≠ y → y ∉ orb T x) →
+                  (∀ x ∈ E, x ∈ H1 T a ∧ x ∈ H1 T b ∧ x ∈ H1 T c ∧ x ∈ H1 T d) → E.card ≤ 2
+antichain_eight_core_plane : ∀ (T : TriRot) (P : Finset Point),
+  GeneralPosition P →
+    (∀ p ∈ P, T.R p ∈ P) →
+      ¬HasConvexNGon 7 P →
+        ∀ S ⊆ P,
+          0 ∉ S →
+            (∀ x ∈ S, ∀ y ∈ S, x ≠ y → y ∉ H1 T x) →
+              8 ≤ S.card →
+                ∀ E ⊆ P, 0 ∉ E → (∀ x ∈ E, ∀ y ∈ E, x ≠ y → y ∉ orb T x) → (∀ x ∈ E, ∀ y ∈ S, x ∈ H1 T y) → E.card ≤ 2
+@external_equality_levels : ∀ {Pt : Type} {G : HullGeo Pt} {a b : Pt} (K : Config G a b)
+  (L : List { x // Ext G a b x }),
+  L.Nodup →
+    L.length = 8 →
+      Sys.EqualityPattern ((capSys K).maxOf L true).length ((capSys K).nonmaxOf L true).length
+          ((capSys K).maxOf L false).length ((capSys K).nonmaxOf L false).length ∨
+        Sys.EqualityPattern ((capSys K).maxOf L false).length ((capSys K).nonmaxOf L false).length
+          ((capSys K).maxOf L true).length ((capSys K).nonmaxOf L true).length
+below_interval_plane : ∀ (T : TriRot) (P : Finset Point),
+  GeneralPosition P →
+    (∀ p ∈ P, T.R p ∈ P) →
+      ¬HasConvexNGon 7 P →
+        ∀ {x y z w : Point},
+          x ∈ P →
+            y ∈ P →
+              z ∈ P →
+                w ∈ P →
+                  y ∉ H1 T x →
+                    x ∉ H1 T y →
+                      z ∉ H1 T x →
+                        x ∉ H1 T z → z ∉ H1 T y → y ∉ H1 T z → y ∈ H2 T x z → w ∈ H1 T x → w ∈ H1 T z → w ∈ H1 T y
+antichain_hull_membership : ∀ (T : TriRot) (P : Finset Point),
+  GeneralPosition P →
+    (∀ p ∈ P, T.R p ∈ P) →
+      ¬HasConvexNGon 7 P →
+        ∀ S ⊆ P,
+          0 ∉ S →
+            (∀ x ∈ S, ∀ y ∈ S, x ≠ y → y ∉ H1 T x) →
+              ∃ lt,
+                (∀ x ∈ S, ¬lt x x) ∧
+                  (∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S, lt x y → lt y z → lt x z) ∧
+                    (∀ x ∈ S, ∀ y ∈ S, x ≠ y → lt x y ∨ lt y x) ∧
+                      (∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S, lt x y → lt y z → y ∈ H2 T x z) ∧
+                        ∀ x ∈ S,
+                          ∀ z ∈ S,
+                            lt x z →
+                              ∀ w ∈ P,
+                                (∃ m ∈ S, w ∈ H1 T m) →
+                                  (w ∈ H2 T x z ↔ ∃ y ∈ S, (y = x ∨ y = z ∨ lt x y ∧ lt y z) ∧ w ∈ H1 T y)
+@Sys.first_row : ∀ {α : Type} (S : Sys α) {c1 c2 c3 c4 n1 n2 e f : α} (L : List α) {k : Bool},
+  S.col c1 = k →
+    S.col c2 = k →
+      S.col c3 = k →
+        S.col c4 = k →
+          S.col n1 = k →
+            S.col n2 = k →
+              S.col e ≠ k →
+                (∀ y ∈ L, ¬S.sub c1 y) →
+                  (∀ y ∈ L, ¬S.sub c2 y) →
+                    (∀ y ∈ L, ¬S.sub c3 y) →
+                      (∀ y ∈ L, ¬S.sub c4 y) →
+                        n1 ∈ L →
+                          n2 ∈ L →
+                            (¬∀ y ∈ L, ¬S.sub n1 y) →
+                              (¬∀ y ∈ L, ¬S.sub n2 y) →
+                                S.prec c1 c2 →
+                                  S.prec c2 c3 →
+                                    S.prec c3 c4 →
+                                      S.prec n1 n2 →
+                                        S.sub f e →
+                                          S.prec c2 e ∧
+                                            S.prec e c3 ∧
+                                              (((∃ z, S.sub z c1) ∧
+                                                  (∃ z, S.sub z c2) ∧
+                                                    (∀ (z : α), ¬S.sub z c3) ∧ ∀ (z : α), ¬S.sub z c4) ∨
+                                                (∀ (z : α), ¬S.sub z c1) ∧
+                                                  (∀ (z : α), ¬S.sub z c2) ∧ (∃ z, S.sub z c3) ∧ ∃ z, S.sub z c4)
+external_le_seven_of_saturation : ∀ (T : TriRot) (P : Finset Point),
+  GeneralPosition P →
+    (∀ p ∈ P, T.R p ∈ P) →
+      ¬HasConvexNGon 7 P →
+        EightSaturation T P →
+          32 ≤ P.card → ∀ {a b : Point}, a ∈ P → b ∈ P → b ∉ H1 T a → a ∉ H1 T b → externalCount T P a b ≤ 7
+@common_core_le_two : ∀ {Pt : Type} {G : HullGeo Pt},
+  CoreChainTwo G →
+    CoreAntichainThree G →
+      ∀ {a b c d : Pt},
+        Config G a b →
+          InC G a b c →
+            InD G a b d →
+              ∀ (E : List Pt),
+                (∀ x ∈ E, G.mem x ∧ G.Pos G.O x (G.R x)) →
+                  List.Pairwise (fun x y => ¬Rot G.toGeo x y) E →
+                    (∀ x ∈ E, G.In1 a x ∧ G.In1 b x ∧ G.In1 c x ∧ G.In1 d x) → List.Pairwise (Incomp G) E ∧ E.length ≤ 2
+Sharp.sharp : ∃ T P a b,
+  P.card = 30 ∧
+    GeneralPosition P ∧
+      (∀ p ∈ P, T.R p ∈ P) ∧ ¬HasConvexNGon 7 P ∧ a ∈ P ∧ b ∈ P ∧ b ∉ H1 T a ∧ a ∉ H1 T b ∧ externalCount T P a b = 8
+Sharp7.sharp : ∃ T P S y,
+  P.card = 24 ∧
+    GeneralPosition P ∧
+      (∀ p ∈ P, T.R p ∈ P) ∧
+        ¬HasConvexNGon 7 P ∧
+          y ∈ P ∧ S ⊆ P ∧ S.card = 7 ∧ 0 ∉ S ∧ (∀ u ∈ S, ∀ v ∈ S, u ≠ v → v ∉ H1 T u) ∧ ∀ u ∈ S, u ∈ H1 T y
+'ErdosSzekeres.CapOrbit.external_orbits_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.external_orbits_rot120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.external_orbits_le_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.external_points_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.antichain_orbits_le_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.antichain_betweenness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.hull_intersection_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.opposite_caps_incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.cap_height_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.cap_width_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.cap_pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.restricted_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.parent_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.parent_width_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.common_core_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.antichain_eight_core_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.parentCapFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.parentThreeThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.coreChainTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.coreAntichainThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.Sys.card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.external_equality_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.below_interval_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.antichain_hull_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.Sys.first_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.Sys.antichain_le_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.external_le_seven_of_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.common_core_le_two' depends on axioms: [propext]
+'ErdosSzekeres.CapOrbit.T120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.hullGeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.Sharp.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosSzekeres.CapOrbit.Sharp7.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
