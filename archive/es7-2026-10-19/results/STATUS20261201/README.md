@@ -61,6 +61,13 @@ Only RESULTS row C11 changed its label. No ES bound changed. Nothing here is cla
   clone, the working folder of 1 December (its results are in the archives `finish` and `finish-records`), eight old worktrees,
   Python environments, and six staging files whose content is kept in `proof-archives`. The Git folder was archived after the last
   commit (`lean4-git-final`).
+- A third round on 2 December, at the owner's request, removed what had been kept: the working copies of problem 810, the Singmaster
+  and Iwasawa clones, the half-turn folder of 1 December, and the Lean packages and toolchain they used. First every branch of the three
+  repositories went into git bundles, each cloned again and compared. These include three never-pushed branches of erdos-810-research
+  (52 commits of 6 to 20 November; their last trees are published) and the uncommitted drafts of 24 November, committed on a local
+  branch (170 of the 174 files are published unchanged). The bundles and the half-turn base formula, which no earlier archive held, are
+  in the archive `final-local-20261202` (read back from Drive) and in the private release `mac-final-local-20261202`. Lean build
+  folders, packages and the toolchain were not archived; they can be built or downloaded again.
 
 ## 4. Not done, or open
 
