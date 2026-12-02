@@ -10,9 +10,9 @@ desc = {
 }
 out = ['| folder | GiB on disk | contents | accepted by | what is lost locally if it is deleted |', '|---|---|---|---|---|']
 for r in rows:
-    if r['proposal'] == 'proposed':
+    if r['proposal'] in ('proposed', 'deleted'):
         assert r['audit'] == 'OK' and r['read_back'] == 'OK', r['folder']
         g, c, a, l = desc[r['folder']]; out.append(f"| `{r['folder']}` | {g} | {c} | {a} | {l} |")
-t = open(W + '/cleanup/README_template_v3.md').read().replace('@FOLDERS@', str(len(rows))).replace('@BYTES@', f'{tot:,}').replace('@PROPOSED@', '\n'.join(out))
+t = open(W + '/cleanup/README_template_v4.md').read().replace('@FOLDERS@', str(len(rows))).replace('@BYTES@', f'{tot:,}').replace('@PROPOSED@', '\n'.join(out))
 assert '@' not in t.replace('erdos-szekeres', ''), [x for x in t.split() if '@' in x]
 open(REC + '/README.md', 'w').write(t); print('written', len(t), 'characters')

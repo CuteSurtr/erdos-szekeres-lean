@@ -9,6 +9,8 @@ From 24 to 26 Nov they were recorded verdicts. They were re-solved by `run_queue
 against its receipt, went through `certify_cnf.sh` (CaDiCaL 2.1.3 `--lrat`, cake_lpr `c14ff498` at heap 8000 as on
 24 Nov), counting a verdict only on the exact line. The proof is kept.
 
+**2 Dec 2026:** `~/research/data/resolve-queue-20261126` was deleted with the owner's approval, after the guard of CLEANUP20261130 had checked its Google Drive copy and every local file again ([CLEANUP20261130](../../../CLEANUP20261130/README.md) §6). The proofs are now only on the owner's Drive (`gdrive:erdos-szekeres-archive/resolve-queue-20261126`; how to restore: `CLEANUP20261130/data/RESTORE.md`).
+
 **Result** (`joins.txt`, from `joins.py`):
 - **Verdicts:** all 96 cake_lpr outputs have the exact line `s VERIFIED UNSAT`, from 06:54:07 to 12:32:38 on 26 Nov
   (CaDiCaL 17.1 h, cake_lpr 1.2 h); one line per cube in `certify_all.jsonl`.

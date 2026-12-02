@@ -1,0 +1,9 @@
+# Folders the owner approved for deletion, 2 Dec 2026 (KST).
+# Question to the owner (2 Dec): "Delete the three proof folders? These are n66-resolve-20261125, resolve-queue-20261126 and
+# resolve-sym-20261125 (162 GiB). Drive would then hold the only copies."
+# Owner's reply (2 Dec): "commit and push? and if they are uploaded to google drive then delete"
+# The condition (uploaded to Drive) is checked by guarded_delete.py: every recorded part on Drive, read back OK, manifests pushed.
+# The other folders of data/folders.tsv were not named and are not approved.
+n66-resolve-20261125
+resolve-queue-20261126
+resolve-sym-20261125

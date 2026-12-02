@@ -48,6 +48,7 @@ JSON line that certify_cnf.sh writes after hashing both (`data/certify.jsonl`), 
 
 - Proofs (kept, zstd -3): `~/research/data/resolve-sym-20261125/out/*.lrat.zst` (SHA-256 in `data/proofs_zst.sha256`;
   240 MB, 365 MB and 451 MB). The regenerated CNFs: `~/research/data/resolve-sym-20261125/cnf/`.
+- **2 Dec 2026:** `~/research/data/resolve-sym-20261125` was deleted with the owner's approval, after the guard of CLEANUP20261130 had checked its Google Drive copy and every local file again ([CLEANUP20261130](../CLEANUP20261130/README.md) §6). The proofs are now only on the owner's Drive (`gdrive:erdos-szekeres-archive/resolve-sym-20261125`; how to restore: `CLEANUP20261130/data/RESTORE.md`); the resume block below needs that folder restored first.
 - `tools/regen.sh`, `tools/run_certify.sh`, `PLAN.md`; `data/` as listed above (CaDiCaL log tails included).
 
 ## What remains

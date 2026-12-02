@@ -1,7 +1,7 @@
 # CLEANUP20261130: verified folders copied to the owner's Google Drive; list of folders to delete
 
-30 Nov 2026, KST (tables: state of 2 Dec, about 12:30). Work directory `~/research/data/drive-archive-20261130`. **Nothing has been deleted.** The folders marked
-`proposed` below are deleted only after the owner names them; the log of that goes to §6.
+30 Nov 2026, KST (tables: state of 2 Dec, about 12:30). Work directory `~/research/data/drive-archive-20261130`. **On 2 Dec the three folders of §4 were deleted**
+with the owner's approval, after the guard of §5 had checked each of them again (§6). No other folder was deleted.
 
 Owner, 30 Nov: "can you archive in my google drive whichever ones that has been verified on this pc?", "or important ones* and
 delete things that has been deleted to google drive i guess", "upload verified/important thing first then clean up this pc then
@@ -13,7 +13,7 @@ reviewers read the checker, the half-turn and threefold encoders and the cleanup
 
 143 folders, 560,032,402,019 bytes of archive, in the owner's private Drive (`gdrive:erdos-szekeres-archive`, scope
 `drive.file`). `data/folders.tsv` has one line per folder: parts, archive bytes, entries of the manifest, SHA-256 of the
-manifest, audit and read-back result, upload time, and `proposed` for the folders of §4. `parts/NAME.tsv` lists every part
+manifest, audit and read-back result, upload time, and `deleted` for the folders of §4 (`proposed` until 2 Dec). `parts/NAME.tsv` lists every part
 with SHA-256, MD5 and upload time. The manifests of the proposed folders are in `manifests/` (SHA-256 of every file); those of
 the other folders are on Drive (`_manifests/`) and in the work directory (their SHA-256 is in `data/folders.tsv`).
 
@@ -51,7 +51,7 @@ C6UPPER, RECERT20261125) and on 30 Nov by a second checker proved sound in Lean:
 proof hashes equal to the recorded ones (`LEANLRAT20261125/stream`; `tools/join.py` there compares the lines with the pushed
 receipts).
 
-## 4. Proposed for deletion (the owner decides by name)
+## 4. Deleted on 2 December (proposed here, approved by the owner)
 
 | folder | GiB on disk | contents | accepted by | what is lost locally if it is deleted |
 |---|---|---|---|---|
@@ -77,7 +77,21 @@ throw-away folder. Without `--execute` it only reports.
 
 ## 6. Deletions
 
-None so far.
+On 2 Dec 2026 the owner was asked "Delete the three proof folders? These are n66-resolve-20261125, resolve-queue-20261126 and
+resolve-sym-20261125 (162 GiB). Drive would then hold the only copies." and answered "commit and push? and if they are uploaded to
+google drive then delete" (`data/approved.txt`). After the records were pushed (`32b681e45`), `guarded_delete.py` passed all its
+checks for each folder in report mode and again, folder by folder, before deleting it (`data/delete.log`). An AI model (not a person)
+was consulted before the deletion.
+
+| folder | names | bytes of files | deleted at (KST) |
+|---|---|---|---|
+| `resolve-sym-20261125` | 32 | 1,910,212,377 | 2026-12-02 14:48:42 |
+| `resolve-queue-20261126` | 395 | 43,337,814,941 | 2026-12-02 14:49:53 |
+| `n66-resolve-20261125` | 429 | 128,849,046,568 | 2026-12-02 14:52:33 |
+
+174,097,073,886 bytes in all. Since then these proofs exist only on Drive; `data/RESTORE.md` explains how to restore them. The records that
+pointed at the local folders (N66N20261113/receipts/resolve-20261126, C6UPPER/receipts/resolve-20261126, RECERT20261125) carry a note
+of 2 Dec.
 
 ## 7. Incident: power loss on 1 Dec
 
@@ -91,7 +105,7 @@ added; that folder passes the audit (`BASE=` the repository).
 
 ## 8. Not checked
 
-- The Drive copy is one copy at one provider; nothing checks the data again after today. If Drive is unavailable, the proposed
+- The Drive copy is one copy at one provider; nothing checks the data again after today. If Drive is unavailable, the deleted
   proofs must be re-solved (n66-resolve 36.5 h CaDiCaL + 4.9 h cake_lpr, resolve-queue 17.1 h + 1.2 h, from the recorded runs).
 - `drive.file` sees only files that this OAuth client created; the sign-in of a test-mode app ends after seven days
   (Google's documentation) and then needs `rclone config reconnect gdrive:`.

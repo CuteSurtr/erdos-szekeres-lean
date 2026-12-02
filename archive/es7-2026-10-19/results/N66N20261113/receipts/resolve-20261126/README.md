@@ -8,6 +8,7 @@ They were re-solved by `run_resolve.sh` (work directory `~/research/data/n66-res
 CaDiCaL 36.5 h, cake_lpr 4.9 h).
 - One line per leaf in `certify_all.jsonl`: CNF and new LRAT SHA-256, LRAT bytes, times, heap and verdict.
 - The proofs are kept as `.lrat.zst` (121 GB) in the work directory's `out/`. They are not in git.
+- **2 Dec 2026:** the work directory was deleted with the owner's approval, after the guard of CLEANUP20261130 had checked its Google Drive copy and every local file again ([CLEANUP20261130](../../../CLEANUP20261130/README.md) §6). The proofs are now only on the owner's Drive (`gdrive:erdos-szekeres-archive/n66-resolve-20261125`; how to restore: `CLEANUP20261130/data/RESTORE.md`).
 - The old proof hashes stay as recorded: a new solve need not reproduce the same proof file. 8 of the 105 new proofs
   are byte-identical to the deleted trim proofs (receipt `trim_lrat_sha256_recorded`); the other 97 differ.
 - `verify_zst.sh` (26 Nov 12:44) decompressed every kept `.lrat.zst` and compared its SHA-256 with the hash recorded

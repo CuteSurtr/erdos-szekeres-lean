@@ -2,7 +2,8 @@
 
 **Status (1 Dec 2026).** The owner asked (about 01:37 KST): "use this pc as much as possible to formalize and verify everything then upload it to my
 google drive and make it resotrable". The formalization pause of 30 Nov is lifted. Previous page: [STATUS20261130](../STATUS20261130/README.md).
-Nothing was deleted. Not reviewed by any person.
+Not reviewed by any person. On 2 Dec the records were committed and pushed (`32b681e45`) and, with the owner's approval, the three proof
+folders of CLEANUP20261130 §4 were deleted after the guard there had checked their Drive copies and every local file again (§6 there); nothing else was deleted.
 
 **2 Dec 2026.** RESULTS row D11 is Lean-checked modulo 38 CERTIFIED verdicts ([OCT9LEAN20261201](../OCT9LEAN20261201/README.md)); since then every row of RESULTS has a Lean status. There was no session
 activity after the status of 1 Dec, about 06:25; a usage limit was lifted on 2 Dec at 11:00. The D11 campaign ran unattended under its gates and finished on 1 Dec at 10:18.
@@ -47,6 +48,7 @@ again with rebuilt executables, 144 modules were compiled from source and replay
   test** from Drive alone, with the original folders hidden, rebuilt CATALANLEAN20261201 (24 modules) and ROWC7LEAN20261201 (192 modules) with the recorded hashes, and the restored cake_lpr accepted a restored proof.
   On 2 Dec a second one for row D11 (`restore_d11.sh`, CLEANUP20261130 §2): OCT9LEAN20261201 and its executable rebuilt from Drive with the recorded hashes, controls 6 of 6, the proof folder restored, one
   cube's text printed again with the ledger's SHA-256 and its restored proof accepted by the restored cake_lpr.
+  Since 2 Dec Drive holds the only copies of the three deleted folders (`n66-resolve-20261125`, `resolve-queue-20261126`, `resolve-sym-20261125`).
 - Power loss on 1 Dec, 01:09:57 (cause unknown, the machine was idle apart from the upload): no data lost, see CLEANUP20261130 §7.
 
 ## 3. What remains without Lean
@@ -56,6 +58,7 @@ ES(8) ≤ 302 (2,759); C4 has none. The trust items E1–E6 of the verdict-based
 
 ## 4. Owner decisions open
 
-Commit and push of these records; deletion of the three proof folders named in CLEANUP20261130; upload of the folders held back; the paper and e-mails. Offered on 2 Dec: a kernel check of
+Upload of the folders held back; the paper and e-mails. Done on 2 Dec: commit and push (`32b681e45`); deletion of the three proof folders of
+CLEANUP20261130 §4 (§6 there). Kept, as they are not on Drive: the two restore-test folders (71 GB) and `review-20261201` (97 MB). Offered on 2 Dec: a kernel check of
 C5's proof, which would remove C5's verdict hypothesis. Untested: the proof has about 2.3 million hints and uses another encoder, and FIVELEAN20261201 judged it too large for the kernel on 1 Dec;
 a pilot on a slice of the proof would decide whether it is feasible. No time estimate is given.
