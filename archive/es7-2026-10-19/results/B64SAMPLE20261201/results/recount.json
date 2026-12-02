@@ -1,0 +1,88 @@
+{
+ "contexts": 4096,
+ "group_files": 534,
+ "group_contexts": 2136,
+ "group_leaves": 1973523,
+ "pilots": [
+  122,
+  840
+ ],
+ "pilot_leaves": 903,
+ "zips": {
+  "additional": 172,
+  "retained": 115,
+  "files": 287,
+  "distinct": 203,
+  "in_both": 84,
+  "leaves_distinct": 321657
+ },
+ "reflected": [
+  122,
+  175,
+  217,
+  254,
+  595,
+  611,
+  641,
+  840
+ ],
+ "reflected_not_direct": [
+  175,
+  217,
+  254,
+  595,
+  611
+ ],
+ "reflected_also_direct": [
+  122,
+  641,
+  840
+ ],
+ "overlaps": {
+  "bundle_pilots": 0,
+  "bundle_zips": 0,
+  "pilots_zips": 0
+ },
+ "direct": 2341,
+ "with_receipt": 2346,
+ "without_receipt": 1750,
+ "stored_trees_distinct_contexts": 2341,
+ "second_import_recorded_in_the_receipt": 210,
+ "prefix": 96,
+ "prefix_with_receipt": 96,
+ "omitted": 698,
+ "omitted_with_receipt": 52,
+ "retained": 3302,
+ "retained_with_receipt": 2198,
+ "retained_without_receipt": 1104,
+ "bundle_files_hashed": 4272,
+ "orbit_pairs_in_conflict": 487204,
+ "checks": {
+  "context table": 1,
+  "theorem name and recorded axioms": 2425,
+  "boundary = table": 2425,
+  "input pins": 2425,
+  "group totals": 534,
+  "receipt hashes = public bundle list": 2136,
+  "group receipt records a single compilation": 534,
+  "no context in two groups": 1,
+  "bundle list has a tree and a result for every group context": 1,
+  "file of the bundle = public bundle list": 4272,
+  "pilot receipt records a second import": 1,
+  "ZIP members and CRC": 287,
+  "ZIP number": 287,
+  "ZIP members = hashes in the receipt": 287,
+  "second import recorded in the ZIP receipt": 287,
+  "result in the ZIP": 287,
+  "no duplicate ZIP in a store": 2,
+  "two stored copies name the same Lean source": 84,
+  "reflected receipt": 8,
+  "orbit lists without repetition": 1,
+  "4,096 = prefix + omitted + retained": 1,
+  "orbit files = receipt": 1,
+  "selection file lists the omitted contexts": 1,
+  "selection entry = table and image": 698,
+  "image of an omitted context conflicts with every omitted context": 698
+ },
+ "problems": []
+}

@@ -1,0 +1,65 @@
+{
+ "random_vectors": 328,
+ "random_none": 0,
+ "public_images_tested": 3,
+ "problems": [],
+ "ones_min": 71,
+ "ones_max": 107,
+ "public": [
+  {
+   "what": "public vector with 72 ones, image under T",
+   "context": 2513,
+   "ones": 72,
+   "leaf": 342,
+   "margins_at_64": [
+    14,
+    14,
+    14
+   ],
+   "margins_at_ones": [
+    -2034,
+    -2034,
+    -2034
+   ],
+   "first_budget_at_which_the_capacity_free_form_fails": 65
+  },
+  {
+   "what": "public vector with 72 ones, image under C",
+   "context": 2513,
+   "ones": 72,
+   "leaf": 342,
+   "margins_at_64": [
+    14,
+    14,
+    14
+   ],
+   "margins_at_ones": [
+    -2034,
+    -2034,
+    -2034
+   ],
+   "first_budget_at_which_the_capacity_free_form_fails": 65
+  },
+  {
+   "what": "public vector with 71 ones, image under C",
+   "context": 2886,
+   "ones": 71,
+   "leaf": 1457,
+   "margins_at_64": [
+    152,
+    152,
+    157
+   ],
+   "margins_at_ones": [
+    -6848,
+    -6848,
+    -6848
+   ],
+   "first_budget_at_which_the_capacity_free_form_fails": 65
+  }
+ ],
+ "first_failing_budget": {
+  "min": 65,
+  "max": 65
+ }
+}

@@ -1,0 +1,100 @@
+program A, stratum bundle
+real 15.61
+user 14.98
+sys 0.18
+program B, stratum bundle
+real 1.44
+user 0.98
+sys 0.03
+program A, stratum recomputed
+real 15.92
+user 15.47
+sys 0.14
+program B, stratum recomputed
+real 0.96
+user 0.92
+sys 0.02
+program A, stratum pilots
+real 0.26
+user 0.25
+sys 0.01
+program B, stratum pilots
+real 0.02
+user 0.01
+sys 0.00
+program A, stratum covering
+real 7.11
+user 6.95
+sys 0.07
+program B, stratum covering
+real 0.50
+user 0.47
+sys 0.02
+program A, stratum reflected-direct
+real 0.45
+user 0.43
+sys 0.01
+program B, stratum reflected-direct
+real 0.04
+user 0.02
+sys 0.00
+program C (Lean sources rebuilt, tapes decoded)
+real 149.85
+user 141.61
+sys 1.00
+comparison with receipts and tapes
+real 0.03
+user 0.02
+sys 0.00
+symmetry, first program
+real 4.95
+user 4.84
+sys 0.04
+recount, first program
+real 2.60
+user 0.85
+sys 0.45
+symmetry and recount, second program
+real 0.42
+user 0.39
+sys 0.04
+control with true solutions
+real 6.81
+user 6.58
+sys 0.07
+brute-force toy test
+real 32.30
+user 23.28
+sys 7.23
+control files written
+real 105.70
+user 103.49
+sys 0.74
+program A on the control files, budget 64
+real 101.63
+user 87.51
+sys 2.11
+program B on the control files, budget 64
+real 9.63
+user 8.80
+sys 0.34
+program A on the control files, budget 65
+real 0.93
+user 0.87
+sys 0.04
+program B on the control files, budget 65
+real 0.16
+user 0.14
+sys 0.01
+verdicts on the control files
+real 0.02
+user 0.01
+sys 0.00
+controls on catalog, table and tapes
+real 48.82
+user 46.15
+sys 2.05
+Lean catalog source
+real 0.21
+user 0.19
+sys 0.01

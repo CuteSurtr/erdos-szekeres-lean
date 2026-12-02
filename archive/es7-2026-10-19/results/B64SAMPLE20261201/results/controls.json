@@ -1,0 +1,237 @@
+{
+ "total": {
+  "files": 1279,
+  "refused_by_A": 1279,
+  "refused_by_B": 1279,
+  "same_reason": 1207
+ },
+ "families": {
+  "one-weight-to-zero": {
+   "files": 164,
+   "refused_by_A": 164,
+   "refused_by_B": 164,
+   "same_reason": 164
+  },
+  "one-weight-minus-1": {
+   "files": 164,
+   "refused_by_A": 164,
+   "refused_by_B": 164,
+   "same_reason": 164
+  },
+  "leaf-removed-sibling-promoted": {
+   "files": 164,
+   "refused_by_A": 164,
+   "refused_by_B": 164,
+   "same_reason": 164
+  },
+  "leaf-pending": {
+   "files": 164,
+   "refused_by_A": 164,
+   "refused_by_B": 164,
+   "same_reason": 164
+  },
+  "one-weight-plus-1000000": {
+   "files": 23,
+   "refused_by_A": 23,
+   "refused_by_B": 23,
+   "same_reason": 23
+  },
+  "capacity-changed-by-1": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "all-weights-of-a-leaf-zero": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "leaf-deleted-from-the-list": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "last-node-deleted": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "child-pointer-redirected": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "children-of-the-root-swapped": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "split-on-a-fixed-state": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "split-state-252": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "row-3131": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "row-listed-twice": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "negative-weight": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 0
+  },
+  "weight-not-an-integer": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "weight-true": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 0
+  },
+  "negative-capacity": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 0
+  },
+  "unreachable-node-added": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "over-budget-type": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "nodes-of-another-context": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "boundary-state-moved": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "mirror-context-boundary": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "header-budget-65": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "status-open": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "one-bit-of-the-file-flipped": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "file-truncated": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "duplicate-key": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  },
+  "budget-65-weaker-statement": {
+   "files": 24,
+   "refused_by_A": 24,
+   "refused_by_B": 24,
+   "same_reason": 24
+  }
+ },
+ "reasons_of_A": {
+  "all-weights-of-a-leaf-zero: leaf inequality fails": 24,
+  "boundary-state-moved: boundary differs from the table": 24,
+  "budget-65-weaker-statement: leaf inequality fails": 24,
+  "capacity-changed-by-1: leaf inequality fails": 24,
+  "child-pointer-redirected: node reached twice or out of range": 24,
+  "children-of-the-root-swapped: leaf inequality fails": 24,
+  "duplicate-key: duplicate key": 24,
+  "file-truncated: not a gzip file": 24,
+  "header-budget-65: tree header": 24,
+  "last-node-deleted: node reached twice or out of range": 24,
+  "leaf-deleted-from-the-list: leaf inequality fails": 24,
+  "leaf-pending: node that is neither a branch nor a weighted leaf": 164,
+  "leaf-removed-sibling-promoted: leaf inequality fails": 164,
+  "mirror-context-boundary: boundary differs from the table": 24,
+  "negative-capacity: capacity": 24,
+  "negative-weight: weight": 24,
+  "nodes-of-another-context: leaf inequality fails": 9,
+  "nodes-of-another-context: split on a fixed state": 15,
+  "one-bit-of-the-file-flipped: not a gzip file": 24,
+  "one-weight-minus-1: leaf inequality fails": 164,
+  "one-weight-plus-1000000: leaf inequality fails": 23,
+  "one-weight-to-zero: leaf inequality fails": 164,
+  "over-budget-type: node that is neither a branch nor a weighted leaf": 24,
+  "row-3131: row index": 24,
+  "row-listed-twice: row index": 24,
+  "split-on-a-fixed-state: split on a fixed state": 24,
+  "split-state-252: split state out of range": 24,
+  "status-open: tree header": 24,
+  "unreachable-node-added: nodes that are never reached": 24,
+  "weight-not-an-integer: number that is not an integer": 24,
+  "weight-true: weight": 24
+ },
+ "skipped": {
+  "one-weight-plus-1000000": 1
+ },
+ "single_changes_of_the_least_margin_leaf": {
+  "zero_total": 28424,
+  "zero_rejected": 27830,
+  "minus_total": 28424,
+  "minus_rejected": 15527,
+  "plus_total": 28424,
+  "plus_rejected": 28422,
+  "promote_total": 21430,
+  "promote_rejected": 21430
+ },
+ "problems": []
+}

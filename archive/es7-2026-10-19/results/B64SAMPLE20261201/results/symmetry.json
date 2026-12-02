@@ -1,0 +1,159 @@
+{
+ "tests": {
+  "252 states and 3,131 rows": true,
+  "the states are exactly the 252 partitions inside a 5 x 5 square": true,
+  "T is an involution of the states": true,
+  "C is an involution of the states": true,
+  "TC is an involution of the states": true,
+  "T and C commute": true,
+  "rows are distinct": true,
+  "T permutes the 2,685 base rows, demands included": true,
+  "C permutes the 2,685 base rows, demands included": true,
+  "TC permutes the 2,685 base rows, demands included": true,
+  "numbers of rows mapped into the catalog as in the public record (2,909 / 2,934 / 2,992)": true,
+  "ferrers.txt rebuilt with the SHA-256 of both receipts": true,
+  "state-permutations.txt rebuilt with the SHA-256 of both receipts": true,
+  "row-permutations.txt rebuilt with the SHA-256 of both receipts": true,
+  "CatalogSymmetry.lean has the SHA-256 of both receipts": true,
+  "cut certificate = SHA-256 named in the catalog": true,
+  "all 446 derived rows follow from earlier rows (integer derivations replayed)": true,
+  "number of base rows in the cut certificate": true,
+  "ReflectedBudget64.lean has the SHA-256 of the receipt": true,
+  "context 122: image = receipt": true,
+  "context 122: compatible contexts over all 4,096 = receipt": true,
+  "context 122: every compatible context has a group receipt": true,
+  "context 122: statement, symmetry, image, list and proof lines in ReflectedBudget64.lean": true,
+  "context 175: image = receipt": true,
+  "context 175: compatible contexts over all 4,096 = receipt": true,
+  "context 175: every compatible context has a group receipt": true,
+  "context 175: statement, symmetry, image, list and proof lines in ReflectedBudget64.lean": true,
+  "context 217: image = receipt": true,
+  "context 217: compatible contexts over all 4,096 = receipt": true,
+  "context 217: every compatible context has a group receipt": true,
+  "context 217: statement, symmetry, image, list and proof lines in ReflectedBudget64.lean": true,
+  "context 254: image = receipt": true,
+  "context 254: compatible contexts over all 4,096 = receipt": true,
+  "context 254: every compatible context has a group receipt": true,
+  "context 254: statement, symmetry, image, list and proof lines in ReflectedBudget64.lean": true,
+  "context 595: image = receipt": true,
+  "context 595: compatible contexts over all 4,096 = receipt": true,
+  "context 595: every compatible context has a group receipt": true,
+  "context 595: statement, symmetry, image, list and proof lines in ReflectedBudget64.lean": true,
+  "context 611: image = receipt": true,
+  "context 611: compatible contexts over all 4,096 = receipt": true,
+  "context 611: every compatible context has a group receipt": true,
+  "context 611: statement, symmetry, image, list and proof lines in ReflectedBudget64.lean": true,
+  "context 641: image = receipt": true,
+  "context 641: compatible contexts over all 4,096 = receipt": true,
+  "context 641: every compatible context has a group receipt": true,
+  "context 641: statement, symmetry, image, list and proof lines in ReflectedBudget64.lean": true,
+  "context 840: image = receipt": true,
+  "context 840: compatible contexts over all 4,096 = receipt": true,
+  "context 840: every compatible context has a group receipt": true,
+  "context 840: statement, symmetry, image, list and proof lines in ReflectedBudget64.lean": true,
+  "eight reflected contexts": true,
+  "covering contexts and their number of leaves = receipt": true,
+  "exactly these eight contexts outside the bundle are covered by bundle contexts through TC": true,
+  "random feasible vectors: the images satisfy all 3,131 rows and land in a listed context": true,
+  "TC is the reversal of the state numbers": true
+ },
+ "rows_of_3131_mapped_into_the_catalog": [
+  2909,
+  2934,
+  2992
+ ],
+ "cut_margins_minimum": 1,
+ "reflected": {
+  "122": [
+   180,
+   181,
+   182
+  ],
+  "175": [
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   61,
+   62,
+   63
+  ],
+  "217": [
+   248,
+   249,
+   252,
+   253
+  ],
+  "254": [
+   246,
+   247
+  ],
+  "595": [
+   523,
+   527
+  ],
+  "611": [
+   328,
+   330,
+   331,
+   332,
+   334,
+   335
+  ],
+  "641": [
+   384,
+   385,
+   386,
+   387
+  ],
+  "840": [
+   340,
+   341,
+   342
+  ]
+ },
+ "covering_contexts": 37,
+ "covering_leaves": 33406,
+ "contexts_outside_the_bundle_covered_by_bundle_contexts_under": {
+  "T": [],
+  "C": [],
+  "TC": [
+   122,
+   175,
+   217,
+   254,
+   595,
+   611,
+   641,
+   840
+  ]
+ },
+ "random_vectors": {
+  "tried": 200,
+  "good": 200,
+  "ones_min": 90,
+  "ones_max": 105
+ },
+ "negative_controls": {
+  "permutation with two values swapped: base rows permuted": false,
+  "state numbers shifted by one: base rows permuted": false,
+  "symmetry T instead of TC: contexts whose list equals the receipt": 0,
+  "symmetry T instead of TC: contexts covered by bundle contexts": 0,
+  "symmetry C instead of TC: contexts whose list equals the receipt": 0,
+  "symmetry C instead of TC: contexts covered by bundle contexts": 0,
+  "symmetry identity instead of TC: contexts whose list equals the receipt": 0,
+  "symmetry identity instead of TC: contexts covered by bundle contexts": 0,
+  "missing and occupied swapped: contexts whose list equals the receipt": 0,
+  "one covering context withheld: contexts still covered": 0,
+  "derived row with demand + 1 accepted": 0,
+  "derivations with one weight set to 0: accepted": "66 of 1543",
+  "derivation that uses the row itself": null
+ },
+ "problems": []
+}
