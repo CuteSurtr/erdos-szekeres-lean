@@ -1,0 +1,570 @@
+theorem ErdosSzekeres.NestedOrbits.no_three_pairs :
+  forall {o a b c : ErdosSzekeres.Point},
+  ErdosSzekeres.NestedOrbits.StrictlyNested o a b → ErdosSzekeres.NestedOrbits.StrictlyNested o b c → Ne c o →
+  (forall {T : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.ConvexPosition T → Membership.mem T a → Membership.mem T (ErdosSzekeres.NestedOrbits.rot o a) →
+  Membership.mem T b → Membership.mem T (ErdosSzekeres.NestedOrbits.rot o b) → Membership.mem T c → Membership.mem
+      T (ErdosSzekeres.NestedOrbits.rot o c) →
+  False) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.full_outer :
+  forall {o a b : ErdosSzekeres.Point},
+  ErdosSzekeres.NestedOrbits.StrictlyNested o a b → (forall {T : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.ConvexPosition T → HasSubset.Subset (ErdosSzekeres.NestedOrbits.orbit3 o a) T → (forall {y :
+      ErdosSzekeres.Point},
+  Membership.mem (ErdosSzekeres.NestedOrbits.orbit3 o b) y → Membership.mem T y → False)) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.full_inner :
+  forall {o a b : ErdosSzekeres.Point},
+  ErdosSzekeres.NestedOrbits.StrictlyNested o a b → (forall {T : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.ConvexPosition T → HasSubset.Subset (ErdosSzekeres.NestedOrbits.orbit3 o b) T → Ne b o →
+  Membership.mem T a → Membership.mem T (ErdosSzekeres.NestedOrbits.rot o a) → False) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.multiplicities :
+  forall {h : Nat} {o : ErdosSzekeres.Point} {p : Fin h → ErdosSzekeres.Point},
+  (forall (i j : Fin h), LT.lt i j → ErdosSzekeres.NestedOrbits.StrictlyNested o (p i) (p j)) → (forall {T :
+      Finset ErdosSzekeres.Point},
+  ErdosSzekeres.ConvexPosition T → Or
+    (forall (i : Fin h),
+    LE.le (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p i)))) (OfNat.ofNat 1))
+    (Or
+      (Exists
+        (fun (i : Fin h) =>
+        And (Eq (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p i)))) (OfNat.ofNat 2))
+          (forall (k : Fin h),
+          Ne k i → LE.le (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p k)))) (OfNat.ofNat 1))))
+      (Or
+        (Exists
+          (fun (i : Fin h) =>
+          And (Eq (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p i)))) (OfNat.ofNat 3))
+            (And
+              (forall (k : Fin h),
+              LT.lt i k → Eq (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p k))))
+                (OfNat.ofNat 0))
+              (forall (k : Fin h),
+              Ne k i → LE.le (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p k))))
+                (OfNat.ofNat 1)))))
+        (Exists
+          (fun (i : Fin h) =>
+          Exists
+            (fun (j : Fin h) =>
+            And (LT.lt i j)
+              (And (Eq (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p i)))) (OfNat.ofNat 2))
+                (And (Eq (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p j)))) (OfNat.ofNat 2))
+                  (forall (k : Fin h),
+                  Ne k i → Ne k j → LE.le (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p k))))
+                    (OfNat.ofNat 1)))))))))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.card_le_represented_add_two :
+  forall {h : Nat} {o : ErdosSzekeres.Point} {p : Fin h → ErdosSzekeres.Point},
+  (forall (i j : Fin h), LT.lt i j → ErdosSzekeres.NestedOrbits.StrictlyNested o (p i) (p j)) → (forall {T :
+      Finset ErdosSzekeres.Point},
+  HasSubset.Subset T (ErdosSzekeres.NestedOrbits.config o p) → ErdosSzekeres.ConvexPosition T → LE.le
+    (Finset.card T) (HAdd.hAdd (Finset.card (ErdosSzekeres.NestedOrbits.represented o p T)) (OfNat.ofNat 2))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.multiplicities_of_card_eq :
+  forall {h : Nat} {o : ErdosSzekeres.Point} {p : Fin h → ErdosSzekeres.Point},
+  (forall (i j : Fin h), LT.lt i j → ErdosSzekeres.NestedOrbits.StrictlyNested o (p i) (p j)) → (forall {T :
+      Finset ErdosSzekeres.Point},
+  HasSubset.Subset T (ErdosSzekeres.NestedOrbits.config o p) → ErdosSzekeres.ConvexPosition T → Eq (Finset.card T)
+      (HAdd.hAdd (Finset.card (ErdosSzekeres.NestedOrbits.represented o p T)) (OfNat.ofNat 2)) →
+  Or
+    (Exists
+      (fun (i : Fin h) =>
+      And (Eq (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p i)))) (OfNat.ofNat 3))
+        (And
+          (forall (k : Fin h),
+          LT.lt i k → Eq (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p k)))) (OfNat.ofNat 0))
+          (forall (k : Fin h),
+          Ne k i → LE.le (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p k)))) (OfNat.ofNat 1)))))
+    (Exists
+      (fun (i : Fin h) =>
+      Exists
+        (fun (j : Fin h) =>
+        And (LT.lt i j)
+          (And (Eq (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p i)))) (OfNat.ofNat 2))
+            (And (Eq (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p j)))) (OfNat.ofNat 2))
+              (forall (k : Fin h),
+              Ne k i → Ne k j → LE.le (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p k))))
+                (OfNat.ofNat 1)))))))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.card_le_add_two :
+  forall {h : Nat} {o : ErdosSzekeres.Point} {p : Fin h → ErdosSzekeres.Point},
+  (forall (i j : Fin h), LT.lt i j → ErdosSzekeres.NestedOrbits.StrictlyNested o (p i) (p j)) → (forall {T :
+      Finset ErdosSzekeres.Point},
+  HasSubset.Subset T (ErdosSzekeres.NestedOrbits.config o p) → ErdosSzekeres.ConvexPosition T → LE.le
+    (Finset.card T) (HAdd.hAdd h (OfNat.ofNat 2))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.no_convex_hexagon :
+  forall {o a b c : ErdosSzekeres.Point},
+  ErdosSzekeres.NestedOrbits.StrictlyNested o a b → ErdosSzekeres.NestedOrbits.StrictlyNested o b c → Not
+    (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 6)
+      (Union.union (Union.union (ErdosSzekeres.NestedOrbits.orbit3 o a) (ErdosSzekeres.NestedOrbits.orbit3 o b))
+        (ErdosSzekeres.NestedOrbits.orbit3 o c))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.no_convex_hexagon_of_order_three :
+  forall {o a b c : ErdosSzekeres.Point} {θ : Real},
+  (forall (x : ErdosSzekeres.Point),
+    Eq
+      (ErdosSzekeres.NestedOrbits.rotAbout o θ
+        (ErdosSzekeres.NestedOrbits.rotAbout o θ (ErdosSzekeres.NestedOrbits.rotAbout o θ x))) x) →
+  Exists (fun (x : ErdosSzekeres.Point) => Ne (ErdosSzekeres.NestedOrbits.rotAbout o θ x) x) → HasSubset.Subset
+      (DFunLike.coe (convexHull Real)
+        (Finset.toSet
+          (Insert.insert b
+            (Insert.insert (ErdosSzekeres.NestedOrbits.rotAbout o θ b)
+              (Singleton.singleton
+                (ErdosSzekeres.NestedOrbits.rotAbout o θ (ErdosSzekeres.NestedOrbits.rotAbout o θ b)))))))
+      (interior
+        (DFunLike.coe (convexHull Real)
+          (Finset.toSet
+            (Insert.insert a
+              (Insert.insert (ErdosSzekeres.NestedOrbits.rotAbout o θ a)
+                (Singleton.singleton
+                  (ErdosSzekeres.NestedOrbits.rotAbout o θ (ErdosSzekeres.NestedOrbits.rotAbout o θ a)))))))) →
+  HasSubset.Subset
+      (DFunLike.coe (convexHull Real)
+        (Finset.toSet
+          (Insert.insert c
+            (Insert.insert (ErdosSzekeres.NestedOrbits.rotAbout o θ c)
+              (Singleton.singleton
+                (ErdosSzekeres.NestedOrbits.rotAbout o θ (ErdosSzekeres.NestedOrbits.rotAbout o θ c)))))))
+      (interior
+        (DFunLike.coe (convexHull Real)
+          (Finset.toSet
+            (Insert.insert b
+              (Insert.insert (ErdosSzekeres.NestedOrbits.rotAbout o θ b)
+                (Singleton.singleton
+                  (ErdosSzekeres.NestedOrbits.rotAbout o θ (ErdosSzekeres.NestedOrbits.rotAbout o θ b)))))))) →
+  Not
+    (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 6)
+      (Union.union
+        (Union.union
+          (Insert.insert a
+            (Insert.insert (ErdosSzekeres.NestedOrbits.rotAbout o θ a)
+              (Singleton.singleton
+                (ErdosSzekeres.NestedOrbits.rotAbout o θ (ErdosSzekeres.NestedOrbits.rotAbout o θ a)))))
+          (Insert.insert b
+            (Insert.insert (ErdosSzekeres.NestedOrbits.rotAbout o θ b)
+              (Singleton.singleton
+                (ErdosSzekeres.NestedOrbits.rotAbout o θ (ErdosSzekeres.NestedOrbits.rotAbout o θ b))))))
+        (Insert.insert c
+          (Insert.insert (ErdosSzekeres.NestedOrbits.rotAbout o θ c)
+            (Singleton.singleton
+              (ErdosSzekeres.NestedOrbits.rotAbout o θ (ErdosSzekeres.NestedOrbits.rotAbout o θ c))))))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.card_le_add_two_of_order_three :
+  forall {h : Nat} {o : ErdosSzekeres.Point} {θ : Real} {p : Fin h → ErdosSzekeres.Point},
+  (forall (x : ErdosSzekeres.Point),
+    Eq
+      (ErdosSzekeres.NestedOrbits.rotAbout o θ
+        (ErdosSzekeres.NestedOrbits.rotAbout o θ (ErdosSzekeres.NestedOrbits.rotAbout o θ x))) x) →
+  Exists (fun (x : ErdosSzekeres.Point) => Ne (ErdosSzekeres.NestedOrbits.rotAbout o θ x) x) → (forall (i j : Fin h),
+    LT.lt i j → HasSubset.Subset
+      (DFunLike.coe (convexHull Real)
+        (Finset.toSet
+          (Insert.insert (p j)
+            (Insert.insert (ErdosSzekeres.NestedOrbits.rotAbout o θ (p j))
+              (Singleton.singleton
+                (ErdosSzekeres.NestedOrbits.rotAbout o θ (ErdosSzekeres.NestedOrbits.rotAbout o θ (p j))))))))
+      (interior
+        (DFunLike.coe (convexHull Real)
+          (Finset.toSet
+            (Insert.insert (p i)
+              (Insert.insert (ErdosSzekeres.NestedOrbits.rotAbout o θ (p i))
+                (Singleton.singleton
+                  (ErdosSzekeres.NestedOrbits.rotAbout o θ (ErdosSzekeres.NestedOrbits.rotAbout o θ (p i)))))))))) →
+  (forall {T : Finset ErdosSzekeres.Point},
+  HasSubset.Subset T
+      (Finset.biUnion Finset.univ
+        (fun (i : Fin h) =>
+        Insert.insert (p i)
+          (Insert.insert (ErdosSzekeres.NestedOrbits.rotAbout o θ (p i))
+            (Singleton.singleton
+              (ErdosSzekeres.NestedOrbits.rotAbout o θ (ErdosSzekeres.NestedOrbits.rotAbout o θ (p i))))))) →
+  ErdosSzekeres.ConvexPosition T → LE.le (Finset.card T) (HAdd.hAdd h (OfNat.ofNat 2))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.nested_of_consecutive :
+  forall {h : Nat} {o : ErdosSzekeres.Point} {p : Fin h → ErdosSzekeres.Point},
+  (forall (i : Nat) (hi : LT.lt (HAdd.hAdd i (OfNat.ofNat 1)) h),
+    ErdosSzekeres.NestedOrbits.StrictlyNested o (p (Fin.mk i _)) (p (Fin.mk (HAdd.hAdd i (OfNat.ofNat 1)) _))) →
+  (forall (i j : Fin h),
+  LT.lt i j → ErdosSzekeres.NestedOrbits.StrictlyNested o (p i) (p j)) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.no_convex_ngon :
+  forall {h : Nat} {o : ErdosSzekeres.Point} {p : Fin h → ErdosSzekeres.Point},
+  (forall (i j : Fin h), LT.lt i j → ErdosSzekeres.NestedOrbits.StrictlyNested o (p i) (p j)) → Not
+    (ErdosSzekeres.HasConvexNGon (HAdd.hAdd h (OfNat.ofNat 3)) (ErdosSzekeres.NestedOrbits.config o p)) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.no_convex_heptagon_four :
+  forall {o : ErdosSzekeres.Point} {p : Fin (OfNat.ofNat 4) → ErdosSzekeres.Point},
+  (forall (i j : Fin (OfNat.ofNat 4)), LT.lt i j → ErdosSzekeres.NestedOrbits.StrictlyNested o (p i) (p j)) → Not
+    (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) (ErdosSzekeres.NestedOrbits.config o p)) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.heptagon_meets_five :
+  forall {h : Nat} {o : ErdosSzekeres.Point} {p : Fin h → ErdosSzekeres.Point},
+  (forall (i j : Fin h), LT.lt i j → ErdosSzekeres.NestedOrbits.StrictlyNested o (p i) (p j)) → (forall {T :
+      Finset ErdosSzekeres.Point},
+  HasSubset.Subset T (ErdosSzekeres.NestedOrbits.config o p) → ErdosSzekeres.ConvexPosition T → Eq (Finset.card T)
+      (OfNat.ofNat 7) →
+  LE.le (OfNat.ofNat 5) (Finset.card (ErdosSzekeres.NestedOrbits.represented o p T))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.heptagon_on_five :
+  forall {h : Nat} {o : ErdosSzekeres.Point} {p : Fin h → ErdosSzekeres.Point},
+  (forall (i j : Fin h), LT.lt i j → ErdosSzekeres.NestedOrbits.StrictlyNested o (p i) (p j)) → (forall {T :
+      Finset ErdosSzekeres.Point},
+  HasSubset.Subset T (ErdosSzekeres.NestedOrbits.config o p) → ErdosSzekeres.ConvexPosition T → Eq (Finset.card T)
+      (OfNat.ofNat 7) →
+  Eq (Finset.card (ErdosSzekeres.NestedOrbits.represented o p T)) (OfNat.ofNat 5) → Or
+    (Exists
+      (fun (i : Fin h) =>
+      And (Eq (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p i)))) (OfNat.ofNat 3))
+        (And
+          (forall (k : Fin h),
+          LT.lt i k → Eq (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p k)))) (OfNat.ofNat 0))
+          (forall (k : Fin h),
+          Ne k i → LE.le (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p k)))) (OfNat.ofNat 1)))))
+    (Exists
+      (fun (i : Fin h) =>
+      Exists
+        (fun (j : Fin h) =>
+        And (LT.lt i j)
+          (And (Eq (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p i)))) (OfNat.ofNat 2))
+            (And (Eq (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p j)))) (OfNat.ofNat 2))
+              (forall (k : Fin h),
+              Ne k i → Ne k j → LE.le (Finset.card (Inter.inter T (ErdosSzekeres.NestedOrbits.orbit3 o (p k))))
+                (OfNat.ofNat 1)))))))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.card_le_add_two_weak :
+  forall {h : Nat} {o : ErdosSzekeres.Point} {p : Fin h → ErdosSzekeres.Point},
+  (forall (i : Fin h), Ne (p i) o) → (forall (i j : Fin h),
+    LT.lt i j → HasSubset.Subset (ErdosSzekeres.NestedOrbits.tri o (p j))
+      (ErdosSzekeres.NestedOrbits.tri o (p i))) →
+  (forall {T : Finset ErdosSzekeres.Point},
+  HasSubset.Subset T (ErdosSzekeres.NestedOrbits.config o p) → ErdosSzekeres.ConvexPosition T → LE.le
+    (Finset.card T) (HAdd.hAdd h (OfNat.ofNat 2))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.no_convex_hexagon_weak :
+  forall {o a b c : ErdosSzekeres.Point},
+  Ne c o → HasSubset.Subset (ErdosSzekeres.NestedOrbits.tri o b) (ErdosSzekeres.NestedOrbits.tri o a) →
+  HasSubset.Subset (ErdosSzekeres.NestedOrbits.tri o c) (ErdosSzekeres.NestedOrbits.tri o b) → Not
+    (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 6)
+      (Union.union (Union.union (ErdosSzekeres.NestedOrbits.orbit3 o a) (ErdosSzekeres.NestedOrbits.orbit3 o b))
+        (ErdosSzekeres.NestedOrbits.orbit3 o c))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.strictlyNested_iff_mem_interior :
+  forall {o p q : ErdosSzekeres.Point},
+  Iff (ErdosSzekeres.NestedOrbits.StrictlyNested o p q)
+    (Membership.mem (interior (ErdosSzekeres.NestedOrbits.tri o p)) q) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.strictlyNested_iff_orient :
+  forall {o p q : ErdosSzekeres.Point},
+  Iff (ErdosSzekeres.NestedOrbits.StrictlyNested o p q)
+    (And (LT.lt (OfNat.ofNat 0) (ErdosSzekeres.orient p (ErdosSzekeres.NestedOrbits.rot o p) q))
+      (And
+        (LT.lt (OfNat.ofNat 0)
+          (ErdosSzekeres.orient (ErdosSzekeres.NestedOrbits.rot o p)
+            (ErdosSzekeres.NestedOrbits.rot o (ErdosSzekeres.NestedOrbits.rot o p)) q))
+        (LT.lt (OfNat.ofNat 0)
+          (ErdosSzekeres.orient (ErdosSzekeres.NestedOrbits.rot o (ErdosSzekeres.NestedOrbits.rot o p)) p q)))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.orbit3_centre (o : ErdosSzekeres.Point) :
+  Eq (ErdosSzekeres.NestedOrbits.orbit3 o o) (Singleton.singleton o) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.card_orbit3_eq_three_iff (o p : ErdosSzekeres.Point) :
+  Iff (Eq (Finset.card (ErdosSzekeres.NestedOrbits.orbit3 o p)) (OfNat.ofNat 3)) (Ne p o) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.not_nested_centre (o q : ErdosSzekeres.Point) :
+  Not (ErdosSzekeres.NestedOrbits.StrictlyNested o o q) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.centre_nested :
+  forall {o p : ErdosSzekeres.Point}, Ne p o → ErdosSzekeres.NestedOrbits.StrictlyNested o p o :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.not_nested_self (o p : ErdosSzekeres.Point) :
+  Not (ErdosSzekeres.NestedOrbits.StrictlyNested o p p) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.StrictlyNested.asymm :
+  forall {o p q : ErdosSzekeres.Point},
+  ErdosSzekeres.NestedOrbits.StrictlyNested o p q → Not (ErdosSzekeres.NestedOrbits.StrictlyNested o q p) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.StrictlyNested.disjoint :
+  forall {o a b : ErdosSzekeres.Point},
+  ErdosSzekeres.NestedOrbits.StrictlyNested o a b → Disjoint (ErdosSzekeres.NestedOrbits.orbit3 o a)
+    (ErdosSzekeres.NestedOrbits.orbit3 o b) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.config_card :
+  forall {h : Nat} {o : ErdosSzekeres.Point} {p : Fin h → ErdosSzekeres.Point},
+  (forall (i j : Fin h), LT.lt i j → ErdosSzekeres.NestedOrbits.StrictlyNested o (p i) (p j)) → (forall (i : Fin h),
+    Ne (p i) o) →
+  Eq (Finset.card (ErdosSzekeres.NestedOrbits.config o p)) (HMul.hMul (OfNat.ofNat 3) h) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.inner_orbit :
+  Eq (ErdosSzekeres.NestedOrbits.orbit3 (OfNat.ofNat 0) ErdosSzekeres.NestedOrbits.inner)
+    (Insert.insert
+      (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 20))
+        (Matrix.vecCons (HDiv.hDiv (Real.sqrt (OfNat.ofNat 3)) (OfNat.ofNat 20)) Matrix.vecEmpty))
+      (Insert.insert
+        (Matrix.vecCons (Neg.neg (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 10)))
+          (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))
+        (Singleton.singleton
+          (Matrix.vecCons (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 20))
+            (Matrix.vecCons (Neg.neg (HDiv.hDiv (Real.sqrt (OfNat.ofNat 3)) (OfNat.ofNat 20))) Matrix.vecEmpty))))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.family_nested :
+  forall {q : Real → ErdosSzekeres.Point},
+  ErdosSzekeres.NestedOrbits.AdmissibleCurve q → (forall {k : Nat} {t : Fin k → Real},
+  StrictMono t → (forall (i : Fin k),
+    And (LT.lt (OfNat.ofNat 0) (t i)) (LT.lt (t i) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 100)))) →
+  (forall (i j : Fin (HAdd.hAdd k (OfNat.ofNat 1))),
+  LT.lt i j → ErdosSzekeres.NestedOrbits.StrictlyNested (OfNat.ofNat 0) (ErdosSzekeres.NestedOrbits.family q t i)
+    (ErdosSzekeres.NestedOrbits.family q t j))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.family_greatest :
+  forall {q : Real → ErdosSzekeres.Point},
+  ErdosSzekeres.NestedOrbits.AdmissibleCurve q → (forall {k : Nat} {t : Fin k → Real},
+  StrictMono t → (forall (i : Fin k),
+    And (LT.lt (OfNat.ofNat 0) (t i)) (LT.lt (t i) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 100)))) →
+  IsGreatest
+    (setOf
+      (fun (n : Nat) =>
+      ErdosSzekeres.HasConvexNGon n
+        (ErdosSzekeres.NestedOrbits.config (OfNat.ofNat 0) (ErdosSzekeres.NestedOrbits.family q t))))
+    (HAdd.hAdd k (OfNat.ofNat 3))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.sharp_of_admissible :
+  forall {q : Real → ErdosSzekeres.Point},
+  ErdosSzekeres.NestedOrbits.AdmissibleCurve q → (forall (k : Nat),
+  Exists
+    (fun (t : Fin k → Real) =>
+    And (StrictMono t)
+      (And
+        (forall (i : Fin k),
+        And (LT.lt (OfNat.ofNat 0) (t i)) (LT.lt (t i) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 100))))
+        (And
+          (forall (i j : Fin (HAdd.hAdd k (OfNat.ofNat 1))),
+          LT.lt i j → ErdosSzekeres.NestedOrbits.StrictlyNested (OfNat.ofNat 0)
+            (ErdosSzekeres.NestedOrbits.family q t i) (ErdosSzekeres.NestedOrbits.family q t j))
+          (And
+            (forall (i : Fin (HAdd.hAdd k (OfNat.ofNat 1))),
+            Eq
+              (Finset.card
+                (ErdosSzekeres.NestedOrbits.orbit3 (OfNat.ofNat 0) (ErdosSzekeres.NestedOrbits.family q t i)))
+              (OfNat.ofNat 3))
+            (And
+              (Eq
+                (Finset.card
+                  (ErdosSzekeres.NestedOrbits.config (OfNat.ofNat 0) (ErdosSzekeres.NestedOrbits.family q t)))
+                (HMul.hMul (OfNat.ofNat 3) (HAdd.hAdd k (OfNat.ofNat 1))))
+              (And
+                (ErdosSzekeres.GeneralPosition
+                  (ErdosSzekeres.NestedOrbits.config (OfNat.ofNat 0) (ErdosSzekeres.NestedOrbits.family q t)))
+                (IsGreatest
+                  (setOf
+                    (fun (n : Nat) =>
+                    ErdosSzekeres.HasConvexNGon n
+                      (ErdosSzekeres.NestedOrbits.config (OfNat.ofNat 0) (ErdosSzekeres.NestedOrbits.family q t))))
+                  (HAdd.hAdd k (OfNat.ofNat 3)))))))))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.curve_admissible :
+  ErdosSzekeres.NestedOrbits.AdmissibleCurve ErdosSzekeres.NestedOrbits.curve :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.spiral_admissible :
+  ErdosSzekeres.NestedOrbits.AdmissibleCurve ErdosSzekeres.NestedOrbits.spiral :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.spiral_all :
+  forall {k : Nat} {t : Fin k → Real},
+  StrictMono t → (forall (i : Fin k),
+    And (LT.lt (OfNat.ofNat 0) (t i)) (LT.lt (t i) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 100)))) →
+  And
+    (forall (i j : Fin (HAdd.hAdd k (OfNat.ofNat 1))),
+    LT.lt i j → ErdosSzekeres.NestedOrbits.StrictlyNested (OfNat.ofNat 0)
+      (ErdosSzekeres.NestedOrbits.family ErdosSzekeres.NestedOrbits.spiral t i)
+      (ErdosSzekeres.NestedOrbits.family ErdosSzekeres.NestedOrbits.spiral t j))
+    (IsGreatest
+      (setOf
+        (fun (n : Nat) =>
+        ErdosSzekeres.HasConvexNGon n
+          (ErdosSzekeres.NestedOrbits.config (OfNat.ofNat 0)
+            (ErdosSzekeres.NestedOrbits.family ErdosSzekeres.NestedOrbits.spiral t)))) (HAdd.hAdd k (OfNat.ofNat 3))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.sharp_spiral (k : Nat) :
+  Exists
+    (fun (t : Fin k → Real) =>
+    And (StrictMono t)
+      (And
+        (forall (i : Fin k),
+        And (LT.lt (OfNat.ofNat 0) (t i)) (LT.lt (t i) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 100))))
+        (And
+          (forall (i j : Fin (HAdd.hAdd k (OfNat.ofNat 1))),
+          LT.lt i j → ErdosSzekeres.NestedOrbits.StrictlyNested (OfNat.ofNat 0)
+            (ErdosSzekeres.NestedOrbits.family ErdosSzekeres.NestedOrbits.spiral t i)
+            (ErdosSzekeres.NestedOrbits.family ErdosSzekeres.NestedOrbits.spiral t j))
+          (And
+            (forall (i : Fin (HAdd.hAdd k (OfNat.ofNat 1))),
+            Eq
+              (Finset.card
+                (ErdosSzekeres.NestedOrbits.orbit3 (OfNat.ofNat 0)
+                  (ErdosSzekeres.NestedOrbits.family ErdosSzekeres.NestedOrbits.spiral t i))) (OfNat.ofNat 3))
+            (And
+              (Eq
+                (Finset.card
+                  (ErdosSzekeres.NestedOrbits.config (OfNat.ofNat 0)
+                    (ErdosSzekeres.NestedOrbits.family ErdosSzekeres.NestedOrbits.spiral t)))
+                (HMul.hMul (OfNat.ofNat 3) (HAdd.hAdd k (OfNat.ofNat 1))))
+              (And
+                (ErdosSzekeres.GeneralPosition
+                  (ErdosSzekeres.NestedOrbits.config (OfNat.ofNat 0)
+                    (ErdosSzekeres.NestedOrbits.family ErdosSzekeres.NestedOrbits.spiral t)))
+                (IsGreatest
+                  (setOf
+                    (fun (n : Nat) =>
+                    ErdosSzekeres.HasConvexNGon n
+                      (ErdosSzekeres.NestedOrbits.config (OfNat.ofNat 0)
+                        (ErdosSzekeres.NestedOrbits.family ErdosSzekeres.NestedOrbits.spiral t))))
+                  (HAdd.hAdd k (OfNat.ofNat 3))))))))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.convexPosition_eventually.{u_1 u_2} :
+  forall {X : Type u_1} {ι : Type u_2} [inst._@.NestedOrbitsWeak.3516477591._hygCtx._hyg.4 : TopologicalSpace X]
+    {x₀ : X} {T : Finset ι} {φ : X → ι → ErdosSzekeres.Point},
+  Set.InjOn (φ x₀) (Finset.toSet T) → ErdosSzekeres.ConvexPosition (Finset.image (φ x₀) T) → (forall (i : ι),
+    Membership.mem T i → ContinuousAt (fun (x : X) => φ x i) x₀) →
+  Filter.Eventually
+    (fun (x : X) => And (Set.InjOn (φ x) (Finset.toSet T)) (ErdosSzekeres.ConvexPosition (Finset.image (φ x) T)))
+    (nhds x₀) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.exists_generic_near :
+  forall {h : Nat} {o : ErdosSzekeres.Point} {p : Fin h → ErdosSzekeres.Point},
+  (forall (i j : Fin h), LT.lt i j → ErdosSzekeres.NestedOrbits.StrictlyNested o (p i) (p j)) → (forall (i : Fin h),
+    Ne (p i) o) →
+  (forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (q : Fin h → ErdosSzekeres.Point) =>
+    And (forall (i : Fin h), LT.lt (Dist.dist (q i) (p i)) ε)
+      (And (forall (i j : Fin h), LT.lt i j → ErdosSzekeres.NestedOrbits.StrictlyNested o (q i) (q j))
+        (And (forall (i : Fin h), Ne (q i) o)
+          (And (ErdosSzekeres.GeneralPosition (ErdosSzekeres.NestedOrbits.config o q))
+            (forall (A : Finset (Prod (Fin h) (Fin (OfNat.ofNat 3)))),
+            ErdosSzekeres.ConvexPosition (Finset.image (ErdosSzekeres.NestedOrbits.pt o p) A) → And
+              (Set.InjOn (ErdosSzekeres.NestedOrbits.pt o q) (Finset.toSet A))
+              (ErdosSzekeres.ConvexPosition (Finset.image (ErdosSzekeres.NestedOrbits.pt o q) A)))))))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.spiral_generic_near :
+  forall {k : Nat} {t : Fin k → Real},
+  StrictMono t → (forall (i : Fin k),
+    And (LT.lt (OfNat.ofNat 0) (t i)) (LT.lt (t i) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 100)))) →
+  (forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (q : Fin (HAdd.hAdd k (OfNat.ofNat 1)) → ErdosSzekeres.Point) =>
+    And
+      (forall (i : Fin (HAdd.hAdd k (OfNat.ofNat 1))),
+      LT.lt (Dist.dist (q i) (ErdosSzekeres.NestedOrbits.family ErdosSzekeres.NestedOrbits.spiral t i)) ε)
+      (And
+        (forall (i j : Fin (HAdd.hAdd k (OfNat.ofNat 1))),
+        LT.lt i j → ErdosSzekeres.NestedOrbits.StrictlyNested (OfNat.ofNat 0) (q i) (q j))
+        (And
+          (Eq (Finset.card (ErdosSzekeres.NestedOrbits.config (OfNat.ofNat 0) q))
+            (HMul.hMul (OfNat.ofNat 3) (HAdd.hAdd k (OfNat.ofNat 1))))
+          (And (ErdosSzekeres.GeneralPosition (ErdosSzekeres.NestedOrbits.config (OfNat.ofNat 0) q))
+            (IsGreatest
+              (setOf
+                (fun (n : Nat) => ErdosSzekeres.HasConvexNGon n (ErdosSzekeres.NestedOrbits.config (OfNat.ofNat 0) q)))
+              (HAdd.hAdd k (OfNat.ofNat 3)))))))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.control_not_nested (c : ErdosSzekeres.Point) :
+  ErdosSzekeres.HasConvexNGon (OfNat.ofNat 6)
+    (Union.union
+      (Union.union
+        (ErdosSzekeres.NestedOrbits.orbit3 (OfNat.ofNat 0)
+          (Matrix.vecCons (OfNat.ofNat 1) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty)))
+        (ErdosSzekeres.NestedOrbits.orbit3 (OfNat.ofNat 0)
+          (Matrix.vecCons (Neg.neg (OfNat.ofNat 1)) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))))
+      (ErdosSzekeres.NestedOrbits.orbit3 (OfNat.ofNat 0) c)) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.control_false_without_nesting :
+  Not
+    (forall (a b c : ErdosSzekeres.Point),
+    Not
+      (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 6)
+        (Union.union
+          (Union.union (ErdosSzekeres.NestedOrbits.orbit3 (OfNat.ofNat 0) a)
+            (ErdosSzekeres.NestedOrbits.orbit3 (OfNat.ofNat 0) b))
+          (ErdosSzekeres.NestedOrbits.orbit3 (OfNat.ofNat 0) c)))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.control_pentagon :
+  Exists
+    (fun (a : ErdosSzekeres.Point) =>
+    Exists
+      (fun (b : ErdosSzekeres.Point) =>
+      Exists
+        (fun (c : ErdosSzekeres.Point) =>
+        And (ErdosSzekeres.NestedOrbits.StrictlyNested (OfNat.ofNat 0) a b)
+          (And (ErdosSzekeres.NestedOrbits.StrictlyNested (OfNat.ofNat 0) b c)
+            (And (Ne c (OfNat.ofNat 0))
+              (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 5)
+                (Union.union
+                  (Union.union (ErdosSzekeres.NestedOrbits.orbit3 (OfNat.ofNat 0) a)
+                    (ErdosSzekeres.NestedOrbits.orbit3 (OfNat.ofNat 0) b))
+                  (ErdosSzekeres.NestedOrbits.orbit3 (OfNat.ofNat 0) c)))))))) :=
+  _
+
+theorem ErdosSzekeres.NestedOrbits.sharp (h : Nat) (hh : LE.le (OfNat.ofNat 1) h) :
+  Exists
+    (fun (p : Fin h → ErdosSzekeres.Point) =>
+    And (forall (i j : Fin h), LT.lt i j → ErdosSzekeres.NestedOrbits.StrictlyNested (OfNat.ofNat 0) (p i) (p j))
+      (And
+        (forall (i : Fin h), Eq (Finset.card (ErdosSzekeres.NestedOrbits.orbit3 (OfNat.ofNat 0) (p i))) (OfNat.ofNat 3))
+        (And (Eq (Finset.card (ErdosSzekeres.NestedOrbits.config (OfNat.ofNat 0) p)) (HMul.hMul (OfNat.ofNat 3) h))
+          (And (ErdosSzekeres.GeneralPosition (ErdosSzekeres.NestedOrbits.config (OfNat.ofNat 0) p))
+            (IsGreatest
+              (setOf
+                (fun (n : Nat) => ErdosSzekeres.HasConvexNGon n (ErdosSzekeres.NestedOrbits.config (OfNat.ofNat 0) p)))
+              (HAdd.hAdd h (OfNat.ofNat 2))))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 25400 declarations with no errors

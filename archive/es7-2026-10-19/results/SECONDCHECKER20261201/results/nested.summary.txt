@@ -1,0 +1,83 @@
+{
+ "header": {
+  "exporter": {
+   "name": "lean4export",
+   "version": "3.1.0"
+  },
+  "format": {
+   "version": "3.1.0"
+  },
+  "lean": {
+   "githash": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+   "version": "4.24.0"
+  }
+ },
+ "sha256": "741d760734388a5c694f83b635be4f51b840c657dba6b52a8fa2f2234198bea4",
+ "bytes": 144535674,
+ "lines": 2711753,
+ "names": 154502,
+ "levels": 977,
+ "expressions": 2532244,
+ "natural-number literals": 229,
+ "string literals": 73,
+ "declarations": 25400,
+ "by kind": {
+  "inductive": 644,
+  "constructor": 725,
+  "recursor": 646,
+  "def": 5695,
+  "thm": 17662,
+  "opaque": 21,
+  "axiom": 3,
+  "quot": 4
+ },
+ "axioms in the file": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ]
+}
+constants used but not declared in the file: []
+ErdosSzekeres.NestedOrbits.no_three_pairs	thm	24260	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.full_outer	thm	16537	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.full_inner	thm	16856	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.multiplicities	thm	24339	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.card_le_represented_add_two	thm	24448	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.multiplicities_of_card_eq	thm	24442	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.card_le_add_two	thm	24450	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.no_convex_hexagon	thm	24457	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.no_convex_hexagon_of_order_three	thm	24471	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.card_le_add_two_of_order_three	thm	24464	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.nested_of_consecutive	thm	16188	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.no_convex_ngon	thm	24453	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.no_convex_heptagon_four	thm	24454	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.heptagon_meets_five	thm	24450	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.heptagon_on_five	thm	24444	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.card_le_add_two_weak	thm	24481	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.no_convex_hexagon_weak	thm	24485	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.strictlyNested_iff_mem_interior	thm	16744	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.strictlyNested_iff_orient	thm	16743	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.orbit3_centre	thm	16348	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.card_orbit3_eq_three_iff	thm	16427	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.not_nested_centre	thm	16483	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.centre_nested	thm	16747	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.not_nested_self	thm	16516	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.StrictlyNested.asymm	thm	16518	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.StrictlyNested.disjoint	thm	16521	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.config_card	thm	16614	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.inner_orbit	thm	16363	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.family_nested	thm	16238	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.family_greatest	thm	24552	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.sharp_of_admissible	thm	24986	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.curve_admissible	thm	16773	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.spiral_admissible	thm	16861	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.spiral_all	thm	24650	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.sharp_spiral	thm	25083	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.convexPosition_eventually	thm	22716	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.exists_generic_near	thm	24693	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.spiral_generic_near	thm	25122	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.control_not_nested	thm	16614	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.control_false_without_nesting	thm	16615	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.control_pentagon	thm	25006	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.NestedOrbits.sharp	thm	25002	[Classical.choice, Quot.sound, propext]
+declarations reachable from the targets: 25400 of 25400

@@ -1,0 +1,1188 @@
+theorem PolySupp.Palette.T_le.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Core.1926666460._hygCtx._hyg.3 : Field F] {P : PolySupp.Palette F}
+    [inst._@.PolySupp.Core.1926666460._hygCtx._hyg.8 : DecidableEq F],
+  PolySupp.Palette.CondB P → (forall {X : Finset F},
+  (forall (a : Units F), Membership.mem (PolySupp.Palette.A P) a → HasSubset.Subset (PolySupp.Palette.dom P a) X) →
+  LE.le (PolySupp.Palette.T P)
+    (HAdd.hAdd (PolySupp.Palette.m P)
+      (HMul.hMul (OfNat.ofNat 2)
+        (HMul.hMul (PolySupp.Palette.d P)
+          (Finset.sum (PolySupp.Palette.A P)
+            (fun (a : Units F) => Finset.card (SDiff.sdiff X (PolySupp.Palette.dom P a)))))))) :=
+  _
+
+theorem PolySupp.Palette.T_eq_of_common.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Core.1315156659._hygCtx._hyg.3 : Field F] {P : PolySupp.Palette F}
+    [inst._@.PolySupp.Core.1315156659._hygCtx._hyg.8 : DecidableEq F],
+  PolySupp.Palette.CondB P → (forall {X : Finset F},
+  (forall (a : Units F), Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.dom P a) X) → Eq
+    (PolySupp.Palette.T P) (PolySupp.Palette.m P)) :=
+  _
+
+theorem PolySupp.Palette.card_E.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Core.1110402900._hygCtx._hyg.3 : Field F] {P : PolySupp.Palette F}
+    [inst._@.PolySupp.Core.1110402900._hygCtx._hyg.8 : DecidableEq F],
+  PolySupp.Palette.CondB P → Eq (Finset.card (PolySupp.Palette.E P)) (PolySupp.Palette.m P) :=
+  _
+
+theorem PolySupp.Palette.tau_tau.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Core.2041195399._hygCtx._hyg.3 : Field F] {P : PolySupp.Palette F}
+    (a : Units F) (u : Prod F F),
+  Eq (PolySupp.Palette.tau P a (PolySupp.Palette.tau P a u)) u :=
+  _
+
+theorem PolySupp.Palette.condB_iff.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Graph.2538929779._hygCtx._hyg.3 : Field F] {P : PolySupp.Palette F},
+  Iff (PolySupp.Palette.CondB P) (And (PolySupp.Palette.Simple P) (PolySupp.Palette.RainbowRectangles P)) :=
+  _
+
+theorem PolySupp.Palette.ncard_edgeSet.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Graph.4081610778._hygCtx._hyg.3 : Field F] {P : PolySupp.Palette F},
+  PolySupp.Palette.CondB P → Eq (Set.ncard (SimpleGraph.edgeSet (PolySupp.Palette.graph P))) (PolySupp.Palette.m P) :=
+  _
+
+theorem PolySupp.quartic_bound.{u_1 u_2} :
+  forall {I : Type u_1} {J : Type u_2} [inst._@.PolySupp.Fourier.54435075._hygCtx._hyg.4 : Fintype I]
+    [inst._@.PolySupp.Fourier.54435075._hygCtx._hyg.7 : Fintype J] (M : I → J → Complex) (u : I → Complex)
+    (v : J → Complex) {L : Real},
+  LE.le (OfNat.ofNat 0) L → LE.le
+      (Finset.sum Finset.univ
+        (fun (j : J) =>
+        Finset.sum Finset.univ
+          (fun (k : J) =>
+          HPow.hPow
+            (Norm.norm
+              (Finset.sum Finset.univ (fun (i : I) => HMul.hMul (M i j) (DFunLike.coe (starRingEnd Complex) (M i k)))))
+            (OfNat.ofNat 2)))) (HPow.hPow L (OfNat.ofNat 4)) →
+  LE.le
+    (Norm.norm
+      (Finset.sum Finset.univ
+        (fun (i : I) =>
+        Finset.sum Finset.univ
+          (fun (j : J) => HMul.hMul (HMul.hMul (DFunLike.coe (starRingEnd Complex) (u i)) (M i j)) (v j)))))
+    (HDiv.hDiv
+      (HMul.hMul L
+        (HAdd.hAdd (Finset.sum Finset.univ (fun (i : I) => HPow.hPow (Norm.norm (u i)) (OfNat.ofNat 2)))
+          (Finset.sum Finset.univ (fun (j : J) => HPow.hPow (Norm.norm (v j)) (OfNat.ofNat 2))))) (OfNat.ofNat 2)) :=
+  _
+
+theorem PolySupp.ft_transition.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Fourier.2639540541._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Fourier.2639540541._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Fourier.2639540541._hygCtx._hyg.9 : DecidableEq F] {ψ : AddChar F Complex},
+  AddChar.IsPrimitive ψ → (forall (E : Finset (Prod F F)) (a : Units F) (c : F),
+  Eq
+    (Finset.sum Finset.univ
+      (fun (x : F) =>
+      Finset.sum Finset.univ
+        (fun (y : F) =>
+        HMul.hMul
+          (HMul.hMul
+            (DFunLike.coe (starRingEnd Complex)
+              (PolySupp.ft ψ E (HMul.hMul (Units.val a) y) (HMul.hMul (Units.val (Inv.inv a)) x)))
+            (PolySupp.ft ψ E x y))
+          (DFunLike.coe ψ (HMul.hMul c (HSub.hSub (HMul.hMul (Units.val (Inv.inv a)) x) y))))))
+    (HMul.hMul (HPow.hPow (Nat.cast (Fintype.card F)) (OfNat.ofNat 2))
+      (Nat.cast
+        (Finset.card
+          (Finset.filter
+            (fun (u : Prod F F) =>
+            Membership.mem E
+              (Prod.mk (HMul.hMul (Units.val (Inv.inv a)) (HSub.hSub (Prod.snd u) c))
+                (HAdd.hAdd (HMul.hMul (Units.val a) (Prod.fst u)) c))) E))))) :=
+  _
+
+theorem PolySupp.ft_plancherel.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Fourier.3842105338._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Fourier.3842105338._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Fourier.3842105338._hygCtx._hyg.9 : DecidableEq F] {ψ : AddChar F Complex},
+  AddChar.IsPrimitive ψ → (forall (E : Finset (Prod F F)),
+  Eq
+    (Finset.sum Finset.univ
+      (fun (x : F) =>
+      Finset.sum Finset.univ (fun (y : F) => HPow.hPow (Norm.norm (PolySupp.ft ψ E x y)) (OfNat.ofNat 2))))
+    (HMul.hMul (HPow.hPow (Nat.cast (Fintype.card F)) (OfNat.ofNat 2)) (Nat.cast (Finset.card E)))) :=
+  _
+
+theorem PolySupp.spectral_inequality.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Blocks.2786156278._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Blocks.2786156278._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Blocks.2786156278._hygCtx._hyg.9 : DecidableEq F] {ψ : AddChar F Complex},
+  AddChar.IsPrimitive ψ → (forall (E : Finset (Prod F F)) (A : Finset (Units F)) (b : Units F → F) {L : Real},
+  LE.le (OfNat.ofNat 0) L → LE.le
+      (Finset.sum Finset.univ
+        (fun (j : Units F) =>
+        Finset.sum Finset.univ
+          (fun (k : Units F) =>
+          HPow.hPow
+            (Norm.norm
+              (Finset.sum Finset.univ
+                (fun (i : Units F) =>
+                HMul.hMul (PolySupp.axisN ψ A b i j)
+                  (DFunLike.coe (starRingEnd Complex) (PolySupp.axisN ψ A b i k))))) (OfNat.ofNat 2))))
+      (HPow.hPow L (OfNat.ofNat 4)) →
+  (forall (t : Units F),
+    LE.le
+      (Finset.sum Finset.univ
+        (fun (j : Units F) =>
+        Finset.sum Finset.univ
+          (fun (k : Units F) =>
+          HPow.hPow
+            (Norm.norm
+              (Finset.sum Finset.univ
+                (fun (i : Units F) =>
+                HMul.hMul (PolySupp.blockM ψ A b t i j)
+                  (DFunLike.coe (starRingEnd Complex) (PolySupp.blockM ψ A b t i k))))) (OfNat.ofNat 2))))
+      (HPow.hPow L (OfNat.ofNat 4))) →
+  LE.le (HMul.hMul (Nat.cast (Finset.card A)) (HPow.hPow (Nat.cast (Finset.card E)) (OfNat.ofNat 2)))
+    (HAdd.hAdd
+      (HMul.hMul (HPow.hPow (Nat.cast (Fintype.card F)) (OfNat.ofNat 2))
+        (Nat.cast
+          (Finset.sum A
+            (fun (a : Units F) =>
+            Finset.card
+              (Finset.filter
+                (fun (u : Prod F F) =>
+                Membership.mem E
+                  (Prod.mk (HMul.hMul (Units.val (Inv.inv a)) (HSub.hSub (Prod.snd u) (b a)))
+                    (HAdd.hAdd (HMul.hMul (Units.val a) (Prod.fst u)) (b a)))) E)))))
+      (HMul.hMul L
+        (HSub.hSub (HMul.hMul (HPow.hPow (Nat.cast (Fintype.card F)) (OfNat.ofNat 2)) (Nat.cast (Finset.card E)))
+          (HPow.hPow (Nat.cast (Finset.card E)) (OfNat.ofNat 2)))))) :=
+  _
+
+theorem PolySupp.block_moment_eq.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Moments.594496853._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Moments.594496853._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Moments.594496853._hygCtx._hyg.9 : DecidableEq F] (ψ : AddChar F Complex) (A : Finset (Units F))
+    (b : Units F → F) (t : Units F),
+  Eq
+    (Complex.ofReal
+      (Finset.sum Finset.univ
+        (fun (j : Units F) =>
+        Finset.sum Finset.univ
+          (fun (k : Units F) =>
+          HPow.hPow
+            (Norm.norm
+              (Finset.sum Finset.univ
+                (fun (i : Units F) =>
+                HMul.hMul (PolySupp.blockM ψ A b t i j)
+                  (DFunLike.coe (starRingEnd Complex) (PolySupp.blockM ψ A b t i k))))) (OfNat.ofNat 2)))))
+    (Finset.sum (PolySupp.energySet A)
+      (fun (w : Prod (Units F) (Prod (Units F) (Units F))) =>
+      PolySupp.kl ψ (PolySupp.kap1 b (Prod.fst w) (Prod.fst (Prod.snd w)) (Prod.snd (Prod.snd w)))
+        (HMul.hMul (Units.val t) (PolySupp.kap2 b (Prod.fst w) (Prod.fst (Prod.snd w)) (Prod.snd (Prod.snd w)))))) :=
+  _
+
+theorem PolySupp.block_moment_le.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Moments.268010757._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Moments.268010757._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Moments.268010757._hygCtx._hyg.9 : DecidableEq F] {ψ : AddChar F Complex},
+  AddChar.IsPrimitive ψ → (forall {W : Real},
+  PolySupp.KloostermanBound ψ W → LE.le (OfNat.ofNat 1) W → (forall (A : Finset (Units F)) (b : Units F → F)
+    (t : Units F),
+  LE.le
+    (Finset.sum Finset.univ
+      (fun (j : Units F) =>
+      Finset.sum Finset.univ
+        (fun (k : Units F) =>
+        HPow.hPow
+          (Norm.norm
+            (Finset.sum Finset.univ
+              (fun (i : Units F) =>
+              HMul.hMul (PolySupp.blockM ψ A b t i j)
+                (DFunLike.coe (starRingEnd Complex) (PolySupp.blockM ψ A b t i k))))) (OfNat.ofNat 2))))
+    (HAdd.hAdd (HMul.hMul (Nat.cast (Fintype.card F)) (Nat.cast (Finset.card (PolySupp.excSet A b))))
+      (HMul.hMul W (Nat.cast (Finset.card (PolySupp.energySet A))))))) :=
+  _
+
+theorem PolySupp.axis_moment_eq.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Moments.4045071386._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Moments.4045071386._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Moments.4045071386._hygCtx._hyg.9 : DecidableEq F] {ψ : AddChar F Complex},
+  AddChar.IsPrimitive ψ → (forall (A : Finset (Units F)) (b : Units F → F),
+  Eq
+    (Finset.sum Finset.univ
+      (fun (j : Units F) =>
+      Finset.sum Finset.univ
+        (fun (k : Units F) =>
+        HPow.hPow
+          (Norm.norm
+            (Finset.sum Finset.univ
+              (fun (i : Units F) =>
+              HMul.hMul (PolySupp.axisN ψ A b i j) (DFunLike.coe (starRingEnd Complex) (PolySupp.axisN ψ A b i k)))))
+          (OfNat.ofNat 2))))
+    (HSub.hSub (HMul.hMul (Nat.cast (Fintype.card F)) (Nat.cast (Finset.card (PolySupp.affSet A b))))
+      (Nat.cast (Finset.card (PolySupp.energySet A))))) :=
+  _
+
+theorem PolySupp.axis_moment_le'.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Moments.887506660._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Moments.887506660._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Moments.887506660._hygCtx._hyg.9 : DecidableEq F] {ψ : AddChar F Complex},
+  AddChar.IsPrimitive ψ → (forall (A : Finset (Units F)) (b : Units F → F),
+  LE.le
+    (Finset.sum Finset.univ
+      (fun (j : Units F) =>
+      Finset.sum Finset.univ
+        (fun (k : Units F) =>
+        HPow.hPow
+          (Norm.norm
+            (Finset.sum Finset.univ
+              (fun (i : Units F) =>
+              HMul.hMul (PolySupp.axisN ψ A b i j) (DFunLike.coe (starRingEnd Complex) (PolySupp.axisN ψ A b i k)))))
+          (OfNat.ofNat 2))))
+    (HMul.hMul (HSub.hSub (Nat.cast (Fintype.card F)) (OfNat.ofNat 1))
+      (Nat.cast (Finset.card (PolySupp.affSet A b))))) :=
+  _
+
+theorem PolySupp.card_on_line_le.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Counting.1884255502._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Counting.1884255502._hygCtx._hyg.9 : DecidableEq F] (β : Polynomial F),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall (A : Finset (Units F)) (u v : F),
+  LE.le
+    (Finset.card
+      (Finset.filter
+        (fun (a : Units F) => Eq (Polynomial.eval (Units.val a) β) (HAdd.hAdd (HMul.hMul u (Units.val a)) v)) A))
+    (Polynomial.natDegree β)) :=
+  _
+
+theorem PolySupp.card_excSet_le.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Counting.3841189045._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Counting.3841189045._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Counting.3841189045._hygCtx._hyg.9 : DecidableEq F] (A : Finset (Units F)) (b : Units F → F)
+    (L : Nat),
+  (forall (u v : F),
+    LE.le (Finset.card (Finset.filter (fun (a : Units F) => Eq (b a) (HAdd.hAdd (HMul.hMul u (Units.val a)) v)) A))
+      L) →
+  LE.le (Finset.card (PolySupp.excSet A b))
+    (HMul.hMul (HAdd.hAdd L (OfNat.ofNat 1)) (HPow.hPow (Finset.card A) (OfNat.ofNat 2))) :=
+  _
+
+theorem PolySupp.card_excSet_le_poly.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Counting.232895871._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Counting.232895871._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Counting.232895871._hygCtx._hyg.9 : DecidableEq F] (A : Finset (Units F)) (b : Units F → F)
+    (β : Polynomial F),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall (a : Units F),
+    Membership.mem A a → Eq (b a) (Polynomial.eval (Units.val a) β)) →
+  LE.le (Finset.card (PolySupp.excSet A b))
+    (HMul.hMul (HAdd.hAdd (Polynomial.natDegree β) (OfNat.ofNat 1)) (HPow.hPow (Finset.card A) (OfNat.ofNat 2))) :=
+  _
+
+theorem PolySupp.card_affSet_le.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Counting.519646150._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Counting.519646150._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Counting.519646150._hygCtx._hyg.9 : DecidableEq F] (A : Finset (Units F)) (b : Units F → F)
+    (β : Polynomial F),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall (a : Units F),
+    Membership.mem A a → Eq (b a) (Polynomial.eval (Units.val a) β)) →
+  LE.le (Finset.card (PolySupp.affSet A b))
+    (HMul.hMul (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Polynomial.natDegree β)) (OfNat.ofNat 1))
+      (HPow.hPow (Finset.card A) (OfNat.ofNat 2))) :=
+  _
+
+theorem PolySupp.card_quotEnergy.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Energy.2833593448._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Energy.2833593448._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Energy.2833593448._hygCtx._hyg.9 : DecidableEq F] (A : Finset (Units F)) (b : Units F → F),
+  Eq (Finset.card (PolySupp.quotEnergy A b)) (Finset.card (PolySupp.affSet A b)) :=
+  _
+
+theorem PolySupp.card_quotEnergy_le.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Energy.2871193031._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Energy.2871193031._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Energy.2871193031._hygCtx._hyg.9 : DecidableEq F] (A : Finset (Units F)) (b : Units F → F)
+    (β : Polynomial F),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall (a : Units F),
+    Membership.mem A a → Eq (b a) (Polynomial.eval (Units.val a) β)) →
+  LE.le (Finset.card (PolySupp.quotEnergy A b))
+    (HMul.hMul (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Polynomial.natDegree β)) (OfNat.ofNat 1))
+      (HPow.hPow (Finset.card A) (OfNat.ofNat 2))) :=
+  _
+
+theorem PolySupp.kl_pow_four_le.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Kloosterman.496986138._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Kloosterman.496986138._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Kloosterman.496986138._hygCtx._hyg.9 : DecidableEq F] {ψ : AddChar F Complex},
+  AddChar.IsPrimitive ψ → (forall {α : F} (γ : F),
+  Ne α (OfNat.ofNat 0) → LE.le (HPow.hPow (Norm.norm (PolySupp.kl ψ α γ)) (OfNat.ofNat 4))
+    (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (Nat.cast (Fintype.card F)) (OfNat.ofNat 3)))) :=
+  _
+
+theorem PolySupp.quadratic_bound :
+  forall {q m d R lam : Real},
+  LE.le (OfNat.ofNat 0) q → LT.lt (OfNat.ofNat 0) d → LE.le (OfNat.ofNat 0) R → LE.le (OfNat.ofNat 0) lam →
+  LE.le (HMul.hMul d (HPow.hPow m (OfNat.ofNat 2)))
+      (HMul.hMul (HPow.hPow q (OfNat.ofNat 2))
+        (HAdd.hAdd (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) lam) m) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) d) R))) →
+  LE.le m
+    (HAdd.hAdd (HDiv.hDiv (HMul.hMul (HPow.hPow q (OfNat.ofNat 2)) (HAdd.hAdd (OfNat.ofNat 1) lam)) d)
+      (HMul.hMul (HMul.hMul (Real.sqrt (OfNat.ofNat 2)) q) (Real.sqrt R))) :=
+  _
+
+theorem PolySupp.final_numeric :
+  forall {q m d R K «ω» w lam : Real},
+  LE.le (OfNat.ofNat 1) q → LE.le (OfNat.ofNat 0) R → LE.le (OfNat.ofNat 0) K → LE.le (OfNat.ofNat 0) «ω» →
+  LE.le (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 6)) w → LE.le m (HMul.hMul d q) → LE.le (OfNat.ofNat 0) lam → Eq
+      (HPow.hPow lam (OfNat.ofNat 4))
+      (HAdd.hAdd (HMul.hMul (HMul.hMul K q) (HPow.hPow d (OfNat.ofNat 2)))
+        (HMul.hMul (HMul.hMul «ω» (HPow.hPow q w)) (HPow.hPow d (OfNat.ofNat 3)))) →
+  LE.le (HMul.hMul d (HPow.hPow m (OfNat.ofNat 2)))
+      (HMul.hMul (HPow.hPow q (OfNat.ofNat 2))
+        (HAdd.hAdd (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) lam) m) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) d) R))) →
+  LE.le m
+    (HAdd.hAdd
+      (HMul.hMul
+        (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow (HAdd.hAdd K «ω») (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))))
+        (HPow.hPow q (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 9) w) (OfNat.ofNat 5))))
+      (HMul.hMul (HMul.hMul (Real.sqrt (OfNat.ofNat 2)) q) (Real.sqrt R))) :=
+  _
+
+theorem PolySupp.dense_numeric :
+  forall {q m d K δ lam : Real},
+  LE.le (OfNat.ofNat 1) q → LT.lt (OfNat.ofNat 0) δ → LE.le (HMul.hMul δ q) d → LE.le (OfNat.ofNat 0) K →
+  LE.le (OfNat.ofNat 0) lam → Eq (HPow.hPow lam (OfNat.ofNat 4))
+      (HAdd.hAdd (HMul.hMul (HMul.hMul K q) (HPow.hPow d (OfNat.ofNat 2)))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow q (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))))
+          (HPow.hPow d (OfNat.ofNat 3)))) →
+  LE.le (HMul.hMul d (HPow.hPow m (OfNat.ofNat 2)))
+      (HMul.hMul (HPow.hPow q (OfNat.ofNat 2))
+        (HAdd.hAdd (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) lam) m)
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 2) d) (OfNat.ofNat 0)))) →
+  LE.le m
+    (HMul.hMul
+      (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) δ)
+        (HPow.hPow (HAdd.hAdd (HDiv.hDiv K (HPow.hPow δ (OfNat.ofNat 2))) (HDiv.hDiv (OfNat.ofNat 2) δ))
+          (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)))) (HPow.hPow q (HDiv.hDiv (OfNat.ofNat 15) (OfNat.ofNat 8)))) :=
+  _
+
+theorem PolySupp.master_inequality.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Main.2478030484._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Main.2478030484._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Main.2478030484._hygCtx._hyg.9 : DecidableEq F] {P : PolySupp.Palette F},
+  PolySupp.Palette.CondB P → (forall {X : Finset F},
+  (forall (a : Units F), Membership.mem (PolySupp.Palette.A P) a → HasSubset.Subset (PolySupp.Palette.dom P a) X) →
+  (forall {ψ : AddChar F Complex},
+  AddChar.IsPrimitive ψ → (forall {W : Real},
+  PolySupp.KloostermanBound ψ W → LE.le (OfNat.ofNat 1) W → (forall {lam : Real},
+  LE.le (OfNat.ofNat 0) lam → LE.le
+      (HMul.hMul (HSub.hSub (Nat.cast (Fintype.card F)) (OfNat.ofNat 1))
+        (Nat.cast (Finset.card (PolySupp.affSet (PolySupp.Palette.A P) (PolySupp.Palette.b P)))))
+      (HPow.hPow lam (OfNat.ofNat 4)) →
+  LE.le
+      (HAdd.hAdd
+        (HMul.hMul (Nat.cast (Fintype.card F))
+          (Nat.cast (Finset.card (PolySupp.excSet (PolySupp.Palette.A P) (PolySupp.Palette.b P)))))
+        (HMul.hMul W (Nat.cast (Finset.card (PolySupp.energySet (PolySupp.Palette.A P))))))
+      (HPow.hPow lam (OfNat.ofNat 4)) →
+  LE.le
+    (HMul.hMul (HAdd.hAdd (Nat.cast (PolySupp.Palette.d P)) lam)
+      (HPow.hPow (Nat.cast (PolySupp.Palette.m P)) (OfNat.ofNat 2)))
+    (HMul.hMul (HPow.hPow (Nat.cast (Fintype.card F)) (OfNat.ofNat 2))
+      (HAdd.hAdd (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) lam) (Nat.cast (PolySupp.Palette.m P)))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Nat.cast (PolySupp.Palette.d P))) (PolySupp.Palette.R P X)))))))) :=
+  _
+
+theorem PolySupp.master_inequality_poly.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Main.556931876._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Main.556931876._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Main.556931876._hygCtx._hyg.9 : DecidableEq F] {P : PolySupp.Palette F},
+  PolySupp.Palette.CondB P → (forall {X : Finset F},
+  (forall (a : Units F), Membership.mem (PolySupp.Palette.A P) a → HasSubset.Subset (PolySupp.Palette.dom P a) X) →
+  (forall {ψ : AddChar F Complex},
+  AddChar.IsPrimitive ψ → (forall {W : Real},
+  PolySupp.KloostermanBound ψ W → LE.le (OfNat.ofNat 1) W → (forall (β : Polynomial F),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall (a : Units F),
+    Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.b P a) (Polynomial.eval (Units.val a) β)) →
+  (forall {lam : Real},
+  LE.le (OfNat.ofNat 0) lam → LE.le
+      (HAdd.hAdd
+        (HMul.hMul
+          (HMul.hMul (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Polynomial.natDegree β))) (OfNat.ofNat 1))
+            (Nat.cast (Fintype.card F))) (HPow.hPow (Nat.cast (PolySupp.Palette.d P)) (OfNat.ofNat 2)))
+        (HMul.hMul W (HPow.hPow (Nat.cast (PolySupp.Palette.d P)) (OfNat.ofNat 3)))) (HPow.hPow lam (OfNat.ofNat 4)) →
+  LE.le
+    (HMul.hMul (HAdd.hAdd (Nat.cast (PolySupp.Palette.d P)) lam)
+      (HPow.hPow (Nat.cast (PolySupp.Palette.m P)) (OfNat.ofNat 2)))
+    (HMul.hMul (HPow.hPow (Nat.cast (Fintype.card F)) (OfNat.ofNat 2))
+      (HAdd.hAdd (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) lam) (Nat.cast (PolySupp.Palette.m P)))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Nat.cast (PolySupp.Palette.d P))) (PolySupp.Palette.R P X))))))))) :=
+  _
+
+theorem PolySupp.edges_le_of_kloosterman.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Main.70961532._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Main.70961532._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Main.70961532._hygCtx._hyg.9 : DecidableEq F] {ψ : AddChar F Complex},
+  AddChar.IsPrimitive ψ → (forall {W «ω» w : Real},
+  PolySupp.KloostermanBound ψ W → LE.le (OfNat.ofNat 1) W → LE.le (OfNat.ofNat 0) «ω» → LE.le W
+      (HMul.hMul «ω» (HPow.hPow (Nat.cast (Fintype.card F)) w)) →
+  LE.le (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 6)) w → (forall (β : Polynomial F),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall {P : PolySupp.Palette F},
+  (forall (a : Units F),
+    Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.b P a) (Polynomial.eval (Units.val a) β)) →
+  (forall {X : Finset F},
+  (forall (a : Units F), Membership.mem (PolySupp.Palette.A P) a → HasSubset.Subset (PolySupp.Palette.dom P a) X) →
+  PolySupp.Palette.CondB P → LE.le (Nat.cast (PolySupp.Palette.m P))
+    (HAdd.hAdd
+      (HMul.hMul
+        (HAdd.hAdd (OfNat.ofNat 1)
+          (HPow.hPow
+            (HAdd.hAdd (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Polynomial.natDegree β))) (OfNat.ofNat 1))
+              «ω») (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))))
+        (HPow.hPow (Nat.cast (Fintype.card F)) (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 9) w) (OfNat.ofNat 5))))
+      (HMul.hMul (HMul.hMul (Real.sqrt (OfNat.ofNat 2)) (Nat.cast (Fintype.card F)))
+        (Real.sqrt (PolySupp.Palette.R P X)))))))) :=
+  _
+
+theorem PolySupp.edges_le_of_weil (p : Nat) :
+  forall [inst._@.PolySupp.Main.2495308703._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  PolySupp.WeilKloosterman p → (forall (β : Polynomial (ZMod p)),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall (P : PolySupp.Palette (ZMod p)),
+  (forall (a : Units (ZMod p)),
+    Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.b P a) (Polynomial.eval (Units.val a) β)) →
+  (forall (X : Finset (ZMod p)),
+  (forall (a : Units (ZMod p)),
+    Membership.mem (PolySupp.Palette.A P) a → HasSubset.Subset (PolySupp.Palette.dom P a) X) →
+  PolySupp.Palette.CondB P → LE.le (Nat.cast (PolySupp.Palette.m P))
+    (HAdd.hAdd
+      (HMul.hMul (PolySupp.polyConst (Polynomial.natDegree β))
+        (HPow.hPow (Nat.cast p) (HDiv.hDiv (OfNat.ofNat 19) (OfNat.ofNat 10))))
+      (HMul.hMul (HMul.hMul (Real.sqrt (OfNat.ofNat 2)) (Nat.cast p)) (Real.sqrt (PolySupp.Palette.R P X))))))) :=
+  _
+
+theorem PolySupp.exists_const_of_weil (D : Nat) (hD : LE.le (OfNat.ofNat 2) D) :
+  Exists
+    (fun (C : Real) =>
+    forall (p : Nat) [inst._@.PolySupp.Main.508249641._hygCtx._hyg.25 : Fact (Nat.Prime p)],
+    PolySupp.WeilKloosterman p → (forall (β : Polynomial (ZMod p)),
+    Eq (Polynomial.natDegree β) D → (forall (P : PolySupp.Palette (ZMod p)),
+    (forall (a : Units (ZMod p)),
+      Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.b P a) (Polynomial.eval (Units.val a) β)) →
+    (forall (X : Finset (ZMod p)),
+    (forall (a : Units (ZMod p)),
+      Membership.mem (PolySupp.Palette.A P) a → HasSubset.Subset (PolySupp.Palette.dom P a) X) →
+    PolySupp.Palette.CondB P → LE.le (Nat.cast (PolySupp.Palette.m P))
+      (HAdd.hAdd (HMul.hMul C (HPow.hPow (Nat.cast p) (HDiv.hDiv (OfNat.ofNat 19) (OfNat.ofNat 10))))
+        (HMul.hMul (HMul.hMul (Real.sqrt (OfNat.ofNat 2)) (Nat.cast p)) (Real.sqrt (PolySupp.Palette.R P X)))))))) :=
+  _
+
+theorem PolySupp.edges_le_common_of_weil (p : Nat) :
+  forall [inst._@.PolySupp.Main.3904068732._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  PolySupp.WeilKloosterman p → (forall (β : Polynomial (ZMod p)),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall (P : PolySupp.Palette (ZMod p)),
+  (forall (a : Units (ZMod p)),
+    Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.b P a) (Polynomial.eval (Units.val a) β)) →
+  (forall (X : Finset (ZMod p)),
+  (forall (a : Units (ZMod p)), Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.dom P a) X) →
+  PolySupp.Palette.CondB P → LE.le (Nat.cast (PolySupp.Palette.m P))
+    (HMul.hMul (PolySupp.polyConst (Polynomial.natDegree β))
+      (HPow.hPow (Nat.cast p) (HDiv.hDiv (OfNat.ofNat 19) (OfNat.ofNat 10))))))) :=
+  _
+
+theorem PolySupp.edges_le_dense_of_weil (p : Nat) :
+  forall [inst._@.PolySupp.Main.896829270._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  PolySupp.WeilKloosterman p → (forall (β : Polynomial (ZMod p)),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall (P : PolySupp.Palette (ZMod p)),
+  (forall (a : Units (ZMod p)),
+    Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.b P a) (Polynomial.eval (Units.val a) β)) →
+  (forall (X : Finset (ZMod p)),
+  (forall (a : Units (ZMod p)), Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.dom P a) X) →
+  PolySupp.Palette.CondB P → (forall {δ : Real},
+  LT.lt (OfNat.ofNat 0) δ → LE.le (HMul.hMul δ (Nat.cast p)) (Nat.cast (PolySupp.Palette.d P)) → LE.le
+    (Nat.cast (PolySupp.Palette.m P))
+    (HMul.hMul
+      (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) δ)
+        (HPow.hPow
+          (HAdd.hAdd
+            (HDiv.hDiv (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Polynomial.natDegree β))) (OfNat.ofNat 1))
+              (HPow.hPow δ (OfNat.ofNat 2))) (HDiv.hDiv (OfNat.ofNat 2) δ))
+          (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))))
+      (HPow.hPow (Nat.cast p) (HDiv.hDiv (OfNat.ofNat 15) (OfNat.ofNat 8)))))))) :=
+  _
+
+theorem PolySupp.edges_small_of_weil (D : Nat) (hD : LE.le (OfNat.ofNat 2) D) :
+  forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (η : Real) =>
+    And (LT.lt (OfNat.ofNat 0) η)
+      (Exists
+        (fun (p₀ : Nat) =>
+        forall (p : Nat) [inst._@.PolySupp.Main.3035935673._hygCtx._hyg.51 : Fact (Nat.Prime p)],
+        LE.le p₀ p → PolySupp.WeilKloosterman p → (forall (β : Polynomial (ZMod p)),
+        Eq (Polynomial.natDegree β) D → (forall (P : PolySupp.Palette (ZMod p)),
+        (forall (a : Units (ZMod p)),
+          Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.b P a)
+            (Polynomial.eval (Units.val a) β)) →
+        (forall (X : Finset (ZMod p)),
+        (forall (a : Units (ZMod p)),
+          Membership.mem (PolySupp.Palette.A P) a → HasSubset.Subset (PolySupp.Palette.dom P a) X) →
+        PolySupp.Palette.CondB P → LE.le (PolySupp.Palette.R P X)
+            (HMul.hMul η (HPow.hPow (Nat.cast p) (OfNat.ofNat 2))) →
+        LE.le (Nat.cast (PolySupp.Palette.m P)) (HMul.hMul ε (HPow.hPow (Nat.cast p) (OfNat.ofNat 2))))))))) :=
+  _
+
+theorem PolySupp.kloostermanBound_elementary.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Main.2203084689._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Main.2203084689._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Main.2203084689._hygCtx._hyg.9 : DecidableEq F] {ψ : AddChar F Complex},
+  AddChar.IsPrimitive ψ → PolySupp.KloostermanBound ψ
+    (HPow.hPow (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (Nat.cast (Fintype.card F)) (OfNat.ofNat 3)))
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))) :=
+  _
+
+theorem PolySupp.card_prod_fiber_le.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Elementary.3555821878._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Elementary.3555821878._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Elementary.3555821878._hygCtx._hyg.9 : DecidableEq F] (A : Finset (Units F)) (b : Units F → F)
+    (β : Polynomial F),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall (a : Units F),
+    Membership.mem A a → Eq (b a) (Polynomial.eval (Units.val a) β)) →
+  (forall (κ : F),
+  Ne κ (OfNat.ofNat 0) → LE.le
+    (Finset.card
+      (Finset.filter
+        (fun (w : Prod (Units F) (Prod (Units F) (Units F))) =>
+        Eq
+          (HMul.hMul (PolySupp.kap1 b (Prod.fst w) (Prod.fst (Prod.snd w)) (Prod.snd (Prod.snd w)))
+            (PolySupp.kap2 b (Prod.fst w) (Prod.fst (Prod.snd w)) (Prod.snd (Prod.snd w)))) κ) (PolySupp.energySet A)))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Polynomial.natDegree β)) (HPow.hPow (Finset.card A) (OfNat.ofNat 2)))) :=
+  _
+
+theorem PolySupp.sum_pow_four_le.{u_2 u_3} :
+  forall {ι : Type u_2} {κ : Type u_3} [inst._@.PolySupp.Elementary.322107693._hygCtx._hyg.14 : Fintype κ]
+    [inst._@.PolySupp.Elementary.322107693._hygCtx._hyg.17 : DecidableEq κ] (G : Finset ι) (φ : ι → κ)
+    (k : κ → Real) (B : Nat),
+  (forall (x : ι),
+    Membership.mem G x → LE.le (Finset.card (Finset.filter (fun (w : ι) => Eq (φ w) (φ x)) G)) B) →
+  LE.le (HPow.hPow (Finset.sum G (fun (w : ι) => k (φ w))) (OfNat.ofNat 4))
+    (HMul.hMul (HPow.hPow (Nat.cast (Finset.card G)) (OfNat.ofNat 3))
+      (HMul.hMul (Nat.cast B) (Finset.sum Finset.univ (fun (x : κ) => HPow.hPow (k x) (OfNat.ofNat 4))))) :=
+  _
+
+theorem PolySupp.sum_kl_pow_four_le.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Elementary.1255410210._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Elementary.1255410210._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Elementary.1255410210._hygCtx._hyg.9 : DecidableEq F] {ψ : AddChar F Complex},
+  AddChar.IsPrimitive ψ → (forall (t : Units F),
+  LE.le
+    (Finset.sum Finset.univ
+      (fun (x : F) =>
+      HPow.hPow (Norm.norm (PolySupp.kl ψ (OfNat.ofNat 1) (HMul.hMul (Units.val t) x))) (OfNat.ofNat 4)))
+    (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (Nat.cast (Fintype.card F)) (OfNat.ofNat 3)))) :=
+  _
+
+theorem PolySupp.block_moment_elem.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Elementary.2317695634._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Elementary.2317695634._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Elementary.2317695634._hygCtx._hyg.9 : DecidableEq F] {ψ : AddChar F Complex},
+  AddChar.IsPrimitive ψ → (forall (A : Finset (Units F)) (b : Units F → F) (β : Polynomial F),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall (a : Units F),
+    Membership.mem A a → Eq (b a) (Polynomial.eval (Units.val a) β)) →
+  (forall (t : Units F),
+  LE.le
+    (Finset.sum Finset.univ
+      (fun (j : Units F) =>
+      Finset.sum Finset.univ
+        (fun (k : Units F) =>
+        HPow.hPow
+          (Norm.norm
+            (Finset.sum Finset.univ
+              (fun (i : Units F) =>
+              HMul.hMul (PolySupp.blockM ψ A b t i j)
+                (DFunLike.coe (starRingEnd Complex) (PolySupp.blockM ψ A b t i k))))) (OfNat.ofNat 2))))
+    (HAdd.hAdd
+      (HAdd.hAdd (HMul.hMul (Nat.cast (Fintype.card F)) (Nat.cast (Finset.card (PolySupp.excSet A b))))
+        (HPow.hPow (Nat.cast (Finset.card A)) (OfNat.ofNat 3)))
+      (HPow.hPow
+        (HMul.hMul
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 6) (Nat.cast (Polynomial.natDegree β)))
+            (HPow.hPow (Nat.cast (Fintype.card F)) (OfNat.ofNat 3)))
+          (HPow.hPow (Nat.cast (Finset.card A)) (OfNat.ofNat 11))) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)))))) :=
+  _
+
+theorem PolySupp.final_numeric_elem :
+  forall {q m d R K c lam Z : Real},
+  LE.le (OfNat.ofNat 1) q → LE.le (OfNat.ofNat 0) R → LE.le (OfNat.ofNat 0) K → LE.le (OfNat.ofNat 0) c → LE.le
+      m (HMul.hMul d q) →
+  LE.le (OfNat.ofNat 0) lam → LE.le (OfNat.ofNat 0) Z → Eq (HPow.hPow Z (OfNat.ofNat 4))
+      (HMul.hMul (HMul.hMul c (HPow.hPow q (OfNat.ofNat 3))) (HPow.hPow d (OfNat.ofNat 11))) →
+  Eq (HPow.hPow lam (OfNat.ofNat 4))
+      (HAdd.hAdd (HAdd.hAdd (HMul.hMul (HMul.hMul K q) (HPow.hPow d (OfNat.ofNat 2))) (HPow.hPow d (OfNat.ofNat 3)))
+        Z) →
+  LE.le (HMul.hMul d (HPow.hPow m (OfNat.ofNat 2)))
+      (HMul.hMul (HPow.hPow q (OfNat.ofNat 2))
+        (HAdd.hAdd (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) lam) m) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) d) R))) →
+  LE.le m
+    (HAdd.hAdd
+      (HMul.hMul
+        (HAdd.hAdd (OfNat.ofNat 1)
+          (HPow.hPow (HAdd.hAdd (HAdd.hAdd K (OfNat.ofNat 1)) (HPow.hPow c (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))))
+            (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)))) (HPow.hPow q (HDiv.hDiv (OfNat.ofNat 40) (OfNat.ofNat 21))))
+      (HMul.hMul (HMul.hMul (Real.sqrt (OfNat.ofNat 2)) q) (Real.sqrt R))) :=
+  _
+
+theorem PolySupp.dense_numeric_elem :
+  forall {q m d K c δ lam Z : Real},
+  LE.le (OfNat.ofNat 1) q → LT.lt (OfNat.ofNat 0) δ → LE.le (HMul.hMul δ q) d → LE.le (OfNat.ofNat 0) K →
+  LE.le (OfNat.ofNat 0) c → LE.le (OfNat.ofNat 0) lam → LE.le (OfNat.ofNat 0) Z → Eq (HPow.hPow Z (OfNat.ofNat 4))
+      (HMul.hMul (HMul.hMul c (HPow.hPow q (OfNat.ofNat 3))) (HPow.hPow d (OfNat.ofNat 11))) →
+  Eq (HPow.hPow lam (OfNat.ofNat 4))
+      (HAdd.hAdd (HAdd.hAdd (HMul.hMul (HMul.hMul K q) (HPow.hPow d (OfNat.ofNat 2))) (HPow.hPow d (OfNat.ofNat 3)))
+        Z) →
+  LE.le (HMul.hMul d (HPow.hPow m (OfNat.ofNat 2)))
+      (HMul.hMul (HPow.hPow q (OfNat.ofNat 2))
+        (HAdd.hAdd (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) lam) m)
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 2) d) (OfNat.ofNat 0)))) →
+  LE.le m
+    (HMul.hMul
+      (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) δ)
+        (HPow.hPow
+          (HAdd.hAdd (HAdd.hAdd (HDiv.hDiv K (HPow.hPow δ (OfNat.ofNat 2))) (HDiv.hDiv (OfNat.ofNat 1) δ))
+            (HPow.hPow (HDiv.hDiv c (HPow.hPow δ (OfNat.ofNat 5))) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))))
+          (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)))) (HPow.hPow q (HDiv.hDiv (OfNat.ofNat 15) (OfNat.ofNat 8)))) :=
+  _
+
+theorem PolySupp.master_inequality_elem.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Elementary.3122400237._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Elementary.3122400237._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Elementary.3122400237._hygCtx._hyg.9 : DecidableEq F] {P : PolySupp.Palette F},
+  PolySupp.Palette.CondB P → (forall {X : Finset F},
+  (forall (a : Units F), Membership.mem (PolySupp.Palette.A P) a → HasSubset.Subset (PolySupp.Palette.dom P a) X) →
+  (forall (β : Polynomial F),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall (a : Units F),
+    Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.b P a) (Polynomial.eval (Units.val a) β)) →
+  Exists
+    (fun (lam : Real) =>
+    Exists
+      (fun (Z : Real) =>
+      And (LE.le (OfNat.ofNat 0) lam)
+        (And (LE.le (OfNat.ofNat 0) Z)
+          (And
+            (Eq (HPow.hPow Z (OfNat.ofNat 4))
+              (HMul.hMul
+                (HMul.hMul (HMul.hMul (OfNat.ofNat 6) (Nat.cast (Polynomial.natDegree β)))
+                  (HPow.hPow (Nat.cast (Fintype.card F)) (OfNat.ofNat 3)))
+                (HPow.hPow (Nat.cast (PolySupp.Palette.d P)) (OfNat.ofNat 11))))
+            (And
+              (Eq (HPow.hPow lam (OfNat.ofNat 4))
+                (HAdd.hAdd
+                  (HAdd.hAdd
+                    (HMul.hMul
+                      (HMul.hMul
+                        (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Polynomial.natDegree β))) (OfNat.ofNat 1))
+                        (Nat.cast (Fintype.card F))) (HPow.hPow (Nat.cast (PolySupp.Palette.d P)) (OfNat.ofNat 2)))
+                    (HPow.hPow (Nat.cast (PolySupp.Palette.d P)) (OfNat.ofNat 3))) Z))
+              (LE.le
+                (HMul.hMul (HAdd.hAdd (Nat.cast (PolySupp.Palette.d P)) lam)
+                  (HPow.hPow (Nat.cast (PolySupp.Palette.m P)) (OfNat.ofNat 2)))
+                (HMul.hMul (HPow.hPow (Nat.cast (Fintype.card F)) (OfNat.ofNat 2))
+                  (HAdd.hAdd (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) lam) (Nat.cast (PolySupp.Palette.m P)))
+                    (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Nat.cast (PolySupp.Palette.d P)))
+                      (PolySupp.Palette.R P X)))))))))))) :=
+  _
+
+theorem PolySupp.edges_le_elem.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Elementary.2549752781._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Elementary.2549752781._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Elementary.2549752781._hygCtx._hyg.9 : DecidableEq F] (β : Polynomial F),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall (P : PolySupp.Palette F),
+  (forall (a : Units F),
+    Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.b P a) (Polynomial.eval (Units.val a) β)) →
+  (forall (X : Finset F),
+  (forall (a : Units F), Membership.mem (PolySupp.Palette.A P) a → HasSubset.Subset (PolySupp.Palette.dom P a) X) →
+  PolySupp.Palette.CondB P → LE.le (Nat.cast (PolySupp.Palette.m P))
+    (HAdd.hAdd
+      (HMul.hMul (PolySupp.elemConst (Polynomial.natDegree β))
+        (HPow.hPow (Nat.cast (Fintype.card F)) (HDiv.hDiv (OfNat.ofNat 40) (OfNat.ofNat 21))))
+      (HMul.hMul (HMul.hMul (Real.sqrt (OfNat.ofNat 2)) (Nat.cast (Fintype.card F)))
+        (Real.sqrt (PolySupp.Palette.R P X)))))) :=
+  _
+
+theorem PolySupp.edges_le_elem_prime (p : Nat) :
+  forall [inst._@.PolySupp.Elementary.663946345._hygCtx._hyg.15 : Fact (Nat.Prime p)] (β : Polynomial (ZMod p)),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall (P : PolySupp.Palette (ZMod p)),
+  (forall (a : Units (ZMod p)),
+    Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.b P a) (Polynomial.eval (Units.val a) β)) →
+  (forall (X : Finset (ZMod p)),
+  (forall (a : Units (ZMod p)),
+    Membership.mem (PolySupp.Palette.A P) a → HasSubset.Subset (PolySupp.Palette.dom P a) X) →
+  PolySupp.Palette.CondB P → LE.le (Nat.cast (PolySupp.Palette.m P))
+    (HAdd.hAdd
+      (HMul.hMul (PolySupp.elemConst (Polynomial.natDegree β))
+        (HPow.hPow (Nat.cast p) (HDiv.hDiv (OfNat.ofNat 40) (OfNat.ofNat 21))))
+      (HMul.hMul (HMul.hMul (Real.sqrt (OfNat.ofNat 2)) (Nat.cast p)) (Real.sqrt (PolySupp.Palette.R P X)))))) :=
+  _
+
+theorem PolySupp.edges_le_dense_elem.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Elementary.1863058499._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.Elementary.1863058499._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.Elementary.1863058499._hygCtx._hyg.9 : DecidableEq F] (β : Polynomial F),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall (P : PolySupp.Palette F),
+  (forall (a : Units F),
+    Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.b P a) (Polynomial.eval (Units.val a) β)) →
+  (forall (X : Finset F),
+  (forall (a : Units F), Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.dom P a) X) →
+  PolySupp.Palette.CondB P → (forall {δ : Real},
+  LT.lt (OfNat.ofNat 0) δ → LE.le (HMul.hMul δ (Nat.cast (Fintype.card F))) (Nat.cast (PolySupp.Palette.d P)) →
+  LE.le (Nat.cast (PolySupp.Palette.m P))
+    (HMul.hMul
+      (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) δ)
+        (HPow.hPow
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HDiv.hDiv (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Polynomial.natDegree β))) (OfNat.ofNat 1))
+                (HPow.hPow δ (OfNat.ofNat 2))) (HDiv.hDiv (OfNat.ofNat 1) δ))
+            (HPow.hPow
+              (HDiv.hDiv (HMul.hMul (OfNat.ofNat 6) (Nat.cast (Polynomial.natDegree β)))
+                (HPow.hPow δ (OfNat.ofNat 5))) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))))
+          (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))))
+      (HPow.hPow (Nat.cast (Fintype.card F)) (HDiv.hDiv (OfNat.ofNat 15) (OfNat.ofNat 8))))))) :=
+  _
+
+theorem PolySupp.polynomial_affine_supports (p : Nat) :
+  forall [inst._@.PolySupp.Statement.2194716119._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  PolySupp.WeilKloosterman p → (forall (β : Polynomial (ZMod p)),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall (A : Finset (Units (ZMod p))) (X : Finset (ZMod p))
+    (dom : Units (ZMod p) → Finset (ZMod p)),
+  (forall (a : Units (ZMod p)), Membership.mem A a → HasSubset.Subset (dom a) X) → (forall (a : Units (ZMod p)),
+    Membership.mem A a → (forall (c : Units (ZMod p)),
+    Membership.mem A c → (forall (x : ZMod p),
+    Membership.mem (dom a) x → Membership.mem (dom c) x → Eq
+        (HAdd.hAdd (HMul.hMul (Units.val a) x) (Polynomial.eval (Units.val a) β))
+        (HAdd.hAdd (HMul.hMul (Units.val c) x) (Polynomial.eval (Units.val c) β)) →
+    Eq a c))) →
+  (forall (a₁ : Units (ZMod p)),
+    Membership.mem A a₁ → (forall (a₂ : Units (ZMod p)),
+    Membership.mem A a₂ → (forall (a₃ : Units (ZMod p)),
+    Membership.mem A a₃ → (forall (a₄ : Units (ZMod p)),
+    Membership.mem A a₄ → (forall (x z y w : ZMod p),
+    Ne x z → Ne y w → Membership.mem (dom a₁) x → Eq
+        (HAdd.hAdd (HMul.hMul (Units.val a₁) x) (Polynomial.eval (Units.val a₁) β)) y →
+    Membership.mem (dom a₂) z → Eq (HAdd.hAdd (HMul.hMul (Units.val a₂) z) (Polynomial.eval (Units.val a₂) β))
+        y →
+    Membership.mem (dom a₃) z → Eq (HAdd.hAdd (HMul.hMul (Units.val a₃) z) (Polynomial.eval (Units.val a₃) β))
+        w →
+    Membership.mem (dom a₄) x → Eq (HAdd.hAdd (HMul.hMul (Units.val a₄) x) (Polynomial.eval (Units.val a₄) β))
+        w →
+    And (Ne a₁ a₂)
+      (And (Ne a₁ a₃) (And (Ne a₁ a₄) (And (Ne a₂ a₃) (And (Ne a₂ a₄) (Ne a₃ a₄)))))))))) →
+  LE.le (Nat.cast (Finset.sum A (fun (a : Units (ZMod p)) => Finset.card (dom a))))
+    (HAdd.hAdd
+      (HMul.hMul
+        (HAdd.hAdd (OfNat.ofNat 1)
+          (HPow.hPow (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Polynomial.natDegree β))) (OfNat.ofNat 1))
+            (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))))
+        (HPow.hPow (Nat.cast p) (HDiv.hDiv (OfNat.ofNat 19) (OfNat.ofNat 10))))
+      (HMul.hMul (HMul.hMul (Real.sqrt (OfNat.ofNat 2)) (Nat.cast p))
+        (Real.sqrt
+          (Finset.sum A
+            (fun (a : Units (ZMod p)) => HSub.hSub (Nat.cast (Finset.card X)) (Nat.cast (Finset.card (dom a)))))))))) :=
+  _
+
+theorem PolySupp.polynomial_affine_supports_unconditional (p : Nat) :
+  forall [inst._@.PolySupp.Statement.1193916285._hygCtx._hyg.5 : Fact (Nat.Prime p)] (β : Polynomial (ZMod p)),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall (A : Finset (Units (ZMod p))) (X : Finset (ZMod p))
+    (dom : Units (ZMod p) → Finset (ZMod p)),
+  (forall (a : Units (ZMod p)), Membership.mem A a → HasSubset.Subset (dom a) X) → (forall (a : Units (ZMod p)),
+    Membership.mem A a → (forall (c : Units (ZMod p)),
+    Membership.mem A c → (forall (x : ZMod p),
+    Membership.mem (dom a) x → Membership.mem (dom c) x → Eq
+        (HAdd.hAdd (HMul.hMul (Units.val a) x) (Polynomial.eval (Units.val a) β))
+        (HAdd.hAdd (HMul.hMul (Units.val c) x) (Polynomial.eval (Units.val c) β)) →
+    Eq a c))) →
+  (forall (a₁ : Units (ZMod p)),
+    Membership.mem A a₁ → (forall (a₂ : Units (ZMod p)),
+    Membership.mem A a₂ → (forall (a₃ : Units (ZMod p)),
+    Membership.mem A a₃ → (forall (a₄ : Units (ZMod p)),
+    Membership.mem A a₄ → (forall (x z y w : ZMod p),
+    Ne x z → Ne y w → Membership.mem (dom a₁) x → Eq
+        (HAdd.hAdd (HMul.hMul (Units.val a₁) x) (Polynomial.eval (Units.val a₁) β)) y →
+    Membership.mem (dom a₂) z → Eq (HAdd.hAdd (HMul.hMul (Units.val a₂) z) (Polynomial.eval (Units.val a₂) β))
+        y →
+    Membership.mem (dom a₃) z → Eq (HAdd.hAdd (HMul.hMul (Units.val a₃) z) (Polynomial.eval (Units.val a₃) β))
+        w →
+    Membership.mem (dom a₄) x → Eq (HAdd.hAdd (HMul.hMul (Units.val a₄) x) (Polynomial.eval (Units.val a₄) β))
+        w →
+    And (Ne a₁ a₂)
+      (And (Ne a₁ a₃) (And (Ne a₁ a₄) (And (Ne a₂ a₃) (And (Ne a₂ a₄) (Ne a₃ a₄)))))))))) →
+  LE.le (Nat.cast (Finset.sum A (fun (a : Units (ZMod p)) => Finset.card (dom a))))
+    (HAdd.hAdd
+      (HMul.hMul
+        (HAdd.hAdd (OfNat.ofNat 1)
+          (HPow.hPow
+            (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Polynomial.natDegree β)))
+              (HPow.hPow (HMul.hMul (OfNat.ofNat 6) (Nat.cast (Polynomial.natDegree β)))
+                (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)))) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4))))
+        (HPow.hPow (Nat.cast p) (HDiv.hDiv (OfNat.ofNat 40) (OfNat.ofNat 21))))
+      (HMul.hMul (HMul.hMul (Real.sqrt (OfNat.ofNat 2)) (Nat.cast p))
+        (Real.sqrt
+          (Finset.sum A
+            (fun (a : Units (ZMod p)) => HSub.hSub (Nat.cast (Finset.card X)) (Nat.cast (Finset.card (dom a))))))))) :=
+  _
+
+theorem PolySupp.ncard_edges_le_of_weil (p : Nat) :
+  forall [inst._@.PolySupp.Statement.1994810437._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  PolySupp.WeilKloosterman p → (forall (β : Polynomial (ZMod p)),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall (P : PolySupp.Palette (ZMod p)),
+  (forall (a : Units (ZMod p)),
+    Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.b P a) (Polynomial.eval (Units.val a) β)) →
+  (forall (X : Finset (ZMod p)),
+  (forall (a : Units (ZMod p)),
+    Membership.mem (PolySupp.Palette.A P) a → HasSubset.Subset (PolySupp.Palette.dom P a) X) →
+  PolySupp.Palette.CondB P → LE.le (Nat.cast (Set.ncard (SimpleGraph.edgeSet (PolySupp.Palette.graph P))))
+    (HAdd.hAdd
+      (HMul.hMul (PolySupp.polyConst (Polynomial.natDegree β))
+        (HPow.hPow (Nat.cast p) (HDiv.hDiv (OfNat.ofNat 19) (OfNat.ofNat 10))))
+      (HMul.hMul (HMul.hMul (Real.sqrt (OfNat.ofNat 2)) (Nat.cast p)) (Real.sqrt (PolySupp.Palette.R P X))))))) :=
+  _
+
+theorem PolySupp.ncard_edges_le_unconditional (p : Nat) :
+  forall [inst._@.PolySupp.Statement.546649923._hygCtx._hyg.5 : Fact (Nat.Prime p)] (β : Polynomial (ZMod p)),
+  LE.le (OfNat.ofNat 2) (Polynomial.natDegree β) → (forall (P : PolySupp.Palette (ZMod p)),
+  (forall (a : Units (ZMod p)),
+    Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.b P a) (Polynomial.eval (Units.val a) β)) →
+  (forall (X : Finset (ZMod p)),
+  (forall (a : Units (ZMod p)),
+    Membership.mem (PolySupp.Palette.A P) a → HasSubset.Subset (PolySupp.Palette.dom P a) X) →
+  PolySupp.Palette.CondB P → LE.le (Nat.cast (Set.ncard (SimpleGraph.edgeSet (PolySupp.Palette.graph P))))
+    (HAdd.hAdd
+      (HMul.hMul (PolySupp.elemConst (Polynomial.natDegree β))
+        (HPow.hPow (Nat.cast p) (HDiv.hDiv (OfNat.ofNat 40) (OfNat.ofNat 21))))
+      (HMul.hMul (HMul.hMul (Real.sqrt (OfNat.ofNat 2)) (Nat.cast p)) (Real.sqrt (PolySupp.Palette.R P X)))))) :=
+  _
+
+theorem PolySupp.exists_const_unconditional (D : Nat) (hD : LE.le (OfNat.ofNat 2) D) :
+  Exists
+    (fun (C : Real) =>
+    forall (p : Nat) [inst._@.PolySupp.Statement.2995310744._hygCtx._hyg.25 : Fact (Nat.Prime p)]
+      (β : Polynomial (ZMod p)),
+    Eq (Polynomial.natDegree β) D → (forall (P : PolySupp.Palette (ZMod p)),
+    (forall (a : Units (ZMod p)),
+      Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.b P a) (Polynomial.eval (Units.val a) β)) →
+    (forall (X : Finset (ZMod p)),
+    (forall (a : Units (ZMod p)),
+      Membership.mem (PolySupp.Palette.A P) a → HasSubset.Subset (PolySupp.Palette.dom P a) X) →
+    PolySupp.Palette.CondB P → LE.le (Nat.cast (PolySupp.Palette.m P))
+      (HAdd.hAdd (HMul.hMul C (HPow.hPow (Nat.cast p) (HDiv.hDiv (OfNat.ofNat 40) (OfNat.ofNat 21))))
+        (HMul.hMul (HMul.hMul (Real.sqrt (OfNat.ofNat 2)) (Nat.cast p)) (Real.sqrt (PolySupp.Palette.R P X))))))) :=
+  _
+
+theorem PolySupp.edges_small_unconditional (D : Nat) (hD : LE.le (OfNat.ofNat 2) D) :
+  forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (η : Real) =>
+    And (LT.lt (OfNat.ofNat 0) η)
+      (Exists
+        (fun (p₀ : Nat) =>
+        forall (p : Nat) [inst._@.PolySupp.Statement.3305997981._hygCtx._hyg.51 : Fact (Nat.Prime p)],
+        LE.le p₀ p → (forall (β : Polynomial (ZMod p)),
+        Eq (Polynomial.natDegree β) D → (forall (P : PolySupp.Palette (ZMod p)),
+        (forall (a : Units (ZMod p)),
+          Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.b P a)
+            (Polynomial.eval (Units.val a) β)) →
+        (forall (X : Finset (ZMod p)),
+        (forall (a : Units (ZMod p)),
+          Membership.mem (PolySupp.Palette.A P) a → HasSubset.Subset (PolySupp.Palette.dom P a) X) →
+        PolySupp.Palette.CondB P → LE.le (PolySupp.Palette.R P X)
+            (HMul.hMul η (HPow.hPow (Nat.cast p) (OfNat.ofNat 2))) →
+        LE.le (Nat.cast (PolySupp.Palette.m P)) (HMul.hMul ε (HPow.hPow (Nat.cast p) (OfNat.ofNat 2))))))))) :=
+  _
+
+theorem PolySupp.master_of_weil (p : Nat) :
+  forall [inst._@.PolySupp.Statement.1827058630._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  PolySupp.WeilKloosterman p → (forall (P : PolySupp.Palette (ZMod p)) (X : Finset (ZMod p)),
+  (forall (a : Units (ZMod p)),
+    Membership.mem (PolySupp.Palette.A P) a → HasSubset.Subset (PolySupp.Palette.dom P a) X) →
+  PolySupp.Palette.CondB P → (forall (L : Nat),
+  (forall (u v : ZMod p),
+    LE.le
+      (Finset.card
+        (Finset.filter
+          (fun (a : Units (ZMod p)) => Eq (PolySupp.Palette.b P a) (HAdd.hAdd (HMul.hMul u (Units.val a)) v))
+          (PolySupp.Palette.A P))) L) →
+  (forall {lam : Real},
+  LE.le (OfNat.ofNat 0) lam → LE.le
+      (HMul.hMul (HSub.hSub (Nat.cast p) (OfNat.ofNat 1))
+        (Nat.cast (Finset.card (PolySupp.quotEnergy (PolySupp.Palette.A P) (PolySupp.Palette.b P)))))
+      (HPow.hPow lam (OfNat.ofNat 4)) →
+  LE.le
+      (HAdd.hAdd
+        (HMul.hMul (Nat.cast p)
+          (HMul.hMul (HAdd.hAdd (Nat.cast L) (OfNat.ofNat 1))
+            (HPow.hPow (Nat.cast (PolySupp.Palette.d P)) (OfNat.ofNat 2))))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Real.sqrt (Nat.cast p)))
+          (Nat.cast (Finset.card (PolySupp.energySet (PolySupp.Palette.A P)))))) (HPow.hPow lam (OfNat.ofNat 4)) →
+  LE.le
+    (HMul.hMul (HAdd.hAdd (Nat.cast (PolySupp.Palette.d P)) lam)
+      (HPow.hPow (Nat.cast (PolySupp.Palette.m P)) (OfNat.ofNat 2)))
+    (HMul.hMul (HPow.hPow (Nat.cast p) (OfNat.ofNat 2))
+      (HAdd.hAdd (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) lam) (Nat.cast (PolySupp.Palette.m P)))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Nat.cast (PolySupp.Palette.d P))) (PolySupp.Palette.R P X))))))) :=
+  _
+
+theorem PolySupp.master_bound_of_weil (p : Nat) :
+  forall [inst._@.PolySupp.Statement.2851450499._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  PolySupp.WeilKloosterman p → (forall (P : PolySupp.Palette (ZMod p)) (X : Finset (ZMod p)),
+  (forall (a : Units (ZMod p)),
+    Membership.mem (PolySupp.Palette.A P) a → HasSubset.Subset (PolySupp.Palette.dom P a) X) →
+  PolySupp.Palette.CondB P → LT.lt (OfNat.ofNat 0) (PolySupp.Palette.d P) → (forall (L : Nat),
+  (forall (u v : ZMod p),
+    LE.le
+      (Finset.card
+        (Finset.filter
+          (fun (a : Units (ZMod p)) => Eq (PolySupp.Palette.b P a) (HAdd.hAdd (HMul.hMul u (Units.val a)) v))
+          (PolySupp.Palette.A P))) L) →
+  (forall {lam : Real},
+  LE.le (OfNat.ofNat 0) lam → LE.le
+      (HMul.hMul (HSub.hSub (Nat.cast p) (OfNat.ofNat 1))
+        (Nat.cast (Finset.card (PolySupp.quotEnergy (PolySupp.Palette.A P) (PolySupp.Palette.b P)))))
+      (HPow.hPow lam (OfNat.ofNat 4)) →
+  LE.le
+      (HAdd.hAdd
+        (HMul.hMul (Nat.cast p)
+          (HMul.hMul (HAdd.hAdd (Nat.cast L) (OfNat.ofNat 1))
+            (HPow.hPow (Nat.cast (PolySupp.Palette.d P)) (OfNat.ofNat 2))))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Real.sqrt (Nat.cast p)))
+          (Nat.cast (Finset.card (PolySupp.energySet (PolySupp.Palette.A P)))))) (HPow.hPow lam (OfNat.ofNat 4)) →
+  LE.le (Nat.cast (PolySupp.Palette.m P))
+    (HAdd.hAdd
+      (HDiv.hDiv (HMul.hMul (HPow.hPow (Nat.cast p) (OfNat.ofNat 2)) (HAdd.hAdd (OfNat.ofNat 1) lam))
+        (Nat.cast (PolySupp.Palette.d P)))
+      (HMul.hMul (HMul.hMul (Real.sqrt (OfNat.ofNat 2)) (Nat.cast p)) (Real.sqrt (PolySupp.Palette.R P X))))))) :=
+  _
+
+theorem PolySupp.weilKloosterman_of_le_five (p : Nat) :
+  forall [inst._@.PolySupp.Sanity.2907987951._hygCtx._hyg.5 : Fact (Nat.Prime p)],
+  LE.le p (OfNat.ofNat 5) → PolySupp.WeilKloosterman p :=
+  _
+
+theorem PolySupp.condB_of_single.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Sanity.827337257._hygCtx._hyg.3 : Field F] (P : PolySupp.Palette F)
+    (a : Units F),
+  Eq (PolySupp.Palette.A P) (Singleton.singleton a) → PolySupp.Palette.CondB P :=
+  _
+
+theorem PolySupp.exceptional_iff_collinear.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.Collinear.2711248124._hygCtx._hyg.3 : Field F] (b : Units F → F)
+    (a y c : Units F),
+  Ne a y → Iff (And (Eq (PolySupp.kap1 b a y c) (OfNat.ofNat 0)) (Eq (PolySupp.kap2 b a y c) (OfNat.ofNat 0)))
+    (Exists
+      (fun (u : F) =>
+      Exists
+        (fun (v : F) =>
+        And (Eq (b a) (HAdd.hAdd (HMul.hMul u (Units.val a)) v))
+          (And (Eq (b y) (HAdd.hAdd (HMul.hMul u (Units.val y)) v))
+            (And (Eq (b c) (HAdd.hAdd (HMul.hMul u (Units.val c)) v))
+              (Eq (b (HMul.hMul (HMul.hMul y c) (Inv.inv a)))
+                (HAdd.hAdd (HMul.hMul u (Units.val (HMul.hMul (HMul.hMul y c) (Inv.inv a)))) v))))))) :=
+  _
+
+theorem PolySupp.mulRothNumber_univ_le.{u_1} :
+  forall {G : Type u_1} [inst._@.PolySupp.CommonSupport.2478058377._hygCtx._hyg.3 : CommGroup G]
+    [inst._@.PolySupp.CommonSupport.2478058377._hygCtx._hyg.6 : Fintype G]
+    [inst._@.PolySupp.CommonSupport.2478058377._hygCtx._hyg.9 : DecidableEq G]
+    [inst._@.PolySupp.CommonSupport.2478058377._hygCtx._hyg.12 : IsCyclic G],
+  LE.le (DFunLike.coe mulRothNumber Finset.univ) (DFunLike.coe rothNumberNat (Fintype.card G)) :=
+  _
+
+theorem PolySupp.pencil_le_mulRothNumber.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.CommonSupport.3408550846._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.CommonSupport.3408550846._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.CommonSupport.3408550846._hygCtx._hyg.9 : DecidableEq F] {P : PolySupp.Palette F},
+  PolySupp.Palette.CondB P → (forall {X : Finset F},
+  (forall (a : Units F), Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.dom P a) X) → (forall (u v :
+      F),
+  LE.le
+    (HMul.hMul
+      (Finset.card
+        (Finset.filter (fun (a : Units F) => Eq (PolySupp.Palette.b P a) (HAdd.hAdd (HMul.hMul u (Units.val a)) v))
+          (PolySupp.Palette.A P))) (HSub.hSub (Finset.card X) (OfNat.ofNat 1)))
+    (HMul.hMul (Fintype.card (Units F)) (DFunLike.coe mulRothNumber Finset.univ)))) :=
+  _
+
+theorem PolySupp.pencil_le_rothNumberNat.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.CommonSupport.375218593._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.CommonSupport.375218593._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.CommonSupport.375218593._hygCtx._hyg.9 : DecidableEq F] {P : PolySupp.Palette F},
+  PolySupp.Palette.CondB P → (forall {X : Finset F},
+  (forall (a : Units F), Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.dom P a) X) → (forall (u v :
+      F),
+  LE.le
+    (HMul.hMul
+      (Finset.card
+        (Finset.filter (fun (a : Units F) => Eq (PolySupp.Palette.b P a) (HAdd.hAdd (HMul.hMul u (Units.val a)) v))
+          (PolySupp.Palette.A P))) (HSub.hSub (Finset.card X) (OfNat.ofNat 1)))
+    (HMul.hMul (HSub.hSub (Fintype.card F) (OfNat.ofNat 1))
+      (DFunLike.coe rothNumberNat (HSub.hSub (Fintype.card F) (OfNat.ofNat 1)))))) :=
+  _
+
+theorem PolySupp.common_support_of_affineEnergy :
+  forall {C₀ : Real},
+  LE.le (OfNat.ofNat 0) C₀ → PolySupp.AffineEnergyBound C₀ → (forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (p₀ : Nat) =>
+    forall (p : Nat) [inst._@.PolySupp.CommonQualitative.1662319099._hygCtx._hyg.35 : Fact (Nat.Prime p)],
+    LE.le p₀ p → (forall (P : PolySupp.Palette (ZMod p)) (X : Finset (ZMod p)),
+    (forall (a : Units (ZMod p)), Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.dom P a) X) →
+    PolySupp.Palette.CondB P → LE.le (Nat.cast (PolySupp.Palette.m P))
+      (HMul.hMul ε (HPow.hPow (Nat.cast p) (OfNat.ofNat 2)))))) :=
+  _
+
+theorem PolySupp.no_table_rectangle.{u_1} :
+  forall {F : Type u_1} [inst._@.PolySupp.NearCommon.3877893435._hygCtx._hyg.3 : Field F]
+    [inst._@.PolySupp.NearCommon.3877893435._hygCtx._hyg.6 : Fintype F]
+    [inst._@.PolySupp.NearCommon.3877893435._hygCtx._hyg.9 : DecidableEq F] {P : PolySupp.Palette F},
+  PolySupp.Palette.CondB P → (forall (u v : F) {T : Finset (Units F)},
+  (forall (a : Units F),
+    Membership.mem T a → And (Membership.mem (PolySupp.Palette.A P) a)
+      (Eq (PolySupp.Palette.b P a) (HAdd.hAdd (HMul.hMul u (Units.val a)) v))) →
+  (forall {S : Finset (Prod (Units F) (Units F))},
+  (forall (z : Prod (Units F) (Units F)),
+    Membership.mem S z → And (Membership.mem T (HMul.hMul (Prod.fst z) (Prod.snd z)))
+      (Membership.mem (PolySupp.Palette.dom P (HMul.hMul (Prod.fst z) (Prod.snd z)))
+        (HSub.hSub (Units.val (Inv.inv (Prod.fst z))) u))) →
+  (forall {x x' y y' : Units F},
+  Membership.mem S (Prod.mk x y) → Membership.mem S (Prod.mk x y') → Membership.mem S (Prod.mk x' y) →
+  Membership.mem S (Prod.mk x' y') → Eq (HMul.hMul x y) (HMul.hMul x' y') → Eq x x'))) :=
+  _
+
+theorem PolySupp.small_of_lines :
+  forall {C₀ : Real},
+  LE.le (OfNat.ofNat 0) C₀ → PolySupp.AffineEnergyBound C₀ → (forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (σ : Real) =>
+    And (LT.lt (OfNat.ofNat 0) σ)
+      (Exists
+        (fun (p₁ : Nat) =>
+        forall (p : Nat) [inst._@.PolySupp.NearCommon.1642661257._hygCtx._hyg.53 : Fact (Nat.Prime p)],
+        LE.le p₁ p → (forall (P : PolySupp.Palette (ZMod p)) (X : Finset (ZMod p)),
+        (forall (a : Units (ZMod p)),
+          Membership.mem (PolySupp.Palette.A P) a → HasSubset.Subset (PolySupp.Palette.dom P a) X) →
+        PolySupp.Palette.CondB P → (forall (u v : ZMod p),
+          LE.le
+            (Nat.cast
+              (Finset.card
+                (Finset.filter
+                  (fun (a : Units (ZMod p)) => Eq (PolySupp.Palette.b P a) (HAdd.hAdd (HMul.hMul u (Units.val a)) v))
+                  (PolySupp.Palette.A P)))) (HMul.hMul σ (Nat.cast p))) →
+        LE.le (PolySupp.Palette.R P X)
+            (HMul.hMul (HDiv.hDiv (HPow.hPow ε (OfNat.ofNat 2)) (OfNat.ofNat 16))
+              (HPow.hPow (Nat.cast p) (OfNat.ofNat 2))) →
+        LE.le (Nat.cast (PolySupp.Palette.m P)) (HMul.hMul ε (HPow.hPow (Nat.cast p) (OfNat.ofNat 2)))))))) :=
+  _
+
+theorem PolySupp.near_common_support :
+  forall {C₀ : Real},
+  LE.le (OfNat.ofNat 0) C₀ → PolySupp.AffineEnergyBound C₀ → PolySupp.GroupTableTheorem → (forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (η : Real) =>
+    And (LT.lt (OfNat.ofNat 0) η)
+      (Exists
+        (fun (p₀ : Nat) =>
+        forall (p : Nat) [inst._@.PolySupp.NearCommon.327138089._hygCtx._hyg.54 : Fact (Nat.Prime p)],
+        LE.le p₀ p → (forall (P : PolySupp.Palette (ZMod p)) (X : Finset (ZMod p)),
+        (forall (a : Units (ZMod p)),
+          Membership.mem (PolySupp.Palette.A P) a → HasSubset.Subset (PolySupp.Palette.dom P a) X) →
+        PolySupp.Palette.CondB P → LE.le (PolySupp.Palette.R P X)
+            (HMul.hMul η (HPow.hPow (Nat.cast p) (OfNat.ofNat 2))) →
+        LE.le (Nat.cast (PolySupp.Palette.m P)) (HMul.hMul ε (HPow.hPow (Nat.cast p) (OfNat.ofNat 2)))))))) :=
+  _
+
+theorem PolySupp.rate_terms :
+  forall {p d x L F C₀ C ρ a f s : Real},
+  LE.le (OfNat.ofNat 1) p → LE.le (OfNat.ofNat 0) C₀ → Eq C
+      (HMul.hMul (OfNat.ofNat 128) (HAdd.hAdd C₀ (OfNat.ofNat 1))) →
+  LT.lt (OfNat.ofNat 0) a → LE.le a (OfNat.ofNat 1) → Eq (HMul.hMul (HPow.hPow a (OfNat.ofNat 11)) p)
+      (OfNat.ofNat 1) →
+  LE.le (OfNat.ofNat 0) f → Eq (HPow.hPow f (OfNat.ofNat 6)) F → LE.le (HMul.hMul C (HAdd.hAdd a f)) ρ → LE.le
+      (HMul.hMul ρ p) d →
+  Eq (HMul.hMul d x) (HMul.hMul ρ (HPow.hPow p (OfNat.ofNat 2))) → LE.le (HMul.hMul L x)
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow p (OfNat.ofNat 2))) F) →
+  Eq (HPow.hPow s (OfNat.ofNat 2)) (HPow.hPow d (OfNat.ofNat 5)) → And
+    (LE.le (HMul.hMul (HMul.hMul C₀ p) s)
+      (HDiv.hDiv (HMul.hMul (HPow.hPow ρ (OfNat.ofNat 4)) (HPow.hPow d (OfNat.ofNat 4))) (OfNat.ofNat 64)))
+    (And
+      (LE.le (HMul.hMul (HMul.hMul (HMul.hMul (HAdd.hAdd C₀ (OfNat.ofNat 1)) p) L) (HPow.hPow d (OfNat.ofNat 2)))
+        (HDiv.hDiv (HMul.hMul (HPow.hPow ρ (OfNat.ofNat 4)) (HPow.hPow d (OfNat.ofNat 4))) (OfNat.ofNat 64)))
+      (And
+        (LE.le (HMul.hMul p (HPow.hPow d (OfNat.ofNat 2)))
+          (HDiv.hDiv (HMul.hMul (HPow.hPow ρ (OfNat.ofNat 4)) (HPow.hPow d (OfNat.ofNat 4))) (OfNat.ofNat 64)))
+        (And
+          (LE.le (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Real.sqrt p)) (HPow.hPow d (OfNat.ofNat 3)))
+            (HDiv.hDiv (HMul.hMul (HPow.hPow ρ (OfNat.ofNat 4)) (HPow.hPow d (OfNat.ofNat 4))) (OfNat.ofNat 64)))
+          (LT.lt (HMul.hMul (OfNat.ofNat 2) (HPow.hPow p (OfNat.ofNat 2)))
+            (HMul.hMul d (HMul.hMul ρ (HPow.hPow p (OfNat.ofNat 2)))))))) :=
+  _
+
+theorem PolySupp.common_support_rate :
+  forall {C₀ : Real},
+  LE.le (OfNat.ofNat 0) C₀ → PolySupp.AffineEnergyBound C₀ → (forall (p : Nat)
+    [inst._@.PolySupp.CommonRate.3040283807._hygCtx._hyg.15 : Fact (Nat.Prime p)],
+  PolySupp.WeilKloosterman p → (forall (P : PolySupp.Palette (ZMod p)) (X : Finset (ZMod p)),
+  (forall (a : Units (ZMod p)), Membership.mem (PolySupp.Palette.A P) a → Eq (PolySupp.Palette.dom P a) X) →
+  PolySupp.Palette.CondB P → LE.le (Nat.cast (PolySupp.Palette.m P))
+    (HMul.hMul
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 128) (HAdd.hAdd C₀ (OfNat.ofNat 1)))
+        (HPow.hPow (Nat.cast p) (OfNat.ofNat 2)))
+      (HAdd.hAdd (HPow.hPow (Nat.cast p) (HDiv.hDiv (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 11)))
+        (HPow.hPow (HDiv.hDiv (Nat.cast (DFunLike.coe rothNumberNat (HSub.hSub p (OfNat.ofNat 1)))) (Nat.cast p))
+          (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 6))))))) :=
+  _
+
+inductive PolySupp.Palette.{u_1} (F : Type u_1) [inst._@.PolySupp.Core.1973613471._hygCtx._hyg.3 : Field F] : Type u_1
+
+def PolySupp.WeilKloosterman (p : Nat) :
+  forall [inst._@.PolySupp.Main.3513746445._hygCtx._hyg.5 : Fact (Nat.Prime p)], Prop :=
+  fun [inst._@.PolySupp.Main.3513746445._hygCtx._hyg.5 : Fact (Nat.Prime p)] =>
+  forall (α γ : ZMod p),
+  Ne α (OfNat.ofNat 0) → Ne γ (OfNat.ofNat 0) → LE.le
+    (Norm.norm
+      (Finset.sum Finset.univ
+        (fun (r : Units (ZMod p)) =>
+        DFunLike.coe ZMod.stdAddChar (HAdd.hAdd (HMul.hMul α (Units.val r)) (HMul.hMul γ (Units.val (Inv.inv r)))))))
+    (HMul.hMul (OfNat.ofNat 2) (Real.sqrt (Nat.cast p)))
+
+def PolySupp.AffineEnergyBound (a._@._internal._hyg.0 : Real) : Prop :=
+  forall (p : Nat) [inst._@.PolySupp.CommonQualitative.2341992660._hygCtx._hyg.11 : Fact (Nat.Prime p)]
+    (A : Finset (Units (ZMod p))) (b : Units (ZMod p) → ZMod p) (L : Nat),
+  (forall (u v : ZMod p),
+    LE.le
+      (Finset.card (Finset.filter (fun (a : Units (ZMod p)) => Eq (b a) (HAdd.hAdd (HMul.hMul u (Units.val a)) v)) A))
+      L) →
+  LE.le (Nat.cast (Finset.card (PolySupp.quotEnergy A b)))
+    (HMul.hMul a._@._internal._hyg.0
+      (HAdd.hAdd (HPow.hPow (Nat.cast (Finset.card A)) (HDiv.hDiv (OfNat.ofNat 5) (OfNat.ofNat 2)))
+        (HMul.hMul (Nat.cast L) (HPow.hPow (Nat.cast (Finset.card A)) (OfNat.ofNat 2)))))
+
+def PolySupp.GroupTableTheorem :
+  Prop :=
+  forall (δ : Real),
+  LT.lt (OfNat.ofNat 0) δ → Exists
+    (fun (n₀ : Nat) =>
+    forall (G : Type 0) [inst._@.PolySupp.NearCommon.2072976580._hygCtx._hyg.29 : CommGroup G]
+      [inst._@.PolySupp.NearCommon.2072976580._hygCtx._hyg.32 : Fintype G]
+      [inst._@.PolySupp.NearCommon.2072976580._hygCtx._hyg.35 : DecidableEq G],
+    LE.le n₀ (Fintype.card G) → (forall (S : Finset (Prod G G)),
+    LE.le (HMul.hMul δ (HPow.hPow (Nat.cast (Fintype.card G)) (OfNat.ofNat 2))) (Nat.cast (Finset.card S)) → Exists
+      (fun (x : G) =>
+      Exists
+        (fun (x' : G) =>
+        Exists
+          (fun (y : G) =>
+          Exists
+            (fun (y' : G) =>
+            And (Ne x x')
+              (And (Ne y y')
+                (And (Membership.mem S (Prod.mk x y))
+                  (And (Membership.mem S (Prod.mk x y'))
+                    (And (Membership.mem S (Prod.mk x' y))
+                      (And (Membership.mem S (Prod.mk x' y')) (Eq (HMul.hMul x y) (HMul.hMul x' y')))))))))))))
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 53985 declarations with no errors

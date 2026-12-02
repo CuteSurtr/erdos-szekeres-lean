@@ -1,0 +1,240 @@
+theorem ErdosSzekeres.RotationInterval.IsTwoChoice.exists_rep.{u_1} :
+  forall {α : Type u_1} [inst._@.RotInterval.Order.376498142._hygCtx._hyg.3 : DecidableEq α]
+    {ex : Finset α → Finset α} (E : Finset α),
+  ErdosSzekeres.RotationInterval.IsTwoChoice E ex → Exists
+    (fun (l : α → Int) => Exists (fun (r : α → Int) => ErdosSzekeres.RotationInterval.Rep E ex l r)) :=
+  _
+
+theorem ErdosSzekeres.RotationInterval.OrbitFamily.anti_exchange :
+  forall {f : AffineMap Real ErdosSzekeres.Point ErdosSzekeres.Point} {O S : Finset (Finset ErdosSzekeres.Point)},
+  ErdosSzekeres.RotationInterval.OrbitFamily f O → HasSubset.Subset S O → (forall {U V :
+      Finset ErdosSzekeres.Point},
+  Membership.mem O U → Membership.mem O V → Ne U V → Not
+      (HasSubset.Subset (Finset.toSet U) (ErdosSzekeres.RotationInterval.hull S)) →
+  HasSubset.Subset (Finset.toSet U) (ErdosSzekeres.RotationInterval.hull (Insert.insert V S)) → Not
+    (HasSubset.Subset (Finset.toSet V) (ErdosSzekeres.RotationInterval.hull (Insert.insert U S)))) :=
+  _
+
+theorem ErdosSzekeres.RotationInterval.four_orbit_polygon :
+  forall {k : Nat},
+  LE.le (OfNat.ofNat 2) k → (forall {c : ErdosSzekeres.Point} {A B X Y : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.RotationInterval.IsOrbit c k A → ErdosSzekeres.RotationInterval.IsOrbit c k B →
+  ErdosSzekeres.RotationInterval.IsOrbit c k X → ErdosSzekeres.RotationInterval.IsOrbit c k Y → Ne A B → Ne A
+      X →
+  Ne A Y → Ne B X → Ne B Y → Ne X Y → Not
+      (HasSubset.Subset (Finset.toSet A) (DFunLike.coe (convexHull Real) (Finset.toSet B))) →
+  Not (HasSubset.Subset (Finset.toSet B) (DFunLike.coe (convexHull Real) (Finset.toSet A))) → Not
+      (HasSubset.Subset (Finset.toSet A) (DFunLike.coe (convexHull Real) (Finset.toSet X))) →
+  Not (HasSubset.Subset (Finset.toSet X) (DFunLike.coe (convexHull Real) (Finset.toSet A))) → Not
+      (HasSubset.Subset (Finset.toSet B) (DFunLike.coe (convexHull Real) (Finset.toSet X))) →
+  Not (HasSubset.Subset (Finset.toSet X) (DFunLike.coe (convexHull Real) (Finset.toSet B))) → HasSubset.Subset
+      (Finset.toSet X) (DFunLike.coe (convexHull Real) (Union.union (Finset.toSet A) (Finset.toSet B))) →
+  HasSubset.Subset (Finset.toSet Y) (DFunLike.coe (convexHull Real) (Union.union (Finset.toSet A) (Finset.toSet X))) →
+  HasSubset.Subset (Finset.toSet Y) (DFunLike.coe (convexHull Real) (Union.union (Finset.toSet B) (Finset.toSet X))) →
+  Not (HasSubset.Subset (Finset.toSet Y) (DFunLike.coe (convexHull Real) (Finset.toSet X))) →
+  ErdosSzekeres.HasConvexNGon (HDiv.hDiv (HMul.hMul (OfNat.ofNat 5) k) (OfNat.ofNat 2))
+    (Union.union (Union.union (Union.union A B) X) Y)) :=
+  _
+
+theorem ErdosSzekeres.RotationInterval.representable_or_polygon :
+  forall {k : Nat},
+  LE.le (OfNat.ofNat 2) k → (forall {c : ErdosSzekeres.Point} {O : Finset (Finset ErdosSzekeres.Point)},
+  (forall (T : Finset ErdosSzekeres.Point), Membership.mem O T → ErdosSzekeres.RotationInterval.IsOrbit c k T) → Or
+    (ErdosSzekeres.RotationInterval.IntervalRepresentable O)
+    (Exists
+      (fun (F : Finset (Finset ErdosSzekeres.Point)) =>
+      And (HasSubset.Subset F O)
+        (And (LE.le (Finset.card F) (OfNat.ofNat 4))
+          (ErdosSzekeres.HasConvexNGon (HDiv.hDiv (HMul.hMul (OfNat.ofNat 5) k) (OfNat.ofNat 2))
+            (Finset.biUnion F id)))))) :=
+  _
+
+theorem ErdosSzekeres.RotationInterval.four_orbits_of_not_representable :
+  forall {k : Nat},
+  LE.le (OfNat.ofNat 2) k → (forall {c : ErdosSzekeres.Point} {P : Finset ErdosSzekeres.Point},
+  Not (ErdosSzekeres.RotationInterval.IntervalRepresentable (ErdosSzekeres.RotationInterval.orbits c k P)) → Exists
+    (fun (F : Finset (Finset ErdosSzekeres.Point)) =>
+    And (HasSubset.Subset F (ErdosSzekeres.RotationInterval.orbits c k P))
+      (And (LE.le (Finset.card F) (OfNat.ofNat 4))
+        (ErdosSzekeres.HasConvexNGon (HDiv.hDiv (HMul.hMul (OfNat.ofNat 5) k) (OfNat.ofNat 2))
+          (Finset.biUnion F id))))) :=
+  _
+
+theorem ErdosSzekeres.RotationInterval.four_orbits_of_not_byIntervals :
+  forall {k : Nat},
+  LE.le (OfNat.ofNat 2) k → (forall {c : ErdosSzekeres.Point} {P : Finset ErdosSzekeres.Point},
+  Not (ErdosSzekeres.RotationInterval.RepresentableByIntervals (ErdosSzekeres.RotationInterval.orbits c k P)) → Exists
+    (fun (F : Finset (Finset ErdosSzekeres.Point)) =>
+    And (HasSubset.Subset F (ErdosSzekeres.RotationInterval.orbits c k P))
+      (And (LE.le (Finset.card F) (OfNat.ofNat 4))
+        (ErdosSzekeres.HasConvexNGon (HDiv.hDiv (HMul.hMul (OfNat.ofNat 5) k) (OfNat.ofNat 2))
+          (Finset.biUnion F id))))) :=
+  _
+
+theorem ErdosSzekeres.RotationInterval.interval_theorem_generalPosition :
+  forall {k : Nat},
+  LE.le (OfNat.ofNat 2) k → (forall {c : ErdosSzekeres.Point} {P : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition P → ErdosSzekeres.RotationInterval.Invariant
+      (ErdosSzekeres.RotationInterval.rotAbout c (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast k))) P →
+  Not (ErdosSzekeres.HasConvexNGon (HDiv.hDiv (HMul.hMul (OfNat.ofNat 5) k) (OfNat.ofNat 2)) P) →
+  ErdosSzekeres.RotationInterval.IntervalRepresentable (ErdosSzekeres.RotationInterval.orbits c k P)) :=
+  _
+
+theorem ErdosSzekeres.RotationInterval.interval_theorem_intervals :
+  forall {k : Nat},
+  LE.le (OfNat.ofNat 2) k → (forall {c : ErdosSzekeres.Point} {P : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.RotationInterval.Invariant
+      (ErdosSzekeres.RotationInterval.rotAbout c (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast k))) P →
+  Not (ErdosSzekeres.HasConvexNGon (HDiv.hDiv (HMul.hMul (OfNat.ofNat 5) k) (OfNat.ofNat 2)) P) →
+  ErdosSzekeres.RotationInterval.RepresentableByIntervals (ErdosSzekeres.RotationInterval.orbits c k P)) :=
+  _
+
+theorem ErdosSzekeres.RotationInterval.interval_theorem_halfTurn :
+  forall {c : ErdosSzekeres.Point} {P : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.RotationInterval.Invariant (ErdosSzekeres.RotationInterval.rotAbout c Real.pi) P → Not
+      (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 5) P) →
+  ErdosSzekeres.RotationInterval.IntervalRepresentable (ErdosSzekeres.RotationInterval.orbits c (OfNat.ofNat 2) P) :=
+  _
+
+theorem ErdosSzekeres.RotationInterval.interval_theorem_threefold :
+  forall {c : ErdosSzekeres.Point} {P : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.RotationInterval.Invariant
+      (ErdosSzekeres.RotationInterval.rotAbout c (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 3))) P →
+  Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) P) → ErdosSzekeres.RotationInterval.IntervalRepresentable
+    (ErdosSzekeres.RotationInterval.orbits c (OfNat.ofNat 3) P) :=
+  _
+
+theorem ErdosSzekeres.RotationInterval.interval_theorem_order :
+  forall {k m : Nat},
+  LE.le (OfNat.ofNat 2) k → Nat.Coprime m k → (forall {c : ErdosSzekeres.Point} {P : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.RotationInterval.Invariant
+      (ErdosSzekeres.RotationInterval.rotAbout c
+        (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast m)) (Nat.cast k))) P →
+  Not (ErdosSzekeres.HasConvexNGon (HDiv.hDiv (HMul.hMul (OfNat.ofNat 5) k) (OfNat.ofNat 2)) P) →
+  ErdosSzekeres.RotationInterval.IntervalRepresentable
+    (Finset.image
+      (ErdosSzekeres.RotationInterval.orbitFS
+        (ErdosSzekeres.RotationInterval.rotAbout c
+          (HDiv.hDiv (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast m)) (Nat.cast k))) k)
+      (Finset.erase P c))) :=
+  _
+
+theorem ErdosSzekeres.RotationInterval.not_byIntervals_of_obstruction :
+  forall {O : Finset (Finset ErdosSzekeres.Point)} {A B X Y : Finset ErdosSzekeres.Point},
+  Membership.mem O A → Membership.mem O B → Membership.mem O X → Membership.mem O Y → Not
+      (HasSubset.Subset (Finset.toSet X) (DFunLike.coe (convexHull Real) (Finset.toSet A))) →
+  Not (HasSubset.Subset (Finset.toSet X) (DFunLike.coe (convexHull Real) (Finset.toSet B))) → HasSubset.Subset
+      (Finset.toSet X) (DFunLike.coe (convexHull Real) (Union.union (Finset.toSet A) (Finset.toSet B))) →
+  HasSubset.Subset (Finset.toSet Y) (DFunLike.coe (convexHull Real) (Union.union (Finset.toSet A) (Finset.toSet X))) →
+  HasSubset.Subset (Finset.toSet Y) (DFunLike.coe (convexHull Real) (Union.union (Finset.toSet B) (Finset.toSet X))) →
+  Not (HasSubset.Subset (Finset.toSet Y) (DFunLike.coe (convexHull Real) (Finset.toSet X))) → Not
+    (ErdosSzekeres.RotationInterval.RepresentableByIntervals O) :=
+  _
+
+theorem ErdosSzekeres.RotationInterval.intervalRepresentable_iff_byIntervals :
+  forall {k : Nat},
+  LT.lt (OfNat.ofNat 0) k → (forall {c : ErdosSzekeres.Point} {O : Finset (Finset ErdosSzekeres.Point)},
+  (forall (T : Finset ErdosSzekeres.Point), Membership.mem O T → ErdosSzekeres.RotationInterval.IsOrbit c k T) → Iff
+    (ErdosSzekeres.RotationInterval.IntervalRepresentable O)
+    (ErdosSzekeres.RotationInterval.RepresentableByIntervals O)) :=
+  _
+
+theorem ErdosSzekeres.RotationInterval.IntervalRepresentable.containment :
+  forall {O : Finset (Finset ErdosSzekeres.Point)},
+  ErdosSzekeres.RotationInterval.IntervalRepresentable O → Exists
+    (fun (l : Finset ErdosSzekeres.Point → Nat) =>
+    Exists
+      (fun (r : Finset ErdosSzekeres.Point → Nat) =>
+      And (Set.InjOn l (Finset.toSet O))
+        (And (Set.InjOn r (Finset.toSet O))
+          (forall (T : Finset ErdosSzekeres.Point),
+          Membership.mem O T → (forall (U : Finset ErdosSzekeres.Point),
+          Membership.mem O U → Iff
+            (HasSubset.Subset (Finset.toSet T) (DFunLike.coe (convexHull Real) (Finset.toSet U)))
+            (And (LE.le (l T) (l U)) (LE.le (r T) (r U)))))))) :=
+  _
+
+theorem ErdosSzekeres.RotationInterval.sharpness :
+  forall {k : Nat},
+  LE.le (OfNat.ofNat 2) k → Exists
+    (fun (P : Finset ErdosSzekeres.Point) =>
+    And (Eq (Finset.card P) (HMul.hMul (OfNat.ofNat 4) k))
+      (And (ErdosSzekeres.GeneralPosition P)
+        (And
+          (ErdosSzekeres.RotationInterval.Invariant
+            (ErdosSzekeres.RotationInterval.rotAbout (OfNat.ofNat 0)
+              (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast k))) P)
+          (And (Eq (Finset.card (ErdosSzekeres.RotationInterval.orbits (OfNat.ofNat 0) k P)) (OfNat.ofNat 4))
+            (And
+              (Not
+                (ErdosSzekeres.RotationInterval.RepresentableByIntervals
+                  (ErdosSzekeres.RotationInterval.orbits (OfNat.ofNat 0) k P)))
+              (And
+                (Not
+                  (ErdosSzekeres.RotationInterval.IntervalRepresentable
+                    (ErdosSzekeres.RotationInterval.orbits (OfNat.ofNat 0) k P)))
+                (And (ErdosSzekeres.HasConvexNGon (HDiv.hDiv (HMul.hMul (OfNat.ofNat 5) k) (OfNat.ofNat 2)) P)
+                  (And
+                    (forall (S : Finset ErdosSzekeres.Point),
+                    HasSubset.Subset S P → ErdosSzekeres.ConvexPosition S → LE.le (Finset.card S)
+                      (HDiv.hDiv (HMul.hMul (OfNat.ofNat 5) k) (OfNat.ofNat 2)))
+                    (Not
+                      (ErdosSzekeres.HasConvexNGon
+                        (HAdd.hAdd (HDiv.hDiv (HMul.hMul (OfNat.ofNat 5) k) (OfNat.ofNat 2)) (OfNat.ofNat 1))
+                        P)))))))))) :=
+  _
+
+theorem ErdosSzekeres.RotationInterval.threshold_optimal :
+  forall {k : Nat},
+  LE.le (OfNat.ofNat 2) k → Not
+    (forall (c : ErdosSzekeres.Point) (P : Finset ErdosSzekeres.Point),
+    ErdosSzekeres.GeneralPosition P → ErdosSzekeres.RotationInterval.Invariant
+        (ErdosSzekeres.RotationInterval.rotAbout c (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast k))) P →
+    Not
+        (ErdosSzekeres.HasConvexNGon
+          (HAdd.hAdd (HDiv.hDiv (HMul.hMul (OfNat.ofNat 5) k) (OfNat.ofNat 2)) (OfNat.ofNat 1)) P) →
+    ErdosSzekeres.RotationInterval.IntervalRepresentable (ErdosSzekeres.RotationInterval.orbits c k P)) :=
+  _
+
+theorem ErdosSzekeres.RotationInterval.explicit_example :
+  And (Eq (Finset.card ErdosSzekeres.RotationInterval.exPts) (OfNat.ofNat 12))
+    (And (ErdosSzekeres.GeneralPosition ErdosSzekeres.RotationInterval.exPts)
+      (And
+        (ErdosSzekeres.RotationInterval.Invariant
+          (ErdosSzekeres.RotationInterval.rotAbout (OfNat.ofNat 0)
+            (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (OfNat.ofNat 3))) ErdosSzekeres.RotationInterval.exPts)
+        (And
+          (Eq
+            (Finset.card
+              (ErdosSzekeres.RotationInterval.orbits (OfNat.ofNat 0) (OfNat.ofNat 3)
+                ErdosSzekeres.RotationInterval.exPts)) (OfNat.ofNat 4))
+          (And
+            (Not
+              (ErdosSzekeres.RotationInterval.RepresentableByIntervals
+                (ErdosSzekeres.RotationInterval.orbits (OfNat.ofNat 0) (OfNat.ofNat 3)
+                  ErdosSzekeres.RotationInterval.exPts)))
+            (And
+              (Not
+                (ErdosSzekeres.RotationInterval.IntervalRepresentable
+                  (ErdosSzekeres.RotationInterval.orbits (OfNat.ofNat 0) (OfNat.ofNat 3)
+                    ErdosSzekeres.RotationInterval.exPts)))
+              (And (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) ErdosSzekeres.RotationInterval.exPts)
+                (Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 8) ErdosSzekeres.RotationInterval.exPts)))))))) :=
+  _
+
+theorem ErdosSzekeres.RotationInterval.interval_theorem :
+  forall {k : Nat},
+  LE.le (OfNat.ofNat 2) k → (forall {c : ErdosSzekeres.Point} {P : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.RotationInterval.Invariant
+      (ErdosSzekeres.RotationInterval.rotAbout c (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) Real.pi) (Nat.cast k))) P →
+  Not (ErdosSzekeres.HasConvexNGon (HDiv.hDiv (HMul.hMul (OfNat.ofNat 5) k) (OfNat.ofNat 2)) P) →
+  ErdosSzekeres.RotationInterval.IntervalRepresentable (ErdosSzekeres.RotationInterval.orbits c k P)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 26483 declarations with no errors

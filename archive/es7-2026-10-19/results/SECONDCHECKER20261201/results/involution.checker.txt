@@ -1,0 +1,690 @@
+theorem InvolutionCenter.canonical_center_of_free.{u_1} :
+  forall {E : Type u_1} (M : InvolutionCenter.Chirotope3 E),
+  InvolutionCenter.Chirotope3.Simple M → InvolutionCenter.Chirotope3.Acyclic M → (forall (h : Equiv.Perm E),
+  Eq (HMul.hMul h h) (OfNat.ofNat 1) → (forall (e : E), Ne (DFunLike.coe h e) e) →
+  InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe h) → Exists
+    (fun (N : InvolutionCenter.Chirotope3 (Option E)) =>
+    And (InvolutionCenter.IsFixedExtension M h N)
+      (And (forall (N' : InvolutionCenter.Chirotope3 (Option E)), InvolutionCenter.IsFixedExtension M h N' → Eq N' N)
+        (InvolutionCenter.CenterProperties M h N)))) :=
+  _
+
+theorem InvolutionCenter.existsUnique_of_uniform.{u_1} :
+  forall {E : Type u_1} (M : InvolutionCenter.Chirotope3 E),
+  InvolutionCenter.Chirotope3.Uniform M → InvolutionCenter.Chirotope3.Acyclic M → (forall (h : Equiv.Perm E),
+  Eq (HMul.hMul h h) (OfNat.ofNat 1) → Ne h (OfNat.ofNat 1) → InvolutionCenter.Chirotope3.Preserves M
+      (DFunLike.coe h) →
+  ExistsUnique (fun (N : InvolutionCenter.Chirotope3 (Option E)) => InvolutionCenter.IsFixedExtension M h N)) :=
+  _
+
+theorem InvolutionCenter.existsUnique_of_free.{u_1} :
+  forall {E : Type u_1} (M : InvolutionCenter.Chirotope3 E),
+  InvolutionCenter.Chirotope3.Simple M → InvolutionCenter.Chirotope3.Acyclic M → (forall (h : Equiv.Perm E),
+  Eq (HMul.hMul h h) (OfNat.ofNat 1) → (forall (e : E), Ne (DFunLike.coe h e) e) →
+  InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe h) → ExistsUnique
+    (fun (N : InvolutionCenter.Chirotope3 (Option E)) => InvolutionCenter.IsFixedExtension M h N)) :=
+  _
+
+theorem InvolutionCenter.existsUnique_of_moves.{u_1} :
+  forall {E : Type u_1} (M : InvolutionCenter.Chirotope3 E),
+  InvolutionCenter.Chirotope3.Acyclic M → (forall (h : Equiv.Perm E),
+  Eq (HMul.hMul h h) (OfNat.ofNat 1) → Exists
+      (fun (p : E) =>
+      Exists (fun (q : E) => Ne (InvolutionCenter.Chirotope3.χ M p (DFunLike.coe h p) q) (OfNat.ofNat 0))) →
+  InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe h) → ExistsUnique
+    (fun (N : InvolutionCenter.Chirotope3 (Option E)) => InvolutionCenter.IsFixedExtension M h N)) :=
+  _
+
+theorem InvolutionCenter.existsUnique_of_simple.{u_1} :
+  forall {E : Type u_1} (M : InvolutionCenter.Chirotope3 E),
+  InvolutionCenter.Chirotope3.Simple M → InvolutionCenter.Chirotope3.Acyclic M → (forall (h : Equiv.Perm E),
+  Eq (HMul.hMul h h) (OfNat.ofNat 1) → Ne h (OfNat.ofNat 1) → InvolutionCenter.Chirotope3.Preserves M
+      (DFunLike.coe h) →
+  ExistsUnique (fun (N : InvolutionCenter.Chirotope3 (Option E)) => InvolutionCenter.IsFixedExtension M h N)) :=
+  _
+
+theorem InvolutionCenter.IsFixedExtension.sign_formula.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : Equiv.Perm E}
+    {N : InvolutionCenter.Chirotope3 (Option E)},
+  InvolutionCenter.Chirotope3.Acyclic M → Eq (HMul.hMul h h) (OfNat.ofNat 1) → Exists
+      (fun (p : E) =>
+      Exists (fun (q : E) => Ne (InvolutionCenter.Chirotope3.χ M p (DFunLike.coe h p) q) (OfNat.ofNat 0))) →
+  InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe h) → InvolutionCenter.IsFixedExtension M h N → (forall (p
+      q :
+      E),
+  Eq (InvolutionCenter.Chirotope3.χ N (Option.some p) (Option.some q) Option.none)
+    (InvolutionCenter.Chirotope3.χ M p q (DFunLike.coe h p))) :=
+  _
+
+theorem InvolutionCenter.IsFixedExtension.localization.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : Equiv.Perm E}
+    {N : InvolutionCenter.Chirotope3 (Option E)},
+  InvolutionCenter.Chirotope3.Acyclic M → Eq (HMul.hMul h h) (OfNat.ofNat 1) → Exists
+      (fun (p : E) =>
+      Exists (fun (q : E) => Ne (InvolutionCenter.Chirotope3.χ M p (DFunLike.coe h p) q) (OfNat.ofNat 0))) →
+  InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe h) → InvolutionCenter.IsFixedExtension M h N → (forall {X :
+      E → SignType},
+  InvolutionCenter.Chirotope3.IsCocircuit M X → And (Exists (fun (p : E) => Eq (X p) (OfNat.ofNat 0)))
+    (And
+      (forall (p q : E),
+      Eq (X p) (OfNat.ofNat 0) → Eq (X q) (OfNat.ofNat 0) → Eq (X (DFunLike.coe h p)) (X (DFunLike.coe h q)))
+      (forall (p : E),
+      Eq (X p) (OfNat.ofNat 0) → And
+        (InvolutionCenter.Chirotope3.IsCocircuit N (fun (e : Option E) => Option.elim e (X (DFunLike.coe h p)) X))
+        (forall (Y : Option E → SignType),
+        InvolutionCenter.Chirotope3.IsCocircuit N Y → (forall (e : E), Eq (Y (Option.some e)) (X e)) → Eq
+          (Y Option.none) (X (DFunLike.coe h p)))))) :=
+  _
+
+theorem InvolutionCenter.IsFixedExtension.simple.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : Equiv.Perm E}
+    {N : InvolutionCenter.Chirotope3 (Option E)},
+  InvolutionCenter.Chirotope3.Simple M → InvolutionCenter.Chirotope3.Acyclic M → Eq (HMul.hMul h h)
+      (OfNat.ofNat 1) →
+  (forall (e : E), Ne (DFunLike.coe h e) e) → InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe h) →
+  InvolutionCenter.IsFixedExtension M h N → InvolutionCenter.Chirotope3.Simple N :=
+  _
+
+theorem InvolutionCenter.IsFixedExtension.circuit.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : Equiv.Perm E}
+    {N : InvolutionCenter.Chirotope3 (Option E)},
+  InvolutionCenter.Chirotope3.Simple M → InvolutionCenter.Chirotope3.Acyclic M → Eq (HMul.hMul h h)
+      (OfNat.ofNat 1) →
+  (forall (e : E), Ne (DFunLike.coe h e) e) → InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe h) →
+  InvolutionCenter.IsFixedExtension M h N → (forall (p : E),
+  Exists
+    (fun (C : Option E → SignType) =>
+    And (InvolutionCenter.Chirotope3.IsCircuit N C)
+      (And (Eq (C (Option.some p)) (OfNat.ofNat 1))
+        (And (Eq (C (Option.some (DFunLike.coe h p))) (OfNat.ofNat 1))
+          (And (Eq (C Option.none) (Neg.neg (OfNat.ofNat 1)))
+            (forall (e : E), Ne e p → Ne e (DFunLike.coe h p) → Eq (C (Option.some e)) (OfNat.ofNat 0))))))) :=
+  _
+
+theorem InvolutionCenter.IsFixedExtension.dependent_iff.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : Equiv.Perm E}
+    {N : InvolutionCenter.Chirotope3 (Option E)},
+  InvolutionCenter.Chirotope3.Acyclic M → Eq (HMul.hMul h h) (OfNat.ofNat 1) → Exists
+      (fun (p : E) =>
+      Exists (fun (q : E) => Ne (InvolutionCenter.Chirotope3.χ M p (DFunLike.coe h p) q) (OfNat.ofNat 0))) →
+  InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe h) → InvolutionCenter.IsFixedExtension M h N → (forall (p
+      q :
+      E),
+  Iff (Eq (InvolutionCenter.Chirotope3.χ N Option.none (Option.some p) (Option.some q)) (OfNat.ofNat 0))
+    (Eq (InvolutionCenter.Chirotope3.χ M p q (DFunLike.coe h p)) (OfNat.ofNat 0))) :=
+  _
+
+theorem InvolutionCenter.IsFixedExtension.dependent_iff_of_uniform.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : Equiv.Perm E}
+    {N : InvolutionCenter.Chirotope3 (Option E)},
+  InvolutionCenter.Chirotope3.Uniform M → InvolutionCenter.Chirotope3.Acyclic M → Eq (HMul.hMul h h)
+      (OfNat.ofNat 1) →
+  Ne h (OfNat.ofNat 1) → InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe h) →
+  InvolutionCenter.IsFixedExtension M h N → (forall (p q : E),
+  Iff (Eq (InvolutionCenter.Chirotope3.χ N Option.none (Option.some p) (Option.some q)) (OfNat.ofNat 0))
+    (Or (Eq q p) (Eq q (DFunLike.coe h p)))) :=
+  _
+
+theorem InvolutionCenter.IsFixedExtension.line_iff.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : Equiv.Perm E}
+    {N : InvolutionCenter.Chirotope3 (Option E)},
+  InvolutionCenter.Chirotope3.Simple M → InvolutionCenter.Chirotope3.Acyclic M → Eq (HMul.hMul h h)
+      (OfNat.ofNat 1) →
+  (forall (e : E), Ne (DFunLike.coe h e) e) → InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe h) →
+  InvolutionCenter.IsFixedExtension M h N → (forall (p q : E),
+  Iff (Eq (InvolutionCenter.Chirotope3.χ N Option.none (Option.some p) (Option.some q)) (OfNat.ofNat 0))
+    (forall (x : E),
+    Eq (InvolutionCenter.Chirotope3.χ M p q x) (OfNat.ofNat 0) → Eq
+      (InvolutionCenter.Chirotope3.χ M p q (DFunLike.coe h x)) (OfNat.ofNat 0))) :=
+  _
+
+theorem InvolutionCenter.IsFixedExtension.unique_up_to_sign.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : Equiv.Perm E}
+    {N : InvolutionCenter.Chirotope3 (Option E)},
+  InvolutionCenter.Chirotope3.Acyclic M → Eq (HMul.hMul h h) (OfNat.ofNat 1) → Exists
+      (fun (p : E) =>
+      Exists (fun (q : E) => Ne (InvolutionCenter.Chirotope3.χ M p (DFunLike.coe h p) q) (OfNat.ofNat 0))) →
+  InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe h) → InvolutionCenter.IsFixedExtension M h N → (forall (N' :
+      InvolutionCenter.Chirotope3 (Option E)),
+  Or
+      (forall (a b c : E),
+      Eq (InvolutionCenter.Chirotope3.χ N' (Option.some a) (Option.some b) (Option.some c))
+        (InvolutionCenter.Chirotope3.χ M a b c))
+      (forall (a b c : E),
+      Eq (InvolutionCenter.Chirotope3.χ N' (Option.some a) (Option.some b) (Option.some c))
+        (Neg.neg (InvolutionCenter.Chirotope3.χ M a b c))) →
+  InvolutionCenter.Chirotope3.Acyclic N' → Or
+      (InvolutionCenter.Chirotope3.Preserves N' (DFunLike.coe (Equiv.optionCongr h)))
+      (InvolutionCenter.Chirotope3.Reverses N' (DFunLike.coe (Equiv.optionCongr h))) →
+  Or (Eq N' N) (Eq N' (InvolutionCenter.Chirotope3.neg N))) :=
+  _
+
+theorem InvolutionCenter.IsFixedExtension.invariant.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : Equiv.Perm E}
+    {N : InvolutionCenter.Chirotope3 (Option E)},
+  InvolutionCenter.Chirotope3.Acyclic M → Eq (HMul.hMul h h) (OfNat.ofNat 1) → Exists
+      (fun (p : E) =>
+      Exists (fun (q : E) => Ne (InvolutionCenter.Chirotope3.χ M p (DFunLike.coe h p) q) (OfNat.ofNat 0))) →
+  InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe h) → InvolutionCenter.IsFixedExtension M h N → (forall (g :
+      Equiv.Perm E),
+  Commute g h → And
+    (InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe g) → InvolutionCenter.Chirotope3.Preserves N
+      (DFunLike.coe (Equiv.optionCongr g)))
+    (InvolutionCenter.Chirotope3.Reverses M (DFunLike.coe g) → InvolutionCenter.Chirotope3.Reverses N
+      (DFunLike.coe (Equiv.optionCongr g)))) :=
+  _
+
+theorem InvolutionCenter.IsFixedExtension.not_uniform.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : Equiv.Perm E}
+    {N : InvolutionCenter.Chirotope3 (Option E)},
+  InvolutionCenter.Chirotope3.Acyclic M → Eq (HMul.hMul h h) (OfNat.ofNat 1) → Exists
+      (fun (p : E) =>
+      Exists (fun (q : E) => Ne (InvolutionCenter.Chirotope3.χ M p (DFunLike.coe h p) q) (OfNat.ofNat 0))) →
+  InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe h) → InvolutionCenter.IsFixedExtension M h N → Not
+    (InvolutionCenter.Chirotope3.Uniform N) :=
+  _
+
+theorem InvolutionCenter.existsUnique_of_even_order.{u_1} :
+  forall {E : Type u_1} (M : InvolutionCenter.Chirotope3 E),
+  InvolutionCenter.Chirotope3.Simple M → InvolutionCenter.Chirotope3.Acyclic M → (forall (g : Equiv.Perm E),
+  InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe g) → (forall (m : Nat),
+  Eq (HPow.hPow g (HMul.hMul (OfNat.ofNat 2) m)) (OfNat.ofNat 1) → Ne (HPow.hPow g m) (OfNat.ofNat 1) → And
+    (ExistsUnique
+      (fun (N : InvolutionCenter.Chirotope3 (Option E)) =>
+      And (InvolutionCenter.Chirotope3.Extends N M)
+        (And (InvolutionCenter.Chirotope3.Acyclic N)
+          (InvolutionCenter.Chirotope3.Preserves N (DFunLike.coe (Equiv.optionCongr g))))))
+    (forall (N : InvolutionCenter.Chirotope3 (Option E)),
+    InvolutionCenter.Chirotope3.Extends N M → InvolutionCenter.Chirotope3.Acyclic N →
+    InvolutionCenter.Chirotope3.Preserves N (DFunLike.coe (Equiv.optionCongr g)) → Not
+      (InvolutionCenter.Chirotope3.Uniform N)))) :=
+  _
+
+theorem InvolutionCenter.sign_count.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E}
+    [inst._@.InvolutionCenter.SignCount.1842544610._hygCtx._hyg.5 : Fintype E],
+  InvolutionCenter.Chirotope3.Acyclic M → (forall {h : Equiv.Perm E},
+  Eq (HMul.hMul h h) (OfNat.ofNat 1) → Exists
+      (fun (p : E) =>
+      Exists (fun (q : E) => Ne (InvolutionCenter.Chirotope3.χ M p (DFunLike.coe h p) q) (OfNat.ofNat 0))) →
+  InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe h) → (forall {X : E → SignType},
+  InvolutionCenter.Chirotope3.IsCocircuit M X → (forall {p : E},
+  Eq (X p) (OfNat.ofNat 0) → Eq (X (DFunLike.coe h p))
+    (DFunLike.coe SignType.sign
+      (HSub.hSub (Nat.cast (Finset.card (Finset.filter (fun (e : E) => Eq (X e) (OfNat.ofNat 1)) Finset.univ)))
+        (Nat.cast (Finset.card (Finset.filter (fun (e : E) => Eq (X e) (Neg.neg (OfNat.ofNat 1))) Finset.univ)))))))) :=
+  _
+
+theorem InvolutionCenter.involution_unique.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E}
+    [inst._@.InvolutionCenter.Group.1138229399._hygCtx._hyg.5 : Finite E],
+  InvolutionCenter.Chirotope3.Simple M → InvolutionCenter.Chirotope3.Acyclic M → (forall {h k : Equiv.Perm E},
+  Eq (HMul.hMul h h) (OfNat.ofNat 1) → Ne h (OfNat.ofNat 1) → InvolutionCenter.Chirotope3.Preserves M
+      (DFunLike.coe h) →
+  Eq (HMul.hMul k k) (OfNat.ofNat 1) → Ne k (OfNat.ofNat 1) → InvolutionCenter.Chirotope3.Preserves M
+      (DFunLike.coe k) →
+  Eq h k) :=
+  _
+
+theorem InvolutionCenter.existsUnique_of_group.{u_1} :
+  forall {E : Type u_1} [inst._@.InvolutionCenter.Group.729295372._hygCtx._hyg.5 : Finite E]
+    (M : InvolutionCenter.Chirotope3 E),
+  InvolutionCenter.Chirotope3.Simple M → InvolutionCenter.Chirotope3.Acyclic M → (forall (G :
+      Subgroup (Equiv.Perm E)),
+  (forall (g : Equiv.Perm E),
+    Membership.mem G g → Or (InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe g))
+      (InvolutionCenter.Chirotope3.Reverses M (DFunLike.coe g))) →
+  (forall {h : Equiv.Perm E},
+  Membership.mem G h → Eq (HMul.hMul h h) (OfNat.ofNat 1) → Ne h (OfNat.ofNat 1) →
+  InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe h) → ExistsUnique
+    (fun (N : InvolutionCenter.Chirotope3 (Option E)) =>
+    And (InvolutionCenter.Chirotope3.Extends N M)
+      (And (InvolutionCenter.Chirotope3.Acyclic N)
+        (forall (g : Equiv.Perm E),
+        Membership.mem G g → Or (InvolutionCenter.Chirotope3.Preserves N (DFunLike.coe (Equiv.optionCongr g)))
+          (InvolutionCenter.Chirotope3.Reverses N (DFunLike.coe (Equiv.optionCongr g)))))))) :=
+  _
+
+theorem InvolutionCenter.existsUnique_of_even_group.{u_1} :
+  forall {E : Type u_1} [inst._@.InvolutionCenter.Group.2753411181._hygCtx._hyg.5 : Finite E]
+    (M : InvolutionCenter.Chirotope3 E),
+  InvolutionCenter.Chirotope3.Simple M → InvolutionCenter.Chirotope3.Acyclic M → (forall (G :
+      Subgroup (Equiv.Perm E)),
+  (forall (g : Equiv.Perm E),
+    Membership.mem G g → Or (InvolutionCenter.Chirotope3.Preserves M (DFunLike.coe g))
+      (InvolutionCenter.Chirotope3.Reverses M (DFunLike.coe g))) →
+  Dvd.dvd (OfNat.ofNat 2)
+      (Nat.card (Subtype (fun (x : Equiv.Perm E) => Membership.mem (Min.min G (InvolutionCenter.rotations M)) x))) →
+  ExistsUnique
+    (fun (N : InvolutionCenter.Chirotope3 (Option E)) =>
+    And (InvolutionCenter.Chirotope3.Extends N M)
+      (And (InvolutionCenter.Chirotope3.Acyclic N)
+        (forall (g : Equiv.Perm E),
+        Membership.mem G g → Or (InvolutionCenter.Chirotope3.Preserves N (DFunLike.coe (Equiv.optionCongr g)))
+          (InvolutionCenter.Chirotope3.Reverses N (DFunLike.coe (Equiv.optionCongr g))))))) :=
+  _
+
+theorem InvolutionCenter.orth_of_rank_two.{u_1} :
+  forall {ι : Type u_1} {b s : ι → SignType} {α : ι → ι → SignType} (l : List ι),
+  (forall (i : ι), Membership.mem l i) → (forall (i j : ι), Eq (α j i) (Neg.neg (α i j))) → (forall (i j k :
+        ι),
+    InvolutionCenter.Bal3 (HMul.hMul (b i) (α j k)) (Neg.neg (HMul.hMul (b j) (α i k)))
+      (HMul.hMul (b k) (α i j))) →
+  (forall (i : ι), InvolutionCenter.Orth (α i) s) → Exists
+      (fun (i : ι) => Exists (fun (j : ι) => Ne (α i j) (OfNat.ofNat 0))) →
+  InvolutionCenter.Orth b s :=
+  _
+
+theorem InvolutionCenter.bal4_of_gp3.{u_1} :
+  forall {V : Type u_1} {f : V → V → V → SignType},
+  (forall (a b c : V), Eq (f b a c) (Neg.neg (f a b c))) → (forall (a b c : V), Eq (f a c b) (Neg.neg (f a b c))) →
+  (forall (p b c d e : V),
+    InvolutionCenter.Bal3 (HMul.hMul (f p b c) (f p d e)) (Neg.neg (HMul.hMul (f p b d) (f p c e)))
+      (HMul.hMul (f p b e) (f p c d))) →
+  (forall (a b x u v w : V),
+    Ne (f a b x) (OfNat.ofNat 0) → (forall (y : V), Eq (f a u y) (OfNat.ofNat 0)) → (forall (y : V),
+      Eq (f a v y) (OfNat.ofNat 0)) →
+    Eq (f u v w) (OfNat.ofNat 0)) →
+  (forall (a b w x y z : V),
+  InvolutionCenter.Bal4 (HMul.hMul (f a b w) (f x y z)) (Neg.neg (HMul.hMul (f a b x) (f w y z)))
+    (HMul.hMul (f a b y) (f w x z)) (Neg.neg (HMul.hMul (f a b z) (f w x y)))) :=
+  _
+
+def InvolutionCenter.HalfTurn.center.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : E → E},
+  InvolutionCenter.HalfTurn M h → InvolutionCenter.Chirotope3 (Option E) :=
+  fun {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : E → E} (H : InvolutionCenter.HalfTurn M h) =>
+  InvolutionCenter.Chirotope3.mk (InvolutionCenter.centerSign M h) _ _ _ _
+
+theorem InvolutionCenter.HalfTurn.eq_center.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : E → E} (H : InvolutionCenter.HalfTurn M h)
+    {N : InvolutionCenter.Chirotope3 (Option E)},
+  InvolutionCenter.Chirotope3.Extends N M → InvolutionCenter.Chirotope3.Acyclic N → Or
+      (InvolutionCenter.Chirotope3.Preserves N (Option.map h))
+      (InvolutionCenter.Chirotope3.Reverses N (Option.map h)) →
+  Eq N (InvolutionCenter.HalfTurn.center _) :=
+  _
+
+theorem InvolutionCenter.SignInvolution.localization_wellDefined.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : E → E},
+  InvolutionCenter.SignInvolution M h → Exists
+      (fun (p : E) => Exists (fun (q : E) => Ne (InvolutionCenter.Chirotope3.χ M p (h p) q) (OfNat.ofNat 0))) →
+  (forall {X : E → SignType},
+  InvolutionCenter.Chirotope3.IsCocircuit M X → (forall {p q : E},
+  Eq (X p) (OfNat.ofNat 0) → Eq (X q) (OfNat.ofNat 0) → Eq (X (h p)) (X (h q)))) :=
+  _
+
+theorem InvolutionCenter.SignInvolution.localization_unique.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : E → E},
+  InvolutionCenter.SignInvolution M h → Exists
+      (fun (p : E) => Exists (fun (q : E) => Ne (InvolutionCenter.Chirotope3.χ M p (h p) q) (OfNat.ofNat 0))) →
+  (forall {N : InvolutionCenter.Chirotope3 (Option E)},
+  InvolutionCenter.Chirotope3.Extends N M → InvolutionCenter.Chirotope3.Acyclic N →
+  InvolutionCenter.Chirotope3.Preserves N (Option.map h) → (forall {X : E → SignType} {Y : Option E → SignType},
+  InvolutionCenter.Chirotope3.IsCocircuit N Y → (forall (e : E), Eq (Y (Option.some e)) (X e)) → (forall {p : E},
+  Eq (X p) (OfNat.ofNat 0) → Eq (Y Option.none) (X (h p))))) :=
+  _
+
+theorem InvolutionCenter.HalfTurn.center_acyclic.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : E → E} (H : InvolutionCenter.HalfTurn M h),
+  InvolutionCenter.Chirotope3.Acyclic (InvolutionCenter.HalfTurn.center _) :=
+  _
+
+theorem InvolutionCenter.SignInvolution.between.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : E → E},
+  InvolutionCenter.SignInvolution M h → Exists
+      (fun (p : E) => Exists (fun (q : E) => Ne (InvolutionCenter.Chirotope3.χ M p (h p) q) (OfNat.ofNat 0))) →
+  (forall {N : InvolutionCenter.Chirotope3 (Option E)},
+  InvolutionCenter.Chirotope3.Extends N M → InvolutionCenter.Chirotope3.Acyclic N →
+  InvolutionCenter.Chirotope3.Preserves N (Option.map h) → (forall (x y p : E),
+  InvolutionCenter.Bal3 (InvolutionCenter.Chirotope3.χ M x y p) (InvolutionCenter.Chirotope3.χ M x y (h p))
+    (Neg.neg (InvolutionCenter.Chirotope3.χ M x y (h x))))) :=
+  _
+
+theorem InvolutionCenter.product_fixes.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h k : E → E},
+  InvolutionCenter.SignInvolution M h → InvolutionCenter.SignInvolution M k → InvolutionCenter.Chirotope3.Simple
+      M →
+  (forall (x y : E), Eq (InvolutionCenter.Chirotope3.χ M x y (h x)) (InvolutionCenter.Chirotope3.χ M x y (k x))) →
+  (forall {p : E},
+  Ne (h p) p → (forall {n : Nat},
+  Eq (InvolutionCenter.iter (fun (x : E) => k (h x)) (HAdd.hAdd n (OfNat.ofNat 1)) p) p → Eq (k (h p)) p)) :=
+  _
+
+theorem InvolutionCenter.SignInvolution.exists_extension.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : E → E},
+  InvolutionCenter.SignInvolution M h → Exists
+      (fun (p : E) => Exists (fun (q : E) => Ne (InvolutionCenter.Chirotope3.χ M p (h p) q) (OfNat.ofNat 0))) →
+  Exists
+    (fun (N : InvolutionCenter.Chirotope3 (Option E)) =>
+    And (InvolutionCenter.Chirotope3.Extends N M)
+      (And (InvolutionCenter.Chirotope3.Acyclic N)
+        (And (InvolutionCenter.Chirotope3.Preserves N (Option.map h))
+          (forall (N' : InvolutionCenter.Chirotope3 (Option E)),
+          InvolutionCenter.Chirotope3.Extends N' M → InvolutionCenter.Chirotope3.Acyclic N' → Or
+              (InvolutionCenter.Chirotope3.Preserves N' (Option.map h))
+              (InvolutionCenter.Chirotope3.Reverses N' (Option.map h)) →
+          Eq N' N)))) :=
+  _
+
+theorem InvolutionCenter.SignInvolution.unique_up_to_sign.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : E → E},
+  InvolutionCenter.SignInvolution M h → Exists
+      (fun (p : E) => Exists (fun (q : E) => Ne (InvolutionCenter.Chirotope3.χ M p (h p) q) (OfNat.ofNat 0))) →
+  (forall {N N' : InvolutionCenter.Chirotope3 (Option E)},
+  InvolutionCenter.Chirotope3.Extends N M → InvolutionCenter.Chirotope3.Acyclic N →
+  InvolutionCenter.Chirotope3.Preserves N (Option.map h) → Or
+      (forall (a b c : E),
+      Eq (InvolutionCenter.Chirotope3.χ N' (Option.some a) (Option.some b) (Option.some c))
+        (InvolutionCenter.Chirotope3.χ M a b c))
+      (forall (a b c : E),
+      Eq (InvolutionCenter.Chirotope3.χ N' (Option.some a) (Option.some b) (Option.some c))
+        (Neg.neg (InvolutionCenter.Chirotope3.χ M a b c))) →
+  InvolutionCenter.Chirotope3.Acyclic N' → Or (InvolutionCenter.Chirotope3.Preserves N' (Option.map h))
+      (InvolutionCenter.Chirotope3.Reverses N' (Option.map h)) →
+  Or (Eq N' N) (Eq N' (InvolutionCenter.Chirotope3.neg N))) :=
+  _
+
+theorem InvolutionCenter.SignInvolution.not_unique_without_acyclicity.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : E → E},
+  InvolutionCenter.SignInvolution M h → Exists
+      (fun (p : E) => Exists (fun (q : E) => Ne (InvolutionCenter.Chirotope3.χ M p (h p) q) (OfNat.ofNat 0))) →
+  Exists
+    (fun (N : InvolutionCenter.Chirotope3 (Option E)) =>
+    Exists
+      (fun (N' : InvolutionCenter.Chirotope3 (Option E)) =>
+      And (Ne N N')
+        (And
+          (And (InvolutionCenter.Chirotope3.Extends N M)
+            (And (InvolutionCenter.Chirotope3.Preserves N (Option.map h)) (InvolutionCenter.Chirotope3.Acyclic N)))
+          (And (InvolutionCenter.Chirotope3.Extends N' M)
+            (And (InvolutionCenter.Chirotope3.Preserves N' (Option.map h))
+              (Not (InvolutionCenter.Chirotope3.Acyclic N'))))))) :=
+  _
+
+theorem InvolutionCenter.SignInvolution.fixed_unique.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} {h : E → E},
+  InvolutionCenter.SignInvolution M h → InvolutionCenter.Chirotope3.Simple M → Exists
+      (fun (e : E) => Ne (h e) e) →
+  (forall {z w : E},
+  Eq (h z) z → Eq (h w) w → Eq z w) :=
+  _
+
+theorem InvolutionCenter.even_order.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E},
+  InvolutionCenter.Chirotope3.Acyclic M → (forall {g : E → E},
+  InvolutionCenter.Chirotope3.Preserves M g → (forall (m : Nat),
+  (forall (e : E), Eq (InvolutionCenter.iter g m (InvolutionCenter.iter g m e)) e) → Exists
+      (fun (p : E) =>
+      Exists
+        (fun (q : E) => Ne (InvolutionCenter.Chirotope3.χ M p (InvolutionCenter.iter g m p) q) (OfNat.ofNat 0))) →
+  Exists
+    (fun (N : InvolutionCenter.Chirotope3 (Option E)) =>
+    And
+      (And (InvolutionCenter.Chirotope3.Extends N M)
+        (And (InvolutionCenter.Chirotope3.Acyclic N) (InvolutionCenter.Chirotope3.Preserves N (Option.map g))))
+      (And
+        (forall (N' : InvolutionCenter.Chirotope3 (Option E)),
+        InvolutionCenter.Chirotope3.Extends N' M → InvolutionCenter.Chirotope3.Acyclic N' →
+        InvolutionCenter.Chirotope3.Preserves N' (Option.map g) → Eq N' N)
+        (Not (InvolutionCenter.Chirotope3.Uniform N)))))) :=
+  _
+
+theorem InvolutionCenter.Chirotope3.acyclic_iff_nonneg_cocircuits.{u_1} :
+  forall {E : Type u_1} {M : InvolutionCenter.Chirotope3 E} (l : List E),
+  (forall (x : E), Membership.mem l x) → Iff (InvolutionCenter.Chirotope3.Acyclic M)
+    (forall (e : E),
+    Exists
+      (fun (X : E → SignType) =>
+      And (InvolutionCenter.Chirotope3.IsCocircuit M X)
+        (And (forall (f : E), LE.le (OfNat.ofNat 0) (X f)) (Eq (X e) (OfNat.ofNat 1))))) :=
+  _
+
+theorem InvolutionCenter.IntegerForm.exists_unique_fixed_extension.{u_1} :
+  forall {E : Type u_1} {χ : E → E → E → Int},
+  InvolutionCenter.IntegerForm.IsChirotope χ → InvolutionCenter.IntegerForm.IsUniform χ →
+  InvolutionCenter.IntegerForm.IsAcyclic χ → (forall {h : E → E},
+  (forall (e : E), Eq (h (h e)) e) → Exists (fun (e : E) => Ne (h e) e) → (forall (a b c : E),
+    Eq (χ (h a) (h b) (h c)) (χ a b c)) →
+  Exists
+    (fun (ψ : Option E → Option E → Option E → Int) =>
+    And (InvolutionCenter.IntegerForm.IsFixedExtension χ h ψ)
+      (And
+        (forall (ψ' : Option E → Option E → Option E → Int),
+        InvolutionCenter.IntegerForm.IsFixedExtension χ h ψ' → Eq ψ' ψ)
+        (forall (p q : E), Eq (ψ (Option.some p) (Option.some q) Option.none) (χ p q (h p)))))) :=
+  _
+
+theorem InvolutionCenter.IntegerForm.isAcyclic_iff_circuit.{u_1} :
+  forall {E : Type u_1} {χ : E → E → E → Int},
+  Iff (InvolutionCenter.IntegerForm.IsAcyclic χ)
+    (forall (a b c d : E),
+    Ne a b → Ne a c → Ne a d → Ne b c → Ne b d → Ne c d → And
+      (Exists
+        (fun (i : Fin (OfNat.ofNat 4)) => LT.lt (OfNat.ofNat 0) (InvolutionCenter.IntegerForm.circuit χ a b c d i)))
+      (Exists
+        (fun (i : Fin (OfNat.ofNat 4)) =>
+        LT.lt (InvolutionCenter.IntegerForm.circuit χ a b c d i) (OfNat.ofNat 0)))) :=
+  _
+
+theorem InvolutionCenter.IntegerForm.existsUnique_fixed_extension.{u_1} :
+  forall {E : Type u_1} {χ : E → E → E → Int},
+  InvolutionCenter.IntegerForm.IsChirotope χ → InvolutionCenter.IntegerForm.IsUniform χ →
+  InvolutionCenter.IntegerForm.IsAcyclic χ → (forall (h : Equiv.Perm E),
+  Eq (HMul.hMul h h) (OfNat.ofNat 1) → Ne h (OfNat.ofNat 1) → (forall (a b c : E),
+    Eq (χ (DFunLike.coe h a) (DFunLike.coe h b) (DFunLike.coe h c)) (χ a b c)) →
+  ExistsUnique
+    (fun (ψ : Option E → Option E → Option E → Int) =>
+    And (InvolutionCenter.IntegerForm.IsChirotope ψ)
+      (And (InvolutionCenter.IntegerForm.IsAcyclic ψ)
+        (And (forall (a b c : E), Eq (ψ (Option.some a) (Option.some b) (Option.some c)) (χ a b c))
+          (forall (x y z : Option E),
+          Eq
+            (ψ (DFunLike.coe (Equiv.optionCongr h) x) (DFunLike.coe (Equiv.optionCongr h) y)
+              (DFunLike.coe (Equiv.optionCongr h) z)) (ψ x y z)))))) :=
+  _
+
+def InvolutionCenter.planar.{u_1 u_2} :
+  forall {R : Type u_1} [inst._@.InvolutionCenter.Planar.3150140837._hygCtx._hyg.3 : CommRing R]
+    [inst._@.InvolutionCenter.Planar.3150140837._hygCtx._hyg.6 : LinearOrder R]
+    [inst._@.InvolutionCenter.Planar.3150140837._hygCtx._hyg.9 : IsStrictOrderedRing R] {E : Type u_2}
+    (P : E → Prod R R),
+  Exists
+      (fun (a : E) =>
+      Exists (fun (b : E) => Exists (fun (c : E) => Ne (InvolutionCenter.area (P a) (P b) (P c)) (OfNat.ofNat 0)))) →
+  InvolutionCenter.Chirotope3 E :=
+  fun {R : Type u_1} [inst._@.InvolutionCenter.Planar.3150140837._hygCtx._hyg.3 : CommRing R]
+    [inst._@.InvolutionCenter.Planar.3150140837._hygCtx._hyg.6 : LinearOrder R]
+    [inst._@.InvolutionCenter.Planar.3150140837._hygCtx._hyg.9 : IsStrictOrderedRing R] {E : Type u_2}
+    (P : E → Prod R R)
+    (hP :
+      Exists
+        (fun (a : E) =>
+        Exists
+          (fun (b : E) => Exists (fun (c : E) => Ne (InvolutionCenter.area (P a) (P b) (P c)) (OfNat.ofNat 0))))) =>
+  InvolutionCenter.Chirotope3.mk
+    (fun (a b c : E) => DFunLike.coe SignType.sign (InvolutionCenter.area (P a) (P b) (P c))) _ _ _ _
+
+theorem InvolutionCenter.planar_acyclic.{u_1 u_2} :
+  forall {R : Type u_1} [inst._@.InvolutionCenter.Planar.3192003923._hygCtx._hyg.3 : CommRing R]
+    [inst._@.InvolutionCenter.Planar.3192003923._hygCtx._hyg.6 : LinearOrder R]
+    [inst._@.InvolutionCenter.Planar.3192003923._hygCtx._hyg.9 : IsStrictOrderedRing R] {E : Type u_2}
+    (P : E → Prod R R)
+    (hP :
+      Exists
+        (fun (a : E) =>
+        Exists (fun (b : E) => Exists (fun (c : E) => Ne (InvolutionCenter.area (P a) (P b) (P c)) (OfNat.ofNat 0))))),
+  InvolutionCenter.Chirotope3.Acyclic (InvolutionCenter.planar P _) :=
+  _
+
+theorem InvolutionCenter.planar_simple.{u_1 u_2} :
+  forall {R : Type u_1} [inst._@.InvolutionCenter.Planar.3895422463._hygCtx._hyg.3 : CommRing R]
+    [inst._@.InvolutionCenter.Planar.3895422463._hygCtx._hyg.6 : LinearOrder R]
+    [inst._@.InvolutionCenter.Planar.3895422463._hygCtx._hyg.9 : IsStrictOrderedRing R] {E : Type u_2}
+    (P : E → Prod R R)
+    (hP :
+      Exists
+        (fun (a : E) =>
+        Exists (fun (b : E) => Exists (fun (c : E) => Ne (InvolutionCenter.area (P a) (P b) (P c)) (OfNat.ofNat 0))))),
+  Function.Injective P → InvolutionCenter.Chirotope3.Simple (InvolutionCenter.planar P _) :=
+  _
+
+theorem InvolutionCenter.planar_fixedExtension.{u_1 u_2} :
+  forall {R : Type u_1} [inst._@.InvolutionCenter.Planar.995170678._hygCtx._hyg.3 : CommRing R]
+    [inst._@.InvolutionCenter.Planar.995170678._hygCtx._hyg.6 : LinearOrder R]
+    [inst._@.InvolutionCenter.Planar.995170678._hygCtx._hyg.9 : IsStrictOrderedRing R] {E : Type u_2}
+    (P : E → Prod R R)
+    (hP :
+      Exists
+        (fun (a : E) =>
+        Exists (fun (b : E) => Exists (fun (c : E) => Ne (InvolutionCenter.area (P a) (P b) (P c)) (OfNat.ofNat 0)))))
+    (o : Prod R R) (h : Equiv.Perm E),
+  (forall (e : E),
+    And (Eq (Prod.fst (P (DFunLike.coe h e))) (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Prod.fst o)) (Prod.fst (P e))))
+      (Eq (Prod.snd (P (DFunLike.coe h e))) (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Prod.snd o)) (Prod.snd (P e))))) →
+  (forall (hP' :
+      Exists
+        (fun (a : Option E) =>
+        Exists
+          (fun (b : Option E) =>
+          Exists
+            (fun (c : Option E) =>
+            Ne (InvolutionCenter.area (Option.elim a o P) (Option.elim b o P) (Option.elim c o P)) (OfNat.ofNat 0))))),
+  InvolutionCenter.IsFixedExtension (InvolutionCenter.planar P _) h
+    (InvolutionCenter.planar (fun (e : Option E) => Option.elim e o P) _)) :=
+  _
+
+theorem InvolutionCenter.planar_center.{u_1 u_2} :
+  forall {R : Type u_1} [inst._@.InvolutionCenter.Planar.858806021._hygCtx._hyg.3 : CommRing R]
+    [inst._@.InvolutionCenter.Planar.858806021._hygCtx._hyg.6 : LinearOrder R]
+    [inst._@.InvolutionCenter.Planar.858806021._hygCtx._hyg.9 : IsStrictOrderedRing R] {E : Type u_2}
+    (P : E → Prod R R)
+    (hP :
+      Exists
+        (fun (a : E) =>
+        Exists (fun (b : E) => Exists (fun (c : E) => Ne (InvolutionCenter.area (P a) (P b) (P c)) (OfNat.ofNat 0))))),
+  Function.Injective P → (forall (o : Prod R R) (h : Equiv.Perm E),
+  (forall (e : E),
+    And (Eq (Prod.fst (P (DFunLike.coe h e))) (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Prod.fst o)) (Prod.fst (P e))))
+      (Eq (Prod.snd (P (DFunLike.coe h e))) (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Prod.snd o)) (Prod.snd (P e))))) →
+  Ne h (OfNat.ofNat 1) → (forall {N : InvolutionCenter.Chirotope3 (Option E)},
+  InvolutionCenter.IsFixedExtension (InvolutionCenter.planar P _) h N → (forall (x y z : Option E),
+  Eq (InvolutionCenter.Chirotope3.χ N x y z)
+    (DFunLike.coe SignType.sign
+      (InvolutionCenter.area (Option.elim x o P) (Option.elim y o P) (Option.elim z o P)))))) :=
+  _
+
+theorem InvolutionCenter.square_hypotheses :
+  And (InvolutionCenter.Chirotope3.Uniform (InvolutionCenter.planar InvolutionCenter.square _))
+    (And (InvolutionCenter.Chirotope3.Acyclic (InvolutionCenter.planar InvolutionCenter.square _))
+      (And (Eq (HMul.hMul InvolutionCenter.squareTurn InvolutionCenter.squareTurn) (OfNat.ofNat 1))
+        (And (Ne InvolutionCenter.squareTurn (OfNat.ofNat 1))
+          (InvolutionCenter.Chirotope3.Preserves (InvolutionCenter.planar InvolutionCenter.square _)
+            (DFunLike.coe InvolutionCenter.squareTurn))))) :=
+  _
+
+theorem InvolutionCenter.cross_hypotheses :
+  And (InvolutionCenter.Chirotope3.Simple (InvolutionCenter.planar InvolutionCenter.cross _))
+    (And (Not (InvolutionCenter.Chirotope3.Uniform (InvolutionCenter.planar InvolutionCenter.cross _)))
+      (And (InvolutionCenter.Chirotope3.Acyclic (InvolutionCenter.planar InvolutionCenter.cross _))
+        (And (Eq (HMul.hMul InvolutionCenter.crossTurn InvolutionCenter.crossTurn) (OfNat.ofNat 1))
+          (And (forall (e : Fin (OfNat.ofNat 6)), Ne (DFunLike.coe InvolutionCenter.crossTurn e) e)
+            (InvolutionCenter.Chirotope3.Preserves (InvolutionCenter.planar InvolutionCenter.cross _)
+              (DFunLike.coe InvolutionCenter.crossTurn)))))) :=
+  _
+
+theorem InvolutionCenter.identity_not_unique :
+  Not
+    (ExistsUnique
+      (fun (N : InvolutionCenter.Chirotope3 (Option (Fin (OfNat.ofNat 3)))) =>
+      InvolutionCenter.IsFixedExtension (InvolutionCenter.planar InvolutionCenter.triangle _) (OfNat.ofNat 1) N)) :=
+  _
+
+theorem InvolutionCenter.PlanarInt.planar_center.{u_1} :
+  forall {E : Type u_1} (P : E → Prod Int Int)
+    (hP :
+      Exists
+        (fun (a : E) =>
+        Exists
+          (fun (b : E) =>
+          Exists (fun (c : E) => Ne (InvolutionCenter.PlanarInt.area (P a) (P b) (P c)) (OfNat.ofNat 0))))),
+  (forall (a b : E), Eq (P a) (P b) → Eq a b) → (forall (o : Prod Int Int) (h : E → E),
+  (forall (e : E),
+    And (Eq (Prod.fst (P (h e))) (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Prod.fst o)) (Prod.fst (P e))))
+      (Eq (Prod.snd (P (h e))) (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (Prod.snd o)) (Prod.snd (P e))))) →
+  Exists (fun (e : E) => Ne (h e) e) → (forall {N : InvolutionCenter.Chirotope3 (Option E)},
+  InvolutionCenter.Chirotope3.Extends N (InvolutionCenter.PlanarInt.planar P _) → InvolutionCenter.Chirotope3.Acyclic
+      N →
+  Or (InvolutionCenter.Chirotope3.Preserves N (Option.map h))
+      (InvolutionCenter.Chirotope3.Reverses N (Option.map h)) →
+  (forall (x y z : Option E),
+  Eq (InvolutionCenter.Chirotope3.χ N x y z)
+    (InvolutionCenter.IntegerForm.ofInt
+      (InvolutionCenter.PlanarInt.area (Option.elim x o P) (Option.elim y o P) (Option.elim z o P)))))) :=
+  _
+
+theorem InvolutionCenter.PlanarInt.square_hypotheses :
+  And (InvolutionCenter.Chirotope3.Uniform (InvolutionCenter.PlanarInt.planar InvolutionCenter.PlanarInt.square _))
+    (And (InvolutionCenter.Chirotope3.Acyclic (InvolutionCenter.PlanarInt.planar InvolutionCenter.PlanarInt.square _))
+      (And
+        (forall (e : Fin (OfNat.ofNat 4)),
+        Eq (InvolutionCenter.PlanarInt.squareTurn (InvolutionCenter.PlanarInt.squareTurn e)) e)
+        (And (Exists (fun (e : Fin (OfNat.ofNat 4)) => Ne (InvolutionCenter.PlanarInt.squareTurn e) e))
+          (InvolutionCenter.Chirotope3.Preserves (InvolutionCenter.PlanarInt.planar InvolutionCenter.PlanarInt.square _)
+            InvolutionCenter.PlanarInt.squareTurn)))) :=
+  _
+
+theorem InvolutionCenter.PlanarInt.cross_hypotheses :
+  And (InvolutionCenter.Chirotope3.Simple (InvolutionCenter.PlanarInt.planar InvolutionCenter.PlanarInt.cross _))
+    (And
+      (Not (InvolutionCenter.Chirotope3.Uniform (InvolutionCenter.PlanarInt.planar InvolutionCenter.PlanarInt.cross _)))
+      (And (InvolutionCenter.Chirotope3.Acyclic (InvolutionCenter.PlanarInt.planar InvolutionCenter.PlanarInt.cross _))
+        (And
+          (forall (e : Fin (OfNat.ofNat 6)),
+          Eq (InvolutionCenter.PlanarInt.crossTurn (InvolutionCenter.PlanarInt.crossTurn e)) e)
+          (And (forall (e : Fin (OfNat.ofNat 6)), Ne (InvolutionCenter.PlanarInt.crossTurn e) e)
+            (InvolutionCenter.Chirotope3.Preserves
+              (InvolutionCenter.PlanarInt.planar InvolutionCenter.PlanarInt.cross _)
+              InvolutionCenter.PlanarInt.crossTurn))))) :=
+  _
+
+theorem InvolutionCenter.PlanarInt.identity_not_unique :
+  Exists
+    (fun (N : InvolutionCenter.Chirotope3 (Option (Fin (OfNat.ofNat 3)))) =>
+    Exists
+      (fun (N' : InvolutionCenter.Chirotope3 (Option (Fin (OfNat.ofNat 3)))) =>
+      And (Ne N N')
+        (And
+          (And
+            (InvolutionCenter.Chirotope3.Extends N
+              (InvolutionCenter.PlanarInt.planar InvolutionCenter.PlanarInt.triangle _))
+            (And (InvolutionCenter.Chirotope3.Acyclic N) (InvolutionCenter.Chirotope3.Preserves N (Option.map id))))
+          (And
+            (InvolutionCenter.Chirotope3.Extends N'
+              (InvolutionCenter.PlanarInt.planar InvolutionCenter.PlanarInt.triangle _))
+            (And (InvolutionCenter.Chirotope3.Acyclic N')
+              (InvolutionCenter.Chirotope3.Preserves N' (Option.map id))))))) :=
+  _
+
+theorem InvolutionCenter.canonical_center_of_uniform.{u_1} :
+  forall {E : Type u_1} (M : InvolutionCenter.Chirotope3 E),
+  InvolutionCenter.Chirotope3.Uniform M → InvolutionCenter.Chirotope3.Acyclic M → (forall (h : Equiv.Perm E),
+  Eq (HMul.hMul h h) (OfNat.ofNat 1) → Ne h (OfNat.ofNat 1) → InvolutionCenter.Chirotope3.Preserves M
+      (DFunLike.coe h) →
+  Exists
+    (fun (N : InvolutionCenter.Chirotope3 (Option E)) =>
+    And (InvolutionCenter.IsFixedExtension M h N)
+      (And (forall (N' : InvolutionCenter.Chirotope3 (Option E)), InvolutionCenter.IsFixedExtension M h N' → Eq N' N)
+        (And (InvolutionCenter.CenterProperties M h N)
+          (forall (p q : E),
+          Iff (Eq (InvolutionCenter.Chirotope3.χ N Option.none (Option.some p) (Option.some q)) (OfNat.ofNat 0))
+            (Or (Eq q p) (Eq q (DFunLike.coe h p)))))))) :=
+  _
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 10718 declarations with no errors

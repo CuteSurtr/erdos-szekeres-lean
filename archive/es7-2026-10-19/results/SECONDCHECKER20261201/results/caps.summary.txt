@@ -1,0 +1,85 @@
+{
+ "header": {
+  "exporter": {
+   "name": "lean4export",
+   "version": "3.1.0"
+  },
+  "format": {
+   "version": "3.1.0"
+  },
+  "lean": {
+   "githash": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+   "version": "4.24.0"
+  }
+ },
+ "sha256": "cf6a640cf8d48316896099eb8f61215087249d6bd9fad801746ce6755ccf4610",
+ "bytes": 198619853,
+ "lines": 3669597,
+ "names": 147763,
+ "levels": 915,
+ "expressions": 3502179,
+ "natural-number literals": 116,
+ "string literals": 69,
+ "declarations": 19839,
+ "by kind": {
+  "inductive": 514,
+  "constructor": 584,
+  "recursor": 516,
+  "def": 4556,
+  "thm": 13646,
+  "opaque": 16,
+  "axiom": 3,
+  "quot": 4
+ },
+ "axioms in the file": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ]
+}
+constants used but not declared in the file: []
+ErdosSzekeres.CapOrbit.antichain_betweenness	thm	15993	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.antichain_eight_core_plane	thm	17218	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.antichain_hull_membership	thm	15997	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.antichain_le_eight	thm	1952	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.antichain_linear_order	thm	466	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.antichain_orbits_le_eight	thm	16149	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.below_interval_plane	thm	15941	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.cap_height_two	thm	15933	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.cap_pair_count	thm	16196	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.cap_width_four	thm	16092	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.common_core	thm	1495	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.common_core_le_two	thm	221	[propext]
+ErdosSzekeres.CapOrbit.common_core_plane	thm	17075	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.config_of_incomp	thm	166	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.coreAntichainThree	thm	925	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.coreChainTwo	thm	735	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.ext_list_le_eight	thm	1979	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.ext_of_external	thm	202	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.external_equality_levels	thm	1966	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.external_le_seven_of_saturation	thm	16257	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.external_orbits_le_eight	thm	16196	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.external_orbits_rot120	thm	18170	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.external_points_le	thm	16245	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.first_of_hull	thm	249	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.hull_intersection_general	thm	246	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.hull_intersection_plane	thm	15938	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.hull_membership	thm	318	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.hullGeo	def	15819	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.opposite_caps_incomparable	thm	7556	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.parent_phase	thm	15965	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.parent_width	thm	1991	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.parent_width_le_seven	thm	1943	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.parent_width_plane	thm	16187	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.parentCapFour	thm	287	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.parentThreeThree	thm	340	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.restricted_size	thm	16252	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.Sharp.no_heptagon	thm	14914	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.Sharp.sharp	thm	16557	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.Sharp7.sharp	thm	15062	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.Sys.antichain_le_six	thm	1620	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.Sys.card_le	thm	1685	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.Sys.first_row	thm	1517	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.T120	def	10772	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.CapOrbit.external_orbits_centre	thm	18190	[Classical.choice, Quot.sound, propext]
+declarations reachable from the targets: 19839 of 19839

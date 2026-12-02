@@ -1,0 +1,290 @@
+theorem ErdosSzekeres.Minimal12.cyclic_cut_impossible (p : ErdosSzekeres.Minimal12.Plane)
+  (hr : ErdosSzekeres.Minimal12.PreservesPositiveSigns p) :
+  Not (ErdosSzekeres.Minimal12.HasCutSigns p) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.cyclic_reversed_cut_impossible (p : ErdosSzekeres.Minimal12.Plane)
+  (hr :
+    (forall (t : ErdosSzekeres.Minimal12.Triple),
+    LT.lt (ErdosSzekeres.Minimal12.Triple.area p t) (OfNat.ofNat 0) → LT.lt
+      (ErdosSzekeres.Minimal12.Triple.area p (ErdosSzekeres.Minimal12.Triple.map ErdosSzekeres.Minimal12.turn t))
+      (OfNat.ofNat 0))) :
+  Not
+    (forall (i : Fin (OfNat.ofNat 28)),
+    LT.lt (ErdosSzekeres.Minimal12.Triple.area p (ErdosSzekeres.Minimal12.seed i)) (OfNat.ofNat 0)) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.nonrealizable (p : ErdosSzekeres.Minimal12.Plane) :
+  Not (ErdosSzekeres.Minimal12.RealizesOn Set.univ p) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.signs_alternate (t : ErdosSzekeres.Minimal12.Triple) :
+  And
+    (Eq (ErdosSzekeres.Minimal12.chi (ErdosSzekeres.Minimal12.Triple.swap t)) (Neg.neg (ErdosSzekeres.Minimal12.chi t)))
+    (Eq (ErdosSzekeres.Minimal12.chi (ErdosSzekeres.Minimal12.Triple.cycle t)) (ErdosSzekeres.Minimal12.chi t)) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.uniform (a b c : ErdosSzekeres.Minimal12.Vertex) :
+  Iff (Ne (ErdosSzekeres.Minimal12.chi (ErdosSzekeres.Minimal12.Triple.mk a b c)) (OfNat.ofNat 0))
+    (And (Ne a b) (And (Ne a c) (Ne b c))) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.acyclic :
+  forall (a b c d : ErdosSzekeres.Minimal12.Vertex),
+  Ne a b → Ne a c → Ne a d → Ne b c → Ne b d → Ne c d → ErdosSzekeres.Minimal12.AcyclicCircuit a b c d :=
+  _
+
+theorem ErdosSzekeres.Minimal12.rank_three_exchange (l : Fin (OfNat.ofNat 6) → ErdosSzekeres.Minimal12.Vertex) :
+  let s : Fin (OfNat.ofNat 6) → Fin (OfNat.ofNat 6) → Fin (OfNat.ofNat 6) → Int :=
+    fun (a b c : Fin (OfNat.ofNat 6)) =>
+    ErdosSzekeres.Minimal12.chi (ErdosSzekeres.Minimal12.Triple.mk (l a) (l b) (l c));
+  let x : Int :=
+    HMul.hMul (s (OfNat.ofNat 0) (OfNat.ofNat 1) (OfNat.ofNat 2)) (s (OfNat.ofNat 3) (OfNat.ofNat 4) (OfNat.ofNat 5));
+  let y : Int :=
+    HMul.hMul (s (OfNat.ofNat 3) (OfNat.ofNat 1) (OfNat.ofNat 2)) (s (OfNat.ofNat 0) (OfNat.ofNat 4) (OfNat.ofNat 5));
+  let z : Int :=
+    HMul.hMul (s (OfNat.ofNat 4) (OfNat.ofNat 1) (OfNat.ofNat 2)) (s (OfNat.ofNat 3) (OfNat.ofNat 0) (OfNat.ofNat 5));
+  let w : Int :=
+    HMul.hMul (s (OfNat.ofNat 5) (OfNat.ofNat 1) (OfNat.ofNat 2)) (s (OfNat.ofNat 3) (OfNat.ofNat 4) (OfNat.ofNat 0));
+  And
+    (LT.lt (OfNat.ofNat 0) x → Or (LT.lt (OfNat.ofNat 0) y) (Or (LT.lt (OfNat.ofNat 0) z) (LT.lt (OfNat.ofNat 0) w)))
+    (LT.lt x (OfNat.ofNat 0) → Or (LT.lt y (OfNat.ofNat 0))
+      (Or (LT.lt z (OfNat.ofNat 0)) (LT.lt w (OfNat.ofNat 0)))) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.proper_restriction_integer_realizable (S : Set ErdosSzekeres.Minimal12.Vertex)
+  (hs : Ne S Set.univ) :
+  Exists
+    (fun (p : ErdosSzekeres.Minimal12.Vertex → Fin (OfNat.ofNat 2) → Int) =>
+    ErdosSzekeres.Minimal12.RealizesOn S
+      (fun (v : ErdosSzekeres.Minimal12.Vertex) => ErdosSzekeres.integerToReal (p v))) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.contractions_realized :
+  forall (a b c : ErdosSzekeres.Minimal12.Vertex),
+  Eq
+    (Int.sign
+      (ErdosSzekeres.Minimal12.det₂ (ErdosSzekeres.Minimal12.contractionVector a b)
+        (ErdosSzekeres.Minimal12.contractionVector a c)))
+    (ErdosSzekeres.Minimal12.chi (ErdosSzekeres.Minimal12.Triple.mk a b c)) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.convex_maximum :
+  IsGreatest
+    (setOf
+      (fun (k : Nat) =>
+      Exists
+        (fun (s : Finset ErdosSzekeres.Minimal12.Vertex) =>
+        And (Eq (Finset.card s) k) (ErdosSzekeres.Minimal12.AbstractlyConvex s)))) (OfNat.ofNat 6) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.seven_has_interior (s : Finset ErdosSzekeres.Minimal12.Vertex)
+  (hs : Eq (Finset.card s) (OfNat.ofNat 7)) :
+  Exists
+    (fun (w : ErdosSzekeres.Minimal12.InteriorWitness) =>
+    And (ErdosSzekeres.Minimal12.InteriorWitness.InSet w s) (ErdosSzekeres.Minimal12.InteriorWitness.Strict w)) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.real_convex_iff :
+  forall {s : Finset ErdosSzekeres.Minimal12.Vertex} {p : ErdosSzekeres.Minimal12.Plane},
+  ErdosSzekeres.Minimal12.RealizesOn (Finset.toSet s) p → Set.InjOn p (Finset.toSet s) → LE.le (OfNat.ofNat 4)
+      (Finset.card s) →
+  Iff (ErdosSzekeres.ConvexPosition (Finset.image p s)) (ErdosSzekeres.Minimal12.AbstractlyConvex s) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.deletion_geometry (v : ErdosSzekeres.Minimal12.Vertex) :
+  And (Eq (Finset.card (ErdosSzekeres.Minimal12.deletionConfiguration v)) (OfNat.ofNat 11))
+    (And (ErdosSzekeres.GeneralPosition (ErdosSzekeres.Minimal12.deletionConfiguration v))
+      (IsGreatest
+        (setOf (fun (n : Nat) => ErdosSzekeres.HasConvexNGon n (ErdosSzekeres.Minimal12.deletionConfiguration v)))
+        (OfNat.ofNat 6))) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.affine_of_vectors :
+  forall {p : ErdosSzekeres.Minimal12.Vertex → Fin (OfNat.ofNat 3) → Real},
+  ErdosSzekeres.Minimal12.VectorRealizes p → Exists
+    (fun (q : ErdosSzekeres.Minimal12.Plane) => ErdosSzekeres.Minimal12.RealizesOn Set.univ q) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.vector_nonrealizable (p :
+    ErdosSzekeres.Minimal12.Vertex → Fin (OfNat.ofNat 3) → Real) :
+  Not (ErdosSzekeres.Minimal12.VectorRealizes p) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.reorientation_nonrealizable (p :
+    ErdosSzekeres.Minimal12.Vertex → Fin (OfNat.ofNat 3) → Real) (f : Equiv.Perm ErdosSzekeres.Minimal12.Vertex)
+  (g : Real) (s : ErdosSzekeres.Minimal12.Vertex → Real) :
+  Not
+    (forall (a b c : ErdosSzekeres.Minimal12.Vertex),
+    And
+      (Iff
+        (LT.lt (OfNat.ofNat 0)
+          (HMul.hMul (HMul.hMul (HMul.hMul (HMul.hMul g (s a)) (s b)) (s c))
+            (ErdosSzekeres.Minimal12.bracket₃ (p (DFunLike.coe f a)) (p (DFunLike.coe f b)) (p (DFunLike.coe f c)))))
+        (LT.lt (OfNat.ofNat 0) (ErdosSzekeres.Minimal12.chi (ErdosSzekeres.Minimal12.Triple.mk a b c))))
+      (Iff
+        (LT.lt
+          (HMul.hMul (HMul.hMul (HMul.hMul (HMul.hMul g (s a)) (s b)) (s c))
+            (ErdosSzekeres.Minimal12.bracket₃ (p (DFunLike.coe f a)) (p (DFunLike.coe f b)) (p (DFunLike.coe f c))))
+          (OfNat.ofNat 0))
+        (LT.lt (ErdosSzekeres.Minimal12.chi (ErdosSzekeres.Minimal12.Triple.mk a b c)) (OfNat.ofNat 0)))) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.proper_minors_integral (s : Set ErdosSzekeres.Minimal12.Vertex)
+  (basis : ErdosSzekeres.Minimal12.ContractedBasis)
+  (proper : Eq basis ErdosSzekeres.Minimal12.ContractedBasis.empty → Ne s Set.univ) :
+  ErdosSzekeres.Minimal12.IntegralMinor s basis :=
+  _
+
+theorem ErdosSzekeres.Minimal12.preservesClass_iff (f : Equiv.Perm ErdosSzekeres.Minimal12.Vertex) :
+  Iff (ErdosSzekeres.Minimal12.PreservesClass f)
+    (Exists (fun (k : Fin (OfNat.ofNat 6)) => Eq (ErdosSzekeres.Minimal12.motionPerm k) f)) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.mem_symmetryGroup (f : Equiv.Perm ErdosSzekeres.Minimal12.Vertex) :
+  Iff (Membership.mem ErdosSzekeres.Minimal12.symmetryGroup f) (ErdosSzekeres.Minimal12.PreservesClass f) :=
+  _
+
+def ErdosSzekeres.Minimal12.symmetryEquivS3 :
+  MulEquiv
+    (Subtype
+      (fun (x : Equiv.Perm ErdosSzekeres.Minimal12.Vertex) => Membership.mem ErdosSzekeres.Minimal12.symmetryGroup x))
+    (Equiv.Perm (Fin (OfNat.ofNat 3))) :=
+  MulEquiv.ofBijective ErdosSzekeres.Minimal12.restrictOrbit _
+
+theorem ErdosSzekeres.Minimal12.motion_orders (k : Fin (OfNat.ofNat 6)) :
+  Eq (orderOf (ErdosSzekeres.Minimal12.motionPerm k))
+    (ite (Eq k (OfNat.ofNat 0)) (OfNat.ofNat 1)
+      (ite (LT.lt (Fin.val k) (OfNat.ofNat 3)) (OfNat.ofNat 3) (OfNat.ofNat 2))) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.class_orders (f : Equiv.Perm ErdosSzekeres.Minimal12.Vertex)
+  (hf : ErdosSzekeres.Minimal12.PreservesClass f) :
+  Or (Eq (orderOf f) (OfNat.ofNat 1)) (Or (Eq (orderOf f) (OfNat.ofNat 2)) (Eq (orderOf f) (OfNat.ofNat 3))) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.turn_preserves_table (t : ErdosSzekeres.Minimal12.Triple) :
+  Eq (ErdosSzekeres.Minimal12.chi (ErdosSzekeres.Minimal12.Triple.map ErdosSzekeres.Minimal12.turn t))
+    (ErdosSzekeres.Minimal12.chi t) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.reflection_reverses_table (t : ErdosSzekeres.Minimal12.Triple) :
+  Eq (ErdosSzekeres.Minimal12.chi (ErdosSzekeres.Minimal12.Triple.map ErdosSzekeres.Minimal12.reflect t))
+    (Neg.neg (ErdosSzekeres.Minimal12.chi t)) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.dihedral_action :
+  forall (v : ErdosSzekeres.Minimal12.Vertex),
+  And (Eq (ErdosSzekeres.Minimal12.turn (ErdosSzekeres.Minimal12.turn (ErdosSzekeres.Minimal12.turn v))) v)
+    (And (Ne (ErdosSzekeres.Minimal12.turn v) v)
+      (And (Eq (ErdosSzekeres.Minimal12.reflect (ErdosSzekeres.Minimal12.reflect v)) v)
+        (Eq (ErdosSzekeres.Minimal12.reflect (ErdosSzekeres.Minimal12.turn (ErdosSzekeres.Minimal12.reflect v)))
+          (ErdosSzekeres.Minimal12.turn (ErdosSzekeres.Minimal12.turn v))))) :=
+  _
+
+theorem ErdosSzekeres.Minimal12.exists_minimal_nonrealizable :
+  Exists
+    (fun (χ : Fin (OfNat.ofNat 12) → Fin (OfNat.ofNat 12) → Fin (OfNat.ofNat 12) → Int) =>
+    And (ErdosSzekeres.Minimal12.IsChirotope χ)
+      (And (ErdosSzekeres.Minimal12.IsUniform χ)
+        (And (ErdosSzekeres.Minimal12.IsAcyclic χ)
+          (And
+            (And (Not (ErdosSzekeres.Minimal12.Realizable χ))
+              (Not (ErdosSzekeres.Minimal12.Realizable (fun (a b c : Fin (OfNat.ofNat 12)) => Neg.neg (χ a b c)))))
+            (And (ErdosSzekeres.Minimal12.ProperMinorsRealizable χ)
+              (And
+                (Exists (fun (τ : Equiv.Perm (Fin (OfNat.ofNat 12))) => ErdosSzekeres.Minimal12.FreeThreefold χ τ))
+                (And
+                  (IsGreatest
+                    (setOf
+                      (fun (k : Nat) =>
+                      Exists
+                        (fun (s : Finset (Fin (OfNat.ofNat 12))) =>
+                        And (Eq (Finset.card s) k) (ErdosSzekeres.Minimal12.ConvexIn χ s)))) (OfNat.ofNat 6))
+                  (Exists
+                    (fun (G : Subgroup (Equiv.Perm (Fin (OfNat.ofNat 12)))) =>
+                    And
+                      (forall (f : Equiv.Perm (Fin (OfNat.ofNat 12))),
+                      Iff (Membership.mem G f) (ErdosSzekeres.Minimal12.PreservesReorientationClass χ f))
+                      (Nonempty
+                        (MulEquiv (Subtype (fun (x : Equiv.Perm (Fin (OfNat.ofNat 12))) => Membership.mem G x))
+                          (Equiv.Perm (Fin (OfNat.ofNat 3)))))))))))))) :=
+  _
+
+inductive ErdosSzekeres.Minimal12.IsChirotope.{u_1} {E : Type u_1} : (E → E → E → Int) → Prop
+
+def ErdosSzekeres.Minimal12.IsUniform.{u_1} :
+  forall {E : Type u_1}, (E → E → E → Int) → Prop :=
+  fun {E : Type u_1} (χ : E → E → E → Int) =>
+  forall (a b c : E),
+  Ne a b → Ne a c → Ne b c → Ne (χ a b c) (OfNat.ofNat 0)
+
+def ErdosSzekeres.Minimal12.IsAcyclic.{u_1} :
+  forall {E : Type u_1}, (E → E → E → Int) → Prop :=
+  fun {E : Type u_1} (χ : E → E → E → Int) =>
+  forall (a b c d : E),
+  Ne a b → Ne a c → Ne a d → Ne b c → Ne b d → Ne c d → And
+    (Exists (fun (i : Fin (OfNat.ofNat 4)) => LT.lt (OfNat.ofNat 0) (ErdosSzekeres.Minimal12.circuit χ a b c d i)))
+    (Exists (fun (i : Fin (OfNat.ofNat 4)) => LT.lt (ErdosSzekeres.Minimal12.circuit χ a b c d i) (OfNat.ofNat 0)))
+
+def ErdosSzekeres.Minimal12.SameSign (x : Real) (a._@._internal._hyg.0 : Int) : Prop :=
+  And (Iff (LT.lt (OfNat.ofNat 0) x) (LT.lt (OfNat.ofNat 0) a._@._internal._hyg.0))
+    (Iff (LT.lt x (OfNat.ofNat 0)) (LT.lt a._@._internal._hyg.0 (OfNat.ofNat 0)))
+
+def ErdosSzekeres.Minimal12.Realizable.{u_1} :
+  forall {E : Type u_1}, (E → E → E → Int) → Prop :=
+  fun {E : Type u_1} (χ : E → E → E → Int) =>
+  Exists
+    (fun (p : E → Fin (OfNat.ofNat 3) → Real) =>
+    forall (a b c : E),
+    ErdosSzekeres.Minimal12.SameSign
+      (Matrix.det (Matrix.vecCons (p a) (Matrix.vecCons (p b) (Matrix.vecCons (p c) Matrix.vecEmpty)))) (χ a b c))
+
+inductive ErdosSzekeres.Minimal12.ProperMinorsRealizable.{u_1} {E : Type u_1} : (E → E → E → Int) → Prop
+
+def ErdosSzekeres.Minimal12.Inside.{u_1} :
+  forall {E : Type u_1}, (E → E → E → Int) → E → E → E → E → Prop :=
+  fun {E : Type u_1} (χ : E → E → E → Int) (p a b c : E) =>
+  And (LT.lt (OfNat.ofNat 0) (HMul.hMul (χ a b c) (χ a b p)))
+    (And (LT.lt (OfNat.ofNat 0) (HMul.hMul (χ a b c) (χ b c p)))
+      (LT.lt (OfNat.ofNat 0) (HMul.hMul (χ a b c) (χ c a p))))
+
+def ErdosSzekeres.Minimal12.ConvexIn.{u_1} :
+  forall {E : Type u_1}, (E → E → E → Int) → Finset E → Prop :=
+  fun {E : Type u_1} (χ : E → E → E → Int) (s : Finset E) =>
+  forall (p : E),
+  Membership.mem s p → (forall (a : E),
+  Membership.mem s a → (forall (b : E),
+  Membership.mem s b → (forall (c : E),
+  Membership.mem s c → Not (ErdosSzekeres.Minimal12.Inside χ p a b c))))
+
+def ErdosSzekeres.Minimal12.FreeThreefold.{u_1} :
+  forall {E : Type u_1}, (E → E → E → Int) → Equiv.Perm E → Prop :=
+  fun {E : Type u_1} (χ : E → E → E → Int) (τ : Equiv.Perm E) =>
+  And (Eq (orderOf τ) (OfNat.ofNat 3))
+    (And
+      (forall (k : Nat),
+      Ne (HMod.hMod k (OfNat.ofNat 3)) (OfNat.ofNat 0) → (forall (v : E),
+      Ne (DFunLike.coe (HPow.hPow τ k) v) v))
+      (forall (a b c : E), Eq (χ (DFunLike.coe τ a) (DFunLike.coe τ b) (DFunLike.coe τ c)) (χ a b c)))
+
+def ErdosSzekeres.Minimal12.PreservesReorientationClass.{u_1} :
+  forall {E : Type u_1}, (E → E → E → Int) → Equiv.Perm E → Prop :=
+  fun {E : Type u_1} (χ : E → E → E → Int) (f : Equiv.Perm E) =>
+  Exists
+    (fun (γ : Int) =>
+    Exists
+      (fun (ε : E → Int) =>
+      And (Or (Eq γ (OfNat.ofNat 1)) (Eq γ (Neg.neg (OfNat.ofNat 1))))
+        (And (forall (i : E), Or (Eq (ε i) (OfNat.ofNat 1)) (Eq (ε i) (Neg.neg (OfNat.ofNat 1))))
+          (forall (a b c : E),
+          Eq (χ (DFunLike.coe f a) (DFunLike.coe f b) (DFunLike.coe f c))
+            (HMul.hMul (HMul.hMul (HMul.hMul (HMul.hMul γ (ε a)) (ε b)) (ε c)) (χ a b c))))))
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 17700 declarations with no errors

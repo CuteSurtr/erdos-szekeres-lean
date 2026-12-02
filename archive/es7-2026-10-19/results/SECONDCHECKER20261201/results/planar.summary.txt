@@ -1,0 +1,160 @@
+{
+ "header": {
+  "exporter": {
+   "name": "lean4export",
+   "version": "3.1.0"
+  },
+  "format": {
+   "version": "3.1.0"
+  },
+  "lean": {
+   "githash": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+   "version": "4.24.0"
+  }
+ },
+ "sha256": "c8e44bc79a95ebd69a47ea392cc9c4b2f53e55b5863738d007794dff7d8b8b1d",
+ "bytes": 263490553,
+ "lines": 3828898,
+ "names": 152457,
+ "levels": 984,
+ "expressions": 3632958,
+ "natural-number literals": 16824,
+ "string literals": 69,
+ "declarations": 43753,
+ "by kind": {
+  "inductive": 585,
+  "constructor": 668,
+  "recursor": 587,
+  "quot": 4,
+  "def": 5435,
+  "thm": 36455,
+  "axiom": 3,
+  "opaque": 16
+ },
+ "axioms in the file": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ]
+}
+constants used but not declared in the file: []
+ConvexBoundaryChains.split_chains	thm	14461	[Classical.choice, Quot.sound, propext]
+DeletionSystems.covered_size	thm	15781	[Classical.choice, Quot.sound, propext]
+DeletionSystems.excludes_model	thm	5447	[Classical.choice, Quot.sound, propext]
+DeletionSystems.formula_unsat	thm	5838	[Classical.choice, Quot.sound, propext]
+DeletionSystems.indexed_above_sixteen	thm	15821	[Classical.choice, Quot.sound, propext]
+DeletionSystems.indexed_of_refutation	thm	16530	[Classical.choice, Quot.sound, propext]
+DeletionSystems.model	def	15723	[Classical.choice, Quot.sound, propext]
+DeletionSystems.model_of_assignment	thm	5591	[Classical.choice, Quot.sound, propext]
+DeletionSystems.model_satisfies	thm	5445	[Classical.choice, Quot.sound, propext]
+DeletionSystems.no_single	thm	7912	[Classical.choice, Quot.sound, propext]
+DeletionSystems.pull_five	thm	15311	[Classical.choice, Quot.sound, propext]
+DeletionSystems.pull_four	thm	14637	[Classical.choice, Quot.sound, propext]
+KernelReplay.all_of_eval	thm	2031	[Classical.choice, Quot.sound, propext]
+KernelReplay.rup_sound	thm	1928	[Classical.choice, Quot.sound, propext]
+OmissionSearch.card_le_ten	thm	3798	[Classical.choice, Quot.sound, propext]
+OmissionSearch.facts11_ok	thm	590	[propext]
+OmissionSearch.facts12_ok	thm	590	[propext]
+OmissionSearch.facts13_ok	thm	590	[propext]
+OmissionSearch.hit_complete	thm	3170	[Classical.choice, Quot.sound, propext]
+OmissionSearch.impossible	thm	3784	[Classical.choice, Quot.sound, propext]
+PairModelBound.no_pair_model	thm	3818	[Classical.choice, Quot.sound, propext]
+PlanarCupExtension.cap_free_insert	thm	6584	[Classical.choice, Quot.sound, propext]
+PlanarCupExtension.extend_of_bound	thm	20884	[Classical.choice, Quot.sound, propext]
+PlanarCupExtension.hits_one	thm	20875	[Classical.choice, Quot.sound, propext]
+PlanarDirect.covering_of_obstruction	thm	15695	[Classical.choice, Quot.sound, propext]
+PlanarLocalDeletion.indexed	thm	17387	[Classical.choice, Quot.sound, propext]
+PlanarLocalDeletion.plane_local_deletion	thm	20840	[Classical.choice, Quot.sound, propext]
+PlanarLocalDeletion.six_neighbours	thm	20858	[Classical.choice, Quot.sound, propext]
+PlanarLocalDeletion.six_point_core	thm	20847	[Classical.choice, Quot.sound, propext]
+PlanarOmissionBound.eighteen_of_incidence	thm	4238	[Classical.choice, Quot.sound, propext]
+PlanarOmissionBound.plane_eighteen	thm	20878	[Classical.choice, Quot.sound, propext]
+PlanarSmallCups.small_cup_delta	thm	16958	[Classical.choice, Quot.sound, propext]
+PlanarSmallCups.weak_delta_through_twice	thm	21125	[Classical.choice, Quot.sound, propext]
+PlanarTenWitness.avoids_octagon	thm	18300	[Classical.choice, Quot.sound, propext]
+PlanarTenWitness.each_erasure	thm	18300	[Classical.choice, Quot.sound, propext]
+PlanarTenWitness.general_position	thm	16905	[Classical.choice, Quot.sound, propext]
+PlanarTransversals.common_of_bound	thm	10478	[Classical.choice, Quot.sound, propext]
+PlanarTransversals.first_bound	thm	20846	[Classical.choice, Quot.sound, propext]
+PlanarTransversals.stronger_of_bound	thm	10496	[Classical.choice, Quot.sound, propext]
+PlanarTripleSystems.has_image	thm	7494	[Classical.choice, Quot.sound, propext]
+PlanarTripleSystems.label_core	thm	3493	[Classical.choice, Quot.sound, propext]
+PlanarTripleSystems.model_of_obstruction	thm	20927	[Classical.choice, Quot.sound, propext]
+PlanarVerdicts.TripleVerdicts.all	thm	5276	[Classical.choice, Quot.sound, propext]
+SharpPlanarCertificate.bound_of_refutations	thm	20996	[Classical.choice, Quot.sound, propext]
+SharpPlanarCertificate.sharp_of_refutations	thm	21061	[Classical.choice, Quot.sound, propext]
+SharpPlanarObstruction.common_vertices	thm	21030	[Classical.choice, Quot.sound, propext]
+SharpPlanarObstruction.cup_extension	thm	21047	[Classical.choice, Quot.sound, propext]
+SharpPlanarObstruction.minimal_bound	thm	21016	[Classical.choice, Quot.sound, propext]
+SharpPlanarObstruction.refuted	thm	5278	[Classical.choice, Quot.sound, propext]
+SharpPlanarObstruction.sharp	thm	21081	[Classical.choice, Quot.sound, propext]
+SharpPlanarObstruction.small_obstruction	thm	21082	[Classical.choice, Quot.sound, propext]
+SharpPlanarObstruction.ten_point_test	thm	21026	[Classical.choice, Quot.sound, propext]
+SharpPlanarObstruction.transversal	thm	21034	[Classical.choice, Quot.sound, propext]
+SmallDeletion.deletion	thm	16199	[Classical.choice, Quot.sound, propext]
+SmallDeletion.deletion_of_image	thm	10068	[Classical.choice, Quot.sound, propext]
+SmallDeletion.deletion_of_indexed	thm	18274	[Classical.choice, Quot.sound, propext]
+SmallDeletion.deletion_of_set	thm	19750	[Classical.choice, Quot.sound, propext]
+SmallDeletion.geometry_satisfies	thm	15818	[Classical.choice, Quot.sound, propext]
+SmallDeletion.Replay7.masks	thm	891	[Quot.sound, propext]
+SmallDeletion.Replay8.masks	thm	983	[Quot.sound, propext]
+SmallDeletion.unnumber	thm	4446	[Classical.choice, Quot.sound, propext]
+SmallDeletion.unsat7	thm	8282	[Classical.choice, Quot.sound, propext]
+SmallDeletion.unsat8	thm	18347	[Classical.choice, Quot.sound, propext]
+TenPointPlane.basis_replacement	thm	10184	[Classical.choice, Quot.sound, propext]
+TenPointPlane.plane_five_companion	thm	15298	[Classical.choice, Quot.sound, propext]
+TenPointPlane.plane_has_bad_four	thm	14630	[Classical.choice, Quot.sound, propext]
+TenPointPlane.plane_pair_bound	thm	15677	[Classical.choice, Quot.sound, propext]
+TenPointReduction.covered_by_pairs_card_le	thm	4408	[Classical.choice, Quot.sound, propext]
+TenPointReduction.few_completions	thm	3130	[Classical.choice, Quot.sound, propext]
+TenPointReduction.omission_at_every_vertex	thm	3017	[Classical.choice, Quot.sound, propext]
+TenPointReduction.six_omission_neighbours	thm	3252	[Classical.choice, Quot.sound, propext]
+TenPointReduction.three_partners_per_pair	thm	3135	[Classical.choice, Quot.sound, propext]
+TenPointReduction.three_partners_per_vertex	thm	3163	[Classical.choice, Quot.sound, propext]
+TenPointReduction.two_core_vertices	thm	3191	[Classical.choice, Quot.sound, propext]
+TripleSystems.covering_of_assignment	thm	5374	[Classical.choice, Quot.sound, propext]
+TripleSystems.excludes	thm	5482	[Classical.choice, Quot.sound, propext]
+TripleSystems.formula_unsat	thm	5921	[Classical.choice, Quot.sound, propext]
+TripleSystems.satisfies	thm	5480	[Classical.choice, Quot.sound, propext]
+TwoDeletions.contains_small_of_bound	thm	10431	[Classical.choice, Quot.sound, propext]
+TwoDeletions.hereditary	thm	7533	[Classical.choice, Quot.sound, propext]
+TwoDeletions.repair_iff	thm	7983	[Classical.choice, Quot.sound, propext]
+TwoDeletions.tests_of_bound	thm	10437	[Classical.choice, Quot.sound, propext]
+OctagonAnchor.anchor_cup	thm	12616	[Classical.choice, Quot.sound, propext]
+OctagonAnchor.avoids	thm	18366	[Classical.choice, Quot.sound, propext]
+OctagonAnchor.extension_counts	thm	4039	[Classical.choice, Quot.sound, propext]
+OctagonAnchor.general_position	thm	16907	[Classical.choice, Quot.sound, propext]
+OctagonAnchor.heptagon_counts	thm	3606	[Classical.choice, Quot.sound, propext]
+OctagonAnchor.mem_chains	thm	12351	[Classical.choice, Quot.sound, propext]
+OctagonAnchor.mem_gons	thm	18177	[Classical.choice, Quot.sound, propext]
+OctagonAnchor.mem_hitters	thm	3072	[Classical.choice, Quot.sound, propext]
+OctagonAnchor.mem_repairs	thm	3077	[Classical.choice, Quot.sound, propext]
+OctagonAnchor.no_single_repair	thm	18551	[Classical.choice, Quot.sound, propext]
+OctagonAnchor.repair_counts	thm	4038	[Classical.choice, Quot.sound, propext]
+OctagonAnchor.right_ending_cap	thm	12631	[Classical.choice, Quot.sound, propext]
+OctagonAnchor.right_ending_cup	thm	12635	[Classical.choice, Quot.sound, propext]
+OctagonAnchor.shape_counts	thm	3605	[Classical.choice, Quot.sound, propext]
+OctagonAnchor.weak_repair	thm	18550	[Classical.choice, Quot.sound, propext]
+PlanarSharpness.covering_attained	thm	43029	[Classical.choice, Quot.sound, propext]
+PlanarSharpness.cup_extension_fails_for_eight	thm	18925	[Classical.choice, Quot.sound, propext]
+PlanarSharpness.four_cap_of_chain	thm	12215	[Classical.choice, Quot.sound, propext]
+PlanarSharpness.transversal_fails_for_eight	thm	18654	[Classical.choice, Quot.sound, propext]
+PlanarTenWitness.minimal_witness	thm	18668	[Classical.choice, Quot.sound, propext]
+PlanarDirect.minimal_bound	thm	43143	[Classical.choice, Quot.sound, propext]
+PlanarUnconditional.common_vertices	thm	43320	[Classical.choice, Quot.sound, propext]
+PlanarUnconditional.cup_extension	thm	43337	[Classical.choice, Quot.sound, propext]
+PlanarUnconditional.deletion_verdicts	thm	27945	[Classical.choice, Quot.sound, propext]
+PlanarUnconditional.first_bound	thm	42945	[Classical.choice, Quot.sound, propext]
+PlanarUnconditional.plane_eighteen	thm	42977	[Classical.choice, Quot.sound, propext]
+PlanarUnconditional.plane_local_deletion	thm	42939	[Classical.choice, Quot.sound, propext]
+PlanarUnconditional.six_neighbours	thm	42957	[Classical.choice, Quot.sound, propext]
+PlanarUnconditional.six_point_core	thm	42946	[Classical.choice, Quot.sound, propext]
+PlanarUnconditional.small_obstruction	thm	43372	[Classical.choice, Quot.sound, propext]
+PlanarUnconditional.ten_point_test	thm	43316	[Classical.choice, Quot.sound, propext]
+PlanarUnconditional.transversal	thm	43324	[Classical.choice, Quot.sound, propext]
+PlanarUnconditional.triple_verdicts	thm	5925	[Classical.choice, Quot.sound, propext]
+PlanarUnconditional.verdicts	thm	28236	[Classical.choice, Quot.sound, propext]
+PlanarUnconditional.weak_delta_through_twice	thm	43407	[Classical.choice, Quot.sound, propext]
+PlanarUnconditional.minimal_bound	thm	43306	[Classical.choice, Quot.sound, propext]
+PlanarUnconditional.sharp	thm	43371	[Classical.choice, Quot.sound, propext]
+declarations reachable from the targets: 43753 of 43753

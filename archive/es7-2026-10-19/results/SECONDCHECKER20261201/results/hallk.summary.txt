@@ -1,0 +1,74 @@
+{
+ "header": {
+  "exporter": {
+   "name": "lean4export",
+   "version": "3.1.0"
+  },
+  "format": {
+   "version": "3.1.0"
+  },
+  "lean": {
+   "githash": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+   "version": "4.24.0"
+  }
+ },
+ "sha256": "01b37273fdd925714a80818044e52a554fed0e63daecb60d6634489ff632f9df",
+ "bytes": 153232273,
+ "lines": 2286192,
+ "names": 96141,
+ "levels": 330,
+ "expressions": 2173804,
+ "natural-number literals": 191132,
+ "string literals": 65,
+ "declarations": 16955,
+ "by kind": {
+  "inductive": 482,
+  "constructor": 555,
+  "recursor": 484,
+  "quot": 4,
+  "def": 4115,
+  "thm": 11299,
+  "axiom": 3,
+  "opaque": 13
+ },
+ "axioms in the file": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ]
+}
+constants used but not declared in the file: []
+Erdos810.HallKernel.degree_sequence_18_25	thm	16553	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.high_triple_neighborhood	thm	16571	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.unique_star_bridge	thm	16572	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.star_bridge_meets_at_most_two	thm	16581	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.high_edge_path_counts	thm	16585	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.high_root_paths_disjoint	thm	16586	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.five_oriented_neighborhood_paths	thm	16589	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.high_root_paths_cover	thm	16616	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.exists_eighteen_normal	thm	16641	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.no_sixteen_normal	thm	14386	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.no_eighteen_normal	thm	16832	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.sevenFourNumber_sixteen_of	thm	15839	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.sevenFourNumber_seventeen_of	thm	16072	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.linear_21_of_32_of	thm	16112	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.sevenFourNumber_eighteen_upper_of	thm	16442	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.Sixteen.checked_options	thm	3958	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.Sixteen.row_count	thm	13281	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.Sixteen.checked_moves	thm	4404	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.Sixteen.maximal_bit	thm	13434	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.Sixteen.rules_checked	thm	1482	[Quot.sound, propext]
+Erdos810.HallKernel.Sixteen.no_sixteen_normal	thm	13987	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.Eighteen.covered	thm	15489	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.Eighteen.rules_checked	thm	1461	[Quot.sound, propext]
+Erdos810.HallKernel.Eighteen.no_eighteen_normal	thm	15619	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.Lrat.unsat	thm	2092	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.sixteen_refuted	thm	2404	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.eighteen_refuted	thm	2223	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.sevenFourNumber_sixteen	thm	16234	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.sevenFourNumber_seventeen	thm	16467	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.linear_21_of_32	thm	16506	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.sevenFourNumber_eighteen_range	thm	16475	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.sevenFourNumber_eighteen_interval	thm	16916	[Classical.choice, Quot.sound, propext]
+Erdos810.HallKernel.sevenFourNumber_eighteen_upper	thm	16915	[Classical.choice, Quot.sound, propext]
+declarations reachable from the targets: 16955 of 16955

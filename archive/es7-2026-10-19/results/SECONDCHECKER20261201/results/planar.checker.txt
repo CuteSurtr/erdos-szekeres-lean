@@ -1,0 +1,1143 @@
+theorem ConvexBoundaryChains.split_chains :
+  forall {H : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition H → ErdosSzekeres.LowerBound.DistinctX H → ErdosSzekeres.ConvexPosition H →
+  (forall {h e : ErdosSzekeres.Point},
+  Membership.mem H h → Membership.mem H e → Ne h e → (forall (p : ErdosSzekeres.Point),
+    Membership.mem H p → LE.le (h (OfNat.ofNat 0)) (p (OfNat.ofNat 0))) →
+  (forall (p : ErdosSzekeres.Point), Membership.mem H p → LE.le (p (OfNat.ofNat 0)) (e (OfNat.ofNat 0))) → And
+    (ErdosSzekeres.LowerBound.IsChain (OfNat.ofNat 1) (ConvexBoundaryChains.side H h e Bool.true))
+    (And (ErdosSzekeres.LowerBound.IsChain (Neg.neg (OfNat.ofNat 1)) (ConvexBoundaryChains.side H h e Bool.false))
+      (LE.le (HAdd.hAdd (Finset.card H) (OfNat.ofNat 2))
+        (HAdd.hAdd (Finset.card (ConvexBoundaryChains.side H h e Bool.true))
+          (Finset.card (ConvexBoundaryChains.side H h e Bool.false)))))) :=
+  _
+
+theorem DeletionSystems.covered_size :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 6) n → (forall (p : Fin n → ErdosSzekeres.Point),
+  Function.Injective p → ErdosSzekeres.GeneralPosition (Finset.image p Finset.univ) → (forall (v : Fin n),
+    Not (ErdosSzekeres.ConvexPosition (Finset.image p (SmallDeletion.without v)))) →
+  DeletionSystems.allPairs p → LE.le n (OfNat.ofNat 16)) :=
+  _
+
+theorem DeletionSystems.excludes_model :
+  forall {n : Nat}, Std.Sat.CNF.Unsat (DeletionSystems.formula n) → Not (Nonempty (DeletionSystems.PairModel n)) :=
+  _
+
+theorem DeletionSystems.formula_unsat :
+  forall {n : Nat}, LE.le (OfNat.ofNat 9) n → Std.Sat.CNF.Unsat (DeletionSystems.formula n) :=
+  _
+
+theorem DeletionSystems.indexed_above_sixteen :
+  forall {n : Nat}, LE.le (OfNat.ofNat 17) n → SmallDeletion.IndexedDeletion n :=
+  _
+
+theorem DeletionSystems.indexed_of_refutation :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 6) n → Std.Sat.CNF.Unsat (DeletionSystems.formula n) → SmallDeletion.IndexedDeletion n :=
+  _
+
+def DeletionSystems.model :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 6) n → (forall (p : Fin n → ErdosSzekeres.Point),
+  Function.Injective p → ErdosSzekeres.GeneralPosition (Finset.image p Finset.univ) → (forall (v : Fin n),
+    Not (ErdosSzekeres.ConvexPosition (Finset.image p (SmallDeletion.without v)))) →
+  DeletionSystems.allPairs p → DeletionSystems.PairModel n) :=
+  fun {n : Nat} (large : LE.le (OfNat.ofNat 6) n) (p : Fin n → ErdosSzekeres.Point) (inj : Function.Injective p)
+    (gp : ErdosSzekeres.GeneralPosition (Finset.image p Finset.univ))
+    (one : (forall (v : Fin n), Not (ErdosSzekeres.ConvexPosition (Finset.image p (SmallDeletion.without v)))))
+    (two : DeletionSystems.allPairs p) =>
+  let G : Finset (Fin n) := Finset.univ;
+  let card : Eq (Finset.card G) n := _;
+  let four : TenPointReduction.hasBadFour (DeletionSystems.P p) Finset.univ := _;
+  let five : TenPointReduction.fiveCompanion (DeletionSystems.P p) Finset.univ := _;
+  let none : Not (PolygonTransversals.Has (DeletionSystems.P p) (HSub.hSub (Finset.card G) (OfNat.ofNat 1)) G) := _;
+  DeletionSystems.PairModel.mk
+    (fun (q : Finset (DeletionSystems.Vert n)) => Decidable.decide (Not (DeletionSystems.P p q)))
+    (fun (t : Finset (DeletionSystems.Vert n)) => Decidable.decide (DeletionSystems.P p (SDiff.sdiff G t))) _ _ _ _ _
+
+theorem DeletionSystems.model_of_assignment :
+  forall {n : Nat} {a : Nat → Bool},
+  Eq (Std.Sat.CNF.eval a (DeletionSystems.formula n)) Bool.true → Nonempty (DeletionSystems.PairModel n) :=
+  _
+
+theorem DeletionSystems.model_satisfies :
+  forall {n : Nat} (M : DeletionSystems.PairModel n),
+  Eq (Std.Sat.CNF.eval (DeletionSystems.assignment M) (DeletionSystems.formula n)) Bool.true :=
+  _
+
+theorem DeletionSystems.no_single :
+  forall {n : Nat} {p : Fin n → ErdosSzekeres.Point},
+  (forall (v : Fin n), Not (ErdosSzekeres.ConvexPosition (Finset.image p (SmallDeletion.without v)))) → LE.le
+      (OfNat.ofNat 1) n →
+  Not (PolygonTransversals.Has (DeletionSystems.P p) (HSub.hSub n (OfNat.ofNat 1)) Finset.univ) :=
+  _
+
+theorem DeletionSystems.pull_five :
+  forall {n : Nat} (p : Fin n → ErdosSzekeres.Point),
+  Function.Injective p → ErdosSzekeres.GeneralPosition (Finset.image p Finset.univ) →
+  TenPointReduction.fiveCompanion (DeletionSystems.P p) Finset.univ :=
+  _
+
+theorem DeletionSystems.pull_four :
+  forall {n : Nat} (p : Fin n → ErdosSzekeres.Point),
+  Function.Injective p → TenPointReduction.hasBadFour (DeletionSystems.P p) Finset.univ :=
+  _
+
+theorem KernelReplay.all_of_eval :
+  forall {a : Nat → Bool} {F : Std.Sat.CNF Nat},
+  Eq (Std.Sat.CNF.eval a F) Bool.true → KernelReplay.All a
+    (List.map (fun (c : Std.Sat.CNF.Clause Nat) => Prod.mk (KernelReplay.mask c) (OfNat.ofNat 0)) F) :=
+  _
+
+theorem KernelReplay.rup_sound :
+  forall {a : Nat → Bool} {F : Nat} {l : List (Prod Nat Nat)},
+  KernelReplay.All a l → Eq (KernelReplay.rup F l) Bool.true → KernelReplay.Sat a F :=
+  _
+
+theorem OmissionSearch.card_le_ten.{u_1} :
+  forall {α : Type u_1} [inst._@.OmissionFacts.2131748712._hygCtx._hyg.3 : DecidableEq α] {W C : Finset α}
+    {T : Finset α → Prop},
+  OmissionSearch.Covering W C T → LE.le (Finset.card W) (OfNat.ofNat 10) :=
+  _
+
+theorem OmissionSearch.facts11_ok :
+  Eq (OmissionSearch.checkFacts (OfNat.ofNat 11) Bool.true List.nil OmissionSearch.facts11) Bool.true :=
+  _
+
+theorem OmissionSearch.facts12_ok :
+  Eq (OmissionSearch.checkFacts (OfNat.ofNat 12) Bool.true List.nil OmissionSearch.facts12) Bool.true :=
+  _
+
+theorem OmissionSearch.facts13_ok :
+  Eq (OmissionSearch.checkFacts (OfNat.ofNat 13) Bool.false List.nil OmissionSearch.facts13) Bool.true :=
+  _
+
+theorem OmissionSearch.hit_complete.{u_1} :
+  forall {α : Type u_1} [inst._@.OmissionSearch.2893797825._hygCtx._hyg.3 : DecidableEq α] {W C : Finset α} {N : Nat}
+    {f : Nat → α},
+  OmissionSearch.Labelling W C N f → (forall {F : List OmissionSearch.Tri},
+  (forall (t : OmissionSearch.Tri), Membership.mem F t → Eq (OmissionSearch.labels t N) Bool.true) → (forall {A :
+      Nat} {Q : Finset α},
+  (forall (i : Nat), LT.lt i N → Eq (Nat.testBit A i) Bool.true → Not (Membership.mem Q (f i))) → (forall (t :
+        OmissionSearch.Tri),
+    Membership.mem F t → Exists
+      (fun (z : α) => And (Membership.mem (OmissionSearch.image f t) z) (Membership.mem Q z))) →
+  (forall (k q : Nat),
+  LE.le (Finset.card (SDiff.sdiff Q (OmissionSearch.named f N q))) k → Eq (OmissionSearch.hit A F k q) Bool.true))) :=
+  _
+
+theorem OmissionSearch.impossible.{u_1} :
+  forall {α : Type u_1} [inst._@.OmissionSearch.54064852._hygCtx._hyg.3 : DecidableEq α] {W C : Finset α}
+    {T : Finset α → Prop} {N : Nat},
+  OmissionSearch.Covering W C T → LE.le (OfNat.ofNat 6) N → LE.le N (Finset.card W) → (forall {full : Bool},
+  (Eq full Bool.true → Eq (Finset.card W) N) → (forall {facts : List OmissionSearch.Fact},
+  Eq (OmissionSearch.checkFacts N full List.nil facts) Bool.true → False)) :=
+  _
+
+theorem PairModelBound.no_pair_model :
+  forall {n : Nat}, LE.le (OfNat.ofNat 9) n → DeletionSystems.PairModel n → False :=
+  _
+
+theorem PlanarCupExtension.cap_free_insert :
+  forall {K : Finset ErdosSzekeres.Point},
+  PlanarCupExtension.Cup K → (forall (x : ErdosSzekeres.Point),
+  Not (PlanarCupExtension.HasFourCap (Insert.insert x K))) :=
+  _
+
+theorem PlanarCupExtension.extend_of_bound (checked : PlanarVerdicts.DeletionVerdicts)
+  (bound : TwoDeletions.MinimalBound (OfNat.ofNat 10)) :
+  forall {W K : Finset ErdosSzekeres.Point} {n : Nat},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 9) n → Not (ErdosSzekeres.HasConvexNGon n W) →
+  HasSubset.Subset K W → PlanarCupExtension.Cup K → LE.le (Finset.card (SDiff.sdiff W K))
+      (HAdd.hAdd n (OfNat.ofNat 2)) →
+  Exists
+    (fun (D : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset K D)
+      (And (LE.le (Finset.card (SDiff.sdiff D K)) (OfNat.ofNat 1)) (PlanarCupExtension.WeakDelta n W D))) :=
+  _
+
+theorem PlanarCupExtension.hits_one (checked : PlanarVerdicts.DeletionVerdicts)
+  (bound : TwoDeletions.MinimalBound (OfNat.ofNat 10)) :
+  forall {R : Finset ErdosSzekeres.Point} {n : Nat},
+  ErdosSzekeres.GeneralPosition R → LE.le (OfNat.ofNat 9) n → LE.le (Finset.card R)
+      (HAdd.hAdd n (OfNat.ofNat 2)) →
+  Not (ErdosSzekeres.HasConvexNGon n R) → ErdosSzekeres.HasConvexNGon (HSub.hSub n (OfNat.ofNat 1)) R → Exists
+    (fun (v : ErdosSzekeres.Point) =>
+    And (Membership.mem R v) (Not (ErdosSzekeres.HasConvexNGon (HSub.hSub n (OfNat.ofNat 1)) (Finset.erase R v)))) :=
+  _
+
+theorem PlanarDirect.covering_of_obstruction :
+  forall {W C : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 7) (Finset.card W) → Not
+      (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 2)) W) →
+  (forall (v : ErdosSzekeres.Point),
+    Membership.mem W v → ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 3))
+      (Finset.erase W v)) →
+  HasSubset.Subset C W → Eq (Finset.card C) (OfNat.ofNat 6) → Not
+      (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 5) C) →
+  OmissionSearch.Covering W C (TenPointReduction.omission ErdosSzekeres.ConvexPosition W) :=
+  _
+
+theorem PlanarLocalDeletion.indexed (checked : PlanarVerdicts.DeletionVerdicts) :
+  forall {n : Nat}, LE.le (OfNat.ofNat 7) n → SmallDeletion.IndexedDeletion n :=
+  _
+
+theorem PlanarLocalDeletion.plane_local_deletion (checked : PlanarVerdicts.DeletionVerdicts)
+  (W : Finset ErdosSzekeres.Point) (gp : ErdosSzekeres.GeneralPosition W)
+  (large : LE.le (OfNat.ofNat 7) (Finset.card W))
+  (none : Not (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 1)) W)) :
+  Exists
+    (fun (v : ErdosSzekeres.Point) =>
+    And (Membership.mem W v)
+      (Not (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 2)) (Finset.erase W v)))) :=
+  _
+
+theorem PlanarLocalDeletion.six_neighbours (checked : PlanarVerdicts.DeletionVerdicts) :
+  forall {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 7) (Finset.card W) → Not
+      (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 2)) W) →
+  (forall {v : ErdosSzekeres.Point},
+  Membership.mem W v → Exists
+    (fun (C : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset C (Finset.erase W v))
+      (And (Eq (Finset.card C) (OfNat.ofNat 6))
+        (forall (T : Finset ErdosSzekeres.Point),
+        TenPointReduction.omission ErdosSzekeres.ConvexPosition W T → Membership.mem T v → HasSubset.Subset
+          (Finset.erase T v) C)))) :=
+  _
+
+theorem PlanarLocalDeletion.six_point_core (checked : PlanarVerdicts.DeletionVerdicts) :
+  forall {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 6) (Finset.card W) → Not
+      (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 1)) W) →
+  Exists
+    (fun (C : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset C W)
+      (And (Eq (Finset.card C) (OfNat.ofNat 6)) (Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 5) C)))) :=
+  _
+
+theorem PlanarOmissionBound.eighteen_of_incidence.{u_1} :
+  forall {α : Type u_1} [inst._@.PlanarOmissionBound.3448608831._hygCtx._hyg.3 : DecidableEq α]
+    {P : Finset α → Prop} {W C : Finset α},
+  HasSubset.Subset C W → Eq (Finset.card C) (OfNat.ofNat 6) → (forall (T : Finset α),
+    TenPointReduction.omission P W T → LE.le (OfNat.ofNat 2) (Finset.card (Inter.inter C T))) →
+  (forall (v : α),
+    Membership.mem W v → Exists
+      (fun (T : Finset α) => And (TenPointReduction.omission P W T) (Membership.mem T v))) →
+  (forall (a : α),
+    Membership.mem C a → Exists
+      (fun (N : Finset α) =>
+      And (HasSubset.Subset N (Finset.erase W a))
+        (And (Eq (Finset.card N) (OfNat.ofNat 6))
+          (forall (T : Finset α),
+          TenPointReduction.omission P W T → Membership.mem T a → HasSubset.Subset (Finset.erase T a) N)))) →
+  (forall (A : Finset α),
+    HasSubset.Subset A W → Eq (Finset.card A) (OfNat.ofNat 2) → Exists
+      (fun (D : Finset α) =>
+      And (HasSubset.Subset D (SDiff.sdiff W A))
+        (And (LE.le (Finset.card D) (OfNat.ofNat 3))
+          (forall (T : Finset α),
+          TenPointReduction.omission P W T → HasSubset.Subset A T → HasSubset.Subset (SDiff.sdiff T A) D)))) →
+  LE.le (Finset.card W) (OfNat.ofNat 18) :=
+  _
+
+theorem PlanarOmissionBound.plane_eighteen (checked : PlanarVerdicts.DeletionVerdicts) :
+  forall {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 7) (Finset.card W) → Not
+      (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 2)) W) →
+  (forall (v : ErdosSzekeres.Point),
+    Membership.mem W v → ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 3))
+      (Finset.erase W v)) →
+  LE.le (Finset.card W) (OfNat.ofNat 18) :=
+  _
+
+theorem PlanarSmallCups.small_cup_delta :
+  forall {W : Finset ErdosSzekeres.Point} {n : Nat},
+  LE.le (OfNat.ofNat 6) n → ErdosSzekeres.GeneralPosition W → ErdosSzekeres.LowerBound.DistinctX W →
+  ErdosSzekeres.LowerBound.ChainBound (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 4) W →
+  ErdosSzekeres.LowerBound.ChainBound (OfNat.ofNat 1) (HSub.hSub n (OfNat.ofNat 3)) W → PlanarCupExtension.WeakDelta n
+    W (PlanarSmallCups.safeEnds W) :=
+  _
+
+theorem PlanarSmallCups.weak_delta_through_twice (checked : PlanarVerdicts.Verdicts) :
+  forall {W : Finset ErdosSzekeres.Point} {n : Nat},
+  LE.le (OfNat.ofNat 9) n → ErdosSzekeres.GeneralPosition W → ErdosSzekeres.LowerBound.DistinctX W →
+  ErdosSzekeres.LowerBound.ChainBound (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 4) W → Not
+      (ErdosSzekeres.HasConvexNGon n W) →
+  LE.le (Finset.card W) (HMul.hMul (OfNat.ofNat 2) n) → Exists
+    (fun (D : Finset ErdosSzekeres.Point) => PlanarCupExtension.WeakDelta n W D) :=
+  _
+
+theorem PlanarTenWitness.avoids_octagon : Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 8) PlanarTenWitness.W) := _
+
+theorem PlanarTenWitness.each_erasure :
+  forall {v : ErdosSzekeres.Point},
+  Membership.mem PlanarTenWitness.W v → ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7)
+    (Finset.erase PlanarTenWitness.W v) :=
+  _
+
+theorem PlanarTenWitness.general_position : ErdosSzekeres.GeneralPosition PlanarTenWitness.W := _
+
+theorem PlanarTransversals.common_of_bound (bound : TwoDeletions.MinimalBound (OfNat.ofNat 10)) :
+  forall {W : Finset ErdosSzekeres.Point} {n : Nat},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 9) n → Eq (Finset.card W) (HAdd.hAdd n (OfNat.ofNat 2)) →
+  Not (ErdosSzekeres.HasConvexNGon n W) → Exists
+    (fun (B : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset B W)
+      (And (LE.le (HSub.hSub (Finset.card W) (OfNat.ofNat 10)) (Finset.card B))
+        (forall (Q : Finset ErdosSzekeres.Point),
+        HasSubset.Subset Q W → Eq (Finset.card Q) (HSub.hSub n (OfNat.ofNat 1)) → ErdosSzekeres.ConvexPosition Q →
+        HasSubset.Subset B Q))) :=
+  _
+
+theorem PlanarTransversals.first_bound (checked : PlanarVerdicts.DeletionVerdicts) :
+  forall {W : Finset ErdosSzekeres.Point} {n : Nat},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 6) n → LE.le (HAdd.hAdd n (OfNat.ofNat 1))
+      (Finset.card W) →
+  Not (ErdosSzekeres.HasConvexNGon n W) → Exists
+    (fun (D : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset D W)
+      (And (Eq (Finset.card D) (HSub.hSub (Finset.card W) n))
+        (Not (ErdosSzekeres.HasConvexNGon (HSub.hSub n (OfNat.ofNat 1)) (SDiff.sdiff W D))))) :=
+  _
+
+theorem PlanarTransversals.stronger_of_bound (bound : TwoDeletions.MinimalBound (OfNat.ofNat 10)) :
+  forall {W : Finset ErdosSzekeres.Point} {n : Nat},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 9) n → LE.le (HAdd.hAdd n (OfNat.ofNat 2))
+      (Finset.card W) →
+  Not (ErdosSzekeres.HasConvexNGon n W) → Exists
+    (fun (D : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset D W)
+      (And (Eq (Finset.card D) (HSub.hSub (HSub.hSub (Finset.card W) n) (OfNat.ofNat 1)))
+        (Not (ErdosSzekeres.HasConvexNGon (HSub.hSub n (OfNat.ofNat 1)) (SDiff.sdiff W D))))) :=
+  _
+
+theorem PlanarTripleSystems.has_image :
+  forall {n : Nat} {p : Fin n → ErdosSzekeres.Point},
+  Function.Injective p → (forall {Q : Finset (Fin n)} {k : Nat},
+  Iff (PolygonTransversals.Has (DeletionSystems.P p) k Q) (ErdosSzekeres.HasConvexNGon k (Finset.image p Q))) :=
+  _
+
+theorem PlanarTripleSystems.label_core.{u_1} :
+  forall {α : Type u_1} [inst._@.PlanarTripleSystems.2850199164._hygCtx._hyg.3 : DecidableEq α] {W C : Finset α},
+  HasSubset.Subset C W → Eq (Finset.card C) (OfNat.ofNat 6) → Exists
+    (fun (p : Fin (Finset.card W) → α) =>
+    And (Function.Injective p)
+      (And (Eq (Finset.image p (TripleSystems.ground (Finset.card W))) W)
+        (Eq (Finset.image p (TripleSystems.front (Finset.card W))) C))) :=
+  _
+
+theorem PlanarTripleSystems.model_of_obstruction (checked : PlanarVerdicts.DeletionVerdicts) :
+  forall {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 7) (Finset.card W) → Not
+      (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 2)) W) →
+  (forall (v : ErdosSzekeres.Point),
+    Membership.mem W v → ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 3))
+      (Finset.erase W v)) →
+  Nonempty (TripleSystems.Model (Finset.card W)) :=
+  _
+
+theorem PlanarVerdicts.TripleVerdicts.all (v : PlanarVerdicts.TripleVerdicts) (n : Nat)
+  (a._@._internal._hyg.0 : LE.le (OfNat.ofNat 11) n) (a._@._internal._hyg.0 : LE.le n (OfNat.ofNat 18)) :
+  Std.Sat.CNF.Unsat (TripleSystems.formula n) :=
+  _
+
+theorem SharpPlanarCertificate.bound_of_refutations (deleted : PlanarVerdicts.DeletionVerdicts)
+  (checked : SharpPlanarCertificate.Refutations) :
+  TwoDeletions.MinimalBound (OfNat.ofNat 10) :=
+  _
+
+theorem SharpPlanarCertificate.sharp_of_refutations (deleted : PlanarVerdicts.DeletionVerdicts)
+  (checked : SharpPlanarCertificate.Refutations) :
+  IsLeast (setOf (fun (k : Nat) => SharpPlanarCertificate.BoundsAll k)) (OfNat.ofNat 10) :=
+  _
+
+theorem SharpPlanarObstruction.common_vertices (checked : PlanarVerdicts.Verdicts) :
+  forall {W : Finset ErdosSzekeres.Point} {n : Nat},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 9) n → Eq (Finset.card W) (HAdd.hAdd n (OfNat.ofNat 2)) →
+  Not (ErdosSzekeres.HasConvexNGon n W) → Exists
+    (fun (B : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset B W)
+      (And (LE.le (HSub.hSub (Finset.card W) (OfNat.ofNat 10)) (Finset.card B))
+        (forall (Q : Finset ErdosSzekeres.Point),
+        HasSubset.Subset Q W → Eq (Finset.card Q) (HSub.hSub n (OfNat.ofNat 1)) → ErdosSzekeres.ConvexPosition Q →
+        HasSubset.Subset B Q))) :=
+  _
+
+theorem SharpPlanarObstruction.cup_extension (checked : PlanarVerdicts.Verdicts) :
+  forall {W K : Finset ErdosSzekeres.Point} {n : Nat},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 9) n → Not (ErdosSzekeres.HasConvexNGon n W) →
+  HasSubset.Subset K W → PlanarCupExtension.Cup K → LE.le (Finset.card (SDiff.sdiff W K))
+      (HAdd.hAdd n (OfNat.ofNat 2)) →
+  Exists
+    (fun (D : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset K D)
+      (And (LE.le (Finset.card (SDiff.sdiff D K)) (OfNat.ofNat 1)) (PlanarCupExtension.WeakDelta n W D))) :=
+  _
+
+theorem SharpPlanarObstruction.minimal_bound (checked : PlanarVerdicts.Verdicts) :
+  TwoDeletions.MinimalBound (OfNat.ofNat 10) :=
+  _
+
+theorem SharpPlanarObstruction.refuted (checked : PlanarVerdicts.TripleVerdicts) : SharpPlanarCertificate.Refutations :=
+  _
+
+theorem SharpPlanarObstruction.sharp (checked : PlanarVerdicts.Verdicts) :
+  IsLeast (setOf (fun (k : Nat) => SharpPlanarCertificate.BoundsAll k)) (OfNat.ofNat 10) :=
+  _
+
+theorem SharpPlanarObstruction.small_obstruction (checked : PlanarVerdicts.Verdicts) :
+  forall {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W → Not (TwoDeletions.Repairable W) → Exists
+    (fun (C : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset C W) (And (LE.le (Finset.card C) (OfNat.ofNat 10)) (Not (TwoDeletions.Repairable C)))) :=
+  _
+
+theorem SharpPlanarObstruction.ten_point_test (checked : PlanarVerdicts.Verdicts) :
+  forall {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 10) (Finset.card W) → Iff
+    (forall (S : Finset ErdosSzekeres.Point),
+    HasSubset.Subset S W → Eq (Finset.card S) (OfNat.ofNat 10) → ErdosSzekeres.HasConvexNGon (OfNat.ofNat 8) S)
+    (TwoDeletions.Repairable W) :=
+  _
+
+theorem SharpPlanarObstruction.transversal (checked : PlanarVerdicts.Verdicts) :
+  forall {W : Finset ErdosSzekeres.Point} {n : Nat},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 9) n → LE.le (HAdd.hAdd n (OfNat.ofNat 2))
+      (Finset.card W) →
+  Not (ErdosSzekeres.HasConvexNGon n W) → Exists
+    (fun (D : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset D W)
+      (And (Eq (Finset.card D) (HSub.hSub (HSub.hSub (Finset.card W) n) (OfNat.ofNat 1)))
+        (Not (ErdosSzekeres.HasConvexNGon (HSub.hSub n (OfNat.ofNat 1)) (SDiff.sdiff W D))))) :=
+  _
+
+theorem SmallDeletion.deletion :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 5) n → Std.Sat.CNF.Unsat (SmallDeletion.numbered (SmallDeletion.constraints n)) → (forall (p :
+      Fin n → ErdosSzekeres.Point),
+  StrictMono (fun (i : Fin n) => p i (OfNat.ofNat 0)) → ErdosSzekeres.GeneralPosition (Finset.image p Finset.univ) →
+  (forall (v : Fin n), Not (ErdosSzekeres.ConvexPosition (Finset.image p (SmallDeletion.without v)))) → Exists
+    (fun (v : Fin n) =>
+    forall (w : Fin n),
+    Ne w v → Not (ErdosSzekeres.ConvexPosition (Finset.image p (SmallDeletion.withoutPair v w))))) :=
+  _
+
+theorem SmallDeletion.deletion_of_image :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 5) n → SmallDeletion.IndexedDeletion n → (forall (p : Fin n → ErdosSzekeres.Point),
+  StrictMono (fun (i : Fin n) => p i (OfNat.ofNat 0)) → ErdosSzekeres.GeneralPosition (Finset.image p Finset.univ) →
+  Not (ErdosSzekeres.HasConvexNGon (HSub.hSub n (OfNat.ofNat 1)) (Finset.image p Finset.univ)) → Exists
+    (fun (v : ErdosSzekeres.Point) =>
+    And (Membership.mem (Finset.image p Finset.univ) v)
+      (Not
+        (ErdosSzekeres.HasConvexNGon (HSub.hSub n (OfNat.ofNat 2)) (Finset.erase (Finset.image p Finset.univ) v))))) :=
+  _
+
+theorem SmallDeletion.deletion_of_indexed (S : Finset ErdosSzekeres.Point)
+  (large : LE.le (OfNat.ofNat 5) (Finset.card S)) (rule : SmallDeletion.IndexedDeletion (Finset.card S))
+  (gp : ErdosSzekeres.GeneralPosition S)
+  (avoid : Not (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card S) (OfNat.ofNat 1)) S)) :
+  Exists
+    (fun (v : ErdosSzekeres.Point) =>
+    And (Membership.mem S v)
+      (Not (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card S) (OfNat.ofNat 2)) (Finset.erase S v)))) :=
+  _
+
+theorem SmallDeletion.deletion_of_set (S : Finset ErdosSzekeres.Point) (large : LE.le (OfNat.ofNat 5) (Finset.card S))
+  (no : Std.Sat.CNF.Unsat (SmallDeletion.numbered (SmallDeletion.constraints (Finset.card S))))
+  (gp : ErdosSzekeres.GeneralPosition S)
+  (avoid : Not (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card S) (OfNat.ofNat 1)) S)) :
+  Exists
+    (fun (v : ErdosSzekeres.Point) =>
+    And (Membership.mem S v)
+      (Not (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card S) (OfNat.ofNat 2)) (Finset.erase S v)))) :=
+  _
+
+theorem SmallDeletion.geometry_satisfies :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 5) n → (forall (p : Fin n → ErdosSzekeres.Point),
+  StrictMono (fun (i : Fin n) => p i (OfNat.ofNat 0)) → ErdosSzekeres.GeneralPosition (Finset.image p Finset.univ) →
+  (forall (v : Fin n), Not (ErdosSzekeres.ConvexPosition (Finset.image p (SmallDeletion.without v)))) → (forall (v :
+        Fin n),
+    Exists
+      (fun (w : Fin n) =>
+      And (Ne w v) (ErdosSzekeres.ConvexPosition (Finset.image p (SmallDeletion.withoutPair v w))))) →
+  Eq (Std.Sat.CNF.eval (SmallDeletion.assignment p) (SmallDeletion.constraints n)) Bool.true) :=
+  _
+
+theorem SmallDeletion.Replay7.masks :
+  Eq
+    (List.map (fun (c : Std.Sat.CNF.Clause Nat) => Prod.mk (KernelReplay.mask c) 0)
+      (SmallDeletion.numbered (SmallDeletion.constraints (OfNat.ofNat 7)))) SmallDeletion.Replay7.rest0 :=
+  _
+
+theorem SmallDeletion.Replay8.masks :
+  Eq
+    (List.map (fun (c : Std.Sat.CNF.Clause Nat) => Prod.mk (KernelReplay.mask c) 0)
+      (SmallDeletion.numbered (SmallDeletion.constraints (OfNat.ofNat 8)))) SmallDeletion.Replay8.rest0 :=
+  _
+
+theorem SmallDeletion.unnumber :
+  forall {n : Nat} {F : Std.Sat.CNF (SmallDeletion.Key n)},
+  Std.Sat.CNF.Unsat (SmallDeletion.numbered F) → Std.Sat.CNF.Unsat F :=
+  _
+
+theorem SmallDeletion.unsat7 :
+  Std.Sat.CNF.Unsat (SmallDeletion.numbered (SmallDeletion.constraints (OfNat.ofNat 7))) :=
+  _
+
+theorem SmallDeletion.unsat8 :
+  Std.Sat.CNF.Unsat (SmallDeletion.numbered (SmallDeletion.constraints (OfNat.ofNat 8))) :=
+  _
+
+theorem TenPointPlane.basis_replacement.{u_1} :
+  forall {ι : Type u_1} [inst._@.TenPointPlane.867839087._hygCtx._hyg.3 : Fintype ι]
+    [inst._@.TenPointPlane.867839087._hygCtx._hyg.6 : DecidableEq ι] (b : AffineBasis ι Real ErdosSzekeres.Point)
+    {p : ErdosSzekeres.Point},
+  Membership.mem (DFunLike.coe (convexHull Real) (Set.range (DFunLike.coe b))) p → (forall (x : ErdosSzekeres.Point),
+  Exists
+    (fun (i : ι) =>
+    Membership.mem (DFunLike.coe (convexHull Real) (Set.range (fun (j : ι) => ite (Eq j i) x (DFunLike.coe b j))))
+      p)) :=
+  _
+
+theorem TenPointPlane.plane_five_companion :
+  forall {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W → TenPointReduction.fiveCompanion ErdosSzekeres.ConvexPosition W :=
+  _
+
+theorem TenPointPlane.plane_has_bad_four (W : Finset ErdosSzekeres.Point) :
+  TenPointReduction.hasBadFour ErdosSzekeres.ConvexPosition W :=
+  _
+
+theorem TenPointPlane.plane_pair_bound :
+  forall {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 7) (Finset.card W) → Not
+      (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 2)) W) →
+  (forall {A : Finset ErdosSzekeres.Point},
+  HasSubset.Subset A W → Eq (Finset.card A) (OfNat.ofNat 2) → Exists
+    (fun (D : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset D (SDiff.sdiff W A))
+      (And (LE.le (Finset.card D) (OfNat.ofNat 3))
+        (forall (T : Finset ErdosSzekeres.Point),
+        TenPointReduction.omission ErdosSzekeres.ConvexPosition W T → HasSubset.Subset A T → HasSubset.Subset
+          (SDiff.sdiff T A) D)))) :=
+  _
+
+theorem TenPointReduction.covered_by_pairs_card_le.{u_1} :
+  forall {α : Type u_1} [inst._@.TenPointReduction.3078145877._hygCtx._hyg.3 : DecidableEq α]
+    {P : Finset α → Prop},
+  (forall {A B : Finset α}, HasSubset.Subset A B → P B → P A) → (forall {W : Finset α},
+  TenPointReduction.hasBadFour P W → TenPointReduction.fiveCompanion P W → LE.le (OfNat.ofNat 6) (Finset.card W) →
+  Not (PolygonTransversals.Has P (HSub.hSub (Finset.card W) (OfNat.ofNat 1)) W) → (forall (v : α),
+    Membership.mem W v → Exists
+      (fun (w : α) => And (Membership.mem W w) (And (Ne w v) (P (Finset.erase (Finset.erase W v) w))))) →
+  LE.le (Finset.card W) (OfNat.ofNat 16)) :=
+  _
+
+theorem TenPointReduction.few_completions.{u_1} :
+  forall {α : Type u_1} [inst._@.TenPointReduction.2494383701._hygCtx._hyg.3 : DecidableEq α]
+    {P : Finset α → Prop},
+  (forall {A B : Finset α}, HasSubset.Subset A B → P B → P A) → (forall {W A : Finset α},
+  TenPointReduction.hasBadFour P W → TenPointReduction.fiveCompanion P W → LE.le (OfNat.ofNat 5)
+      (Finset.card (SDiff.sdiff W A)) →
+  Not (P (SDiff.sdiff W A)) → Exists
+    (fun (D : Finset α) =>
+    And (HasSubset.Subset D (SDiff.sdiff W A))
+      (And (LE.le (Finset.card D) (OfNat.ofNat 3))
+        (forall (T : Finset α),
+        HasSubset.Subset A T → Eq (Finset.card T) (HAdd.hAdd (Finset.card A) (OfNat.ofNat 1)) → P
+            (SDiff.sdiff W T) →
+        HasSubset.Subset (SDiff.sdiff T A) D)))) :=
+  _
+
+theorem TenPointReduction.omission_at_every_vertex.{u_1} :
+  forall {α : Type u_1} [inst._@.TenPointReduction.4054394150._hygCtx._hyg.3 : DecidableEq α] {P : Finset α → Prop}
+    {W : Finset α},
+  LE.le (OfNat.ofNat 3) (Finset.card W) → (forall (v : α),
+    Membership.mem W v → PolygonTransversals.Has P (HSub.hSub (Finset.card W) (OfNat.ofNat 3)) (Finset.erase W v)) →
+  (forall (v : α),
+  Membership.mem W v → Exists (fun (T : Finset α) => And (TenPointReduction.omission P W T) (Membership.mem T v))) :=
+  _
+
+theorem TenPointReduction.six_omission_neighbours.{u_1} :
+  forall {α : Type u_1} [inst._@.TenPointReduction.2260573798._hygCtx._hyg.3 : DecidableEq α]
+    {P : Finset α → Prop},
+  PolygonTransversals.LocalDeletion P → (forall {A B : Finset α}, HasSubset.Subset A B → P B → P A) →
+  (forall {W : Finset α},
+  LE.le (OfNat.ofNat 7) (Finset.card W) → Not
+      (PolygonTransversals.Has P (HSub.hSub (Finset.card W) (OfNat.ofNat 2)) W) →
+  (forall {v : α},
+  Membership.mem W v → Exists
+    (fun (C : Finset α) =>
+    And (HasSubset.Subset C (Finset.erase W v))
+      (And (Eq (Finset.card C) (OfNat.ofNat 6))
+        (forall (T : Finset α),
+        TenPointReduction.omission P W T → Membership.mem T v → HasSubset.Subset (Finset.erase T v) C))))) :=
+  _
+
+theorem TenPointReduction.three_partners_per_pair.{u_1} :
+  forall {α : Type u_1} [inst._@.TenPointReduction.1516912708._hygCtx._hyg.3 : DecidableEq α]
+    {P : Finset α → Prop},
+  (forall {A B : Finset α}, HasSubset.Subset A B → P B → P A) → (forall {W : Finset α},
+  TenPointReduction.hasBadFour P W → TenPointReduction.fiveCompanion P W → LE.le (OfNat.ofNat 7) (Finset.card W) →
+  Not (PolygonTransversals.Has P (HSub.hSub (Finset.card W) (OfNat.ofNat 2)) W) → (forall {A : Finset α},
+  HasSubset.Subset A W → Eq (Finset.card A) (OfNat.ofNat 2) → Exists
+    (fun (D : Finset α) =>
+    And (HasSubset.Subset D (SDiff.sdiff W A))
+      (And (LE.le (Finset.card D) (OfNat.ofNat 3))
+        (forall (T : Finset α),
+        TenPointReduction.omission P W T → HasSubset.Subset A T → HasSubset.Subset (SDiff.sdiff T A) D))))) :=
+  _
+
+theorem TenPointReduction.three_partners_per_vertex.{u_1} :
+  forall {α : Type u_1} [inst._@.TenPointReduction.912119392._hygCtx._hyg.3 : DecidableEq α] {P : Finset α → Prop},
+  (forall {A B : Finset α}, HasSubset.Subset A B → P B → P A) → (forall {W : Finset α},
+  TenPointReduction.hasBadFour P W → TenPointReduction.fiveCompanion P W → LE.le (OfNat.ofNat 6) (Finset.card W) →
+  Not (PolygonTransversals.Has P (HSub.hSub (Finset.card W) (OfNat.ofNat 1)) W) → (forall {v : α},
+  Membership.mem W v → Exists
+    (fun (D : Finset α) =>
+    And (HasSubset.Subset D (Finset.erase W v))
+      (And (LE.le (Finset.card D) (OfNat.ofNat 3))
+        (forall (w : α), Ne w v → P (Finset.erase (Finset.erase W v) w) → Membership.mem D w))))) :=
+  _
+
+theorem TenPointReduction.two_core_vertices.{u_1} :
+  forall {α : Type u_1} [inst._@.TenPointReduction.76483016._hygCtx._hyg.3 : DecidableEq α] {P : Finset α → Prop},
+  (forall {A B : Finset α}, HasSubset.Subset A B → P B → P A) → (forall {C W T : Finset α},
+  HasSubset.Subset C W → Eq (Finset.card C) (OfNat.ofNat 6) → Not (PolygonTransversals.Has P (OfNat.ofNat 5) C) →
+  TenPointReduction.omission P W T → LE.le (OfNat.ofNat 2) (Finset.card (Inter.inter C T))) :=
+  _
+
+theorem TripleSystems.covering_of_assignment :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 6) n → (forall {a : Nat → Bool},
+  Eq (Std.Sat.CNF.eval a (TripleSystems.formula n)) Bool.true → OmissionSearch.Covering (TripleSystems.ground n)
+    (TripleSystems.front n)
+    (fun (t : Finset (Fin n)) =>
+    And (Eq (Finset.card t) (OfNat.ofNat 3))
+      (And (TripleSystems.admissible t) (Eq (a (TripleSystems.takeKey t)) Bool.true)))) :=
+  _
+
+theorem TripleSystems.excludes :
+  forall {n : Nat}, Std.Sat.CNF.Unsat (TripleSystems.formula n) → Not (Nonempty (TripleSystems.Model n)) :=
+  _
+
+theorem TripleSystems.formula_unsat :
+  forall {n : Nat}, LE.le (OfNat.ofNat 11) n → Std.Sat.CNF.Unsat (TripleSystems.formula n) :=
+  _
+
+theorem TripleSystems.satisfies :
+  forall {n : Nat} (m : TripleSystems.Model n),
+  Eq (Std.Sat.CNF.eval (TripleSystems.valuation m) (TripleSystems.formula n)) Bool.true :=
+  _
+
+theorem TwoDeletions.contains_small_of_bound :
+  forall {n : Nat},
+  TwoDeletions.MinimalBound n → (forall {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W → Not (TwoDeletions.Repairable W) → Exists
+    (fun (C : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset C W) (And (LE.le (Finset.card C) n) (Not (TwoDeletions.Repairable C))))) :=
+  _
+
+theorem TwoDeletions.hereditary :
+  forall {S W : Finset ErdosSzekeres.Point},
+  HasSubset.Subset S W → TwoDeletions.Repairable W → TwoDeletions.Repairable S :=
+  _
+
+theorem TwoDeletions.repair_iff (W : Finset ErdosSzekeres.Point) :
+  Iff (TwoDeletions.Repairable W) (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 2)) W) :=
+  _
+
+theorem TwoDeletions.tests_of_bound (bound : TwoDeletions.MinimalBound (OfNat.ofNat 10)) :
+  forall {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 10) (Finset.card W) → Iff
+    (forall (S : Finset ErdosSzekeres.Point),
+    HasSubset.Subset S W → Eq (Finset.card S) (OfNat.ofNat 10) → ErdosSzekeres.HasConvexNGon (OfNat.ofNat 8) S)
+    (TwoDeletions.Repairable W) :=
+  _
+
+theorem OctagonAnchor.anchor_cup :
+  And (Eq (Finset.card (Finset.image OctagonAnchor.point OctagonAnchor.anchor)) (OfNat.ofNat 7))
+    (OctagonAnchor.Turns Bool.true (Finset.image OctagonAnchor.point OctagonAnchor.anchor)) :=
+  _
+
+theorem OctagonAnchor.avoids :
+  And (Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 8) OctagonAnchor.W))
+    (Not (OctagonAnchor.HasChain Bool.false (OfNat.ofNat 5) OctagonAnchor.W)) :=
+  _
+
+theorem OctagonAnchor.extension_counts :
+  And (Eq (Finset.card (OctagonAnchor.hitters (OfNat.ofNat 2))) (OfNat.ofNat 25))
+    (And (Eq (Finset.card (OctagonAnchor.repairs (OfNat.ofNat 2))) (OfNat.ofNat 17))
+      (And (Eq (Finset.card (OctagonAnchor.repairs (OfNat.ofNat 3))) (OfNat.ofNat 34))
+        (And (Eq (Finset.card (OctagonAnchor.repairs (OfNat.ofNat 4))) (OfNat.ofNat 16))
+          (And (Eq (Finset.card (OctagonAnchor.repairs (OfNat.ofNat 5))) (OfNat.ofNat 3))
+            (forall (s : Finset OctagonAnchor.I),
+            Membership.mem (Finset.powerset OctagonAnchor.exterior) s → LE.le (OfNat.ofNat 6) (Finset.card s) → Not
+              (OctagonAnchor.allowed (Union.union OctagonAnchor.anchor s))))))) :=
+  _
+
+theorem OctagonAnchor.general_position : ErdosSzekeres.GeneralPosition OctagonAnchor.W := _
+
+theorem OctagonAnchor.heptagon_counts :
+  And (Eq (Finset.card (OctagonAnchor.gons (OfNat.ofNat 7))) (OfNat.ofNat 55))
+    (Eq
+      (Finset.card
+        (Finset.filter
+          (fun (x._@.OctagonAnchor.968408705._hygCtx._hyg.51 : Finset OctagonAnchor.I) =>
+          HasSubset.Subset x._@.OctagonAnchor.968408705._hygCtx._hyg.51 OctagonAnchor.exterior)
+          (OctagonAnchor.gons (OfNat.ofNat 7)))) (OfNat.ofNat 10)) :=
+  _
+
+theorem OctagonAnchor.mem_chains :
+  forall {q : Finset OctagonAnchor.I} {k : Nat} {u : Bool},
+  Iff (Membership.mem (OctagonAnchor.chains u k) q)
+    (And (Eq (Finset.card q) k) (OctagonAnchor.Turns u (Finset.image OctagonAnchor.point q))) :=
+  _
+
+theorem OctagonAnchor.mem_gons :
+  forall {q : Finset OctagonAnchor.I} {k : Nat},
+  LE.le (OfNat.ofNat 4) k → Iff (Membership.mem (OctagonAnchor.gons k) q)
+    (And (Eq (Finset.card q) k) (ErdosSzekeres.ConvexPosition (Finset.image OctagonAnchor.point q))) :=
+  _
+
+theorem OctagonAnchor.mem_hitters :
+  forall {k : Nat} {s : Finset OctagonAnchor.I},
+  Iff (Membership.mem (OctagonAnchor.hitters k) s)
+    (And (HasSubset.Subset s OctagonAnchor.exterior)
+      (And (Eq (Finset.card s) k)
+        (forall (q : Finset OctagonAnchor.I),
+        Membership.mem (OctagonAnchor.gons (OfNat.ofNat 7)) q → Not
+          (HasSubset.Subset q (SDiff.sdiff Finset.univ (Union.union OctagonAnchor.anchor s)))))) :=
+  _
+
+theorem OctagonAnchor.mem_repairs :
+  forall {k : Nat} {s : Finset OctagonAnchor.I},
+  Iff (Membership.mem (OctagonAnchor.repairs k) s)
+    (And (HasSubset.Subset s OctagonAnchor.exterior)
+      (And (Eq (Finset.card s) k) (OctagonAnchor.allowed (Union.union OctagonAnchor.anchor s)))) :=
+  _
+
+theorem OctagonAnchor.no_single_repair :
+  forall {D : Finset ErdosSzekeres.Point},
+  HasSubset.Subset D OctagonAnchor.W → HasSubset.Subset (Finset.image OctagonAnchor.point OctagonAnchor.anchor) D →
+  LE.le (Finset.card (SDiff.sdiff D (Finset.image OctagonAnchor.point OctagonAnchor.anchor))) (OfNat.ofNat 1) → Not
+    (OctagonAnchor.Weak D) :=
+  _
+
+theorem OctagonAnchor.repair_counts :
+  And (Eq (Finset.card (OctagonAnchor.hitters (OfNat.ofNat 2))) (OfNat.ofNat 25))
+    (And (Eq (Finset.card (OctagonAnchor.repairs (OfNat.ofNat 2))) (OfNat.ofNat 17))
+      (And (Eq (Finset.card (OctagonAnchor.repairs (OfNat.ofNat 3))) (OfNat.ofNat 34))
+        (And (Eq (Finset.card (OctagonAnchor.repairs (OfNat.ofNat 4))) (OfNat.ofNat 16))
+          (And (Eq (Finset.card (OctagonAnchor.repairs (OfNat.ofNat 5))) (OfNat.ofNat 3))
+            (And
+              (forall (s : Finset OctagonAnchor.I),
+              Membership.mem (Finset.powerset OctagonAnchor.exterior) s → LE.le (Finset.card s) (OfNat.ofNat 1) →
+              Not (OctagonAnchor.allowed (Union.union OctagonAnchor.anchor s)))
+              (And
+                (forall (s : Finset OctagonAnchor.I),
+                Membership.mem (Finset.powerset OctagonAnchor.exterior) s → LE.le (OfNat.ofNat 6) (Finset.card s) →
+                Not (OctagonAnchor.allowed (Union.union OctagonAnchor.anchor s)))
+                (OctagonAnchor.allowed (Union.union OctagonAnchor.anchor OctagonAnchor.repair)))))))) :=
+  _
+
+theorem OctagonAnchor.right_ending_cap :
+  Exists
+    (fun (Q : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset Q OctagonAnchor.W)
+      (And (Eq (Finset.card Q) (OfNat.ofNat 4))
+        (And (OctagonAnchor.Turns Bool.false Q) (Membership.mem Q (OctagonAnchor.point (OfNat.ofNat 16)))))) :=
+  _
+
+theorem OctagonAnchor.right_ending_cup :
+  forall {Q : Finset ErdosSzekeres.Point},
+  HasSubset.Subset Q OctagonAnchor.W → Eq (Finset.card Q) (OfNat.ofNat 7) → OctagonAnchor.Turns Bool.true Q →
+  Membership.mem Q (OctagonAnchor.point (OfNat.ofNat 16)) → Eq Q
+    (Finset.image OctagonAnchor.point OctagonAnchor.anchor) :=
+  _
+
+theorem OctagonAnchor.shape_counts :
+  And (Eq (OctagonAnchor.gons (OfNat.ofNat 8)) EmptyCollection.emptyCollection)
+    (And (Eq (OctagonAnchor.chains Bool.false (OfNat.ofNat 5)) EmptyCollection.emptyCollection)
+      (And (Eq (Finset.card (OctagonAnchor.gons (OfNat.ofNat 7))) (OfNat.ofNat 55))
+        (And
+          (Eq
+            (Finset.card
+              (Finset.filter
+                (fun (x._@.OctagonAnchor.968408705._hygCtx._hyg.51 : Finset OctagonAnchor.I) =>
+                HasSubset.Subset x._@.OctagonAnchor.968408705._hygCtx._hyg.51 OctagonAnchor.exterior)
+                (OctagonAnchor.gons (OfNat.ofNat 7)))) (OfNat.ofNat 10))
+          (And
+            (Eq
+              (Finset.filter (fun (s : Finset OctagonAnchor.I) => Membership.mem s (OfNat.ofNat 16))
+                (OctagonAnchor.chains Bool.true (OfNat.ofNat 7))) (Singleton.singleton OctagonAnchor.anchor))
+            (Exists
+              (fun (q : Finset OctagonAnchor.I) =>
+              And (Membership.mem (OctagonAnchor.chains Bool.false (OfNat.ofNat 4)) q)
+                (Membership.mem q (OfNat.ofNat 16)))))))) :=
+  _
+
+theorem OctagonAnchor.weak_repair :
+  OctagonAnchor.Weak (Finset.image OctagonAnchor.point (Union.union OctagonAnchor.anchor OctagonAnchor.repair)) :=
+  _
+
+theorem PlanarSharpness.covering_attained :
+  Exists
+    (fun (W : Finset ErdosSzekeres.Point) =>
+    Exists
+      (fun (C : Finset ErdosSzekeres.Point) =>
+      Exists
+        (fun (T : Finset ErdosSzekeres.Point → Prop) =>
+        And (OmissionSearch.Covering W C T) (Eq (Finset.card W) (OfNat.ofNat 10))))) :=
+  _
+
+theorem PlanarSharpness.cup_extension_fails_for_eight :
+  Exists
+    (fun (W : Finset ErdosSzekeres.Point) =>
+    Exists
+      (fun (K : Finset ErdosSzekeres.Point) =>
+      And (ErdosSzekeres.GeneralPosition W)
+        (And (Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 8) W))
+          (And (HasSubset.Subset K W)
+            (And (PlanarCupExtension.Cup K)
+              (And (LE.le (Finset.card (SDiff.sdiff W K)) (HAdd.hAdd (OfNat.ofNat 8) (OfNat.ofNat 2)))
+                (Not
+                  (Exists
+                    (fun (D : Finset ErdosSzekeres.Point) =>
+                    And (HasSubset.Subset K D)
+                      (And (LE.le (Finset.card (SDiff.sdiff D K)) (OfNat.ofNat 1))
+                        (PlanarCupExtension.WeakDelta (OfNat.ofNat 8) W D))))))))))) :=
+  _
+
+theorem PlanarSharpness.four_cap_of_chain :
+  forall {D : Finset ErdosSzekeres.Point},
+  HasSubset.Subset D OctagonAnchor.W → OctagonAnchor.HasChain Bool.false (OfNat.ofNat 4) D →
+  PlanarCupExtension.HasFourCap D :=
+  _
+
+theorem PlanarSharpness.transversal_fails_for_eight :
+  Exists
+    (fun (W : Finset ErdosSzekeres.Point) =>
+    And (ErdosSzekeres.GeneralPosition W)
+      (And (Eq (Finset.card W) (HAdd.hAdd (OfNat.ofNat 8) (OfNat.ofNat 2)))
+        (And (Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 8) W))
+          (Not
+            (Exists
+              (fun (D : Finset ErdosSzekeres.Point) =>
+              And (HasSubset.Subset D W)
+                (And (Eq (Finset.card D) (HSub.hSub (HSub.hSub (Finset.card W) (OfNat.ofNat 8)) (OfNat.ofNat 1)))
+                  (Not
+                    (ErdosSzekeres.HasConvexNGon (HSub.hSub (OfNat.ofNat 8) (OfNat.ofNat 1))
+                      (SDiff.sdiff W D)))))))))) :=
+  _
+
+theorem PlanarTenWitness.minimal_witness :
+  And (ErdosSzekeres.GeneralPosition PlanarTenWitness.W)
+    (And (Eq (Finset.card PlanarTenWitness.W) (OfNat.ofNat 10))
+      (And (Not (TwoDeletions.Repairable PlanarTenWitness.W))
+        (forall (S : Finset ErdosSzekeres.Point),
+        HasSSubset.SSubset S PlanarTenWitness.W → TwoDeletions.Repairable S))) :=
+  _
+
+theorem PlanarDirect.minimal_bound : TwoDeletions.MinimalBound (OfNat.ofNat 10) := _
+
+theorem PlanarUnconditional.common_vertices :
+  forall {W : Finset ErdosSzekeres.Point} {n : Nat},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 9) n → Eq (Finset.card W) (HAdd.hAdd n (OfNat.ofNat 2)) →
+  Not (ErdosSzekeres.HasConvexNGon n W) → Exists
+    (fun (B : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset B W)
+      (And (LE.le (HSub.hSub (Finset.card W) (OfNat.ofNat 10)) (Finset.card B))
+        (forall (Q : Finset ErdosSzekeres.Point),
+        HasSubset.Subset Q W → Eq (Finset.card Q) (HSub.hSub n (OfNat.ofNat 1)) → ErdosSzekeres.ConvexPosition Q →
+        HasSubset.Subset B Q))) :=
+  _
+
+theorem PlanarUnconditional.cup_extension :
+  forall {W K : Finset ErdosSzekeres.Point} {n : Nat},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 9) n → Not (ErdosSzekeres.HasConvexNGon n W) →
+  HasSubset.Subset K W → PlanarCupExtension.Cup K → LE.le (Finset.card (SDiff.sdiff W K))
+      (HAdd.hAdd n (OfNat.ofNat 2)) →
+  Exists
+    (fun (D : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset K D)
+      (And (LE.le (Finset.card (SDiff.sdiff D K)) (OfNat.ofNat 1)) (PlanarCupExtension.WeakDelta n W D))) :=
+  _
+
+theorem PlanarUnconditional.deletion_verdicts : PlanarVerdicts.DeletionVerdicts := _
+
+theorem PlanarUnconditional.first_bound :
+  forall {W : Finset ErdosSzekeres.Point} {n : Nat},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 6) n → LE.le (HAdd.hAdd n (OfNat.ofNat 1))
+      (Finset.card W) →
+  Not (ErdosSzekeres.HasConvexNGon n W) → Exists
+    (fun (D : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset D W)
+      (And (Eq (Finset.card D) (HSub.hSub (Finset.card W) n))
+        (Not (ErdosSzekeres.HasConvexNGon (HSub.hSub n (OfNat.ofNat 1)) (SDiff.sdiff W D))))) :=
+  _
+
+theorem PlanarUnconditional.plane_eighteen :
+  forall {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 7) (Finset.card W) → Not
+      (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 2)) W) →
+  (forall (v : ErdosSzekeres.Point),
+    Membership.mem W v → ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 3))
+      (Finset.erase W v)) →
+  LE.le (Finset.card W) (OfNat.ofNat 18) :=
+  _
+
+theorem PlanarUnconditional.plane_local_deletion (W : Finset ErdosSzekeres.Point) (gp : ErdosSzekeres.GeneralPosition W)
+  (large : LE.le (OfNat.ofNat 7) (Finset.card W))
+  (none : Not (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 1)) W)) :
+  Exists
+    (fun (v : ErdosSzekeres.Point) =>
+    And (Membership.mem W v)
+      (Not (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 2)) (Finset.erase W v)))) :=
+  _
+
+theorem PlanarUnconditional.six_neighbours :
+  forall {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 7) (Finset.card W) → Not
+      (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 2)) W) →
+  (forall {v : ErdosSzekeres.Point},
+  Membership.mem W v → Exists
+    (fun (C : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset C (Finset.erase W v))
+      (And (Eq (Finset.card C) (OfNat.ofNat 6))
+        (forall (T : Finset ErdosSzekeres.Point),
+        TenPointReduction.omission ErdosSzekeres.ConvexPosition W T → Membership.mem T v → HasSubset.Subset
+          (Finset.erase T v) C)))) :=
+  _
+
+theorem PlanarUnconditional.six_point_core :
+  forall {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 6) (Finset.card W) → Not
+      (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 1)) W) →
+  Exists
+    (fun (C : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset C W)
+      (And (Eq (Finset.card C) (OfNat.ofNat 6)) (Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 5) C)))) :=
+  _
+
+theorem PlanarUnconditional.small_obstruction :
+  forall {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W → Not (TwoDeletions.Repairable W) → Exists
+    (fun (C : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset C W) (And (LE.le (Finset.card C) (OfNat.ofNat 10)) (Not (TwoDeletions.Repairable C)))) :=
+  _
+
+theorem PlanarUnconditional.ten_point_test :
+  forall {W : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 10) (Finset.card W) → Iff
+    (forall (S : Finset ErdosSzekeres.Point),
+    HasSubset.Subset S W → Eq (Finset.card S) (OfNat.ofNat 10) → ErdosSzekeres.HasConvexNGon (OfNat.ofNat 8) S)
+    (TwoDeletions.Repairable W) :=
+  _
+
+theorem PlanarUnconditional.transversal :
+  forall {W : Finset ErdosSzekeres.Point} {n : Nat},
+  ErdosSzekeres.GeneralPosition W → LE.le (OfNat.ofNat 9) n → LE.le (HAdd.hAdd n (OfNat.ofNat 2))
+      (Finset.card W) →
+  Not (ErdosSzekeres.HasConvexNGon n W) → Exists
+    (fun (D : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset D W)
+      (And (Eq (Finset.card D) (HSub.hSub (HSub.hSub (Finset.card W) n) (OfNat.ofNat 1)))
+        (Not (ErdosSzekeres.HasConvexNGon (HSub.hSub n (OfNat.ofNat 1)) (SDiff.sdiff W D))))) :=
+  _
+
+theorem PlanarUnconditional.triple_verdicts : PlanarVerdicts.TripleVerdicts := _
+
+theorem PlanarUnconditional.verdicts : PlanarVerdicts.Verdicts := _
+
+theorem PlanarUnconditional.weak_delta_through_twice :
+  forall {W : Finset ErdosSzekeres.Point} {n : Nat},
+  LE.le (OfNat.ofNat 9) n → ErdosSzekeres.GeneralPosition W → ErdosSzekeres.LowerBound.DistinctX W →
+  ErdosSzekeres.LowerBound.ChainBound (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 4) W → Not
+      (ErdosSzekeres.HasConvexNGon n W) →
+  LE.le (Finset.card W) (HMul.hMul (OfNat.ofNat 2) n) → Exists
+    (fun (D : Finset ErdosSzekeres.Point) => PlanarCupExtension.WeakDelta n W D) :=
+  _
+
+theorem PlanarUnconditional.minimal_bound : TwoDeletions.MinimalBound (OfNat.ofNat 10) := _
+
+theorem PlanarUnconditional.sharp :
+  IsLeast (setOf (fun (k : Nat) => SharpPlanarCertificate.BoundsAll k)) (OfNat.ofNat 10) :=
+  _
+
+def ErdosSzekeres.Point : Type 0 := Fin (OfNat.ofNat 2) → Real
+
+def ErdosSzekeres.GeneralPosition (s : Finset ErdosSzekeres.Point) : Prop :=
+  forall (a : ErdosSzekeres.Point),
+  Membership.mem s a → (forall (b : ErdosSzekeres.Point),
+  Membership.mem s b → (forall (c : ErdosSzekeres.Point),
+  Membership.mem s c → Ne a b → Ne a c → Ne b c → Not
+    (Collinear Real (Insert.insert a (Insert.insert b (Singleton.singleton c))))))
+
+def ErdosSzekeres.ConvexPosition (s : Finset ErdosSzekeres.Point) : Prop :=
+  ConvexIndependent Real (fun (p : Set.Elem (Finset.toSet s)) => Subtype.val p)
+
+def ErdosSzekeres.HasConvexNGon (n : Nat) (s : Finset ErdosSzekeres.Point) : Prop :=
+  Exists
+    (fun (t : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset t s) (And (Eq (Finset.card t) n) (ErdosSzekeres.ConvexPosition t)))
+
+def TwoDeletions.Repairable (s : Finset ErdosSzekeres.Point) : Prop :=
+  Exists
+    (fun (Q : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset Q s)
+      (And (ErdosSzekeres.ConvexPosition Q) (LE.le (Finset.card (SDiff.sdiff s Q)) (OfNat.ofNat 2))))
+
+def TwoDeletions.MinimalBound (x._@.Init.Prelude.3715277255._hygCtx.13.Init.Prelude.3715277255._hygCtx._hyg.24 : Nat) :
+  Prop :=
+  forall (W : Finset ErdosSzekeres.Point),
+  ErdosSzekeres.GeneralPosition W → Not
+      (ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 2)) W) →
+  (forall (v : ErdosSzekeres.Point),
+    Membership.mem W v → ErdosSzekeres.HasConvexNGon (HSub.hSub (Finset.card W) (OfNat.ofNat 3))
+      (Finset.erase W v)) →
+  LE.le (Finset.card W) x._@.Init.Prelude.3715277255._hygCtx.13.Init.Prelude.3715277255._hygCtx._hyg.24
+
+def SharpPlanarCertificate.BoundsAll (x._@.Init.Prelude.3715277255._hygCtx.13.Init.Prelude.3715277255._hygCtx._hyg.24 :
+    Nat) :
+  Prop :=
+  forall (W : Finset ErdosSzekeres.Point),
+  ErdosSzekeres.GeneralPosition W → Not (TwoDeletions.Repairable W) → Exists
+    (fun (C : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset C W)
+      (And (LE.le (Finset.card C) x._@.Init.Prelude.3715277255._hygCtx.13.Init.Prelude.3715277255._hygCtx._hyg.24)
+        (Not (TwoDeletions.Repairable C))))
+
+def PlanarCupExtension.Cup (s : Finset ErdosSzekeres.Point) : Prop :=
+  forall (a : ErdosSzekeres.Point),
+  Membership.mem s a → (forall (b : ErdosSzekeres.Point),
+  Membership.mem s b → (forall (c : ErdosSzekeres.Point),
+  Membership.mem s c → LT.lt (a (OfNat.ofNat 0)) (b (OfNat.ofNat 0)) → LT.lt (b (OfNat.ofNat 0))
+      (c (OfNat.ofNat 0)) →
+  LT.lt (OfNat.ofNat 0) (ErdosSzekeres.orient a b c)))
+
+def PlanarCupExtension.HasFourCap (s : Finset ErdosSzekeres.Point) : Prop :=
+  Exists
+    (fun (a : ErdosSzekeres.Point) =>
+    And (Membership.mem s a)
+      (Exists
+        (fun (b : ErdosSzekeres.Point) =>
+        And (Membership.mem s b)
+          (Exists
+            (fun (c : ErdosSzekeres.Point) =>
+            And (Membership.mem s c)
+              (Exists
+                (fun (d : ErdosSzekeres.Point) =>
+                And (Membership.mem s d)
+                  (And (LT.lt (a (OfNat.ofNat 0)) (b (OfNat.ofNat 0)))
+                    (And (LT.lt (b (OfNat.ofNat 0)) (c (OfNat.ofNat 0)))
+                      (And (LT.lt (c (OfNat.ofNat 0)) (d (OfNat.ofNat 0)))
+                        (And (LT.lt (ErdosSzekeres.orient a b c) (OfNat.ofNat 0))
+                          (And (LT.lt (ErdosSzekeres.orient a b d) (OfNat.ofNat 0))
+                            (And (LT.lt (ErdosSzekeres.orient a c d) (OfNat.ofNat 0))
+                              (LT.lt (ErdosSzekeres.orient b c d) (OfNat.ofNat 0)))))))))))))))
+
+def PlanarCupExtension.WeakDelta (n : Nat) (W s : Finset ErdosSzekeres.Point) : Prop :=
+  And (HasSubset.Subset s W)
+    (And (Not (PlanarCupExtension.HasFourCap s))
+      (Not (ErdosSzekeres.HasConvexNGon (HSub.hSub n (OfNat.ofNat 1)) (SDiff.sdiff W s))))
+
+def ErdosSzekeres.LowerBound.DistinctX (s : Finset ErdosSzekeres.Point) : Prop :=
+  Set.InjOn (fun (p : ErdosSzekeres.Point) => p (OfNat.ofNat 0)) (Finset.toSet s)
+
+def ErdosSzekeres.LowerBound.IsChain (σ : Real) (s : Finset ErdosSzekeres.Point) : Prop :=
+  forall (a : ErdosSzekeres.Point),
+  Membership.mem s a → (forall (b : ErdosSzekeres.Point),
+  Membership.mem s b → (forall (c : ErdosSzekeres.Point),
+  Membership.mem s c → LT.lt (a (OfNat.ofNat 0)) (b (OfNat.ofNat 0)) → LT.lt (b (OfNat.ofNat 0))
+      (c (OfNat.ofNat 0)) →
+  LT.lt (OfNat.ofNat 0) (HMul.hMul σ (ErdosSzekeres.orient a b c))))
+
+def ErdosSzekeres.LowerBound.ChainBound (σ : Real) (n : Nat) (s : Finset ErdosSzekeres.Point) : Prop :=
+  forall (t : Finset ErdosSzekeres.Point),
+  HasSubset.Subset t s → ErdosSzekeres.LowerBound.IsChain σ t → LE.le (Finset.card t) n
+
+def PlanarTenWitness.coords :
+  Fin (OfNat.ofNat 10) → Fin (OfNat.ofNat 2) → Int :=
+  Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 38) (Matrix.vecCons (OfNat.ofNat 20) Matrix.vecEmpty))
+    (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 43) (Matrix.vecCons (OfNat.ofNat 27) Matrix.vecEmpty))
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 44) (Matrix.vecCons (OfNat.ofNat 14) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 45) (Matrix.vecCons (OfNat.ofNat 33) Matrix.vecEmpty))
+          (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 49) (Matrix.vecCons (OfNat.ofNat 30) Matrix.vecEmpty))
+            (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 50) (Matrix.vecCons (OfNat.ofNat 4) Matrix.vecEmpty))
+              (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 52) (Matrix.vecCons (OfNat.ofNat 7) Matrix.vecEmpty))
+                (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 56) (Matrix.vecCons (OfNat.ofNat 11) Matrix.vecEmpty))
+                  (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 57) (Matrix.vecCons (OfNat.ofNat 17) Matrix.vecEmpty))
+                    (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 59) (Matrix.vecCons (OfNat.ofNat 23) Matrix.vecEmpty))
+                      Matrix.vecEmpty)))))))))
+
+def PlanarTenWitness.W : Finset ErdosSzekeres.Point := Finset.image PlanarTenWitness.point Finset.univ
+
+def OctagonAnchor.coords :
+  Fin (OfNat.ofNat 17) → Fin (OfNat.ofNat 2) → Int :=
+  Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 0) (Matrix.vecCons (OfNat.ofNat 34) Matrix.vecEmpty))
+    (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 4) (Matrix.vecCons (OfNat.ofNat 0) Matrix.vecEmpty))
+      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 20) (Matrix.vecCons (OfNat.ofNat 6) Matrix.vecEmpty))
+        (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 26) (Matrix.vecCons (OfNat.ofNat 9) Matrix.vecEmpty))
+          (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 38) (Matrix.vecCons (OfNat.ofNat 20) Matrix.vecEmpty))
+            (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 43) (Matrix.vecCons (OfNat.ofNat 27) Matrix.vecEmpty))
+              (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 44) (Matrix.vecCons (OfNat.ofNat 14) Matrix.vecEmpty))
+                (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 45) (Matrix.vecCons (OfNat.ofNat 33) Matrix.vecEmpty))
+                  (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 48) (Matrix.vecCons (OfNat.ofNat 25) Matrix.vecEmpty))
+                    (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 49) (Matrix.vecCons (OfNat.ofNat 30) Matrix.vecEmpty))
+                      (Matrix.vecCons (Matrix.vecCons (OfNat.ofNat 50) (Matrix.vecCons (OfNat.ofNat 4) Matrix.vecEmpty))
+                        (Matrix.vecCons
+                          (Matrix.vecCons (OfNat.ofNat 52) (Matrix.vecCons (OfNat.ofNat 7) Matrix.vecEmpty))
+                          (Matrix.vecCons
+                            (Matrix.vecCons (OfNat.ofNat 56) (Matrix.vecCons (OfNat.ofNat 11) Matrix.vecEmpty))
+                            (Matrix.vecCons
+                              (Matrix.vecCons (OfNat.ofNat 57) (Matrix.vecCons (OfNat.ofNat 17) Matrix.vecEmpty))
+                              (Matrix.vecCons
+                                (Matrix.vecCons (OfNat.ofNat 59) (Matrix.vecCons (OfNat.ofNat 23) Matrix.vecEmpty))
+                                (Matrix.vecCons
+                                  (Matrix.vecCons (OfNat.ofNat 77) (Matrix.vecCons (OfNat.ofNat 53) Matrix.vecEmpty))
+                                  (Matrix.vecCons
+                                    (Matrix.vecCons (OfNat.ofNat 80) (Matrix.vecCons (OfNat.ofNat 73) Matrix.vecEmpty))
+                                    Matrix.vecEmpty))))))))))))))))
+
+def OctagonAnchor.Turns (up : Bool) (s : Finset ErdosSzekeres.Point) : Prop :=
+  forall (a : ErdosSzekeres.Point),
+  Membership.mem s a → (forall (b : ErdosSzekeres.Point),
+  Membership.mem s b → (forall (c : ErdosSzekeres.Point),
+  Membership.mem s c → LT.lt (a (OfNat.ofNat 0)) (b (OfNat.ofNat 0)) → LT.lt (b (OfNat.ofNat 0))
+      (c (OfNat.ofNat 0)) →
+  ite (Eq up Bool.true) (LT.lt (OfNat.ofNat 0) (ErdosSzekeres.orient a b c))
+    (LT.lt (ErdosSzekeres.orient a b c) (OfNat.ofNat 0))))
+
+def OctagonAnchor.HasChain (up : Bool) (n : Nat) (s : Finset ErdosSzekeres.Point) : Prop :=
+  Exists
+    (fun (Q : Finset ErdosSzekeres.Point) =>
+    And (HasSubset.Subset Q s) (And (Eq (Finset.card Q) n) (OctagonAnchor.Turns up Q)))
+
+def OctagonAnchor.Weak (s : Finset ErdosSzekeres.Point) : Prop :=
+  And (HasSubset.Subset s OctagonAnchor.W)
+    (And (Not (OctagonAnchor.HasChain Bool.false (OfNat.ofNat 4) s))
+      (Not (ErdosSzekeres.HasConvexNGon (OfNat.ofNat 7) (SDiff.sdiff OctagonAnchor.W s))))
+
+def OctagonAnchor.allowed (s : Finset OctagonAnchor.I) : Prop :=
+  And
+    (forall (q : Finset OctagonAnchor.I),
+    Membership.mem (OctagonAnchor.chains Bool.false (OfNat.ofNat 4)) q → Not (HasSubset.Subset q s))
+    (forall (q : Finset OctagonAnchor.I),
+    Membership.mem (OctagonAnchor.gons (OfNat.ofNat 7)) q → Not (HasSubset.Subset q (SDiff.sdiff Finset.univ s)))
+
+inductive OmissionSearch.Covering.{u_1} {α : Type u_1}
+  [inst._@.OmissionSearch.3367847334._hygCtx._hyg.3 : DecidableEq α] :
+  Finset α → Finset α → (Finset α → Prop) → Prop
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 43753 declarations with no errors

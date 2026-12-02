@@ -1,0 +1,59 @@
+{
+ "header": {
+  "exporter": {
+   "name": "lean4export",
+   "version": "3.1.0"
+  },
+  "format": {
+   "version": "3.1.0"
+  },
+  "lean": {
+   "githash": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+   "version": "4.24.0"
+  }
+ },
+ "sha256": "1c7ab446ff93a417d77fe1ef132f43fc7a7e99c0050f49d0119342a75fe69341",
+ "bytes": 143462996,
+ "lines": 2680614,
+ "names": 160006,
+ "levels": 1021,
+ "expressions": 2494502,
+ "natural-number literals": 91,
+ "string literals": 66,
+ "declarations": 26483,
+ "by kind": {
+  "inductive": 658,
+  "recursor": 660,
+  "def": 5878,
+  "constructor": 739,
+  "quot": 4,
+  "thm": 18520,
+  "axiom": 3,
+  "opaque": 21
+ },
+ "axioms in the file": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ]
+}
+constants used but not declared in the file: []
+ErdosSzekeres.RotationInterval.IsTwoChoice.exists_rep	thm	4107	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.RotationInterval.OrbitFamily.anti_exchange	thm	22839	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.RotationInterval.four_orbit_polygon	thm	25453	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.RotationInterval.representable_or_polygon	thm	25888	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.RotationInterval.four_orbits_of_not_representable	thm	25892	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.RotationInterval.four_orbits_of_not_byIntervals	thm	25915	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.RotationInterval.interval_theorem_generalPosition	thm	25900	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.RotationInterval.interval_theorem_intervals	thm	25918	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.RotationInterval.interval_theorem_halfTurn	thm	25896	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.RotationInterval.interval_theorem_threefold	thm	25898	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.RotationInterval.interval_theorem_order	thm	25947	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.RotationInterval.not_byIntervals_of_obstruction	thm	11331	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.RotationInterval.intervalRepresentable_iff_byIntervals	thm	25010	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.RotationInterval.IntervalRepresentable.containment	thm	11136	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.RotationInterval.sharpness	thm	25936	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.RotationInterval.threshold_optimal	thm	25937	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.RotationInterval.explicit_example	thm	25966	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.RotationInterval.interval_theorem	thm	25895	[Classical.choice, Quot.sound, propext]
+declarations reachable from the targets: 26483 of 26483

@@ -1,0 +1,68 @@
+{
+ "header": {
+  "exporter": {
+   "name": "lean4export",
+   "version": "3.1.0"
+  },
+  "format": {
+   "version": "3.1.0"
+  },
+  "lean": {
+   "githash": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+   "version": "4.24.0"
+  }
+ },
+ "sha256": "0c44ace513b6ac77c959dfa4fa420e7bbab05d699383a2a21b310fdf8b8116af",
+ "bytes": 199008519,
+ "lines": 3713850,
+ "names": 200619,
+ "levels": 1219,
+ "expressions": 3480896,
+ "natural-number literals": 624,
+ "string literals": 77,
+ "declarations": 32633,
+ "by kind": {
+  "inductive": 713,
+  "constructor": 803,
+  "recursor": 715,
+  "quot": 4,
+  "def": 6747,
+  "thm": 23628,
+  "axiom": 3,
+  "opaque": 20
+ },
+ "axioms in the file": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ]
+}
+constants used but not declared in the file: []
+Erdos810.exists_rainbowGraph_of_sevenFourFree	thm	8339	[Classical.choice, Quot.sound, propext]
+Erdos810.sevenFourNumber_le_maxRainbowC4Edges	thm	8694	[Classical.choice, Quot.sound, propext]
+Erdos810.sevenFour_eventual_lower_bound	thm	14830	[Classical.choice, Quot.sound, propext]
+Erdos810.sevenFourFree_of_sixThreeFree	thm	4065	[Classical.choice, Quot.sound, propext]
+Erdos810.sevenFourNumber_of_lt_seven	thm	2738	[Classical.choice, Quot.sound, propext]
+Erdos810.six_vertex_boundary	thm	8664	[Classical.choice, Quot.sound, propext]
+Erdos810.positiveDensity_of_dense_sevenFour	thm	14835	[Classical.choice, Quot.sound, propext]
+Erdos810.exists_transfer_witness	thm	9507	[Classical.choice, Quot.sound, propext]
+Erdos810.exists_three_edges_per_triple	thm	9620	[Classical.choice, Quot.sound, propext]
+Erdos810.three_mul_sevenFourNumber_le_succ	thm	9923	[Classical.choice, Quot.sound, propext]
+Erdos810.deletion_average	thm	8374	[Classical.choice, Quot.sound, propext]
+Erdos810.three_per_triple_same_order	thm	15344	[Classical.choice, Quot.sound, propext]
+Erdos810.three_mul_sevenFourNumber_sub_div_le	thm	15368	[Classical.choice, Quot.sound, propext]
+Erdos810.three_mul_sevenFourNumber_sub_eighth_le	thm	10114	[Classical.choice, Quot.sound, propext]
+Erdos810.rainbow_of_locallyLinear	thm	4734	[Classical.choice, Quot.sound, propext]
+Erdos810.behrend_lower_bound	thm	29048	[Classical.choice, Quot.sound, propext]
+Erdos810.near_quadratic_lower_bound	thm	29126	[Classical.choice, Quot.sound, propext]
+Erdos810.mono_path_unique_middle	thm	3483	[Classical.choice, Quot.sound, propext]
+Erdos810.proper_subgraph	thm	7903	[Classical.choice, Quot.sound, propext]
+Erdos810.ruzsaSzemeredi_eventually_small	thm	21227	[Classical.choice, Quot.sound, propext]
+Erdos810.proper_subgraph_sparse_loss	thm	21534	[Classical.choice, Quot.sound, propext]
+Erdos810.positiveDensity_iff_proper	thm	21536	[Classical.choice, Quot.sound, propext]
+Erdos810.maxRainbowC4Edges_behrend_sharp	thm	19793	[Classical.choice, Quot.sound, propext]
+Erdos810.properification_loss_behrend_sharp	thm	18539	[Classical.choice, Quot.sound, propext]
+Erdos810.SupportSpectrum.unrestricted_spectral	thm	21868	[Classical.choice, Quot.sound, propext]
+Erdos810.maxRainbowC4Edges_eventually_one_quarter	thm	21968	[Classical.choice, Quot.sound, propext]
+Erdos810.sevenFourNumber_eventually_one_eighteenth	thm	17239	[Classical.choice, Quot.sound, propext]
+declarations reachable from the targets: 32633 of 32633

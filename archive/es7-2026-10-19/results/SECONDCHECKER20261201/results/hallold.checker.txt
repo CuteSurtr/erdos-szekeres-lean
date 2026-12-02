@@ -1,0 +1,306 @@
+theorem Erdos810.exists_rainbowGraph_of_sevenFourFree :
+  forall {n : Nat} {H : Finset (Finset (Fin n))},
+  LE.le (OfNat.ofNat 7) n → (forall (t : Finset (Fin n)),
+    Membership.mem H t → Eq (Finset.card t) (OfNat.ofNat 3)) →
+  Erdos810.SevenFourFree H → Exists
+    (fun (G : SimpleGraph (Fin n)) =>
+    Exists
+      (fun (C : SimpleGraph.EdgeLabeling G (Fin n)) =>
+      And (Eq (Set.ncard (SimpleGraph.edgeSet G)) (Finset.card H))
+        (SimpleGraph.EdgeLabeling.IsRainbowFor C (SimpleGraph.cycleGraph (OfNat.ofNat 4))))) :=
+  _
+
+theorem Erdos810.sevenFourNumber_le_maxRainbowC4Edges :
+  forall {n : Nat}, LE.le (OfNat.ofNat 7) n → LE.le (Erdos810.sevenFourNumber n) (Erdos810.maxRainbowC4Edges n) :=
+  _
+
+theorem Erdos810.sevenFour_eventual_lower_bound :
+  Exists
+    (fun (c : Real) =>
+    And (GT.gt c (OfNat.ofNat 0))
+      (Filter.Eventually
+        (fun (n : Nat) =>
+        LE.le (HMul.hMul c (Nat.cast (Erdos810.sevenFourNumber n))) (Nat.cast (Erdos810.maxRainbowC4Edges n)))
+        Filter.atTop)) :=
+  _
+
+theorem Erdos810.sevenFourFree_of_sixThreeFree :
+  forall {n : Nat} {H : Finset (Finset (Fin n))},
+  (forall (t : Finset (Fin n)), Membership.mem H t → Eq (Finset.card t) (OfNat.ofNat 3)) → (forall (U :
+        Finset (Fin n)),
+    Eq (Finset.card U) (OfNat.ofNat 6) → LT.lt
+      (Finset.card (Finset.filter (fun (t : Finset (Fin n)) => HasSubset.Subset t U) H)) (OfNat.ofNat 3)) →
+  Erdos810.SevenFourFree H :=
+  _
+
+theorem Erdos810.sevenFourNumber_of_lt_seven :
+  forall {n : Nat}, LT.lt n (OfNat.ofNat 7) → Eq (Erdos810.sevenFourNumber n) (Nat.choose n (OfNat.ofNat 3)) :=
+  _
+
+theorem Erdos810.six_vertex_boundary :
+  And (Eq (Erdos810.sevenFourNumber (OfNat.ofNat 6)) (OfNat.ofNat 20))
+    (Eq (Erdos810.maxRainbowC4Edges (OfNat.ofNat 6)) (OfNat.ofNat 11)) :=
+  _
+
+theorem Erdos810.positiveDensity_of_dense_sevenFour (h :
+    Exists
+      (fun (ε : Real) =>
+      And (GT.gt ε (OfNat.ofNat 0))
+        (Filter.Eventually
+          (fun (n : Nat) =>
+          LE.le (HMul.hMul ε (HPow.hPow (Nat.cast n) (OfNat.ofNat 2))) (Nat.cast (Erdos810.sevenFourNumber n)))
+          Filter.atTop))) :
+  Erdos810.PositiveDensity :=
+  _
+
+theorem Erdos810.exists_transfer_witness :
+  forall {n : Nat} {H : Finset (Finset (Fin n))},
+  LE.le (OfNat.ofNat 9) n → Erdos810.SevenFourFree H → (forall (t : Finset (Fin n)),
+    Membership.mem H t → Eq (Finset.card t) (OfNat.ofNat 3)) →
+  Erdos810.ThreeOnFourFree H → Nonempty (Erdos810.TransferWitness H) :=
+  _
+
+theorem Erdos810.exists_three_edges_per_triple :
+  forall {n : Nat} {H : Finset (Finset (Fin n))},
+  LE.le (OfNat.ofNat 7) n → Erdos810.SevenFourFree H → (forall (t : Finset (Fin n)),
+    Membership.mem H t → Eq (Finset.card t) (OfNat.ofNat 3)) →
+  Exists
+    (fun (G : SimpleGraph (Fin (HAdd.hAdd n (OfNat.ofNat 1)))) =>
+    Exists
+      (fun (C : SimpleGraph.EdgeLabeling G (Fin n)) =>
+      And (LE.le (HMul.hMul (OfNat.ofNat 3) (Finset.card H)) (Set.ncard (SimpleGraph.edgeSet G)))
+        (SimpleGraph.EdgeLabeling.IsRainbowFor C (SimpleGraph.cycleGraph (OfNat.ofNat 4))))) :=
+  _
+
+theorem Erdos810.three_mul_sevenFourNumber_le_succ :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 7) n → LE.le (HMul.hMul (OfNat.ofNat 3) (Erdos810.sevenFourNumber n))
+    (Erdos810.maxRainbowC4Edges (HAdd.hAdd n (OfNat.ofNat 1))) :=
+  _
+
+theorem Erdos810.deletion_average.{u_1} :
+  forall {n : Nat} {V : Type u_1} [inst._@.VertexDeletion.3563576673._hygCtx._hyg.6 : Fintype V],
+  Eq (Fintype.card V) (HAdd.hAdd n (OfNat.ofNat 1)) → (forall (G : SimpleGraph V)
+    (C : SimpleGraph.EdgeLabeling G (Fin n)),
+  SimpleGraph.EdgeLabeling.IsRainbowFor C (SimpleGraph.cycleGraph (OfNat.ofNat 4)) → LE.le
+    (HMul.hMul (Set.ncard (SimpleGraph.edgeSet G)) (HSub.hSub n (OfNat.ofNat 1)))
+    (HMul.hMul (HAdd.hAdd n (OfNat.ofNat 1)) (Erdos810.maxRainbowC4Edges n))) :=
+  _
+
+theorem Erdos810.three_per_triple_same_order :
+  forall {n : Nat} {H : Finset (Finset (Fin n))},
+  LE.le (OfNat.ofNat 7) n → Erdos810.SevenFourFree H → (forall (t : Finset (Fin n)),
+    Membership.mem H t → Eq (Finset.card t) (OfNat.ofNat 3)) →
+  LE.le (HMul.hMul (HSub.hSub n (OfNat.ofNat 1)) (HMul.hMul (OfNat.ofNat 3) (Finset.card H)))
+    (HMul.hMul n (Erdos810.maxRainbowC4Edges n)) :=
+  _
+
+theorem Erdos810.three_mul_sevenFourNumber_sub_div_le :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 7) n → LE.le
+    (HSub.hSub (HMul.hMul (OfNat.ofNat 3) (Erdos810.sevenFourNumber n))
+      (HDiv.hDiv (HMul.hMul (OfNat.ofNat 3) (Erdos810.sevenFourNumber n)) n)) (Erdos810.maxRainbowC4Edges n) :=
+  _
+
+theorem Erdos810.three_mul_sevenFourNumber_sub_eighth_le :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 7) n → LE.le
+    (HSub.hSub (HMul.hMul (OfNat.ofNat 3) (Erdos810.sevenFourNumber n))
+      (HDiv.hDiv (HAdd.hAdd n (OfNat.ofNat 8)) (OfNat.ofNat 8))) (Erdos810.maxRainbowC4Edges n) :=
+  _
+
+theorem Erdos810.rainbow_of_locallyLinear :
+  forall {n : Nat} (G : SimpleGraph (Fin n)),
+  SimpleGraph.LocallyLinear G → Exists
+    (fun (C : SimpleGraph.EdgeLabeling G (Fin n)) =>
+    SimpleGraph.EdgeLabeling.IsRainbowFor C (SimpleGraph.cycleGraph (OfNat.ofNat 4))) :=
+  _
+
+theorem Erdos810.behrend_lower_bound (n : Nat) :
+  LE.le
+    (HMul.hMul (OfNat.ofNat 3)
+      (HMul.hMul
+        (HMul.hMul (HSub.hSub (HDiv.hDiv (Nat.cast n) (OfNat.ofNat 3)) (OfNat.ofNat 2))
+          (Nat.cast (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 3)) (OfNat.ofNat 6))))
+        (Real.exp
+          (HMul.hMul (Neg.neg (OfNat.ofNat 4))
+            (Real.sqrt (Real.log (Nat.cast (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 3)) (OfNat.ofNat 6)))))))))
+    (Nat.cast (Erdos810.maxRainbowC4Edges n)) :=
+  _
+
+theorem Erdos810.near_quadratic_lower_bound :
+  Asymptotics.IsBigO Filter.atTop
+    (fun (n : Nat) =>
+    HMul.hMul (HPow.hPow (Nat.cast n) (OfNat.ofNat 2))
+      (Real.exp (HMul.hMul (Neg.neg (OfNat.ofNat 4)) (Real.sqrt (Real.log (Nat.cast n))))))
+    (fun (n : Nat) => Nat.cast (Erdos810.maxRainbowC4Edges n)) :=
+  _
+
+theorem Erdos810.mono_path_unique_middle.{u_1 u_2} :
+  forall {V : Type u_1} {K : Type u_2} {G : SimpleGraph V} (C : SimpleGraph.EdgeLabeling G K),
+  SimpleGraph.EdgeLabeling.IsRainbowFor C (SimpleGraph.cycleGraph (OfNat.ofNat 4)) → (forall {a b c x : V}
+    (hab : SimpleGraph.Adj G a b) (hbc : SimpleGraph.Adj G b c),
+  Ne a c → Eq (SimpleGraph.EdgeLabeling.get C a b _) (SimpleGraph.EdgeLabeling.get C b c _) → SimpleGraph.Adj G a
+      x →
+  SimpleGraph.Adj G c x → Eq b x) :=
+  _
+
+theorem Erdos810.proper_subgraph.{u_1 u_2} :
+  forall {V : Type u_1} {K : Type u_2} [inst._@.Properification.1274872928._hygCtx._hyg.6 : Fintype V]
+    (G : SimpleGraph V) (C : SimpleGraph.EdgeLabeling G K),
+  SimpleGraph.EdgeLabeling.IsRainbowFor C (SimpleGraph.cycleGraph (OfNat.ofNat 4)) → Exists
+    (fun (F : SimpleGraph V) =>
+    Exists
+      (fun (hFG : LE.le F G) =>
+      And (Erdos810.ProperAtVertices (SimpleGraph.EdgeLabeling.pullback C (SimpleGraph.Hom.ofLE _)))
+        (And
+          (SimpleGraph.EdgeLabeling.IsRainbowFor (SimpleGraph.EdgeLabeling.pullback C (SimpleGraph.Hom.ofLE _))
+            (SimpleGraph.cycleGraph (OfNat.ofNat 4)))
+          (LE.le (Set.ncard (SimpleGraph.edgeSet G))
+            (HAdd.hAdd (Set.ncard (SimpleGraph.edgeSet F))
+              (HMul.hMul (OfNat.ofNat 2) (ruzsaSzemerediNumberNat (HMul.hMul (OfNat.ofNat 3) (Fintype.card V))))))))) :=
+  _
+
+theorem Erdos810.ruzsaSzemeredi_eventually_small (ε : Real) (hε : LT.lt (OfNat.ofNat 0) ε) :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    LT.lt (Nat.cast (ruzsaSzemerediNumberNat n)) (HMul.hMul ε (HPow.hPow (Nat.cast n) (OfNat.ofNat 2))))
+    Filter.atTop :=
+  _
+
+theorem Erdos810.proper_subgraph_sparse_loss.{u} (ε : Real) (hε : LT.lt (OfNat.ofNat 0) ε) :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (K : Type u) (G : SimpleGraph (Fin n)) (C : SimpleGraph.EdgeLabeling G K),
+    SimpleGraph.EdgeLabeling.IsRainbowFor C (SimpleGraph.cycleGraph (OfNat.ofNat 4)) → Exists
+      (fun (F : SimpleGraph (Fin n)) =>
+      Exists
+        (fun (hFG : LE.le F G) =>
+        And (Erdos810.ProperAtVertices (SimpleGraph.EdgeLabeling.pullback C (SimpleGraph.Hom.ofLE _)))
+          (And
+            (SimpleGraph.EdgeLabeling.IsRainbowFor (SimpleGraph.EdgeLabeling.pullback C (SimpleGraph.Hom.ofLE _))
+              (SimpleGraph.cycleGraph (OfNat.ofNat 4)))
+            (LE.le (Nat.cast (Set.ncard (SimpleGraph.edgeSet G)))
+              (HAdd.hAdd (Nat.cast (Set.ncard (SimpleGraph.edgeSet F)))
+                (HMul.hMul ε (HPow.hPow (Nat.cast n) (OfNat.ofNat 2))))))))) Filter.atTop :=
+  _
+
+theorem Erdos810.positiveDensity_iff_proper :
+  Iff Erdos810.PositiveDensity
+    (Exists
+      (fun (ε : Real) =>
+      And (GT.gt ε (OfNat.ofNat 0))
+        (Filter.Eventually
+          (fun (n : Nat) =>
+          Exists
+            (fun (G : SimpleGraph (Fin n)) =>
+            Exists
+              (fun (C : SimpleGraph.EdgeLabeling G (Fin n)) =>
+              And
+                (LE.le (HMul.hMul ε (HPow.hPow (Nat.cast n) (OfNat.ofNat 2)))
+                  (Nat.cast (Set.ncard (SimpleGraph.edgeSet G))))
+                (And (Erdos810.ProperAtVertices C)
+                  (SimpleGraph.EdgeLabeling.IsRainbowFor C (SimpleGraph.cycleGraph (OfNat.ofNat 4)))))))
+          Filter.atTop))) :=
+  _
+
+theorem Erdos810.maxRainbowC4Edges_behrend_sharp :
+  forall {c : Real},
+  LT.lt (HMul.hMul (OfNat.ofNat 2) (Real.sqrt (HMul.hMul (OfNat.ofNat 2) (Real.log (OfNat.ofNat 2))))) c →
+  Filter.Eventually
+    (fun (n : Nat) =>
+    LE.le
+      (HMul.hMul (HDiv.hDiv (HPow.hPow (Nat.cast n) (OfNat.ofNat 2)) (OfNat.ofNat 14))
+        (Real.exp (HMul.hMul (Neg.neg c) (Real.sqrt (Real.log (Nat.cast n))))))
+      (Nat.cast (Erdos810.maxRainbowC4Edges n))) Filter.atTop :=
+  _
+
+theorem Erdos810.properification_loss_behrend_sharp :
+  forall {c : Real},
+  LT.lt (HMul.hMul (OfNat.ofNat 2) (Real.sqrt (HMul.hMul (OfNat.ofNat 2) (Real.log (OfNat.ofNat 3))))) c →
+  Filter.Eventually
+    (fun (n : Nat) =>
+    Exists
+      (fun (G : SimpleGraph (Fin n)) =>
+      Exists
+        (fun (C : SimpleGraph.EdgeLabeling G (Fin n)) =>
+        And (SimpleGraph.EdgeLabeling.IsRainbowFor C (SimpleGraph.cycleGraph (OfNat.ofNat 4)))
+          (forall (F : SimpleGraph (Fin n)) (sub : LE.le F G),
+          Erdos810.ProperAtVertices (SimpleGraph.EdgeLabeling.pullback C (SimpleGraph.Hom.ofLE _)) → LE.le
+            (HAdd.hAdd (Nat.cast (Set.ncard (SimpleGraph.edgeSet F)))
+              (HMul.hMul (HDiv.hDiv (HPow.hPow (Nat.cast n) (OfNat.ofNat 2)) (OfNat.ofNat 36))
+                (Real.exp (HMul.hMul (Neg.neg c) (Real.sqrt (Real.log (Nat.cast n)))))))
+            (Nat.cast (Set.ncard (SimpleGraph.edgeSet G))))))) Filter.atTop :=
+  _
+
+theorem Erdos810.SupportSpectrum.unrestricted_spectral (η ε : Real) (hη : LE.le (OfNat.ofNat 0) η)
+  (hε : LT.lt (OfNat.ofNat 0) ε) :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    forall (G : SimpleGraph (Fin n)) (C : SimpleGraph.EdgeLabeling G (Fin n)),
+    SimpleGraph.EdgeLabeling.IsRainbowFor C (SimpleGraph.cycleGraph (OfNat.ofNat 4)) →
+    Erdos810.SupportSpectrum.spectralLower G η → LE.le
+      (HMul.hMul (Erdos810.SupportSpectrum.rate G)
+        (HSub.hSub (Erdos810.SupportSpectrum.rate G) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))))
+      (HAdd.hAdd (HMul.hMul η (HSub.hSub (OfNat.ofNat 1) (Erdos810.SupportSpectrum.rate G))) ε)) Filter.atTop :=
+  _
+
+theorem Erdos810.maxRainbowC4Edges_eventually_one_quarter (ε : Real) (ep : LT.lt (OfNat.ofNat 0) ε) :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    LE.le (Nat.cast (Erdos810.maxRainbowC4Edges n))
+      (HMul.hMul (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) ε) (HPow.hPow (Nat.cast n) (OfNat.ofNat 2))))
+    Filter.atTop :=
+  _
+
+theorem Erdos810.sevenFourNumber_eventually_one_eighteenth (ε : Real) (ep : LT.lt (OfNat.ofNat 0) ε) :
+  Filter.Eventually
+    (fun (n : Nat) =>
+    LE.le (Nat.cast (Erdos810.sevenFourNumber n))
+      (HMul.hMul (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 18)) ε) (HPow.hPow (Nat.cast n) (OfNat.ofNat 2))))
+    Filter.atTop :=
+  _
+
+def Erdos810.maxRainbowC4Edges (n : Nat) : Nat := SupSet.sSup (setOf (fun (e : Nat) => Erdos810.HasRainbowC4 n e))
+
+def Erdos810.HasRainbowC4 (n x._@.Init.Prelude.3715277255._hygCtx.13.Init.Prelude.3715277255._hygCtx._hyg.24 : Nat) :
+  Prop :=
+  Exists
+    (fun (G : SimpleGraph (Fin n)) =>
+    And
+      (LE.le x._@.Init.Prelude.3715277255._hygCtx.13.Init.Prelude.3715277255._hygCtx._hyg.24
+        (Set.ncard (SimpleGraph.edgeSet G)))
+      (Exists
+        (fun (C : SimpleGraph.EdgeLabeling G (Fin n)) =>
+        SimpleGraph.EdgeLabeling.IsRainbowFor C (SimpleGraph.cycleGraph (OfNat.ofNat 4)))))
+
+def Erdos810.sevenFourNumber (n : Nat) : Nat :=
+  SupSet.sSup
+    (setOf
+      (fun (m : Nat) =>
+      Exists
+        (fun (H : Finset (Finset (Fin n))) =>
+        And (Eq (Finset.card H) m)
+          (And (forall (t : Finset (Fin n)), Membership.mem H t → Eq (Finset.card t) (OfNat.ofNat 3))
+            (Erdos810.SevenFourFree H)))))
+
+def Erdos810.SevenFourFree :
+  forall {n : Nat}, Finset (Finset (Fin n)) → Prop :=
+  fun {n : Nat} (H : Finset (Finset (Fin n))) =>
+  forall (S : Finset (Fin n)),
+  Eq (Finset.card S) (OfNat.ofNat 7) → LT.lt
+    (Finset.card (Finset.filter (fun (t : Finset (Fin n)) => HasSubset.Subset t S) H)) (OfNat.ofNat 4)
+
+def Erdos810.ProperAtVertices.{u_1 u_2} :
+  forall {V : Type u_1} {K : Type u_2} {G : SimpleGraph V}, SimpleGraph.EdgeLabeling G K → Prop :=
+  fun {V : Type u_1} {K : Type u_2} {G : SimpleGraph V} (C : SimpleGraph.EdgeLabeling G K) =>
+  forall {a b c : V} (hab : SimpleGraph.Adj G a b) (hbc : SimpleGraph.Adj G b c),
+  Ne a c → Ne (SimpleGraph.EdgeLabeling.get C a b _) (SimpleGraph.EdgeLabeling.get C b c _)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 32633 declarations with no errors

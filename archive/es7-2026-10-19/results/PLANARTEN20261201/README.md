@@ -123,7 +123,8 @@ The step from point sets to the formulas is proved in Lean (`SmallDeletion.lean`
   printout of all statements and definitions is [logs/build/PlanarAudit.out](logs/build/PlanarAudit.out).
 - For `OctagonAnchor` the point set and the counts are the ones of `data/octagon-anchor.json`, nothing more. `gons` and `chains` are defined
   by the signs of the turns instead of the byte table of 24 November; `mem_gons` and `mem_chains` prove what they mean for the real points.
-- The second kernel run (`Recheck.lean`) uses the same kernel as the compiler; no other proof checker was run on the Lean files.
+- The second kernel run (`Recheck.lean`) uses the same kernel as the compiler. Afterwards the independent type checker nanoda_lib
+  accepted an export of the audited theorems (record SECONDCHECKER20261201); that is separate from the label Lean-checked.
 
 ## 5. Files
 

@@ -1,0 +1,19 @@
+# the commands of README section 6, run literally for n=n66 in an empty folder (Python 3.9.6, first three controls)
+7aa17cf6d5aca6a298db935f5a317076db2d1e25
+    Finished `release` profile [optimized] target(s) in 13.50s
+    Finished `release` profile [optimized] target(s) in 14.14s
+test result: ok. 54 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 0.00s
+    Finished `release` profile [optimized] target(s) in 13.92s
+f7f95b22c1bff79cfbec7f32c13ced73a1b4fdcd
+Build completed successfully (6 jobs).
+ 1640569 1640574 87381128 exp/n66.ndjson
+dac2388380b2066c8c59b84e55889ff2fff931934593108d028ab1857ac8e297  exp/n66.ndjson
+Checked 18569 declarations with no errors
+identical: 63 {'def': 8, 'thm': 55}
+different: 0
+controls:
+none	ACCEPTED	0	0	
+false OmissionN66Partial.n66_bound_64	REJECTED	101	1	OmissionN66Partial.n66_bound_64
+number OmissionN66Partial.n66_bound_64 64 63 type 0	REJECTED	101	1	OmissionN66Partial.n66_bound_64

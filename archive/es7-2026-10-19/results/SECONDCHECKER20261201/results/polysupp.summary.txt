@@ -1,0 +1,104 @@
+{
+ "header": {
+  "exporter": {
+   "name": "lean4export",
+   "version": "3.1.0"
+  },
+  "format": {
+   "version": "3.1.0"
+  },
+  "lean": {
+   "githash": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+   "version": "4.24.0"
+  }
+ },
+ "sha256": "06ec540c0a92b1eaa9e61c6cab63be9931bb3baa7f2b0a3e5ce4d32428b3e5d4",
+ "bytes": 380489355,
+ "lines": 7089156,
+ "names": 342623,
+ "levels": 2791,
+ "expressions": 6691685,
+ "natural-number literals": 139,
+ "string literals": 84,
+ "declarations": 53985,
+ "by kind": {
+  "inductive": 910,
+  "constructor": 1017,
+  "recursor": 912,
+  "def": 10121,
+  "thm": 40972,
+  "opaque": 46,
+  "axiom": 3,
+  "quot": 4
+ },
+ "axioms in the file": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ]
+}
+constants used but not declared in the file: []
+PolySupp.Palette.T_le	thm	4060	[Classical.choice, Quot.sound, propext]
+PolySupp.Palette.T_eq_of_common	thm	4248	[Classical.choice, Quot.sound, propext]
+PolySupp.Palette.card_E	thm	2945	[Classical.choice, Quot.sound, propext]
+PolySupp.Palette.tau_tau	thm	1313	[Classical.choice, Quot.sound, propext]
+PolySupp.Palette.condB_iff	thm	2415	[Classical.choice, Quot.sound, propext]
+PolySupp.Palette.ncard_edgeSet	thm	6346	[Classical.choice, Quot.sound, propext]
+PolySupp.quartic_bound	thm	14444	[Classical.choice, Quot.sound, propext]
+PolySupp.ft_transition	thm	14705	[Classical.choice, Quot.sound, propext]
+PolySupp.ft_plancherel	thm	14709	[Classical.choice, Quot.sound, propext]
+PolySupp.spectral_inequality	thm	15124	[Classical.choice, Quot.sound, propext]
+PolySupp.block_moment_eq	thm	14751	[Classical.choice, Quot.sound, propext]
+PolySupp.block_moment_le	thm	14921	[Classical.choice, Quot.sound, propext]
+PolySupp.axis_moment_eq	thm	14838	[Classical.choice, Quot.sound, propext]
+PolySupp.axis_moment_le'	thm	14850	[Classical.choice, Quot.sound, propext]
+PolySupp.card_on_line_le	thm	9198	[Classical.choice, Quot.sound, propext]
+PolySupp.card_excSet_le	thm	4652	[Classical.choice, Quot.sound, propext]
+PolySupp.card_excSet_le_poly	thm	9536	[Classical.choice, Quot.sound, propext]
+PolySupp.card_affSet_le	thm	9607	[Classical.choice, Quot.sound, propext]
+PolySupp.card_quotEnergy	thm	3800	[Classical.choice, Quot.sound, propext]
+PolySupp.card_quotEnergy_le	thm	9649	[Classical.choice, Quot.sound, propext]
+PolySupp.kl_pow_four_le	thm	15068	[Classical.choice, Quot.sound, propext]
+PolySupp.quadratic_bound	thm	12777	[Classical.choice, Quot.sound, propext]
+PolySupp.final_numeric	thm	16996	[Classical.choice, Quot.sound, propext]
+PolySupp.dense_numeric	thm	17134	[Classical.choice, Quot.sound, propext]
+PolySupp.master_inequality	thm	15525	[Classical.choice, Quot.sound, propext]
+PolySupp.master_inequality_poly	thm	17597	[Classical.choice, Quot.sound, propext]
+PolySupp.edges_le_of_kloosterman	thm	19561	[Classical.choice, Quot.sound, propext]
+PolySupp.edges_le_of_weil	thm	20903	[Classical.choice, Quot.sound, propext]
+PolySupp.exists_const_of_weil	thm	20905	[Classical.choice, Quot.sound, propext]
+PolySupp.edges_le_common_of_weil	thm	20904	[Classical.choice, Quot.sound, propext]
+PolySupp.edges_le_dense_of_weil	thm	20963	[Classical.choice, Quot.sound, propext]
+PolySupp.edges_small_of_weil	thm	20914	[Classical.choice, Quot.sound, propext]
+PolySupp.kloostermanBound_elementary	thm	17483	[Classical.choice, Quot.sound, propext]
+PolySupp.card_prod_fiber_le	thm	9683	[Classical.choice, Quot.sound, propext]
+PolySupp.sum_pow_four_le	thm	14551	[Classical.choice, Quot.sound, propext]
+PolySupp.sum_kl_pow_four_le	thm	15074	[Classical.choice, Quot.sound, propext]
+PolySupp.block_moment_elem	thm	20546	[Classical.choice, Quot.sound, propext]
+PolySupp.final_numeric_elem	thm	17004	[Classical.choice, Quot.sound, propext]
+PolySupp.dense_numeric_elem	thm	17130	[Classical.choice, Quot.sound, propext]
+PolySupp.master_inequality_elem	thm	52321	[Classical.choice, Quot.sound, propext]
+PolySupp.edges_le_elem	thm	52347	[Classical.choice, Quot.sound, propext]
+PolySupp.edges_le_elem_prime	thm	52349	[Classical.choice, Quot.sound, propext]
+PolySupp.edges_le_dense_elem	thm	52341	[Classical.choice, Quot.sound, propext]
+PolySupp.polynomial_affine_supports	thm	20925	[Classical.choice, Quot.sound, propext]
+PolySupp.polynomial_affine_supports_unconditional	thm	52369	[Classical.choice, Quot.sound, propext]
+PolySupp.ncard_edges_le_of_weil	thm	21795	[Classical.choice, Quot.sound, propext]
+PolySupp.ncard_edges_le_unconditional	thm	52487	[Classical.choice, Quot.sound, propext]
+PolySupp.exists_const_unconditional	thm	52351	[Classical.choice, Quot.sound, propext]
+PolySupp.edges_small_unconditional	thm	52352	[Classical.choice, Quot.sound, propext]
+PolySupp.master_of_weil	thm	19100	[Classical.choice, Quot.sound, propext]
+PolySupp.master_bound_of_weil	thm	19139	[Classical.choice, Quot.sound, propext]
+PolySupp.weilKloosterman_of_le_five	thm	18608	[Classical.choice, Quot.sound, propext]
+PolySupp.condB_of_single	thm	2435	[Classical.choice, Quot.sound, propext]
+PolySupp.exceptional_iff_collinear	thm	2910	[Classical.choice, Quot.sound, propext]
+PolySupp.mulRothNumber_univ_le	thm	8283	[Classical.choice, Quot.sound, propext]
+PolySupp.pencil_le_mulRothNumber	thm	5783	[Classical.choice, Quot.sound, propext]
+PolySupp.pencil_le_rothNumberNat	thm	12980	[Classical.choice, Quot.sound, propext]
+PolySupp.common_support_of_affineEnergy	thm	25458	[Classical.choice, Quot.sound, propext]
+PolySupp.no_table_rectangle	thm	2981	[Classical.choice, Quot.sound, propext]
+PolySupp.small_of_lines	thm	20156	[Classical.choice, Quot.sound, propext]
+PolySupp.near_common_support	thm	20190	[Classical.choice, Quot.sound, propext]
+PolySupp.rate_terms	thm	12743	[Classical.choice, Quot.sound, propext]
+PolySupp.common_support_rate	thm	22794	[Classical.choice, Quot.sound, propext]
+declarations reachable from the targets: 53985 of 53985

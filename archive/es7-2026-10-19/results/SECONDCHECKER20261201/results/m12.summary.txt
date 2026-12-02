@@ -1,0 +1,67 @@
+{
+ "header": {
+  "exporter": {
+   "name": "lean4export",
+   "version": "3.1.0"
+  },
+  "format": {
+   "version": "3.1.0"
+  },
+  "lean": {
+   "githash": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+   "version": "4.24.0"
+  }
+ },
+ "sha256": "88b0b57534200467fad6505ad364f5b146bbce16ff5166fb8e52e7ac0e18eba1",
+ "bytes": 91539430,
+ "lines": 1727436,
+ "names": 106443,
+ "levels": 1024,
+ "expressions": 1603333,
+ "natural-number literals": 206,
+ "string literals": 56,
+ "declarations": 17700,
+ "by kind": {
+  "inductive": 495,
+  "constructor": 568,
+  "recursor": 497,
+  "def": 4486,
+  "thm": 11632,
+  "opaque": 15,
+  "axiom": 3,
+  "quot": 4
+ },
+ "axioms in the file": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ]
+}
+constants used but not declared in the file: []
+ErdosSzekeres.Minimal12.cyclic_cut_impossible	thm	6683	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.cyclic_reversed_cut_impossible	thm	6708	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.nonrealizable	thm	6745	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.signs_alternate	thm	535	[propext]
+ErdosSzekeres.Minimal12.uniform	thm	1138	[propext]
+ErdosSzekeres.Minimal12.acyclic	thm	1936	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.rank_three_exchange	thm	7325	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.proper_restriction_integer_realizable	thm	6135	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.contractions_realized	thm	562	[propext]
+ErdosSzekeres.Minimal12.convex_maximum	thm	3660	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.seven_has_interior	thm	2490	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.real_convex_iff	thm	15300	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.deletion_geometry	thm	15910	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.affine_of_vectors	thm	7119	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.vector_nonrealizable	thm	7301	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.reorientation_nonrealizable	thm	7302	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.proper_minors_integral	thm	2484	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.preservesClass_iff	thm	3051	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.mem_symmetryGroup	thm	3210	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.symmetryEquivS3	def	2369	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.motion_orders	thm	2199	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.class_orders	thm	3417	[Classical.choice, Quot.sound, propext]
+ErdosSzekeres.Minimal12.turn_preserves_table	thm	1557	[Quot.sound, propext]
+ErdosSzekeres.Minimal12.reflection_reverses_table	thm	570	[propext]
+ErdosSzekeres.Minimal12.dihedral_action	thm	1528	[Quot.sound, propext]
+ErdosSzekeres.Minimal12.exists_minimal_nonrealizable	thm	11639	[Classical.choice, Quot.sound, propext]
+declarations reachable from the targets: 17700 of 17700

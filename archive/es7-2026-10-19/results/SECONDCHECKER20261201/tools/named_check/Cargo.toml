@@ -1,0 +1,12 @@
+[package]
+name = "named_check"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+nanoda_lib = { path = "../../nanoda" }
+
+[profile.release]
+opt-level = 3
+overflow-checks = true
+lto = true

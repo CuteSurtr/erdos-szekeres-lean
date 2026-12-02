@@ -1,0 +1,45 @@
+{
+ "header": {
+  "exporter": {
+   "name": "lean4export",
+   "version": "3.1.0"
+  },
+  "format": {
+   "version": "3.1.0"
+  },
+  "lean": {
+   "githash": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+   "version": "4.24.0"
+  }
+ },
+ "sha256": "dac2388380b2066c8c59b84e55889ff2fff931934593108d028ab1857ac8e297",
+ "bytes": 87381128,
+ "lines": 1640569,
+ "names": 108771,
+ "levels": 908,
+ "expressions": 1513463,
+ "natural-number literals": 99,
+ "string literals": 64,
+ "declarations": 18569,
+ "by kind": {
+  "inductive": 533,
+  "constructor": 608,
+  "recursor": 535,
+  "def": 4599,
+  "quot": 4,
+  "thm": 12271,
+  "axiom": 3,
+  "opaque": 16
+ },
+ "axioms in the file": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ]
+}
+constants used but not declared in the file: []
+OmissionZRow.Z_eq	thm	1902	[Classical.choice, Quot.sound, propext]
+OmissionZRow.z_row	thm	13421	[Classical.choice, Quot.sound, propext]
+OmissionN66Partial.six_z_holes	thm	18424	[Classical.choice, Quot.sound, propext]
+OmissionN66Partial.n66_bound_64	thm	18481	[Classical.choice, Quot.sound, propext]
+declarations reachable from the targets: 18569 of 18569

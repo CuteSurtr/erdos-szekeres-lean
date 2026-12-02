@@ -1,0 +1,298 @@
+theorem Erdos810.HallKernel.degree_sequence_18_25 :
+  forall {H : Finset (Finset (Fin (OfNat.ofNat 18)))},
+  Erdos810.SevenFourFree H → (forall (t : Finset (Fin (OfNat.ofNat 18))),
+    Membership.mem H t → Eq (Finset.card t) (OfNat.ofNat 3)) →
+  Eq (Finset.card H) (OfNat.ofNat 25) → And
+    (forall (t : Finset (Fin (OfNat.ofNat 18))), Membership.mem H t → Erdos810.IsLinearMember H t)
+    (And
+      (forall (x : Fin (OfNat.ofNat 18)),
+      Or (Eq (Erdos810.TripleIncidence.degree H x) (OfNat.ofNat 4))
+        (Eq (Erdos810.TripleIncidence.degree H x) (OfNat.ofNat 5)))
+      (And (Eq (Finset.card (Erdos810.TripleIncidence.degreeClass H (OfNat.ofNat 4))) (OfNat.ofNat 15))
+        (And (Eq (Finset.card (Erdos810.TripleIncidence.degreeClass H (OfNat.ofNat 5))) (OfNat.ofNat 3))
+          (And
+            (forall (t : Finset (Fin (OfNat.ofNat 18))),
+            Membership.mem H t → LE.le
+              (Finset.card (Inter.inter (Erdos810.TripleIncidence.degreeClass H (OfNat.ofNat 5)) t)) (OfNat.ofNat 1))
+            (Eq
+              (Finset.card
+                (Finset.filter
+                  (fun (t : Finset (Fin (OfNat.ofNat 18))) =>
+                  Finset.Nonempty (Inter.inter (Erdos810.TripleIncidence.degreeClass H (OfNat.ofNat 5)) t)) H))
+              (OfNat.ofNat 15)))))) :=
+  _
+
+theorem Erdos810.HallKernel.high_triple_neighborhood :
+  forall {H : Finset (Finset (Fin (OfNat.ofNat 18)))},
+  Erdos810.SevenFourFree H → (forall (t : Finset (Fin (OfNat.ofNat 18))),
+    Membership.mem H t → Eq (Finset.card t) (OfNat.ofNat 3)) →
+  Eq (Finset.card H) (OfNat.ofNat 25) → (forall {e : Finset (Fin (OfNat.ofNat 18))},
+  Membership.mem H e → (forall {x : Fin (OfNat.ofNat 18)},
+  Membership.mem e x → Eq (Erdos810.TripleIncidence.degree H x) (OfNat.ofNat 5) → And
+    (Eq (Finset.card (Erdos810.TripleIncidence.touchingTriples H e)) (OfNat.ofNat 10))
+    (And
+      (forall (t : Finset (Fin (OfNat.ofNat 18))),
+      Membership.mem (Erdos810.TripleIncidence.touchingTriples H e) t → Eq (Finset.card (SDiff.sdiff t e))
+        (OfNat.ofNat 2))
+      (And
+        (forall (z : Fin (OfNat.ofNat 18)),
+        Not (Membership.mem e z) → Exists
+          (fun (t : Finset (Fin (OfNat.ofNat 18))) =>
+          And (Membership.mem (Erdos810.TripleIncidence.touchingTriples H e) t) (Membership.mem (SDiff.sdiff t e) z)))
+        (forall (t : Finset (Fin (OfNat.ofNat 18))),
+        Membership.mem (Erdos810.TripleIncidence.touchingTriples H e) t → ExistsUnique
+          (fun (u : Finset (Fin (OfNat.ofNat 18))) =>
+          And (Membership.mem (Erdos810.TripleIncidence.touchingTriples H e) u)
+            (And (Ne t u) (Finset.Nonempty (Inter.inter (SDiff.sdiff t e) (SDiff.sdiff u e)))))))))) :=
+  _
+
+theorem Erdos810.HallKernel.unique_star_bridge :
+  forall {H : Finset (Finset (Fin (OfNat.ofNat 18)))},
+  Erdos810.SevenFourFree H → (forall (t : Finset (Fin (OfNat.ofNat 18))),
+    Membership.mem H t → Eq (Finset.card t) (OfNat.ofNat 3)) →
+  Eq (Finset.card H) (OfNat.ofNat 25) → (forall {x : Fin (OfNat.ofNat 18)},
+  Eq (Erdos810.TripleIncidence.degree H x) (OfNat.ofNat 5) → (forall {e a : Finset (Fin (OfNat.ofNat 18))},
+  Membership.mem H e → Membership.mem H a → Membership.mem e x → Membership.mem a x → Ne e a → ExistsUnique
+    (fun (t : Finset (Fin (OfNat.ofNat 18))) =>
+    And (Membership.mem H t)
+      (And (Not (Membership.mem t x))
+        (And (Finset.Nonempty (Inter.inter e t)) (Finset.Nonempty (Inter.inter a t))))))) :=
+  _
+
+theorem Erdos810.HallKernel.star_bridge_meets_at_most_two :
+  forall {H : Finset (Finset (Fin (OfNat.ofNat 18)))},
+  Erdos810.SevenFourFree H → (forall (t : Finset (Fin (OfNat.ofNat 18))),
+    Membership.mem H t → Eq (Finset.card t) (OfNat.ofNat 3)) →
+  Eq (Finset.card H) (OfNat.ofNat 25) → (forall {x : Fin (OfNat.ofNat 18)},
+  Eq (Erdos810.TripleIncidence.degree H x) (OfNat.ofNat 5) → (forall {t : Finset (Fin (OfNat.ofNat 18))},
+  Membership.mem H t → Not (Membership.mem t x) → LE.le
+    (Finset.card
+      (Finset.filter
+        (fun (a : Finset (Fin (OfNat.ofNat 18))) => And (Membership.mem a x) (Finset.Nonempty (Inter.inter a t))) H))
+    (OfNat.ofNat 2))) :=
+  _
+
+theorem Erdos810.HallKernel.high_edge_path_counts :
+  forall {H : Finset (Finset (Fin (OfNat.ofNat 18)))},
+  Erdos810.SevenFourFree H → (forall (t : Finset (Fin (OfNat.ofNat 18))),
+    Membership.mem H t → Eq (Finset.card t) (OfNat.ofNat 3)) →
+  Eq (Finset.card H) (OfNat.ofNat 25) → (forall {e : Finset (Fin (OfNat.ofNat 18))},
+  Membership.mem H e → (forall {x y z : Fin (OfNat.ofNat 18)},
+  Eq e (Insert.insert x (Insert.insert y (Singleton.singleton z))) → Ne x y → Ne x z → Ne y z → Eq
+      (Erdos810.TripleIncidence.degree H x) (OfNat.ofNat 5) →
+  And (Eq (Finset.card (Erdos810.TripleIncidence.neighborhoodPairs H e x y)) (OfNat.ofNat 2))
+    (And (Eq (Finset.card (Erdos810.TripleIncidence.neighborhoodPairs H e x z)) (OfNat.ofNat 2))
+      (Eq (Finset.card (Erdos810.TripleIncidence.neighborhoodPairs H e y z)) (OfNat.ofNat 1))))) :=
+  _
+
+theorem Erdos810.HallKernel.high_root_paths_disjoint :
+  forall {H : Finset (Finset (Fin (OfNat.ofNat 18)))},
+  Erdos810.SevenFourFree H → (forall (t : Finset (Fin (OfNat.ofNat 18))),
+    Membership.mem H t → Eq (Finset.card t) (OfNat.ofNat 3)) →
+  Eq (Finset.card H) (OfNat.ofNat 25) → (forall {e : Finset (Fin (OfNat.ofNat 18))},
+  Membership.mem H e → (forall {x y z : Fin (OfNat.ofNat 18)},
+  Membership.mem e x → Membership.mem e y → Membership.mem e z → Ne x y → Ne x z → Ne y z → Eq
+      (Erdos810.TripleIncidence.degree H x) (OfNat.ofNat 5) →
+  Set.PairwiseDisjoint (Finset.toSet (Erdos810.TripleIncidence.orientedNeighborhoodPairs H e x y z))
+    (Erdos810.TripleIncidence.neighborhoodExterior e))) :=
+  _
+
+theorem Erdos810.HallKernel.five_oriented_neighborhood_paths :
+  forall {H : Finset (Finset (Fin (OfNat.ofNat 18)))},
+  Erdos810.SevenFourFree H → (forall (t : Finset (Fin (OfNat.ofNat 18))),
+    Membership.mem H t → Eq (Finset.card t) (OfNat.ofNat 3)) →
+  Eq (Finset.card H) (OfNat.ofNat 25) → (forall {e : Finset (Fin (OfNat.ofNat 18))},
+  Membership.mem H e → (forall {x y z : Fin (OfNat.ofNat 18)},
+  Eq e (Insert.insert x (Insert.insert y (Singleton.singleton z))) → Ne x y → Ne x z → Ne y z → Eq
+      (Erdos810.TripleIncidence.degree H x) (OfNat.ofNat 5) →
+  Eq (Finset.card (Erdos810.TripleIncidence.orientedNeighborhoodPairs H e x y z)) (OfNat.ofNat 5))) :=
+  _
+
+theorem Erdos810.HallKernel.high_root_paths_cover :
+  forall {H : Finset (Finset (Fin (OfNat.ofNat 18)))},
+  Erdos810.SevenFourFree H → (forall (t : Finset (Fin (OfNat.ofNat 18))),
+    Membership.mem H t → Eq (Finset.card t) (OfNat.ofNat 3)) →
+  Eq (Finset.card H) (OfNat.ofNat 25) → (forall {e : Finset (Fin (OfNat.ofNat 18))},
+  Membership.mem H e → (forall {x y z : Fin (OfNat.ofNat 18)},
+  Eq e (Insert.insert x (Insert.insert y (Singleton.singleton z))) → Ne x y → Ne x z → Ne y z → Eq
+      (Erdos810.TripleIncidence.degree H x) (OfNat.ofNat 5) →
+  Eq
+    (Finset.biUnion (Erdos810.TripleIncidence.orientedNeighborhoodPairs H e x y z)
+      (Erdos810.TripleIncidence.neighborhoodExterior e)) (SDiff.sdiff Finset.univ e))) :=
+  _
+
+theorem Erdos810.HallKernel.exists_eighteen_normal :
+  forall {H : Erdos810.TripleIncidence.EighteenFamily},
+  Erdos810.SevenFourFree H → (forall (t : Finset (Fin (OfNat.ofNat 18))),
+    Membership.mem H t → Eq (Finset.card t) (OfNat.ofNat 3)) →
+  Eq (Finset.card H) (OfNat.ofNat 25) → Exists
+    (fun (G : Erdos810.TripleIncidence.EighteenFamily) => Erdos810.TripleIncidence.EighteenNormal G) :=
+  _
+
+theorem Erdos810.HallKernel.no_sixteen_normal :
+  forall {G : Erdos810.SixteenSearch.Family}, Erdos810.TripleIncidence.SixteenNormal G → False :=
+  _
+
+theorem Erdos810.HallKernel.no_eighteen_normal :
+  forall {G : Erdos810.EighteenSearch.Family}, Erdos810.TripleIncidence.EighteenNormal G → False :=
+  _
+
+theorem Erdos810.HallKernel.sevenFourNumber_sixteen_of (refuted : Erdos810.HallKernel.SixteenCore.Refuted) :
+  Eq (Erdos810.sevenFourNumber (OfNat.ofNat 16)) (OfNat.ofNat 18) :=
+  _
+
+theorem Erdos810.HallKernel.sevenFourNumber_seventeen_of (refuted : Erdos810.HallKernel.SixteenCore.Refuted) :
+  Eq (Erdos810.sevenFourNumber (OfNat.ofNat 17)) (OfNat.ofNat 21) :=
+  _
+
+theorem Erdos810.HallKernel.linear_21_of_32_of (refuted : Erdos810.HallKernel.SixteenCore.Refuted) :
+  forall {H : Finset (Finset (Fin (OfNat.ofNat 21)))},
+  Erdos810.SevenFourFree H → (forall (t : Finset (Fin (OfNat.ofNat 21))),
+    Membership.mem H t → Eq (Finset.card t) (OfNat.ofNat 3)) →
+  Eq (Finset.card H) (OfNat.ofNat 32) → (forall (t : Finset (Fin (OfNat.ofNat 21))),
+  Membership.mem H t → Erdos810.IsLinearMember H t) :=
+  _
+
+theorem Erdos810.HallKernel.sevenFourNumber_eighteen_upper_of (refuted16 : Erdos810.HallKernel.SixteenCore.Refuted)
+  (refuted18 : Erdos810.HallKernel.EighteenCore.Refuted) :
+  LE.le (Erdos810.sevenFourNumber (OfNat.ofNat 18)) (OfNat.ofNat 24) :=
+  _
+
+theorem Erdos810.HallKernel.Sixteen.checked_options :
+  And (List.Nodup Erdos810.SixteenSearch.edges)
+    (Eq (List.toFinset Erdos810.SixteenSearch.edges) Erdos810.SixteenSearch.allowed) :=
+  _
+
+theorem Erdos810.HallKernel.Sixteen.row_count :
+  forall {G : Erdos810.SixteenSearch.Family},
+  Erdos810.TripleIncidence.SixteenNormal G → (forall (v : Erdos810.SixteenSearch.Point),
+  Eq (List.length (List.filter (Erdos810.SixteenSearch.chosen G) (Erdos810.SixteenSearch.row (Fin.val v))))
+    (Erdos810.SixteenSearch.target (Fin.val v))) :=
+  _
+
+theorem Erdos810.HallKernel.Sixteen.checked_moves (k : Fin (OfNat.ofNat 15)) :
+  And
+    (forall (v : Erdos810.SixteenSearch.Point),
+    Iff (LT.lt (Fin.val (DFunLike.coe (Equiv.symm (Erdos810.SixteenSearch.permutation (Fin.val k))) v)) (OfNat.ofNat 9))
+      (LT.lt (Fin.val v) (OfNat.ofNat 9)))
+    (And
+      (Eq
+        (Erdos810.TripleIncidence.relabel (Equiv.symm (Erdos810.SixteenSearch.permutation (Fin.val k)))
+          Erdos810.SixteenSearch.fixed) Erdos810.SixteenSearch.fixed)
+      (forall (i : Fin (OfNat.ofNat 319)),
+      Eq
+        (Finset.map (Equiv.toEmbedding (Erdos810.SixteenSearch.permutation (Fin.val k)))
+          (Erdos810.SixteenSearch.edge (Fin.val i)))
+        (Erdos810.SixteenSearch.edge (Erdos810.SixteenSearch.moved (Fin.val k) (Fin.val i))))) :=
+  _
+
+theorem Erdos810.HallKernel.Sixteen.maximal_bit :
+  forall {G : Erdos810.SixteenSearch.Family},
+  Erdos810.SixteenSearch.MaximalFamily G → (forall (k : Fin (OfNat.ofNat 15)) {i : Nat},
+  LT.lt i (OfNat.ofNat 319) → Eq (Erdos810.SixteenSearch.prefixEqual G (Fin.val k) i) Bool.true → Eq
+      (Erdos810.SixteenSearch.chosen G (Erdos810.SixteenSearch.moved (Fin.val k) i)) Bool.true →
+  Eq (Erdos810.SixteenSearch.chosen G i) Bool.true) :=
+  _
+
+theorem Erdos810.HallKernel.Sixteen.rules_checked :
+  Erdos810.HallKernel.Upto Erdos810.HallKernel.Sixteen.ruleAt 21430 :=
+  _
+
+theorem Erdos810.HallKernel.Sixteen.no_sixteen_normal (refuted : Erdos810.HallKernel.SixteenCore.Refuted) :
+  forall {G : Erdos810.SixteenSearch.Family}, Erdos810.TripleIncidence.SixteenNormal G → False :=
+  _
+
+theorem Erdos810.HallKernel.Eighteen.covered (h17 : Eq (Erdos810.sevenFourNumber (OfNat.ofNat 17)) (OfNat.ofNat 21)) :
+  forall {G : Erdos810.TripleIncidence.EighteenFamily},
+  Erdos810.TripleIncidence.EighteenNormal G → (forall {t : Finset (Fin (OfNat.ofNat 18))},
+  Membership.mem G t → Or
+    (Exists
+      (fun (i : Nat) =>
+      And (LT.lt i (OfNat.ofNat 11))
+        (Eq t
+          (Erdos810.TripleCertificate.points (OfNat.ofNat 18)
+            (List.getD Erdos810.HallKernel.Eighteen.base i (OfNat.ofNat 0))))))
+    (Exists
+      (fun (i : Nat) =>
+      And (LT.lt i (OfNat.ofNat 222))
+        (Eq t
+          (Erdos810.TripleCertificate.points (OfNat.ofNat 18)
+            (Erdos810.HallKernel.Lrat.Tree.get Erdos810.HallKernel.Eighteen.optTab i)))))) :=
+  _
+
+theorem Erdos810.HallKernel.Eighteen.rules_checked :
+  Erdos810.HallKernel.Upto Erdos810.HallKernel.Eighteen.ruleAt 14653 :=
+  _
+
+theorem Erdos810.HallKernel.Eighteen.no_eighteen_normal (h17 :
+    Eq (Erdos810.sevenFourNumber (OfNat.ofNat 17)) (OfNat.ofNat 21))
+  (refuted : Erdos810.HallKernel.EighteenCore.Refuted) :
+  forall {G : Erdos810.TripleIncidence.EighteenFamily}, Erdos810.TripleIncidence.EighteenNormal G → False :=
+  _
+
+theorem Erdos810.HallKernel.Lrat.unsat :
+  forall {packed db hints : Erdos810.HallKernel.Lrat.Tree} {a b : Nat},
+  Erdos810.HallKernel.Lrat.Agree packed db a → Erdos810.HallKernel.Lrat.Passed db hints a
+      (HAdd.hAdd b (OfNat.ofNat 1)) →
+  Eq (Erdos810.HallKernel.Lrat.Tree.get db b) (OfNat.ofNat 0) → Std.Sat.CNF.Unsat
+    (Erdos810.HallKernel.Lrat.formula packed a) :=
+  _
+
+theorem Erdos810.HallKernel.sixteen_refuted : Erdos810.HallKernel.SixteenCore.Refuted := _
+
+theorem Erdos810.HallKernel.eighteen_refuted : Erdos810.HallKernel.EighteenCore.Refuted := _
+
+theorem Erdos810.HallKernel.sevenFourNumber_sixteen :
+  Eq (Erdos810.sevenFourNumber (OfNat.ofNat 16)) (OfNat.ofNat 18) :=
+  _
+
+theorem Erdos810.HallKernel.sevenFourNumber_seventeen :
+  Eq (Erdos810.sevenFourNumber (OfNat.ofNat 17)) (OfNat.ofNat 21) :=
+  _
+
+theorem Erdos810.HallKernel.linear_21_of_32 :
+  forall {H : Finset (Finset (Fin (OfNat.ofNat 21)))},
+  Erdos810.SevenFourFree H → (forall (t : Finset (Fin (OfNat.ofNat 21))),
+    Membership.mem H t → Eq (Finset.card t) (OfNat.ofNat 3)) →
+  Eq (Finset.card H) (OfNat.ofNat 32) → (forall (t : Finset (Fin (OfNat.ofNat 21))),
+  Membership.mem H t → Erdos810.IsLinearMember H t) :=
+  _
+
+theorem Erdos810.HallKernel.sevenFourNumber_eighteen_range :
+  And (LE.le (OfNat.ofNat 23) (Erdos810.sevenFourNumber (OfNat.ofNat 18)))
+    (LE.le (Erdos810.sevenFourNumber (OfNat.ofNat 18)) (OfNat.ofNat 25)) :=
+  _
+
+theorem Erdos810.HallKernel.sevenFourNumber_eighteen_interval :
+  And (LE.le (OfNat.ofNat 23) (Erdos810.sevenFourNumber (OfNat.ofNat 18)))
+    (LE.le (Erdos810.sevenFourNumber (OfNat.ofNat 18)) (OfNat.ofNat 24)) :=
+  _
+
+theorem Erdos810.HallKernel.sevenFourNumber_eighteen_upper :
+  LE.le (Erdos810.sevenFourNumber (OfNat.ofNat 18)) (OfNat.ofNat 24) :=
+  _
+
+def Erdos810.sevenFourNumber (n : Nat) : Nat :=
+  SupSet.sSup
+    (setOf
+      (fun (m : Nat) =>
+      Exists
+        (fun (H : Finset (Finset (Fin n))) =>
+        And (Eq (Finset.card H) m)
+          (And (forall (t : Finset (Fin n)), Membership.mem H t → Eq (Finset.card t) (OfNat.ofNat 3))
+            (Erdos810.SevenFourFree H)))))
+
+def Erdos810.SevenFourFree :
+  forall {n : Nat}, Finset (Finset (Fin n)) → Prop :=
+  fun {n : Nat} (H : Finset (Finset (Fin n))) =>
+  forall (S : Finset (Fin n)),
+  Eq (Finset.card S) (OfNat.ofNat 7) → LT.lt
+    (Finset.card (Finset.filter (fun (t : Finset (Fin n)) => HasSubset.Subset t S) H)) (OfNat.ofNat 4)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 16955 declarations with no errors

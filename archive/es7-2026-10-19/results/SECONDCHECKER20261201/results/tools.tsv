@@ -1,0 +1,13 @@
+what	value
+checker	nanoda_lib 0.4.33, https://github.com/ammkrn/nanoda_lib, commit 7aa17cf6d5aca6a298db935f5a317076db2d1e25 (30 November 2026), unmodified
+checker source archive (codeload.github.com), SHA-256	beaea6ee34af53036ac46e87fd8cb1d8040cce8520ff1a958a85e5b09d94391b
+checker Cargo.lock, SHA-256	b5e760944612c80f23247460dbbdfc76974274644e15aed2689652877f4ee8f2
+checker program nanoda_bin, SHA-256 (cargo build --release --locked)	66965461a98e348d1884c5226ab32ee07e52210e43f3cb58a2fecc8410209a42
+own tests of the checker (cargo test --release --locked)	54 passed, 0 failed
+Rust	rustc 1.92.0 (ded5c06cf 2025-12-08), cargo 1.92.0 (344c4567c 2025-10-21), aarch64-apple-darwin
+exporter	lean4export, https://github.com/leanprover/lean4export, tag v4.24.0, commit f7f95b22c1bff79cfbec7f32c13ced73a1b4fdcd, unmodified; export format 3.1.0
+exporter source archive, SHA-256	58e1ae4dbab919f91d3b619e000397d0c2474ec06772087489e2f47cdd5f64ac
+exporter program lean4export, SHA-256 (lake build, Lean 4.24.0)	b736c0f96c9fff0e19c82b088b3e9706f0a2aaaf7098908f59ccfb2769f381a6
+Lean	4.24.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b
+Mathlib	v4.24.0, commit f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+driver named_check	tools/named_check, linked with the same checker library; used for the names of rejected declarations, for timings and for split runs

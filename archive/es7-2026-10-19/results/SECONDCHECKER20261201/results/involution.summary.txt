@@ -1,0 +1,92 @@
+{
+ "header": {
+  "exporter": {
+   "name": "lean4export",
+   "version": "3.1.0"
+  },
+  "format": {
+   "version": "3.1.0"
+  },
+  "lean": {
+   "githash": "797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+   "version": "4.24.0"
+  }
+ },
+ "sha256": "a0355053c60d2d85b7714593e99af995e4382d9128d27eeb29e39f56cae9c519",
+ "bytes": 49031422,
+ "lines": 930309,
+ "names": 63814,
+ "levels": 336,
+ "expressions": 856230,
+ "natural-number literals": 45,
+ "string literals": 46,
+ "declarations": 10718,
+ "by kind": {
+  "inductive": 363,
+  "constructor": 425,
+  "recursor": 365,
+  "def": 2878,
+  "axiom": 3,
+  "thm": 6678,
+  "quot": 4,
+  "opaque": 2
+ },
+ "axioms in the file": [
+  "Classical.choice",
+  "propext",
+  "Quot.sound"
+ ]
+}
+constants used but not declared in the file: []
+InvolutionCenter.canonical_center_of_free	thm	2659	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.existsUnique_of_uniform	thm	2605	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.existsUnique_of_free	thm	2596	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.existsUnique_of_moves	thm	2612	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.existsUnique_of_simple	thm	2620	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.IsFixedExtension.sign_formula	thm	2205	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.IsFixedExtension.localization	thm	2625	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.IsFixedExtension.simple	thm	2581	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.IsFixedExtension.circuit	thm	2583	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.IsFixedExtension.dependent_iff	thm	2206	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.IsFixedExtension.dependent_iff_of_uniform	thm	2589	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.IsFixedExtension.line_iff	thm	2580	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.IsFixedExtension.unique_up_to_sign	thm	2623	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.IsFixedExtension.invariant	thm	2602	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.IsFixedExtension.not_uniform	thm	2210	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.existsUnique_of_even_order	thm	2698	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.sign_count	thm	5062	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.involution_unique	thm	5001	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.existsUnique_of_group	thm	5078	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.existsUnique_of_even_group	thm	9807	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.orth_of_rank_two	thm	2096	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.bal4_of_gp3	thm	2124	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.HalfTurn.center	def	2499	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.HalfTurn.eq_center	thm	2514	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.SignInvolution.localization_wellDefined	thm	2556	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.SignInvolution.localization_unique	thm	2556	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.HalfTurn.center_acyclic	thm	2514	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.SignInvolution.between	thm	2138	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.product_fixes	thm	2110	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.SignInvolution.exists_extension	thm	2548	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.SignInvolution.unique_up_to_sign	thm	2559	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.SignInvolution.not_unique_without_acyclicity	thm	2561	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.SignInvolution.fixed_unique	thm	2110	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.even_order	thm	2563	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.Chirotope3.acyclic_iff_nonneg_cocircuits	thm	2156	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.IntegerForm.exists_unique_fixed_extension	thm	2571	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.IntegerForm.isAcyclic_iff_circuit	thm	1793	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.IntegerForm.existsUnique_fixed_extension	thm	2636	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.planar	def	1798	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.planar_acyclic	thm	2989	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.planar_simple	thm	1955	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.planar_fixedExtension	thm	3072	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.planar_center	thm	3600	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.square_hypotheses	thm	3254	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.cross_hypotheses	thm	3269	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.identity_not_unique	thm	3138	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.PlanarInt.planar_center	thm	3436	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.PlanarInt.square_hypotheses	thm	3021	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.PlanarInt.cross_hypotheses	thm	3064	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.PlanarInt.identity_not_unique	thm	3113	[Classical.choice, Quot.sound, propext]
+InvolutionCenter.canonical_center_of_uniform	thm	2670	[Classical.choice, Quot.sound, propext]
+declarations reachable from the targets: 10718 of 10718
