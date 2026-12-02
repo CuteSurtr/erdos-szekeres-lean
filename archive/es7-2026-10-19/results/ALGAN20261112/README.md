@@ -1,5 +1,9 @@
 # ALGAN20261112: algebraic and analytic tools for the symmetric problems (12 November 2026)
 
+> **Update 1 Dec 2026:** Lemma 2 (§5) is Lean-checked for every m ≥ 4, with a shorter proof ([TWOLAYERLEAN20261201](../TWOLAYERLEAN20261201/README.md)).
+> So is the non-realizability of the abstract 56-point model of §7 ([MODEL56LEAN20261201](../MODEL56LEAN20261201/README.md)). The sentences below that call them not
+> Lean-checked describe 12 November.
+
 **Question.** Can algebra, real analysis and geometry give structural theorems or better certificates for the open
 symmetric problems, rather than larger SAT runs? The problems are:
 - **A:** 4-fold, 56 points, no convex octagon;

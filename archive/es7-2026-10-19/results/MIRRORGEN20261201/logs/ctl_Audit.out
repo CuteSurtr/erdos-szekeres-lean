@@ -1,0 +1,35 @@
+MirrorGen.mirror_even : ∀ (j : ℕ),
+  2 ≤ j →
+    ∃ v, IsGreatest (MirrorGen.etvSizes (2 * j) j (2 * j)) v ∧ IsGreatest (MirrorGen.mirrorSizes (2 * j)) (2 * v + 2)
+MirrorGen.mirror_odd : ∀ (j : ℕ),
+  2 ≤ j →
+    ∃ v,
+      IsGreatest (MirrorGen.etvSizes (2 * j - 1) j (2 * j - 1)) v ∧
+        IsGreatest (MirrorGen.mirrorSizes (2 * j - 1)) (2 * v)
+structure MirrorGen.ETV (n a b : ℕ) (X : Finset ErdosSzekeres.Point) : Prop
+number of parameters: 4
+fields:
+  MirrorGen.ETV.gp : ErdosSzekeres.GeneralPosition X
+  MirrorGen.ETV.hx : Set.InjOn (fun p => p 0) ↑X
+  MirrorGen.ETV.noGon : ¬ErdosSzekeres.HasConvexNGon n X
+  MirrorGen.ETV.noCap : ∀ C ⊆ X, C.card = a → ¬Split.Cap C
+  MirrorGen.ETV.noCup : ∀ C ⊆ X, C.card = b → ¬Split.Cup C
+constructor:
+  MirrorGen.ETV.mk {n a b : ℕ} {X : Finset ErdosSzekeres.Point} (gp : ErdosSzekeres.GeneralPosition X)
+    (hx : Set.InjOn (fun p => p 0) ↑X) (noGon : ¬ErdosSzekeres.HasConvexNGon n X)
+    (noCap : ∀ C ⊆ X, C.card = a → ¬Split.Cap C) (noCup : ∀ C ⊆ X, C.card = b → ¬Split.Cup C) : MirrorGen.ETV n a b X
+def MirrorGen.etvSizes : ℕ → ℕ → ℕ → Set ℕ :=
+fun n a b => {m | ∃ X, MirrorGen.ETV n a b X ∧ X.card = m}
+def MirrorGen.mirrorSizes : ℕ → Set ℕ :=
+fun k =>
+  {m |
+    ∃ S,
+      ErdosSzekeres.GeneralPosition S ∧
+        (∃ n0 n1 c, n0 ^ 2 + n1 ^ 2 = 1 ∧ ∀ p ∈ S, MirrorOdd.lineRefl n0 n1 c p ∈ S) ∧
+          ¬ErdosSzekeres.HasConvexNGon k S ∧ S.card = m}
+def Split.Cap : Finset ErdosSzekeres.Point → Prop :=
+fun X => ∀ p ∈ X, ∀ q ∈ X, ∀ r ∈ X, p 0 < q 0 → q 0 < r 0 → ErdosSzekeres.orient p q r < 0
+def Split.Cup : Finset ErdosSzekeres.Point → Prop :=
+fun X => ∀ p ∈ X, ∀ q ∈ X, ∀ r ∈ X, p 0 < q 0 → q 0 < r 0 → 0 < ErdosSzekeres.orient p q r
+def MirrorOdd.lineRefl : ℝ → ℝ → ℝ → ErdosSzekeres.Point → ErdosSzekeres.Point :=
+fun n0 n1 c p => ![p 0 - 2 * (n0 * p 0 + n1 * p 1 - c) * n0, p 1 - 2 * (n0 * p 0 + n1 * p 1 - c) * n1]

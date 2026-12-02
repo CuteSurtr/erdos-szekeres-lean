@@ -1,0 +1,18 @@
+Cluster8.cluster8 : ∀ (C : Finset ErdosSzekeres.Point),
+  15 ≤ C.card →
+    ErdosSzekeres.GeneralPosition C →
+      ErdosSzekeres.LowerBound.DistinctX C →
+        (∀ c ∈ C, ∀ c' ∈ C, c 0 < c' 0 → ∀ (e : ℕ), 1 ≤ e → e ≤ 7 → c' 1 - c 1 ≠ Cluster8.ct 8 e * (c' 0 - c 0)) →
+          ∀ᶠ (κ : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+            ∀ (S : Finset ErdosSzekeres.Point),
+              (∀ j < 8, ∀ c ∈ C, Cluster8.bp 8 κ j c ∈ S) → ErdosSzekeres.HasConvexNGon 9 S
+def Cluster8.bp : ℕ → ℝ → ℕ → ErdosSzekeres.Point → ErdosSzekeres.Point :=
+fun m κ j c => CatalanSets.rotP (↑j * (2 * Cluster8.al m)) ![-1 + κ * c 0, κ * c 1]
+def Cluster8.ct : ℕ → ℕ → ℝ :=
+fun m i => -(Real.cos (↑i * Cluster8.al m) / Real.sin (↑i * Cluster8.al m))
+def Cluster8.al : ℕ → ℝ :=
+fun m => Real.pi / ↑m
+def CatalanSets.rotP : ℝ → ErdosSzekeres.Point → ErdosSzekeres.Point :=
+fun t p => ![Real.cos t * p 0 - Real.sin t * p 1, Real.sin t * p 0 + Real.cos t * p 1]
+def ErdosSzekeres.LowerBound.DistinctX : Finset ErdosSzekeres.Point → Prop :=
+fun s => Set.InjOn (fun p => p 0) ↑s

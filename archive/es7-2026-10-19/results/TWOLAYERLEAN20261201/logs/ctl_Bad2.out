@@ -1,0 +1,6 @@
+Bad2.lean:6:2: error: Type mismatch
+  threshold hm hD0 hD hρ0 hρ1
+has type
+  HasConvexNGon (m + 1) (twoLayer m ρ D) ↔ cos (π / ↑m + min D (2 * (π / ↑m) - D)) / cos (π / ↑m) < ρ
+but is expected to have type
+  HasConvexNGon (m + 1) (twoLayer m ρ D) ↔ cos (π / ↑m + D) / cos (π / ↑m) < ρ

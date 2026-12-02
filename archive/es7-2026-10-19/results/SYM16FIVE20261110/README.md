@@ -1,5 +1,8 @@
 # SYM16FIVE20261110: at least 49 fivefold symmetric 16-point sets without a convex hexagon (SMQH Appendix B lists 46)
 
+> **Update 1 Dec 2026:** the 49 sets and that their order types are pairwise different are Lean-checked
+> ([SYMSETSLEAN20261201](../SYMSETSLEAN20261201/README.md)).
+
 10 November 2026 (KST). **There are at least 49 order types of 16-point sets in general position that are invariant
 under the rotation by 2π/5 and have no 6 points in convex position.** "Order type" here merges every relabelling and
 the mirror image. Label: **exact computation**.

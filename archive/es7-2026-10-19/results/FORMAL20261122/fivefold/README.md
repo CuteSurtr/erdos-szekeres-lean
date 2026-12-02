@@ -4,6 +4,8 @@
 `~/research/data/c4-encb-20261125` (the formula and the kept proof). Not refereed; built and checked inside the
 project only.
 
+**1 Dec 2026:** row C4 is Lean-checked without a verdict in [FIVELEAN20261201](../../FIVELEAN20261201/README.md) (another formula; kernel-checked refutation). This record is unchanged.
+
 ## 1. Result
 
 Lean-checked (Lean 4.24.0, Mathlib `f897ebcf`, axioms `[propext, Classical.choice, Quot.sound]`) **modulo one verdict**,

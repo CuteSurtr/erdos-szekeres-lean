@@ -1,5 +1,8 @@
 # CATALAN20261110: the rotated-cluster rule for every odd m
 
+> **Update 1 Dec 2026:** the theorem is Lean-checked for every h, without hypotheses ([CATALANLEAN20261201](../CATALANLEAN20261201/README.md)), with the parts of
+> `PRIMEFOLD/cluster/PROOFS.md` it needs; the sentences below that call it a written proof describe 10 November.
+
 10 November 2026 (KST). **For every h ≥ 1 and m = 2h + 1 there is an m-fold rotationally symmetric set of
 m·(Cat(h+1) − Cat(h)) + 1 points in general position with no m + 1 points in convex position.**
 - **Label: written proof, not refereed.**

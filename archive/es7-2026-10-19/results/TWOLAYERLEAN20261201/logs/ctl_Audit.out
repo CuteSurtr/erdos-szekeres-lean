@@ -1,0 +1,18 @@
+@TwoLayer.threshold : ∀ {m : ℕ} {ρ D : ℝ},
+  4 ≤ m →
+    0 < D →
+      D < 2 * (Real.pi / ↑m) →
+        0 < ρ →
+          ρ ≤ 1 →
+            (ErdosSzekeres.HasConvexNGon (m + 1) (TwoLayer.twoLayer m ρ D) ↔
+              Real.cos (Real.pi / ↑m + min D (2 * (Real.pi / ↑m) - D)) / Real.cos (Real.pi / ↑m) < ρ)
+def TwoLayer.twoLayer : ℕ → ℝ → ℝ → Finset ErdosSzekeres.Point :=
+fun m ρ D =>
+  Finset.image (fun k => TwoLayer.v m ↑k) (Finset.range m) ∪
+    Finset.image (fun k => TwoLayer.w m ρ D ↑k) (Finset.range m)
+def TwoLayer.v : ℕ → ℤ → ErdosSzekeres.Point :=
+fun m n => TwoLayer.pol 1 (2 * (Real.pi / ↑m) * ↑n)
+def TwoLayer.w : ℕ → ℝ → ℝ → ℤ → ErdosSzekeres.Point :=
+fun m ρ D n => TwoLayer.pol ρ (D + 2 * (Real.pi / ↑m) * ↑n)
+def TwoLayer.pol : ℝ → ℝ → ErdosSzekeres.Point :=
+fun r a => ![r * Real.cos a, r * Real.sin a]

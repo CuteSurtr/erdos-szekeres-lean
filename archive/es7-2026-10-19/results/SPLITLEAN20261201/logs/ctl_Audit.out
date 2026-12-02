@@ -1,0 +1,62 @@
+@Split.split_theorem : ∀ {z : Split.Far} {S A B : Finset ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition S →
+    ¬ErdosSzekeres.HasConvexNGon 7 S →
+      33 ≤ S.card →
+        z.Outside S →
+          Split.ZSplit z S A B →
+            2 ≤ A.card →
+              2 ≤ B.card →
+                (Split.ZCap z B ∧
+                    B.card ≤ 6 ∧
+                      ErdosSzekeres.ConvexPosition B ∧
+                        (∀ D ⊆ B, D.card = 3 → ¬Split.ZCup z D) ∧
+                          S.card - 6 ≤ A.card ∧
+                            (∃ C ⊆ A, C.card = 4 ∧ Split.ZCap z C) ∧ ∀ C ⊆ A, C.card = 5 → ¬Split.ZCap z C) ∨
+                  Split.ZCup z A ∧
+                    A.card ≤ 6 ∧
+                      ErdosSzekeres.ConvexPosition A ∧
+                        (∀ C ⊆ A, C.card = 3 → ¬Split.ZCap z C) ∧
+                          S.card - 6 ≤ B.card ∧
+                            (∃ D ⊆ B, D.card = 4 ∧ Split.ZCup z D) ∧ ∀ D ⊆ B, D.card = 5 → ¬Split.ZCup z D
+Split.no_split : ¬Split.Etv757 →
+  ∀ {z : Split.Far} {S A B : Finset ErdosSzekeres.Point},
+    ErdosSzekeres.GeneralPosition S →
+      ¬ErdosSzekeres.HasConvexNGon 7 S → 33 ≤ S.card → z.Outside S → Split.ZSplit z S A B → A.card < 2 ∨ B.card < 2
+Split.split_iff_etv : Split.SplitExists ↔ Split.Etv757
+structure Split.ZSplit (z : Split.Far) (S A B : Finset ErdosSzekeres.Point) : Prop
+number of parameters: 4
+fields:
+  Split.ZSplit.union : A ∪ B = S
+  Split.ZSplit.disj : Disjoint A B
+  Split.ZSplit.s1 : ∀ a ∈ A, ∀ a' ∈ A, a ≠ a' → ∀ b ∈ B, 0 < ErdosSzekeres.orient a a' b * z.orientH a a'
+  Split.ZSplit.s2 : ∀ b ∈ B, ∀ b' ∈ B, b ≠ b' → ∀ a ∈ A, ErdosSzekeres.orient b b' a * z.orientH b b' < 0
+constructor:
+  Split.ZSplit.mk {z : Split.Far} {S A B : Finset ErdosSzekeres.Point} (union : A ∪ B = S) (disj : Disjoint A B)
+    (s1 : ∀ a ∈ A, ∀ a' ∈ A, a ≠ a' → ∀ b ∈ B, 0 < ErdosSzekeres.orient a a' b * z.orientH a a')
+    (s2 : ∀ b ∈ B, ∀ b' ∈ B, b ≠ b' → ∀ a ∈ A, ErdosSzekeres.orient b b' a * z.orientH b b' < 0) : Split.ZSplit z S A B
+def Split.Far.Outside : Split.Far → Finset ErdosSzekeres.Point → Prop :=
+fun x x_1 =>
+  match x, x_1 with
+  | Split.Far.pt z, S => z ∉ (convexHull ℝ) ↑S
+  | Split.Far.dir d, x => d ≠ 0
+def Split.Far.orientH : Split.Far → ErdosSzekeres.Point → ErdosSzekeres.Point → ℝ :=
+fun x x_1 x_2 =>
+  match x, x_1, x_2 with
+  | Split.Far.pt z, a, b => ErdosSzekeres.orient a b z
+  | Split.Far.dir d, a, b => (b 0 - a 0) * d 1 - (b 1 - a 1) * d 0
+def Split.ZCap : Split.Far → Finset ErdosSzekeres.Point → Prop :=
+fun z X =>
+  ∀ p ∈ X, ∀ q ∈ X, ∀ r ∈ X, z.orientH p q < 0 → z.orientH q r < 0 → ErdosSzekeres.orient p r q * z.orientH p r < 0
+def Split.ZCup : Split.Far → Finset ErdosSzekeres.Point → Prop :=
+fun z X =>
+  ∀ p ∈ X, ∀ q ∈ X, ∀ r ∈ X, z.orientH p q < 0 → z.orientH q r < 0 → 0 < ErdosSzekeres.orient p r q * z.orientH p r
+def Split.SplitExists : Prop :=
+∃ S,
+  S.card = 33 ∧
+    ErdosSzekeres.GeneralPosition S ∧
+      ¬ErdosSzekeres.HasConvexNGon 7 S ∧ ∃ z A B, z.Outside S ∧ Split.ZSplit z S A B ∧ 2 ≤ A.card ∧ 2 ≤ B.card
+def Split.Etv757 : Prop :=
+∃ X,
+  X.card = 27 ∧
+    ErdosSzekeres.GeneralPosition X ∧
+      Set.InjOn (fun p => p 0) ↑X ∧ (∀ C ⊆ X, C.card = 5 → ¬Split.Cap C) ∧ ¬ErdosSzekeres.HasConvexNGon 7 X

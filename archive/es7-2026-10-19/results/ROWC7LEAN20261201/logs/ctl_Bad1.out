@@ -1,0 +1,6 @@
+Bad1.lean:5:50: error: Type mismatch
+  (rowC7 V h4).left
+has type
+  IsGreatest (rotSizes (2 * Real.pi / 3)) 31
+but is expected to have type
+  IsGreatest (rotSizes (2 * Real.pi / 3)) 30

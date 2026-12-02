@@ -1,0 +1,14 @@
+SizeRule.size_rule : ∀ (m : ℕ),
+  2 ≤ m →
+    ((∃ c S, S.card = 2 ^ (m - 1) ∧ LeanLB.Invariant (LeanLB.rotAbout c (2 * Real.pi / ↑m)) S) ↔
+      (∃ j, m = 2 ^ j) ∨ Odd m ∧ (Nat.Prime m ∨ m.FermatPsp 2))
+def Nat.FermatPsp : ℕ → ℕ → Prop :=
+fun n b => n.ProbablePrime b ∧ ¬Nat.Prime n ∧ 1 < n
+def Nat.ProbablePrime : ℕ → ℕ → Prop :=
+fun n b => n ∣ b ^ (n - 1) - 1
+def LeanLB.Invariant : (ErdosSzekeres.Point → ErdosSzekeres.Point) → Finset ErdosSzekeres.Point → Prop :=
+fun f S => ∀ p ∈ S, f p ∈ S
+def LeanLB.rotAbout : ErdosSzekeres.Point → ℝ → ErdosSzekeres.Point → ErdosSzekeres.Point :=
+fun c θ p =>
+  ![c 0 + Real.cos θ * (p 0 - c 0) - Real.sin θ * (p 1 - c 1),
+    c 1 + Real.sin θ * (p 0 - c 0) + Real.cos θ * (p 1 - c 1)]

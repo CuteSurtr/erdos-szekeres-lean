@@ -1,0 +1,10 @@
+Bad1.lean:5:114: error: unsolved goals
+V : Verdicts
+T : Finset Point
+c : Point
+hgp : GeneralPosition T
+hcard : T.card = 128
+hinv : Invariant (rotAbout c (2 * Real.pi / ↑8)) T
+hno : ¬HasConvexNGon 9 T
+L : PolarLabelling 8 16 T c
+⊢ False

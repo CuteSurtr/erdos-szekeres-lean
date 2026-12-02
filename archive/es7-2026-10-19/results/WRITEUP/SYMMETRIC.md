@@ -3,6 +3,11 @@
 Revised 1 November 2026 (UTC), after the audit of the same day (`AUDIT3`), the composition check of the central 34-point
 search (`C2FINAL`) and the Lean check of the reduction (`SYMLEAN`). Paths are relative to `cloud/es7-2026-10-19/results`.
 
+> **Update 1 December 2026 ([THMA20261201](../THMA20261201/README.md)).** Theorem A, Theorem 1 (threefold) and Theorem 4 (half-turn) are Lean-checked
+> modulo 2,733 SAT verdicts (2,345 half-turn, 387 threefold, 1 fivefold), each accepted by cake_lpr and by Lean core's LRAT checker, proofs kept. The
+> encoders are new; the text below describes the earlier route, which stays as separate evidence. The statements "Not Lean-checked" below are superseded
+> by that record.
+
 **Setting.** ES(7) is the least n such that every n points in general position (no three on a line) contain 7 points in
 convex position. The Erdős–Szekeres conjecture says ES(7) = 33, and 32-point sets without a convex 7-gon are classical.
 A "k-gon" below means k points in convex position. A *symmetry* of a finite set S is an isometry or an affine bijection

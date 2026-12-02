@@ -1,0 +1,8 @@
+Bad2.lean:7:19: error: Tactic `assumption` failed
+
+c : Point
+S : Finset Point
+hgp : GeneralPosition S
+hinv : LeanLB.Invariant (LeanLB.rotAbout c (2 * Real.pi / 3)) S
+hno : ¬HasConvexNGon 7 S
+⊢ SymReduction.Threefold33

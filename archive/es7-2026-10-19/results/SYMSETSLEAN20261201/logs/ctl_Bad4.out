@@ -1,0 +1,14 @@
+Bad4.lean:6:50: error: Type mismatch
+  fortyNine
+has type
+  ∃ (F : Fin 49 → Finset Point),
+    (∀ (i : Fin 49),
+        (F i).card = 16 ∧
+          GeneralPosition (F i) ∧ Invariant (rotAbout 0 (2 * Real.pi / 5)) (F i) ∧ ¬HasConvexNGon 6 (F i)) ∧
+      ∀ (i j : Fin 49), i ≠ j → ¬SameOrderType (F i) (F j)
+but is expected to have type
+  ∃ (F : Fin 50 → Finset Point),
+    (∀ (i : Fin 50),
+        (F i).card = 16 ∧
+          GeneralPosition (F i) ∧ Invariant (rotAbout 0 (2 * Real.pi / 5)) (F i) ∧ ¬HasConvexNGon 6 (F i)) ∧
+      ∀ (i j : Fin 50), i ≠ j → ¬SameOrderType (F i) (F j)

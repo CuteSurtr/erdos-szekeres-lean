@@ -1,5 +1,8 @@
 # SYMEVEN: centrally symmetric sets of 2^(k−2) points without a convex k-gon, for every even k ≥ 6
 
+> **Update 1 Dec 2026:** the statement is Lean-checked for every k ≥ 3 (such sets exist exactly for k ≠ 4), without hypotheses and by a different, shorter proof
+> ([CENTRALLEAN20261201](../CENTRALLEAN20261201/README.md)). The construction of this record is not formalized.
+
 Local work on an Apple M5 Pro, 1 November 2026 (UTC).
 
 **Statement.** For every even k ≥ 6 there is a set S of 2^(k−2) points in the plane, in general position, with S = −S

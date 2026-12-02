@@ -1,5 +1,8 @@
 # PRIMEFOLD: (k−1)-fold symmetric sets of 2^(k−2) points without a convex k-gon
 
+> **Update 1 Dec 2026:** the sets for k = 3, 4, 5, 6, 8 are Lean-checked ([SYMSETSLEAN20261201](../SYMSETSLEAN20261201/README.md)). So is the negative result of §4 (one orbit of tiny
+> generic clusters cannot give k = 9), without hypotheses ([CLUSTER8LEAN20261201](../CLUSTER8LEAN20261201/README.md)).
+
 Local runs on an Apple M5 Pro, 1–2 November 2026 (UTC).
 
 **Question.** For which k ≥ 3 is there a set of 2^(k−2) points in general position, invariant under a rotation of

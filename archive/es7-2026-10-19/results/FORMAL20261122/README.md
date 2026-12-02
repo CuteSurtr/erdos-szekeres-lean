@@ -90,6 +90,8 @@ conditional). Done on 30 Nov 2026: the fourfold heptagon case (`fourfold/`). Wha
 - E3 (cake_lpr parses each file as `EncB.parseDimacs` does) is tested, not proved, as in ENCBLEAN.
 - Not yet in Lean: RESULTS rows C2, C3 (threefold, half-turn) and D11 (k = 9); their verdicts' proofs were deleted or
   kept only for samples, so a Lean statement needs a re-solve campaign (owner decision; none is running).
+  **Superseded:** C2 and C3 are Lean-checked modulo CERTIFIED verdicts since 1 Dec (THMA20261201) and D11 since 2 Dec
+  (OCT9LEAN20261201), each with new formulas solved for that purpose.
 
 > **25 Nov 2026:** the 8,198 generated FV304 chunk sources were deleted on the owner's word (receipts and the
 > regeneration test in ES304N20261119); FV304's compiled proof (`fv304-20261120/olean/E304Z`), its non-chunk sources and

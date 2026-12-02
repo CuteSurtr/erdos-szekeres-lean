@@ -1,0 +1,15 @@
+name = "oct9"
+version = "0.1.0"
+defaultTargets = ["oct9"]
+
+# Std-only: the Lean compiler builds the printing executable from EncB, Oct9.Encode, Oct9.Defs and Oct9.CubeMain
+
+[[lean_lib]]
+name = "EncB"
+
+[[lean_lib]]
+name = "Oct9"
+
+[[lean_exe]]
+name = "oct9"
+root = "Oct9.CubeMain"

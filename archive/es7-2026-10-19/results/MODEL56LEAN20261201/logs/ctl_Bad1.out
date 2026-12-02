@@ -1,0 +1,6 @@
+Bad1.lean:6:112: error: Tactic `decide` proved that the proposition
+  (List.flatMap (fun r => List.flatMap (fun x => keysOf x x.2.2.2.2.2.1) (List.replicate r.2 r.1))
+        (List.drop 1 certRows)).Perm
+    (List.flatMap (fun r => List.flatMap (fun x => keysOf x x.2.2.2.2.2.2) (List.replicate r.2 r.1))
+      (List.drop 1 certRows))
+is false

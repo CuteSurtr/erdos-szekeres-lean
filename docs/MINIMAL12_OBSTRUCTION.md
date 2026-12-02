@@ -10,6 +10,10 @@ nonrealizability; their expansion uses 24 ordinary Grassmann–Plücker
 inequalities. Four small integer coordinate tables prove deletion-minimality.
 The data and an offline exact verifier accompany this note.
 
+**Update, 1 December 2026.** Assertion 1, the realizability of the deletions, the symmetry of order three and the
+convexity statement are Lean-checked (`archive/es7-2026-10-19/results/MIN12LEAN20261201`); the sentence about Lean
+below describes 22 October.
+
 **Status.** This is a reproducible example and a realizability filter for the
 present Erdős–Szekeres search. Minimal nonrealizable oriented matroids and
 product certificates are classical. The example is distinct from the two

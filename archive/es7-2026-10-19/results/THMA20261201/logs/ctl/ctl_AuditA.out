@@ -1,0 +1,16 @@
+@ThmA.theoremA : ∀ {d : ℕ},
+  ThmA.Verdicts d →
+    ∀ (S : Finset ErdosSzekeres.Point) (g : ErdosSzekeres.Point → ErdosSzekeres.Point),
+      ErdosSzekeres.GeneralPosition S →
+        33 ≤ S.card →
+          ErdosSzekeres.SymReduction.IsEucIsometry g →
+            g ≠ id → ErdosSzekeres.SymReduction.Invariant g S → ErdosSzekeres.HasConvexNGon 7 S
+@ThmA.theoremA_affine : ∀ {d : ℕ},
+  ThmA.Verdicts d →
+    ∀ (S : Finset ErdosSzekeres.Point) (g : ErdosSzekeres.Point ≃ᵃ[ℝ] ErdosSzekeres.Point),
+      ErdosSzekeres.GeneralPosition S →
+        33 ≤ S.card →
+          g ≠ AffineEquiv.refl ℝ ErdosSzekeres.Point →
+            ErdosSzekeres.SymReduction.Invariant (⇑g) S → ErdosSzekeres.HasConvexNGon 7 S
+'ThmA.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThmA.theoremA_affine' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+Minimal12.minimal12 : Minimal12.AbstractOrderType Minimal12.chi ∧
+  ((Minimal12.tau ^ 3 = 1 ∧ ∀ (i : Fin 12), Minimal12.tau i ≠ i) ∧
+      ∀ (i j k : Fin 12), Minimal12.chi (Minimal12.tau i) (Minimal12.tau j) (Minimal12.tau k) = Minimal12.chi i j k) ∧
+    ¬Minimal12.Realizable Minimal12.chi ∧
+      (∀ (v : Fin 12), Minimal12.RealizableOff Minimal12.chi fun i => i = v) ∧
+        (∃ s, s.card = 6 ∧ Minimal12.AbstractConvex Minimal12.chi s) ∧
+          ∀ (s : Finset (Fin 12)), s.card = 7 → ¬Minimal12.AbstractConvex Minimal12.chi s
+'Minimal12.minimal12' depends on axioms: [propext, Classical.choice, Quot.sound]

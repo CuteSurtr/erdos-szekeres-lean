@@ -1,5 +1,7 @@
 # CHORD20261105: the chord lemma — orientation signs fixed by phases alone (5 November 2026)
 
+> **Update 1 Dec 2026:** the lemma of §1 is Lean-checked ([CHORDLEAN20261201](../CHORDLEAN20261201/README.md)); the generated clauses are not formalized.
+
 **Summary.** The angular rules of `C7UPPER/gen.py` miss a simple family of orientation facts. When two of the three
 points lie on one layer, a radius-free lemma fixes the sign from phases alone. This record states and proves the
 lemma (written proof, not refereed) and generates its clauses for any m. For m = 6 it certifies each clause exactly,

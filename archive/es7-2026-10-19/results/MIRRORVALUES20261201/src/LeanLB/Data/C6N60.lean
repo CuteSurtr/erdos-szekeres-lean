@@ -1,0 +1,1 @@
+../../../../LEANLB20261111/LeanLB/Data/C6N60.lean

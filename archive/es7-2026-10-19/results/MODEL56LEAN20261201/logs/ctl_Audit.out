@@ -1,0 +1,26 @@
+Model56.model56 : (∀ (i j k : Fin 56),
+    i < j → j < k → Model56.chi (Model56.rotLab i) (Model56.rotLab j) (Model56.rotLab k) = Model56.chi i j k) ∧
+  (∀ (a b c d e : Fin 56),
+      b < c →
+        c < d →
+          d < e →
+            b ≠ a →
+              c ≠ a →
+                d ≠ a →
+                  e ≠ a →
+                    ∀ (s : SignType),
+                      ¬(Model56.chi a b c * Model56.chi a d e = s ∧
+                          -(Model56.chi a b d * Model56.chi a c e) = s ∧ Model56.chi a b e * Model56.chi a c d = s)) ∧
+    ¬∃ P,
+        (∀ (p : Fin 56), P (Model56.rotLab p) = (-(P p).2, (P p).1)) ∧
+          ∀ (i j k : Fin 56), i < j → j < k → SignType.sign (Model56.det (P i) (P j) (P k)) = Model56.chi i j k
+def Model56.chi : Fin 56 → Fin 56 → Fin 56 → SignType :=
+fun i j k =>
+  if ↑i < ↑j then if ↑j < ↑k then Model56.bit i j k else if ↑i < ↑k then -Model56.bit i k j else Model56.bit k i j
+  else if ↑i < ↑k then -Model56.bit j i k else if ↑j < ↑k then Model56.bit j k i else -Model56.bit k j i
+def Model56.bit : Fin 56 → Fin 56 → Fin 56 → SignType :=
+fun i j k => if Model56.table.testBit (↑k * (↑k - 1) * (↑k - 2) / 6 + ↑j * (↑j - 1) / 2 + ↑i) = true then 1 else -1
+def Model56.rotLab : Fin 56 → Fin 56 :=
+fun p => ⟨↑p / 4 * 4 + (↑p % 4 + 1) % 4, ⋯⟩
+def Model56.det.{u_1} : {R : Type u_1} → [CommRing R] → R × R → R × R → R × R → R :=
+fun {R} [CommRing R] p q r => (q.1 - p.1) * (r.2 - p.2) - (q.2 - p.2) * (r.1 - p.1)

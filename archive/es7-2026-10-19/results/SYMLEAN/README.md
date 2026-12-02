@@ -1,5 +1,8 @@
 # SYMLEAN: Lean check of the symmetry reduction behind Corollary 3
 
+> **Update 1 Dec 2026:** the classes `HalfTurn34`, `Threefold33` and `Fivefold35` are Lean-checked modulo 2,733 cake_lpr verdicts
+> ([THMA20261201](../THMA20261201/README.md)); the sentences below that call them not Lean-checked describe 1 November.
+
 Local work on an Apple M5 Pro, 1 November 2026 (UTC).
 
 **Statement (the implication is Lean-checked).** Assume five case classes, stated in Lean as propositions:

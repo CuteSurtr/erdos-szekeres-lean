@@ -1,5 +1,9 @@
 # MIRRORETV: mirror-symmetric Erdős–Szekeres sets and the Erdős–Tuza–Valtr function
 
+> **Update 1 Dec 2026:** both identities are Lean-checked for every j ≥ 2, without hypotheses ([MIRRORGEN20261201](../MIRRORGEN20261201/README.md)), and the values
+> `N_mirror(k)` for k = 3, …, 8 on both sides ([MIRRORVALUES20261201](../MIRRORVALUES20261201/README.md)); the sentences below that call the lower bounds a written proof describe
+> November.
+
 Local runs on an Apple M5 Pro, 1 November 2026 (UTC).
 
 **Statement.** Let N_mirror(k) be the largest size of a set of points in the plane, no three on a line, that is invariant

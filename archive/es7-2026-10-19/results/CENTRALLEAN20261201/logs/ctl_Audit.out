@@ -1,0 +1,31 @@
+Central.central : ∀ (k : ℕ),
+  3 ≤ k →
+    k ≠ 4 →
+      ∃ S,
+        S.card = 2 ^ (k - 2) ∧
+          ErdosSzekeres.GeneralPosition S ∧
+            LeanLB.Invariant (LeanLB.rotAbout 0 (2 * Real.pi / 2)) S ∧ ¬ErdosSzekeres.HasConvexNGon k S
+Central.central_iff : ∀ (k : ℕ),
+  3 ≤ k →
+    ((∃ S,
+        S.card = 2 ^ (k - 2) ∧
+          ErdosSzekeres.GeneralPosition S ∧
+            LeanLB.Invariant (LeanLB.rotAbout 0 (2 * Real.pi / 2)) S ∧ ¬ErdosSzekeres.HasConvexNGon k S) ↔
+      k ≠ 4)
+Central.sets : ∀ k ∈ {3, 5, 6, 7, 8},
+  ∃ S,
+    S.card = 2 ^ (k - 2) ∧
+      ErdosSzekeres.GeneralPosition S ∧
+        LeanLB.Invariant (LeanLB.rotAbout 0 (2 * Real.pi / 2)) S ∧ ¬ErdosSzekeres.HasConvexNGon k S
+Central.four : ∀ (S : Finset ErdosSzekeres.Point) (c : ErdosSzekeres.Point),
+  S.card = 4 →
+    ErdosSzekeres.GeneralPosition S →
+      LeanLB.Invariant (LeanLB.rotAbout c (2 * Real.pi / 2)) S → ErdosSzekeres.HasConvexNGon 4 S
+Central.half_turn : ∀ (c p : ErdosSzekeres.Point),
+  LeanLB.rotAbout c (2 * Real.pi / 2) p = ![2 * c 0 - p 0, 2 * c 1 - p 1]
+def LeanLB.Invariant : (ErdosSzekeres.Point → ErdosSzekeres.Point) → Finset ErdosSzekeres.Point → Prop :=
+fun f S => ∀ p ∈ S, f p ∈ S
+def LeanLB.rotAbout : ErdosSzekeres.Point → ℝ → ErdosSzekeres.Point → ErdosSzekeres.Point :=
+fun c θ p =>
+  ![c 0 + Real.cos θ * (p 0 - c 0) - Real.sin θ * (p 1 - c 1),
+    c 1 + Real.sin θ * (p 0 - c 0) + Real.cos θ * (p 1 - c 1)]

@@ -1,0 +1,10 @@
+Bad2.lean:5:99: error: Type mismatch
+  catalan_rule h hh
+has type
+  ∃ S,
+    S.card = (2 * h + 1) * (catalan (h + 1) - catalan h) + 1 ∧
+      GeneralPosition S ∧ Invariant (rotAbout 0 (2 * Real.pi / ↑(2 * h + 1))) S ∧ ¬HasConvexNGon (2 * h + 1 + 1) S
+but is expected to have type
+  ∃ S,
+    S.card = (2 * h + 1) * (catalan (h + 1) - catalan h) + 2 ∧
+      GeneralPosition S ∧ Invariant (rotAbout 0 (2 * Real.pi / ↑(2 * h + 1))) S ∧ ¬HasConvexNGon (2 * h + 1 + 1) S

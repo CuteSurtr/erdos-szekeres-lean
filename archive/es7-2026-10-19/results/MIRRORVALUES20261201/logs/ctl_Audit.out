@@ -1,0 +1,15 @@
+MirrorValues.values : MirrorValues.MirrorMax 3 2 ∧
+  MirrorValues.MirrorMax 4 4 ∧
+    MirrorValues.MirrorMax 5 8 ∧ MirrorValues.MirrorMax 6 12 ∧ MirrorValues.MirrorMax 7 32 ∧ MirrorValues.MirrorMax 8 46
+def MirrorValues.MirrorMax : ℕ → ℕ → Prop :=
+fun k v =>
+  (∀ (n0 n1 c : ℝ),
+      n0 ^ 2 + n1 ^ 2 = 1 →
+        ∀ (S : Finset ErdosSzekeres.Point),
+          ErdosSzekeres.GeneralPosition S →
+            (∀ p ∈ S, LeanLB.lineRefl n0 n1 c p ∈ S) → ¬ErdosSzekeres.HasConvexNGon k S → S.card ≤ v) ∧
+    ∃ S,
+      S.card = v ∧
+        ErdosSzekeres.GeneralPosition S ∧ (∀ p ∈ S, LeanLB.lineRefl 1 0 0 p ∈ S) ∧ ¬ErdosSzekeres.HasConvexNGon k S
+def LeanLB.lineRefl : ℝ → ℝ → ℝ → ErdosSzekeres.Point → ErdosSzekeres.Point :=
+fun n0 n1 c p => ![p 0 - 2 * (n0 * p 0 + n1 * p 1 - c) * n0, p 1 - 2 * (n0 * p 0 + n1 * p 1 - c) * n1]

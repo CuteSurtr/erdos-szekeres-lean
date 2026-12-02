@@ -1,5 +1,8 @@
 # SYM2: an explicit centrally symmetric set of 32 points with no convex 7-gon (and 2^(k-2) points for every odd k)
 
+> **Update 1 Dec 2026:** centrally symmetric sets of 2^(k−2) points without a convex k-gon are Lean-checked for every k ≥ 3 except 4, without hypotheses
+> ([CENTRALLEAN20261201](../CENTRALLEAN20261201/README.md)).
+
 ## Result
 
 `sym7_32points.txt` lists 32 points with integer coordinates (absolute values at most 1,250,000). The set

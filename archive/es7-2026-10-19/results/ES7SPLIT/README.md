@@ -1,5 +1,8 @@
 # ES7SPLIT: splits of heptagon-free sets and the Erdős–Tuza–Valtr case (7,5,7)
 
+> **Update 1 Dec 2026:** Theorems 5 and 6 are Lean-checked, without hypotheses ([SPLITLEAN20261201](../SPLITLEAN20261201/README.md)); the sentences below that
+> call them not Lean-checked describe 1 November.
+
 Written proofs, an independent review and local checks on an Apple M5 Pro, 1 November 2026 (UTC).
 
 **Statement.** Let S be a set of at least 33 points in general position with no 7 points in convex position. Every

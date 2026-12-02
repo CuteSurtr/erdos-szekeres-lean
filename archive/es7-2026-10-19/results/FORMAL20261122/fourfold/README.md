@@ -135,7 +135,8 @@ different formula.
 
 - E3 (cake_lpr's DIMACS reading) is tested on this text, not proved, as in ENCBLEAN. Row C5's verdict rests on one formula; the
   formula, proof and the two checkers' outputs are the only non-Lean inputs.
-- RESULTS rows C2, C3 (threefold, half-turn) and D11 (k = 9) still have no Lean encoder. Their SAT pieces' proofs were
+- (Update 1 Dec 2026: rows C2 and C3 have Lean encoders and re-checkable verdicts now, [THMA20261201](../../THMA20261201/README.md); the next sentences describe
+  30 Nov.) RESULTS rows C2, C3 (threefold, half-turn) and D11 (k = 9) still have no Lean encoder. Their SAT pieces' proofs were
   deleted or never kept (C2, D11) or kept only for samples (C3), so a Lean statement would have to be modulo verdicts
   that cannot be re-checked; that needs a re-solve campaign (owner decision).
 

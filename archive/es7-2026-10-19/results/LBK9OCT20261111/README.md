@@ -489,3 +489,18 @@ stays; the claims keep their content, and their label becomes **recorded verdict
 **Done 25 Nov 01:19:** 72 proofs deleted (set k9-proofs-20261125 with the other record's; manifest
 `~/research/data/verify-20261124/manifest_deletions.txt`); every base CNF and cube unit file checked present
 afterwards. This supersedes "The proofs are kept" / "All these proofs are kept" above and the 23 Nov retention line at the top ("the 16 cubes ... and the G3 family ... are kept").
+
+## Solved again, proofs kept (1 December 2026)
+
+The owner asked on 1 Dec to formalize and verify everything. All 68 cubes of Theorems 1–4 were solved again (`receipts/resolve-20261201/`): every formula has its recorded SHA-256, every new proof is
+**byte-identical** to the deleted one (68 of 68), cake_lpr accepted all 68 (exact line `s VERIFIED UNSAT`), and a second checker proved sound in Lean (`lrats`) accepted all 68 (restricted to the clauses each
+proof uses). The proofs are kept (zstd, 21.4 GB, work directory `~/research/data/formalize-20261201/d11/out`). The cube verdicts are therefore **CERTIFIED** again instead of recorded verdicts. Nothing else
+changes: the soundness arguments are written, not refereed, not reviewed by anyone else and not Lean-checked, and the question of 128 points stays open. The four G3 cubes were not solved again (no statement
+rests on them).
+
+## In Lean (2 December 2026)
+
+Theorems 3 and 4 (and with them Theorems 1 and 2) are **Lean-checked modulo 38 CERTIFIED verdicts** in [OCT9LEAN20261201](../OCT9LEAN20261201/README.md) (`Oct9.oct9`, `Oct9.oct9_order8`): with the same
+numbering of layers and phases, but with a **new formula** (encoder B's order, nesting and chain families and exact phase rules on closed cells; none of this record's generated families, no floating point)
+and new cubes (38 texts, solved on 1 Dec, re-checked from the stored proofs on 2 Dec). The formulas, proofs and soundness arguments of this record are not used there; they stay as earlier evidence, and the
+68 proofs of 1 Dec stay kept. The sentence "not Lean-checked" in the section above is superseded for the statements, not for this record's formulas.

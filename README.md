@@ -19,7 +19,8 @@ three on a line) contain n points in convex position; the convex polygon may con
 - **Suk's bound** ES(n) ≤ 2^(n + 6n^(2/3) log₂ n) and the **Holmsen–Nassajian Mojarrad–Pach–Tardos bound**
   ES(n) ≤ 2^(n + (8√2/3 + ε)√(n log₂ n)) for all large n, for ordinary real point sets (formalized, not improved).
 - **Symmetric sets.** Every set of at least 33 points with a nontrivial isometry or affine symmetry contains a convex
-  7-gon (computer-assisted; the reduction is Lean-checked). For octagons, the 6- and 7-fold cases of ES(8) = 65 hold
+  7-gon (Lean-checked modulo 2,732 SAT verdicts certified by cake_lpr, each proof also accepted by Lean core's LRAT checker;
+  [record](archive/es7-2026-10-19/results/THMA20261201/README.md); not reviewed by any person). For octagons, the 6- and 7-fold cases of ES(8) = 65 hold
   with attainment: the largest 6- and 7-fold octagon-free sets have 60 and 64 points (computer-assisted), and the
   largest mirror-symmetric one has 46 points (Lean-checked). Earlier and concurrent symmetric results are
   credited in [RESULTS.md](RESULTS.md).

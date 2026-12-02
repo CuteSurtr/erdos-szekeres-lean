@@ -1,0 +1,48 @@
+name = "thma"
+version = "0.1.0"
+defaultTargets = ["ht34", "tri33", "five35"]
+
+# Std-only (no [[require]]): the Lean compiler builds the printing and checking executables from these modules.
+
+[[lean_lib]]
+name = "EncB"
+
+[[lean_lib]]
+name = "HT"
+
+[[lean_lib]]
+name = "Ang"
+
+[[lean_lib]]
+name = "Tri"
+
+[[lean_lib]]
+name = "LratS"
+
+[[lean_exe]]
+name = "ht34"
+root = "Ang.PrintMain"
+
+[[lean_exe]]
+name = "tri33"
+root = "Tri.PrintMain"
+
+[[lean_exe]]
+name = "five35"
+root = "Tri.FiveMain"
+
+[[lean_exe]]
+name = "htctl"
+root = "Ang.CtlMain"
+
+[[lean_exe]]
+name = "trictl"
+root = "Tri.CtlMain"
+
+[[lean_exe]]
+name = "ht34check"
+root = "Ang.CheckMain"
+
+[[lean_exe]]
+name = "tri33check"
+root = "Tri.CheckMain"

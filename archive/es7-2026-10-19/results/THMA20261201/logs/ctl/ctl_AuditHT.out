@@ -1,0 +1,12 @@
+Ang.Geo.halfTurn34_of_verdicts : Ang.HalfVerdicts → Ang.Geo.HalfTurn34
+Ang.Geo.symHalfTurn34_of_verdicts : Ang.HalfVerdicts → ErdosSzekeres.SymReduction.HalfTurn34
+Ang.Geo.halfTurn_heptagon_of_verdicts : Ang.HalfVerdicts →
+  ∀ {S : Finset ErdosSzekeres.Point} {c : ErdosSzekeres.Point},
+    ErdosSzekeres.GeneralPosition S →
+      33 ≤ S.card →
+        ErdosSzekeres.SymReduction.Invariant (ErdosSzekeres.SymReduction.halfTurn c) S → ErdosSzekeres.HasConvexNGon 7 S
+'Ang.Geo.halfTurn34_of_verdicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ang.Geo.symHalfTurn34_of_verdicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ang.Geo.halfTurn_heptagon_of_verdicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ang.canon_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ang.canon_shift' depends on axioms: [propext, Quot.sound]

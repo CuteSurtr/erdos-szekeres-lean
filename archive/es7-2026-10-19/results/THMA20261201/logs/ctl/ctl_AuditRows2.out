@@ -1,0 +1,24 @@
+@rowC2 : ∀ {d : ℕ},
+  Tri.TextsOk d →
+    ∀ {S : Finset ErdosSzekeres.Point} {c w : ℂ},
+      ErdosSzekeres.GeneralPosition S →
+        32 ≤ S.card →
+          IsPrimitiveRoot w 3 →
+            ErdosSzekeres.SymReduction.Invariant (ErdosSzekeres.SymReduction.crot c w) S →
+              ErdosSzekeres.HasConvexNGon 7 S
+@rowC2_iso : ∀ {d : ℕ},
+  Tri.TextsOk d →
+    ∀ {S : Finset ErdosSzekeres.Point} {g : ErdosSzekeres.Point → ErdosSzekeres.Point},
+      ErdosSzekeres.GeneralPosition S →
+        32 ≤ S.card →
+          ErdosSzekeres.SymReduction.IsEucIsometry g →
+            g ≠ id → g^[3] = id → ErdosSzekeres.SymReduction.Invariant g S → ErdosSzekeres.HasConvexNGon 7 S
+rowC4 : HT.TextUnsat (Tri.textT Tri.fiveBound Tri.fiveAll) →
+  ∀ {S : Finset ErdosSzekeres.Point} {c w : ℂ},
+    ErdosSzekeres.GeneralPosition S →
+      32 ≤ S.card →
+        IsPrimitiveRoot w 5 →
+          ErdosSzekeres.SymReduction.Invariant (ErdosSzekeres.SymReduction.crot c w) S → ErdosSzekeres.HasConvexNGon 7 S
+Ang.Geo.symHalfTurn34_of_verdicts : Ang.HalfVerdicts → ErdosSzekeres.SymReduction.HalfTurn34
+@Tri.Geo.symThreefold33_of_texts : ∀ {d : ℕ}, Tri.TextsOk d → ErdosSzekeres.SymReduction.Threefold33
+Tri.Geo.fivefold35_of_text : HT.TextUnsat (Tri.textT Tri.fiveBound Tri.fiveAll) → Tri.Geo.Fivefold35

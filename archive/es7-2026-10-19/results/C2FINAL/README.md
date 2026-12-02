@@ -1,5 +1,8 @@
 # C2FINAL: composition check of the central 34-point search
 
+> **Update 1 Dec 2026:** the half-turn case is Lean-checked modulo 2,345 cake_lpr verdicts by another encoder
+> ([THMA20261201](../THMA20261201/README.md)). This record stays as separate evidence.
+
 Local checks on an Apple M5 Pro, 1 November 2026 (UTC), over the run records on `es7-cloud` at a15dd2ce3. README revised
 later the same day: the random sample is complete and the statement is claimed. Paths are relative to
 `cloud/es7-2026-10-19/results`.

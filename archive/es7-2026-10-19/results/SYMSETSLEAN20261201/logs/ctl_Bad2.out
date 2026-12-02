@@ -1,0 +1,7 @@
+Bad2.lean:4:93: error: Tactic `decide` proved that the proposition
+  (let __src := d0;
+        { rows := d0.rows.set 1 [0, 16383, 0, 0, 0], L := __src.L, s0 := __src.s0, s1 := __src.s1, sc := __src.sc,
+          Mx := __src.Mx }).ok
+      16 4 =
+    true
+is false

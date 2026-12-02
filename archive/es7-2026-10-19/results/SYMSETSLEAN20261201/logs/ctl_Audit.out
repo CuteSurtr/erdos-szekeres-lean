@@ -1,0 +1,29 @@
+SymSets.fortyNine : ∃ F,
+  (∀ (i : Fin 49),
+      (F i).card = 16 ∧
+        ErdosSzekeres.GeneralPosition (F i) ∧
+          LeanLB.Invariant (LeanLB.rotAbout 0 (2 * Real.pi / 5)) (F i) ∧ ¬ErdosSzekeres.HasConvexNGon 6 (F i)) ∧
+    ∀ (i j : Fin 49), i ≠ j → ¬SymSets.SameOrderType (F i) (F j)
+SymSets.primeFoldSets : ∀ k ∈ {3, 4, 5, 6, 8},
+  ∃ S,
+    S.card = 2 ^ (k - 2) ∧
+      ErdosSzekeres.GeneralPosition S ∧
+        LeanLB.Invariant (LeanLB.rotAbout 0 (2 * Real.pi / ↑(k - 1))) S ∧ ¬ErdosSzekeres.HasConvexNGon k S
+def SymSets.SameOrderType : Finset ErdosSzekeres.Point → Finset ErdosSzekeres.Point → Prop :=
+fun S T =>
+  ∃ f,
+    Set.BijOn f ↑S ↑T ∧
+      ((∀ a ∈ S,
+          ∀ b ∈ S,
+            ∀ c ∈ S,
+              SignType.sign (ErdosSzekeres.orient (f a) (f b) (f c)) = SignType.sign (ErdosSzekeres.orient a b c)) ∨
+        ∀ a ∈ S,
+          ∀ b ∈ S,
+            ∀ c ∈ S,
+              SignType.sign (ErdosSzekeres.orient (f a) (f b) (f c)) = -SignType.sign (ErdosSzekeres.orient a b c))
+def LeanLB.Invariant : (ErdosSzekeres.Point → ErdosSzekeres.Point) → Finset ErdosSzekeres.Point → Prop :=
+fun f S => ∀ p ∈ S, f p ∈ S
+def LeanLB.rotAbout : ErdosSzekeres.Point → ℝ → ErdosSzekeres.Point → ErdosSzekeres.Point :=
+fun c θ p =>
+  ![c 0 + Real.cos θ * (p 0 - c 0) - Real.sin θ * (p 1 - c 1),
+    c 1 + Real.sin θ * (p 0 - c 0) + Real.cos θ * (p 1 - c 1)]

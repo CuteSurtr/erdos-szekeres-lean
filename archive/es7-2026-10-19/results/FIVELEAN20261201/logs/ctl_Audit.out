@@ -1,0 +1,48 @@
+@Five.rowC4 : ∀ {S : Finset ErdosSzekeres.Point} {c w : ℂ},
+  ErdosSzekeres.GeneralPosition S →
+    32 ≤ S.card →
+      IsPrimitiveRoot w 5 →
+        ErdosSzekeres.SymReduction.Invariant (ErdosSzekeres.SymReduction.crot c w) S → ErdosSzekeres.HasConvexNGon 7 S
+Tri.Geo.fivefold35 : Tri.Geo.Fivefold35
+Tri.Geo.no_model : ∀ (τ : ℕ → Prop), τ 1 → (∀ cl ∈ Tri.fiveAll, ∃ x ∈ cl, EncB.CodeLitHolds τ x) → False
+@Five.theoremA : ∀ {d : ℕ},
+  Five.Verdicts d →
+    ∀ (S : Finset ErdosSzekeres.Point) (g : ErdosSzekeres.Point → ErdosSzekeres.Point),
+      ErdosSzekeres.GeneralPosition S →
+        33 ≤ S.card →
+          ErdosSzekeres.SymReduction.IsEucIsometry g →
+            g ≠ id → ErdosSzekeres.SymReduction.Invariant g S → ErdosSzekeres.HasConvexNGon 7 S
+@Five.theoremA_affine : ∀ {d : ℕ},
+  Five.Verdicts d →
+    ∀ (S : Finset ErdosSzekeres.Point) (g : ErdosSzekeres.Point ≃ᵃ[ℝ] ErdosSzekeres.Point),
+      ErdosSzekeres.GeneralPosition S →
+        33 ≤ S.card →
+          g ≠ AffineEquiv.refl ℝ ErdosSzekeres.Point →
+            ErdosSzekeres.SymReduction.Invariant (⇑g) S → ErdosSzekeres.HasConvexNGon 7 S
+@Five.rowC7 : ∀ {d : ℕ},
+  Five.Verdicts d →
+    (∀ (nv : ℕ) (G : List (List ℤ)), EncB.parseDimacs EncB.Cut4.cutText = some (nv, G) → ¬EncB.DimacsSatisfiable G) →
+      IsGreatest (RowC7.rotSizes (2 * Real.pi / 3)) 31 ∧
+        IsGreatest (RowC7.rotSizes (2 * Real.pi / 4)) 28 ∧
+          IsGreatest (RowC7.rotSizes (2 * Real.pi / 5)) 31 ∧
+            IsGreatest (RowC7.rotSizes (2 * Real.pi / 6)) 30 ∧
+              IsGreatest (RowC7.rotSizes (2 * Real.pi / 2)) 32 ∧
+                IsGreatest RowC7.mirSizes 32 ∧
+                  ∀ (n : ℕ),
+                    7 ≤ n →
+                      ∀ (c : ErdosSzekeres.Point) (S : Finset ErdosSzekeres.Point),
+                        LeanLB.Invariant (LeanLB.rotAbout c (2 * Real.pi / ↑n)) S →
+                          ¬ErdosSzekeres.HasConvexNGon 7 S → S ⊆ {c}
+def Tri.Geo.Fivefold35 : Prop :=
+∀ (S : Finset ErdosSzekeres.Point) (c : ErdosSzekeres.Point),
+  ErdosSzekeres.GeneralPosition S →
+    S.card = 35 → c ∉ S → HT.Geo.Invariant (Tri.Geo.rotAbout c (2 * Real.pi / 5)) S → ErdosSzekeres.HasConvexNGon 7 S
+structure Five.Verdicts (d : ℕ) : Prop
+number of parameters: 1
+fields:
+  Five.Verdicts.half : Ang.HalfVerdicts
+  Five.Verdicts.three : Tri.TextsOk d
+constructor:
+  Five.Verdicts.mk {d : ℕ} (half : Ang.HalfVerdicts) (three : Tri.TextsOk d) : Five.Verdicts d
+def ErdosSzekeres.SymReduction.crot : ℂ → ℂ → ErdosSzekeres.Point → ErdosSzekeres.Point :=
+fun c w p => ErdosSzekeres.SymReduction.ofC (c + w * (ErdosSzekeres.SymReduction.toC p - c))

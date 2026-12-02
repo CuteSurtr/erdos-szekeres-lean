@@ -1,0 +1,8 @@
+Bad1.lean:6:16: error: Application type mismatch: The argument
+  h2
+has type
+  IsGreatest (mirrorSizes (2 * j)) (2 * v + 2)
+but is expected to have type
+  IsGreatest (mirrorSizes (2 * j)) (2 * v)
+in the application
+  ⟨h1, h2⟩

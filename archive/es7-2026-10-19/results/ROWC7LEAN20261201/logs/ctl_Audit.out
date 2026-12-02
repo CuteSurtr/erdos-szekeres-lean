@@ -1,0 +1,66 @@
+@RowC7.rowC7 : ∀ {d : ℕ},
+  ThmA.Verdicts d →
+    (∀ (nv : ℕ) (G : List (List ℤ)), EncB.parseDimacs EncB.Cut4.cutText = some (nv, G) → ¬EncB.DimacsSatisfiable G) →
+      IsGreatest (RowC7.rotSizes (2 * Real.pi / 3)) 31 ∧
+        IsGreatest (RowC7.rotSizes (2 * Real.pi / 4)) 28 ∧
+          IsGreatest (RowC7.rotSizes (2 * Real.pi / 5)) 31 ∧
+            IsGreatest (RowC7.rotSizes (2 * Real.pi / 6)) 30 ∧
+              IsGreatest (RowC7.rotSizes (2 * Real.pi / 2)) 32 ∧
+                IsGreatest RowC7.mirSizes 32 ∧
+                  ∀ (n : ℕ),
+                    7 ≤ n →
+                      ∀ (c : ErdosSzekeres.Point) (S : Finset ErdosSzekeres.Point),
+                        LeanLB.Invariant (LeanLB.rotAbout c (2 * Real.pi / ↑n)) S →
+                          ¬ErdosSzekeres.HasConvexNGon 7 S → S ⊆ {c}
+def RowC7.rotSizes : ℝ → Set ℕ :=
+fun θ =>
+  {m |
+    ∃ c S,
+      ErdosSzekeres.GeneralPosition S ∧
+        LeanLB.Invariant (LeanLB.rotAbout c θ) S ∧ ¬ErdosSzekeres.HasConvexNGon 7 S ∧ S.card = m}
+def RowC7.mirSizes : Set ℕ :=
+{m |
+  ∃ n0 n1 c S,
+    n0 ^ 2 + n1 ^ 2 = 1 ∧
+      ErdosSzekeres.GeneralPosition S ∧
+        (∀ p ∈ S, LeanLB.lineRefl n0 n1 c p ∈ S) ∧ ¬ErdosSzekeres.HasConvexNGon 7 S ∧ S.card = m}
+def LeanLB.Invariant : (ErdosSzekeres.Point → ErdosSzekeres.Point) → Finset ErdosSzekeres.Point → Prop :=
+fun f S => ∀ p ∈ S, f p ∈ S
+def LeanLB.rotAbout : ErdosSzekeres.Point → ℝ → ErdosSzekeres.Point → ErdosSzekeres.Point :=
+fun c θ p =>
+  ![c 0 + Real.cos θ * (p 0 - c 0) - Real.sin θ * (p 1 - c 1),
+    c 1 + Real.sin θ * (p 0 - c 0) + Real.cos θ * (p 1 - c 1)]
+def LeanLB.lineRefl : ℝ → ℝ → ℝ → ErdosSzekeres.Point → ErdosSzekeres.Point :=
+fun n0 n1 c p => ![p 0 - 2 * (n0 * p 0 + n1 * p 1 - c) * n0, p 1 - 2 * (n0 * p 0 + n1 * p 1 - c) * n1]
+structure ThmA.Verdicts (d : ℕ) : Prop
+number of parameters: 1
+fields:
+  ThmA.Verdicts.half : Ang.HalfVerdicts
+  ThmA.Verdicts.three : Tri.TextsOk d
+  ThmA.Verdicts.five : HT.TextUnsat (Tri.textT Tri.fiveBound Tri.fiveAll)
+constructor:
+  ThmA.Verdicts.mk {d : ℕ} (half : Ang.HalfVerdicts) (three : Tri.TextsOk d)
+    (five : HT.TextUnsat (Tri.textT Tri.fiveBound Tri.fiveAll)) : ThmA.Verdicts d
+structure Ang.HalfVerdicts : Prop
+number of parameters: 0
+fields:
+  Ang.HalfVerdicts.top : HT.TextUnsat (HT.textOf Ang.halfBound Ang.topCover)
+  Ang.HalfVerdicts.cover : ∀ a ∈ EncB.rng 1 9, HT.TextUnsat (HT.textOf Ang.halfBound (Ang.secondCover a))
+  Ang.HalfVerdicts.piece : ∀ a ∈ EncB.rng 1 9,
+      ∀ L ∈ Ang.canonSecond a, HT.TextUnsat (HT.textOf Ang.halfBound (Ang.secondPiece a L))
+  Ang.HalfVerdicts.hex : ∀ L ∈ Ang.canonHex, HT.TextUnsat (HT.textOf Ang.halfBound (Ang.hexPiece L))
+constructor:
+  Ang.HalfVerdicts.mk (top : HT.TextUnsat (HT.textOf Ang.halfBound Ang.topCover))
+    (cover : ∀ a ∈ EncB.rng 1 9, HT.TextUnsat (HT.textOf Ang.halfBound (Ang.secondCover a)))
+    (piece : ∀ a ∈ EncB.rng 1 9, ∀ L ∈ Ang.canonSecond a, HT.TextUnsat (HT.textOf Ang.halfBound (Ang.secondPiece a L)))
+    (hex : ∀ L ∈ Ang.canonHex, HT.TextUnsat (HT.textOf Ang.halfBound (Ang.hexPiece L))) : Ang.HalfVerdicts
+structure Tri.TextsOk (d : ℕ) : Prop
+number of parameters: 1
+fields:
+  Tri.TextsOk.top : HT.TextUnsat (Tri.textT Tri.triBound Tri.topCover)
+  Tri.TextsOk.jobs : ∀ x ∈ Tri.triJobs d, HT.TextUnsat (Tri.textT Tri.triBound (Tri.jobCl x))
+constructor:
+  Tri.TextsOk.mk {d : ℕ} (top : HT.TextUnsat (Tri.textT Tri.triBound Tri.topCover))
+    (jobs : ∀ x ∈ Tri.triJobs d, HT.TextUnsat (Tri.textT Tri.triBound (Tri.jobCl x))) : Tri.TextsOk d
+def HT.TextUnsat : String → Prop :=
+fun s => ∀ (nv : ℕ) (G : List (List ℤ)), EncB.parseDimacs s = some (nv, G) → ¬EncB.DimacsSatisfiable G

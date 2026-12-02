@@ -1,0 +1,29 @@
+@ChordLean.chord : ∀ {ρ r α φ β : ℝ},
+  0 < ρ →
+    0 ≤ r →
+      0 < φ →
+        φ < Real.pi →
+          Real.cos (β - (α + φ / 2)) ≤ 0 →
+            0 < ErdosSzekeres.orient (ChordLean.pol ρ α) (ChordLean.pol ρ (α + φ)) (ChordLean.pol r β)
+ChordLean.diameter : ∀ (ρ α : ℝ) (p : ErdosSzekeres.Point),
+  ErdosSzekeres.orient (ChordLean.pol ρ α) (-ChordLean.pol ρ α) p =
+    2 * ρ * (p 0 * Real.cos (α - Real.pi / 2) + p 1 * Real.sin (α - Real.pi / 2))
+@ChordLean.chord_rule : ∀ {m : ℕ} {R θ : ℕ → ℝ},
+  (∀ (i : ℕ), 0 < R i) →
+    ∀ {i j : ℕ} {k l : ℤ} {d : ℕ},
+      0 < d →
+        2 * d < m →
+          Real.cos (θ i + 2 * Real.pi * ↑l / ↑m - (θ j + 2 * Real.pi * ↑k / ↑m + Real.pi * ↑d / ↑m)) ≤ 0 →
+            0 <
+              ErdosSzekeres.orient (ChordLean.vert m R θ j k) (ChordLean.vert m R θ j (k + ↑d))
+                (ChordLean.vert m R θ i l)
+@ChordLean.diameter_rule : ∀ {m h : ℕ},
+  m = 2 * h →
+    0 < h →
+      ∀ {R θ : ℕ → ℝ},
+        (∀ (i : ℕ), 0 < R i) →
+          ∀ {i j : ℕ} {k l : ℤ},
+            SignType.sign
+                (ErdosSzekeres.orient (ChordLean.vert m R θ j k) (ChordLean.vert m R θ j (k + ↑h))
+                  (ChordLean.vert m R θ i l)) =
+              SignType.sign (Real.cos (θ i + 2 * Real.pi * ↑l / ↑m - (θ j + 2 * Real.pi * ↑k / ↑m - Real.pi / 2)))

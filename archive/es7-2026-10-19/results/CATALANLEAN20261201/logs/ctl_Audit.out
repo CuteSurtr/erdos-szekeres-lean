@@ -1,0 +1,14 @@
+CatalanSets.catalan_rule : ∀ (h : ℕ),
+  1 ≤ h →
+    ∃ S,
+      S.card = (2 * h + 1) * (catalan (h + 1) - catalan h) + 1 ∧
+        ErdosSzekeres.GeneralPosition S ∧
+          LeanLB.Invariant (LeanLB.rotAbout 0 (2 * Real.pi / ↑(2 * h + 1))) S ∧
+            ¬ErdosSzekeres.HasConvexNGon (2 * h + 1 + 1) S
+CatalanSets.leaves_catalan : ∀ (h : ℕ), 1 ≤ h → CatalanSets.leaves h (h + 1) + catalan h = catalan (h + 1)
+def LeanLB.Invariant : (ErdosSzekeres.Point → ErdosSzekeres.Point) → Finset ErdosSzekeres.Point → Prop :=
+fun f S => ∀ p ∈ S, f p ∈ S
+def LeanLB.rotAbout : ErdosSzekeres.Point → ℝ → ErdosSzekeres.Point → ErdosSzekeres.Point :=
+fun c θ p =>
+  ![c 0 + Real.cos θ * (p 0 - c 0) - Real.sin θ * (p 1 - c 1),
+    c 1 + Real.sin θ * (p 0 - c 0) + Real.cos θ * (p 1 - c 1)]

@@ -1,5 +1,8 @@
 # C3FINAL: final double composition of the 3-fold class (m = 11, k = 7): covered
 
+> **Update 1 Dec 2026:** the threefold case is Lean-checked modulo 387 cake_lpr verdicts by another encoder
+> ([THMA20261201](../THMA20261201/README.md)). This record stays as separate evidence.
+
 One local machine, 2026-10-28, 17:57:55 to 17:58:26 UTC (`tools.txt`). Same method as `results/C3COMP1` part 1:
 `results/C3U2/tests/frontier_cmp.py` runs C3U2 `compose.py` (cad4e050) and C3AUDIT3 `mycompose.py` (the fixed version,
 5336f631) on the same records, without changing either, with sha checks on and `--mirror-h6` (`run_final.sh`).

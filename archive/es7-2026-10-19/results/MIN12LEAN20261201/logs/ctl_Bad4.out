@@ -1,0 +1,4 @@
+Bad4.lean:5:102: error: Tactic `decide` proved that the proposition
+  (List.flatMap (fun r => keys r.1 r.2.1 r.2.2.1 r.2.2.2.1 r.2.2.2.2.1 r.2.2.2.2.2.1) (List.drop 1 rows)).Perm
+    (List.flatMap (fun r => keys r.1 r.2.1 r.2.2.1 r.2.2.2.1 r.2.2.2.2.1 r.2.2.2.2.2.2) (List.drop 1 rows))
+is false

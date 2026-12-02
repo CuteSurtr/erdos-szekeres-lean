@@ -1,0 +1,78 @@
+Oct9.oct9 : Oct9.Verdicts →
+  ∀ {T : Finset ErdosSzekeres.Point} {c : ErdosSzekeres.Point},
+    ErdosSzekeres.GeneralPosition T →
+      T.card = 128 →
+        ErdosSzekeres.LayerLemma.Invariant (ErdosSzekeres.LayerLemma.rotAbout c (2 * Real.pi / ↑8)) T →
+          ¬ErdosSzekeres.HasConvexNGon 9 T →
+            Nonempty (EncB.Geo.PolarLabelling 8 16 T c) ∧
+              ∀ (L : EncB.Geo.PolarLabelling 8 16 T c),
+                Oct9.NotMonotone L 3 13 ∧ ∀ a ∈ [1, 2, 3, 4], Oct9.NotMonotone L a (a + 11)
+Oct9.oct9_order8 : Oct9.Verdicts →
+  ∀ {T : Finset ErdosSzekeres.Point} {c : ErdosSzekeres.Point},
+    ErdosSzekeres.GeneralPosition T →
+      T.card = 128 →
+        ∀ {j : ℕ},
+          j ∈ [1, 3, 5, 7] →
+            ErdosSzekeres.LayerLemma.Invariant (ErdosSzekeres.LayerLemma.rotAbout c (2 * Real.pi * ↑j / 8)) T →
+              ¬ErdosSzekeres.HasConvexNGon 9 T →
+                Nonempty (EncB.Geo.PolarLabelling 8 16 T c) ∧
+                  ∀ (L : EncB.Geo.PolarLabelling 8 16 T c),
+                    Oct9.NotMonotone L 3 13 ∧ ∀ a ∈ [1, 2, 3, 4], Oct9.NotMonotone L a (a + 11)
+def Oct9.Verdicts : Prop :=
+∀ q ∈ Oct9.cubes, Oct9.TextUnsat (Oct9.textOf 8 9 16 (Oct9.clausesOf q))
+def Oct9.TextUnsat : String → Prop :=
+fun s => ∀ (nv : ℕ) (G : List (List ℤ)), EncB.parseDimacs s = some (nv, G) → ¬EncB.DimacsSatisfiable G
+def Oct9.cubes : List Oct9.Cube :=
+List.flatMap Oct9.cubesOf Oct9.windows
+def Oct9.cubesOf : ℕ × ℕ → List Oct9.Cube :=
+fun w => List.map (fun r => { lo := w.1, hi := w.2, r := r }) (List.range (w.2 - w.1 + 2))
+def Oct9.windows : List (ℕ × ℕ) :=
+[(3, 13), (1, 12), (4, 15)]
+def Oct9.NotMonotone : {T : Finset ErdosSzekeres.Point} →
+  {c : ErdosSzekeres.Point} → EncB.Geo.PolarLabelling 8 16 T c → ℕ → ℕ → Prop :=
+fun {T} {c} L lo hi => ¬MonotoneOn L.ψ (Set.Icc lo hi) ∧ ¬AntitoneOn L.ψ (Set.Icc lo hi)
+structure EncB.Geo.PolarLabelling (m t : ℕ) (T : Finset ErdosSzekeres.Point) (c : ErdosSzekeres.Point) : Type
+number of parameters: 4
+fields:
+  EncB.Geo.PolarLabelling.r : ℕ → ℝ
+  EncB.Geo.PolarLabelling.ψ : ℕ → ℝ
+  EncB.Geo.PolarLabelling.φ : ℝ
+  EncB.Geo.PolarLabelling.r_pos : ∀ i < t, 0 < self.r i
+  EncB.Geo.PolarLabelling.r_anti : ∀ (i j : ℕ), i ≤ j → j < t → self.r j ≤ self.r i
+  EncB.Geo.PolarLabelling.ψ_zero : self.ψ 0 = 0
+  EncB.Geo.PolarLabelling.ψ_pos : ∀ (i : ℕ), 0 < i → i < t → 0 < self.ψ i
+  EncB.Geo.PolarLabelling.ψ_lt : ∀ i < t, self.ψ i < 2 * Real.pi / ↑m
+  EncB.Geo.PolarLabelling.ψ_inj : ∀ (i j : ℕ), i < t → j < t → self.ψ i = self.ψ j → i = j
+  EncB.Geo.PolarLabelling.mem_layer : ∀ (i k : ℕ),
+      i < t →
+        ErdosSzekeres.LayerLemma.polar c (self.r i) (self.φ + self.ψ i + ↑k * (2 * Real.pi / ↑m)) ∈
+          ErdosSzekeres.LayerLemma.hullVerts (ErdosSzekeres.LayerLemma.peel T i)
+constructor:
+  EncB.Geo.PolarLabelling.mk {m t : ℕ} {T : Finset ErdosSzekeres.Point} {c : ErdosSzekeres.Point} (r ψ : ℕ → ℝ) (φ : ℝ)
+    (r_pos : ∀ i < t, 0 < r i) (r_anti : ∀ (i j : ℕ), i ≤ j → j < t → r j ≤ r i) (ψ_zero : ψ 0 = 0)
+    (ψ_pos : ∀ (i : ℕ), 0 < i → i < t → 0 < ψ i) (ψ_lt : ∀ i < t, ψ i < 2 * Real.pi / ↑m)
+    (ψ_inj : ∀ (i j : ℕ), i < t → j < t → ψ i = ψ j → i = j)
+    (mem_layer :
+      ∀ (i k : ℕ),
+        i < t →
+          ErdosSzekeres.LayerLemma.polar c (r i) (φ + ψ i + ↑k * (2 * Real.pi / ↑m)) ∈
+            ErdosSzekeres.LayerLemma.hullVerts (ErdosSzekeres.LayerLemma.peel T i)) :
+    EncB.Geo.PolarLabelling m t T c
+@Oct9.clausesOf_sound : ∀ {T : Finset ErdosSzekeres.Point} {c : ErdosSzekeres.Point}
+  (L : EncB.Geo.PolarLabelling 8 16 T c) (hgp : ErdosSzekeres.GeneralPosition T) (hc : c ∉ T)
+  (hinv : ErdosSzekeres.LayerLemma.Invariant (ErdosSzekeres.LayerLemma.rotAbout c (2 * Real.pi / ↑8)) T)
+  (hno : ¬ErdosSzekeres.HasConvexNGon 9 T) {q : Oct9.Cube},
+  Oct9.CubeOk q L → ∀ cl ∈ Oct9.clausesOf q, ∃ x ∈ cl, EncB.CodeLitHolds (Oct9.mdl L hgp hc hinv hno).τc x
+@Oct9.cube_false : ∀ {T : Finset ErdosSzekeres.Point} {c : ErdosSzekeres.Point} (L : EncB.Geo.PolarLabelling 8 16 T c),
+  ErdosSzekeres.GeneralPosition T →
+    c ∉ T →
+      ErdosSzekeres.LayerLemma.Invariant (ErdosSzekeres.LayerLemma.rotAbout c (2 * Real.pi / ↑8)) T →
+        ¬ErdosSzekeres.HasConvexNGon 9 T →
+          ∀ {q : Oct9.Cube}, Oct9.TextUnsat (Oct9.textOf 8 9 16 (Oct9.clausesOf q)) → Oct9.CubeOk q L → False
+def Oct9.clausesOf : Oct9.Cube → List (List ℤ) :=
+fun q =>
+  have outs := List.map (Oct9.outsOf q) (EncB.orbList 8 16);
+  have nest := EncB.nestLits 8 16;
+  have isF := EncB.isFalseIn (EncB.forcedOf (EncB.fBase 8 16) (List.filterMap EncB.unitOf outs ++ nest));
+  EncB.transCl 16 ++ Oct9.yUnits q ++ List.flatMap EncB.angClOf outs ++ List.map (fun l => [l]) nest ++
+    List.flatMap (EncB.chainCl 8 9 16 isF) (EncB.rng 0 16)

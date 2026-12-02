@@ -35,7 +35,7 @@ with open(f'{REC}/data/folders.tsv', 'w') as o:
     for r in rows: o.write('\t'.join(map(str, r)) + '\n')
 for x in ('audit.jsonl', 'restore.jsonl', 'readback.jsonl', 'summary.jsonl'):
     if os.path.exists(f'{W}/{x}'): shutil.copyfile(f'{W}/{x}', f'{REC}/data/{x}')
-for x in ('archive_one.py', 'run_archive.sh', 'queue2.sh', 'queue3.sh', 'queue4.sh', 'queue5.sh', 'auto_readback.sh', 'audit.py', 'restore_test.sh', 'stream_check.py', 'guarded_delete.py', 'build_record.py', 'fill_readme.py', 'auto_audit.sh'):
+for x in ('archive_one.py', 'run_archive.sh', 'queue2.sh', 'queue3.sh', 'queue4.sh', 'queue5.sh', 'queue6.sh', 'queue7.sh', 'queue8.sh', 'queue9.sh', 'backup_sources.sh', 'restore_env.sh', 'restore_functional.sh', 'restore_d11.sh', 'auto_readback.sh', 'audit.py', 'restore_test.sh', 'stream_check.py', 'guarded_delete.py', 'build_record.py', 'fill_readme.py', 'auto_audit.sh'):
     if os.path.exists(f'{W}/tools/{x}'): shutil.copyfile(f'{W}/tools/{x}', f'{REC}/tools/{x}')
 print(len(rows), 'folders,', sum(r[2] for r in rows), 'bytes,', sum(1 for r in rows if r[6] == 'OK'), 'audited,', sum(1 for r in rows if r[7] == 'OK'), 'read back')
 for r in rows: print('\t'.join(map(str, r[:5] + r[6:])))

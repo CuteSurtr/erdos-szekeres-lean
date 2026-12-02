@@ -1,6 +1,6 @@
 # CLEANUP20261130: verified folders copied to the owner's Google Drive; list of folders to delete
 
-30 Nov 2026, KST (tables: state of 1 Dec, about 01:35). Work directory `~/research/data/drive-archive-20261130`. **Nothing has been deleted.** The folders marked
+30 Nov 2026, KST (tables: state of 2 Dec, about 12:30). Work directory `~/research/data/drive-archive-20261130`. **Nothing has been deleted.** The folders marked
 `proposed` below are deleted only after the owner names them; the log of that goes to §6.
 
 Owner, 30 Nov: "can you archive in my google drive whichever ones that has been verified on this pc?", "or important ones* and
@@ -11,7 +11,7 @@ reviewers read the checker, the half-turn and threefold encoders and the cleanup
 
 ## 1. What is on Drive
 
-81 folders (more are queued at the time of this commit), 475,456,117,049 bytes of archive, in the owner's private Drive (`gdrive:erdos-szekeres-archive`, scope
+143 folders, 560,032,402,019 bytes of archive, in the owner's private Drive (`gdrive:erdos-szekeres-archive`, scope
 `drive.file`). `data/folders.tsv` has one line per folder: parts, archive bytes, entries of the manifest, SHA-256 of the
 manifest, audit and read-back result, upload time, and `proposed` for the folders of §4. `parts/NAME.tsv` lists every part
 with SHA-256, MD5 and upload time. The manifests of the proposed folders are in `manifests/` (SHA-256 of every file); those of
@@ -33,8 +33,16 @@ old version and were then checked by the audit and the read-back of §2.
 2. **Restore** (`restore_test.sh`, `data/restore.jsonl`): folder `fastbb-20261113` (6 parts, 29,090 files) was downloaded from
    Drive with rclone, every part checked against the part list on Drive, unpacked with zstd and tar, every file checked against
    the manifest on Drive, names equal; `diff -rq` against the folder on disk found no difference.
-3. **Read-back** (`stream_check.py`, `data/readback.jsonl`): the proposed folders were downloaded part by part and decompressed,
-   and the SHA-256 of every member was compared with the manifest on Drive. The result lines are required by the delete guard.
+3. **Read-back** (`stream_check.py`, `data/readback.jsonl`): **every** folder was downloaded part by part and decompressed, and the SHA-256 of every member was compared with the manifest on Drive: no difference. For the
+   proposed folders the result lines are required by the delete guard.
+4. **Functional restore test** (1 Dec, `restore_env.sh`, `restore_functional.sh`, logs in `data/restore-test/`): the environment (`env-20261201` with the repository bundle and checkers, the Lean toolchain, cake_lpr, the
+   Mathlib packages) and the newest `_sources` copy were downloaded from Drive into a new folder, every hash equal; with the original repository, toolchain, checkers and work folders hidden (bubblewrap) the records
+   CATALANLEAN20261201 (24 modules) and ROWC7LEAN20261201 (192 modules) were rebuilt: all compiled modules have the recorded SHA-256, controls as expected; `formalize-20261122__fourfold` was restored and the restored
+   cake_lpr accepted the restored proof of row C5. `RESTORE.md` (version 2) describes the steps.
+5. **Restore test of row D11** (2 Dec, `restore_env.sh` and `restore_d11.sh` into a new folder, logs in `data/restore-test-20261202/`): the environment and the newest `_sources` copy (`20261202-1221`) again
+   with every hash equal; with the original folders hidden, OCT9LEAN20261201 rebuilt (43 modules, 0 differences, controls 6 of 6), the executable `oct9` built from the restored sources with the restored
+   toolchain has the recorded SHA-256 (`961ff1f2…`); `formalize-20261201__d11lean` restored (10 parts, 1,006 files equal); for the cube `w1_12_r12` the restored executable printed the text with the ledger's
+   SHA-256 and the restored cake_lpr accepted the restored proof (`s VERIFIED UNSAT`).
 
 ## 3. Second checks behind the proposed folders
 
@@ -87,6 +95,7 @@ added; that folder passes the audit (`BASE=` the repository).
   proofs must be re-solved (n66-resolve 36.5 h CaDiCaL + 4.9 h cake_lpr, resolve-queue 17.1 h + 1.2 h, from the recorded runs).
 - `drive.file` sees only files that this OAuth client created; the sign-in of a test-mode app ends after seven days
   (Google's documentation) and then needs `rclone config reconnect gdrive:`.
-- The read-back covers the folders with `OK` in the column `read_back` of `data/folders.tsv` (the three proposed ones are among
-  them); the other folders were only compared by Drive's MD5 and size of every part. The restore test covers one folder.
+- The restore tests ran on this computer; another computer, another operating system and the 302 chain (hundreds of CPU-hours) were not tested.
+- Added on 1 and 2 Dec after the list of §1 of the first version: the environment folders; all of `formalize-20261201` (on 1 Dec `d11`, the 68 proofs of row D11 solved again, and `d11second`; on 2 Dec the
+  other subfolders, among them `d11lean` with the 38 proofs of OCT9LEAN20261201, and `top` with the notes `PLAN.md` and `resume.sh`); `oldsecond-20261201`; `oldsecond2-20261201`.
 - No person has reviewed the tools or the checker.
