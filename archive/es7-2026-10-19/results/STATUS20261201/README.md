@@ -49,13 +49,18 @@ Only RESULTS row C11 changed its label. No ES bound changed. Nothing here is cla
 
 ## 3. Archives
 
-- Google Drive folder `erdos-szekeres-archive-mac` (the Linux archive `erdos-szekeres-archive` was not touched): 46 archives of the Mac
+- Google Drive folder `erdos-szekeres-archive-mac` (the Linux archive `erdos-szekeres-archive` was not touched): 49 archives of the Mac
   research folders and of the results of 1 December, each read back from Drive and compared file by file with its manifest. Most of them
   have a second copy in releases `mac-*-2026-12-01` of the private archive repository; the large result files (proofs, cores,
   certificates; 9.7 GB) are in its release `mac-finish-2026-12-01`.
-- The owner decided on 2 December to delete the local copies. Deletion works file by file: a file is removed only if the archive was
-  read back from Drive and the file on disk still has the SHA-256 of the manifest (tool `delete_by_manifest.py` in the session-tools
-  archive).
+- The owner decided on 2 December to delete the local copies. Two rounds went file by file: a file was removed only if its archive had
+  been read back from Drive and the file on disk still had the SHA-256 of the manifest (about 246,000 files, 119 GB; the lists are in
+  the archive `session-tools`). Then whole folders were removed without a per-file list: the rest of the repository clone (`.git`,
+  tracked files, about 5 GB of ignored downloads and builds, and about 130 git-ignored files of 1.6 MB under `experiments/` and
+  `research-bridge/jobs`), the half-turn worktree (with an unarchived raw solver trace of 4 GB that the solver can make again), a duplicate
+  clone, the working folder of 1 December (its results are in the archives `finish` and `finish-records`), eight old worktrees,
+  Python environments, and six staging files whose content is kept in `proof-archives`. The Git folder was archived after the last
+  commit (`lean4-git-final`).
 
 ## 4. Not done, or open
 
