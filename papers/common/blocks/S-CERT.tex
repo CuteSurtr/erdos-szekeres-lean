@@ -1,0 +1,358 @@
+% S-CERT.tex -- shared block: how certificates are described rather than reproduced (PLAN section 2.5).
+% Writer draft of 4 December 2026. Included with \blockinput{S-CERT} by every paper (PLAN 2.5: "all"); PLAN's unit
+% tables name units II-2 and III-2 (PLAN.md:551, 1082) and no unit of Paper I (I-7 or I-C would fit; the main session
+% decides). The block starts with \subsection and is paper-agnostic.
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md:22-58 (header bullets and status-label legend) and the Status cells of rows C1-C5, C7, D1, D2, D11;
+%   REVIEW.md:55-93; R/LRATCHECK20261105 (README.md, AUDIT.md, reproduce.sh, reproduce.log, sat_formula.cnf,
+%   bogus_proof.lrat, recheck/README.md); R/LEANLRAT20261125 (README.md, stream/README.md); R/RECERT20261125/README.md;
+%   R/C6UPPER/replay-2026-11-06/README.md; R/C6UPPER/receipts/resolve-20261126/README.md;
+%   R/N66N20261113/receipts/resolve-20261126/README.md; R/THMA20261201/README.md; R/OCT9LEAN20261201/README.md;
+%   R/FIVELEAN20261201/README.md; R/C2RECHECK/README.md; R/CLEANUP20261126/README.md; R/CLEANUP20261130/README.md;
+%   R/WRITEUP/CERTIFICATES.md; R/FORMAL20261122/combined/REMAINS.md; scripts/omission_tree.py;
+%   experiments/omission-coupled-core-2026-10-10/README.md; ErdosSzekeres/OmissionCertificates.lean.
+%   Added by the fixer (round 1, 4 December 2026): R/N66N20261113/receipts/resolve-20261126 (README.md, run.log,
+%   certify_all.jsonl: the sizes of the 105 kept cube proofs, field lrat_bytes); R/N66N20261113/receipts/
+%   n66_cube_proofs_20261124.tsv (the deleted proofs); R/LEANLRAT20261125/stream/src/LratS/Check.lean and Stream.lean;
+%   R/LEANLRAT20261125/older-20261201/README.md; R/THMA20261201/README.md section 3 and
+%   tools/campaign/halfturn/second.py; R/CLEANUP20261126/trees-upload/NOTES.md; R/LRATCHECK20261105/AUDIT.md;
+%   RESULTS.md rows C4, C5, D2; inv/CRITIC.md (R-C1, R-C2, N5).
+%   Added by the fixer (round 2, 4 December 2026): git history of RESULTS.md (09e430d09, c8e052d39 and 1c08912fc of
+%   25 Nov; f7a811781 of 30 Nov) and the current rows C4, C5, D2; R/FORMAL20261122/fivefold/README.md (:12, :54-59,
+%   cake_lpr c14ff498) and fourfold/README.md (:11, :58-71); R/FIVELEAN20261201/README.md sections 1-3;
+%   R/THMA20261201/README.md:33-34 (five35, 6ebec820); REVIEW.md sections 4-5 (regeneration tested on samples);
+%   S-VERDICT.tex prop:S-VERDICT.links (c), (d) and R/OCT9LEAN20261201/README.md:36-37 (what a cube is).
+% refs out: none. The block on verdict hypotheses (S-VERDICT) and each paper's certificate appendix (units I-C, II-A,
+%   III-A) are referred to in words only; PLAN names no labels for them.
+% Uses: ES(k) (macro \ES), defined in the definitions block S-DEF, which each paper inputs before this block.
+% Notation: clause lists, assignments and the DIMACS header use the letters of S-VERDICT (G = (G_1,...,G_M), alpha,
+%   nu); F, m and n are not used for them (PLAN 2.2: F = residual F-states in Paper I, m = order of the rotation).
+%   The EXACT TREE paragraph uses V, V_1, V_0, U, rows j (S_j, d_j, w_j), budget b, capacity gamma and loads lambda_i;
+%   it avoids L (layers), c and r (polar), O (centre), M (clause count), F and mu (reflection in S-MIRROR).
+% Labels defined here (frozen from this draft on):
+%   sec:S-CERT sec:S-CERT.top sec:S-CERT.unsat sec:S-CERT.lratcheck sec:S-CERT.second sec:S-CERT.storage
+%   sec:S-CERT.exact sec:S-CERT.tables
+% Lean names appear nowhere in the text, and the block has no theorem-like environment. Two passages have Lean
+%   counterparts (statement map of the writer's return):
+%   - sec:S-CERT.unsat, the RUP test and the soundness of RUP steps: LratS.rup_sound and LratS.St.unsat,
+%     R/LEANLRAT20261125/stream/src/LratS/Check.lean:281 and :234 (the streaming second checker, RUP steps only);
+%   - sec:S-CERT.exact, the leaf test of an EXACT TREE: ErdosSzekeres.OmissionCertificates.conditioned_excludes_budget,
+%     ErdosSzekeres/OmissionCertificates.lean:93. Its hypothesis hmargin (:96-98) is the second display of the
+%     paragraph, with b minus the number of fixed holes truncated at 0. It is the script's test "margin > 0"
+%     (scripts/omission_tree.py:35-40) when the fixed holes number at most b; otherwise the script's test is weaker,
+%     and the text excludes such a leaf by its number of holes alone.
+
+\subsection{Certificates and how they are described}\label{sec:S-CERT}\label{sec:S-CERT.top}
+
+Some steps of the proofs rest on finite certificates that programs computed and checked: proofs that a formula in
+conjunctive normal form (CNF) is unsatisfiable, exact computations on explicit objects, and branch-and-bound trees
+checked in exact integer arithmetic. They are too large to print, so the papers describe each certificate and identify
+its files by hashes instead of reproducing it. This subsection fixes what such a description contains, and what the
+status labels of the repository's index of results, \dirn{RESULTS.md}, that concern certificates (CERTIFIED, recorded
+verdicts, Lean-checked modulo X, EXACT and EXACT TREE) require of them. How a verdict enters a Lean theorem as a
+hypothesis, and the trust items of that step, are described together with the verdict hypotheses.
+
+The records are directories under \dirn{archive/es7-2026-10-19/results} of the repository~\cite{Supp}. Each record is
+given once with its full path and afterwards by its directory name; a section sign after a record's name refers to the
+sections of the record's \texttt{README.md}. A hash is a SHA-256 digest in hexadecimal. The text prints an initial
+segment of it, usually eight digits, followed by an ellipsis, as the records do; the full digest is in the record
+named. Commits of software repositories are named, as in the records, by an initial segment of their Git identifier,
+without an ellipsis. Some problems are split into cases called \emph{cubes}: each cube fixes the truth values of some
+variables and has a formula of its own, which the record of the split defines, and a \emph{cube proof} is the proof of
+unsatisfiability for one cube. Two examples of size: the $2{,}345$ proofs of one family of formulas take $122.0$\,GB
+uncompressed (\dirn{archive/es7-2026-10-19/results/THMA20261201}), and the largest of the $105$ cube proofs behind the
+bound $\ES(8)\le302$ has $14{,}902{,}415{,}501$ bytes, about $14.9$\,GB, uncompressed
+(\dirn{archive/es7-2026-10-19/results/N66N20261113/receipts/resolve-20261126}).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Unsatisfiability certificates}\label{sec:S-CERT.unsat}
+
+\paragraph{Formulas and proofs.} These are the notions, and the letters, that are used with the verdict hypotheses. A
+\emph{clause} is a finite list of integers, its \emph{literals}, and a \emph{clause list} $G=(G_1,\dots,G_M)$ is a
+finite list of clauses; a CNF formula is given by its clause list. An \emph{assignment} $\alpha$ gives a truth value to
+each positive integer, or \emph{variable}. Under $\alpha$ the literal $l$ is \emph{true} if $l>0$ and $\alpha(|l|)$ is
+true, or if $l<0$ and $\alpha(|l|)$ is false; the literal $0$ is never true (in DIMACS texts and LRAT proofs, $0$ only
+ends a list). The assignment $\alpha$ satisfies a clause if one of its literals is true, and satisfies $G$ if it
+satisfies every clause of $G$. The clause list $G$ is \emph{unsatisfiable} if no assignment satisfies it. In the DIMACS
+format a formula is a text: a header line \texttt{p cnf} $\nu$ $M$, where $\nu$ is the number of variables and $M$ the
+number of clauses, followed by the clauses, each written as its literals, which are nonzero and of absolute value at
+most $\nu$, and a final $0$. A DIMACS text may also contain \emph{comment lines}, which begin with \texttt{c} and hold no
+clause. The exact readings of such a text that the Lean statements use are fixed with the verdict hypotheses.
+
+An LRAT proof~\cite{LRAT17} for a clause list $G=(G_1,\dots,G_M)$ is a list of steps that act on a database of numbered
+clauses; the database starts as $G_1,\dots,G_M$, with the numbers $1,\dots,M$. A deletion step removes clauses from the
+database. An addition step gives a number, a clause $C$ and a list of hints, which are meant to be numbers of clauses in
+the database. The basic test of an addition step is the \emph{RUP test} (reverse unit propagation): the checker makes
+every nonzero literal of $C$ false and then goes through the hints in order. If it reaches a hint that is not the number of a
+clause in the database, the test fails. If all literals of the hinted clause are false, the test succeeds. If all but
+one are false, the remaining literal is made true and the checker goes on. Otherwise, or if the hints run out, the test
+fails. An addition step whose clause passes this test is a \emph{RUP step}; it adds $C$ to the database under the
+given number, and it is sound in the following sense. Let an assignment $\alpha$ satisfy every clause of the database,
+and suppose that $\alpha$ does not satisfy $C$. Making a literal false means making its negation true. At the start the
+checker makes the negations of the nonzero literals of $C$ true, and these are true under $\alpha$, because no literal
+of $C$ is true under $\alpha$. Suppose that every literal
+the checker has made true is true under $\alpha$ when it reaches a hinted clause $D$. Since $\alpha$ satisfies $D$,
+some literal $l$ of $D$ is true under $\alpha$; and $l$ is not false at this point, since otherwise its negation
+would have been made true and would be true under $\alpha$. So $D$ does not have all its literals false, and if all but
+one are, the remaining one is $l$, which the checker makes true and which is true under $\alpha$. By induction along
+the hints, no hinted clause has all its literals false, so the test does not succeed, a contradiction. Hence $\alpha$
+satisfies $C$. If every addition step of a proof is a RUP step, then by induction over the steps (deletions keep the
+property) every assignment that satisfies $G$ satisfies every clause in the database at every stage; so a proof in
+which a RUP step adds the empty clause, which no assignment satisfies, shows that $G$ is unsatisfiable. LRAT also has
+RAT steps (resolution asymmetric tautology): such a step is tested with respect to a literal of its clause, the pivot,
+and its hints may be negative. A RAT step adds a clause that need not follow from the database but keeps a satisfiable
+database satisfiable, so a proof with RAT steps that adds the empty clause also shows that $G$ is
+unsatisfiable~\cite{LRAT17}. The empty clause has no literal, hence no pivot, and can be added only by a RUP step.
+
+\paragraph{CERTIFIED verdicts.} RESULTS.md defines the label CERTIFIED as follows: ``a stated CNF formula is
+unsatisfiable. An LRAT proof was accepted by the verified checker cake\_lpr (output line \texttt{s VERIFIED UNSAT}), and
+the hashes of the formula and the proof are recorded.'' The checker \cakelpr{}~\cite{CakeLPR} checks proofs in the
+LRAT and LPR formats, and its correctness is verified in CakeML and HOL4. A verdict shows only that the stated
+formula is unsatisfiable. In the words of the legend, ``Unless the row says otherwise, the step from the geometric
+statement to the formula is a written soundness argument for the encoder''; where that step is in Lean, the row says
+so. The label ``Lean-checked modulo X'' means that ``the Lean theorem takes X as a hypothesis, and X is supported
+outside Lean as the row says''. A description of a CERTIFIED verdict gives the following items.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{The formula}: the program that writes it, with its arguments (a generator of the repository, or a compiled
+  Lean program, a \emph{printer}, that prints a formula defined in Lean), its header, its size in bytes and its
+  SHA-256. The certified statement is about these bytes, and any accepted proof of the same file certifies it; a proof
+  from another solver run serves equally (\dirn{archive/es7-2026-10-19/results/LRATCHECK20261105/recheck}). Some records
+  do not store the formula: its program prints it again, and the hash of the printed text is compared with the recorded
+  one (for example the $38$ texts of \dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201}).
+\item \emph{The solver}: CaDiCaL~\cite{CaDiCaL} with text LRAT output, in the version that the record gives: 2.1.3
+  for the proofs solved on the project's Linux workstation, and 3.0.1 (commit \texttt{c6073042}) for earlier proofs
+  solved elsewhere, among them on a macOS machine. The version belongs to the proof, not to the machine that gave the
+  verdict: some proofs of CaDiCaL 3.0.1 were accepted later by the \cakelpr{} of the Linux workstation (for example the
+  proof of case \texttt{P8\_1-9} in \dirn{archive/es7-2026-10-19/results/C2RECHECK}). The solver is not trusted; only
+  the checker's verdict counts. Some campaigns shorten the solver's proof with a further program, which is not trusted
+  either; the proof that is hashed and kept is the one that \cakelpr{} read.
+\item \emph{The proof}: its size in bytes and its SHA-256. Proofs are usually stored compressed (zstd). Where a record gives
+  two hashes, one is that of the proof as the checker read it, the other that of the compressed file.
+\item \emph{The checker build}: the SHA-256 of the \cakelpr{} binary, and the memory it was given. Two builds matter
+  here. The build \texttt{c14ff498\dots} of the Linux workstation is the one that the records of the current labels
+  name (for example THMA20261201 and OCT9LEAN20261201); it is reproduced byte for byte by compiling commit
+  \texttt{033aad53} of the public \cakelpr{} repository
+  (\dirn{archive/es7-2026-10-19/results/C6UPPER/replay-2026-11-06}). The macOS build \texttt{2fee767a\dots} was, in the
+  words of \dirn{archive/es7-2026-10-19/results/RECERT20261125}, ``never reproduced from source''. On 25 November 2026
+  the labels of RESULTS.md rows C4, C5 and D2, which rested on verdicts of that build, were lowered, and the same day
+  they were raised back by a re-certification of their formulas with \texttt{c14ff498\dots}, with the proofs kept
+  (RECERT20261125). Later the same day the label of row C4 became ``Lean-checked modulo one CERTIFIED verdict'', with
+  a verdict of \texttt{c14ff498\dots} on another formula
+  (\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fivefold}); since 1 December it is ``Lean-checked'', with ``no
+  hypotheses and no SAT verdict'' (\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201}). Since 30 November the
+  label of row C5 has been ``Lean-checked modulo one CERTIFIED verdict'', again with a verdict of
+  \texttt{c14ff498\dots} on another formula (\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold}). Only the label of row D2 still
+  rests on this re-certification; in rows C4 and C5 the re-certified formulas remain listed as ``Also CERTIFIED since
+  25 Nov''. Records of earlier evidence name further builds. Every mention in these papers of a verdict of a build
+  other than \texttt{c14ff498\dots} names the build.
+\item \emph{The verdict line}: the verdict is \cakelpr's output line \texttt{s VERIFIED UNSAT}, and only that exact
+  line counts. The exit status says nothing: in the reproduction of
+  \dirn{archive/es7-2026-10-19/results/LRATCHECK20261105}, \cakelpr{} rejects an invalid proof (``pivot must be
+  non-zero'') and still exits with status~$0$. A search for the word VERIFIED is not enough either: \lratcheck{}
+  reports a rejection by the line \texttt{c NOT VERIFIED}, and the same record found two scripts of the project that
+  would read such a line as an acceptance. The record's audit of 5 November 2026 found that every driver of \cakelpr{}
+  compares the exact output line. The later campaign scripts of THMA20261201 only searched for the line; afterwards
+  each of the $2{,}733$ stored outputs of that record was found to be exactly this line (THMA20261201, \S3).
+\item \emph{The binding}: a line of the record for each verdict, written after both files were hashed, that gives the
+  two hashes, the size of the proof, the times and the verdict line.
+\item \emph{The second check}, if any (Section~\ref{sec:S-CERT.second}), and \emph{where the proof is kept}
+  (Section~\ref{sec:S-CERT.storage}).
+\end{enumerate}
+That \cakelpr{} reads each file as the reference parser reads it, the parser defined in Lean through which the verdict
+hypotheses are linked to the texts, is a trust item, tested and not proved; it is discussed with the verdict
+hypotheses.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Why \lratcheck{} alone never counts}\label{sec:S-CERT.lratcheck}
+
+The legend of RESULTS.md says: ``\texttt{lrat-check} alone never counts; where a record says `accepted by both
+checkers', the certificate is the cake\_lpr verdict.'' The reason is a known defect of \lratcheck, the LRAT checker of
+drat-trim~\cite{DT}: at commit \texttt{2e3b2dc} of its master branch it accepts an invalid proof of a satisfiable
+formula. The defect was reported upstream in 2022 and fixed the same year; the fix was undone in 2024, and the
+regression was reported again in September 2026~\cite{DT}. Record LRATCHECK20261105 reproduces it. The formula has the
+header \texttt{p cnf 1 1} and the single clause \texttt{1 0}, which says that variable $1$ is true, so it is
+satisfiable. The proof is the single line \texttt{2 0 0}: it adds the empty clause, under the number $2$, with no
+hints. \lratcheck{} prints \texttt{c VERIFIED} and exits with status~$0$. By Section~\ref{sec:S-CERT.unsat} this step
+must be rejected: the empty clause can be added only by a RUP step, and with no hints the RUP test fails;
+\cakelpr{} rejects the same proof (``pivot must be non-zero''). From a reading of the source, without further tests,
+the record places the defect in the empty clause: an empty clause whose hints give no conflict is accepted.
+
+The same record found that the only \lratcheck{} on the project's Linux workstation, built on 4 November 2026, was the
+unpatched build, so every \lratcheck{} verdict of that machine before 13:01 (local time) on 5 November 2026 used it. A
+build with a local patch that closes the empty-clause path is pinned in
+\dirn{archive/es7-2026-10-19/results/WRITEUP/CERTIFICATES.md}; that no other unsound path remains was argued from the
+source and not tested, and no certified claim needs that build
+(\dirn{archive/es7-2026-10-19/results/LRATCHECK20261105/AUDIT.md}). The record draws
+these consequences. A statement whose LRAT proofs were accepted only by \lratcheck{} is not certified; it is not shown
+false either. Statements whose proofs \cakelpr{} also accepted are unaffected. Since 5 November 2026 the verdict is the
+line of \cakelpr. The record's audit found one result at headline level that rested on \lratcheck{} alone; the same day
+its seven formulas were generated again, with hashes equal to the recorded ones, and \cakelpr{} accepted all seven
+(LRATCHECK20261105/recheck).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Second checks, re-checks and re-solves}\label{sec:S-CERT.second}
+
+Many verdicts were also accepted by a second LRAT checker. A second check is supporting evidence. The certificate
+remains the \cakelpr{} verdict, and no label changes because of a second check
+(\dirn{archive/es7-2026-10-19/results/LEANLRAT20261125} and LEANLRAT20261125/stream). In the evidence of the current
+labels two second checkers occur; in earlier evidence \lratcheck{} also served as one
+(Section~\ref{sec:S-CERT.lratcheck}).
+\begin{itemize}
+\item The LRAT checker of Lean's core library (Lean~4.24.0), whose soundness is a theorem of that library. It was
+  compiled and run as native code, so its verdicts also rest on the Lean compiler and runtime. The record's driver reads
+  the DIMACS text with a parser that is not verified, and it accepts only if Lean's own printer, applied to the formula
+  read, gives back the text byte for byte (for one formula, the clause lines byte for byte and a header of the required
+  form). For $\ES(8)\le302$ this checker accepted $2{,}654$ of the $2{,}759$ proofs (LEANLRAT20261125). The other
+  $105$, the cube proofs, were not given to it: its driver loads a whole proof into memory, and these proofs take up to
+  $14.9$\,GB each and $608.6$\,GB in all, uncompressed (N66N20261113/receipts/resolve-20261126).\footnote{The records'
+  prose gives these sizes as ``about 10 GB each'' (LEANLRAT20261125, \S1), ``raw files of up to 10 GB''
+  (LEANLRAT20261125/stream, \S2) and ``up to about 10 GB raw'' (N66N20261113/receipts/resolve-20261126). This figure
+  matches the size of the largest of the cube proofs deleted on 24 November 2026, $9{,}792{,}985{,}754$ bytes
+  (\dirn{archive/es7-2026-10-19/results/N66N20261113/receipts/n66_cube_proofs_20261124.tsv}), but not the sizes of the
+  kept proofs, which were solved again on 25 and 26 November and accepted by \texttt{lrats}: they have from $68$ to
+  $14{,}902{,}415{,}501$ bytes, with median $5{,}290{,}298{,}742$ (file \texttt{certify\_all.jsonl} of
+  N66N20261113/receipts/resolve-20261126).}
+\item A streaming LRAT checker written in Lean, \texttt{lrats} (binary \texttt{79f0aa02\dots}), whose soundness is
+  proved in Lean. It too runs as native code, so its verdicts also rest on the Lean compiler and runtime. It reads a
+  proof in pieces, so that large proofs fit in memory, and it checks every addition step by the RUP test; it never adds
+  a clause by a RAT step. It reads the formula with the reference parser, the parser defined in Lean through which the
+  text-form verdict hypotheses read a text, and the function that prints its verdict line takes as an argument a Lean
+  proof that every formula this parser reads from the text is unsatisfiable. On 30 November 2026 it accepted the
+  remaining $105$ proofs of $\ES(8)\le302$ (LEANLRAT20261125/stream). A defect of its earlier binary was found and fixed
+  the same day: the memory allocation for a header declaring $2^{60}$ variables overflowed, and a satisfiable formula
+  with such a header was accepted in some runs. The defect lay in the execution of the compiled program, the layer of
+  the compiler and runtime, outside what the soundness proof covers. The fixed binary refuses headers that declare more
+  than $10^8$ variables, and all its checks were run again with it. The record states that the fixed source and binary
+  were not reviewed or fuzzed again after the fix.
+\end{itemize}
+A second checker may read a proof renumbered, or a formula without its comment lines, prepared by a program that is
+not trusted (THMA20261201, \S3; LEANLRAT20261125/stream, \S2); the records give the hashes of what it read. This does
+not change what is refuted: a renumbered proof is another proof of the same formula, and comment lines hold no clause.
+In this project no person has reviewed either checker or the drivers that ran them (\dirn{REVIEW.md}, \S5;
+LEANLRAT20261125). Two further kinds of check are kept apart from a second check. A \emph{re-check} runs the same
+checker again on the stored proofs, with the formulas taken from storage or printed again and compared by hash: on
+2 December 2026 \cakelpr{} accepted again the $38$ stored proofs of the cube texts of row D11, whose texts were printed
+again with the recorded hashes, and RESULTS.md calls this ``a re-check, not an independent check''. A \emph{re-solve}
+solves the formula again and checks the fresh proof, and so certifies the same formula again; the fresh proof need not
+equal the earlier one. The $96$ cube proofs of row D1 came out byte for byte equal to the deleted ones, while $97$ of
+the $105$ cube proofs behind $\ES(8)\le302$ differ from theirs
+(\dirn{archive/es7-2026-10-19/results/C6UPPER/receipts/resolve-20261126}, N66N20261113/receipts/resolve-20261126). A
+second check can also be run on part of a formula. For the $38$ texts of row D11 a program that is not trusted cut each
+formula and its proof down to what the derivation of the empty clause needs; the driver of the run, which is not
+verified either, compared every clause of the cut formula byte for byte with the clause of the same number in the text,
+and \texttt{lrats} accepted the cut pair (OCT9LEAN20261201, \S5). If that comparison is right, this suffices, because a
+formula that has an unsatisfiable subset of its clauses is unsatisfiable. In the records of the unmerged branch
+\texttt{mac-finish-2026-12-01}, ``second checker'' can also mean a second checker of exported Lean proofs; in these
+papers it always means an LRAT checker.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Where the proofs are kept}\label{sec:S-CERT.storage}
+
+The records in the repository hold the hashes and the verdict lines, and in general the logs and the programs that
+write the formulas; the large proofs are not in the repository. A description says where the proof is, in one of four
+ways.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{In Git.} No LRAT proof file behind a CERTIFIED verdict used in these papers is in Git. Some small
+  refutations are, as parts of Lean proofs: Lean's kernel replays them, and their label is Lean-checked. Examples are
+  the small LRAT proofs of some omission rows of the library, which are translated into Lean proof terms
+  (\dirn{experiments/omission-coupled-core-2026-10-10}), and the refutation of the fivefold formula of THMA20261201
+  (its text \texttt{five35}, \texttt{6ebec820\dots}), which since 1 December gives row C4 its Lean check, stored as
+  Lean data and checked by a unit-propagation checker that the kernel evaluates (FIVELEAN20261201). These Lean data
+  are the kept proof of the fivefold verdict of THMA20261201, renumbered by a program that is not trusted. That CERTIFIED verdict is still a hypothesis of the
+  forms of row C1 that take $2{,}733$ verdicts and of the form of row C7 that takes $2{,}734$, so its proof is in Git,
+  in this renumbered form.
+\item \emph{In a release} of the owner's private archive repository on GitHub, with the SHA-256 of every part. An
+  example is the proof of the case \texttt{P8\_1-9} of the earlier evidence for row C3 (release
+  \texttt{c2-p8-1-9-2026-11-25}, C2RECHECK). The release \texttt{trees-302-20261126} of the same repository holds the
+  branch-and-bound trees and the other inputs for regenerating the generated Lean sources of $\ES(8)\le302$, not LRAT
+  proofs (\dirn{archive/es7-2026-10-19/results/CLEANUP20261126}); the generators are in Git, and the regeneration was
+  tested on samples, not in full (\dirn{REVIEW.md}, \S\S4--5).
+\item \emph{On the owner's storage}: on the workstation that made the proof, in the owner's private Google Drive
+  archive, or in both. Between 30 November and 2 December 2026, 144 folders were copied into that archive and read back
+  in full (\dirn{archive/es7-2026-10-19/results/CLEANUP20261130}). On 2 December 2026 the local copies of three of them
+  were deleted. Since then the $105$ cube proofs behind $\ES(8)\le302$, the $96$ cube proofs of row D1 and the three
+  proofs of RECERT20261125 exist only in that archive, as one copy at one provider; where RESULTS.md calls one of these
+  proofs kept, it is kept there. If the archive were lost, these proofs would have to be solved again from their
+  formulas, which are kept on the workstation or can be generated again (CLEANUP20261130).
+\item \emph{Deleted.} RESULTS.md defines \emph{recorded verdicts} as ``pieces that were certified in this way when they
+  were solved and whose proofs were deleted afterwards. The records keep the verdicts and hashes; such a piece can be
+  checked again only by solving it again.'' The status of a verdict can change: the $96$ proofs of row D1 were deleted
+  on 24 November 2026, were recorded verdicts until 26 November, and were then solved again and kept. Some older records
+  keep less. For most of the $116{,}883$ pieces of the earlier evidence for row C2 only the verdict strings and the hash
+  of the formula are kept, without the hash of the proof, which RESULTS.md calls ``weaker than recorded verdicts''.
+\end{enumerate}
+None of the proofs kept in the ways (ii) and (iii) is public; a public deposit with an identifier is an open item for
+the author. The labels of the
+results that rest on SAT verdicts (RESULTS.md rows C1--C3, C5, C7, D1, D2 and D11, and the bound $\ES(8)\le302$) rest on
+proofs kept in the sense of~(iii). No such label rests on recorded verdicts; they occur only as earlier evidence.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Exact computations and exact trees}\label{sec:S-CERT.exact}
+
+RESULTS.md defines the label EXACT as ``an exact computation (integer or exact algebraic arithmetic) on explicit
+objects, such as point sets.'' Typical objects are point sets with integer or rational coordinates, whose orientation
+signs are computed exactly, and rational or polynomial certificates, such as the rational certificates of the six
+realizability cuts in a different formula of row C5 and the final polynomials of row D10. A description names the object, the file that holds
+it with its SHA-256 where the record gives one, the property checked, and the program and the arithmetic used. Where a
+record has two separately written exact checks, or a check of the same object by evaluation in Lean's kernel, the paper
+says so; where the object is Lean-checked, the Lean check is the evidence.
+
+RESULTS.md defines the label EXACT TREE as ``a branch-and-bound certificate whose every leaf margin was recomputed in
+exact integers by \texttt{scripts/omission\_tree.check\_tree}''. In these papers it occurs only for the omission trees
+of the $\ES(8)$ bounds. Such a tree concerns 0/1 vectors $x=(x_i)_{i\in V}$ indexed by a finite set $V$ of states,
+where a state $i$ with $x_i=1$ is a hole, together with a list of rows. Row $j$ consists of a set $S_j\subseteq V$ and
+a demand $d_j\ge0$, and the vector $x$ satisfies it if $\sum_{i\in S_j}x_i\ge d_j$, that is, if at least $d_j$ of the
+states in $S_j$ are holes. The tree asserts that no vector with at most a given number $b$ of holes satisfies all the
+rows. Every inner node fixes the value of one further state, $1$ in one child and $0$ in the other. So each leaf has
+fixed the states of a set $V_1$ as holes and those of a disjoint set $V_0$ as non-holes, the states of
+$U=V\setminus(V_1\cup V_0)$ are free, and each vector agrees with the fixed values of exactly one leaf. A leaf is
+either an \emph{over-budget leaf}, which the program accepts if $|V_1|>b$, or a \emph{weighted leaf}, which carries
+nonnegative integer weights $w_j$ for the rows and a nonnegative integer capacity $\gamma$. For a weighted leaf let
+$\lambda_i=\sum_{j:\,i\in S_j}w_j$ be the load of the state $i$. The program computes, in exact integers, the
+\emph{margin}
+\[
+\sum_j w_j\max\bigl(0,\,d_j-|S_j\cap V_1|\bigr)\;-\;\gamma\,\bigl(b-|V_1|\bigr)\;-\;\sum_{i\in U}\max\bigl(0,\,
+\lambda_i-\gamma\bigr),
+\]
+and it accepts the leaf if the margin is positive.
+
+A positive margin excludes every vector that agrees with the leaf, has at most $b$ holes and satisfies all the rows. If
+$|V_1|>b$, this holds because such a vector has at least $|V_1|$ holes. Otherwise let $x$ be such a vector. For each row
+$j$ we have $d_j\le\sum_{i\in S_j}x_i=|S_j\cap V_1|+\sum_{i\in S_j\cap U}x_i$, so $\max(0,d_j-|S_j\cap V_1|)\le
+\sum_{i\in S_j\cap U}x_i$. Multiplying by $w_j$ and summing over the rows gives $\sum_jw_j\max(0,d_j-|S_j\cap V_1|)\le
+\sum_{i\in U}\lambda_ix_i$. Since $x_i\in\{0,1\}$, we have $\lambda_ix_i\le\gamma x_i+\max(0,\lambda_i-\gamma)$; and
+$\sum_{i\in U}x_i=\sum_{i\in V}x_i-|V_1|\le b-|V_1|$. Hence $\sum_jw_j\max(0,d_j-|S_j\cap V_1|)\le\gamma\,(b-|V_1|)+
+\sum_{i\in U}\max(0,\lambda_i-\gamma)$, that is, the margin is not positive, a contradiction. The repository proves this
+exclusion in Lean (\dirn{ErdosSzekeres/OmissionCertificates.lean}) under the hypothesis
+\[
+\gamma\max\bigl(0,\,b-|V_1|\bigr)+\sum_{i\in U}\max\bigl(0,\,\lambda_i-\gamma\bigr)\;<\;\sum_jw_j\max\bigl(0,\,
+d_j-|S_j\cap V_1|\bigr).
+\]
+(Lean computes the loads of the rows restricted to the free states, which are $\lambda_i$ for $i\in U$ and $0$ for the
+fixed states, so its sum of excesses is the one displayed.) If $|V_1|\le b$, this hypothesis says exactly that the
+margin is positive. If $|V_1|>b$, it is stronger than the program's test, and the text above excludes such a leaf by its
+number of holes alone.
+
+The program \dirn{scripts/omission_tree.py} checks that the tree is a binary tree of this form in which every node is
+reached once, recomputes the test of every leaf in exact integers, and accepts only if every leaf passes its test. Its
+own header says that its parser, its traversal of the tree and its data are not certified in Lean. Some records add a
+second, separately written check of the same tree. The trees behind the current $\ES(8)$ bounds were also checked
+inside Lean, and there the Lean check is the evidence. EXACT TREE remains the label of earlier checks and of trees that
+never entered Lean. An example is the budget-68 tree of $\ES(8)\le303$: it was deleted on 24 November 2026 and can be
+neither checked again nor put into Lean (\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined}).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{How the certificate appendix lists certificates}\label{sec:S-CERT.tables}
+
+Each paper lists its certificates in an appendix. The formulas whose verdicts enter one hypothesis, or one step of a
+proof, form a family, and the appendix gives one entry per family:
+\begin{itemize}
+\item what the formulas say, the program that writes them, and their number;
+\item the solver and its version, the \cakelpr{} build, and the number of exact verdict lines;
+\item the second checks (the checker and the number of proofs it accepted), and any re-check or re-solve, with its date;
+\item where the proofs are kept, in the four ways of Section~\ref{sec:S-CERT.storage};
+\item the record files that list, formula by formula, the hashes of formula and proof and the verdict.
+\end{itemize}
+A family of one formula is listed with its own hashes. Exact computations and trees are listed with the object, its hash
+where the record gives one, the checking program and the result. Times and memory are given where the records give
+them; they show what a check costs and are not part of any certificate.

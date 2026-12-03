@@ -1,0 +1,799 @@
+% S-VERDICT.tex -- shared block: how a SAT verdict enters a Lean theorem. A Lean function (the printer) computes a
+% DIMACS text; the Lean theorem takes as a hypothesis that the formula is unsatisfiable, stated on the text through the
+% reference parser, on the bytes of the text, or on the Lean clause list with a Lean link to the text. The block
+% defines the status label "Lean-checked modulo N CERTIFIED verdicts", lists the trust items (E1)-(E6) in the records'
+% wording and describes the second checkers.
+% Used by Paper I (unit I-7: ES(8) <= 302), Paper II (unit II-2; rows C1, C2, C3, C5, C7) and Paper III (unit III-2;
+% rows D1, D2, D11). Include with \blockinput{S-VERDICT} inside a section; the block starts with \subsection.
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results): RESULTS.md (header, lines 22-27; legend,
+% lines 33-58; rows C1-C5, C7, D1, D2, D11); REVIEW.md sections 2, 3 and 5; R/ENCBLEAN (EncB/Dimacs.lean, Render.lean,
+% Compose.lean, Cover.lean, Coded.lean; geo/ES8Geo/Main.lean, Audit.lean; README section "Trust"; DESIGN.md section
+% 1.4); R/FORMAL20261122/combined (src/Combined/ES302Final.lean, Switch3519L15.lean, Residual.lean; REMAINS.md);
+% R/FORMAL20261122/n66-l15-rows (lean/N66R15Enc/Bridge.lean, Print.lean, Gen.lean, Main.lean; lean/N66R15Geo/End.lean,
+% Assembly.lean, Basic.lean, Final.lean; lean/N66R15Chk/CertsOk.lean; logs/audit_check.log; README);
+% R/FORMAL20261122/n66-level15 (lean/N66E15/Bridge.lean, Full.lean, Alloc.lean); R/FORMAL20261122/res118-rowblocks
+% (lean/RowGeo/Blocks.lean, Text.lean; lean/RowEnc/Enc.lean); R/THMA20261201 (src/HT/Text.lean, src/ThmA/Main.lean,
+% RowC1.lean, RowC2.lean, src/Ang/Compose.lean, src/Tri/Texts.lean, Enc.lean, src/GeoAng/HalfSym.lean; README sections
+% 1-5 and 9); R/FIVELEAN20261201 (src/Five/ThmA.lean, RowC7.lean); R/ROWC7LEAN20261201 (src/RowC7/Main.lean);
+% R/FORMAL20261122/fourfold (README section 3; src/EncB4/CutCompose.lean; src/Geo4/Main4.lean); R/FORMAL20261122/sevenfold
+% (README; src/EncBO/Compose7.lean; src/Geo7/Main7.lean); R/OCT9LEAN20261201 (README sections 1, 5, 7 and 9;
+% src/Oct9/Encode.lean, Main.lean); R/LEANLRAT20261125 (README sections 1-2; stream/README.md;
+% stream/src/LratS/Check.lean, Stream.lean, Main.lean); the core library of Lean 4.24.0,
+% Std/Tactic/BVDecide/LRAT/Checker.lean (lines 31 and 56); R/CLEANUP20261130/data/RESTORE.md (line 36);
+% R/FORMAL20261122/README.md (lines 49-52); R/WRITEUP/P1/p1.tex (lines 322-329).
+% CRITIC.md items handled here: N5 (both kinds of hypothesis and the Lean links: Definition forms, Lemma bridge,
+% Proposition links, Table rows); N6 (the caveat on the fixed streaming checker is quoted in Remark secondcaveats; a
+% second check is never the certificate); N7 (one attributed sentence in Remark limits); N8 (statements are read from
+% the Lean types, not from docstrings; Remark limits); N9 (docs/OMISSION*.md are not cited in this block).
+% Paths: records are named in plain text by their directory names, as RESULTS.md names them; file paths are given from
+% the repository root with \dirn.
+% Notation shared with S-ENCB (Papers II and III): text(nu,G) and parse as in S-ENCB's paragraph "Printed texts and the
+% parser"; this block states them again because Paper I has no S-ENCB.
+% refs out: none (the sections on definitions and status labels, on certificates and on encoder B are referred to in
+% words only; PLAN names no labels for them).
+% Labels defined here: sec:S-VERDICT, sec:S-VERDICT.<name>, def:S-VERDICT.<name>, lem:S-VERDICT.<name>,
+% prop:S-VERDICT.<name>, rem:S-VERDICT.<name>, tab:S-VERDICT.<name>.
+
+\subsection{SAT verdicts as hypotheses of Lean theorems}\label{sec:S-VERDICT}
+
+Some results are proved in Lean only up to facts that say that an explicit CNF formula is unsatisfiable. Each
+such fact is supported outside Lean: a SAT solver wrote a proof of unsatisfiability, and the verified proof checker
+\cakelpr{}~\cite{CakeLPR} accepted it. We call such a fact a \emph{verdict}. This subsection says how a verdict enters
+a Lean theorem. The formula is defined in Lean as a clause list. A Lean function, the \emph{printer}, computes from it
+a text in the DIMACS format, and a program compiled from the printer writes the text out. A file with exactly these
+bytes is certified: either the printed file itself was solved and certified, or a file certified earlier, written by
+another program, has the same SHA-256 hash as the printed text (trust item (E1)). The Lean theorem takes as a hypothesis that the formula is unsatisfiable, in one of three forms: on the
+text, as read by a parser defined in Lean (the \emph{reference parser}); on the bytes of the text, read by the same
+parser; or on the Lean clause list itself, which a Lean theorem links to the text
+(Section~\ref{sec:S-VERDICT.forms}). Section~\ref{sec:S-VERDICT.label} quotes the legend of the status label
+``Lean-checked modulo $N$ CERTIFIED verdicts'' and states how we read it. Section~\ref{sec:S-VERDICT.trust} lists the
+facts between a certified file and a Lean hypothesis that are trusted and not proved, the \emph{trust items}
+(E1)--(E6), and Section~\ref{sec:S-VERDICT.second} describes the second checkers that also accepted the proofs.
+Table~\ref{tab:S-VERDICT.rows} lists the results of the project's index \dirn{RESULTS.md} whose Lean theorems take
+verdict hypotheses, with the form of these hypotheses. How a single certificate is recorded (hashes, solver, checker
+build, where the proof is kept) is described in the section on certificates. The combination of Lean with a verified
+proof checker has a precedent: Subercaseaux et al.\ verified the encoding of the empty hexagon theorem in Lean~4 and
+checked its proof with \cakelpr{}~\cite{SNGCCH24}.
+
+A \emph{record} is a directory under \dirn{archive/es7-2026-10-19/results} of the project repository~\cite{Repo}; the
+records that RESULTS.md links are listed in~\cite{Supp}. As
+in RESULTS.md, records are named by their directory names (for example THMA20261201 or FORMAL20261122\slash fourfold),
+and a section sign after a record's name refers to the sections of its \texttt{README.md}. The statements below are
+expositions of the Lean definitions and theorems named in their status lines and in Table~\ref{tab:S-VERDICT.map};
+the prose proofs are written, not refereed.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Clause lists, printed texts and the reference parser}\label{sec:S-VERDICT.texts}
+
+\begin{definition}[clause lists]\label{def:S-VERDICT.clauses}
+A \emph{clause} is a finite list of integers, its \emph{literals}, and a \emph{clause list} is a finite list of
+clauses. An \emph{assignment} gives a truth value to each positive integer. Under an assignment $\alpha$ the literal
+$l$ is \emph{true} if $l>0$ and $\alpha(|l|)$ is true, or if $l<0$ and $\alpha(|l|)$ is false; the literal $0$ is
+never true. The assignment $\alpha$ \emph{satisfies} the clause list $G$ if every clause of $G$ contains a true
+literal. The clause list $G$ is \emph{satisfiable} if some assignment satisfies it, and \emph{unsatisfiable}
+otherwise; we write $\operatorname{UNSAT}(G)$ for ``$G$ is unsatisfiable''. A clause list $L$ is \emph{contained in} a
+clause list $G$ if every clause of $L$ is a clause of $G$.
+\end{definition}
+
+The empty clause has no true literal, so a clause list that contains it is unsatisfiable. Whether a clause list is
+satisfiable does not depend on the order of its clauses or on repeated clauses.
+
+\begin{definition}[printed text]\label{def:S-VERDICT.text}
+The \emph{numeral} of an integer is its decimal representation without leading zeros (the numeral of $0$ is
+\texttt{0}), preceded by a minus sign if the integer is negative. For a natural number $\nu$ and a clause list
+$G=(G_1,\dots,G_M)$, the \emph{printed text} $\mathrm{text}(\nu,G)$ is the string of the following $M+1$ lines, each
+ended by a line feed. The first line, the \emph{header}, consists of the characters \texttt{p cnf}, a space, the
+numeral of $\nu$, a space and the numeral of $M$. Then, for $j=1,\dots,M$ in this order, comes the line of the clause
+$G_j$: the numerals of the literals of $G_j$ in their order, each followed by one space, and then the character
+\texttt{0}; the line of the empty clause is a space followed by \texttt{0}.
+\end{definition}
+
+The printers of the records compute texts of this form: each computes in Lean a natural number $\nu$, a clause list
+$G$ and a string that equals $\mathrm{text}(\nu,G)$, by definition or by a Lean lemma (Table~\ref{tab:S-VERDICT.map}).
+The program compiled from a printer writes the string $s$ to a file as its UTF-8 encoding $\mathrm{utf8}(s)$, the
+sequence of bytes that represents $s$; a character whose code is below $128$ is encoded as the single byte equal to
+its code.
+
+\begin{definition}[reference parser]\label{def:S-VERDICT.parser}
+A \emph{header numeral} is the digit \texttt{0}, or a digit \texttt{1}--\texttt{9} followed by any digits. A
+\emph{literal token} is an optional minus sign, followed by a digit \texttt{1}--\texttt{9} and any further digits; its
+value is the integer it denotes. The \emph{reference parser} $\mathrm{parse}$ maps each string $s$ either to a pair
+$(\nu,G)$ of a natural number and a clause list, or to ``rejected'', as follows. It accepts $s$ exactly if $s$ is the
+concatenation of
+\begin{enumerate}[label=(\roman*)]
+\item the characters \texttt{p cnf} and a space;
+\item a header numeral with value $\nu$, a space, a header numeral with value $M$ and a line feed;
+\item exactly $M$ clause lines, each of which is either a space, the character \texttt{0} and a line feed, or a
+nonempty sequence of literal tokens, each of absolute value at most $\nu$ and each followed by one space, then the
+character \texttt{0} and a line feed;
+\end{enumerate}
+and of nothing else. It then returns $(\nu,G)$, where $G=(G_1,\dots,G_M)$ and $G_j$ is the list of the values of the
+literal tokens of the $j$-th clause line, in their order (the empty list for a line that is a space and \texttt{0}).
+For a sequence of bytes $b=(b_1,\dots,b_r)$, that is, of integers between $0$ and $255$,
+$\mathrm{parse}_{\mathrm{byte}}(b)$ is $\mathrm{parse}$ applied to the string of the characters with codes
+$b_1,\dots,b_r$.
+\end{definition}
+
+In the record ENCBLEAN the reference parser reads the header with two small functions and the clause lines with a
+deterministic automaton that reads one character at a time; Definition~\ref{def:S-VERDICT.parser} describes the
+strings it accepts and what it returns. Fourteen examples are
+checked by kernel evaluation: one accepted text, and thirteen rejected ones (a wrong clause count, a literal \texttt{0}
+inside a clause, a literal whose absolute value exceeds the header's variable count, a leading zero in a literal
+and in the header,
+\texttt{-0}, two spaces, a leading space, a missing final line feed, a blank line, a line that is only \texttt{0}, a
+comment line, and a plus sign). The reference parser reads the plain part of the DIMACS format that the printers
+write. It is not a model of the parser of \cakelpr{}; that the two read the certified files alike is trust item (E3)
+of Section~\ref{sec:S-VERDICT.trust}.
+
+\begin{lemma}[round trip]\label{lem:S-VERDICT.roundtrip}
+Let $\nu$ be a natural number and $G$ a clause list.
+\begin{enumerate}[label=(\alph*)]
+\item Every character of $\mathrm{text}(\nu,G)$ has a code below $128$. Hence $\mathrm{utf8}(\mathrm{text}(\nu,G))$
+is the sequence of the codes of its characters, and $\mathrm{parse}_{\mathrm{byte}}(\mathrm{utf8}(\mathrm{text}(\nu,
+G)))=\mathrm{parse}(\mathrm{text}(\nu,G))$.
+\item If every literal of $G$ is nonzero and of absolute value at most $\nu$, then $\mathrm{parse}(\mathrm{text}(\nu,
+G))=(\nu,G)$.
+\end{enumerate}
+\end{lemma}
+\statusline{Part (b): Lean-checked, as \lean{EncB.parseDimacs_render}, which is part of every end theorem with text or
+byte hypotheses in Table~\ref{tab:S-VERDICT.rows}, among them \lean{Combined.es302_verdicts} ($\ES(8)\le302$) and
+\lean{EncB.Geo.sixfold_es8_of_texts} (row D1). Part (a): its first sentence is Lean-checked, as
+\lean{EncB.render_ascii}, for every $\nu$ and $G$. Its equation is Lean-checked as \lean{EncB.parseDimacsBytes_cnfText}
+for the printer's string \lean{EncB.cnfText} of an arbitrary count and clause list and the empty cube, and that string
+equals $\mathrm{text}(\nu,G)$ by \lean{EncB.renderCube_eq} and \lean{EncB.cubeCnf_nil} (theorems of the record
+ENCBLEAN); the composition of these three theorems, two lines: \WrittenProof{}. For the row texts of $\ES(8)\le302$ the
+equation is Lean-checked as one theorem, \lean{RowGeo.parseDimacsBytes_rowText} (through \lean{EncB.renderCube_bytes}),
+which is part of \lean{Combined.es302_verdicts}}{\lean{EncB.parseDimacs_render}, \lean{EncB.render_ascii},
+\lean{EncB.parseDimacsBytes_cnfText}, \lean{EncB.renderCube_eq}, \lean{EncB.cubeCnf_nil},
+\lean{RowGeo.parseDimacsBytes_rowText}, \lean{EncB.renderCube_bytes}}{\dirn{archive/es7-2026-10-19/results/ENCBLEAN};
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/res118-rowblocks}}
+
+\begin{proof}
+(a) By Definition~\ref{def:S-VERDICT.text}, the characters of $\mathrm{text}(\nu,G)$ are \texttt{p}, \texttt{c},
+\texttt{n}, \texttt{f}, the space, the minus sign, the digits and the line feed, whose codes are below $128$. UTF-8
+encodes each such character as the one byte equal to its code, so $\mathrm{utf8}(\mathrm{text}(\nu,G))$ is the
+sequence of the codes of the characters. Reading each of these bytes as the character with that code gives back
+$\mathrm{text}(\nu,G)$, and the last equation is the definition of $\mathrm{parse}_{\mathrm{byte}}$.
+
+(b) Let $G=(G_1,\dots,G_M)$. The text begins with \texttt{p cnf} and a space, then the numeral of $\nu$ and a space,
+then the numeral of $M$ and a line feed. Numerals have no leading zeros, so both are header numerals, with values
+$\nu$ and $M$. We show by induction on $j\le M$ that the first $j$ lines after the header are clause lines in the
+sense of Definition~\ref{def:S-VERDICT.parser}(iii) whose clauses are $G_1,\dots,G_j$. If $G_{j+1}$ is empty, its line
+is a space, \texttt{0} and a line feed, which is read as the empty clause. Otherwise every literal $l$ of $G_{j+1}$ is
+nonzero, so its numeral is a minus sign followed by a digit \texttt{1}--\texttt{9} and further digits, or a digit
+\texttt{1}--\texttt{9} followed by further digits: it is a literal token with value $l$, and $|l|\le\nu$. Each token is
+followed by one space, and after the last one come \texttt{0} and a line feed; so the line is a clause line whose
+clause is $G_{j+1}$. After the $M$ clause lines the text ends. Hence the parser accepts the text and returns $(\nu,G)$.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{The three forms of a verdict hypothesis}\label{sec:S-VERDICT.forms}
+
+\begin{definition}[verdict hypotheses]\label{def:S-VERDICT.forms}
+For a string $s$ and a sequence of bytes $b$ let
+\begin{align*}
+\operatorname{UNSAT}_{\mathrm{text}}(s)\;&:\Longleftrightarrow\;\text{for all }\nu'\text{ and }G'\text{: if
+}\mathrm{parse}(s)=(\nu',G')\text{, then }\operatorname{UNSAT}(G'),\\
+\operatorname{UNSAT}_{\mathrm{byte}}(b)\;&:\Longleftrightarrow\;\text{for all }\nu'\text{ and }G'\text{: if
+}\mathrm{parse}_{\mathrm{byte}}(b)=(\nu',G')\text{, then }\operatorname{UNSAT}(G').
+\end{align*}
+A \emph{verdict hypothesis} of a Lean theorem is a hypothesis that says, for every member $x$ of a finite list $X$
+defined in Lean, one of the following.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Text form}: $\operatorname{UNSAT}_{\mathrm{text}}(s_x)$, where $s_x$ is the text that the record's
+printer computes for $x$.
+\item \emph{Byte form}: $\operatorname{UNSAT}_{\mathrm{byte}}(\mathrm{utf8}(s_x))$, with $s_x$ as in (a).
+\item \emph{Clause-list form}: $\operatorname{UNSAT}(G_x)$, where $G_x$ is a clause list defined in Lean.
+\end{enumerate}
+One Lean proposition may combine several verdict hypotheses, as a conjunction or over nested lists. Each member $x$
+stands for one formula and one verdict, and the \emph{number of verdicts} of a theorem is the number of members of
+its lists, counted as its record counts them. A theorem may also take natural-number parameters on which its lists
+depend; its number of verdicts is then counted at the values of the parameters that its record uses. In rows C1, C2
+and C7 the list of threefold texts depends on the number $d$ of further layers up to which nested triangles are
+split, and the records count their $387$ threefold texts at $d=1$ (THMA20261201, \S\S1--2).
+\end{definition}
+
+\begin{remark}[non-vacuity]\label{rem:S-VERDICT.vacuous}
+The text and byte forms hold trivially for a string that the parser rejects; they say something only about strings
+that it accepts. For printed texts this is settled by Lemma~\ref{lem:S-VERDICT.roundtrip}: if the literals of $G$ are
+nonzero and of absolute value at most $\nu$, then $\mathrm{text}(\nu,G)$ is accepted and read as $(\nu,G)$, and the
+text form of a verdict on it says exactly that $G$ is unsatisfiable (Lemma~\ref{lem:S-VERDICT.bridge}(c)). The records
+of rows C5, D1 and D2 also state this equivalence for their texts as Lean theorems (Table~\ref{tab:S-VERDICT.rows}).
+\end{remark}
+
+\begin{lemma}[from printed texts to clause lists]\label{lem:S-VERDICT.bridge}
+Let $G$ and $L$ be clause lists and $\nu$ a natural number such that $L$ is contained in $G$ and every literal of $L$
+is nonzero and of absolute value at most $\nu$. Let $s=\mathrm{text}(\nu,L)$.
+\begin{enumerate}[label=(\alph*)]
+\item If $\operatorname{UNSAT}(L)$, then $\operatorname{UNSAT}(G)$.
+\item If $\operatorname{UNSAT}_{\mathrm{text}}(s)$ or $\operatorname{UNSAT}_{\mathrm{byte}}(\mathrm{utf8}(s))$, then
+$\operatorname{UNSAT}(G)$.
+\item If $L=G$, then $\operatorname{UNSAT}_{\mathrm{text}}(s)$, $\operatorname{UNSAT}(G)$ and
+$\operatorname{UNSAT}_{\mathrm{byte}}(\mathrm{utf8}(s))$ are equivalent.
+\end{enumerate}
+\end{lemma}
+\statusline{Part (a): Lean-checked, as \lean{N66E15.unsat_of_sub}, which the separate theorem of
+Proposition~\ref{prop:S-VERDICT.links}(c) uses. Parts (b) and (c) in this generality: \WrittenProof{} (two lines from
+Lemma~\ref{lem:S-VERDICT.roundtrip}); the instances that the records use are Lean-checked, as
+Proposition~\ref{prop:S-VERDICT.links} and Table~\ref{tab:S-VERDICT.rows} say}{\lean{N66E15.unsat_of_sub}; instances:
+\lean{RowGeo.rowUnsat_of_bytes}, \lean{N66R15Geo.certUnsat_of_text}, \lean{N66R15Geo.subUnsat_of_text},
+\lean{N66R15Enc.fullUnsat_of_text}, \lean{EncB.cubesUnsat64_of_texts_get}, \lean{EncB.Geo.texts_iff_cubesUnsat64},
+\lean{EncB.encB7810_unsat_of_text}, \lean{EncB.text7810_iff}, \lean{EncB.Cut4.text478_iff}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122};
+\dirn{archive/es7-2026-10-19/results/ENCBLEAN}}
+
+\begin{proof}
+(a) An assignment that satisfies $G$ makes a literal true in every clause of $G$, hence in every clause of $L$; so it
+satisfies $L$. (b) By Lemma~\ref{lem:S-VERDICT.roundtrip}(b), $\mathrm{parse}(s)=(\nu,L)$, and by
+Lemma~\ref{lem:S-VERDICT.roundtrip}(a) also $\mathrm{parse}_{\mathrm{byte}}(\mathrm{utf8}(s))=(\nu,L)$. Either
+hypothesis, applied to the pair $(\nu,L)$, gives $\operatorname{UNSAT}(L)$, and (a) gives $\operatorname{UNSAT}(G)$.
+(c) That each of the outer two implies $\operatorname{UNSAT}(G)$ is (b) with $L=G$. Conversely, let
+$\operatorname{UNSAT}(G)$ hold and let $\mathrm{parse}(s)=(\nu',G')$. Since also $\mathrm{parse}(s)=(\nu,G)$ and
+$\mathrm{parse}$ is a function, $G'=G$, which is unsatisfiable; this proves $\operatorname{UNSAT}_{\mathrm{text}}(s)$.
+The byte form follows in the same way from $\mathrm{parse}_{\mathrm{byte}}(\mathrm{utf8}(s))=(\nu,G)$.
+\end{proof}
+
+Several records print a normalized form of a clause list defined in Lean.
+
+\begin{definition}[normalized renumbering]\label{def:S-VERDICT.normal}
+Let $C$ be a clause list; the \emph{codes} of $C$ are the absolute values of its literals. Let
+$\kappa=(\kappa_1,\dots,\kappa_n)$ be a list of natural numbers that contains every code of $C$, and for a code $c$ of
+$C$ let $\#c$ be the least $j$ with $\kappa_j=c$. The \emph{normalized renumbering} $C^\kappa$ of $C$ is the clause list
+obtained from $C$ by (i) removing, in each clause, every occurrence of a literal except the last one, (ii) deleting each
+clause that contains a literal together with its negative, and (iii) replacing each literal $x$ by $\#|x|$ if $x>0$ and
+by $-\#|x|$ otherwise. A predicate $\tau$ on codes makes the literal $x$ \emph{true} if $x>0$ and $\tau(x)$ holds, or
+$x<0$ and $\tau(|x|)$ fails.
+\end{definition}
+
+The records compute $\kappa$ from $C$: as the codes of $C$ in the order of their first occurrence (THMA20261201), or as
+a fixed list of codes of encoder~B, the encoder that the record ENCBLEAN formalizes, followed by the other codes of $C$
+in that order (OCT9LEAN20261201 and FORMAL20261122\slash fourfold). The computation marks the codes already listed in
+an array of fixed length, and a code beyond that length is listed at each of its occurrences; the lemma below allows
+this.
+
+\begin{lemma}[normalized texts]\label{lem:S-VERDICT.normal}
+Let $C$, $\kappa=(\kappa_1,\dots,\kappa_n)$ and $C^\kappa$ be as in Definition~\ref{def:S-VERDICT.normal}. Then every
+literal of $C^\kappa$ is nonzero and of absolute value at most $n$. If
+$\operatorname{UNSAT}_{\mathrm{text}}(\mathrm{text}(n,C^\kappa))$, then no predicate on codes makes a literal true in
+every clause of $C$.
+\end{lemma}
+\statusline{Lean-checked (as part of the end theorems of rows C1, C2, C3 and C7, through \lean{HT.no_model_of_text},
+and of row D11, through \lean{Oct9.no_model_of_text}) for the list $\kappa$ that each record computes from $C$
+(\lean{HT.codesOf} in THMA20261201, \lean{EncB.allCodesOf} in OCT9LEAN20261201 and FORMAL20261122\slash fourfold), which
+contains every code of $C$. For the threefold texts of rows C1, C2 and C7 and the fivefold text of THMA20261201 the
+end theorems apply it to the list with the constant removed; that step, the paragraph after the proof (for predicates
+$\tau$ with $\tau(1)$), is Lean-checked as \lean{Tri.no_model_of_textT}, as part of these end theorems. For row C5 the
+Lean form is narrower: \lean{EncB.Cut4.dimacsSatisfiable_encodeOf}, used with
+\lean{EncB.Cut4.parseDimacs_cutText} as part of \lean{EncB.Cut4.fourfold_heptagon_of_text}, covers only the predicates
+on codes of the form $c\mapsto\sigma(\delta(c))$, where $\sigma$ is a predicate on the record's variables and $\delta$
+its decoding of codes into variables; the row uses only such predicates. For an arbitrary list $\kappa$ that contains
+every code of $C$, and in row C5 for an arbitrary predicate: \WrittenProof{}}{\lean{HT.codesOf}, \lean{HT.encodeL_wf},
+\lean{HT.dimacsSat_encodeL}, \lean{HT.parseDimacs_textOf}, \lean{HT.no_model_of_text}, \lean{Tri.no_model_of_textT},
+\lean{EncB.allCodesOf}, \lean{EncB.Cut4.encodeOf_wf}, \lean{EncB.Cut4.dimacsSatisfiable_encodeOf},
+\lean{Oct9.encodeOf_wf}, \lean{Oct9.no_model_of_text}}{\dirn{archive/es7-2026-10-19/results/THMA20261201};
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold};
+\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201}; \dirn{archive/es7-2026-10-19/results/ENCBLEAN}}
+
+\begin{proof}
+Every code $c$ of $C$ occurs in $\kappa$, so $1\le\#c\le n$; this gives the bound on the literals of $C^\kappa$. Now
+let a predicate $\tau$ on codes make a literal true in every clause of $C$, and define the assignment $\alpha$ by
+$\alpha(j)=\tau(\kappa_j)$ for $1\le j\le n$ (and arbitrarily for $j>n$). For a code $c$ of $C$ we have
+$\kappa_{\#c}=c$, so $\alpha(\#c)=\tau(c)$; hence a literal $x\neq0$ of $C$ is true under $\tau$ exactly when the
+literal that replaces it in step (iii) is true under $\alpha$. Every clause $d$ of $C^\kappa$ arises from a clause $C'$
+of $C$ by steps (i) and (iii). The clause $C'$ has a literal $x$ that $\tau$ makes true (so $x\neq0$); step (i) keeps an
+occurrence of $x$, so its replacement is a literal of $d$, and it is true under $\alpha$. So $\alpha$ satisfies
+$C^\kappa$. By Lemma~\ref{lem:S-VERDICT.roundtrip}(b), $\mathrm{parse}(\mathrm{text}(n,C^\kappa))=(n,C^\kappa)$, and
+the hypothesis gives $\operatorname{UNSAT}(C^\kappa)$, a contradiction.
+\end{proof}
+
+\paragraph{Texts with the constant removed.} In the encoder of the threefold texts of rows C1, C2 and C7 and of the
+fivefold text of THMA20261201, the code $1$ stands for a constant: the predicates on codes that the record's soundness
+proofs construct all satisfy $\tau(1)$. The printer of these texts does not print a normalized renumbering of the
+encoder's clause list $C$ itself, but one of the list $C^{-}$ obtained from $C$ by deleting every clause that contains
+the literal $1$ and deleting the literal $-1$ from every other clause; the text is $\mathrm{text}(n,(C^{-})^\kappa)$,
+with $\kappa=(\kappa_1,\dots,\kappa_n)$ computed from $C^{-}$. Let $\tau$ be a predicate on codes with $\tau(1)$ that
+makes a literal true in every clause of $C$. Every clause of $C^{-}$ arises from a clause $C'$ of $C$ that does not
+contain the literal $1$, by deleting the literal $-1$. The literal of $C'$ that $\tau$ makes true is not $-1$, because
+$\tau(1)$ holds; so it is a literal of the clause of $C^{-}$, and $\tau$ makes a literal true in every clause of
+$C^{-}$. By Lemma~\ref{lem:S-VERDICT.normal}, applied to $C^{-}$: if
+$\operatorname{UNSAT}_{\mathrm{text}}(\mathrm{text}(n,(C^{-})^\kappa))$, then no predicate $\tau$ on codes with $\tau(1)$
+makes a literal true in every clause of $C$. The end theorems use the texts only in this way.
+
+The three forms occur as follows; Table~\ref{tab:S-VERDICT.rows} gives the Lean declarations.
+
+\begin{proposition}[the links between texts and hypotheses]\label{prop:S-VERDICT.links}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Byte form} (H-ROWS of $\ES(8)\le302$). For every list $W$ of natural numbers the record defines in Lean a
+clause list $\Phi_{\mathrm{row}}(W)$ and a number $\nu_{\mathrm{row}}(W)$, and its printer computes
+$\mathrm{text}(\nu_{\mathrm{row}}(W),\Phi_{\mathrm{row}}(W))$. (In the proof of $\ES(8)\le302$, $W$ runs over the
+supports of the residual row inequalities, which are lists of indices, and ``Each row is valid if its formula is
+unsatisfiable'', \dirn{REVIEW.md}, \S2.) For every $W$, the literals of $\Phi_{\mathrm{row}}(W)$ are nonzero and of
+absolute value at most $\nu_{\mathrm{row}}(W)$. Hence, for every finite list $R$ of such lists $W$, the byte-form
+hypothesis that $\operatorname{UNSAT}_{\mathrm{byte}}(\mathrm{utf8}(\mathrm{text}
+(\nu_{\mathrm{row}}(W),\Phi_{\mathrm{row}}(W))))$ holds for every $W$ in $R$ implies that
+$\operatorname{UNSAT}(\Phi_{\mathrm{row}}(W))$ holds for every $W$ in $R$.
+\item \emph{Clause-list form linked through full texts} (H-N66R of $\ES(8)\le302$). The record defines in Lean two lists
+of certificate data, which it calls templates and cores ($421$ and $208$ members); their formulas ``certify the
+geometric row inequalities used'' in one case of the proof of $\ES(8)\le302$ (\dirn{REVIEW.md}, \S2). For each member
+$t$ of these lists, the record defines in Lean a clause list $\Phi_{\mathrm{cert}}(t)$ and a number
+$\nu_{\mathrm{cert}}(t)$, and its printer computes $\mathrm{text}(\nu_{\mathrm{cert}}(t),\Phi_{\mathrm{cert}}(t))$. A
+Boolean check of the certificate data, which the Lean kernel evaluates for every member of these lists, gives
+that the literals of $\Phi_{\mathrm{cert}}(t)$ are nonzero and of absolute value at most $\nu_{\mathrm{cert}}(t)$. Hence
+$\operatorname{UNSAT}_{\mathrm{text}}(\mathrm{text}(\nu_{\mathrm{cert}}(t),\Phi_{\mathrm{cert}}(t)))$ implies
+$\operatorname{UNSAT}(\Phi_{\mathrm{cert}}(t))$. The same conclusion follows from
+$\operatorname{UNSAT}_{\mathrm{text}}(\mathrm{text}(\nu_{\mathrm{cert}}(t),P))$ for every list $P$ of clauses of
+$\Phi_{\mathrm{cert}}(t)$ chosen by positions (a list of positions, each smaller than the length of
+$\Phi_{\mathrm{cert}}(t)$, and $P$ the list of the clauses at these positions).
+\item \emph{Clause-list form linked through printed sub-lists} (H-N66C of $\ES(8)\le302$). Here a \emph{cube} is a list
+of variables with signs, a partial assignment. For every cube $c$ the record defines in Lean a clause list
+$\Phi_{\mathrm{full}}(c)$, the concatenation of several families of clauses; $\nu_{\mathrm H}$ is a number fixed in
+Lean. The hypothesis H-N66C is about the members of a list of $105$ cubes defined in Lean, the leaves of a split tree,
+which we call \emph{leaf cubes}. For a cube $c$, the printer reads a list $d$ of descriptors, each naming one clause of
+one of these families by its position, and computes the list $\Pi(c,d)$ of the named clauses, or fails if a
+descriptor names no clause. For every list $d$ with $\Pi(c,d)=L$, $L$ is contained in $\Phi_{\mathrm{full}}(c)$.
+Hence, if $\Pi(c,d)=L$, the literals of $L$ are nonzero and of absolute value at most $\nu_{\mathrm H}$, and
+$\operatorname{UNSAT}_{\mathrm{text}}(\mathrm{text}(\nu_{\mathrm H},L))$, then
+$\operatorname{UNSAT}(\Phi_{\mathrm{full}}(c))$.
+\item \emph{Clause-list form equivalent to the text form} (row D1). Let $F_B$ be the clause list that the record
+ENCBLEAN defines for row D1 (the formula of encoder~B), with its number of variables $\nu$, and let $C_0,\dots,C_{63}$
+be the $64$ cubes of the record's list, here lists of literals. Let $F_B\wedge C_i$ be $F_B$ followed by the unit
+clauses of $C_i$; the printer computes $\mathrm{text}(\nu,F_B\wedge C_i)$. The literals of $F_B$ and of the cubes are
+nonzero and of absolute value at most $\nu$, and the statement that $\operatorname{UNSAT}(F_B\wedge C_i)$ holds for
+every $i$ is equivalent to the statement that $\operatorname{UNSAT}_{\mathrm{text}}(\mathrm{text}(\nu,F_B\wedge C_i))$
+holds for every $i$.
+\end{enumerate}
+\end{proposition}
+\statusline{Lean-checked. Part (a) as part of \lean{Combined.es302_verdicts}. Part (d) as part of
+\lean{EncB.Geo.sixfold_es8_of_texts} (the direction from the text form), and the equivalence as the separate theorem
+\lean{EncB.Geo.texts_iff_cubesUnsat64}, pinned with the standard axioms. Parts (b) and (c) as separate theorems of the
+record FORMAL20261122\slash n66-l15-rows, whose audit log prints their axioms, within \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}; the end theorem \lean{Combined.es302_verdicts} does not use them, as it
+takes the clause-list forms as hypotheses}{(a) \lean{RowGeo.litsOk_of_wf}, \lean{RowGeo.parseDimacsBytes_rowText},
+\lean{RowGeo.rowUnsat_of_bytes}, \lean{RowGeo.rowsUnsat_of_texts}; (b) \lean{N66R15Geo.certCnf_bounded},
+\lean{N66R15Chk.certsOkT}, \lean{N66R15Chk.certsOkC}, \lean{N66R15Geo.certUnsat_of_text},
+\lean{N66R15Geo.subUnsat_of_text}, \lean{N66R15.rowCertsUnsat_of_texts}; (c) \lean{N66R15Enc.printClause_mem},
+\lean{N66R15Enc.fullUnsat_of_text}, \lean{N66R15.cubesUnsat105R_of_texts}; (d) \lean{EncB.encB_wf},
+\lean{EncB.cubes64_lits_le}, \lean{EncB.parseDimacs_cube64_get}, \lean{EncB.cubesUnsat64_of_texts_get},
+\lean{EncB.Geo.texts_iff_cubesUnsat64}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/res118-rowblocks};
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/n66-l15-rows}; \dirn{archive/es7-2026-10-19/results/ENCBLEAN}}
+
+\begin{proof}
+(a) First the bound. The record builds each clause of $\Phi_{\mathrm{row}}(W)$ from a list of literals of two kinds,
+Boolean constants and atoms, each atom with a code: it drops the list if it contains a true constant, removes the
+constants, replaces each atom by $+m$ or $-m$, where $m$ is the number of the atom's code, drops the list if two of the
+resulting literals are opposite, and otherwise sorts the literals and removes repetitions. Here the number of a code
+that lies in a list $A_k$ of codes that the record allocates for $k=|W|$ is $1+j$, with $j$ the first position of the
+code in $A_k$ (and a code outside $A_k$ gets a number larger than the length of $A_k$); the list $A_k$ has
+$\nu_{\mathrm{row}}(W)$ members. The record proves in Lean that the code of every atom that occurs lies in $A_k$. So
+every literal of $\Phi_{\mathrm{row}}(W)$ is $\pm(1+j)$ with $0\le j<\nu_{\mathrm{row}}(W)$: it is nonzero and of
+absolute value at most $\nu_{\mathrm{row}}(W)$. The rest is Lemma~\ref{lem:S-VERDICT.bridge}(b) with
+$L=G=\Phi_{\mathrm{row}}(W)$ and $\nu=\nu_{\mathrm{row}}(W)$, for each $W$ in $R$.
+
+(b) First the bound. Every literal of $\Phi_{\mathrm{cert}}(t)$ is $+m$ or $-m$, where $m$ is the number of the code
+of an atom: $1+j$ if the code lies in a list of codes that the record allocates for the size of $t$, with $j$ its first
+position there, and $0$ otherwise; that list has $\nu_{\mathrm{cert}}(t)$ members. The Boolean check of the
+certificate data gives that every atom of the clauses of $t$ is valid for that size, and the record proves in Lean that
+the code of a valid atom lies in that list. So every literal of $\Phi_{\mathrm{cert}}(t)$ is $\pm(1+j)$ with
+$0\le j<\nu_{\mathrm{cert}}(t)$: it is nonzero and of absolute value at most $\nu_{\mathrm{cert}}(t)$. The first
+statement is then Lemma~\ref{lem:S-VERDICT.bridge}(b) with $L=G=\Phi_{\mathrm{cert}}(t)$. For the second, the list $P$
+is contained in $\Phi_{\mathrm{cert}}(t)$, and its literals are literals of $\Phi_{\mathrm{cert}}(t)$, hence nonzero
+and bounded by $\nu_{\mathrm{cert}}(t)$; apply Lemma~\ref{lem:S-VERDICT.bridge}(b) with $L=P$ and
+$G=\Phi_{\mathrm{cert}}(t)$.
+
+(c) Each kind of descriptor names a clause at a given position of one family, and the clause returned is that clause,
+translated into DIMACS numbers in the same way as in $\Phi_{\mathrm{full}}(c)$; since $\Phi_{\mathrm{full}}(c)$ is the
+concatenation of the families, the clause is a clause of $\Phi_{\mathrm{full}}(c)$, whatever the descriptors are. So
+$L$ is contained in $\Phi_{\mathrm{full}}(c)$, and Lemma~\ref{lem:S-VERDICT.bridge}(b) with $G=\Phi_{\mathrm{full}}(c)$
+and $\nu=\nu_{\mathrm H}$ applies.
+
+(d) The bound on the literals is proved in the record without evaluating $F_B$: every literal of $F_B$ is plus or minus
+the number of a variable, between $1$ and $\nu$, and the cube literals are plus or minus six variables numbered at most
+$18$, while $\nu\ge45$. Since $\mathrm{text}(\nu,F_B\wedge C_i)$ is a printed text of a clause list whose literals
+satisfy the bound, Lemma~\ref{lem:S-VERDICT.bridge}(c) gives the equivalence for each~$i$.
+\end{proof}
+
+\paragraph{How the end theorems state their verdicts.} By Table~\ref{tab:S-VERDICT.rows}, only H-ROWS is stated on
+printed bytes. The end theorem of $\ES(8)\le302$ has six hypotheses (\dirn{REVIEW.md}, \S2, which says that each
+formula ``is defined inside Lean as the text that a Lean function prints''; in the Lean types, H-N66C and H-N66R are
+stated on clause lists, as follows): H-N66C, in clause-list form, for the formulas of the leaf cubes of a split in the
+proof of a bound for configurations with no $6$-cap, no $6$-cup and no convex octagon
+(Proposition~\ref{prop:S-VERDICT.links}(c)); H-N66R, in clause-list form, for the formulas that certify the row
+inequalities used there (Proposition~\ref{prop:S-VERDICT.links}(b)); and H-ROWS, four hypotheses in byte form with one
+formula per residual row inequality (Proposition~\ref{prop:S-VERDICT.links}(a)). The Lean theorems that
+derive H-N66C and H-N66R from verdicts on printed texts are separate from the end theorem. For H-N66R the separate
+theorem asks for verdicts on the full texts of all cores and of all templates but one, and on the text of a list of
+clauses chosen by positions for that one template: the record certified ``628 full CNFs plus the trimmed sub-CNF of
+template T208'' (\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md}, H-N66R). For H-N66C it
+asks, for every leaf cube $c$, for descriptors $d$ and a list $L$ with $\Pi(c,d)=L$, the bound on the literals of $L$,
+and a verdict on $\mathrm{text}(\nu_{\mathrm H},L)$. The certified file of a leaf cube, the list of the clauses that
+its proof uses, was written by a trimming program; by (E1) it has the bytes of the text that the printer computes
+from the leaf cube's descriptors. The descriptors come from a separate program, which is not trusted: by
+Proposition~\ref{prop:S-VERDICT.links}(c) soundness does not depend on them. That the printer returned $L$ for the
+descriptors it read and that the literals were in range were ``both checked by the exe before writing''
+(\dirn{archive/es7-2026-10-19/results/FORMAL20261122/n66-l15-rows/lean/N66R15Geo/Final.lean}); these facts rest on the
+compiled printer, trust item (E4), not on the kernel. Row D1 has an end theorem in clause-list form and one in text
+form, with equivalent hypotheses (Proposition~\ref{prop:S-VERDICT.links}(d)); RESULTS.md, row D1: ``Via encoder B the
+bound is Lean-checked end to end modulo the 64 verdicts'' and ``the trust items (E1)--(E6) of ENCBLEAN''. Row D2
+likewise has both forms, for one formula. The end theorems of rows C1, C2, C3, C5, C7 and D11 take text-form hypotheses
+on normalized renumberings (Lemma~\ref{lem:S-VERDICT.normal}); for the threefold texts of rows C1, C2 and C7 and the
+fivefold text of THMA20261201, on normalized renumberings of the list with the constant removed (the paragraph after
+that lemma).
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}@{}}
+\toprule
+result & end theorem(s) & form of the verdict hypotheses & link between printed texts and hypotheses\\
+\midrule
+$\ES(8)$ $\le302$ & \lean{Combined.es302_verdicts} & H-N66C, H-N66R: clause lists; H-ROWS: bytes &
+H-ROWS: \lean{RowGeo.rowUnsat_of_bytes}, inside the end theorem. H-N66R: \lean{N66R15Geo.certUnsat_of_text},
+\lean{N66R15Geo.subUnsat_of_text}, collected in \lean{N66R15.rowCertsUnsat_of_texts}; H-N66C:
+\lean{N66R15Enc.fullUnsat_of_text}, collected in \lean{N66R15.cubesUnsat105R_of_texts}; separate theorems\\
+C1 & \lean{Five.theoremA}, \lean{Five.theoremA_affine}; with the fivefold text also \lean{ThmA.theoremA},
+\lean{ThmA.theoremA_affine}, \lean{rowC1_isometry}, \lean{rowC1_affine} & texts & \lean{HT.no_model_of_text}
+(half-turn texts) and \lean{Tri.no_model_of_textT} (threefold texts, and the fivefold text where it is taken), inside
+the end theorems\\
+C2 & \lean{rowC2} & texts & \lean{Tri.no_model_of_textT}, inside the end theorem\\
+C3 & \lean{Ang.Geo.halfTurn_heptagon_of_verdicts} & texts & \lean{HT.no_model_of_text}, inside the end theorem\\
+C5 & \lean{EncB.Cut4.fourfold_heptagon_of_text} & one text & \lean{EncB.Cut4.parseDimacs_cutText},
+\lean{EncB.Cut4.dimacsSatisfiable_encodeOf}, inside the end theorem; the equivalence \lean{EncB.Cut4.text478_iff},
+separate\\
+C7 & \lean{Five.rowC7}, \lean{RowC7.rowC7} & texts & as C1 and C5\\
+D1 & \lean{EncB.Geo.sixfold_es8}; \lean{EncB.Geo.sixfold_es8_of_texts} & clause lists; texts &
+\lean{EncB.cubesUnsat64_of_texts_get}, inside the text-form theorem; the equivalence
+\lean{EncB.Geo.texts_iff_cubesUnsat64}, separate\\
+D2 & \lean{EncB.Geo7.sevenfold_es8_of_text}; \lean{EncB.Geo7.sevenfold_es8} & one text; one clause list &
+\lean{EncB.encB7810_unsat_of_text}, inside the text-form theorem; the equivalence \lean{EncB.text7810_iff},
+separate\\
+D11 & \lean{Oct9.oct9}, \lean{Oct9.oct9_order8} & texts & \lean{Oct9.no_model_of_text}, inside the end theorems\\
+\bottomrule
+\end{tabular}
+\caption{The results of \dirn{RESULTS.md} whose Lean theorems take verdict hypotheses (for $\ES(8)\le302$, its
+header; otherwise its rows),
+their Lean end theorems, the form of their verdict hypotheses (Definition~\ref{def:S-VERDICT.forms}) and the Lean
+theorems that link the printed texts to the hypotheses. ``Inside'' means that the end theorem's proof uses the link;
+``separate'' means a theorem of the same record (for $\ES(8)\le302$, of FORMAL20261122\slash n66-l15-rows) that the end
+theorem does not use. The statements, the counts of
+verdicts and the labels are given with each result; row C4 has no verdict (Remark~\ref{rem:S-VERDICT.reading}).}
+\label{tab:S-VERDICT.rows}
+\end{table}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Certified verdicts and the label ``Lean-checked modulo $N$ CERTIFIED verdicts''}\label{sec:S-VERDICT.label}
+
+RESULTS.md defines both parts of the label in its list of status labels: ``\emph{Lean-checked modulo X}: the Lean
+theorem takes X as a hypothesis, and X is supported outside Lean as the row says'', and ``CERTIFIED: a stated CNF
+formula is unsatisfiable. An LRAT proof was accepted by the verified checker \cakelpr{} (output line \texttt{s VERIFIED
+UNSAT}), and the hashes of the formula and the proof are recorded. \lratcheck{} alone never counts; where a record says
+`accepted by both checkers', the certificate is the \cakelpr{} verdict. Unless the row says otherwise, the step from the
+geometric statement to the formula is a written soundness argument for the encoder.''
+
+\begin{definition}[CERTIFIED verdict]\label{def:S-VERDICT.certified}
+A file is \emph{certified}, and the formula in it CERTIFIED, if an LRAT proof~\cite{LRAT17} of the unsatisfiability of
+the formula in the file was accepted by \cakelpr{}, with the output line exactly \texttt{s VERIFIED UNSAT}, and the
+SHA-256 hashes of the file and of the proof are recorded.
+\end{definition}
+
+An LRAT proof is a sequence of steps, each of which adds a clause, with the numbers of earlier clauses as hints from
+which a checker derives it by unit propagation (or by the resolution-asymmetric-tautology test), or deletes clauses;
+it ends with the empty clause~\cite{LRAT17}. \cakelpr{} is formally verified, in CakeML/HOL4~\cite{CakeLPR}. The solver
+that wrote the proof (CaDiCaL~\cite{CaDiCaL} in the records) is not trusted, and neither are the programs that trim or
+renumber a proof before it is checked: of a trimmed proof, ``what is kept is what \cakelpr{} accepted''
+(THMA20261201, \S3). Acceptance by \lratcheck{} alone is not a certificate: the \lratcheck{} of drat-trim at commit
+\texttt{2e3b2dc} accepts an invalid proof of a satisfiable formula unless it is patched, a publicly known
+defect~\cite{DT}, reproduced in the record LRATCHECK20261105.
+
+The legend leaves the details to the rows. The following definition is our reading of the label for the results of
+Table~\ref{tab:S-VERDICT.rows}; where it and the legend's words quoted above differ, the legend's words govern.
+
+\begin{definition}[Lean-checked modulo $N$ CERTIFIED verdicts]\label{def:S-VERDICT.modulo}
+Let $T$ be a statement, stated in its Lean form, and $N\ge1$. The statement $T$ is \emph{Lean-checked modulo $N$
+CERTIFIED verdicts} if the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item There is a Lean theorem whose conclusion is $T$ and whose hypotheses, besides those of $T$ itself, are verdict
+hypotheses (Definition~\ref{def:S-VERDICT.forms}), possibly depending on natural-number parameters of their lists; and
+this theorem is Lean-checked, in the legend's words ``checked by the Lean 4 kernel (Lean 4.24.0; Mathlib v4.24.0,
+commit \texttt{f897ebcf})''~\cite{Lean4,Mathlib} (Mathlib where the theorem uses it), with no unproved step and no
+axioms beyond the three standard ones (the legend's entry in full is quoted in Table~\ref{tab:S-VERDICT.map}).
+\item At the values of the parameters that its record uses, its verdict hypotheses have $N$ verdicts in all
+(Definition~\ref{def:S-VERDICT.forms}).
+\item For each of these $N$ members a file is certified (Definition~\ref{def:S-VERDICT.certified}) whose bytes are,
+by trust item (E1), those of the text that the record's printer computes for it; in the cases of
+Proposition~\ref{prop:S-VERDICT.links}(b) (for one template) and~(c), this is the text of a printed list contained in
+the member's clause list.
+\item The hypothesis for each member follows from its certified file through the Lean theorems of
+Section~\ref{sec:S-VERDICT.forms} and the trust items (E1)--(E6) (Definition~\ref{def:S-VERDICT.trust}), which are
+not proved.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[reading the label]\label{rem:S-VERDICT.reading}
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+\item The Lean kernel checks that the $N$ verdicts imply $T$: the reduction of $T$ to the formulas, the soundness of
+the encoding and the covering arguments are inside the Lean proof. It does not check the verdicts. In the words of
+\dirn{REVIEW.md}, \S5, for $\ES(8)\le302$: ``The Lean kernel does not check the 2,759 unsatisfiability facts. They rest
+on \cakelpr{} (E2), and E3 is tested but not proved.''
+\item $N$ counts members of the lists, not distinct formulas and not Lean hypotheses. One Lean hypothesis can cover
+many verdicts, and a formula can occur more than once. For example, the six hypotheses of $\ES(8)\le302$ cover $2{,}759$
+verdicts (RESULTS.md, header), $105+629+2{,}025$ by hypothesis, where ``the 105 texts, 98 distinct'' (H-N66C) and ``(812 + 208 + 35 +
+970 = 2,025 rows, 2,021 distinct supports)'' (H-ROWS) (both
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md}).
+\item RESULTS.md also writes the label as ``Lean-checked modulo 2,759 SAT verdicts certified by \cakelpr'' ($\ES(8)\le
+302$, header), with the same meaning. Some rows name the trust items in the label, for example ``trust items E1--E6
+(E3 tested, not proved)'' (row C1). Rows D1 and D2 word it differently: ``Via encoder B the bound is Lean-checked end
+to end modulo the 64 verdicts'' and ``the trust items (E1)--(E6) of ENCBLEAN'' (row D1), and ``via encoder B
+Lean-checked modulo this \cakelpr{} verdict and ENCBLEAN's trust items E1, E3--E6'' (row D2; its (E2) is the row's own
+verdict, Table~\ref{tab:S-VERDICT.trust}). Each result quotes its own label verbatim; such a result is never called
+Lean-checked without ``modulo'', nor formally verified.
+\item A result labelled CERTIFIED alone differs: by the legend quoted above, its step from the geometric statement to
+the formula is a written soundness argument unless its row says otherwise. In a result that is Lean-checked modulo
+CERTIFIED verdicts that step is part of the Lean theorem.
+\item If a refutation is checked by the Lean kernel itself, no verdict hypothesis remains and the result is
+Lean-checked. This is the case of row C4: ``the refutation of the formula is checked by Lean's kernel, so the trust
+items E1--E6 do not apply'' (RESULTS.md, row C4).
+\end{enumerate}
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Trust items (E1)--(E6)}\label{sec:S-VERDICT.trust}
+
+\begin{definition}[trust items]\label{def:S-VERDICT.trust}
+The \emph{trust items} of a result that is Lean-checked modulo CERTIFIED verdicts are the following facts. They are
+not proved. They are quoted from the trust list for $\ES(8)\le302$ (\dirn{REVIEW.md}, \S3); the records of the other
+results list the same six items in their own words, which differ mainly in (E1) and (E2) (see below and
+Table~\ref{tab:S-VERDICT.trust}).
+\begin{enumerate}[label=(E\arabic*)]
+\item ``each Lean printer outputs exactly the bytes of the certified file.''
+\item ``the \cakelpr{} verdicts, the exact line \texttt{s VERIFIED UNSAT}. \cakelpr{} is formally verified, in
+CakeML/HOL4.''
+\item ``\cakelpr{} reads each file the way Lean's parser does.'' Tested, not proved.
+\item ``the Lean compiler and runtime that ran the three printers'' (for the other results: that ran their printers).
+\item ``the Lean kernel, Mathlib \texttt{f897ebcf}, and the definitions'' (of the statements).
+\item ``SHA-256.''
+\end{enumerate}
+\end{definition}
+
+The record ENCBLEAN words (E3) in two halves: that \cakelpr{} reads every text of the reference parser's language as
+the reference parser does, and that its verdict on such a text means that the clause list so read is unsatisfiable.
+The second half rests on the verification of \cakelpr{} in CakeML/HOL4; the first half, the agreement of the two
+parsers, is not verified (\dirn{archive/es7-2026-10-19/results/ENCBLEAN/DESIGN.md}, \S1.4). That record also counts
+with (E2) the provenance of the \cakelpr{} binary, and with (E4) a reading of the printing program's input and output
+code: that it writes exactly the texts and nothing else. Where the printed texts themselves were solved and
+certified, (E1) is worded as a statement about the compiled printer, ``the executables print the texts of the
+theorem'' (THMA20261201, \S5; similarly OCT9LEAN20261201, \S7). In these two records (E2) reads ``the verdicts of
+\cakelpr{} (\texttt{c14ff498\dots}), and the second checker's'', and in FORMAL20261122\slash fourfold, \S3,
+``\cakelpr{}'s verdict on the LRAT proof of exactly this file, plus Lean core's second check''; a second check named
+in (E2) is still not the certificate (Section~\ref{sec:S-VERDICT.second}).
+
+\begin{remark}[from a certified file to a verdict hypothesis]\label{rem:S-VERDICT.chain}
+Let $s$ be a text that a printer computes in Lean for a member $x$, and let a file be certified for $x$. By (E4) the
+compiled printer wrote the bytes $\mathrm{utf8}(s)$, and by (E1) these are the bytes of the certified file; the
+records check (E1) by comparing SHA-256 hashes, which identify files only by (E6). By (E2) the clause list that
+\cakelpr{} read from the file is unsatisfiable. By (E3) that clause list is the one that
+$\mathrm{parse}_{\mathrm{byte}}$ reads from the bytes, so $\operatorname{UNSAT}_{\mathrm{byte}}(\mathrm{utf8}(s))$
+holds. From here the steps are Lean theorems: Lemma~\ref{lem:S-VERDICT.roundtrip}(a) gives
+$\operatorname{UNSAT}_{\mathrm{text}}(s)$, and Lemmas~\ref{lem:S-VERDICT.bridge} and~\ref{lem:S-VERDICT.normal} and
+Proposition~\ref{prop:S-VERDICT.links} give the form that the end theorem takes. Item (E5) is what every Lean-checked
+statement rests on. So only the last steps are proved, and (E1) is a check by compiled code, not a proof.
+\end{remark}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}@{}}
+\toprule
+result (record) & (E1), as checked & (E3), as tested & second checker\\
+\midrule
+$\ES(8)\le302$ (FORMAL20261122\slash combined; \dirn{REVIEW.md}) & ``Checked by SHA-256 for all 2,025 rows, 105 cubes
+and 629 certificates'' & ``Tested on all 2,759 texts, not proved'' & Lean core's LRAT checker (H-N66R, H-ROWS); the
+streaming checker (H-N66C)\\
+C1, C2, C3, and C7 (THMA20261201) & all texts printed again by the rebuilt programs (\S4); the half-turn and
+threefold texts also by separately written generators, which give ``the same SHA-256, size and header''; seven texts
+evaluated in Lean's interpreter &
+``tested on all 2,733 texts, not proved'' (the $2{,}345$ half-turn, $387$ threefold and one fivefold texts of this
+record; C7's fourfold text is in the next row) & Lean core's LRAT checker\\
+C5, and C7 (FORMAL20261122\slash fourfold) & ``checked by running the compiled exe'' & on its one text: ``all
+156,166 clause lines and the header counts are equal'' & Lean core's LRAT checker\\
+D1 (ENCBLEAN) & the printed base text has the recorded SHA-256 of the generated file, and each of the $64$ cube texts
+that of the file \cakelpr{} certified (``65/65'') & tested, not proved (``evidence only'', ENCBLEAN, section
+``Trust''): for the base text, two of the cube texts and $21$ smaller texts, \cakelpr{}'s printout of what it read
+equals the text & the streaming checker\\
+D2 (FORMAL20261122\slash sevenfold) & the text printed by the Lean printer has the SHA-256 of the certified file
+(re-run on 22 November 2026, ``PASS''; printed again at the re-certification of 25 November 2026 and byte-identical to
+the regenerated file, RECERT20261125) & on its one text: \cakelpr{} ``c14ff498's parse of the text equals it line for
+line'' & the streaming checker\\
+D11 (OCT9LEAN20261201) & ``tested on one text, not by an independent generator'' & on all $38$ texts & the streaming
+checker, on the formula and the proof restricted to the clauses that the proof uses\\
+\bottomrule
+\end{tabular}
+\caption{How the records of the results of Table~\ref{tab:S-VERDICT.rows} check trust item (E1) and test (E3), and
+which second checker (Section~\ref{sec:S-VERDICT.second}) accepted their proofs. Quotations are from the record named in
+the first column (for $\ES(8)\le302$, from \dirn{REVIEW.md}, \S3); the second checkers are as RESULTS.md and the records
+state them. RESULTS.md names, for row D2, ``ENCBLEAN's trust items E1, E3--E6'': its (E2) is the row's own verdict.}
+\label{tab:S-VERDICT.trust}
+\end{table}
+
+\begin{remark}[why (E3) is not proved]\label{rem:S-VERDICT.e3}
+The reference parser was written for the plain part of the DIMACS format that the printers write; it is not modelled
+on the parser of \cakelpr{}, whose HOL4/CakeML source was not available to the record ENCBLEAN
+(\dirn{archive/es7-2026-10-19/results/ENCBLEAN/EncB/Render.lean}, header). The records of rows C1--C3, C5, D1, D2 and D11
+describe the test of (E3) in the same way (THMA20261201, \S3; FORMAL20261122\slash fourfold, \S3; ENCBLEAN, section
+``Trust''; FORMAL20261122\slash sevenfold; OCT9LEAN20261201, \S7): \cakelpr{}, run with the formula alone, prints the
+formula it has read, and this printout is compared with the text; in the words of OCT9LEAN20261201, \S7, ``every clause line must equal the text's byte for byte, the clause count
+the header's, the largest variable at most the header's''. On the examples of Definition~\ref{def:S-VERDICT.parser},
+of the thirteen texts that the reference parser rejects, \cakelpr{} rejected five and read the other eight in the
+standard way; on these examples the reference parser is the stricter one (ENCBLEAN, section ``Trust'' of its
+\texttt{README.md}). A test on all texts of a result, as in Table~\ref{tab:S-VERDICT.trust}, is evidence that the two
+parsers read those texts alike; it is not a proof, since the test reads \cakelpr{}'s printout, which is itself not
+part of what is proved here.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Second checkers}\label{sec:S-VERDICT.second}
+
+Between 25 November and 1 December 2026 the kept proofs of the results of Table~\ref{tab:S-VERDICT.rows}, or copies of
+them that a program which is not trusted renumbered (rows C1--C3 and C7) or restricted (row D11), were also given to a
+second checker whose soundness is proved in Lean, as Table~\ref{tab:S-VERDICT.trust} says. Two checkers are used:
+Lean core's LRAT checker, and a streaming checker, written for proofs too large for the driver of the former, which
+loads a whole proof (LEANLRAT20261125, \S1). The section on certificates describes the same checks from the side of
+the certificates. This changes no label. By the legend of RESULTS.md, ``where a record says
+`accepted by both checkers', the certificate is the \cakelpr{} verdict''; the record of the second check says that
+``\cakelpr's line stays the certificate'' and that ``this is a second check (E2)'' (LEANLRAT20261125, \S1). A second
+check is never the certificate.
+
+\begin{proposition}[soundness of the second checkers]\label{prop:S-VERDICT.second}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Lean core's LRAT checker.} The core library of Lean~4.24.0~\cite{Lean4} defines a Boolean function of an
+LRAT proof and a formula, in the library's own representation of clauses, and proves: if the function returns true,
+the formula is unsatisfiable.
+\item \emph{The streaming checker.} The record LEANLRAT20261125\slash stream defines, for a clause list $G$, checker
+states that carry two invariants as proofs: every clause that the state stores is true under every assignment that
+satisfies $G$, and if the state's flag \emph{done} is set, then $\operatorname{UNSAT}(G)$. The only operations add a
+clause that follows by unit propagation along its hints, which are clause numbers, or delete a clause; no operation
+adds a clause by the resolution-asymmetric-tautology test. Hence a state with \emph{done} set proves
+$\operatorname{UNSAT}(G)$. The program reads the formula of a text $s$ with the reference parser, and the only function
+that prints its acceptance line takes as an argument a proof of $\operatorname{UNSAT}_{\mathrm{text}}(s)$.
+\end{enumerate}
+\end{proposition}
+\statusline{(a): record's label: ``a checker whose soundness is proved in Lean'' (LEANLRAT20261125, \S1); a theorem of
+Lean's core library (Lean~4.24.0, \texttt{Std/Tactic/BVDecide/LRAT/Checker.lean}), not of this project. (b): record's
+label: ``a streaming LRAT checker whose soundness is proved in Lean 4.24.0''
+(LEANLRAT20261125\slash stream, \S1); RESULTS.md: ``a streaming checker proved sound in Lean''. No person has reviewed
+either checker (\dirn{REVIEW.md}, \S5)}{(a) \lean{Std.Tactic.BVDecide.LRAT.check},
+\lean{Std.Tactic.BVDecide.LRAT.check_sound}; (b) \lean{LratS.St}, \lean{LratS.St.unsat}, \lean{LratS.St.add},
+\lean{LratS.St.del}, \lean{LratS.checkText}, \lean{LratS.report}}{\dirn{archive/es7-2026-10-19/results/LEANLRAT20261125}}
+
+\begin{proof}
+(a) is a theorem of Lean's core library; its proof is not reproduced here. (b) We first describe what the check of an
+added clause $D$ does, as far as the argument needs it. It keeps a set of literals assumed true, which starts with the
+negations of the nonzero literals of $D$, and goes through the hint clauses in order. It adds a literal $u\neq0$ of a hint
+clause to the assumed literals only if every other literal of that clause is the negation of an assumed literal or
+the literal $0$; and it accepts $D$ only on reaching a hint clause each of whose literals is the negation of an assumed
+literal or the literal $0$. Now let $\alpha$ be an assignment that makes all hint clauses true, and suppose that all
+literals of $D$ are false under $\alpha$. By induction along the hints, every assumed literal is true under $\alpha$:
+the first ones are the negations of nonzero literals of $D$; and when a hint clause adds a literal $u$, its other literals
+are false under $\alpha$ (negations of assumed literals, true by the induction hypothesis, or the literal $0$, which is
+never true), so $u$ is true, since $\alpha$ makes the hint clause true. At the hint clause where $D$ is accepted, all
+literals are then false under $\alpha$, although $\alpha$ makes that clause true, a contradiction. So $D$ is true
+under every assignment that makes all hint clauses true. The initial state stores the clauses of $G$, so the first invariant holds there, and adding a clause with such a
+derivation from stored clauses, or deleting a clause, keeps it. The flag \emph{done} is set only when the empty clause
+is added, and the empty clause is true under no assignment; so by the first invariant no assignment satisfies $G$ once
+\emph{done} is set, which is the second invariant. For the acceptance line: if $\mathrm{parse}(s)=(\nu',G')$, then $G'$
+is the clause list $G$ that the parser returned and that the checker ran on, because $\mathrm{parse}$ is a function, so
+$\operatorname{UNSAT}(G')$; this is $\operatorname{UNSAT}_{\mathrm{text}}(s)$.
+\end{proof}
+
+\begin{remark}[what the second checks rest on]\label{rem:S-VERDICT.secondcaveats}
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+\item Both checkers run as compiled code, not in the kernel: ``both run natively (E4). No person has reviewed either
+checker.'' (\dirn{REVIEW.md}, \S5.)
+\item For Lean core's checker the project's driver reads the DIMACS text into the library's representation with a
+reader that is not verified: ``the DIMACS reader is not verified but checked per text'' (LEANLRAT20261125, \S2). In
+its strict form the driver accepts only if the library's printer reproduces the input text byte for byte; a tolerant
+form, which allows a header with more variables than the clauses use, was used for one certificate (same section). In
+THMA20261201 (rows C1--C3 and C7) the checker read, for each kept proof, a copy with consecutive clause numbers that a
+program which is not trusted made (THMA20261201, \S3). A renumbered proof is another proof of the same formula, so
+this does not change what is refuted.
+\item For the streaming checker, the program that reads the proof stream is not verified: ``The reader is not
+verified and need not be: whatever steps it finds, the proof fields hold.'' (LEANLRAT20261125\slash stream, \S2.) In
+particular, the reader ends a list of hints at the first negative hint; in the words of its source comment, ``a
+negative hint ends the list: the step is then rejected or the next line is garbage''
+(\dirn{archive/es7-2026-10-19/results/LEANLRAT20261125/stream/src/LratS/Stream.lean}). Whatever the reader extracts,
+every clause that the checker adds passes the test of unit propagation of Proposition~\ref{prop:S-VERDICT.second}(b),
+so a resolution-asymmetric-tautology step is never accepted as such; the record's summary that ``steps with negative
+hints are rejected'' (same record, \S2) is to be read in this way. The proof bytes are tied to the recorded hashes in
+a second pass over the decompressed stream, not in the same pass (same record, \S6).
+\item In an earlier binary of the streaming checker, the memory reserved for the variables of the header overflowed
+for a header that declares $2^{60}$ variables, and the program then read out of bounds; a satisfiable formula with
+such a header was accepted in some runs. The defect lay in the execution of the program, outside what the soundness
+proof covers, that is, in the part that (E4) covers. The source now refuses headers above $10^8$ variables, and all
+runs that count were repeated with the fixed binary. The record adds: ``The fixed source (one added check, see
+\texttt{src/LratS/Stream.lean}) and its binary were not reviewed or fuzzed again; the evidence for them is the clean
+rebuild, the axiom audit of \S2, the 16 controls and the 204 runs.'' (LEANLRAT20261125\slash stream, \S3.)
+\item For row D11 the second check is of a restriction: a program that is not trusted restricted the formula and the
+proof to the clauses that the proof uses, a script compared every clause of the restricted formula byte for byte with
+the clause of the same number in the text, and the streaming checker accepted the restricted pair (OCT9LEAN20261201,
+\S5). If that comparison is right, the restricted formula is contained in the text's clause list, and its
+unsatisfiability implies that of the clause list by Lemma~\ref{lem:S-VERDICT.bridge}(a).
+\end{enumerate}
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{What is not claimed}\label{sec:S-VERDICT.limits}
+
+\begin{remark}[limits]\label{rem:S-VERDICT.limits}
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+\item The verdicts are not checked by the Lean kernel; they rest on \cakelpr{}, item (E2). Item (E3) is tested, not
+proved, and item (E1) is checked by compiled code, not proved. The second checks do not change this
+(Section~\ref{sec:S-VERDICT.second}).
+\item For the two Lean theorems on $\ES(8)$ that \dirn{REVIEW.md} describes, $\ES(8)\le310$ (with no hypotheses) and
+$\ES(8)\le302$, ``the compiled files (oleans) that the final check imports are pinned by SHA-256. The kernel does not
+re-derive them from source during that check.'' (\dirn{REVIEW.md}, \S3.) The record of $\ES(8)\le302$
+adds: ``One build on one machine; the imported oleans are hash-pinned, not recompiled.''
+(\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md}.) A restore of the project's archive was
+tested on other records, but ``the 302 chain (hundreds of CPU-hours)'' is listed under ``Not tested''
+(\dirn{archive/es7-2026-10-19/results/CLEANUP20261130/data/RESTORE.md}).
+\item The statements of this subsection, and the hypotheses described in Table~\ref{tab:S-VERDICT.rows}, are read from
+the Lean definitions and theorem statements, not from the comments of the Lean sources; some comments are stale, and
+two docstrings in the Lean sources of the compositions of $\ES(8)$ bounds that the record FORMAL20261122 audited are
+wrong, with ``no effect on proofs''
+(\dirn{archive/es7-2026-10-19/results/FORMAL20261122/README.md}, \S2).
+\item No person has reviewed $\ES(8)\le302$: ``Not reviewed by any person.'' (RESULTS.md, header.) The review status of
+each other result is given with that result.
+\end{enumerate}
+\end{remark}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.68\linewidth}@{}}
+\toprule
+notion & Lean counterpart\\
+\midrule
+Definition~\ref{def:S-VERDICT.clauses} (clause lists, satisfiability, $\operatorname{UNSAT}$) & \lean{EncB.LitSat},
+\lean{EncB.DimacsSat}, \lean{EncB.DimacsSatisfiable}; $\operatorname{UNSAT}(G)$ is the negation of
+\lean{EncB.DimacsSatisfiable}\\
+Definition~\ref{def:S-VERDICT.text} (printed text) & \lean{EncB.render}, with \lean{EncB.headerR}, \lean{EncB.bodyR},
+\lean{EncB.pushClauseR} and the decimal printer \lean{EncB.pushNat}, \lean{EncB.pushInt}. Printers:
+\lean{RowEnc.rowText} and \lean{N66R15Enc.certText} (by definition); \lean{EncB.cnfText} (equal to \lean{EncB.render}
+of the clause list with the cube's unit clauses by \lean{EncB.renderCube_eq}), with \lean{HT.textOf},
+\lean{Oct9.textOf}, \lean{EncB.Cut4.cutText}; the printed lists \lean{N66R15Enc.printClauses}; $\mathrm{utf8}$ is
+core's \lean{String.toUTF8}\\
+Definition~\ref{def:S-VERDICT.parser} (reference parser) & \lean{EncB.parseDimacs}, \lean{EncB.parseDimacsChars},
+the automaton \lean{EncB.bodyStep}, the examples \lean{EncB.parseDimacs_example} and the thirteen theorems
+\lean{EncB.parseDimacs_rejects_count} to \lean{EncB.parseDimacs_rejects_plus}; $\mathrm{parse}_{\mathrm{byte}}$ is
+\lean{EncB.parseDimacsBytes}\\
+Definition~\ref{def:S-VERDICT.forms} (verdict hypotheses) & text form: \lean{HT.TextUnsat}, \lean{Oct9.TextUnsat},
+and written out in \lean{EncB.Geo.sixfold_es8_of_texts}, \lean{EncB.Geo7.sevenfold_es8_of_text},
+\lean{EncB.Cut4.fourfold_heptagon_of_text}; byte form: \lean{RowGeo.RowsTextUnsat}; clause-list form:
+\lean{N66R15Enc.CubesUnsat105R}, \lean{N66R15Geo.RowCertsUnsat}, \lean{EncB.CubesUnsat64}\\
+Definition~\ref{def:S-VERDICT.normal} (normalized renumbering) & \lean{HT.encodeL} (with \lean{HT.dedupL},
+\lean{HT.isTaut}, \lean{HT.normC}, \lean{HT.codesOf}), \lean{EncB.Cut4.encodeOf}, \lean{Oct9.encodeOf} (with
+\lean{EncB.allCodesOf}); numbering \lean{EncB.numberMap}, \lean{EncB.renumberLit}; true code literals
+\lean{EncB.CodeLitHolds}; the constant removed: \lean{Tri.simpC}, \lean{Tri.textT}\\
+Proposition~\ref{prop:S-VERDICT.links} (objects) & $\Phi_{\mathrm{row}}$, $\nu_{\mathrm{row}}$: \lean{RowEnc.rowCnf},
+\lean{RowEnc.rowNv}, the allocated codes $A_k$: \lean{RowEnc.allocCodes}; $\Phi_{\mathrm{cert}}$,
+$\nu_{\mathrm{cert}}$: \lean{N66R15Enc.certCnf}, \lean{N66R15Enc.nvOf}; the check of the certificate data:
+\lean{N66R15Enc.certOk}; positions: \lean{N66R15Enc.subCnfChecked}; the lists of templates and cores:
+\lean{N66R15Enc.templates}, \lean{N66R15Enc.cores}; cubes and leaf cubes: \lean{N66E15.Cube}, \lean{N66E15.leaves105};
+$\Phi_{\mathrm{full}}$, $\nu_{\mathrm H}$: \lean{N66E15.fullCnf}, \lean{N66E15.nvHeader}; $\Pi$:
+\lean{N66R15Enc.printClauses}; $F_B\wedge C_i$: \lean{EncB.cubeCnf} of \lean{EncB.encB} and \lean{EncB.cubes64}\\
+Definition~\ref{def:S-VERDICT.modulo}(i) (the label Lean-checked) & the legend's entry: ``checked by the Lean 4 kernel
+(Lean 4.24.0; Mathlib v4.24.0, commit \texttt{f897ebcf}), with no \lean{sorry} and no axioms beyond \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}'' (RESULTS.md, status labels); checked with \texttt{\#print axioms} in
+each record\\
+Section~\ref{sec:S-VERDICT.second} (second checkers) & \lean{Std.Tactic.BVDecide.LRAT.check} (core library of
+Lean~4.24.0); \lean{LratS.St}, \lean{LratS.St.add}, \lean{LratS.St.del}, \lean{LratS.checkText},
+\lean{LratS.report}\\
+\bottomrule
+\end{tabular}
+\caption{Lean counterparts of the notions of this subsection. The declarations are in the records ENCBLEAN
+(namespace \lean{EncB}), THMA20261201 (\lean{HT}, \lean{Tri}), OCT9LEAN20261201 (\lean{Oct9}), FORMAL20261122\slash fourfold
+(\lean{EncB.Cut4}), FORMAL20261122\slash res118-rowblocks (\lean{RowEnc}, \lean{RowGeo}), FORMAL20261122\slash
+n66-l15-rows (\lean{N66R15Enc}, \lean{N66R15Geo}, \lean{N66R15}), FORMAL20261122\slash n66-level15 (\lean{N66E15}) and
+LEANLRAT20261125\slash stream (\lean{LratS}), except those of the core library. The statements
+are mapped in their status lines.}
+\label{tab:S-VERDICT.map}
+\end{table}
