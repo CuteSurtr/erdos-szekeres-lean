@@ -1,0 +1,2004 @@
+% references.bib -- shared bibliography of the three ES papers (papers/common/references.bib), style amsplain.
+% Written in the bibliography step of 3 December 2026 from the records of the project repository, branch main at
+% commit 997b1f3c9 (the authority), and the Mac branch mac-finish-2026-12-01 at c33a39a36 where tagged mac-finish.
+%
+% Sources and rules.
+% - Field values are copied from the repository sources named in the "% src:" line above each entry; nothing is
+%   completed from memory. Primary source: the bibliography of the draft P1 (WRITEUP/P1/p1.tex, lines 1236-1319,
+%   after the citation audit of 25 November 2026) for its works, then R/LIT/references.bib, then the notes, then the
+%   record that cites the work. R/ abbreviates archive/es7-2026-10-19/results/.
+% - Where a field is missing or the sources disagree, the entry keeps the authority's form and its note says what is
+%   missing or disputed (register R-L4 of the paper plan). Works that the project did not read are marked in the note
+%   as the records mark them ("not read", "not opened in full", "only the abstract was read"); where the records
+%   disagree on what was read, the note gives each record's mark with the record's date.
+% - "not recorded" in a note, and "MISSING" in a comment, mean: in no file of the repository (main at 997b1f3c9,
+%   mac-finish-2026-12-01 at c33a39a36; the SAT formulas and proofs, *.cnf and *.lrat, were not searched), as found by
+%   repository-wide searches for the identifiers of every entry that says so, on 3 and 4 December 2026. It is a
+%   statement about the project's records, not about the work.
+% - amsplain prints neither doi nor url nor eprint, and it lowercases titles. So the doi, eprint and url fields are
+%   kept as data, the identifiers a reader needs are also printed through howpublished or note, and every title has
+%   one extra pair of braces. Accents are written in braced LaTeX form, e.g. Erd{\H{o}}s. The file is ASCII.
+% - Never cite inside a note: an entry cited only from another entry stays undefined after one BibTeX run.
+% - Keys: P1's keys where P1 has the work; then the keys of the notes and of PROOFS20261108; otherwise author-year
+%   style, or a short name where the records give no author or year.
+%
+% Works named in the records for which no entry can be built (cite as indicated, or not at all):
+% - Makai and Turan, ES(5) = 9 (unpublished): cite ES35, p. 463, and ES61, as P1 does (p1.tex:94-95).
+% - E. Klein, ES(4) = 5: cite ES35, as P1 does.
+% - Valtr's construction (a private communication to Baek and Balko): cite BB25, section 4 and section 6.1.
+% - The Haiman-Kahn construction: cite BLSWZ99, section 8.3.
+% - The theorem of Las Vergnas on extensions from localizations (named, from working notes or general knowledge and
+%   unverified, in a record on mac-finish, R/INVOLUTIONCENTRE20261201/README.md:27-30; main's
+%   R/ROADMAP20261115/ABSAT8_INDEPENDENT.md:67 names Las Vergnas' characterization of single-element extensions), and
+%   the books of Soifer and Kharazishvili (listed as not inspected, R/SYMEVEN/README.md:215-216): no bibliographic data
+%   recorded. Rosta 2004: a name and a year only (R/NOVELTY20261115/WATCH_1118.md:134).
+% - Recorded by title or by a catalogue record only, and not read, so no entry is built: Matousek, Lectures on Discrete
+%   Geometry (Chapter 3, table of contents only); Brass, Moser and Pach, Research Problems in Discrete Geometry
+%   (publisher metadata only); Scheucher's 2019/20 TU Berlin dissertation (a Math Genealogy record and a search snippet
+%   only) (docs/RELATED_WORK_2026-10-14.md:1521-1528); Baek's thesis (a Math Genealogy record; on another topic,
+%   R/MIRRORETV/lit/searches.tsv:48).
+% - The Overmars set (cited inside HS24): the records give Overmars 2003, DCG 29, and the report UU-CS-2001-07, with
+%   links (docs/RELATED_WORK_2026-10-14.md:441-442; archive/es7-2026-10-19/plan/es7_methods.md:82). No paper unit
+%   cites it so far; an entry can be built on request.
+% - Kissat (the solver of Dumitru's reported run): no bibliographic data in the records.
+%
+% The project's own material (section C). Supp is P1's key: the supplementary material, i.e. the record directories
+% that the index RESULTS.md links for rows A1, B5, C1-C11 and D1-D11 and for the ES(8) <= 302 block (listed in the
+% entry; one of them, under experiments/, is given from the repository root). Cite a record directory as
+% \cite[\dirn{archive/es7-2026-10-19/results/<DIR>}]{Supp}, with the path from the repository root (WRITING_RULES
+% section 4; P1 wrote such paths relative to the results directory). Repo is the repository as a whole (Lean library,
+% docs, experiments and records); \cite[\dirn{<path from the root>}]{Repo} works for any path in it. Neither prints the
+% repository's web address: it names the author's account (WRITING_RULES section 4). Whether to print it is the
+% author's decision (an open item).
+%
+% Look-alike entries kept apart: BB25 (SoCG 2025, read; its note names the journal version) and BB26 (journal version
+% alone, not read); BV15 (ENDM 2015, read) and BV17 (EJC 2017, not read); ETV93 (report, read) and ETV96 (journal, not
+% read); TV98 and TV05; CakeLPR (P1: journal version, conference version in its note) and THM21 (conference version
+% alone; cite one of the two); BS89MZ and BS89LNM; E. Mackey (Mac25, SMQH25) and J. Mackey (SMHM24); Sche14, Sche20 and
+% Sche23.
+%
+% Keys (key -- what it is [origin of the key, or a reminder of a status]). The bracketed tags are not exhaustive: a
+% work's read status, and any dispute about it, are given in its note, whether or not its tag here repeats them:
+%   Bae25                J. Baek, On the Erd{\H{o}}s--Tuza--Valtr conjecture, European J. Combin. 124 (2025) [P1]
+%   BB25                 J. Baek and M. Balko, The Erd{\H{o}}s--Szekeres conjecture revisited, SoCG 2025, LIPIcs 332 [P1; its note names the journal version]
+%   BV17                 M. Balko and P. Valtr, A SAT attack on the Erd{\H{o}}s--Szekeres conjecture, European J. Combin. 66 (2017) [P1; not read]
+%   CaDiCaL              A. Biere et al., CaDiCaL 2.0, CAV 2024, LNCS 14681 [P1]
+%   LRAT17               L. Cruz-Filipe et al., Efficient certified RAT verification, CADE-26, LNCS 10395 [P1]
+%   Lean4                L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, CADE-28 [P1]
+%   DT                   drat-trim (GitHub repository; issue 31, issue 42, pull request 43, commits) [P1]
+%   Dum25                B. Dumitru, Notes on the 33-point Erd{\H{o}}s--Szekeres problem, arXiv:2512.24061 (2025) [P1; name form disputed]
+%   ES35                 P. Erd{\H{o}}s and G. Szekeres, A combinatorial problem in geometry, Compositio Math. 2 (1935) [P1]
+%   ES61                 P. Erd{\H{o}}s and G. Szekeres, On some extremum problems in elementary geometry (1960/61) [P1]
+%   ETV96                P. Erd{\H{o}}s, Zs. Tuza and P. Valtr, Ramsey-remainder, European J. Combin. 17 (1996) [P1; not read]
+%   GGTW25               B. Georgiev, J. G{\'o}mez-Serrano, T. Tao and A. Z. Wagner, Mathematical exploration and discovery at scale, arXiv:2511.02864v3 [P1; P1's audit checked section 38 of v3 (6 Nov 2026); other records: 6.38, 6.58]
+%   HS24                 M. J. H. Heule and M. Scheucher, Happy ending: an empty hexagon in every set of 30 points, TACAS 2024 [P1]
+%   HMPT20               A. F. Holmsen, H. Nassajian Mojarrad, J. Pach and G. Tardos, Two extensions of the Erd{\H{o}}s--Szekeres problem, JEMS 22 (2020) [P1]
+%   KKS70                J. D. Kalbfleisch, J. G. Kalbfleisch and R. G. Stanton, A combinatorial problem on convex n-gons (1970) [P1]
+%   KK26                 V. Koshelev and A. Koshka, Combinatorial geometry of Erd{\H{o}}s--Szekeres type problems, arXiv:2604.20120 [P1]
+%   KPH26                A. Krapivin, B. Przybocki and M. J. H. Heule, Toward satisfiability modulo realizability, arXiv:2607.02958; CICM 2026 [P1]
+%   Mac25                E. Mackey, Pinwheels and Polygons, M.S. thesis, Carnegie Mellon University, CMU-CS-25-108 (2025) [P1]
+%   Mar19                F. Mari{\'c}, Fast formal proof of the Erd{\H{o}}s--Szekeres conjecture ... at most 6 points, J. Automat. Reason. (2019) [P1]
+%   Mathlib              The mathlib Community, The Lean mathematical library, CPP 2020 [P1]
+%   MS00                 W. Morris and V. Soltan, The Erd{\H{o}}s--Szekeres problem on points in convex position -- a survey (2000) [P1]
+%   MV16                 H. Nassajian Mojarrad and G. Vlachos, An improved upper bound for the Erd{\H{o}}s--Szekeres conjecture, DCG 56 (2016) [P1; peer-reviewed bound 408]
+%   Sche20               M. Scheucher, Two disjoint 5-holes in point sets, Comput. Geom. 91 (2020) [P1; not read per P1; read status disputed]
+%   Sche23               M. Scheucher, A SAT attack on Erd{\H{o}}s--Szekeres numbers in R^d and the empty hexagon theorem, Comput. Geom. Topol. (2023) [P1]
+%   Sch26                M. Schroeder, Erd{\H{o}}s--Szekeres: upper bounds for convex heptagons and octagons, version-1 archive, 19 September 2026 [P1; preprint, data and code]
+%   SMHM24               B. Subercaseaux, J. Mackey, M. J. H. Heule and R. Martins, ... minimizing pentagons in the plane, CICM 2024 [P1; not read per P1; read status disputed]
+%   SNGCCH24             B. Subercaseaux et al., Formal verification of the empty hexagon number, ITP 2024 [P1]
+%   SMQH25               B. Subercaseaux, E. Mackey, L. Qian and M. J. H. Heule, Automated symmetric constructions in discrete geometry, arXiv:2506.00224v1; CICM 2025 [P1]
+%   Suk17                A. Suk, On the Erd{\H{o}}s--Szekeres convex polygon problem, J. Amer. Math. Soc. 30 (2017) [P1]
+%   SP06                 G. Szekeres and L. Peters, Computer solution to the 17-point Erd{\H{o}}s--Szekeres problem, ANZIAM J. 48 (2006) [P1]
+%   CakeLPR              Y. K. Tan, M. J. H. Heule and M. O. Myreen, cake_lpr: journal version (Int. J. Softw. Tools Technol. Transf. 25, 2023) with the TACAS 2021 version in its note [P1]
+%   BV15                 M. Balko and P. Valtr, A SAT attack on the Erd{\H{o}}s--Szekeres conjecture, ENDM 49 (2015) [notes; read]
+%   THM21                Y. K. Tan, M. J. H. Heule and M. O. Myreen, cake_lpr: verified propagation redundancy checking in CakeML, TACAS 2021 [note symmetric_es7]
+%   ZLRO26               Z. Zeng, One-sided parity compression ... 33-point Erd{\H{o}}s--Szekeres problem, SSRN 7334758 (2026) [note; author list disputed]
+%   AAK02                O. Aichholzer, F. Aurenhammer and H. Krasser, Enumerating order types for small point sets, Order 19 (2002) [note]
+%   BK01                 I. B{\'a}r{\'a}ny and G. K{\'a}rolyi, Problems and results around the Erd{\H{o}}s--Szekeres convex polygon theorem, JCDCG 2000 [note]
+%   Epp18                D. Eppstein, Forbidden Configurations in Discrete Geometry, Cambridge University Press (2018) [note; read in part]
+%   OEIS                 The On-Line Encyclopedia of Integer Sequences (A000245, A000346, A006788) [note]
+%   TV05                 G. T{\'o}th and P. Valtr, The Erd{\H{o}}s--Szekeres theorem: upper bounds and related results, MSRI Publ. 52 (2005) [note; bounds 127, 463]
+%   Roc70                R. T. Rockafellar, Convex Analysis (1970) [PROOFS20261108]
+%   Rud76                W. Rudin, Principles of Mathematical Analysis, 3rd ed. (1976) [PROOFS20261108]
+%   Supp                 Supplementary material [P1's key]: the record directories that RESULTS.md links for rows A1, B5, C1-C11, D1-D11 and ES(8) <= 302
+%   Repo                 The project repository erdos-szekeres-lean (GitHub), branch main, commit 997b1f3c9 [no web address: it names the author's account]
+%   BaeLean              J. Baek, erdos-tuza-valtr (Lean 4 code of his theorem; GitHub jcpaik), adapted in ErdosSzekeres/Vendor/ETV
+%   SneedFeedRepo        sneed-and-feed/lean-theorems-1 (GitHub; CC0 Lean prerequisites adapted in ErdosSzekeres/Vendor)
+%   BB26                 J. Baek and M. Balko, The Erd{\H{o}}s--Szekeres conjecture revisited, J. Combin. Theory Ser. A 222 (2026) [journal version alone; not read]
+%   CG98                 F. R. K. Chung and R. L. Graham, Forced convex n-gons in the plane, DCG 19 (1998)
+%   KP98                 D. J. Kleitman and L. Pachter, Finding convex sets among points in the plane, DCG 19 (1998)
+%   TV98                 G. T{\'o}th and P. Valtr, Note on the Erd{\H{o}}s--Szekeres theorem, DCG 19 (1998) [bound C(2n-5,n-2)+2]
+%   Vla15                G. Vlachos, On a conjecture of Erd{\H{o}}s and Szekeres, arXiv:1505.07549 (2015) [full text read]
+%   NY16                 S. Norin and Y. Yuditsky, Erd{\H{o}}s--Szekeres without induction, DCG 55 (2016)
+%   DDSZ23               G. Dam{\'a}sdi, Z. Dong, M. Scheucher and J. Zeng, Saturation results around the Erd{\H{o}}s--Szekeres problem, arXiv:2312.01223
+%   DFH18                F. Duque, R. Fabila-Monroy and C. Hidalgo-Toscano, Point sets with small integer coordinates and no large convex polygons [year disputed]
+%   MMI09                H. Miyata, S. Moriyama and H. Imai, Analyzing automorphism groups of oriented matroids by SDP, RIMS Kokyuroku 1641 (2009)
+%   MMI09pjo             H. Miyata, S. Moriyama and H. Imai, Deciding non-realizability of oriented matroids by SDP (Pacific J. Optim.; not obtained)
+%   BR90                 J. Bokowski and J. Richter, On the finding of final polynomials, European J. Combin. 11 (1990)
+%   BS89MZ               J. Bokowski and B. Sturmfels, An infinite family of minor-minimal nonrealizable 3-chirotopes, Math. Z. 200 (1989)
+%   BS89LNM              J. Bokowski and B. Sturmfels, Computational Synthetic Geometry, LNM 1355 (1989) [not read]
+%   Sche14               M. Scheucher, On Order Types, Projective Classes, and Realizations, bachelor's thesis, TU Graz (2014)
+%   BLSWZ99              A. Bj{\"o}rner, M. Las Vergnas, B. Sturmfels, N. White and G. M. Ziegler, Oriented Matroids, 2nd ed. (1999) [publisher's record cited; Mac records: unverified]
+%   RG96                 J. Richter-Gebert, Two interesting oriented matroids, Documenta Math. 1 (1996)
+%   Jav26                T. Jav{\r{u}}rek, Uncovered hull vertices and upper bounds for convex polygons, Figshare (2026) [not peer-reviewed]
+%   War24                P. B. Warrier, The physiognomy of the Erd{\H{o}}s--Szekeres conjecture, Math. Student 93 (2024)
+%   CK71                 V. Chv{\'a}tal and J. Koml{\'o}s, Some combinatorial theorems on monotonicity, Canad. Math. Bull. 14 (1971)
+%   ETV93                Erd{\H{o}}s, Tuza and Valtr, Ramsey-remainder, FU Berlin report B 93-01 (1993) [read]
+%   AK05                 Aichholzer and Krasser, Abstract order type extension and new results on the rectilinear crossing number, EWCG 2005
+%   CGHSTU11             J. Cano, A. Garc{\'\i}a, F. Hurtado, T. Sakai, J. Tejel and J. Urrutia, Blocking the k-holes of point sets on the plane (2011)
+%   AichGames            Aichholzer et al., Erd{\H{o}}s--Szekeres-type games, EuroCG 2019 [read]
+%   Bal17                Balko, Ramsey-type results for ordered hypergraphs, thesis, Charles University (2017) [not read]
+%   Sze26                S. Szeider, Streaming LRAT Certificates into Lean Theorems, arXiv:2607.00815 (2026)
+%   HSS26                Hu, Shao and Shen, A new upper bound for the Erd{\H{o}}s--Szekeres conjecture, arXiv:2611.29344v1 (2026)
+%   Par03                Parrilo (2003), sums-of-squares certificates [stub]
+%   FMM13                Fukuda, Miyata and Moriyama, arXiv:1204.0645v2 (DCG 2013) [stub]
+%   Miy13                Miyata, arXiv:1301.6451v5 (v1: 2013, per a Mac record that calls it unverified) [stub]
+%   BW81                 Borwein and Wolkowicz (1981), facial reduction [stub]
+%   DHL                  Dehnhardt, Harborth and L{\'a}ngi, A partial proof of the Erd{\H{o}}s--Szekeres conjecture for hexagons [stub; Lemma 1]
+%   Mathar               R. J. Mathar, Tightly Circumscribed Regular Polygons, arXiv:1301.6293 [stub; eq. (12)]
+%   HL10                 Hang Lung Mathematics Awards 2010, The Erd{\H{o}}s--Szekeres Conjecture ('Happy End Problem') [stub; 5-fold 16-point set]
+%   AFM                  {\'A}brego and Fern{\'a}ndez-Merchant, Bounds on the crossing number of m-fold symmetric configurations, CGT 5(2) [stub]
+%   MPZ                  Mulrenin, Pohoata and Zakharov, Color avoidance for monotone paths, arXiv:2411.19823 [stub]
+%   Tatarevic            M. Tatarevic, An upper bound of 60 for the Ramsey number R(3,3,3,3), arXiv:2610.36648 [stub]
+%   AdamBloom            Adamczewski and Bloom, FrontierMath Erd{\H{o}}s, arXiv:2609.25050 [stub]
+%   Bae18                J. Baek, KAIST seminar abstract, 10 Sept 2018
+%   MoSh14               Moshkovitz and Shapira, arXiv:1206.4001 (Adv. Math. 262, 2014) [stub]
+%   FPSS12               Fox, Pach, Sudakov and Suk, Erd{\H{o}}s--Szekeres-type theorems for monotone paths and convex bodies, arXiv:1105.2097 (Proc. LMS 2012) [stub]
+%   Sei59                Seidenberg (1959) [stub; not read]
+%   Schewe08             Schewe, arXiv:0801.2582 (DCG; 2008 or 2008/10) [stub]
+%   Marshall             Marshall, Zenodo record 23842786 [stub]
+%   LeanPool             Lean Pool, arXiv:2609.25199 (2026) [stub; full text read]
+%   Florath              Florath, arXiv:2606.16688 [stub]
+%   EdouNze              Edou Nze, Zenodo deposit 22132975 (2026) [stub]
+%   BhatBhat             Bhattacharjee and Bhattacharya, Zenodo deposit 23485633 (2026) [stub]
+%   Romig                Romig, Zenodo deposit 22998974 [stub; not opened in full]
+%   Anderson             Anderson, Zenodo deposit 17490793 [stub]
+%   Walker               Walker, OSF deposit bvdqw [stub]
+%   Kar01                K{\'a}rolyi, Discrete Appl. Math. 109 (2001) [stub; not opened in full]
+%   KT12                 K{\'a}rolyi and T{\'o}th, DCG 48 (2012) [stub; not opened in full]
+%   PV02                 P{\'o}r and Valtr, DCG 28 (2002) [stub]
+%   MS16                 Morris and Soltan, a book chapter (2016) [stub]
+%   Suk25                Suk, a survey (2025; zbMATH 8144033) [stub]
+%   Bon74                Bonnice (1974) [stub; not accessed]
+%   Deh81                Dehnhardt, Diplomarbeit (1981) [stub; not accessed]
+%   DHKS                 Devillers, Hurtado, K{\'a}rolyi and Seara (author-hosted PDF) [stub]
+%   Str13                Strunk, Two upper bounds for the Erd{\H{o}}s--Szekeres number with conditions, DCG 49 (2013) [stub]
+%   BalkoORS             Balko, A Survey on Ordered Ramsey Numbers, arXiv:2502.02155 [year 2025 or 2026]
+%   BSV24                Balko, Scheucher and Valtr, arXiv:2203.07518 (DCG 72, 2024) [stub]
+%   Val07                P. Valtr, Open caps and cups in planar point sets, Discrete Comput. Geom. 37 (2007) [KAM preprint read; a later record: abstract only]
+%   FMN                  K. Fukuda, S. Moriyama and H. Nakayama, Every non-Euclidean oriented matroid admits a biquadratic final polynomial, arXiv:math/0510500 (2005) [abstract read]
+%   Ger06                Gerken, a TUM thesis (2006) [stub; not read]
+%   GRP                  Garber and Rold{\'a}n-Pensado, arXiv:1801.07238 [stub]
+%   OWR24                Oberwolfach Report 2024/3, Discrete Geometry [stub]
+%   Dzuk                 D{\v{z}}uklevski et al., arXiv:2505.15366 (Theoret. Comput. Sci. 1077, 2026) [stub; abstract read]
+%   Val14                Valtr, The Happy End Theorem and Related Results (2014), invited abstract [stub]
+%   KS95                 Kalbfleisch and Stanton, Utilitas Math. 47 (1995) [stub; not inspected]
+%   Lov79                Lov{\'a}sz (1979), the 2^(n-2)-point construction in his form [stub]
+%   DKMTWZ21             Dam{\'a}sdi, Keszegh, Malec, Tompkins, Wang and Zamora, Saturation problems in the Ramsey theory ..., arXiv:2004.06097 [stub]
+%   Jungic               V. Jungi{\'c}, Introduction to Ramsey Theory: lecture notes (online text)
+%   GLitRepo             GLitchfield/erdos-szekeres-convex-poly (Lean 4; Toth-Valtr, Suk- and HMPT-type bounds)
+%   gotrevorRepo         gotrevor/es7-ladder (SAT; P(7,5,6) at 26)
+%   linrockRepo          linrock/math-proofs, erdos-107 (Lean)
+%   meesuRepo            meesu/isabelle-convex-polygon (Isabelle/HOL)
+%   jcpaikRepo           jcpaik/erdos-szekeres-sat (SAT encoder for ETV instances)
+%   BrettReyRepo         BrettRey/erdos-problem-107
+%   TeorthRepo           teorth/erdosproblems (data file of the Erd{\H{o}}s problems)
+%   SMQHRepo             bsubercaseaux/automatic-symmetries (code of SMQH25)
+%   DumRepo              bogdan27182/esc-paper (B. Dumitru's generator es_sat_gen.py)
+%   MathlibArchive       mathlib Archive, AscendingDescendingSequences.lean
+%   FormalConj107        formal-conjectures, ErdosProblems/107.lean
+%   WikiHappyEnd         Wikipedia, Happy ending problem
+%   MathWorld            MathWorld, Happy End Problem
+%   ErdosProblems107     erdosproblems.com/107
+%   ErdosProblemADay107  erdosproblemaday.com, report on problem 107 (machine-written)
+%   MO277192             MathOverflow question 277192 (2017)
+%   MO396018             MathOverflow question 396018
+%   MO429884             MathOverflow question 429884
+%   MSE5074510           Mathematics Stack Exchange question 5074510
+%   MSE3983965           Mathematics Stack Exchange question 3983965 (2021)
+%   Nor12                S. Norin, MathOverflow answer 91128 (13 March 2012)
+%   BVslides             Slides on the SAT attack of Balko and Valtr (Balko's web page)
+% 139 entries.
+
+
+% =====================================================================================================================
+% A. Works in the bibliography of the draft P1 (WRITEUP/P1/p1.tex, lines 1236-1319), under P1's keys
+% =====================================================================================================================
+
+% src: [main:R/WRITEUP/P1/p1.tex:1238-1239]; [main:R/C6C7REVIEW/LITERATURE.md:17]; [main:R/NOVELTY20261115/DELTA_PM_CHECK.md:78-80]
+% variant (older wording, notes): ``arXiv:2206.04260. Theorem numbers refer to the arXiv version.'' [main:R/WRITEUP/note/symmetric_es7.tex:463]
+% year conflict (paraphrase of the record): it dates the journal version European J. Combin. (2024) from a search-engine summary, volume and pages not verified [main:R/NOVELTY20261115/DELTA_PM_CHECK.md:78-80]
+% DOI appears only in C6C7REVIEW: ``DOI 10.1016/j.ejc.2024.104085'' [main:R/C6C7REVIEW/LITERATURE.md:17]
+% MISSING: issue; a page range (only the article number 104085 is printed). Not in R/LIT/references.bib (see MIRRORETV:218).
+% Theorem 1.6 of arXiv v2 is the statement P(n,4,n) (MIRRORETV:23-24, SYMLEAN:169-171).
+@article{Bae25,
+  author = {J.~Baek},
+  title = {{On the Erd{\H{o}}s--Tuza--Valtr conjecture}},
+  journal = {European J. Combin.},
+  volume = {124},
+  year = {2025},
+  pages = {104085},
+  doi = {10.1016/j.ejc.2024.104085},
+  eprint = {2206.04260v2},
+  archivePrefix = {arXiv},
+  note = {doi:\nolinkurl{10.1016/j.ejc.2024.104085}; arXiv:2206.04260v2. Theorem numbers refer to arXiv v2. One project record dates the journal version 2024, from a search-engine summary whose volume and pages it did not verify}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1240-1241]; [main:R/LIT/references.bib:137-142]; [main:R/C6C7REVIEW/LITERATURE.md:23]
+% variant: ``in \emph{41st International Symposium on Computational Geometry (SoCG 2025)}, LIPIcs~332, paper~13, 2025.'' [main:R/WRITEUP/note/symmetric_es7.tex:464]
+% Lemma 14's proof is omitted in this version: ``Lemma 14's proof is omitted in this conference version.'' [main:R/C6C7REVIEW/LITERATURE.md:23]
+% The pages 13:1--13:15 are printed in the note: amsplain prints the note of an inproceedings entry before its
+% pages, which would attach them to the journal version. BB26 is the journal version alone.
+@inproceedings{BB25,
+  author = {J.~Baek and M.~Balko},
+  title = {{The Erd{\H{o}}s--Szekeres conjecture revisited}},
+  booktitle = {SoCG 2025},
+  series = {LIPIcs},
+  volume = {332},
+  year = {2025},
+  doi = {10.4230/LIPIcs.SoCG.2025.13},
+  note = {pp.~13:1--13:15, doi:\nolinkurl{10.4230/LIPIcs.SoCG.2025.13}. The proof of Lemma~14 is omitted in this version. Journal version: J. Combin. Theory Ser.~A 222 (2026), 106195 (not read)}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1242-1243]; [main:R/LIT/references.bib:83-88]; [main:R/NOVELTY20261113B/README.md:297-298]; [main:R/NOVELTY20261113B/README.md:876]
+% never read in full: ``**Balko--Valtr, European J. Combin. 66 (2017) 13--23** ([DOI][bv17]). HTTP 403 for every searcher,'' [main:R/NOVELTY20261113B/README.md:297]
+@article{BV17,
+  author = {M.~Balko and P.~Valtr},
+  title = {{A SAT attack on the Erd{\H{o}}s--Szekeres conjecture}},
+  journal = {European J. Combin.},
+  volume = {66},
+  year = {2017},
+  pages = {13--23},
+  doi = {10.1016/j.ejc.2017.06.010},
+  url = {https://kam.mff.cuni.cz/~balko/ES_SAT},
+  note = {doi:\nolinkurl{10.1016/j.ejc.2017.06.010} (not read: the full text was not accessible to the project); data page \url{https://kam.mff.cuni.cz/~balko/ES_SAT}}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1244-1245]
+% MISSING: doi
+@inproceedings{CaDiCaL,
+  author = {A.~Biere and T.~Faller and K.~Fazekas and M.~Fleury and N.~Froleyks and F.~Pollitt},
+  title = {{CaDiCaL~2.0}},
+  booktitle = {Computer Aided Verification (CAV 2024)},
+  series = {LNCS},
+  volume = {14681},
+  publisher = {Springer},
+  year = {2024},
+  pages = {133--152}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1246-1247]
+% MISSING: doi
+% Hunt Jr. is braced so that BibTeX keeps P1's printed form.
+@inproceedings{LRAT17,
+  author = {L.~Cruz-Filipe and M.~J.~H.~Heule and W.~A.~{Hunt Jr.} and M.~Kaufmann and P.~Schneider-Kamp},
+  title = {{Efficient certified RAT verification}},
+  booktitle = {CADE-26},
+  series = {LNCS},
+  volume = {10395},
+  publisher = {Springer},
+  year = {2017},
+  pages = {220--236}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1248-1249]
+% MISSING: doi
+@inproceedings{Lean4,
+  author = {L.~de Moura and S.~Ullrich},
+  title = {{The Lean~4 theorem prover and programming language}},
+  booktitle = {CADE-28},
+  series = {LNCS},
+  volume = {12699},
+  publisher = {Springer},
+  year = {2021},
+  pages = {625--635}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1250-1252]
+% full text as cited: ``drat-trim, \url{https://github.com/marijnheule/drat-trim}: issue \#31 (22 July 2022), commits \texttt{cbd2915} (19 October 2022, fix) and \texttt{5cd8ac3} (21 April 2024, regression), issue \#42 and pull request \#43 (29 September 2026); master at \texttt{2e3b2dc}.'' [main:R/WRITEUP/P1/p1.tex:1250-1252]
+@misc{DT,
+  key = {drat-trim},
+  title = {{drat-trim}},
+  howpublished = {\url{https://github.com/marijnheule/drat-trim}},
+  url = {https://github.com/marijnheule/drat-trim},
+  note = {issue \#31 (22 July 2022), commits \texttt{cbd2915} (19 October 2022, fix) and \texttt{5cd8ac3} (21 April 2024, regression), issue \#42 and pull request \#43 (29 September 2026); master at \texttt{2e3b2dc}}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1253]; [main:R/LIT/references.bib:113-118]; [main:R/C6C7REVIEW/LITERATURE.md:21]; [main:RESULTS.md:135]; [main:R/LIT/RELATED.md:236-237]
+% name variants: references.bib key Bogdan2025 with ``author = {Dumitru, Bogdan},'' [main:R/LIT/references.bib:114]; RESULTS.md: ``B. C. Dumitru (arXiv:2512.24061)'' [main:RESULTS.md:135]
+% generator cited by SYM5: ``His public generator (`es_sat_gen.py`, repository github.com/bogdan27182/esc-paper), with zero offsets,'' [main:R/SYM5/README.md:25-26]
+% MISSING: version is v1 per the records (no later version seen to 18 Nov)
+% Register R-L4: RESULTS.md C4, SYM5, SYMLEAN, THMA and SYMMAX write B. C. Dumitru; LIT, P1 and PROOFS write
+% B. Dumitru. The form of P1 (the authority) is kept.
+@misc{Dum25,
+  author = {B.~Dumitru},
+  title = {{Notes on the 33-point Erd{\H{o}}s--Szekeres problem}},
+  howpublished = {arXiv:2512.24061},
+  year = {2025},
+  eprint = {2512.24061},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2512.24061},
+  note = {version~1 of 30 December 2025. Some project records give the author as B.~C. Dumitru; the arXiv metadata give Bogdan Dumitru, and the middle initial was not verified}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1254-1255]; [main:R/LIT/references.bib:1-6]
+% P1's page pin for Makai is p. 463 (corrected from 464 in commit 069b0ca3e)
+% P1 cites ES35 without a page for E. Klein's ES(4) = 5, and p. 463 for Makai's ES(5) = 9 as reported there
+% (Makai's proof is unpublished; p1.tex:94-95).
+@article{ES35,
+  author = {P.~Erd{\H{o}}s and G.~Szekeres},
+  title = {{A combinatorial problem in geometry}},
+  journal = {Compositio Math.},
+  volume = {2},
+  year = {1935},
+  pages = {463--470},
+  url = {http://www.numdam.org/item/CM_1935__2__463_0/}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1256-1257]; [main:R/LIT/references.bib:7-12]
+% Makai and Turan are credited here for ES(5) = 9 (p1.tex:95; PRIMEFOLD:225).
+@article{ES61,
+  author = {P.~Erd{\H{o}}s and G.~Szekeres},
+  title = {{On some extremum problems in elementary geometry}},
+  journal = {Ann. Univ. Sci. Budapest. E{\"o}tv{\"o}s Sect. Math.},
+  volume = {3--4},
+  year = {1960/61},
+  pages = {53--62},
+  url = {https://users.renyi.hu/~p_erdos/1960-09.pdf}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1258-1259]; [main:R/NOVELTY20261115/WATCH_1118.md:85-86]
+% P1 marks it (not read); the 1993 report was read instead (entry ETV93 in 5.3)
+@article{ETV96,
+  author = {P.~Erd{\H{o}}s and Zs.~Tuza and P.~Valtr},
+  title = {{Ramsey-remainder}},
+  journal = {European J. Combin.},
+  volume = {17},
+  year = {1996},
+  pages = {519--532},
+  doi = {10.1006/eujc.1996.0045},
+  note = {doi:\nolinkurl{10.1006/eujc.1996.0045} (not read; the technical report of 1993 was read instead)}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1260-1261]; [main:R/LIT/references.bib:169-175]; [main:R/WRITEUP/P1/p1.tex:53]; [main:R/WRITEUP/P1/p1.tex:261]; [main:R/WRITEUP/P1/README.md:244]; [main:R/WRITEUP/P1/README.md:258]; [main:R/WRITEUP/P1/README.md:477-481]; [main:docs/RESEARCH.md:146-148]; [main:docs/SAT.md:142]; [main:docs/SAT.md:153]; [main:archive/es7-2026-10-19/plan/es7_methods.md:1-6]; [main:archive/es7-2026-10-19/plan/es7_methods.md:102]; [main:R/WRITEUP/SYMMETRIC.md:3]; [main:R/WRITEUP/SYMMETRIC.md:298]; [main:R/C2FINAL/README.md:6]; [main:R/C2FINAL/README.md:183]; [main:R/AUDIT3/README.md:3]; [main:R/AUDIT3/README.md:232]; [main:R/ES8SYM/README.md:3]; [main:R/ES8SYM/README.md:240]; [main:R/SYMEVEN/README.md:6]; [main:R/SYMEVEN/README.md:201-202]; [main:R/PRIMEFOLD/README.md:6]; [main:R/PRIMEFOLD/README.md:231]; [main:R/LIT/RELATED.md:180-192]; [main:R/LIT/RELATED.md:223]; [main:R/LIT/references.bib:160]; [main:R/NOVELTY20261106/README.md:1]; [main:R/NOVELTY20261106/README.md:43]; [main:R/NOVELTY20261106/README.md:63]; [main:R/NOVELTY20261113B/README.md:1]; [main:R/NOVELTY20261113B/README.md:599]; [main:R/NOVELTY20261113B/README.md:923]; [main:R/NOVELTY20261115/LOWERBOUND_EV_CHECK.md:1]; [main:R/NOVELTY20261115/LOWERBOUND_EV_CHECK.md:19]; [main:R/NOVELTY20261115/WATCH_1118.md:1]; [main:R/NOVELTY20261115/WATCH_1118.md:51-52]; [main:R/WRITEUP/note/symmetric_es7.tex:10]; [main:R/WRITEUP/note/symmetric_es7.tex:452]; [main:R/WRITEUP/note/symmetric_es7.tex:456]; [main:R/WRITEUP/note/symmetric_es7.tex:470]; [main:R/WRITEUP/note/symmetric_extremal.tex:779-780]; [main:R/STATUS20261127/data/inventory.tsv:68]; [mac-finish:R/NEARMISS33_20261201/README.md:3]; [mac-finish:R/NEARMISS33_20261201/README.md:40-41]; [plan:inv/PLAN.md:1786-1791]
+% Designation of the Erdos-Szekeres item (review round 3, BIB3-M1). PLAN R-L4 lists this field as disputed and says to
+% follow P1 until the sources are resolved. P1, ``Draft P1, 6 November 2026'' [main:R/WRITEUP/P1/p1.tex:53], cites
+% ``\cite[\S38]{GGTW25}'' [main:R/WRITEUP/P1/p1.tex:261]. Its ``Revision after the audit (6 November 2026'' [main:R/WRITEUP/P1/README.md:244]
+% has the row ``v3 (22 Dec 2025) is current and its \S38 is still the Erd{\H{o}}s--Szekeres Happy Ending section'' [main:R/WRITEUP/P1/README.md:258],
+% which ends ``no symmetry stated), checked on 6 November 2026'' [main:R/WRITEUP/P1/README.md:258]. Version: in
+% ``the bibliography audit of 6 November'' [main:R/WRITEUP/P1/README.md:477] ``the audit corrected or completed'' [main:R/WRITEUP/P1/README.md:480]
+% five entries, among them the ``GGTW25 version'' [main:R/WRITEUP/P1/README.md:481].
+% The other designations in the records, in date order (each date from the record's own date line or heading):
+% - 4 October 2026, two research logs: ``arXiv:2511.02864v3, \S6.38'' [main:docs/RESEARCH.md:148], linking the anchor
+%   S6.SS38 of https://arxiv.org/html/2511.02864v3, under ``Frontier computational comparison (checked 2026-10-04)'' [main:docs/RESEARCH.md:146];
+%   ``section 6.38'' [main:docs/SAT.md:153], linking the same HTML page, under ``2026-10-04 search checkpoint'' [main:docs/SAT.md:142].
+% - 19 October 2026, a ``literature review (19 Oct 2026)'' [main:archive/es7-2026-10-19/plan/es7_methods.md:1]:
+%   ``problem 6.58 of'' [main:archive/es7-2026-10-19/plan/es7_methods.md:6] arXiv 2511.02864, read through a third-party
+%   text version of the paper that the line links; later in it, ``problem 58'' [main:archive/es7-2026-10-19/plan/es7_methods.md:102].
+% - 1 November 2026 (dates: SYMMETRIC.md:3, C2FINAL/README.md:6, AUDIT3/README.md:3, ES8SYM/README.md:3, SYMEVEN/README.md:6):
+%   ``arXiv:2511.02864, Problem 6.58:'' [main:R/WRITEUP/SYMMETRIC.md:298];
+%   ``arXiv:2511.02864 (Problem 6.58)'' [main:R/C2FINAL/README.md:183];
+%   ``arXiv:2511.02864 (Problem 6.58)'' [main:R/AUDIT3/README.md:232];
+%   ``arXiv:2511.02864v3, item 38'' [main:R/ES8SYM/README.md:240];
+%   ``arXiv:2511.02864 (problem 38)'' [main:R/SYMEVEN/README.md:202].
+% - 1-2 November 2026 (PRIMEFOLD/README.md:6):
+%   ``arXiv:2511.02864v3 (Georgiev--G{\'o}mez-Serrano--Tao--Wagner), item 38'' [main:R/PRIMEFOLD/README.md:231].
+% - 6 November 2026, the search of LIT/RELATED.md section 6 (line 180), ``Read in full'' [main:R/LIT/RELATED.md:187]:
+%   ``arXiv:2511.02864v2: Section 38 only.'' [main:R/LIT/RELATED.md:192]; LIT's entry, ``Added 6 November 2026'' [main:R/LIT/references.bib:160]:
+%   ``Section 38, Erd{\H{o}}s--Szekeres happy ending problem, read in v2 (December 2025)'' [main:R/LIT/references.bib:174].
+%   The same section (RELATED.md:223) and NOVELTY20261106/README.md:43 and 63 (dated 6 November 2026 at line 1) write \S38
+%   after the name of the authors' system; line 63: ``\S38: 64-point sets, no symmetry stated.'' [main:R/NOVELTY20261106/README.md:63]
+% - 13 November 2026 (13B:1): ``[ae], section 38'' [main:R/NOVELTY20261113B/README.md:599], where [ae] is
+%   ``https://arxiv.org/abs/2511.02864'' [main:R/NOVELTY20261113B/README.md:923].
+% - 16 November 2026 (LOWERBOUND_EV_CHECK.md:1): ``(arXiv:2511.02864 v3, \S38)'' [main:R/NOVELTY20261115/LOWERBOUND_EV_CHECK.md:19].
+% - 18 November 2026 (WATCH_1118.md:1), version check:
+%   ``2511.02864 v3, 2206.04260 v2, 2403.00737 v1, 1510.06255 v2: no new version.'' [main:R/NOVELTY20261115/WATCH_1118.md:52]
+% - The draft note symmetric_es7, ``Draft, 1 November 2026; certificate wording revised 6 November 2026'' [main:R/WRITEUP/note/symmetric_es7.tex:10],
+%   section ``Sources inspected'' [main:R/WRITEUP/note/symmetric_es7.tex:452]: ``\cite{GGTW25} (Problem 6.58)'' [main:R/WRITEUP/note/symmetric_es7.tex:456].
+%   By git blame the line is that of the snapshot 8621eb159 of 14 November 2026, where the file's history on main
+%   begins. The citation audit, commit 069b0ca3e of 25 November 2026 (``25 Nov theorem and citation audits'' [main:R/STATUS20261127/data/inventory.tsv:68]),
+%   changed one other line of this note (the ZLRO26 bibitem) and left this line unchanged. The note's bibitem gives
+%   no version, ``arXiv:2511.02864 (2025)'' [main:R/WRITEUP/note/symmetric_es7.tex:470]; nor does that of note/symmetric_extremal.tex:779-780.
+% - 1 December 2026, on mac-finish (NEARMISS33_20261201/README.md:3):
+%   ``gives the problem number as 6.58 in some places and as 6.38 in others; this was not checked.'' [mac-finish:R/NEARMISS33_20261201/README.md:41]
+% No record says how 6.58, 6.38 and 38 relate, nor that the anchor S6.SS38 and section 38 name one item. Sweep of
+% 4 December 2026: git grep of main and mac-finish (*.cnf, *.lrat, *.jsonl and *.log excluded) for 2511.02864, Georgiev,
+% the names of the authors' system and of the third-party site, S6.SS38, 6.58, 6.38, problem 58, section 38, item 38, problem 38, section sign 38 and Happy Ending section.
+% The only hits that give a section, item or problem number for this paper are the lines above (on mac-finish the same lines, some at other line numbers);
+% the other hits name the paper, its authors' system or the site without such a number, or are unrelated numbers in tables and logs. The note therefore prints the relation as not recorded, in the header's sense.
+@misc{GGTW25,
+  author = {B.~Georgiev and J.~G{\'o}mez-Serrano and T.~Tao and A.~Z.~Wagner},
+  title = {{Mathematical exploration and discovery at scale}},
+  howpublished = {arXiv:2511.02864v3},
+  year = {2025},
+  eprint = {2511.02864v3},
+  archivePrefix = {arXiv},
+  note = {an earlier draft of the project, dated 6 November 2026, cites its \S38, and the draft's audit record of the same day states that v3 (22 December 2025) is current and that its \S38 is the Erd{\H{o}}s--Szekeres Happy Ending section, checked on 6 November 2026. Other records of the project cite its Erd{\H{o}}s--Szekeres item as \S6.38 (two research logs, in sections dated 4 October 2026, one of them linking the anchor \texttt{S6.SS38} of the arXiv HTML page of v3); as Problem~6.58 or problem~58 (a literature review of 19 October 2026, which read the paper through a third-party text version; three records of 1 November 2026; and the project's draft note on symmetric point sets and heptagons, dated 1 November and revised 6 November 2026, which gives it in a line left unchanged by the citation audit of 25 November 2026); and as item~38, problem~38, Section~38, section~38 or \S38 (records of 1 to 16 November 2026; a literature search of 6 November 2026 read Section~38 of v2 in full, and some of the others cite v3). How the numbers 6.58, 6.38 and 38 relate to one another is not recorded; a record of 1 December 2026 on the branch mac-finish-2026-12-01 states that the repository gives the problem number as 6.58 in some places and as 6.38 in others, and that this was not checked. A literature watch of 18 November 2026 found no version after v3}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1262-1263]; [main:R/LIT/references.bib:95-100]
+% pages only in P1; LIT recorded: ``page range not found (removed from bib)'' [main:R/LIT/searches.tsv:37]
+% The pages are printed at the head of the note: amsplain prints the note of an inproceedings entry before its pages.
+@inproceedings{HS24,
+  author = {M.~J.~H.~Heule and M.~Scheucher},
+  title = {{Happy ending: an empty hexagon in every set of 30 points}},
+  booktitle = {TACAS 2024},
+  series = {LNCS},
+  volume = {14570},
+  publisher = {Springer},
+  year = {2024},
+  doi = {10.1007/978-3-031-57246-3_5},
+  url = {https://arxiv.org/abs/2403.00737},
+  note = {pp.~61--80, doi:\nolinkurl{10.1007/978-3-031-57246-3_5}; arXiv:2403.00737. An earlier literature record of the project did not find the page range}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1264-1265]; [main:R/LIT/references.bib:65-70]; [main:docs/PAPER_MAP.md:6]
+% formalized version: ``[HMPT, arXiv:1710.11415v3 (3 August 2020)](https://arxiv.org/pdf/1710.11415v3)'' [main:docs/PAPER_MAP.md:6]
+% Nassajian Mojarrad is braced so that BibTeX keeps it as one surname.
+@article{HMPT20,
+  author = {A.~F.~Holmsen and H.~{Nassajian Mojarrad} and J.~Pach and G.~Tardos},
+  title = {{Two extensions of the Erd{\H{o}}s--Szekeres problem}},
+  journal = {J. Eur. Math. Soc.},
+  volume = {22},
+  number = {12},
+  year = {2020},
+  pages = {3981--3995},
+  doi = {10.4171/JEMS/1000},
+  url = {https://arxiv.org/abs/1710.11415},
+  note = {doi:\nolinkurl{10.4171/JEMS/1000}; arXiv:1710.11415 (the formalization follows v3 of 3 August 2020)}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1266-1267]
+% MISSING: editors, publisher
+@inproceedings{KKS70,
+  author = {J.~D.~Kalbfleisch and J.~G.~Kalbfleisch and R.~G.~Stanton},
+  title = {{A combinatorial problem on convex $n$-gons}},
+  booktitle = {Proc. Louisiana Conf. Combinatorics, Graph Theory and Computing},
+  address = {Baton Rouge},
+  year = {1970},
+  pages = {180--188}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1268-1269]; [main:R/LIT/references.bib:125-130]
+@misc{KK26,
+  author = {V.~Koshelev and A.~Koshka},
+  title = {{Combinatorial geometry of Erd{\H{o}}s--Szekeres type problems: SAT/ASP modeling and linear subreduction}},
+  howpublished = {arXiv:2604.20120},
+  year = {2026},
+  eprint = {2604.20120},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2604.20120}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1270-1272]; [main:R/LIT/references.bib:119-124]
+% the CICM 2026 chapter data are only in P1 (added by the citation audit of 25 Nov); MISSING: LNCS volume number, editors
+% Printed as in P1: the arXiv version leads, the chapter follows. The chapter data are in P1 only.
+@misc{KPH26,
+  author = {A.~Krapivin and B.~Przybocki and M.~J.~H.~Heule},
+  title = {{Toward satisfiability modulo realizability}},
+  howpublished = {arXiv:2607.02958},
+  year = {2026},
+  eprint = {2607.02958},
+  archivePrefix = {arXiv},
+  booktitle = {Intelligent Computer Mathematics (CICM 2026)},
+  publisher = {Springer},
+  doi = {10.1007/978-3-032-38214-6_12},
+  url = {https://arxiv.org/abs/2607.02958},
+  note = {also in \emph{Intelligent Computer Mathematics (CICM 2026)}, Lecture Notes in Computer Science, Springer, published online 29 September 2026, 197--215, doi:\nolinkurl{10.1007/978-3-032-38214-6_12}; these chapter data come from one project record, without the LNCS volume number}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1273-1274]; [main:R/LIT/references.bib:162-168]
+% School as printed in P1; R/LIT/references.bib has Carnegie Mellon University, Computer Science Department.
+% E. Mackey (this entry, SMQH25) and J. Mackey (SMHM24) are different authors in P1.
+@mastersthesis{Mac25,
+  author = {E.~Mackey},
+  title = {{Pinwheels and Polygons: Symmetric Realizations of Polygon-Free Point Placements via SAT}},
+  school = {Carnegie Mellon University},
+  type = {{M.S.} thesis},
+  number = {CMU-CS-25-108},
+  year = {2025},
+  month = may,
+  url = {http://reports-archive.adm.cs.cmu.edu/anon/2025/CMU-CS-25-108.pdf},
+  note = {Technical Report CMU-CS-25-108, \url{http://reports-archive.adm.cs.cmu.edu/anon/2025/CMU-CS-25-108.pdf}}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1275-1276]; [main:R/LIT/references.bib:77-82]; [main:R/NOVELTY20261113B/README.md:325]; [main:R/LIT/RELATED.md:205-206]
+@article{Mar19,
+  author = {F.~Mari{\'c}},
+  title = {{Fast formal proof of the Erd{\H{o}}s--Szekeres conjecture for convex polygons with at most 6 points}},
+  journal = {J. Automat. Reason.},
+  volume = {62},
+  number = {3},
+  year = {2019},
+  pages = {301--329},
+  doi = {10.1007/s10817-017-9423-7},
+  note = {doi:\nolinkurl{10.1007/s10817-017-9423-7}; not opened in full by the project's literature checks}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1277]
+% MISSING: author names, doi
+% The author is written {The} {mathlib Community}: amsplain prints The mathlib Community and sorts it under M,
+% where P1 lists it; one braced group would sort it under T.
+@inproceedings{Mathlib,
+  author = {{The} {mathlib Community}},
+  title = {{The Lean mathematical library}},
+  booktitle = {CPP 2020},
+  publisher = {ACM},
+  year = {2020},
+  pages = {367--381}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1278-1279]; [main:R/LIT/references.bib:13-18]
+% do not cite its ETV inequality: ``The inequality should not be cited from the survey.'' [main:R/LIT/RELATED.md:116-117]
+% Do not cite its Erdos-Tuza-Valtr inequality (p. 443): it is false as printed (LIT/RELATED.md:106-118).
+% Theorem 2.6 gives the Lovasz form of the 2^(n-2)-point construction (WRITEUP/SYMMETRIC.md:110-112).
+@article{MS00,
+  author = {W.~Morris and V.~Soltan},
+  title = {{The Erd{\H{o}}s--Szekeres problem on points in convex position -- a survey}},
+  journal = {Bull. Amer. Math. Soc.},
+  volume = {37},
+  number = {4},
+  year = {2000},
+  pages = {437--458},
+  doi = {10.1090/S0273-0979-00-00877-6},
+  note = {doi:\nolinkurl{10.1090/S0273-0979-00-00877-6}}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1280-1281]; [main:R/LIT/references.bib:47-52]
+@article{MV16,
+  author = {H.~{Nassajian Mojarrad} and G.~Vlachos},
+  title = {{An improved upper bound for the Erd{\H{o}}s--Szekeres conjecture}},
+  journal = {Discrete Comput. Geom.},
+  volume = {56},
+  number = {1},
+  year = {2016},
+  pages = {165--180},
+  doi = {10.1007/s00454-016-9791-5},
+  url = {https://arxiv.org/abs/1510.06255},
+  note = {doi:\nolinkurl{10.1007/s00454-016-9791-5}; arXiv:1510.06255}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1282-1283]; [main:R/NOVELTY20261113B/README.md:935]; [main:R/NOVELTY20261113B/README.md:730]; [main:docs/RELATED_WORK_2026-10-14.md:511]; [main:R/WRITEUP/P1/p1.tex:1293-1294]; [main:docs/RELATED_WORK_2026-10-14.md:511-519]; [main:R/MIRRORETV/lit/searches.tsv:51]; [main:R/WRITEUP/SYMMETRIC.md:301]; [main:R/AUDIT3/README.md:232]; [main:R/NOVELTY20261115/WATCH_1118.md:98]; [main:R/WRITEUP/P1/README.md:522-523]; [main:R/WRITEUP/P1/p1.tex:53]; [main:R/WRITEUP/P1/README.md:244]; [main:R/WRITEUP/P1/README.md:257]; [main:R/WRITEUP/P1/p1.tex:1284-1285]; [main:R/STATUS20261127/data/inventory.tsv:68]
+% P1: ``(not read; cited as in~\cite{HS24,SMQH25})'' [main:R/WRITEUP/P1/p1.tex:1283]
+% the survey identifies this arXiv number as the two-disjoint-5-holes paper, i.e. P1's Sche20: ``[Scheucher 2020](https://arxiv.org/abs/1807.10848) (two disjoint 5-holes;'' [main:docs/RELATED_WORK_2026-10-14.md:511]
+% Merged with the inventory stub Scheucher1807 (arXiv:1807.10848), which the survey identifies with this paper.
+% Read status (review round 2, BIB2-M3). P1, ``Draft P1, 6 November 2026'' [main:R/WRITEUP/P1/p1.tex:53],
+% marks it not read (p1.tex:1283, quoted above); the entry was added in the revision of that day,
+% ``Revision after the audit (6 November 2026'' [main:R/WRITEUP/P1/README.md:244] (row bib M1-M6, README:257).
+% P1's open items (undated) agree, under ``Not accessed:'' [main:R/WRITEUP/P1/README.md:522]
+% with ``Scheucher 2020 and 2023'' [main:R/WRITEUP/P1/README.md:523]. Other records, in date order:
+% the survey quotes it, ``none of the tested solvers terminated within days'' [main:docs/RELATED_WORK_2026-10-14.md:516-517];
+% 1 November 2026, its arXiv PDF: ``no reflection-symmetric Erdos-Szekeres constructions'' [main:R/MIRRORETV/lit/searches.tsv:51];
+% 1 November 2026, two source lists: ``Scheucher arXiv:2105.08406 and arXiv:1807.10848'' [main:R/WRITEUP/SYMMETRIC.md:301]
+% (the same words in AUDIT3/README.md:232); 18 November 2026, a literature watch:
+% ``(arXiv:1807.10848, 2105.08406, 2504.02650, 2409.01723, abstracts)'' [main:R/NOVELTY20261115/WATCH_1118.md:98];
+% that watch also lists the LaTeX source of 1807.10848 among its work files (WATCH_1118.md:332).
+% Citation audit (review round 3, BIB3-m2): commit 069b0ca3e of 25 November 2026
+% (``25 Nov theorem and citation audits'' [main:R/STATUS20261127/data/inventory.tsv:68]) says in its message that the
+% not-read note on Sche23 is dropped because the audit read it. Its diff removes that mark from p1.tex:1285, now
+% ``2:1--2:13, doi:10.57717/cgt.v2i1.12.'' [main:R/WRITEUP/P1/p1.tex:1285], and leaves this entry's mark: by git
+% blame, p1.tex:1283 is still the line of the snapshot 8621eb159 of 14 November 2026.
+@article{Sche20,
+  author = {M.~Scheucher},
+  title = {{Two disjoint 5-holes in point sets}},
+  journal = {Comput. Geom.},
+  volume = {91},
+  year = {2020},
+  pages = {101670},
+  doi = {10.1016/j.comgeo.2020.101670},
+  eprint = {1807.10848},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/1807.10848},
+  note = {doi:\nolinkurl{10.1016/j.comgeo.2020.101670}; arXiv:1807.10848. Cited as in Heule and Scheucher (TACAS 2024) and in Subercaseaux, Mackey, Qian and Heule (arXiv:2506.00224). Read status disputed: an earlier draft of the project, dated 6 November 2026, lists it as not read, a mark still carried after the citation audit of 25 November 2026, which dropped the same mark from Scheucher's 2023 paper as read; but the survey of 14 October 2026 summarises its encoding, its arXiv PDF was searched for symmetry terms on 1 November 2026, and a literature watch of 18 November 2026 read its abstract}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1284-1285]; [main:R/LIT/references.bib:89-94]; [main:R/NOVELTY20261113B/README.md:936]
+@article{Sche23,
+  author = {M.~Scheucher},
+  title = {{A SAT attack on Erd{\H{o}}s--Szekeres numbers in $\mathbb{R}^d$ and the empty hexagon theorem}},
+  journal = {Comput. Geom. Topol.},
+  volume = {2},
+  number = {1},
+  year = {2023},
+  pages = {2:1--2:13},
+  doi = {10.57717/cgt.v2i1.12},
+  url = {https://cgt-journal.org/index.php/cgt/article/view/12},
+  eprint = {2105.08406},
+  archivePrefix = {arXiv},
+  note = {doi:\nolinkurl{10.57717/cgt.v2i1.12}; arXiv:2105.08406}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1286-1287]; [main:R/LIT/references.bib:149-157]; [main:math.md:1285-1288]; [main:README.md:84]; [main:NOTICE:14-20]; [main:docs/LICENSING.md:38-42]; [main:R/NOVELTY20261115/WATCH_1116.md:77-78]
+% the companion page: ``[public manuscript and proof materials](https://michaelschroeder.ai/research/ErdosSzekeres/companion),'' [main:math.md:1287]
+% the PDF: ``[*Erd{\H{o}}s--Szekeres: Upper Bounds for Convex Heptagons and Octagons*](https://michaelschroeder.ai/research/ErdosSzekeres/erdos_szekeres_upper_bounds_v1.pdf)'' [main:README.md:84]
+% title capitalisation differs: references.bib ``Erd{\H{o}}s--{S}zekeres: Upper Bounds for Convex Heptagons and Octagons'' [main:R/LIT/references.bib:151]
+% Register R-L5: cite the DOI as P1 does; keep the licence wording of NOTICE (lines 17-20), as the note does.
+% The licence documents' sentence on the README's reserved-DOI wording dates from commit 6c04015cb of
+% 10 October 2026 (git log -S).
+% The month field carries P1's day and month, so that amsplain prints P1's date.
+@misc{Sch26,
+  author = {M.~Schroeder},
+  title = {{Erd{\H{o}}s--Szekeres: upper bounds for convex heptagons and octagons}},
+  howpublished = {archive version~1},
+  month = {19~September},
+  year = {2026},
+  doi = {10.5281/zenodo.22842891},
+  url = {https://doi.org/10.5281/zenodo.22842891},
+  note = {doi:\nolinkurl{10.5281/zenodo.22842891} (unreviewed). Preprint: \url{https://michaelschroeder.ai/research/ErdosSzekeres/erdos_szekeres_upper_bounds_v1.pdf}; companion page with the manuscript and proof materials: \url{https://michaelschroeder.ai/research/ErdosSzekeres/companion}. Licences as stated in the repository's NOTICE: original archive code: MIT; manuscript, original prose and original certificate data: CC BY 4.0; derived state catalogs and certificate data retain that attribution and license. The repository's licence documents (October 2026) report that the archive's README describes this DOI as reserved for a Zenodo draft; the records of November 2026 read it as a public Zenodo record with one version}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1288-1290]; [main:R/NOVELTY20261113B/README.md:939]; [main:R/WRITEUP/P1/p1.tex:1293-1294]; [main:docs/RELATED_WORK_2026-10-14.md:1171-1175]; [main:R/WRITEUP/SYMMETRIC.md:301-302]; [main:R/AUDIT3/README.md:232]; [main:R/WRITEUP/P1/README.md:522-523]; [main:R/WRITEUP/P1/p1.tex:53]; [main:R/WRITEUP/P1/README.md:244]; [main:R/WRITEUP/P1/README.md:257]; [main:R/WRITEUP/P1/p1.tex:1284-1285]; [main:R/STATUS20261127/data/inventory.tsv:68]
+% P1: not read, cited as in SMQH \S1; note the second author is J. Mackey (not E. Mackey of Mac25)
+% The second author is J. Mackey, not E. Mackey of Mac25 and SMQH25 (register R-L4).
+% The volume carries P1's (LNAI) (p1.tex:1289: LNCS 14960 (LNAI)); amsplain prints LNCS, vol. 14960 (LNAI).
+% Read status (review round 2, BIB2-M3). P1, ``Draft P1, 6 November 2026'' [main:R/WRITEUP/P1/p1.tex:53],
+% marks it not read (p1.tex:1290); the entry was added in the revision of that day (README:244, row bib M1-M6 at
+% README:257). P1's open items (undated) agree, under ``Not accessed:'' [main:R/WRITEUP/P1/README.md:522]
+% with ``Subercaseaux--Mackey--Heule--Martins 2024 (cited only as reported in HS24 and SMQH'' [main:R/WRITEUP/P1/README.md:523].
+% Other records: the survey of 14 October 2026 summarises it (RELATED_WORK_2026-10-14.md:1171-1175):
+% ``realized its SAT-found abstract configurations with'' [main:docs/RELATED_WORK_2026-10-14.md:1173];
+% two source lists of 1 November 2026 (the same words in WRITEUP/SYMMETRIC.md:301-302):
+% ``Subercaseaux et al. arXiv:2403.17370 and arXiv:2311.03645 (text search)'' [main:R/AUDIT3/README.md:232].
+% Citation audit (review round 3, BIB3-m2): commit 069b0ca3e of 25 November 2026
+% (``25 Nov theorem and citation audits'' [main:R/STATUS20261127/data/inventory.tsv:68]) says in its message that the
+% not-read note on Sche23 is dropped because the audit read it. Its diff removes that mark from p1.tex:1285, now
+% ``2:1--2:13, doi:10.57717/cgt.v2i1.12.'' [main:R/WRITEUP/P1/p1.tex:1285], and leaves this entry's mark: by git
+% blame, p1.tex:1290 is still the line of the snapshot 8621eb159 of 14 November 2026.
+% The pages are printed at the head of the note: amsplain prints the note of an inproceedings entry before its pages.
+@inproceedings{SMHM24,
+  author = {B.~Subercaseaux and J.~Mackey and M.~J.~H.~Heule and R.~Martins},
+  title = {{Automated mathematical discovery and verification: minimizing pentagons in the plane}},
+  booktitle = {Intelligent Computer Mathematics (CICM 2024)},
+  series = {LNCS},
+  volume = {14960 (LNAI)},
+  publisher = {Springer},
+  year = {2024},
+  doi = {10.1007/978-3-031-66997-2_2},
+  url = {https://arxiv.org/abs/2311.03645},
+  note = {pp.~21--41, doi:\nolinkurl{10.1007/978-3-031-66997-2_2}; arXiv:2311.03645. Cited as in Subercaseaux, Mackey, Qian and Heule (arXiv:2506.00224, \S1). Read status disputed: an earlier draft of the project, dated 6 November 2026, lists it as not read, a mark still carried after the citation audit of 25 November 2026, which dropped the same mark from Scheucher's 2023 paper as read; but the survey of 14 October 2026 summarises its realization method and its bound, and two literature lists of 1 November 2026 record a text search of arXiv:2311.03645}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1291-1292]; [main:R/LIT/references.bib:101-106]
+% The pages are printed at the head of the note: amsplain prints the note of an inproceedings entry before its pages.
+@inproceedings{SNGCCH24,
+  author = {B.~Subercaseaux and W.~Nawrocki and J.~Gallicchio and C.~Codel and M.~Carneiro and M.~J.~H.~Heule},
+  title = {{Formal verification of the empty hexagon number}},
+  booktitle = {ITP 2024},
+  series = {LIPIcs},
+  volume = {309},
+  year = {2024},
+  doi = {10.4230/LIPIcs.ITP.2024.35},
+  url = {https://arxiv.org/abs/2403.17370},
+  note = {pp.~35:1--35:19, doi:\nolinkurl{10.4230/LIPIcs.ITP.2024.35}; arXiv:2403.17370}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1293-1296]; [main:R/LIT/references.bib:107-112]; [main:R/NOVELTY20261113B/README.md:307-308]
+% the chapter text was never accessed: ``(Crossref metadata; chapter text not accessed)'' [main:R/WRITEUP/P1/p1.tex:1296]
+% code: ``[smqh-code]: https://github.com/bsubercaseaux/automatic-symmetries'' [main:R/NOVELTY20261113B/README.md:921]
+% Printed as in P1: the arXiv version (2025) leads, the chapter (Springer, 2026) follows.
+@misc{SMQH25,
+  author = {B.~Subercaseaux and E.~Mackey and L.~Qian and M.~J.~H.~Heule},
+  title = {{Automated symmetric constructions in discrete geometry}},
+  howpublished = {arXiv:2506.00224v1},
+  year = {2025},
+  eprint = {2506.00224v1},
+  archivePrefix = {arXiv},
+  booktitle = {Intelligent Computer Mathematics (CICM 2025)},
+  series = {LNCS 16136 (LNAI)},
+  publisher = {Springer},
+  doi = {10.1007/978-3-032-07021-0_3},
+  note = {also in \emph{Intelligent Computer Mathematics (CICM 2025)}, LNCS 16136 (LNAI), Springer, 2026 (published October 2025), 29--47, doi:\nolinkurl{10.1007/978-3-032-07021-0_3} (Crossref metadata; chapter text not accessed). Only arXiv v1 was read}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1297-1298]; [main:R/LIT/references.bib:59-64]; [main:docs/PAPER_MAP.md:5]
+% formalized version: ``[Suk, arXiv:1604.08657v2 (27 August 2016)](https://arxiv.org/pdf/1604.08657v2)'' [main:docs/PAPER_MAP.md:5]
+@article{Suk17,
+  author = {A.~Suk},
+  title = {{On the Erd{\H{o}}s--Szekeres convex polygon problem}},
+  journal = {J. Amer. Math. Soc.},
+  volume = {30},
+  year = {2017},
+  pages = {1047--1053},
+  doi = {10.1090/jams/869},
+  url = {https://arxiv.org/abs/1604.08657},
+  note = {doi:\nolinkurl{10.1090/jams/869}; arXiv:1604.08657 (the formalization follows v2 of 27 August 2016)}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1314-1315]; [main:R/LIT/references.bib:71-76]; [main:R/NOVELTY20261115/DELTA_PM_CHECK.md:162-163]
+@article{SP06,
+  author = {G.~Szekeres and L.~Peters},
+  title = {{Computer solution to the 17-point Erd{\H{o}}s--Szekeres problem}},
+  journal = {ANZIAM J.},
+  volume = {48},
+  year = {2006},
+  pages = {151--164},
+  doi = {10.1017/S144618110000300X},
+  url = {https://archive.austms.org.au/Publ/ANZIAM/V48P2/2409.html},
+  note = {doi:\nolinkurl{10.1017/S144618110000300X}}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1316-1318]; [main:R/WRITEUP/P1/p1.tex:574-575]
+% P1 prints the journal and the conference version in one bibitem (CakeLPR); split here
+% P1's single item for both versions; THM21 is the conference version alone.
+@article{CakeLPR,
+  author = {Y.~K.~Tan and M.~J.~H.~Heule and M.~O.~Myreen},
+  title = {{Verified propagation redundancy and compositional UNSAT checking in CakeML}},
+  journal = {Int. J. Softw. Tools Technol. Transf.},
+  volume = {25},
+  year = {2023},
+  pages = {167--184},
+  note = {conference version: \emph{cake\_lpr: verified propagation redundancy checking in CakeML}, TACAS 2021, LNCS 12652, 223--241. Code: \nolinkurl{github.com/tanyongkiam/cake_lpr}}
+}
+
+
+% =====================================================================================================================
+% B. Keys of the companion notes (WRITEUP/note) and of PROOFS20261108/bibliography.tex
+% =====================================================================================================================
+
+% src: [main:R/WRITEUP/note/symmetric_extremal.tex:763-764]; [main:R/NOVELTY20261113B/README.md:875]; [main:R/NOVELTY20261113B/README.md:277-278]
+% the extended abstract (read); distinct from BV17
+@article{BV15,
+  author = {M.~Balko and P.~Valtr},
+  title = {{A SAT attack on the Erd{\H{o}}s--Szekeres conjecture}},
+  journal = {Electron. Notes Discrete Math.},
+  volume = {49},
+  year = {2015},
+  pages = {425--431},
+  url = {https://eurocomb2015.w.uib.no/files/2015/08/endm1938.pdf},
+  note = {EuroComb 2015 extended abstract, \url{https://eurocomb2015.w.uib.no/files/2015/08/endm1938.pdf}}
+}
+
+% src: [main:R/WRITEUP/P1/p1.tex:1316-1318]; [main:R/WRITEUP/note/symmetric_es7.tex:479]
+% MISSING: doi of both versions
+% The conference version alone. CakeLPR (P1) prints it in its note; cite one of the two, not both.
+@inproceedings{THM21,
+  author = {Y.~K.~Tan and M.~J.~H.~Heule and M.~O.~Myreen},
+  title = {{cake\_lpr: verified propagation redundancy checking in CakeML}},
+  booktitle = {TACAS 2021},
+  series = {LNCS},
+  volume = {12652},
+  year = {2021},
+  pages = {223--241}
+}
+
+% src: [main:R/WRITEUP/note/symmetric_es7.tex:480]; [main:R/NOVELTY20261113B/README.md:868]; [main:R/SYM5/README.md:30]; [main:R/NOVELTY20261113B/README.md:286]
+% AUTHOR CONFLICT, unresolved in the repository:
+%   ``Zeng--Liu--Ratnavelu--Ong, SSRN 7334758 (August 2026), read through a cached copy (SSRN returned 403):'' [main:R/WRITEUP/SYMMETRIC.md:293]
+%   ``Zeng, Liu, Ratnavelu and Ong (SSRN 7334758, 2026)'' [main:R/SYM5/README.md:30]
+%   ``Zeng--Liu--Ratnavelu--Ong, SSRN 7334758 (August 2026, read through a cached copy):'' [main:R/C2FINAL/README.md:181]
+%   the note's fix says: ``(author as registered by SSRN; an earlier version of this entry named three co-authors that no saved source supports)'' [main:R/WRITEUP/note/symmetric_es7.tex:480]
+% The key keeps the four initials of the older form, as in the note, so that existing citations still resolve.
+@misc{ZLRO26,
+  author = {Z.~Zeng},
+  title = {{One-sided parity compression for certified SAT attacks on the 33-point Erd{\H{o}}s--Szekeres problem}},
+  howpublished = {SSRN 7334758},
+  year = {2026},
+  doi = {10.2139/ssrn.7334758},
+  note = {doi:\nolinkurl{10.2139/ssrn.7334758}. Author as registered by SSRN; three project records name four authors (Zeng, Liu, Ratnavelu and Ong). The records read it through a cached copy or the abstract only}
+}
+
+% src: [main:R/WRITEUP/note/symmetric_extremal.tex:755-756]
+% MISSING: doi
+@article{AAK02,
+  author = {O.~Aichholzer and F.~Aurenhammer and H.~Krasser},
+  title = {{Enumerating order types for small point sets with applications}},
+  journal = {Order},
+  volume = {19},
+  year = {2002},
+  pages = {265--281}
+}
+
+% src: [main:R/WRITEUP/note/symmetric_extremal.tex:761-762]; [main:R/NOVELTY20261113B/README.md:910]
+% The pages are printed at the head of the note: amsplain prints the note of an inproceedings entry before its pages.
+@inproceedings{BK01,
+  author = {I.~B{\'a}r{\'a}ny and G.~K{\'a}rolyi},
+  title = {{Problems and results around the Erd{\H{o}}s--Szekeres convex polygon theorem}},
+  booktitle = {Discrete and Computational Geometry (JCDCG 2000)},
+  series = {LNCS},
+  volume = {2098},
+  publisher = {Springer},
+  year = {2001},
+  url = {https://www.renyi.hu/~barany/cikkek/85.pdf},
+  note = {pp.~91--105, \url{https://www.renyi.hu/~barany/cikkek/85.pdf}}
+}
+
+% src: [main:R/WRITEUP/note/symmetric_extremal.tex:771-772]; [main:docs/RELATED_WORK_2026-10-14.md:1344-1345]; [main:R/PRIMEFOLD/README.md:55-56]; [main:R/PRIMEFOLD/README.md:239]; [main:R/PRIMEFOLD/lit/searches.tsv:46]
+% Partial reading (review round 2, BIB2-m7): ``Chapter 1 excerpt'' [main:docs/RELATED_WORK_2026-10-14.md:1345];
+% ``Eppstein's book excerpt and blog'' [main:R/PRIMEFOLD/README.md:239];
+% ``book Fig. 1.2 = same two-squares 8-point figure'' [main:R/PRIMEFOLD/lit/searches.tsv:46].
+@book{Epp18,
+  author = {D.~Eppstein},
+  title = {{Forbidden Configurations in Discrete Geometry}},
+  publisher = {Cambridge University Press},
+  year = {2018},
+  note = {the figure also as File:8-points-no-pentagon.svg on Wikimedia Commons (2007). Read in part: only the publisher's Chapter~1 excerpt, which contains the figure as Fig.~1.2, was read (survey of 14 October 2026; records of 1--2 November 2026)}
+}
+
+% src: [main:R/WRITEUP/note/symmetric_extremal.tex:793]; [main:R/NOVELTY20261113B/README.md:221]; [main:R/CATALAN20261110/README.md:22]
+@misc{OEIS,
+  key = {OEIS},
+  title = {{The On-Line Encyclopedia of Integer Sequences}},
+  note = {sequences A000245 and A000346; also A006788 (comment of 15 Sep 2002); \texttt{oeis.org}}
+}
+
+% src: [main:R/LIT/references.bib:34-40]; [main:R/WRITEUP/note/symmetric_extremal.tex:806-807]; [main:R/NOVELTY20261113B/README.md:162]; [main:R/NOVELTY20261113B/README.md:874]
+% The pages are printed at the head of the note: amsplain prints the note of an incollection entry before its pages.
+@incollection{TV05,
+  author = {T{\'o}th, G{\'e}za and Valtr, Pavel},
+  title = {{The Erd{\H{o}}s--Szekeres theorem: upper bounds and related results}},
+  booktitle = {Combinatorial and Computational Geometry},
+  series = {MSRI Publ.},
+  volume = {52},
+  publisher = {Cambridge Univ. Press},
+  year = {2005},
+  url = {https://library.slmath.org/books/Book52/files/30toth.pdf},
+  note = {pp.~557--568, \url{https://library.slmath.org/books/Book52/files/30toth.pdf}}
+}
+
+% src: [main:R/PROOFS20261108/bibliography.tex:17]
+@book{Roc70,
+  author = {R.~T.~Rockafellar},
+  title = {{Convex Analysis}},
+  publisher = {Princeton University Press},
+  address = {Princeton},
+  year = {1970}
+}
+
+% src: [main:R/PROOFS20261108/bibliography.tex:18]
+% The edition field holds 3rd; amsplain appends ed.
+@book{Rud76,
+  author = {W.~Rudin},
+  title = {{Principles of Mathematical Analysis}},
+  edition = {3rd},
+  publisher = {McGraw--Hill},
+  address = {New York},
+  year = {1976}
+}
+
+
+% =====================================================================================================================
+% C. The project repository and the third-party code it adapts
+% =====================================================================================================================
+
+% src: [main:RESULTS.md:22-27]; [main:RESULTS.md:93]; [main:RESULTS.md:121]; [main:RESULTS.md:132-142]; [main:RESULTS.md:154-164]; [main:R/WRITEUP/P1/p1.tex:1299-1313]; [main:docs/certificates/minimal12/certificate.json:348]; [main:docs/VALIDATION.md:8]; [rules:WRITING_RULES.md:38]; [plan:inv/PLAN.md:12]; [plan:inv/PLAN.md:302-305]
+% PLAN section 2.6 asks for a Supp entry as P1's (p1.tex:1299-1313) listing record directories; P1's key is kept.
+% Selection rule (mechanical): every directory that RESULTS.md links, as results/<DIR>/... or experiments/<DIR>/...,
+% in rows A1 and B5 and the ES(8) <= 302 block (lines 22-27, 93, 121), C1-C11 (lines 132-142) and D1-D11 (lines
+% 154-164); first path component only; grouped as the papers are (I: A1, B5, 302; II: C rows; III: D rows), sorted.
+% On these lines every such path is a link target (re-checked on 4 December 2026: 5, 33 and 29 directories either
+% way). A directory named there in plain text only, such as ROT456 in row D10 (RESULTS.md:163), is not listed.
+% Rows A2-A7 and B1-B4 (RESULTS.md:94-99, 117-120) link no directory under results/, only paths elsewhere in the
+% repository (cite those through Repo). Each listed directory is a tree at 997b1f3c9. Records cited in a paper but
+% not listed are cited as \cite[\dirn{archive/es7-2026-10-19/results/<DIR>}]{Supp} all the same (path from the
+% repository root).
+% Not carried over from P1's Supp: its own directory list, the proof archives, and the proofs deleted on 24 November
+% 2026 (stale: PLAN section 5.12, item 1). The deposit sentence is P1's (p1.tex:1311-1313).
+% The tags rules: and plan: name the writing authority for the commit 997b1f3c9 (outside the repository).
+% The repository's name and GitHub in howpublished come from Repo's two sources, certificate.json:348 and
+% VALIDATION.md:8, now also tagged here (review round 3, BIB3-m6).
+@misc{Supp,
+  key = {Supplementary material},
+  title = {{Supplementary material}},
+  howpublished = {record directories under \dirn{archive/es7-2026-10-19/results} of the project repository \texttt{erdos-szekeres-lean} (GitHub), branch \texttt{main}, commit \texttt{997b1f3c9}},
+  note = {the directories that the repository's index \texttt{RESULTS.md} links for its rows A1 and B5 and for the bound $\mathrm{ES}(8)\le302$: \dirn{ES8B64MAC20261110}, \dirn{ES8UPPER20261105}, \dirn{FORMAL20261122} and \dirn{LEANLRAT20261125}, and, outside the record directories, \dirn{experiments/omission-compact-checker-2026-11-05} (from the repository root); for its rows C1--C11: \dirn{C2ENC}, \dirn{C2FINAL}, \dirn{C2RECHECK}, \dirn{C3-S}, \dirn{C3FINAL}, \dirn{C3LEAN}, \dirn{C3PIECES}, \dirn{C3SPOT}, \dirn{C4CUT}, \dirn{CENTRALLEAN20261201}, \dirn{CLEANUP20261126}, \dirn{ES7SPLIT}, \dirn{FIVELEAN20261201}, \dirn{FORMAL20261122}, \dirn{LEANLB7_20261126}, \dirn{LEANLRAT20261125}, \dirn{MIN12LEAN20261201}, \dirn{MIRRORETV}, \dirn{MIRRORGEN20261201}, \dirn{MIRRORVALUES20261201}, \dirn{PROOFS20261108}, \dirn{RECERT20261125}, \dirn{ROWC7LEAN20261201}, \dirn{SPLITLEAN20261201}, \dirn{SYM2}, \dirn{SYM5}, \dirn{SYMEVEN}, \dirn{SYMLEAN}, \dirn{SYMMAX}, \dirn{SYMZ}, \dirn{THMA20261201}, \dirn{V2-L2} and \dirn{WRITEUP}; for its rows D1--D11: \dirn{ALGAN20261112}, \dirn{C6UPPER}, \dirn{C7UPPER}, \dirn{CATALAN20261110}, \dirn{CATALANLEAN20261201}, \dirn{CHORD20261105}, \dirn{CHORDLEAN20261201}, \dirn{CLEANUP20261126}, \dirn{CLUSTER8LEAN20261201}, \dirn{ENCBLEAN}, \dirn{ES8SYM}, \dirn{K8EXACT20261106}, \dirn{K9SEARCH}, \dirn{LAYERLEAN}, \dirn{LBK9OCT20261111}, \dirn{LEANEXT}, \dirn{LEANLB20261111}, \dirn{LEANLRAT20261125}, \dirn{MIRRORETV}, \dirn{MODEL56LEAN20261201}, \dirn{OCT9LEAN20261201}, \dirn{PRIMEFOLD}, \dirn{RECERT20261125}, \dirn{SIX60}, \dirn{SIZERULELEAN20261201}, \dirn{SYM16FIVE20261110}, \dirn{SYMLEAN}, \dirn{SYMSETSLEAN20261201} and \dirn{TWOLAYERLEAN20261201}. The commit to cite is to be fixed before circulation, and a public deposit with a DOI, of the generators, cube files, logs, proof hashes, replay logs and, where size permits, the LRAT proofs, is to be made before circulation}
+}
+
+% src: [main:docs/certificates/minimal12/certificate.json:348]; [main:docs/VALIDATION.md:8]; [main:R/WRITEUP/P1/p1.tex:1299-1313]; [rules:WRITING_RULES.md:38]; [plan:inv/PLAN.md:12]; [plan:inv/PLAN.md:302-305]
+% Repo is the repository as a whole: cite any path in it, from the repository root, as \cite[\dirn{<path>}]{Repo};
+% for a record directory P1 cites its Supp (entry above).
+% The repository's GitHub address names the author's account, so it is left out: WRITING_RULES section 4 forbids
+% user names and keeps the author as [author]; P1's Supp prints no address either (p1.tex:1299-1313). WRITING_RULES
+% section 1 names the repository with the account, so the owner may restore it: an open item for the author.
+% The commit 997b1f3c9 is the authority of this writing step (branch main, 2 December 2026); the tags rules: and
+% plan: name where the writing rules and the plan say so (outside the repository).
+@misc{Repo,
+  key = {erdos-szekeres-lean},
+  title = {{erdos-szekeres-lean}},
+  howpublished = {the project repository on GitHub, branch \texttt{main}, commit \texttt{997b1f3c9}},
+  note = {the commit to cite is to be fixed before circulation, and a public deposit with a DOI is to be made before circulation}
+}
+
+% src: [main:ErdosSzekeres/Vendor/ETV/Main/Main.lean:1-5]; [main:docs/THIRD_PARTY.md:29-31]; [main:math.md:1292-1294]; [main:NOTICE:11-13]; [main:ErdosSzekeres/Vendor/ETV/Main/Main.lean:2-4]; [main:R/NOVELTY20261113B/README.md:472]; [main:R/MIRRORETV/lit/searches.tsv:33]
+% the Lean development adapted in ErdosSzekeres/Vendor/ETV (Apache-2.0), cited separately from the paper
+% MISSING: the date of the revision (the last push, 24 May 2026, is in MIRRORETV/lit/searches.tsv:33), author as a formal field (the repository writes Jineon Baek's erdos-tuza-valtr)
+% Last push: ``pushed 2026-05-24'' [main:R/MIRRORETV/lit/searches.tsv:33]. A record of 18 November lists
+% jcpaik/erdos-tuza-valtr with 24 May, no year, among last pushes (NOVELTY20261115/WATCH_1118.md:60-61).
+@misc{BaeLean,
+  author = {Jineon Baek},
+  title = {{erdos-tuza-valtr}},
+  howpublished = {\url{https://github.com/jcpaik/erdos-tuza-valtr}},
+  url = {https://github.com/jcpaik/erdos-tuza-valtr},
+  note = {Lean~4 code, revision \texttt{a5ad53efefb36f8654b9227ce4dba2bf04a7ec3f}, Apache-2.0. The project repository adapts it in \texttt{ErdosSzekeres/Vendor/ETV}, together with Baek modules distributed with Schroeder's version-1 archive. The date of the revision is not recorded; a record of 1 November 2026 gives 24 May 2026 as the repository's last push}
+}
+
+% src: [main:NOTICE:9-10]; [main:docs/THIRD_PARTY.md:7-10]; [main:docs/THIRD_PARTY.md:7-18]
+% revision 4fce2c92ad4321064a06afdc86d0272bc625ce14; CC0-1.0; the adapted files are listed in THIRD_PARTY.md:12-16; MISSING: author names, year
+@misc{SneedFeedRepo,
+  key = {sneed-and-feed},
+  title = {{sneed-and-feed/lean-theorems-1}},
+  howpublished = {\url{https://github.com/sneed-and-feed/lean-theorems-1}},
+  url = {https://github.com/sneed-and-feed/lean-theorems-1},
+  note = {revision \texttt{4fce2c92ad4321064a06afdc86d0272bc625ce14}, CC0-1.0; prerequisites adapted in the project repository (\texttt{ErdosSzekeres/Vendor}); authors and date not recorded}
+}
+
+
+% =====================================================================================================================
+% D. Other works with bibliographic data in the records
+% =====================================================================================================================
+
+% src: [main:R/WRITEUP/P1/p1.tex:1240-1241]; [main:README.md:89]; [main:R/LIT/references.bib:141]; [main:R/NOVELTY20261113B/README.md:302-303]
+% the journal version; its full text was never read by the project: ``**full text not read** (ScienceDirect shows a CAPTCHA to automated clients; no other copy).'' [main:R/NOVELTY20261115/WATCH_1116.md:39]
+% MISSING: page range (29 pages per WATCH_1116 is a page count, not a range)
+% BB25 (P1) already names this version in its note; cite BB26 only where the journal version itself is meant.
+@article{BB26,
+  author = {J.~Baek and M.~Balko},
+  title = {{The Erd{\H{o}}s--Szekeres conjecture revisited}},
+  journal = {J. Combin. Theory Ser.~A},
+  volume = {222},
+  year = {2026},
+  pages = {106195},
+  doi = {10.1016/j.jcta.2026.106195},
+  url = {https://www.sciencedirect.com/science/article/pii/S0097316526000385},
+  note = {doi:\nolinkurl{10.1016/j.jcta.2026.106195}. Journal version of the SoCG 2025 paper; not read (the full text was not accessible to the project)}
+}
+
+% src: [main:R/LIT/references.bib:19-23]; [main:R/NOVELTY20261113B/README.md:883]; [main:docs/RELATED_WORK_2026-10-14.md:1505-1508]
+% never retrieved: ``the original Chung--Graham and Kleitman--Pachter 1998 papers (cited through T{\'o}th--Valtr 2005 and the UCSD page)'' [main:docs/RELATED_WORK_2026-10-14.md:1507-1508]
+% MISSING: doi
+@article{CG98,
+  author = {Chung, Fan R. K. and Graham, Ronald L.},
+  title = {{Forced convex n-gons in the plane}},
+  journal = {Discrete Comput. Geom.},
+  volume = {19},
+  pages = {367--371},
+  year = {1998},
+  url = {https://www.lix.polytechnique.fr/Labo/Ilan.Vardi/chung_graham.pdf},
+  note = {the survey of 14 October 2026 did not retrieve the paper and cites it through T{\'o}th and Valtr (2005); a later record links \url{https://www.lix.polytechnique.fr/Labo/Ilan.Vardi/chung_graham.pdf}}
+}
+
+% src: [main:R/LIT/references.bib:24-28]; [main:docs/RELATED_WORK_2026-10-14.md:1505-1508]
+% MISSING: doi
+@article{KP98,
+  author = {Kleitman, Daniel J. and Pachter, Lior},
+  title = {{Finding convex sets among points in the plane}},
+  journal = {Discrete Comput. Geom.},
+  volume = {19},
+  pages = {405--410},
+  year = {1998},
+  note = {not retrieved by the survey of 14 October 2026, which cites it through T{\'o}th and Valtr (2005)}
+}
+
+% src: [main:R/LIT/references.bib:29-33]
+% MISSING: doi
+@article{TV98,
+  author = {T{\'o}th, G{\'e}za and Valtr, Pavel},
+  title = {{Note on the Erd{\H{o}}s--Szekeres theorem}},
+  journal = {Discrete Comput. Geom.},
+  volume = {19},
+  pages = {457--459},
+  year = {1998}
+}
+
+% src: [main:R/LIT/references.bib:41-46]; [main:R/LIT/RELATED.md:205]; [main:R/LIT/RELATED.md:234-235]; [main:R/MIRRORETV/lit/searches.tsv:9]
+% the literature record of 6 November checked its finite values only against a table: ``The finite Vlachos values 114 and 414 were checked only against that table.'' [main:R/LIT/RELATED.md:234-235]
+% Full text: the arXiv PDF 1505.07549 is among the full texts read with pdftotext on 1 November 2026
+% (MIRRORETV/lit/searches.tsv:9). LIT/RELATED.md:205 (6 November) lists it under abstract, metadata or snippets only.
+@misc{Vla15,
+  author = {Vlachos, Georgios},
+  title = {{On a conjecture of Erd{\H{o}}s and Szekeres}},
+  howpublished = {arXiv:1505.07549},
+  year = {2015},
+  eprint = {1505.07549},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/1505.07549},
+  note = {full text read on 1 November 2026; a literature record of 6 November 2026 saw only its abstract or metadata and checked its finite values only against a table of Koshelev and Koshka (2026)}
+}
+
+% src: [main:R/LIT/references.bib:53-58]
+@article{NY16,
+  author = {Norin, Sergey and Yuditsky, Yelena},
+  title = {{Erd{\H{o}}s--Szekeres without induction}},
+  journal = {Discrete Comput. Geom.},
+  volume = {55},
+  pages = {963--971},
+  year = {2016},
+  doi = {10.1007/s00454-016-9778-2},
+  url = {https://arxiv.org/abs/1509.03332},
+  note = {doi:\nolinkurl{10.1007/s00454-016-9778-2}; arXiv:1509.03332}
+}
+
+% src: [main:R/LIT/references.bib:131-136]; [main:R/NOVELTY20261115/LOWERBOUND_EV_CHECK.md:28-29]; [main:R/NOVELTY20261115/WATCH_1116.md:40]; [main:R/NOVELTY20261115/WATCH_1118.md:206]; [main:archive/es7-2026-10-19/plan/es7_structure.md:1]; [main:archive/es7-2026-10-19/plan/es7_structure.md:47]; [main:R/NOVELTY20261115/LOWERBOUND_EV_CHECK.md:1]
+% journal volume and article number (review round 3, BIB3-m7): LIT has only ``SoCG 2024; Eur. J. Combin. 2026'' [main:R/LIT/references.bib:135]; the literature report of 19 October 2026 (es7_structure.md:1) already gives ``Eur. J. Combin. 131 (2026) 104236'' [main:archive/es7-2026-10-19/plan/es7_structure.md:47]; on 16 November 2026: ``v3; SoCG 2024; Eur. J. Combin. 131 (2026) 104236)'' [main:R/NOVELTY20261115/LOWERBOUND_EV_CHECK.md:29]
+% the journal text was never read: ``**not openly readable** (subscription).'' [main:R/NOVELTY20261115/WATCH_1116.md:40]
+% MISSING: journal DOI in a citation line (it appears only inside two file names, WATCH_1116.md:227-228)
+@misc{DDSZ23,
+  author = {Dam{\'a}sdi, G{\'a}bor and Dong, Zichao and Scheucher, Manfred and Zeng, Ji},
+  title = {{Saturation results around the Erd{\H{o}}s--Szekeres problem}},
+  howpublished = {arXiv:2312.01223},
+  year = {2023},
+  eprint = {2312.01223},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2312.01223},
+  note = {arXiv v3 read; also SoCG 2024 and Eur. J. Combin. 131 (2026), 104236 (the journal version was not read: subscription)}
+}
+
+% src: [main:R/LIT/references.bib:143-148]; [main:R/LIT/RELATED.md:119]; [main:docs/RELATED_WORK_2026-10-14.md:204]
+@article{DFH18,
+  author = {Duque, Frank and Fabila-Monroy, Ruy and Hidalgo-Toscano, Carlos},
+  title = {{Point sets with small integer coordinates and no large convex polygons}},
+  journal = {Discrete Comput. Geom.},
+  volume = {59},
+  number = {2},
+  pages = {461--476},
+  year = {2018},
+  url = {https://arxiv.org/abs/1602.03075},
+  note = {arXiv:1602.03075. Volume and pages are from a secondary reference list; the project's records date the paper 2016/17, 2017 or 2018}
+}
+
+% src: [main:R/LIT/references.bib:176-182]; [main:R/PRIORITY20261104/README.md:125-129]
+% Kyoto metadata: ``Kyoto's authoritative metadata lists Handle `2433/140589`, with no DOI field.'' [main:R/PRIORITY20261104/README.md:128-129]
+@article{MMI09,
+  author = {Miyata, Hiroyuki and Moriyama, Sonoko and Imai, Hiroshi},
+  title = {{Analyzing automorphism groups of oriented matroids by semidefinite programming}},
+  journal = {RIMS K{\^o}ky{\^u}roku},
+  volume = {1641},
+  pages = {8--15},
+  year = {2009},
+  url = {https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1641-02.pdf},
+  note = {\url{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1641-02.pdf}; Kyoto handle 2433/140589, no DOI}
+}
+
+% src: [main:R/LIT/references.bib:176-182]; [main:R/PRIORITY20261104/README.md:123-124]; [main:R/PRIORITY20261104/README.md:122-124]; [main:archive/es7-2026-10-19/plan/es7_methods.md:67]
+% the publication surveyed by MiyataMoriyamaImai2009, never verified: ``listed there as accepted at Pacific J. Optim.; that publication was not verified'' [main:R/LIT/references.bib:181]
+% year only from PRIORITY: ``Journal of Optimization 2009 article cited in arXiv:1204.0645 was not obtained.'' [main:R/PRIORITY20261104/README.md:124]
+% MISSING: a verified volume and pages, doi. A planning note links Pacific J. Optim. 5(2) (PJO/vol5/pjov5n2p211.pdf) for an SDP approach to non-realizability certificates, with ``authors not confirmed'' [main:archive/es7-2026-10-19/plan/es7_methods.md:67]; not identified with this entry
+@misc{MMI09pjo,
+  author = {Miyata, Hiroyuki and Moriyama, Sonoko and Imai, Hiroshi},
+  title = {{Deciding non-realizability of oriented matroids by semidefinite programming}},
+  howpublished = {Pacific J. Optim.},
+  journal = {Pacific J. Optim.},
+  year = {2009},
+  note = {listed as accepted at Pacific J. Optim. in Miyata, Moriyama and Imai, RIMS K{\^o}ky{\^u}roku 1641 (2009); the publication was not verified and the article was not obtained; volume and pages not verified (a planning note of the project links an SDP approach to non-realizability certificates in Pacific J. Optim. 5(2), with its authors not confirmed)}
+}
+
+% src: [main:docs/MINIMAL12_OBSTRUCTION.md:260-262]; [main:R/PRIORITY20261104/README.md:63-64]; [main:R/LIT/RELATED.md:258]; [main:R/LIT/RELATED.md:208-209]
+% LIT variant: ``Bokowski--Richter, Eur. J. Combin. 11 (1990) 21--34;'' [main:R/LIT/RELATED.md:258]
+@article{BR90,
+  author = {J. Bokowski and J. Richter},
+  title = {{On the finding of final polynomials}},
+  journal = {European Journal of Combinatorics},
+  volume = {11},
+  year = {1990},
+  pages = {21--34},
+  doi = {10.1016/S0195-6698(13)80052-2},
+  url = {https://science-to-touch.com/Articles/jrg/05_BFP.pdf},
+  note = {doi:\nolinkurl{10.1016/S0195-6698(13)80052-2}; author-hosted copy: \url{https://science-to-touch.com/Articles/jrg/05_BFP.pdf}. Listed as not read in the literature record of 6 November 2026}
+}
+
+% src: [main:docs/MINIMAL12_OBSTRUCTION.md:263-266]
+% NOT the same work as BokowskiSturmfels1989LNM below
+% Not the same work as BS89LNM (register R-L4).
+@article{BS89MZ,
+  author = {J. Bokowski and B. Sturmfels},
+  title = {{An Infinite Family of Minor-Minimal Nonrealizable 3-Chirotopes}},
+  journal = {Mathematische Zeitschrift},
+  volume = {200},
+  year = {1989},
+  pages = {583--589},
+  doi = {10.1007/BF01160956},
+  note = {doi:\nolinkurl{10.1007/BF01160956}}
+}
+
+% src: [main:R/LIT/RELATED.md:259-261]; [main:R/NOVELTY20261115/DELTA_PM_CHECK.md:180-181]
+% the book was not read (LIT); MISSING: given names in full, publisher city
+% Not the same work as BS89MZ (register R-L4).
+% Initials J. and B.: DELTA_PM_CHECK.md:180-181 (J. Bokowski, B. Sturmfels, ... LNM 1355, Springer 1989, not read).
+@book{BS89LNM,
+  author = {J. Bokowski and B. Sturmfels},
+  title = {{Computational Synthetic Geometry}},
+  series = {LNM},
+  volume = {1355},
+  publisher = {Springer},
+  year = {1989},
+  note = {not read; cited as stated in Theorem~1.1 of Miyata, Moriyama and Imai (2009)}
+}
+
+% src: [main:docs/MINIMAL12_OBSTRUCTION.md:271-273]
+@mastersthesis{Sche14,
+  author = {M. Scheucher},
+  title = {{On Order Types, Projective Classes, and Realizations}},
+  type = {bachelor's thesis},
+  school = {TU Graz},
+  year = {2014},
+  url = {https://scheucher.dev/files/theses/bachelors_thesis_tm_2014.pdf},
+  note = {author-hosted copy: \url{https://scheucher.dev/files/theses/bachelors_thesis_tm_2014.pdf}}
+}
+
+% src: [main:docs/MINIMAL12_OBSTRUCTION.md:274-276]; [main:docs/MINIMAL12_OBSTRUCTION.md:224-227]; [main:docs/MINIMAL12_OBSTRUCTION.md:3]; [mac-finish:R/INVOLUTIONCENTRE20261201/README.md:3]; [mac-finish:R/INVOLUTIONCENTRE20261201/README.md:28-30]; [mac-finish:R/INVOLUTIONCENTRE20261201/README.md:45]; [mac-finish:R/MINIMAL12LEAN_20261201/README.md:1]; [mac-finish:R/MINIMAL12LEAN_20261201/README.md:47]
+% Las Vergnas is braced so that BibTeX keeps it as one surname.
+% Read status (review round 3, BIB3-m4), in date order. ``Technical note --- 22 October 2026'' [main:docs/MINIMAL12_OBSTRUCTION.md:3]
+% lists the book with the link ``Publisher record'' [main:docs/MINIMAL12_OBSTRUCTION.md:276]. 1 December 2026, on mac-finish
+% (dates: INVOLUTIONCENTRE20261201/README.md:3, MINIMAL12LEAN_20261201/README.md:1):
+% ``*Oriented Matroids*, section 3.5; reference not checked)'' [mac-finish:R/INVOLUTIONCENTRE20261201/README.md:45] and
+% ``The literature was not opened for this record'' [mac-finish:R/INVOLUTIONCENTRE20261201/README.md:28];
+% ``White and Ziegler, *Oriented Matroids*; cited from memory)'' [mac-finish:R/MINIMAL12LEAN_20261201/README.md:47].
+% A two-tree git grep of 4 December 2026 (Oriented Matroids, Bjorner, Las Vergnas, Sturmfels, White, Ziegler, Haiman,
+% the DOI) finds no record
+% that reports reading the book.
+@book{BLSWZ99,
+  author = {A. Bj{\"o}rner and M. {Las Vergnas} and B. Sturmfels and N. White and G. M. Ziegler},
+  title = {{Oriented Matroids}},
+  edition = {second},
+  publisher = {Cambridge University Press},
+  year = {1999},
+  doi = {10.1017/CBO9780511586507.011},
+  note = {cited for Chapter~8, \S8.3 (the Haiman--Kahn construction); doi:\nolinkurl{10.1017/CBO9780511586507.011} is the record of that chapter. A technical note of the project of 22 October 2026 cites the book through this publisher's record; two records of 1 December 2026 on the branch mac-finish-2026-12-01 also cite it, unverified: one for section~3.5 (the chirotope axioms), noting that the literature was not opened for it, the other from memory}
+}
+
+% src: [main:R/PRIORITY20261104/README.md:46-47]; [main:R/PRIORITY20261104/SEARCH_RECORD.json:18]; [mac-finish:R/CENTRAL14_20261201/README.md:24-25]; [main:docs/RELATED_WORK_2026-10-14.md:1030-1031]
+% on main the title appears only as a search query in SEARCH_RECORD.json (line 18); the Mac record gives title and year: ``*Two interesting oriented matroids* (1996)'' [mac-finish:R/CENTRAL14_20261201/README.md:24-25]
+% MISSING: pages. Journal and volume: ``(Documenta Math. 1)'' [main:docs/RELATED_WORK_2026-10-14.md:1031]
+% Kept as misc, with the journal and volume printed through howpublished: amsplain warns about an article without
+% pages.
+@misc{RG96,
+  author = {J. Richter-Gebert},
+  title = {{Two interesting oriented matroids}},
+  howpublished = {Documenta Math. 1},
+  journal = {Documenta Math.},
+  volume = {1},
+  year = {1996},
+  doi = {10.4171/DM/7},
+  url = {https://ems.press/journals/dm/articles/8964949},
+  note = {doi:\nolinkurl{10.4171/DM/7}; \url{https://ems.press/journals/dm/articles/8964949}; pages not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:157-158]; [main:R/NOVELTY20261113B/README.md:866]
+% working draft of 31 Oct 2026, v1 posted 1 Nov 2026, unrefereed, not on arXiv; MISSING: given name in full, version DOI suffix
+% The record writes the name as T. Javurek (Javurek) with and without the ring accent.
+@misc{Jav26,
+  author = {T. Jav{\r{u}}rek},
+  title = {{Uncovered hull vertices and upper bounds for convex polygons}},
+  howpublished = {Figshare},
+  year = {2026},
+  doi = {10.6084/m9.figshare.34875984},
+  note = {doi:\nolinkurl{10.6084/m9.figshare.34875984}; working draft of 31 Oct 2026, v1 posted 1 Nov 2026; not peer-reviewed; not on arXiv; given name not recorded in full}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:216-217]; [main:R/NOVELTY20261113B/README.md:916]
+% the records judge it unsound (13B section 8, E7)
+% The records judge it unsound (NOVELTY20261113B section 8, E7); an earlier attempt at a 7-fold template.
+@article{War24,
+  author = {P. B. Warrier},
+  title = {{The physiognomy of the Erd{\H{o}}s--Szekeres conjecture (happy ending problem)}},
+  journal = {The Mathematics Student},
+  volume = {93},
+  number = {3--4},
+  year = {2024},
+  pages = {28--48},
+  url = {https://indianmathsoc.org/pdf/Mathstudent-V93-part3-4-2024.pdf},
+  note = {\url{https://indianmathsoc.org/pdf/Mathstudent-V93-part3-4-2024.pdf}}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:225-226]; [main:R/NOVELTY20261113B/README.md:930]
+@article{CK71,
+  author = {V. Chv{\'a}tal and J. Koml{\'o}s},
+  title = {{Some combinatorial theorems on monotonicity}},
+  journal = {Canad. Math. Bull.},
+  volume = {14},
+  year = {1971},
+  pages = {151--157},
+  doi = {10.4153/CMB-1971-028-8},
+  note = {doi:\nolinkurl{10.4153/CMB-1971-028-8}}
+}
+
+% src: [main:R/NOVELTY20261115/WATCH_1118.md:85-86]; [main:R/NOVELTY20261113B/README.md:881]; [main:R/NOVELTY20261113B/README.md:320-321]; [main:docs/RELATED_WORK_2026-10-14.md:1505-1512]
+% read in full from an archived PostScript (WATCH_1118); distinct from ETV96 (journal, not read)
+% Read status by record, in date order (review round 2). 14 October 2026: the survey lists, under "No retrievable
+% primary source" (RELATED_WORK_2026-10-14.md:1505),
+% ``Valtr's 1993 FU-Berlin technical report'' [main:docs/RELATED_WORK_2026-10-14.md:1511-1512],
+% words that the note quotes without identifying them with this report (same year and institution, but the survey
+% does not say so; review round 3, BIB3-m1). 13 November 2026:
+% ``searcher read the 1993 FU Berlin technical report from an'' [main:R/NOVELTY20261113B/README.md:321].
+% 18 November 2026: ``read in full from the archived'' [main:R/NOVELTY20261115/WATCH_1118.md:85].
+@techreport{ETV93,
+  author = {Erd{\H{o}}s and Tuza and Valtr},
+  title = {{Ramsey-remainder}},
+  type = {report},
+  number = {B 93-01},
+  institution = {FU Berlin},
+  month = feb,
+  year = {1993},
+  url = {http://web.archive.org/web/20170706013611/ftp://ftp.inf.fu-berlin.de/pub/reports/tr-b-93-01.ps.gz},
+  note = {read in full from an archived PostScript copy, \url{http://web.archive.org/web/20170706013611/ftp://ftp.inf.fu-berlin.de/pub/reports/tr-b-93-01.ps.gz}, by a literature watch of 18 November 2026 (a record of 13 November 2026 also reports reading it; the survey of 14 October 2026 lists ``Valtr's 1993 FU-Berlin technical report'' among works with no retrievable primary source); the 1996 journal version was not read}
+}
+
+% src: [main:R/NOVELTY20261115/WATCH_1118.md:199-200]
+% the EWCG 2005 extended abstract was read; the journal version (CGTA 36 (2006) 2-15) was not
+@inproceedings{AK05,
+  author = {Aichholzer and Krasser},
+  title = {{Abstract order type extension and new results on the rectilinear crossing number}},
+  booktitle = {EWCG 2005},
+  year = {2005},
+  note = {extended abstract (read); the journal version, CGTA 36 (2006) 2--15, was not read; given names not given in the citing record}
+}
+
+% src: [main:R/NOVELTY20261115/DELTA_PM_CHECK.md:144-146]; [main:R/NOVELTY20261115/DELTA_PM_CHECK.md:146-148]
+% The pages are printed at the head of the note: amsplain prints the note of an inproceedings entry before its pages.
+@inproceedings{CGHSTU11,
+  author = {J. Cano and A. Garc{\'\i}a and F. Hurtado and T. Sakai and J. Tejel and J. Urrutia},
+  title = {{Blocking the k-holes of point sets on the plane}},
+  booktitle = {XIV Spanish Meeting on Computational Geometry 2011},
+  series = {CRM Documents 8},
+  year = {2011},
+  url = {https://www.matem.unam.mx/~urrutia/online_papers/BlockingHoles.pdf},
+  note = {p.~141 ff.; opening pages read; the journal version was not checked; \url{https://www.matem.unam.mx/~urrutia/online_papers/BlockingHoles.pdf}}
+}
+
+% src: [main:R/SYMEVEN/README.md:197-198]; [main:R/SYMEVEN/README.md:195-198]
+% MISSING: full author list (the year 2019 is at SYMEVEN/README.md:198)
+@inproceedings{AichGames,
+  author = {Aichholzer and others},
+  title = {{Erd{\H{o}}s--Szekeres-type games}},
+  booktitle = {EuroCG 2019},
+  year = {2019},
+  note = {read in full; the full author list is not recorded}
+}
+
+% src: [main:R/NOVELTY20261115/WATCH_1118.md:297-298]
+% not read (repository timed out)
+% The type is given as thesis: the records do not say which degree.
+@phdthesis{Bal17,
+  author = {Balko},
+  title = {{Ramsey-type results for ordered hypergraphs}},
+  type = {thesis},
+  school = {Charles University},
+  year = {2017},
+  note = {not read (the repository copy timed out); given name not given in the citing record}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:240]; [main:R/STATUS20261120/FORMAL_OPTIONS.md:64]
+@misc{Sze26,
+  author = {S. Szeider},
+  title = {{Streaming LRAT Certificates into Lean Theorems}},
+  howpublished = {arXiv:2607.00815},
+  year = {2026},
+  eprint = {2607.00815},
+  archivePrefix = {arXiv}
+}
+
+% src: [main:R/LIT/RELATED.md:275-276]
+% only the abstract was read; unrefereed; MISSING: first names
+@misc{HSS26,
+  author = {Hu and Shao and Shen},
+  title = {{A new upper bound for the Erd{\H{o}}s--Szekeres conjecture}},
+  howpublished = {arXiv:2611.29344v1},
+  year = {2026},
+  eprint = {2611.29344v1},
+  archivePrefix = {arXiv},
+  note = {only the abstract was read; not peer-reviewed; given names not recorded}
+}
+
+
+% =====================================================================================================================
+% E. Stubs: works cited only inline in the records, with incomplete data (the notes say what is missing)
+% =====================================================================================================================
+
+% src: [main:R/PRIORITY20261104/README.md:31-32]
+% MISSING: author full name, title, journal, volume, pages
+@misc{Par03,
+  author = {Parrilo},
+  year = {2003},
+  doi = {10.1007/s10107-003-0387-5},
+  note = {doi:\nolinkurl{10.1007/s10107-003-0387-5}; only the surname, the year and the DOI are recorded (title and journal missing)}
+}
+
+% src: [main:R/PRIORITY20261104/README.md:40-41]; [main:docs/RELATED_WORK_2026-10-14.md:1027-1028]
+% MISSING in the records searched (git grep of main and mac-finish, 4 Dec 2026): title, volume, pages; first names are not given in the citing records (K. Fukuda and S. Moriyama are at DELTA_PM_CHECK.md:181, Hiroyuki Miyata and Sonoko Moriyama at LIT/references.bib:177; the identity is not inferred)
+@misc{FMM13,
+  author = {Fukuda and Miyata and Moriyama},
+  howpublished = {arXiv:1204.0645v2},
+  journal = {DCG},
+  year = {2013},
+  eprint = {1204.0645v2},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/html/1204.0645v2},
+  note = {DCG (2013) according to the survey of 14 October 2026; title, volume and pages not recorded; given names not given in the citing records}
+}
+
+% src: [main:R/PRIORITY20261104/README.md:48-49]; [mac-finish:R/INVOLUTIONCENTRE20261201/README.md:26-30]
+% MISSING: title; the given name is not given in the citing records (Hiroyuki Miyata is at LIT/references.bib:177; the identity is not inferred)
+% No year field: the only date in the records, 2013, is that of version 1 (mac-finish INVOLUTIONCENTRE:27), while
+% main's record cites v5 (PRIORITY20261104:48-49). That record takes the date from its working notes and calls its
+% references unverified (review round 3, BIB3-m3):
+% ``(according to the working notes, Miyata, arXiv:1301.6451, version 1, 2013,'' [mac-finish:R/INVOLUTIONCENTRE20261201/README.md:26-27]
+% and ``come from the working notes or from general knowledge and are unverified'' [mac-finish:R/INVOLUTIONCENTRE20261201/README.md:30].
+@misc{Miy13,
+  author = {Miyata},
+  howpublished = {arXiv:1301.6451v5},
+  eprint = {1301.6451v5},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/html/1301.6451v5},
+  note = {title not recorded; given name not given in the citing records; the date of version~5, the version cited, is not recorded; a record on the branch mac-finish-2026-12-01 dates version~1 to 2013, from its working notes, and calls this reference unverified}
+}
+
+% src: [main:R/LIT/RELATED.md:263]
+% only names and year are given; MISSING: title, venue, everything else
+@misc{BW81,
+  author = {Borwein and Wolkowicz},
+  year = {1981},
+  note = {on facial reduction; only the names and the year are recorded (catalog records); title and venue missing}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:198-199]; [main:R/NOVELTY20261113B/README.md:912]; [main:R/NOVELTY20261113B/README.md:551]
+% ``Its journal details were not verified.'' [main:R/NOVELTY20261113B/README.md:551]; MISSING: full names, venue, year
+@misc{DHL,
+  author = {Dehnhardt and Harborth and L{\'a}ngi},
+  title = {{A partial proof of the Erd{\H{o}}s--Szekeres conjecture for hexagons}},
+  howpublished = {\url{https://www.math.u-szeged.hu/~zlangi/publications/ErdosSzekeres.pdf}},
+  url = {https://www.math.u-szeged.hu/~zlangi/publications/ErdosSzekeres.pdf},
+  note = {author-hosted copy; journal details not verified; given names and year not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:201]; [main:R/NOVELTY20261113B/README.md:913]
+% MISSING: year
+@misc{Mathar,
+  author = {R. J. Mathar},
+  title = {{Tightly Circumscribed Regular Polygons}},
+  howpublished = {arXiv:1301.6293},
+  eprint = {1301.6293},
+  archivePrefix = {arXiv},
+  note = {year not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:205-206]; [main:R/NOVELTY20261113B/README.md:914]
+% a school paper; MISSING: authors
+@misc{HL10,
+  key = {Hang Lung},
+  title = {{The Erd{\H{o}}s--Szekeres Conjecture (`Happy End Problem')}},
+  howpublished = {Hang Lung Mathematics Awards 2010},
+  url = {https://hlma.hanglung.com/assets/3EE1F601-28F3-4DD9-ABDE-6D75F6E2D4CF/013.pdf},
+  note = {a school paper, \url{https://hlma.hanglung.com/assets/3EE1F601-28F3-4DD9-ABDE-6D75F6E2D4CF/013.pdf}; authors not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:211-212]; [main:R/NOVELTY20261113B/README.md:915]
+% preliminary version CCCG 2024; MISSING: full names, year, pages
+@misc{AFM,
+  author = {{\'A}brego and Fern{\'a}ndez-Merchant},
+  title = {{Bounds on the Crossing Number of m-Fold Symmetric Configurations of Points in the Plane}},
+  howpublished = {Computing in Geometry and Topology 5(2)},
+  journal = {Computing in Geometry and Topology},
+  volume = {5},
+  number = {2},
+  url = {https://cgt-journal.org/index.php/cgt/article/download/75/79/800},
+  note = {\url{https://cgt-journal.org/index.php/cgt/article/download/75/79/800}; preliminary version CCCG 2024; given names, year and pages not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:229-230]
+% MISSING: full names
+@misc{MPZ,
+  author = {Mulrenin and Pohoata and Zakharov},
+  title = {{Color avoidance for monotone paths}},
+  howpublished = {arXiv:2411.19823},
+  eprint = {2411.19823},
+  archivePrefix = {arXiv},
+  journal = {Discrete Analysis},
+  note = {Discrete Analysis 2025:23; given names not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:241]
+@misc{Tatarevic,
+  author = {M. Tatarevic},
+  title = {{An upper bound of 60 for the Ramsey number R(3,3,3,3)}},
+  howpublished = {arXiv:2610.36648},
+  eprint = {2610.36648},
+  archivePrefix = {arXiv},
+  note = {year not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:247]
+% MISSING: full names, year
+@misc{AdamBloom,
+  author = {Adamczewski and Bloom},
+  title = {{FrontierMath Erd{\H{o}}s}},
+  howpublished = {arXiv:2609.25050},
+  eprint = {2609.25050},
+  archivePrefix = {arXiv},
+  note = {given names and year not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:289]; [main:R/NOVELTY20261113B/README.md:873]
+@misc{Bae18,
+  author = {J. Baek},
+  title = {{KAIST seminar abstract, 10 Sept 2018}},
+  howpublished = {\url{https://mathsci.kaist.ac.kr/~sangil/seminar/2018-09-10/}},
+  url = {https://mathsci.kaist.ac.kr/~sangil/seminar/2018-09-10/}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:727]; [main:R/NOVELTY20261113B/README.md:932]; [main:docs/RELATED_WORK_2026-10-14.md:406]; [main:docs/RELATED_WORK_2026-10-14.md:839-840]; [main:docs/RELATED_WORK_2026-10-14.md:1546-1547]
+% MISSING in the records searched (git grep of main and mac-finish, 4 Dec 2026): title, first names, pages; the volume 262 is in RELATED_WORK_2026-10-14.md:840
+% Partial reading: ``Moshkovitz--Shapira and Fox--Pach--Sudakov--Suk texts were read only to 100k'' [main:docs/RELATED_WORK_2026-10-14.md:1546].
+@misc{MoSh14,
+  author = {Moshkovitz and Shapira},
+  howpublished = {arXiv:1206.4001},
+  year = {2014},
+  journal = {Adv. Math.},
+  volume = {262},
+  eprint = {1206.4001},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/1206.4001},
+  note = {Adv. Math. 262 (2014); read in part: the survey of 14 October 2026 read its text only to 100k characters; title, given names and pages not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:728]; [main:R/NOVELTY20261113B/README.md:933]; [main:docs/RELATED_WORK_2026-10-14.md:213]; [main:R/NOVELTY20261115/DELTA_PM_CHECK.md:197-198]; [main:docs/RELATED_WORK_2026-10-14.md:1546-1547]
+% MISSING in the records searched (git grep of main and mac-finish, 4 Dec 2026): volume, pages; the title is in DELTA_PM_CHECK.md:197-198; first names are not given in the citing records (J. Pach and A. Suk are at p1.tex:1264 and 1297; the identity is not inferred)
+% Partial reading: ``Fox--Pach--Sudakov--Suk texts were read only to 100k'' [main:docs/RELATED_WORK_2026-10-14.md:1546];
+% ``LaTeX source searched today'' [main:R/NOVELTY20261115/DELTA_PM_CHECK.md:198] (15 November 2026).
+@misc{FPSS12,
+  author = {Fox and Pach and Sudakov and Suk},
+  title = {{Erd{\H{o}}s--Szekeres-type theorems for monotone paths and convex bodies}},
+  howpublished = {arXiv:1105.2097},
+  year = {2012},
+  journal = {Proc. LMS},
+  eprint = {1105.2097},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/1105.2097},
+  note = {Proc. LMS (2012); read in part: the survey of 14 October 2026 read its text only to 100k characters, and a record of 15 November 2026 searched its LaTeX source; volume and pages not recorded; given names not given in the citing records}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:656-657]
+% named as the root of the state-map argument; not read (paywalled); MISSING: everything except name and year
+@misc{Sei59,
+  author = {Seidenberg},
+  year = {1959},
+  note = {not read (paywalled); only the surname and the year are recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:663-664]; [main:R/NOVELTY20261113B/README.md:938]; [main:docs/RELATED_WORK_2026-10-14.md:1046]
+% the survey gives the year as ``Schewe 2008/10'' and the venue ``(DCG)'' [main:docs/RELATED_WORK_2026-10-14.md:1046]; MISSING in the records searched (git grep of main and mac-finish, 4 Dec 2026): first name, title, volume, pages
+@misc{Schewe08,
+  author = {Schewe},
+  howpublished = {arXiv:0801.2582},
+  journal = {DCG},
+  year = {2008},
+  eprint = {0801.2582},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/0801.2582},
+  note = {DCG; the survey of 14 October 2026 gives the year as 2008/10; given name, title, volume and pages not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:669-670]; [main:R/NOVELTY20261113B/README.md:940]
+% MISSING: title, year, first name
+@misc{Marshall,
+  author = {Marshall},
+  howpublished = {\url{https://zenodo.org/records/23842786}},
+  url = {https://zenodo.org/records/23842786},
+  note = {Zenodo record; title, year and given name not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:680]; [main:R/NOVELTY20261113B/README.md:943]; [main:R/NOVELTY20261115/WATCH_1118.md:133]; [main:R/MIRRORETV/lit/searches.tsv:9]
+% Year: ``Lean Pool (arXiv 2026)'' [main:R/NOVELTY20261115/WATCH_1118.md:133]. Full text: the arXiv PDF 2609.25199 is
+% among the full texts read with pdftotext on 1 November 2026 (MIRRORETV/lit/searches.tsv:9).
+@misc{LeanPool,
+  key = {Lean Pool},
+  title = {{Lean Pool}},
+  howpublished = {arXiv:2609.25199},
+  year = {2026},
+  eprint = {2609.25199},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2609.25199},
+  note = {full text read on 1 November 2026; authors not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:679]; [main:R/NOVELTY20261113B/README.md:944]
+% MISSING: title, year, first name
+@misc{Florath,
+  author = {Florath},
+  howpublished = {arXiv:2606.16688},
+  eprint = {2606.16688},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2606.16688},
+  note = {title, year and given name not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:361]; [main:R/NOVELTY20261113B/README.md:949]; [main:R/NOVELTY20261113B/README.md:807-809]; [main:R/NOVELTY20261113B/README.md:358-362]
+% the 13B record names two DOIs for this deposit (section 9); the current one per a Zenodo listing is given; MISSING: title
+% Year: ``Items of 2026 found and read, none with a bound.'' [main:R/NOVELTY20261113B/README.md:358]
+% heads the list that names the deposit (13B:358-362).
+@misc{EdouNze,
+  author = {{Edou Nze}},
+  year = {2026},
+  doi = {10.5281/zenodo.22132975},
+  note = {doi:\nolinkurl{10.5281/zenodo.22132975} (Zenodo deposit); the project's records also name the Zenodo record 22132974 for it, and a Zenodo listing shows 22132975 as the current record; the year 2026 is from a literature record of 13 November 2026, which lists the deposit among its items of 2026; title not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:362]; [main:R/NOVELTY20261113B/README.md:950]; [main:R/NOVELTY20261113B/README.md:807-809]; [main:R/NOVELTY20261113B/README.md:358-362]
+% MISSING: title, first names
+% Year: ``Items of 2026 found and read, none with a bound.'' [main:R/NOVELTY20261113B/README.md:358]
+% heads the list that names the deposit (13B:358-362). Two later Zenodo watches, of 16 and 18 November 2026
+% (WATCH_1116.md:1, WATCH_1118.md:1), searching newest first, report what follows; the parenthesis names 23485633
+% next to the cut-off date, and neither says whether 19 October 2026 is its deposit date (review round 3, BIB3-m7):
+% ``nothing after 19 Oct 2026 (23485633, three and four'' [main:R/NOVELTY20261115/WATCH_1116.md:83];
+% ``nothing after 19 Oct 2026 (23485633, known)'' [main:R/NOVELTY20261115/WATCH_1118.md:55].
+@misc{BhatBhat,
+  author = {Bhattacharjee and Bhattacharya},
+  year = {2026},
+  doi = {10.5281/zenodo.23485633},
+  note = {doi:\nolinkurl{10.5281/zenodo.23485633} (Zenodo deposit); the project's records also name the Zenodo record 23483598 for it, and a Zenodo listing shows 23485633 as the current record; the year 2026 is from a literature record of 13 November 2026, which lists the deposit among its items of 2026; title and given names not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:364]; [main:R/NOVELTY20261113B/README.md:951]; [main:R/NOVELTY20261113B/README.md:327-328]; [main:R/NOVELTY20261113B/README.md:684]; [main:R/NOVELTY20261113B/README.md:807-809]
+% judged not credible or not a bound (13B:363-364); MISSING: title, year
+% The records judge it conditional and restricted to a class (NOVELTY20261113B:363-364).
+% Not opened in full: NOVELTY20261113B:327-328 (Romig's Zenodo PDF, files restricted) and :684 (Unread: Romig's PDF).
+@misc{Romig,
+  author = {Romig},
+  doi = {10.5281/zenodo.22998974},
+  note = {doi:\nolinkurl{10.5281/zenodo.22998974} (Zenodo deposit; not opened in full: the files are restricted); the project's records also name the Zenodo record 21972394 for it, and a Zenodo listing shows 22998974 as the current record; title and year not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:363]; [main:R/NOVELTY20261113B/README.md:952]
+% judged not credible or not a bound (13B:363); MISSING: title, year
+% The records judge it not a bound (NOVELTY20261113B:363).
+@misc{Anderson,
+  author = {Anderson},
+  doi = {10.5281/zenodo.17490793},
+  note = {doi:\nolinkurl{10.5281/zenodo.17490793} (Zenodo deposit); title and year not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:364]; [main:R/NOVELTY20261113B/README.md:953]
+% MISSING: title, year
+@misc{Walker,
+  author = {Walker},
+  doi = {10.17605/osf.io/bvdqw},
+  note = {doi:\nolinkurl{10.17605/osf.io/bvdqw} (OSF deposit; only the abstract was read); title and year not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:325-326]; [main:R/NOVELTY20261113B/README.md:959]; [main:docs/RELATED_WORK_2026-10-14.md:721-722]
+% not opened in full; MISSING: title, pages; the first name is not given in the citing records (G. K{\'a}rolyi of BK01 is at note/symmetric_extremal.tex:761; the identity is not inferred)
+% Volume and route: ``(Discrete Appl. Math. 109; via B{\'a}r{\'a}ny--K{\'a}rolyi Theorem 5)''
+% [main:docs/RELATED_WORK_2026-10-14.md:722].
+@misc{Kar01,
+  author = {K{\'a}rolyi},
+  howpublished = {Discrete Appl. Math. 109},
+  journal = {Discrete Appl. Math.},
+  volume = {109},
+  year = {2001},
+  doi = {10.1016/S0166-218X(00)00234-1},
+  note = {doi:\nolinkurl{10.1016/S0166-218X(00)00234-1}; not opened in full; known through B{\'a}r{\'a}ny and K{\'a}rolyi, Theorem~5; title and pages not recorded; given name not given in the citing records}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:326]; [main:R/NOVELTY20261113B/README.md:960]; [main:docs/RELATED_WORK_2026-10-14.md:717-718]
+% not opened in full; MISSING: title, pages
+% Volume and route: ``(DCG 48; review summary only)'' [main:docs/RELATED_WORK_2026-10-14.md:718].
+@misc{KT12,
+  author = {K{\'a}rolyi and T{\'o}th},
+  howpublished = {DCG 48},
+  journal = {DCG},
+  volume = {48},
+  year = {2012},
+  doi = {10.1007/s00454-012-9424-6},
+  note = {doi:\nolinkurl{10.1007/s00454-012-9424-6}; not opened in full (known through a review summary only); title and pages not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:326]; [main:docs/RELATED_WORK_2026-10-14.md:886-887]; [main:docs/SUK.md:155-158]; [main:archive/es7-2026-10-19/plan/es7_structure.md:195]
+% the survey read the KAM preprint and gives ``(DCG 28; KAM preprint read)'' [main:docs/RELATED_WORK_2026-10-14.md:887]; MISSING in the records searched (git grep of main and mac-finish, 4 Dec 2026): title, pages
+% DOI: from the Springer link at docs/SUK.md:157, where the account of the Lean formalization of Suk's theorem
+% (row B1) bases its counting and coarsening approach on ``P{\'o}r--Valtr (2002), \S2'' [main:docs/SUK.md:157];
+% that file does not say whether the journal text was read. Read status by record, in date order: the survey
+% (KAM preprint read, quoted above); the literature report of 19 October 2026:
+% ``known only from search summaries'' [main:archive/es7-2026-10-19/plan/es7_structure.md:195];
+% 13 November 2026, under ``Not opened in full:'' [main:R/NOVELTY20261113B/README.md:325]
+% ``P{\'o}r--Valtr (DCG 2002)'' [main:R/NOVELTY20261113B/README.md:326].
+@misc{PV02,
+  author = {P{\'o}r and Valtr},
+  howpublished = {DCG 28},
+  journal = {DCG},
+  volume = {28},
+  year = {2002},
+  url = {https://kam.mff.cuni.cz/kamserie/clanky/2002/s598.pdf},
+  doi = {10.1007/s00454-002-2894-1},
+  note = {doi:\nolinkurl{10.1007/s00454-002-2894-1}; the KAM preprint, \url{https://kam.mff.cuni.cz/kamserie/clanky/2002/s598.pdf}, was read for the survey of 14 October 2026, while a literature report of 19 October 2026 knew the work only from search summaries; the journal version was not opened in full according to a literature record of 13 November 2026; title and pages not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:326]; [main:R/SYMEVEN/README.md:215-216]
+% the 2016 book chapter of Morris and Soltan; not opened in full (abstract and references only, SYMEVEN:216); MISSING: title, book, publisher
+@misc{MS16,
+  author = {Morris and Soltan},
+  year = {2016},
+  note = {a book chapter; only its abstract and references were read; title, book and publisher not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:327]; [main:R/NOVELTY20261113B/README.md:961]
+% not opened in full; MISSING: title, venue
+@misc{Suk25,
+  author = {Suk},
+  year = {2025},
+  howpublished = {\url{https://api.zbmath.org/v1/document/8144033}},
+  url = {https://api.zbmath.org/v1/document/8144033},
+  note = {a survey (zbMATH listing); not opened in full; title and venue not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:328]; [main:R/LIT/RELATED.md:22]
+% not accessed; MISSING: everything except name and year
+@misc{Bon74,
+  author = {Bonnice},
+  year = {1974},
+  note = {not accessed; only the surname and the year are recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:328]
+% not accessed; MISSING: everything except name, year and type
+@misc{Deh81,
+  author = {Dehnhardt},
+  howpublished = {Diplomarbeit},
+  year = {1981},
+  note = {not accessed; title not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:531]; [main:R/NOVELTY20261113B/README.md:911]
+% MISSING: title, year, venue
+@misc{DHKS,
+  author = {Devillers and Hurtado and K{\'a}rolyi and Seara},
+  howpublished = {\url{https://web.mat.upc.edu/carlos.seara/data/publications/articles/chromESFinal.pdf}},
+  url = {https://web.mat.upc.edu/carlos.seara/data/publications/articles/chromESFinal.pdf},
+  note = {title, year and venue not recorded}
+}
+
+% src: [main:R/NOVELTY20261115/WATCH_1118.md:125]; [main:docs/RELATED_WORK_2026-10-14.md:93]
+% read only through its zbMATH review; the survey gives the Springer URL; MISSING in the records searched (git grep of main and mac-finish, 4 Dec 2026): first name, pages
+@misc{Str13,
+  author = {Strunk},
+  title = {{Two upper bounds for the Erd{\H{o}}s--Szekeres number with conditions}},
+  howpublished = {DCG 49},
+  journal = {DCG},
+  volume = {49},
+  year = {2013},
+  url = {https://link.springer.com/article/10.1007/s00454-012-9474-9},
+  note = {\url{https://link.springer.com/article/10.1007/s00454-012-9474-9}; read only through its zbMATH review; given name and pages not recorded}
+}
+
+% src: [main:R/NOVELTY20261115/WATCH_1118.md:132]; [main:R/SYMEVEN/README.md:202-203]
+% year conflict: the survey dates it ``[Balko 2025](https://arxiv.org/abs/2502.02155) (preprint;'' [main:docs/RELATED_WORK_2026-10-14.md:412]; WATCH_1118 says 2026
+@misc{BalkoORS,
+  author = {Balko},
+  title = {{A Survey on Ordered Ramsey Numbers}},
+  howpublished = {arXiv:2502.02155},
+  year = {2026},
+  eprint = {2502.02155},
+  archivePrefix = {arXiv},
+  note = {dated 2025 (preprint) in the survey of 14 October 2026 and 2026 in a later record; arXiv source read; given name not given in the citing records}
+}
+
+% src: [main:R/NOVELTY20261115/WATCH_1118.md:106]; [main:docs/RELATED_WORK_2026-10-14.md:638-639]
+% the survey: ``[Balko--Scheucher--Valtr 2022](https://arxiv.org/abs/2203.07518) (DCG 72, 2024): projective versions of Erd{\H{o}}s--Szekeres-type numbers;'' [main:docs/RELATED_WORK_2026-10-14.md:638-639]; MISSING in the records searched (git grep of main and mac-finish, 4 Dec 2026): title, pages
+@misc{BSV24,
+  author = {Balko and Scheucher and Valtr},
+  howpublished = {arXiv:2203.07518},
+  journal = {DCG},
+  volume = {72},
+  year = {2024},
+  eprint = {2203.07518},
+  archivePrefix = {arXiv},
+  note = {DCG 72 (2024); title and pages not recorded}
+}
+
+% src: [main:R/NOVELTY20261115/DELTA_PM_CHECK.md:140-141]; [main:docs/RELATED_WORK_2026-10-14.md:926-927]
+% read status by record: the survey of 14 October 2026 read the KAM preprint; the record of 15 November 2026 read the abstract through a literature search engine and did not verify volume and pages; MISSING: pages
+% Volume and preprint: ``(DCG 37; KAM preprint read)'' [main:docs/RELATED_WORK_2026-10-14.md:927].
+@misc{Val07,
+  author = {P. Valtr},
+  title = {{Open caps and cups in planar point sets}},
+  howpublished = {Discrete Comput. Geom. 37},
+  journal = {Discrete Comput. Geom.},
+  volume = {37},
+  year = {2007},
+  url = {https://kam.mff.cuni.cz/kamserie/clanky/2004/s671.pdf},
+  note = {the KAM preprint, \url{https://kam.mff.cuni.cz/kamserie/clanky/2004/s671.pdf}, was read for the survey of 14 October 2026; a literature record of 15 November 2026 read the abstract, through a literature search engine, and did not verify the volume and pages; pages not recorded}
+}
+
+% src: [main:R/LIT/RELATED.md:206]; [main:docs/RELATED_WORK_2026-10-14.md:1038]; [main:R/LIT/RELATED.md:205-206]; [main:R/NOVELTY20261115/DELTA_PM_CHECK.md:181-183]; [main:R/NOVELTY20261115/DELTA_PM_CHECK.md:224-225]
+% the survey: ``[Richter-Gebert 1993 / Fukuda--Moriyama--Nakayama 2005 (Combinatorica 2009 with Richter-Gebert)](https://arxiv.org/abs/math/0510500)'' [main:docs/RELATED_WORK_2026-10-14.md:1038]; MISSING in the records searched (git grep of main and mac-finish, 4 Dec 2026): volume and pages of the journal version
+% Initials, title and read status (abstract read): DELTA_PM_CHECK.md:181-183; the abstract is also listed at
+% DELTA_PM_CHECK.md:224-225, and LIT/RELATED.md:205-206 lists the work under abstract, metadata or snippets only.
+% Year 2005 and the journal version: RELATED_WORK_2026-10-14.md:1038 (quoted above).
+@misc{FMN,
+  author = {K.~Fukuda and S.~Moriyama and H.~Nakayama},
+  title = {{Every non-Euclidean oriented matroid admits a biquadratic final polynomial}},
+  howpublished = {arXiv:math/0510500},
+  year = {2005},
+  eprint = {math/0510500},
+  archivePrefix = {arXiv},
+  note = {only the abstract was read. The year is the one under which the project's survey of 14 October 2026 cites this preprint; the survey also names a journal version, Combinatorica 2009 with Richter-Gebert, whose volume and pages are not recorded}
+}
+
+% src: [main:R/NOVELTY20261115/WATCH_1118.md:304]; [main:docs/RELATED_WORK_2026-10-14.md:1509]
+% not read; MISSING: title, type
+@misc{Ger06,
+  author = {Gerken},
+  howpublished = {TUM thesis},
+  year = {2006},
+  note = {not read; title not recorded}
+}
+
+% src: [main:R/SYMEVEN/README.md:203]
+% MISSING: title, year
+@misc{GRP,
+  author = {Garber and Rold{\'a}n-Pensado},
+  howpublished = {arXiv:1801.07238},
+  eprint = {1801.07238},
+  archivePrefix = {arXiv},
+  note = {title and year not recorded}
+}
+
+% src: [main:R/SYMEVEN/README.md:204]
+@misc{OWR24,
+  key = {Oberwolfach},
+  title = {{Oberwolfach Report 2024/3}},
+  note = {Discrete Geometry}
+}
+
+% src: [main:R/PRIMEFOLD/README.md:238]; [main:R/LIT/searches.tsv:22]; [main:docs/RELATED_WORK_2026-10-14.md:680-681]; [main:R/PRIMEFOLD/lit/searches.tsv:32]
+% the survey: ``[D{\v{z}}uklevski et al.](https://arxiv.org/abs/2505.15366) (Theoret. Comput. Sci. 1077; Maker--Breaker empty-polygon games)'' [main:docs/RELATED_WORK_2026-10-14.md:680-681]; MISSING in the records searched (git grep of main and mac-finish, 4 Dec 2026): full author list, title, pages
+% Year: the survey line opens ``Peripheral 2026 items:'' [main:docs/RELATED_WORK_2026-10-14.md:680]. Read status:
+% ``abstracts read; none relevant'' [main:R/PRIMEFOLD/lit/searches.tsv:32].
+@misc{Dzuk,
+  author = {D{\v{z}}uklevski and others},
+  howpublished = {arXiv:2505.15366},
+  year = {2026},
+  journal = {Theoret. Comput. Sci.},
+  eprint = {2505.15366},
+  archivePrefix = {arXiv},
+  note = {Theoret. Comput. Sci. 1077 (Maker--Breaker empty-polygon games); the year 2026 is from the survey of 14 October 2026, which lists the work among its 2026 items; only the abstract was read; full author list, title and pages not recorded}
+}
+
+% src: [main:R/SYMEVEN/README.md:214-215]
+% not inspected; MISSING: venue
+@misc{Val14,
+  author = {Valtr},
+  title = {{The Happy End Theorem and Related Results}},
+  year = {2014},
+  note = {an invited abstract; not inspected; venue not recorded}
+}
+
+% src: [main:R/LIT/RELATED.md:119]; [main:docs/RELATED_WORK_2026-10-14.md:196]; [main:R/SYMEVEN/README.md:214]; [main:docs/RELATED_WORK_2026-10-14.md:194-197]; [main:docs/RELATED_WORK_2026-10-14.md:1515]
+% citation only, through Morris-Soltan 2000 (RELATED_WORK_2026-10-14.md:194-197); MISSING in the records searched (git grep of main and mac-finish, 4 Dec 2026): title, pages; first names are not given in the citing records (J. D. Kalbfleisch, J. G. Kalbfleisch and R. G. Stanton of KKS70 are at p1.tex:1266; the identity is not inferred)
+% zbMATH: ``(citation only; zbMATH 403)'' [main:docs/RELATED_WORK_2026-10-14.md:1515].
+@misc{KS95,
+  author = {Kalbfleisch and Stanton},
+  howpublished = {Utilitas Math. 47},
+  journal = {Utilitas Math.},
+  volume = {47},
+  year = {1995},
+  note = {cited through Morris and Soltan (2000); the survey of 14 October 2026 links a zbMATH search for it, which returned HTTP 403; not inspected; title and pages not recorded; given names not given in the citing records}
+}
+
+% src: [main:docs/RELATED_WORK_2026-10-14.md:1506-1507]; [main:R/WRITEUP/SYMMETRIC.md:110-112]
+% the Lov{\'a}sz form is cited through Morris--Soltan Thm 2.6 (SYMMETRIC.md:111); the 1979 source was not retrieved
+@misc{Lov79,
+  author = {Lov{\'a}sz},
+  year = {1979},
+  note = {cited through Morris and Soltan (2000), Theorem~2.6; the 1979 source was not retrieved; title and venue not recorded}
+}
+
+% src: [main:R/NOVELTY20261115/WATCH_1118.md:210-211]
+% MISSING: volume, pages; first names are not given in the citing record (G{\'a}bor Dam{\'a}sdi of DDSZ23 is at LIT/references.bib:132; the identity is not inferred)
+@misc{DKMTWZ21,
+  author = {Dam{\'a}sdi and Keszegh and Malec and Tompkins and Wang and Zamora},
+  title = {{Saturation problems in the Ramsey theory of graphs, posets and point sets}},
+  howpublished = {arXiv:2004.06097},
+  journal = {EJC},
+  year = {2021},
+  eprint = {2004.06097},
+  archivePrefix = {arXiv},
+  note = {EJC (2021), the journal as abbreviated in the records; arXiv source read; given names not given in the citing record; volume and pages not recorded}
+}
+
+% src: [main:R/NOVELTY20261115/DELTA_PM_CHECK.md:72-74]
+@misc{Jungic,
+  author = {V. Jungi{\'c}},
+  title = {{Introduction to Ramsey Theory: Lecture notes for undergraduate course}},
+  howpublished = {\url{https://opentext.uleth.ca/Ramsey/sec_ES2.html}},
+  url = {https://opentext.uleth.ca/Ramsey/sec_ES2.html},
+  note = {Section 6.2 read on 15 November 2026; year not recorded}
+}
+
+
+% =====================================================================================================================
+% F. Code repositories and web pages (cited inline in the records)
+% =====================================================================================================================
+
+% src: [main:R/NOVELTY20261113B/README.md:884]; [main:docs/RELATED_WORK_2026-10-14.md:1463-1465]; [main:R/LIT/RELATED.md:238-240]
+% sub-documents cited by 13B (experiment 0096, 0112, SPLIT(6) fixture, PASCAL-SPLIT notes, status table, TothValtrUpper.lean, bibliography.md): link lines 885-902 of 13B
+% MISSING: author (account name only), year; licence per the survey: MIT
+@misc{GLitRepo,
+  key = {GLitchfield},
+  title = {{GLitchfield/erdos-szekeres-convex-poly}},
+  howpublished = {\url{https://github.com/GLitchfield/erdos-szekeres-convex-poly}},
+  url = {https://github.com/GLitchfield/erdos-szekeres-convex-poly},
+  note = {public Lean~4 repository, created 1 August 2026 (when it became public is not known), last pushed 20 October 2026; licence MIT; author's name not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:187-188]; [main:R/NOVELTY20261113B/README.md:903]
+% sub-documents PLAN.md, HUMAN-P756.md, LOCALITY.md: link lines 904-906 of 13B; MISSING: author's name (the dates 5-7 October 2026 are at 13B:187)
+@misc{gotrevorRepo,
+  key = {gotrevor},
+  title = {{gotrevor/es7-ladder}},
+  howpublished = {\url{https://github.com/gotrevor/es7-ladder}},
+  url = {https://github.com/gotrevor/es7-ladder},
+  note = {5--7 October 2026, not peer-reviewed; author's name not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:235]; [main:R/NOVELTY20261113B/README.md:946]; [main:R/NOVELTY20261113B/README.md:672-674]
+@misc{linrockRepo,
+  key = {linrock},
+  title = {{linrock/math-proofs, erdos-107}},
+  howpublished = {\url{https://github.com/linrock/math-proofs/blob/cd3cf0b176e95209584bf35555a7c0e501255f6e/erdos-107/Solution.lean}},
+  url = {https://github.com/linrock/math-proofs/blob/cd3cf0b176e95209584bf35555a7c0e501255f6e/erdos-107/Solution.lean},
+  note = {Lean; self-reported, not built by the project}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:236]; [main:R/NOVELTY20261113B/README.md:947]; [main:R/NOVELTY20261113B/README.md:672-674]
+@misc{meesuRepo,
+  key = {meesu},
+  title = {{meesu/isabelle-convex-polygon}},
+  howpublished = {\url{https://github.com/meesu/isabelle-convex-polygon}},
+  url = {https://github.com/meesu/isabelle-convex-polygon},
+  note = {Isabelle/HOL; self-reported, not built by the project}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:668]; [main:R/NOVELTY20261113B/README.md:872]
+@misc{jcpaikRepo,
+  key = {jcpaik},
+  title = {{jcpaik/erdos-szekeres-sat}},
+  howpublished = {\url{https://github.com/jcpaik/erdos-szekeres-sat}},
+  url = {https://github.com/jcpaik/erdos-szekeres-sat}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:360]; [main:R/NOVELTY20261113B/README.md:954]
+@misc{BrettReyRepo,
+  key = {BrettRey},
+  title = {{BrettRey/erdos-problem-107}},
+  howpublished = {\url{https://github.com/BrettRey/erdos-problem-107}},
+  url = {https://github.com/BrettRey/erdos-problem-107}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:957]
+@misc{TeorthRepo,
+  key = {teorth},
+  title = {{teorth/erdosproblems}},
+  howpublished = {\url{https://raw.githubusercontent.com/teorth/erdosproblems/main/data/problems.yaml}},
+  url = {https://raw.githubusercontent.com/teorth/erdosproblems/main/data/problems.yaml}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:921]; [main:R/NOVELTY20261115/WATCH_1118.md:243-245]
+@misc{SMQHRepo,
+  key = {automatic-symmetries},
+  title = {{bsubercaseaux/automatic-symmetries}},
+  howpublished = {\url{https://github.com/bsubercaseaux/automatic-symmetries}},
+  url = {https://github.com/bsubercaseaux/automatic-symmetries},
+  note = {code repository of Subercaseaux, Mackey, Qian and Heule (arXiv:2506.00224); last push May 2025 according to a record of 18 November 2026}
+}
+
+% src: [main:R/SYM5/README.md:22-26]
+@misc{DumRepo,
+  key = {esc-paper},
+  title = {{bogdan27182/esc-paper}},
+  howpublished = {\nolinkurl{github.com/bogdan27182/esc-paper}},
+  note = {public generator \texttt{es\_sat\_gen.py} of B.~Dumitru (arXiv:2512.24061)}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:679-680]; [main:R/NOVELTY20261113B/README.md:945]
+@misc{MathlibArchive,
+  key = {mathlib Archive},
+  title = {{mathlib Archive}},
+  howpublished = {\url{https://github.com/leanprover-community/mathlib4/blob/master/Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean}},
+  url = {https://github.com/leanprover-community/mathlib4/blob/master/Archive/Wiedijk100Theorems/AscendingDescendingSequences.lean}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:355]; [main:R/NOVELTY20261113B/README.md:948]
+@misc{FormalConj107,
+  key = {formal-conjectures},
+  title = {{formal-conjectures 107.lean}},
+  howpublished = {\url{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/107.lean}},
+  url = {https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/107.lean}
+}
+
+% src: [main:R/NOVELTY20261115/WATCH_1118.md:71]; [main:R/NOVELTY20261113B/README.md:955]
+@misc{WikiHappyEnd,
+  key = {Wikipedia},
+  title = {{Happy ending problem}},
+  howpublished = {Wikipedia, \url{https://en.wikipedia.org/wiki/Happy_ending_problem}},
+  url = {https://en.wikipedia.org/wiki/Happy_ending_problem}
+}
+
+% src: [main:R/NOVELTY20261115/WATCH_1118.md:73]; [main:R/NOVELTY20261113B/README.md:956]
+@misc{MathWorld,
+  key = {MathWorld},
+  title = {{Happy End Problem}},
+  howpublished = {MathWorld, \url{https://mathworld.wolfram.com/HappyEndProblem.html}},
+  url = {https://mathworld.wolfram.com/HappyEndProblem.html}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:869]; [main:R/LIT/RELATED.md:55]
+@misc{ErdosProblems107,
+  key = {erdosproblems},
+  title = {{erdosproblems.com/107}},
+  howpublished = {\url{https://www.erdosproblems.com/107}},
+  url = {https://www.erdosproblems.com/107},
+  note = {page last edited 11 April 2026 according to the records}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:644]; [main:R/NOVELTY20261113B/README.md:958]
+% a machine-written report (28 Jul 2026)
+@misc{ErdosProblemADay107,
+  key = {erdosproblemaday},
+  title = {{report on problem 107}},
+  howpublished = {\url{https://erdosproblemaday.com/report/107}},
+  url = {https://erdosproblemaday.com/report/107},
+  note = {a machine-written report (28 Jul 2026)}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:244]; [main:R/NOVELTY20261113B/README.md:925]
+@misc{MO277192,
+  key = {MathOverflow 277192},
+  title = {{MathOverflow question 277192}},
+  howpublished = {\url{https://mathoverflow.net/questions/277192/a-new-polygon-forcing-theorem}},
+  url = {https://mathoverflow.net/questions/277192/a-new-polygon-forcing-theorem},
+  year = {2017}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:533]; [main:R/NOVELTY20261113B/README.md:926]
+@misc{MO396018,
+  key = {MathOverflow 396018},
+  howpublished = {\url{https://mathoverflow.net/questions/396018/happy-ending-problem-why-not-a-proof-by-induction}},
+  url = {https://mathoverflow.net/questions/396018/happy-ending-problem-why-not-a-proof-by-induction},
+  note = {title not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:533]; [main:R/NOVELTY20261113B/README.md:927]
+@misc{MO429884,
+  key = {MathOverflow 429884},
+  howpublished = {\url{https://mathoverflow.net/questions/429884/happy-ending-problem-why-not-a-proof-by-induction-cont}},
+  url = {https://mathoverflow.net/questions/429884/happy-ending-problem-why-not-a-proof-by-induction-cont},
+  note = {title not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:533]; [main:R/NOVELTY20261113B/README.md:928]
+@misc{MSE5074510,
+  key = {Mathematics Stack Exchange 5074510},
+  howpublished = {\url{https://math.stackexchange.com/questions/5074510/how-many-convex-and-disjoint-n-1-gons-guarantee-a-convex-n-gon}},
+  url = {https://math.stackexchange.com/questions/5074510/how-many-convex-and-disjoint-n-1-gons-guarantee-a-convex-n-gon},
+  note = {title not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:596-597]; [main:R/NOVELTY20261113B/README.md:918]
+% judged not a valid symmetric example (13B:596-597)
+% The records judge it not a valid symmetric example (NOVELTY20261113B:596-597).
+% Year (review round 3, BIB3-m5): ``Math.StackExchange post of 2021'' [main:R/NOVELTY20261113B/README.md:596],
+% whose link [mse21] is this question (13B:918).
+@misc{MSE3983965,
+  key = {Mathematics Stack Exchange 3983965},
+  howpublished = {\url{https://math.stackexchange.com/questions/3983965/visualizing-lower-bound-for-the-happy-ending-problem-small-cases}},
+  url = {https://math.stackexchange.com/questions/3983965/visualizing-lower-bound-for-the-happy-ending-problem-small-cases},
+  year = {2021},
+  note = {title not recorded}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:233]; [main:R/NOVELTY20261113B/README.md:929]; [main:R/NOVELTY20261113B/README.md:658]
+@misc{Nor12,
+  author = {S. Norin},
+  title = {{MathOverflow answer 91128}},
+  howpublished = {\url{https://mathoverflow.net/a/91128}},
+  url = {https://mathoverflow.net/a/91128},
+  month = {13~March},
+  year = {2012}
+}
+
+% src: [main:R/NOVELTY20261113B/README.md:877]; [main:R/NOVELTY20261113B/README.md:297-298]
+% Balko's talk slides; MISSING: title as a string, year
+@misc{BVslides,
+  key = {Balko},
+  howpublished = {\url{https://kam.mff.cuni.cz/~balko/prezentace/A_SAT_attack_on_the_Erdos-Szekeres-conjecture.pdf}},
+  url = {https://kam.mff.cuni.cz/~balko/prezentace/A_SAT_attack_on_the_Erdos-Szekeres-conjecture.pdf},
+  note = {slides on the SAT attack of Balko and Valtr, read instead of the 2017 journal paper; title and year not recorded}
+}
