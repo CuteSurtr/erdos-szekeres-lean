@@ -1,0 +1,60 @@
+% Shared preamble of the three papers (papers/common/preamble.tex). Based on the preamble of the draft P1
+% (archive/es7-2026-10-19/results/WRITEUP/P1/p1.tex, lines 15-49), with the status-line macros of the paper plan.
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{alltt}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\emergencystretch=3em
+\def\UrlBreaks{\do\.\do\/\do\_\do\-}
+\Urlmuskip=0mu plus 1mu
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\orient}{\operatorname{orient}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dirn}[1]{{\upshape\nolinkurl{#1}}}
+\newcommand{\lean}[1]{{\upshape\nolinkurl{#1}}}
+\newcommand{\Nrot}[2]{N_{#1}(#2)}
+\newcommand{\cakelpr}{\texttt{cake\_lpr}}
+\makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
+\newcommand{\lratcheck}{\texttt{lrat-check}}
+\newcommand{\ES}{\mathrm{ES}}
+
+% One status line under every theorem, lemma and proposition. #1 is the label copied verbatim from RESULTS.md
+% (or, for results outside the index, from the record, marked as the record's own label); never stronger.
+% #2 is the Lean declaration (\lean{...}) or "none"; #3 is the record directory (\dirn{...}).
+\newcommand{\statusline}[3]{\par\nopagebreak\smallskip\noindent
+  {\small\textit{Status:}~#1.\quad\textit{Lean:}~#2.\quad\textit{Record:}~#3.}\par\smallskip}
+% Fixed label words (RESULTS.md, "Status labels"); use only these.
+\newcommand{\LeanChecked}{Lean-checked}
+\newcommand{\LeanCheckedModulo}[1]{Lean-checked modulo #1}
+\newcommand{\Certified}{CERTIFIED}
+\newcommand{\Exact}{EXACT}
+\newcommand{\ExactTree}{EXACT TREE}
+\newcommand{\WrittenProof}{written proof, not refereed}
+\newcommand{\AIReviewed}{reviewed by AI models, not by a person}
+
+% Shared blocks: always \blockinput{S-NAME}, never a path. main.tex leaves \commondir at ../common; the unit build
+% harness defines it before this preamble is read.
+\providecommand{\commondir}{../common}
+\newcommand{\blockinput}[1]{\input{\commondir/blocks/#1}}
+% A visible marker for a section that did not pass adversarial review (see the appendix "Open items").
+\newcommand{\unitwarning}[1]{\par\medskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+  \textbf{Review warning.} #1}}\par\medskip}
