@@ -1,0 +1,854 @@
+\unitwarning{Subsections~\ref{sec:S-DEF.points}--\ref{sec:S-DEF.notation} did not pass review: one blocking finding
+and one major finding are unresolved. CTX3-1 (blocking) is that the paragraph on the label ``Lean-checked modulo $N$
+CERTIFIED verdicts'' in Subsection~\ref{sec:S-DEF.labels} places the verdicts of the superseded route of row~C6, which
+\dirn{RESULTS.md} calls ``recorded cake\_lpr verdicts'', in the legend's class of recorded verdicts, a class that
+their records do not support; CTX3-2 (major) is that the status line of Lemma~\ref{lem:S-DEF.order} gives the label
+``Lean-checked (as part of \dots)'' to the step from a primitive root of unity to~$\rho$, which the theorems of rows C4
+and~C2 carry out inline, without a declaration of its own, and that the label rule in
+Subsection~\ref{sec:S-DEF.labels}, unlike the label convention of these papers, does not require such a declaration.}
+% Shared block S-DEF (papers/common/blocks/S-DEF.tex): the definitions that the three papers share, their Lean forms,
+% the status labels of RESULTS.md (quoted verbatim) and the notation. Writer draft of 4 December 2026.
+% Included with \blockinput{S-DEF} by the sections on definitions of the three papers (units I-2, II-2, III-2); the
+% block starts with \subsection and uses \subsection and \paragraph only.
+% Sources (repository, branch main @ 997b1f3c9): ErdosSzekeres/Definitions.lean:9-35; Orientation.lean:8-18;
+%   OrientationGeometry.lean:36, 66; Basic.lean:6-50; LowerBound/Number.lean:9-31; LowerBound/Construction.lean:108;
+%   Suk/CupsCaps.lean:74; Suk/HorizontalCounting.lean:5, 14; Suk/TransitiveColoring.lean:8-16;
+%   Omission/Realization.lean:8-66, 99, 108; Omission/ProjectiveTransfer.lean:54; scripts/AxiomAudit.lean:295-312;
+%   under archive/es7-2026-10-19/results/: SYMLEAN/mirror/ReductionThreeClasses.lean:62-64, 290-451, 3437-3439, 4249-4260;
+%   LAYERLEAN/LayerLemma.lean:104-121, 297-300, 373-376, 932; LEANLB20261111/LeanLB/Statement.lean:31-42 and README.md:41-56;
+%   ROWC7LEAN20261201/src/RowC7/Main.lean:16-23, controls/Ctl.lean:3-6, logs/controls.out:2;
+%   MIRRORGEN20261201/src/MirrorGen/Theorem.lean:16-29 and README.md:15-16; MIRRORVALUES20261201/src/MirrorValues/Main.lean:16-22;
+%   ES305N20261119/LemmaZ.lean:19-22; SPLITLEAN20261201/src/Split/Frame.lean:79-83; THMA20261201/src/ThmA/RowC1.lean:7, 78, 107;
+%   FIVELEAN20261201/src/Five/RowC4.lean:14-24; FORMAL20261122/fourfold/src/Geo4/Main4.lean:128-142;
+%   FORMAL20261122/fivefold/src/Geo5/Main5.lean:174-189; ENCBLEAN/geo/ES8Geo/Main.lean:70-127;
+%   FORMAL20261122/sevenfold/src/Geo7/Main7.lean:90-108; OCT9LEAN20261201/src/Oct9/Main.lean:124-146;
+%   RESULTS.md:5, 22-31, 33-58, 111-112, 119, 125-126, 132, 135, 146-148, 164; REVIEW.md:13-26, 55-64;
+%   inv/PLAN.md sections 2.1-2.3, 2.5, 3.3 and register R-A12, R-L1, R-L2, R-M4, R-N1 to R-N4; inv/CRITIC.md section 6
+%   (items 11, 14, 20) and 9.2 (N1, N5, N6); WRITING_RULES.md sections 2, 4 and 9 (polar notation).
+%   Fix round 1 (4 Dec): also ErdosSzekeres/LowerBound/{Construction,StackUnion,Placement}.lean, ErdosSzekeres.lean:67,
+%   lakefile.toml, scripts/AxiomAudit.lean:71, 593-601; math.md:1301-1306; NOVELTY20261106/README.md:66;
+%   NOVELTY20261113B/README.md:672-674; FIVELEAN20261201/README.md:3; THMA20261201/README.md:4-5;
+%   THMA20261201/src/ThmA/RowC2.lean:15-18; THMA20261201/src/GeoAng/HalfSym.lean:18-19;
+%   SYMLEAN/mirror/ReductionThreeClasses.lean:441;
+%   MIRRORVALUES20261201/src/MirrorValues/Main.lean:20; LEANLB20261111/LeanLB/Main.lean:79-81;
+%   ES8SYM/lean/C6check.lean:85-88; ErdosSzekeres/Suk/TransitiveColoring.lean:6; docs/THIRD_PARTY.md:7-16, 27-31;
+%   ErdosSzekeres/Suk/CupsCaps.lean:74-88; ErdosSzekeres/Vendor/ErdosSzekeresConvex/CupCap.lean:471.
+%   Fix round 2 (4 Dec): ENCBLEAN/geo/ES8Geo/Capstone2.lean:45, 306 (OrbitConsistency.lean:33, 93 is another
+%   namespace); ROWC7LEAN20261201/controls/Ctl.lean:4-6; MIRRORGEN20261201/src/MirrorGen/Theorem.lean:36;
+%   FIVELEAN20261201/src/Five/RowC4.lean:14-26; THMA20261201/src/ThmA/RowC2.lean:7-19;
+%   FORMAL20261122/fourfold/src/Geo4/Main4.lean:118-142; FORMAL20261122/fivefold/src/Geo5/Main5.lean:163-189;
+%   FORMAL20261122/sevenfold/src/Geo7/Main7.lean:80-108; ENCBLEAN/geo/ES8Geo/Main.lean:59-119 (each helper iterates
+%   the given rotation j' times, with j j' = 1 + m n; for m = 6, five times);
+%   OCT9LEAN20261201/src/Oct9/Main.lean:124-146; RESULTS.md:27, 132-137, 141, 155, 158, 162, 164 (words about review;
+%   row C6's recorded verdicts). The detailed reading of "Lean-checked modulo N CERTIFIED verdicts" is left to S-VERDICT
+%   (def:S-VERDICT.modulo, rem:S-VERDICT.reading), referred to in words.
+% On the unit's instruction, each definition is followed by one small-print line "In Lean" that names the Lean
+%   definition and states the differences; this departs from WRITING_RULES section 4, which keeps Lean names to status
+%   lines and tables. Mathlib names are set with \nolinkurl, not \lean (they are not declarations of the repository).
+%   The round-1 context review could not find this instruction in the workspace (finding CTX-6); whether the "In Lean"
+%   lines stay is left to the main session (build/requests/S-DEF.txt). Running text outside these lines names no Lean
+%   declaration.
+% Notation kept on purpose although it departs from PLAN 2.1/2.2 (finding CTX-7; S-LAYER and S-MIRROR use the same
+%   forms): the rotation rho = rho_{c,2pi/m} with the centre c as a parameter (PLAN: rho_{O,2pi/m}); "ordered
+%   configuration" p_0, ..., p_{n-1}, indexed from 0 as in Lean (PLAN: "x-ordered configuration" p_1, ..., p_n). Unit
+%   writers use the forms of this block. The letter h: holes h(X) in Paper I only; Paper III writes the Catalan index
+%   of row D7 as h, as RESULTS.md and Lean do (finding CTX-10; PLAN 2.2 and 5.7 disagree).
+% refs out: none. The blocks on verdict hypotheses, certificates, encoder B, Baek's theorem and the mirror lemma, and the
+%   layer lemma are referred to in words.
+% Labels defined here (frozen after this draft):
+%   sec:S-DEF.points sec:S-DEF.es sec:S-DEF.caps sec:S-DEF.sym sec:S-DEF.layers sec:S-DEF.labels sec:S-DEF.notation
+%   def:S-DEF.point def:S-DEF.orient def:S-DEF.gp def:S-DEF.convex def:S-DEF.forces def:S-DEF.es def:S-DEF.conjecture
+%   def:S-DEF.config def:S-DEF.cap def:S-DEF.invariant def:S-DEF.isometry def:S-DEF.rotation def:S-DEF.reflection
+%   def:S-DEF.symmetric def:S-DEF.symmax def:S-DEF.layers
+%   lem:S-DEF.orient lem:S-DEF.es lem:S-DEF.consecutive lem:S-DEF.order rem:S-DEF.centre
+%   tab:S-DEF.notation tab:S-DEF.map
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Points, orientation and convex position}\label{sec:S-DEF.points}
+
+We fix here the definitions, the notation and the status labels that we use throughout. Unless stated otherwise, all
+statements concern finite sets of points in the real plane. The index of results of the repository~\cite{Repo},
+\dirn{RESULTS.md}, puts the basic notions as follows: ``All statements concern finite sets of points in the real plane
+in general position (no three on a line). A convex k-gon is a set of k of the points in convex position; other points
+of the set may lie inside it. ES(k) is the least N such that every N such points contain a convex k-gon.''
+(\dirn{RESULTS.md}, lines 29--31.)
+
+Each definition below is followed by a line in small print that names the Lean definition expressing it, in the
+Lean~4 system~\cite{Lean4} with its library Mathlib~\cite{Mathlib}, and says where the two forms differ.
+Table~\ref{tab:S-DEF.map} gives the file and the line of every declaration of the repository that we name;
+declarations of Mathlib are named by their Mathlib names. The repository's guide for readers who do not use Lean lists the Lean definitions of points, general position, convex
+position, convex $n$-gons and forcing (Definitions~\ref{def:S-DEF.point}, \ref{def:S-DEF.gp}, \ref{def:S-DEF.convex}
+and~\ref{def:S-DEF.forces} below) and says of them, for the two bounds on $\ES(8)$: ``These definitions are all that a
+reader has to trust about the meaning.'' (\dirn{REVIEW.md}, line~15.) Statements on symmetric sets depend also on the
+definitions of \S\ref{sec:S-DEF.sym}, and statements that take SAT verdicts as hypotheses also on the definitions
+given in the description of the verdict hypotheses. The lemmas below are background facts; each ends with a status
+line (\S\ref{sec:S-DEF.labels}).
+
+\begin{definition}[points]\label{def:S-DEF.point}
+A \emph{point} is an element $p=(p_x,p_y)$ of $\mathbb{R}^2$. Points are added, and multiplied by real numbers,
+coordinatewise, and $O=(0,0)$ is the origin. The Euclidean distance of points $p,q$ is
+$|p-q|=\bigl((p_x-q_x)^2+(p_y-q_y)^2\bigr)^{1/2}$. A \emph{point set} is a finite subset of $\mathbb{R}^2$, and $|S|$
+is the number of elements of a finite set $S$. The \emph{convex hull} $\conv(A)$ of a set $A\subseteq\mathbb{R}^2$ is
+the smallest convex set that contains $A$; for a finite set $A$ it is the set of all convex combinations
+$\sum_{a\in A}\lambda_aa$ with $\lambda_a\ge0$ and $\sum_{a\in A}\lambda_a=1$.
+\end{definition}
+\par\nopagebreak\smallskip\noindent{\small\textit{In Lean.} A point is an element of \lean{ErdosSzekeres.Point}, the type
+of real-valued functions on a two-element index set; coordinate~$0$ is the $x$-coordinate and coordinate~$1$ the
+$y$-coordinate. Point sets are finite sets of this type (\nolinkurl{Finset}), and the convex hull is Mathlib's
+\nolinkurl{convexHull}. Difference: Mathlib's distance on this type is the sup metric, the larger of $|p_x-q_x|$ and
+$|p_y-q_y|$, not the Euclidean distance, so the Lean statements about Euclidean distances use the squared Euclidean
+distance \lean{ErdosSzekeres.SymReduction.eDist2} (Definition~\ref{def:S-DEF.isometry}).}\par\smallskip
+
+\begin{definition}[orientation]\label{def:S-DEF.orient}
+For vectors $v,w$ put $\det(v,w)=v_xw_y-v_yw_x$. For points $p,q,r$,
+\[
+  \orient(p,q,r)=(q_x-p_x)(r_y-p_y)-(q_y-p_y)(r_x-p_x)=\det(q-p,\,r-p),
+\]
+twice the signed area of the triangle $pqr$. The triple $(p,q,r)$ is \emph{counterclockwise} if $\orient(p,q,r)>0$
+and \emph{clockwise} if $\orient(p,q,r)<0$; $\orient(p,q,r)=0$ holds exactly when $p,q,r$ lie on one line
+(Lemma~\ref{lem:S-DEF.orient}).
+\end{definition}
+\par\nopagebreak\smallskip\noindent{\small\textit{In Lean.} \lean{ErdosSzekeres.orient}, by the same formula. It is
+defined for points whose coordinates lie in any commutative ring, so that the same function also serves exact
+computations with rational or integer coordinates.}\par\smallskip
+
+\begin{definition}[general position]\label{def:S-DEF.gp}
+A point set $S$ is in \emph{general position} if no three distinct points of $S$ lie on one line.
+\end{definition}
+\par\nopagebreak\smallskip\noindent{\small\textit{In Lean.} \lean{ErdosSzekeres.GeneralPosition}: for all pairwise
+distinct $a,b,c$ of the finite set, the set $\{a,b,c\}$ is not collinear in the sense of Mathlib's
+\nolinkurl{Collinear} (it is not contained in one line). By Lemma~\ref{lem:S-DEF.orient}(b) this is equivalent to
+$\orient(a,b,c)\ne0$ for all pairwise distinct $a,b,c\in S$
+(\lean{ErdosSzekeres.generalPosition_iff_orient_ne_zero}), the form in which most proofs use it.}\par\smallskip
+
+\begin{definition}[convex position and convex $k$-gons]\label{def:S-DEF.convex}
+A finite set $T$ of points is in \emph{convex position} if no point $t\in T$ lies in $\conv(T\setminus\{t\})$. Let
+$k\in\mathbb{N}$. A point set $S$ \emph{contains a convex $k$-gon}, or \emph{contains $k$ points in convex position},
+if some $k$-element subset of $S$ is in convex position; such a subset is a \emph{convex $k$-gon of $S$}. Other points
+of $S$ may lie inside its convex hull: no emptiness is required. A point set without a convex $k$-gon is also called
+\emph{$k$-free}. Convex $7$-gons and $8$-gons are also called convex heptagons and convex octagons.
+\end{definition}
+\par\nopagebreak\smallskip\noindent{\small\textit{In Lean.} \lean{ErdosSzekeres.ConvexPosition} is Mathlib's convex
+independence (\nolinkurl{ConvexIndependent}) of the family of the points of $T$, indexed by $T$ itself. Mathlib's lemma
+\nolinkurl{convexIndependent_set_iff_notMem_convexHull_diff}, which the library restates as
+\lean{ErdosSzekeres.convexPosition_iff}, says that this is the condition above. ``$S$ contains a convex $k$-gon'' is
+\lean{ErdosSzekeres.HasConvexNGon}~$k$~$S$: some finite $t\subseteq S$ with $|t|=k$ is in convex
+position.}\par\smallskip
+
+A subset of a set in general position is in general position, and a subset $T'$ of a set $T$ in convex position is in
+convex position, because $\conv(T'\setminus\{t\})\subseteq\conv(T\setminus\{t\})$ for $t\in T'$ (the Lean forms are listed
+in Table~\ref{tab:S-DEF.map}). In particular, a point set
+that contains a convex $k$-gon contains a convex $j$-gon for every $j\le k$, and a $k$-free set is $j$-free for every
+$j\ge k$.
+
+\begin{lemma}[orientation]\label{lem:S-DEF.orient}
+For all points $p,q,r$ and every vector $v$:
+\begin{enumerate}[label=(\alph*)]
+\item $\orient(q,r,p)=\orient(p,q,r)$, $\orient(p,r,q)=-\orient(p,q,r)$ and $\orient(p+v,q+v,r+v)=\orient(p,q,r)$;
+\item $\orient(p,q,r)=0$ if and only if $p,q,r$ lie on one line; this includes the case that two of the three points
+  coincide. Consequently a point set $S$ is in general position if and only if $\orient(a,b,c)\ne0$ for all pairwise
+  distinct $a,b,c\in S$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{ErdosSzekeres.not_forcesConvexNGon_two_pow}, row~B3); (b) also as part
+of \lean{ErdosSzekeres.Omission.exists_configuration}, row~B5}{(a)
+\lean{ErdosSzekeres.orient_cycle}, \lean{ErdosSzekeres.orient_swap}, \lean{ErdosSzekeres.orient_translate}; (b)
+\lean{ErdosSzekeres.generalPosition_iff_orient_ne_zero} and
+\lean{ErdosSzekeres.orient_eq_zero_iff_collinear}}{\dirn{ErdosSzekeres/Orientation.lean} and
+\dirn{ErdosSzekeres/OrientationGeometry.lean}}
+
+\begin{proof}
+(a) By bilinearity and antisymmetry of $\det$,
+$\orient(p,q,r)=\det(q-p,r-p)=\det(p,q)+\det(q,r)+\det(r,p)$. The right-hand side does not change under the cyclic
+permutation $p\mapsto q\mapsto r\mapsto p$ and changes its sign when $q$ and $r$ are exchanged. A translation by $v$
+does not change the differences $q-p$ and $r-p$.
+
+(b) We follow the Lean proof. If $q=p$, then $\orient(p,q,r)=\det(0,r-p)=0$, and $p,q,r$ lie on every line through
+$p$ and $r$. Let $q\ne p$ and $u=q-p\ne0$. Two vectors of the plane whose determinant is zero are linearly dependent,
+so $\det(u,r-p)=0$ holds if and only if $r-p=tu$ for some $t\in\mathbb{R}$, that is, if and only if $r$ lies on the
+line $\{p+tu:\ t\in\mathbb{R}\}$. This is the only line through $p$ and $q$, so $\orient(p,q,r)=0$ if and only if
+$p,q,r$ lie on one line. Together with Definition~\ref{def:S-DEF.gp}, this gives the statement on general position.
+\end{proof}
+
+The lemma is not a row of the index. The library's construction for row~B3 uses (a) and~(b) to show that the sets it
+builds are in general position, and the omission development of row~B5 uses~(b) to pass from general position to
+ordered configurations (\S\ref{sec:S-DEF.caps}); the two theorems that the label names are in the list of the CI
+axiom audit (\dirn{scripts/AxiomAudit.lean}).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Forcing and the Erd\H{o}s--Szekeres number}\label{sec:S-DEF.es}
+
+\begin{definition}[forcing]\label{def:S-DEF.forces}
+Let $N,k\in\mathbb{N}$. \emph{$N$ points force a convex $k$-gon} if every point set in general position with at least
+$N$ points contains a convex $k$-gon.
+\end{definition}
+\par\nopagebreak\smallskip\noindent{\small\textit{In Lean.} \lean{ErdosSzekeres.ForcesConvexNGon}~$N$~$k$, with ``at
+least $N$ points''. It is equivalent to the same statement for sets of exactly $N$ points
+(\lean{ErdosSzekeres.forcesConvexNGon_iff_exact}), since a set with at least $N$ points has an $N$-element subset,
+which is again in general position, and a convex $k$-gon of the subset is one of the set. The repository's
+\dirn{math.md} writes $\mathsf{F}(N,n)$ for this statement; we write it in words.}\par\smallskip
+
+\begin{definition}[the Erd\H{o}s--Szekeres number]\label{def:S-DEF.es}
+For $k\ge3$, $\ES(k)$ is the least $N\in\mathbb{N}$ such that $N$ points force a convex $k$-gon. Such numbers $N$
+exist by Lemma~\ref{lem:S-DEF.es}(b).
+\end{definition}
+\par\nopagebreak\smallskip\noindent{\small\textit{In Lean.} \lean{ErdosSzekeres.esNumber}~$k$ is the infimum of the set
+of all $N$ such that $N$ points force a convex $k$-gon. For a nonempty set of natural numbers the infimum is its least
+element; Lean's infimum of the empty set is $0$, a case that does not arise for $k\ge3$
+(\lean{ErdosSzekeres.forcesConvexNGon_esNumber}). The Lean end theorems of the upper bounds $\ES(8)\le310$ and
+$\ES(8)\le302$ are forcing statements; no Lean declaration states these two bounds in the form $\ES(8)\le N$, and the
+step from ``$N$ points force a convex octagon'' to $\ES(8)\le N$ is Lemma~\ref{lem:S-DEF.es}(c)
+(\lean{ErdosSzekeres.esNumber_le_of_forces}).}\par\smallskip
+
+\begin{lemma}[the Erd\H{o}s--Szekeres number]\label{lem:S-DEF.es}
+Let $k\ge3$ and $N,N'\in\mathbb{N}$.
+\begin{enumerate}[label=(\alph*)]
+\item If $N$ points force a convex $k$-gon and $N\le N'$, then $N'$ points force a convex $k$-gon.
+\item \textup{(Erd\H{o}s and Szekeres~\cite{ES35})} $\binom{2k-4}{k-2}+1$ points force a convex $k$-gon. Hence
+  $\ES(k)$ is defined, and $\ES(k)$ points force a convex $k$-gon.
+\item $N$ points force a convex $k$-gon if and only if $\ES(k)\le N$.
+\item \textup{(Erd\H{o}s and Szekeres~\cite{ES61})} There is a set of $2^{k-2}$ points in general position without a
+  convex $k$-gon. Hence $2^{k-2}+1\le\ES(k)\le\binom{2k-4}{k-2}+1$.
+\end{enumerate}
+\end{lemma}
+\statusline{(d): Lean-checked (library, CI) (row~B3); (a), (b) and the forward direction of~(c): Lean-checked (as part
+of \lean{ErdosSzekeres.esNumber_le_choose} and \lean{ErdosSzekeres.erdosSzekeresConjecture_iff_esNumber}, row~B3); the
+reverse direction of~(c): written proof, not refereed}{(a) \lean{ErdosSzekeres.ForcesConvexNGon.mono}; (b)
+\lean{ErdosSzekeres.Suk.classical_upper_bound}, \lean{ErdosSzekeres.forcesConvexNGon_esNumber}; (c)
+\lean{ErdosSzekeres.esNumber_le_of_forces}; both directions of~(c): \lean{ErdosSzekeres.forcesConvexNGon_iff_esNumber_le},
+in the default library build, which the hosted CI workflow compiles, but not in the list of the CI axiom audit; (d)
+\lean{ErdosSzekeres.LowerBound.exists_generalPosition_without_convexNGon},
+\lean{ErdosSzekeres.not_forcesConvexNGon_two_pow}, \lean{ErdosSzekeres.conjecturedBound_le_esNumber},
+\lean{ErdosSzekeres.esNumber_le_choose}}{\dirn{ErdosSzekeres/LowerBound}, \dirn{ErdosSzekeres/Suk/CupsCaps.lean},
+\dirn{math.md}}
+
+\begin{proof}
+(a) A set with at least $N'$ points has at least $N$ points.
+
+(b) The bound is the theorem of Erd\H{o}s and Szekeres~\cite{ES35}; we do not prove it here. So the set of all $N$
+such that $N$ points force a convex $k$-gon is a nonempty set of natural numbers. Its least element is $\ES(k)$, and
+$\ES(k)$ belongs to it.
+
+(c) If $N$ points force a convex $k$-gon, then $N$ belongs to that set, so $\ES(k)\le N$. Conversely, if
+$\ES(k)\le N$, then $N$ points force a convex $k$-gon by~(b) and~(a).
+
+(d) The set is the construction of Erd\H{o}s and Szekeres~\cite{ES61}, which we do not reproduce. It shows that
+$2^{k-2}$ points do not force a convex $k$-gon; by~(a), no $N\le2^{k-2}$ does. Hence $\ES(k)\ge2^{k-2}+1$. The upper
+bound follows from~(b) and~(c).
+\end{proof}
+
+Row~B3 of the index states~(d), including the upper bound. The Lean declarations of (a), (b) and the forward direction
+of~(c) are used in the proofs of the two theorems of row~B3 that the label names; the declaration of the
+classical bound in~(b) is also in the list of the CI axiom audit (\dirn{scripts/AxiomAudit.lean}).
+
+The library's proofs of~(b) and~(d) are formalizations of published theorems. The proof of~(b) applies a cups--caps
+lemma from Lean prerequisites that the library adapts from~\cite{SneedFeedRepo} (\dirn{docs/THIRD_PARTY.md}, lines
+7--16). An earlier, separate Lean proof of the construction in~(d) is in the public repository~\cite{GLitRepo}
+(\dirn{math.md}, lines 1301--1306). Lean and Isabelle/HOL proofs of the upper bound in~(d) are also reported
+in~\cite{linrockRepo} and~\cite{meesuRepo}; they are self-reported and were not built by the project
+(\dirn{archive/es7-2026-10-19/results/NOVELTY20261113B/README.md}, lines 672--674).
+
+\begin{definition}[the Erd\H{o}s--Szekeres conjecture]\label{def:S-DEF.conjecture}
+The \emph{Erd\H{o}s--Szekeres conjecture} is the statement that $\ES(k)=2^{k-2}+1$ for every $k\ge3$. Its case $k=7$ is
+the statement $\ES(7)=33$, which is open: ``ES(7) itself is open'' (\dirn{RESULTS.md}, lines 125--126).
+\end{definition}
+\par\nopagebreak\smallskip\noindent{\small\textit{In Lean.} \lean{ErdosSzekeres.ErdosSzekeresConjecture} states that
+$2^{k-2}+1$ points (\lean{ErdosSzekeres.conjecturedBound}~$k$) force a convex $k$-gon for every $k\ge3$; by
+Lemma~\ref{lem:S-DEF.es}(c) and~(d) this is equivalent to the statement above
+(\lean{ErdosSzekeres.erdosSzekeresConjecture_iff_esNumber}, row~B3). \lean{ErdosSzekeres.HeptagonConjecture} states
+that $33$ points force a convex heptagon, which is equivalent to $\ES(7)=33$ in the same way. Both are definitions of
+propositions, which the library states but does not assume: ``An open proposition, deliberately not declared as a
+theorem or an axiom.'' (the comment on the conjecture in \dirn{ErdosSzekeres/Definitions.lean}, line~30).}\par\smallskip
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Ordered configurations, caps and cups}\label{sec:S-DEF.caps}
+
+\begin{definition}[ordered configurations]\label{def:S-DEF.config}
+Let $n\in\mathbb{N}$. An \emph{ordered configuration} of $n$ points is a sequence $p_0,\dots,p_{n-1}$ of points with
+strictly increasing $x$-coordinates such that $\orient(p_i,p_j,p_l)\ne0$ for all $0\le i<j<l\le n-1$. Its \emph{point
+set} is $\{p_0,\dots,p_{n-1}\}$.
+\end{definition}
+\par\nopagebreak\smallskip\noindent{\small\textit{In Lean.} \lean{ErdosSzekeres.Omission.Configuration}~$n$: a map from
+$\{0,\dots,n-1\}$ to points that is strictly increasing in the $x$-coordinate, with nonzero orientation on every
+increasing triple; \lean{ErdosSzekeres.Omission.Configuration.ofGeneralPosition} makes one from a point set in general
+position whose points are listed by increasing $x$-coordinate.}\par\smallskip
+
+The point set of an ordered configuration of $n$ points is a set of $n$ points in general position with pairwise
+distinct $x$-coordinates. Indeed, three distinct points of it are $p_i,p_j,p_l$ with $i<j<l$, taken in some order; by
+Lemma~\ref{lem:S-DEF.orient}(a) their orientation in that order is $\pm\orient(p_i,p_j,p_l)\ne0$, so by
+Lemma~\ref{lem:S-DEF.orient}(b) they do not lie on one line. Conversely, by Lemma~\ref{lem:S-DEF.orient}(b), a point set
+in general position with pairwise distinct $x$-coordinates, listed by increasing $x$-coordinate, is an ordered
+configuration.
+
+\begin{definition}[caps and cups]\label{def:S-DEF.cap}
+Let $k\in\mathbb{N}$. A sequence $c_0,\dots,c_{k-1}$ of points with strictly increasing $x$-coordinates is a
+\emph{$k$-cap} if $\orient(c_i,c_j,c_l)<0$ for all $0\le i<j<l\le k-1$, and a \emph{$k$-cup} if
+$\orient(c_i,c_j,c_l)>0$ for all such $i,j,l$. The condition concerns every triple, not only consecutive triples; for
+points with strictly increasing $x$-coordinates the two readings agree (Lemma~\ref{lem:S-DEF.consecutive} and the text
+after it). An ordered configuration $p_0,\dots,p_{n-1}$ \emph{has a $k$-cap} (a \emph{$k$-cup}) if
+$p_{f(0)},\dots,p_{f(k-1)}$ is one for some indices $f(0)<f(1)<\dots<f(k-1)$. A finite set of points with pairwise
+distinct $x$-coordinates is a \emph{cap} (a \emph{cup}) if it is one when its points are listed by increasing
+$x$-coordinate, and it \emph{contains a $k$-cap} (a \emph{$k$-cup}) if it has a $k$-element subset that is a cap (a
+cup).
+\end{definition}
+\par\nopagebreak\smallskip\noindent{\small\textit{In Lean.} ``Has a $k$-cap'' and ``has a $k$-cup'' are
+\lean{ErdosSzekeres.Omission.Configuration.HasCap} and \lean{ErdosSzekeres.Omission.Configuration.HasCup}: there is a
+strictly increasing map $f$ such that every increasing triple of $p_{f(0)},\dots,p_{f(k-1)}$ has negative (positive)
+orientation. For finite sets, \lean{Split.Cap} and \lean{Split.Cup} ask for the sign on every triple of points of the
+set with increasing $x$-coordinates; the Lean statements on the Erd\H{o}s--Tuza--Valtr function use them. Baek's
+abstract configurations, which the library uses through its port of Baek's Lean proof~\cite{BaeLean}, define caps and
+cups by consecutive triples instead.}\par\smallskip
+
+For example, any $k$ points of the parabola $y=x^2$, listed by increasing $x$-coordinate, form a $k$-cup, since
+$\orient\bigl((a,a^2),(b,b^2),(e,e^2)\bigr)=(b-a)(e-a)(e-b)>0$ for $a<b<e$; any $k$ points of the parabola $y=-x^2$
+form a $k$-cap.
+
+\begin{lemma}[consecutive triples suffice]\label{lem:S-DEF.consecutive}
+Let $p_0,\dots,p_{n-1}$ be points with strictly increasing $x$-coordinates, and write $O(i,j,l)=\orient(p_i,p_j,p_l)$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $0\le i<j<l<s\le n-1$. If $O(i,j,l)>0$ and $O(j,l,s)>0$, then $O(i,j,s)>0$ and $O(i,l,s)>0$. The same holds
+  with $\le0$ in place of $>0$ in all four places.
+\item Let $R$ be a property of triples $i<j<l$ of indices such that, whenever $i<j<l<s$, $R(i,j,l)$ and $R(j,l,s)$
+  imply $R(i,j,s)$ and $R(i,l,s)$. If $R(i,i+1,i+2)$ holds for $0\le i\le n-3$, then $R(i,j,l)$ holds for all
+  $0\le i<j<l\le n-1$.
+\item If $O(i,i+1,i+2)>0$ for $0\le i\le n-3$, then $p_0,\dots,p_{n-1}$ is an $n$-cup. If $O(i,i+1,i+2)<0$ for
+  $0\le i\le n-3$ and $O(i,j,l)\ne0$ for all $i<j<l$ (for example, if $p_0,\dots,p_{n-1}$ is an ordered
+  configuration), then $p_0,\dots,p_{n-1}$ is an $n$-cap.
+\end{enumerate}
+\end{lemma}
+\statusline{(a), (b): Lean-checked (as part of \lean{ErdosSzekeres.Omission.Configuration.endingPath_hasCup} and
+\lean{ErdosSzekeres.Omission.Configuration.endingPath_hasCap}, row~B5); (c): written proof, not refereed}{(a)
+\lean{ErdosSzekeres.Suk.horizontal_positive_transitive},
+\lean{ErdosSzekeres.Suk.horizontal_nonpositive_transitive}; (b)
+\lean{ErdosSzekeres.Suk.transitive_path_clique}}{\dirn{ErdosSzekeres/Suk/HorizontalCounting.lean},
+\dirn{ErdosSzekeres/Suk/TransitiveColoring.lean}, \dirn{ErdosSzekeres/Omission/Realization.lean}}
+
+\begin{proof}
+We follow the Lean proofs. Write $x_i$ for the $x$-coordinate of $p_i$.
+
+(a) Expanding both sides gives, for all indices $i,j,l,s$,
+\begin{align*}
+  (x_l-x_j)\,O(i,j,s)&=(x_s-x_j)\,O(i,j,l)+(x_j-x_i)\,O(j,l,s),\\
+  (x_l-x_j)\,O(i,l,s)&=(x_l-x_i)\,O(j,l,s)+(x_s-x_l)\,O(i,j,l).
+\end{align*}
+For $i<j<l<s$ every difference of $x$-coordinates in these identities is positive. If $O(i,j,l)>0$ and $O(j,l,s)>0$,
+both right-hand sides are positive, hence so are $O(i,j,s)$ and $O(i,l,s)$. If $O(i,j,l)\le0$ and $O(j,l,s)\le0$, both
+right-hand sides are $\le0$, hence so are $O(i,j,s)$ and $O(i,l,s)$.
+
+(b) We prove $R(i,j,l)$ for $i<j<l$ by strong induction on $l-i$. If $l-i=2$, then $(i,j,l)=(i,i+1,i+2)$, and $R$ holds
+by hypothesis. Let $l-i\ge3$. If $j=i+1$, then $l\ge j+2$; put $m=l-1$, so that $j<m<l$. The triples $(i,j,m)$ and
+$(j,m,l)$ have spans $m-i$ and $l-j$, both less than $l-i$, so $R(i,j,m)$ and $R(j,m,l)$ hold by induction, and the
+hypothesis on $R$, applied to $i<j<m<l$, gives $R(i,j,l)$. If $j\ge i+2$, put $m=j-1$, so that $i<m<j$. The triples
+$(i,m,j)$ and $(m,j,l)$ have spans $j-i$ and $l-m=l-j+1$, both less than $l-i$, so $R(i,m,j)$ and $R(m,j,l)$ hold by
+induction, and the hypothesis on $R$, applied to $i<m<j<l$, gives $R(i,j,l)$.
+
+(c) For the cup, apply~(b) to the property $O(i,j,l)>0$; it satisfies the hypothesis of~(b) by~(a). For the cap, apply
+(b) to the property $O(i,j,l)\le0$, which satisfies the hypothesis of~(b) by~(a) and holds on consecutive triples. So
+$O(i,j,l)\le0$ for all $i<j<l$, and $O(i,j,l)\ne0$ gives $O(i,j,l)<0$.
+\end{proof}
+
+The Lean declarations of (a) and~(b) are in the library's Suk development (the directory of row~B1). The hypothesis
+on~$R$ in~(b) is a transitivity property; the library's comment on it reads ``Transitivity for one color, as in Suk's
+Theorem 2.3'' (\cite{Suk17}; \dirn{ErdosSzekeres/Suk/TransitiveColoring.lean}, line~6). The omission development of
+row~B5 combines (a) and~(b) as in the proof of~(c), for ordered configurations, and the CI axiom audit lists the two
+theorems that the label names.
+
+The hypothesis $O(i,j,l)\ne0$ in the cap case of~(c) follows the Lean proof and is not needed. For $i<j<l<s$ every
+coefficient in the two identities in the proof of~(a) is positive, so $O(i,j,l)<0$ and $O(j,l,s)<0$ give $O(i,j,s)<0$
+and $O(i,l,s)<0$. Thus the property $O(i,j,l)<0$ satisfies the hypothesis of~(b), and~(b) shows that
+$p_0,\dots,p_{n-1}$ is an $n$-cap as soon as $O(i,i+1,i+2)<0$ for $0\le i\le n-3$, for every sequence with strictly
+increasing $x$-coordinates (written proof, not refereed). The converse of~(c) is immediate, so a sequence of points
+with strictly increasing $x$-coordinates is a cap (a cup) if and only if its consecutive triples are clockwise
+(counterclockwise). The record \dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201}, whose Lean statements ask for
+every triple, says of the two readings: ``the two are the same (standard; not stated in Lean here)''; ``here'' refers
+to that record's Lean development.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Symmetries and symmetric point sets}\label{sec:S-DEF.sym}
+
+\begin{definition}[invariance]\label{def:S-DEF.invariant}
+Let $g$ be a map of the plane to itself. A point set $S$ is \emph{$g$-invariant}, or \emph{invariant under $g$}, if
+$g(p)\in S$ for every $p\in S$, that is, if $g(S)\subseteq S$. If $g$ is injective, this is equivalent to $g(S)=S$,
+because $g(S)\subseteq S$ and $|g(S)|=|S|$. A point set has a \emph{nontrivial symmetry} of a given kind if it is
+invariant under a map of that kind other than the identity.
+\end{definition}
+\par\nopagebreak\smallskip\noindent{\small\textit{In Lean.} \lean{ErdosSzekeres.SymReduction.Invariant}~$g$~$S$, the
+condition $g(p)\in S$ for all $p\in S$. The records repeat this definition word for word under other names, among
+them \lean{ErdosSzekeres.LayerLemma.Invariant} and \lean{LeanLB.Invariant}; some statements write the condition out
+instead, for example for reflections.}\par\smallskip
+
+\begin{definition}[isometries and affine bijections]\label{def:S-DEF.isometry}
+An \emph{isometry} of the plane is a map $g$ with $|g(p)-g(q)|=|p-q|$ for all points $p,q$. An \emph{affine
+bijection} of the plane is a map $g(p)=Ap+b$ with $A$ an invertible real $2\times2$ matrix and $b\in\mathbb{R}^2$.
+\end{definition}
+\par\nopagebreak\smallskip\noindent{\small\textit{In Lean.} An isometry is a map $g$ with
+\lean{ErdosSzekeres.SymReduction.IsEucIsometry}~$g$: it preserves the squared Euclidean distance
+\lean{ErdosSzekeres.SymReduction.eDist2}, $(p_x-q_x)^2+(p_y-q_y)^2$. Mathlib's own notion of isometry is not used for
+points, because Mathlib's distance on them is the maximum distance (Definition~\ref{def:S-DEF.point}); the Lean file
+explains that a Mathlib isometry of this type ``would give a weaker theorem''. An affine bijection is an element of
+Mathlib's type of affine equivalences of the plane (\nolinkurl{AffineEquiv}), that is, an affine map with an affine
+inverse; these are exactly the maps above. The forms of row~C1 in Mathlib's Euclidean plane, \lean{rowC1_isometry} and
+\lean{rowC1_affine}, use Mathlib's isometries and affine equivalences of that plane instead.}\par\smallskip
+
+\begin{definition}[rotations]\label{def:S-DEF.rotation}
+For a point $c$ and $\theta\in\mathbb{R}$, the \emph{rotation by $\theta$ about $c$} is the map
+\[
+  \rho_{c,\theta}(p)=\bigl(c_x+\cos\theta\,(p_x-c_x)-\sin\theta\,(p_y-c_y),\;
+  c_y+\sin\theta\,(p_x-c_x)+\cos\theta\,(p_y-c_y)\bigr);
+\]
+for $\theta>0$ it turns counterclockwise. In complex coordinates, with $(x,y)$ identified with $x+iy$, it is the map
+$z\mapsto c+e^{i\theta}(z-c)$. For $m\ge1$, a \emph{rotation of order $m$ about $c$} is a map $\rho_{c,2\pi j/m}$ with
+$j\in\mathbb{Z}$ and $\gcd(j,m)=1$. When $c$ and $m$ are given we write $\rho=\rho_{c,2\pi/m}$. The rotation
+$\rho_{c,\pi}$, which maps $p$ to $2c-p$, is the \emph{half-turn} (point reflection) about~$c$.
+\end{definition}
+\par\nopagebreak\smallskip\noindent{\small\textit{In Lean.} \lean{ErdosSzekeres.SymReduction.rotAbout}~$c$~$\theta$, by
+the same formula. Its copy \lean{LeanLB.rotAbout} is proved equal to it by unfolding the definitions
+(\lean{RowC7.rot_eq}, and line~4 of the control file
+\dirn{archive/es7-2026-10-19/results/ROWC7LEAN20261201/controls/Ctl.lean}, whose log records the expected result).
+Line~5 of that file proves in the same way that \lean{LeanLB.rotAbout} equals the copy
+\lean{ErdosSzekeres.LayerLemma.rotAbout} in \dirn{archive/es7-2026-10-19/results/ENCBLEAN/geo/ES8Geo/Capstone2.lean};
+with line~4, that copy equals \lean{ErdosSzekeres.SymReduction.rotAbout}. The definition of the same name in
+\dirn{archive/es7-2026-10-19/results/LAYERLEAN/LayerLemma.lean} has the same text. The half-turn is \lean{ErdosSzekeres.SymReduction.halfTurn}. The complex form is
+\lean{ErdosSzekeres.SymReduction.crot}~$c$~$w$, the map $z\mapsto c+w(z-c)$ for complex numbers $c$ and $w$, with
+\lean{ErdosSzekeres.SymReduction.toC} and \lean{ErdosSzekeres.SymReduction.ofC} converting between points and complex
+numbers; this definition does not require $|w|=1$, and \lean{ErdosSzekeres.SymReduction.rotAbout_eq_crot} identifies
+the rotation by $\theta$ about $c$ with the complex form for $w=e^{i\theta}$. Most Lean theorems on rotations state
+the invariance in one of four forms, and each of our theorems says which: invariance under the rotation by $2\pi/m$
+only; invariance under $\rho_{c,2\pi j/m}$ for the integers $j$ with $1\le j<m$ and $\gcd(j,m)=1$, listed in the
+theorem; invariance under the complex form with $w$ a primitive $m$-th root of unity (Mathlib's
+\nolinkurl{IsPrimitiveRoot}); or, for the half-turn, invariance under \lean{ErdosSzekeres.SymReduction.halfTurn}~$c$,
+which \lean{ErdosSzekeres.SymReduction.halfTurn_eq_crot} identifies with the complex form for $w=-1$.
+Lemma~\ref{lem:S-DEF.order} relates them. Some statements fix the centre at the origin
+(Remark~\ref{rem:S-DEF.centre}), and a few, on subsets of the complex plane, write the condition out for the rotation
+by $2\pi/m$ about~$0$ instead.}\par\smallskip
+
+\begin{definition}[reflections]\label{def:S-DEF.reflection}
+For real numbers $n_0,n_1,d$ with $n_0^2+n_1^2=1$, the \emph{reflection} in the line
+$\ell=\{p:\ n_0p_x+n_1p_y=d\}$ is the map $\sigma_\ell(p)=p-2(n_0p_x+n_1p_y-d)\,(n_0,n_1)$. Every line of the plane is
+of this form.
+\end{definition}
+\par\nopagebreak\smallskip\noindent{\small\textit{In Lean.} \lean{MirrorOdd.lineRefl}~$n_0$~$n_1$~$d$, by the same
+formula (its last argument, $d$ here, is called $c$ there). The condition $n_0^2+n_1^2=1$ is not part of the
+definition; each theorem about an arbitrary line assumes it, and the statements about the fixed line $x=0$ use
+$(n_0,n_1,d)=(1,0,0)$. \lean{LeanLB.lineRefl} is a copy, proved equal to it by unfolding the definitions
+(line~6 of the control file named above, and \lean{MirrorValues.refl_eq}). The reduction of row~C1 also uses
+\lean{ErdosSzekeres.SymReduction.reflLine}~$a$~$u$, the reflection in the line through $a$ with direction $u$, where
+$u_x^2+u_y^2=1$; by \lean{ErdosSzekeres.SymReduction.reflLine_eq_lineRefl} it is the reflection in the line with unit
+normal $(-u_y,u_x)$ and $d=-u_ya_x+u_xa_y$.}\par\smallskip
+
+\begin{definition}[symmetric point sets]\label{def:S-DEF.symmetric}
+Let $m\ge1$. A point set is \emph{$m$-fold symmetric}, or \emph{$m$-fold rotationally symmetric}, if it is invariant
+under a rotation of order $m$ about some point $c$, a \emph{centre} of the set; the centre may or may not belong to the
+set. A $2$-fold symmetric set is also called \emph{centrally symmetric}: it is invariant under the half-turn about a
+centre. A point set is \emph{mirror symmetric} if it is invariant under the reflection in some line, an \emph{axis} of
+the set.
+\end{definition}
+\par\nopagebreak\smallskip\noindent{\small\textit{In Lean.} There is no separate definition. Most statements
+quantify over the centre, or over the line, and state the invariance with \lean{ErdosSzekeres.SymReduction.Invariant}
+(or a copy) and with \lean{ErdosSzekeres.SymReduction.rotAbout}, \lean{ErdosSzekeres.SymReduction.crot},
+\lean{ErdosSzekeres.SymReduction.halfTurn}, \lean{MirrorOdd.lineRefl} or \lean{ErdosSzekeres.SymReduction.reflLine}
+(or their copies); some fix the centre at the origin or the line $x=0$, and some write the condition out
+(Definitions~\ref{def:S-DEF.rotation} and~\ref{def:S-DEF.reflection}).}\par\smallskip
+
+For $m\ge2$ the centre of a nonempty $m$-fold symmetric set $S$ is unique: it is the centroid
+$\bar p=\frac{1}{|S|}\sum_{p\in S}p$. Indeed, a rotation $\rho_{c,\theta}$ of order $m\ge2$ has $\theta\notin2\pi\mathbb{Z}$,
+so its only fixed point is $c$ (in complex form, $c+e^{i\theta}(z-c)=z$ forces $z=c$, as $e^{i\theta}\ne1$). It is
+injective (Lemma~\ref{lem:S-DEF.order}(a)), so it maps $S$ onto $S$ (Definition~\ref{def:S-DEF.invariant}), and, being
+of the form $z\mapsto c+e^{i\theta}(z-c)$, it preserves affine combinations; so it fixes $\bar p$, and $\bar p=c$. For $m=1$, and
+for the empty set, every point is a centre. A set can have several axes: the four vertices of a square have four.
+
+\begin{lemma}[rotations of order $m$]\label{lem:S-DEF.order}
+Let $c$ be a point, $m\ge1$, $\rho=\rho_{c,2\pi/m}$, and let $S$ be a point set.
+\begin{enumerate}[label=(\alph*)]
+\item $\rho_{c,\theta}\circ\rho_{c,\varphi}=\rho_{c,\theta+\varphi}$ and $\rho_{c,\theta+2\pi}=\rho_{c,\theta}$ for all
+  $\theta,\varphi\in\mathbb{R}$, and $\rho_{c,0}$ is the identity. Each $\rho_{c,\theta}$ is an isometry with inverse
+  $\rho_{c,-\theta}$. For every $j\in\mathbb{Z}$, $\rho_{c,2\pi j/m}=\rho^{j'}$, where $0\le j'<m$ and
+  $j'\equiv j\pmod m$; and $\rho^m$ is the identity.
+\item If $j\in\mathbb{Z}$ and $\gcd(j,m)=1$, then $S$ is invariant under $\rho_{c,2\pi j/m}$ if and only if $S$ is
+  invariant under $\rho$. In particular, $S$ is $m$-fold symmetric with centre $c$ if and only if it is invariant
+  under $\rho$.
+\item A complex number $w$ is a primitive $m$-th root of unity if and only if $w=e^{2\pi ij/m}$ for an integer $j$ with
+  $\gcd(j,m)=1$. Hence the maps $z\mapsto c+w(z-c)$ with $w$ a primitive $m$-th root of unity are exactly the
+  rotations of order $m$ about $c$.
+\end{enumerate}
+\end{lemma}
+\statusline{written proof, not refereed; the direction of~(b) from $\rho_{c,2\pi j/m}$ to $\rho$, for $m=4,6,7,8$ and
+$1\le j<m$: Lean-checked (as part of \lean{EncB.Cut4.fourfold_heptagon_order4_of_text},
+\lean{EncB.Geo.sixfold_es8_order6}, \lean{EncB.Geo7.sevenfold_es8_order7_of_text} and \lean{Oct9.oct9_order8}), and
+for $m=5$ and $1\le j<5$ as part of the earlier evidence for row~C4
+(\lean{EncB.Geo5.fivefold_heptagon_order5_of_text}); the identity $\rho_{c,\theta}(z)=c+e^{i\theta}(z-c)$ used in~(a):
+Lean-checked (as part of \lean{Five.rowC4}, row~C4); the step from invariance under $z\mapsto c+w(z-c)$, with $w$ a
+primitive $m$-th root of unity, to invariance under~$\rho$: Lean-checked for $m=5$ (as part of \lean{Five.rowC4},
+row~C4) and for $m=3$ (as part of \lean{rowC2}, row~C2)}{(b) \lean{EncB.Cut4.invariant_fourth_of_order4}, \lean{EncB.Geo5.invariant_fifth_of_order5},
+\lean{EncB.Geo.invariant_sixth_of_order6}, \lean{EncB.Geo7.invariant_seventh_of_order7},
+\lean{Oct9.invariant_of_order8}; the identity used in~(a): \lean{ErdosSzekeres.SymReduction.rotAbout_eq_crot}; the
+step from a primitive root of unity to~$\rho$, for $m=5$ and $m=3$: inline in the proofs of \lean{Five.rowC4} and
+\lean{rowC2}, through the fact that $e^{2\pi i/m}$ is a power of~$w$, not through~(c)}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122},
+\dirn{archive/es7-2026-10-19/results/ENCBLEAN}, \dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201},
+\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201}, \dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+(a) Write $e^{i\theta}(z-c)$ with $z-c=(p_x-c_x)+i(p_y-c_y)$: its real part is
+$\cos\theta\,(p_x-c_x)-\sin\theta\,(p_y-c_y)$ and its imaginary part is $\sin\theta\,(p_x-c_x)+\cos\theta\,(p_y-c_y)$.
+So $\rho_{c,\theta}(z)=c+e^{i\theta}(z-c)$, as stated in Definition~\ref{def:S-DEF.rotation}. Hence
+$\rho_{c,\theta}(\rho_{c,\varphi}(z))=c+e^{i\theta}e^{i\varphi}(z-c)=\rho_{c,\theta+\varphi}(z)$, and
+$\rho_{c,\theta+2\pi}=\rho_{c,\theta}$ and $\rho_{c,0}=\mathrm{id}$ because $e^{2\pi i}=e^{0}=1$. Since
+$|e^{i\theta}|=1$, the map $\rho_{c,\theta}$ preserves distances, and $\rho_{c,-\theta}$ is its inverse. By induction
+on $t\ge0$, $\rho^t=\rho_{c,2\pi t/m}$. For $j\in\mathbb{Z}$ write $j=j'+qm$ with $0\le j'<m$ and $q\in\mathbb{Z}$; then
+$\rho_{c,2\pi j/m}=\rho_{c,2\pi j'/m+2\pi q}=\rho_{c,2\pi j'/m}=\rho^{j'}$. Finally $\rho^m=\rho_{c,2\pi}=\rho_{c,0}$.
+
+(b) If $S$ is $\rho$-invariant, then $S$ is $\rho^t$-invariant for every $t\ge0$, by induction on $t$:
+$\rho^{t+1}(p)=\rho(\rho^t(p))\in S$ for $p\in S$. By~(a) this includes $\rho_{c,2\pi j/m}=\rho^{j'}$. Conversely, let
+$\sigma=\rho_{c,2\pi j/m}$ with $\gcd(j,m)=1$, and let $S$ be $\sigma$-invariant. Since $\gcd(j,m)=1$, there is an
+integer $t\ge1$ with $jt\equiv1\pmod m$, say $jt=1+qm$ with $q\in\mathbb{Z}$. By~(a),
+$\sigma^t=\rho_{c,2\pi jt/m}=\rho_{c,2\pi/m+2\pi q}=\rho$. As $S$ is $\sigma$-invariant, it is $\sigma^t$-invariant by
+the induction above, that is, $\rho$-invariant. The last sentence of~(b) follows, because by
+Definition~\ref{def:S-DEF.symmetric} $S$ is $m$-fold symmetric with centre $c$ if and only if it is invariant under
+$\rho_{c,2\pi j/m}$ for some $j$ with $\gcd(j,m)=1$, and $j=1$ is such a $j$.
+
+(c) If $w^m=1$, then $|w|^m=1$, so $|w|=1$ and $w=e^{i\theta}$ for some real $\theta$. Then $e^{im\theta}=1$, so
+$m\theta\in2\pi\mathbb{Z}$, and $w=e^{2\pi ij/m}$ for some integer $j$. For an integer $t\ge1$,
+$w^t=e^{2\pi ijt/m}=1$ holds if and only if $m$ divides $jt$, that is, if and only if $m/\gcd(j,m)$ divides $t$,
+because $m/\gcd(j,m)$ and $j/\gcd(j,m)$ are coprime. So the least $t\ge1$ with $w^t=1$ is $m/\gcd(j,m)$, and $w$ is a
+primitive $m$-th root of unity, that is, $w^m=1$ and $w^t\ne1$ for $1\le t<m$, if and only if $\gcd(j,m)=1$. The
+second sentence follows with the complex form of $\rho_{c,\theta}$ in~(a).
+\end{proof}
+
+The theorems that the label of Lemma~\ref{lem:S-DEF.order} names for~(b) are in the records of rows C5, D1, D2
+and~D11 and, for $m=5$, of the earlier evidence for row~C4. They assume invariance under $\rho_{c,2\pi j/m}$ for one
+$j$ of a list: $j\in\{1,3\}$ for $m=4$, $1\le j\le4$ for $m=5$, $j\in\{1,5\}$ for $m=6$, $1\le j\le6$ for $m=7$ and
+$j\in\{1,3,5,7\}$ for $m=8$, that is, the integers $j$ with $1\le j<m$ and $\gcd(j,m)=1$. From it they derive
+invariance under~$\rho$ by iterating $\rho_{c,2\pi j/m}$, as in the proof of~(b). The theorems of rows C4 and~C2 that
+the label names assume invariance under $z\mapsto c+w(z-c)$, with $w$ a primitive fifth or third root of unity,
+respectively. In their proofs the step to invariance under~$\rho$ has no declaration of its own; it is applied to a
+subset of the given set, and it does not go through~(c). It uses instead that $e^{2\pi i/m}$ is a power of~$w$, so
+that $\rho$ is an iterate of $z\mapsto c+w(z-c)$. In the theorem of row~C2 this step does not use the verdicts that
+the theorem takes as hypotheses.
+
+\begin{remark}[moving the centre]\label{rem:S-DEF.centre}
+Some Lean statements fix the centre at the origin $O$. For a vector $v$ let $\tau_v(p)=p+v$. By
+Definition~\ref{def:S-DEF.rotation}, $\rho_{c+v,\theta}(p+v)=\rho_{c,\theta}(p)+v$, that is,
+$\tau_v\circ\rho_{c,\theta}=\rho_{c+v,\theta}\circ\tau_v$. Translations preserve orientations
+(Lemma~\ref{lem:S-DEF.orient}(a)), hence general position (Lemma~\ref{lem:S-DEF.orient}(b)); they preserve convex
+combinations, hence convex position; and they are bijections, with inverse $\tau_{-v}$. So a point set $S$ is
+invariant under $\rho_{c,\theta}$ if and only if $\tau_v(S)$ is invariant under $\rho_{c+v,\theta}$, and $\tau_v$ maps
+$S$ bijectively onto $\tau_v(S)$, preserving general position and mapping the convex $k$-gons of $S$ onto those of
+$\tau_v(S)$.
+
+Consequently, let $P(S,c)$ be a property of a point set $S$ and a point $c$ that does not change when $S$ and $c$ are
+translated by the same vector: $P(\tau_v(S),c+v)$ holds if and only if $P(S,c)$ holds. By what was just shown, the
+number of points of $S$, general position, containing a convex $k$-gon, invariance under the rotations about $c$, and
+the conditions $c\in S$ and $S\subseteq\{c\}$ are such properties, and so are their logical combinations. If
+$P(S,O)$ holds for every point set $S$, then $P(S,c)$ holds for every point set $S$ and every point $c$, because
+$P(S,c)$ is equivalent to $P(\tau_{-c}(S),O)$. In this way a statement about point sets invariant under a rotation
+about $O$ holds, with $O$ replaced by $c$, for rotations about any centre $c$, provided that it uses $O$ only as the
+centre in this sense. A statement that uses $O$ in another role, for example as a fixed point of the plane that need
+not be the centre, does not transfer in this way.
+\end{remark}
+
+\begin{definition}[symmetric maxima]\label{def:S-DEF.symmax}
+Let $k\ge3$ and $m\ge1$. $N_{\mathrm{rot}}(m,k)$ is the largest number of points of an $m$-fold symmetric point set in
+general position without a convex $k$-gon, and $N_{\mathrm{refl}}(k)$ is the largest number of points of a mirror
+symmetric point set in general position without a convex $k$-gon.
+\end{definition}
+\par\nopagebreak\smallskip\noindent{\small\textit{In Lean.} The sets of sizes that occur: \lean{RowC7.rotSizes}~$\theta$
+(invariance under the rotation by $\theta$ about some point, for $k=7$), \lean{RowC7.mirSizes} (reflections, $k=7$) and
+\lean{MirrorGen.mirrorSizes}~$k$ (reflections); \lean{MirrorValues.MirrorMax}~$k$~$v$ says that $v$ is the largest size
+for reflections. The Lean values for rotations are stated for the rotation by $2\pi/m$; by
+Lemma~\ref{lem:S-DEF.order}(b) they are the values of $N_{\mathrm{rot}}(m,k)$.}\par\smallskip
+
+The maxima exist: the empty set is such a set, and every such set has fewer than $\ES(k)$ points, by
+Lemma~\ref{lem:S-DEF.es}(b). The index \dirn{RESULTS.md} writes N(type) for these numbers: ``N(type) is the largest
+number of points in general position with a given symmetry and no convex 7-gon.'' (line~125), and in its section~D the
+same with no convex octagon (line~146). Thus in its section~C, N($m$-fold), N(half-turn) and N(mirror) are
+$N_{\mathrm{rot}}(m,7)$, $N_{\mathrm{rot}}(2,7)$ and $N_{\mathrm{refl}}(7)$; in its section~D the same symbols stand for
+$N_{\mathrm{rot}}(m,8)$, $N_{\mathrm{rot}}(2,8)$ and $N_{\mathrm{refl}}(8)$; and its $N_{\mathrm{mirror}}(k)$ is
+$N_{\mathrm{refl}}(k)$.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Convex layers}\label{sec:S-DEF.layers}
+
+\begin{definition}[hull vertices and convex layers]\label{def:S-DEF.layers}
+For a finite set $X$ of points let $\operatorname{hv}(X)=\{x\in X:\ x\notin\conv(X\setminus\{x\})\}$, the \emph{hull
+vertices} of $X$. For a finite set $S$ define $\operatorname{peel}(S,0)=S$ and
+$\operatorname{peel}(S,n+1)=\operatorname{peel}(S,n)\setminus\operatorname{hv}(\operatorname{peel}(S,n))$. The
+\emph{convex layers} of $S$ are $L_n=\operatorname{hv}(\operatorname{peel}(S,n))$, $n=0,1,\dots$; so $L_0$, the
+\emph{outer layer}, is the set of hull vertices of $S$, and $\operatorname{peel}(S,n)$ is what remains of $S$ after
+$L_0,\dots,L_{n-1}$ are removed.
+\end{definition}
+\par\nopagebreak\smallskip\noindent{\small\textit{In Lean.} \lean{ErdosSzekeres.LayerLemma.hullVerts} and
+\lean{ErdosSzekeres.LayerLemma.peel}, by the same definitions; other records contain copies of them, for example
+\dirn{archive/es7-2026-10-19/results/ENCBLEAN}.}\par\smallskip
+
+A nonempty finite set $X$ has a hull vertex: its lexicographically least point $x$ (least $x$-coordinate, and among
+those points least $y$-coordinate) is one, because every point of $X\setminus\{x\}$ is lexicographically greater than
+$x$, and so is every convex combination of such points: if a point with $x$-coordinate larger than that of $x$ has
+positive weight, the combination has a larger $x$-coordinate than $x$; otherwise all points with positive weight lie
+on the vertical line through $x$, above $x$, and so does the combination. Hence $\operatorname{peel}(S,n)$ becomes
+empty for some $n$, the nonempty layers of $S$ are pairwise disjoint, and their union is $S$. Every layer is in convex
+position, because
+$\conv(\operatorname{hv}(X)\setminus\{x\})\subseteq\conv(X\setminus\{x\})$ for $x\in\operatorname{hv}(X)$.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Status labels}\label{sec:S-DEF.labels}
+
+Every theorem, lemma, proposition and corollary ends with a status line of the form
+\begin{center}
+  {\small\textit{Status:}~\emph{label}.\quad\textit{Lean:}~\emph{declarations}.\quad\textit{Record:}~\emph{directories or files}.}
+\end{center}
+The label is the status that the index \dirn{RESULTS.md} of the repository~\cite{Repo} gives to the result, copied
+word for word and never strengthened: the status cell of its row or, for the bound $\ES(8)\le302$, which is not a
+numbered row, its entry in the list of the two upper bounds on $\ES(8)$ at the head of the index (\dirn{RESULTS.md},
+lines 24--27). For a result that is not in the index, it is the label of the record that documents the result, marked
+``record's label''. A step that is proved in Lean inside the proof of a larger Lean theorem is labelled
+``Lean-checked (as part of \dots)'', with that theorem named, and a statement or step of these papers that is proved
+only in writing is labelled ``written proof, not refereed''. The Lean field names the Lean declarations, or says
+``none''; the Record field names directories or files of the repository, relative to its root. RESULTS.md defines
+its labels in the list ``Status labels'', which we quote in full (\dirn{RESULTS.md}, lines 33--58; ``this file'' there
+means RESULTS.md):
+
+\begin{description}[font=\normalfont\bfseries]
+\item[Lean-checked:] checked by the Lean 4 kernel (Lean 4.24.0; Mathlib v4.24.0, commit \texttt{f897ebcf}), with no
+  \texttt{sorry} and no axioms beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+  \emph{Lean-checked modulo X}: the Lean theorem takes X as a hypothesis, and X is supported outside Lean as the row
+  says.
+\item[CERTIFIED:] a stated CNF formula is unsatisfiable. An LRAT proof was accepted by the verified checker \cakelpr{}
+  (output line \texttt{s VERIFIED UNSAT}), and the hashes of the formula and the proof are recorded. \lratcheck{} alone
+  never counts; where a record says ``accepted by both checkers'', the certificate is the \cakelpr{} verdict. Unless
+  the row says otherwise, the step from the geometric statement to the formula is a written soundness argument for the
+  encoder.
+\item[Recorded verdicts:] pieces that were certified in this way when they were solved and whose proofs were deleted
+  afterwards. The records keep the verdicts and hashes; such a piece can be checked again only by solving it again.
+\item[AI model review:] some records say that a step was checked by an AI model consulted for review; that model is
+  never a person. Older records, and archived tool files, logs and generated outputs (left byte-identical because
+  their hashes are pinned), call it the ``advisor'': the word means that AI model, not a human supervisor. The prose
+  of the records was reworded on 26 November 2026 (WORDING20261126\footnote{The record
+  \dirn{archive/es7-2026-10-19/results/WORDING20261126.md}.}). Likewise, ``independent review'', ``internal review'',
+  ``reviewer'' and ``referee'' or ``refereed'' in the project's own records mean a review by AI models, never by a
+  person; none of it is refereeing in the journal sense.
+\item[EXACT TREE:] a branch-and-bound certificate whose every leaf margin was recomputed in exact integers by
+  \texttt{scripts/omission\_tree.check\_tree}.
+\item[EXACT:] an exact computation (integer or exact algebraic arithmetic) on explicit objects, such as point sets.
+\item[Written proof:] written out in the record, not machine-checked. \emph{Reviewed} means read by a separate
+  internal reviewer. Some records call such a review ``refereed''; no result of this project has been refereed by a
+  journal or an outside reviewer.
+\item[Computational evidence:] searches and solver runs without a certificate. Never a proof.
+\item[Superseded:] valid, but implied by a stronger result in this file.
+\end{description}
+
+The legend refers to the Lean theorem prover~\cite{Lean4}, its library Mathlib~\cite{Mathlib}, the LRAT proof
+format~\cite{LRAT17} and the verified proof checker \cakelpr~\cite{CakeLPR}. The index also says: ``Nothing here has
+been refereed.'' (\dirn{RESULTS.md}, line~5.)
+
+\paragraph{Lean-checked modulo $N$ CERTIFIED verdicts.} The following reading is ours and is not part of the legend.
+Several rows carry the label ``Lean-checked modulo $N$ CERTIFIED verdicts'', with a number $N$, or a variant that
+describes the verdicts in other words, such as the entry for $\ES(8)\le302$: ``Lean-checked modulo 2,759 SAT verdicts
+certified by cake\_lpr'' (\dirn{RESULTS.md}, line~25). Each of our theorems quotes the words of its own row or entry,
+and such a label is never shortened to ``Lean-checked''. By the two legend entries above, the Lean theorem takes the
+verdicts as hypotheses (``the Lean theorem takes X as a hypothesis''), and each verdict rests on an LRAT proof that
+\cakelpr{} accepted. Since the conclusion of the Lean theorem is the geometric statement, the step from that statement
+to the formulas, the soundness of the encoding, is part of the Lean proof, not a written argument. How we read such a
+label in detail is stated once, in the description of the verdict hypotheses: the forms that the hypotheses take, how
+$N$ is counted, and how each certified file is linked to a hypothesis, in some cases through a sub-list of its
+formula. That description also lists the trust items on which the link rests. For $\ES(8)\le302$ the repository lists
+these items as E1--E6 (\dirn{REVIEW.md}, lines 55--64), among them E3: ``cake\_lpr reads each file the way Lean's
+parser does. Tested on all 2,759 texts, not proved.'' (line~61). Some rows name the trust items in the label, for
+example ``trust items E1--E6 (E3 tested, not proved)'' (row~C1). A label ``modulo'' recorded verdicts, as in the
+superseded route of row~C6 (``Lean-checked modulo about 75,000 recorded cake\_lpr verdicts''), rests on recorded
+verdicts in the sense of the legend, not on CERTIFIED ones.
+
+\paragraph{How the labels are used.} Also not part of the legend.
+\begin{enumerate}[label=(\roman*)]
+\item A status line never drops ``modulo'' from a label and never replaces a label by a stronger one.
+\item A CERTIFIED verdict names the build of \cakelpr{} that accepted it where a record names one. Acceptance by
+  \lratcheck{} alone is never a certificate. Where a row reports that a proof was also accepted by a second checker,
+  the certificate remains the \cakelpr{} verdict; the description of the certificates says which second checkers ran
+  and with which limits.
+\item A status line reports review only as the sources report it. It keeps unchanged every word about review in the
+  part of a row or entry of RESULTS.md that it quotes: ``Reviewed by AI models, not by a person'' (row~C1), ``an
+  independent AI-model review (not a person) in LEANEXT'' (row~D5), ``not reviewed by anyone'' (row~D11), ``Not
+  reviewed by any person'' (the entry for $\ES(8)\le302$), and the words ``reviewed'' and ``reviewer'' of rows C2, C3,
+  C5, C10, D2 and~D9, which by the legend above mean a review by AI models, never by a person. One addition is made.
+  In row~C1 the review covered the record THMA20261201 only: it says ``two AI models (not persons) reviewed the Lean
+  statements, the encoders and samples of the proofs on 30 Nov'', while the record FIVELEAN20261201, which states
+  Theorem~A modulo 2,732 verdicts and is the record of row~C4, says ``Not refereed; not reviewed by anyone.''
+  (\dirn{archive/es7-2026-10-19/results/THMA20261201/README.md}, lines 4--5;
+  \dirn{archive/es7-2026-10-19/results/FIVELEAN20261201/README.md}, line~3). The status lines of rows C1 and~C4
+  therefore add these words of FIVELEAN20261201. Otherwise we say nothing about review: what other records say about
+  review is not added to a label.
+\item Our written proofs are expositions: written, not refereed. Where a statement is Lean-checked, the Lean check, as
+  recorded, is the evidence.
+\item The project's draft preprint P1 on rows D1 and D2 (\dirn{archive/es7-2026-10-19/results/WRITEUP/P1}), which ``is
+  not refereed and has not been circulated'' (\dirn{RESULTS.md}, lines 146--148), used the labels ``Certificate'',
+  ``Exact computation'', ``Written proof (not refereed)'' and ``Evidence only''. We use the words of the legend
+  instead: CERTIFIED, EXACT, Written proof and Computational evidence.
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Notation}\label{sec:S-DEF.notation}
+
+The records use some symbols with several meanings. Table~\ref{tab:S-DEF.notation} fixes the notation used here,
+names the Lean counterpart, lists other forms that the records use, and says which collision it avoids.
+Table~\ref{tab:S-DEF.map} lists the Lean declarations named above, with file and line.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}
+  >{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}
+  >{\raggedright\arraybackslash}p{0.19\linewidth}@{}}
+\caption{Notation.}\label{tab:S-DEF.notation}\\
+\toprule
+object & notation here & Lean & the records also write & collision avoided\\
+\midrule
+\endfirsthead
+\toprule
+object & notation here & Lean & the records also write & collision avoided\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Erd\H{o}s--Szekeres number & $\ES(k)$ (Definition~\ref{def:S-DEF.es}); ``$N$ points force a convex $k$-gon'' in words
+(Definition~\ref{def:S-DEF.forces}) & \lean{ErdosSzekeres.esNumber}; \lean{ErdosSzekeres.ForcesConvexNGon} &
+$\mathsf{F}(N,n)$ for ``$N$ points force a convex $n$-gon'' (\dirn{math.md}) & $\mathsf{F}$ also names the residual
+F-states of the bound on $\ES(8)$ (defined with the proof of that bound); forcing is written in words\\
+\midrule
+Erd\H{o}s--Tuza--Valtr function & $N(n,a,b)$, for $n\ge3$ and $a,b\ge2$: the largest number of points of a point set
+in general position with pairwise distinct $x$-coordinates, without a convex $n$-gon, without an $a$-cap and without a
+$b$-cup. It exists: the empty set is such a set, and every such set has fewer than $\ES(n)$ points
+(Lemma~\ref{lem:S-DEF.es}(b)) & \lean{MirrorGen.etvSizes} applied to $n,a,b$ (the set of sizes);
+\lean{MirrorGen.etv_greatest} (it has a largest element) & $N(n;a,b)$; $M(a;n)=N(n,a,n)$; ``N66'' (no $6$-cap,
+no $6$-cup, no convex octagon); ``N5'' (no $5$-cap, no convex octagon) & N(type) of \dirn{RESULTS.md} is another
+function: the symmetric maxima are written $N_{\mathrm{rot}}(m,k)$ and $N_{\mathrm{refl}}(k)$, and $N(n,a,b)$ means
+this function only\\
+\midrule
+symmetric maxima & $N_{\mathrm{rot}}(m,k)$ (rotation of order $m$), $N_{\mathrm{refl}}(k)$ (reflection)
+(Definition~\ref{def:S-DEF.symmax}) & \lean{RowC7.rotSizes}, \lean{RowC7.mirSizes}, \lean{MirrorGen.mirrorSizes},
+\lean{MirrorValues.MirrorMax} & N(type), for example N(3-fold), N(half-turn), N(mirror); $N_{\mathrm{mirror}}(k)$; the
+draft P1's $N_m(k)$ & P1's $N_m(k)$ clashes with $N_{\mathrm{mirror}}(k)$; the subscript-letter form is not used\\
+\midrule
+the N66 class & $N(8,6,6)$ (called N66 in the records) & \lean{OmissionZRow.N66Bound} (a bound on it) & N66,
+$N(8;6,6)$ & as for $N(n,a,b)$\\
+\midrule
+holes & $h(X)$, the number of missing states in a set $X$ of states (both defined with the proof of the bound on
+$\ES(8)$) & -- & $h$; holes, $h(F)$, $h(\mathrm{Lo})$ & $h$ also denotes a Catalan index and a number of nested orbits
+in the records; $h(X)$ means holes, and only in the proof of the bound on $\ES(8)$; for the Catalan family of row~D7,
+$h$ is its index, as in \dirn{RESULTS.md} and the Lean statement\\
+\midrule
+ordered configurations & $p_0,\dots,p_{n-1}$, indexed from~$0$ (Definition~\ref{def:S-DEF.config}) &
+\lean{ErdosSzekeres.Omission.Configuration}~$n$ (indices in $\{0,\dots,n-1\}$) & -- & one indexing for all three
+papers, the one of Lean\\
+\midrule
+rotation & $\rho_{c,\theta}$; for given $c$ and $m$, $\rho=\rho_{c,2\pi/m}$, the centre $c$ being a parameter
+($\rho_{O,2\pi/m}$ for the centre $O$) (Definition~\ref{def:S-DEF.rotation}) &
+\lean{ErdosSzekeres.SymReduction.rotAbout}~$c$~$\theta$;
+\lean{ErdosSzekeres.SymReduction.crot}~$c$~$w$ (complex factor $w$) & $\rho$ (the draft P1) & $\rho$ also denotes the
+radius ratio of a two-layer model in the records; that ratio is written $r$\\
+\midrule
+layers & $L_0$ (outer layer), $L_1,\dots$ (Definition~\ref{def:S-DEF.layers}) &
+\lean{ErdosSzekeres.LayerLemma.peel}, \lean{ErdosSzekeres.LayerLemma.hullVerts} & ``layer 0 is the outer hull'' &
+none\\
+\midrule
+polar coordinates & $\operatorname{polar}(c,r,\theta)=c+r(\cos\theta,\sin\theta)$ &
+\lean{ErdosSzekeres.LayerLemma.polar} & -- & one symbol for this map throughout\\
+\midrule
+labels & the words of the legend of \dirn{RESULTS.md} (\S\ref{sec:S-DEF.labels}) & -- & the draft P1's
+``Certificate'', ``Exact computation'', ``Evidence only'' & only the words of the legend are used\\
+\end{longtable}}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}
+  >{\raggedright\arraybackslash}p{0.36\linewidth}@{}}
+\caption{Lean declarations named above, and the Lean forms of the two monotonicity facts stated before
+Lemma~\ref{lem:S-DEF.orient}, with the lines of the declarations on branch \texttt{main}, commit
+\texttt{997b1f3c9}. Paths are relative to the root of the repository; RTC stands for
+\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror/ReductionThreeClasses.lean}.}\label{tab:S-DEF.map}\\
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Def.~\ref{def:S-DEF.point} & \lean{ErdosSzekeres.Point}; \lean{ErdosSzekeres.SymReduction.eDist2} &
+\dirn{ErdosSzekeres/Definitions.lean}: 9; RTC: 291\\
+Def.~\ref{def:S-DEF.orient} & \lean{ErdosSzekeres.orient} & \dirn{ErdosSzekeres/Orientation.lean}: 9\\
+Def.~\ref{def:S-DEF.gp} & \lean{ErdosSzekeres.GeneralPosition}; \lean{ErdosSzekeres.generalPosition_iff_orient_ne_zero}
+& \dirn{ErdosSzekeres/Definitions.lean}: 12; \dirn{ErdosSzekeres/OrientationGeometry.lean}: 66\\
+Def.~\ref{def:S-DEF.convex} & \lean{ErdosSzekeres.ConvexPosition}, \lean{ErdosSzekeres.HasConvexNGon};
+\lean{ErdosSzekeres.convexPosition_iff}, \lean{ErdosSzekeres.GeneralPosition.mono},
+\lean{ErdosSzekeres.ConvexPosition.mono} & \dirn{ErdosSzekeres/Definitions.lean}: 17, 21;
+\dirn{ErdosSzekeres/Basic.lean}: 15, 6, 11\\
+Lemma~\ref{lem:S-DEF.orient} & \lean{ErdosSzekeres.orient_cycle}, \lean{ErdosSzekeres.orient_swap},
+\lean{ErdosSzekeres.orient_translate}; \lean{ErdosSzekeres.orient_eq_zero_iff_collinear},
+\lean{ErdosSzekeres.generalPosition_iff_orient_ne_zero}; used by \lean{ErdosSzekeres.not_forcesConvexNGon_two_pow} and
+\lean{ErdosSzekeres.Omission.exists_configuration} &
+\dirn{ErdosSzekeres/Orientation.lean}: 15, 12, 18; \dirn{ErdosSzekeres/OrientationGeometry.lean}: 36, 66;
+\dirn{ErdosSzekeres/LowerBound/Construction.lean}: 108; \dirn{ErdosSzekeres/Omission/ProjectiveTransfer.lean}: 54\\
+Def.~\ref{def:S-DEF.forces} & \lean{ErdosSzekeres.ForcesConvexNGon}; \lean{ErdosSzekeres.forcesConvexNGon_iff_exact} &
+\dirn{ErdosSzekeres/Definitions.lean}: 25; \dirn{ErdosSzekeres/Basic.lean}: 37\\
+Def.~\ref{def:S-DEF.es} & \lean{ErdosSzekeres.esNumber} & \dirn{ErdosSzekeres/LowerBound/Number.lean}: 10\\
+Lemma~\ref{lem:S-DEF.es} & \lean{ErdosSzekeres.ForcesConvexNGon.mono}; \lean{ErdosSzekeres.Suk.classical_upper_bound};
+\lean{ErdosSzekeres.forcesConvexNGon_esNumber}, \lean{ErdosSzekeres.esNumber_le_of_forces},
+\lean{ErdosSzekeres.forcesConvexNGon_iff_esNumber_le}, \lean{ErdosSzekeres.conjecturedBound_le_esNumber},
+\lean{ErdosSzekeres.esNumber_le_choose}; \lean{ErdosSzekeres.LowerBound.exists_generalPosition_without_convexNGon},
+\lean{ErdosSzekeres.not_forcesConvexNGon_two_pow} & \dirn{ErdosSzekeres/Basic.lean}: 47;
+\dirn{ErdosSzekeres/Suk/CupsCaps.lean}: 74; \dirn{ErdosSzekeres/LowerBound/Number.lean}: 12, 15, 18, 23, 27;
+\dirn{ErdosSzekeres/LowerBound/Construction.lean}: 97, 108\\
+Def.~\ref{def:S-DEF.conjecture} & \lean{ErdosSzekeres.conjecturedBound}, \lean{ErdosSzekeres.ErdosSzekeresConjecture},
+\lean{ErdosSzekeres.HeptagonConjecture}; \lean{ErdosSzekeres.erdosSzekeresConjecture_iff_esNumber} &
+\dirn{ErdosSzekeres/Definitions.lean}: 28, 31, 35; \dirn{ErdosSzekeres/LowerBound/Number.lean}: 31\\
+Def.~\ref{def:S-DEF.config} & \lean{ErdosSzekeres.Omission.Configuration},
+\lean{ErdosSzekeres.Omission.Configuration.ofGeneralPosition} & \dirn{ErdosSzekeres/Omission/Realization.lean}: 9,
+19\\
+Def.~\ref{def:S-DEF.cap} & \lean{ErdosSzekeres.Omission.Configuration.HasCup},
+\lean{ErdosSzekeres.Omission.Configuration.HasCap}; \lean{Split.Cap}, \lean{Split.Cup} &
+\dirn{ErdosSzekeres/Omission/Realization.lean}: 59, 64; \dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201/src/Split/Frame.lean}: 80, 83\\
+Lemma~\ref{lem:S-DEF.consecutive} & \lean{ErdosSzekeres.Suk.horizontal_positive_transitive},
+\lean{ErdosSzekeres.Suk.horizontal_nonpositive_transitive}; \lean{ErdosSzekeres.Suk.transitive_path_clique}; used by
+\lean{ErdosSzekeres.Omission.Configuration.endingPath_hasCup},
+\lean{ErdosSzekeres.Omission.Configuration.endingPath_hasCap} & \dirn{ErdosSzekeres/Suk/HorizontalCounting.lean}: 5,
+14; \dirn{ErdosSzekeres/Suk/TransitiveColoring.lean}: 12; \dirn{ErdosSzekeres/Omission/Realization.lean}: 99, 108\\
+Def.~\ref{def:S-DEF.invariant} & \lean{ErdosSzekeres.SymReduction.Invariant}; \lean{ErdosSzekeres.LayerLemma.Invariant};
+\lean{LeanLB.Invariant} & RTC: 297; \dirn{archive/es7-2026-10-19/results/LAYERLEAN/LayerLemma.lean}: 105;
+\dirn{archive/es7-2026-10-19/results/LEANLB20261111/LeanLB/Statement.lean}: 32\\
+Def.~\ref{def:S-DEF.isometry} & \lean{ErdosSzekeres.SymReduction.IsEucIsometry},
+\lean{ErdosSzekeres.SymReduction.eDist2}; \lean{rowC1_isometry}, \lean{rowC1_affine} & RTC: 294, 291;
+\dirn{archive/es7-2026-10-19/results/THMA20261201/src/ThmA/RowC1.lean}: 78, 107\\
+Def.~\ref{def:S-DEF.rotation} & \lean{ErdosSzekeres.SymReduction.rotAbout}, \lean{ErdosSzekeres.SymReduction.halfTurn},
+\lean{ErdosSzekeres.SymReduction.crot}, \lean{ErdosSzekeres.SymReduction.toC}, \lean{ErdosSzekeres.SymReduction.ofC},
+\lean{ErdosSzekeres.SymReduction.rotAbout_eq_crot}, \lean{ErdosSzekeres.SymReduction.halfTurn_eq_crot};
+\lean{ErdosSzekeres.LayerLemma.rotAbout}, \lean{ErdosSzekeres.LayerLemma.rotAbout} (two records with the same text);
+\lean{LeanLB.rotAbout}; \lean{RowC7.rot_eq} & RTC: 426, 439, 375, 300, 303, 430, 441;
+\dirn{archive/es7-2026-10-19/results/LAYERLEAN/LayerLemma.lean}: 298;
+\dirn{archive/es7-2026-10-19/results/ENCBLEAN/geo/ES8Geo/Capstone2.lean}: 306;
+\dirn{archive/es7-2026-10-19/results/LEANLB20261111/LeanLB/Statement.lean}: 35; \dirn{archive/es7-2026-10-19/results/ROWC7LEAN20261201/src/RowC7/Main.lean}: 23\\
+Def.~\ref{def:S-DEF.reflection} & \lean{MirrorOdd.lineRefl}; \lean{LeanLB.lineRefl}; \lean{MirrorValues.refl_eq};
+\lean{ErdosSzekeres.SymReduction.reflLine}, \lean{ErdosSzekeres.SymReduction.reflLine_eq_lineRefl} & RTC: 3438;
+\dirn{archive/es7-2026-10-19/results/LEANLB20261111/LeanLB/Statement.lean}: 41; \dirn{archive/es7-2026-10-19/results/MIRRORVALUES20261201/src/MirrorValues/Main.lean}: 22; RTC:
+449, 4253\\
+Lemma~\ref{lem:S-DEF.order} & \lean{EncB.Cut4.invariant_fourth_of_order4}; \lean{EncB.Geo5.invariant_fifth_of_order5};
+\lean{EncB.Geo.invariant_sixth_of_order6}; \lean{EncB.Geo7.invariant_seventh_of_order7};
+\lean{Oct9.invariant_of_order8}; used by \lean{EncB.Cut4.fourfold_heptagon_order4_of_text},
+\lean{EncB.Geo5.fivefold_heptagon_order5_of_text}, \lean{EncB.Geo.sixfold_es8_order6},
+\lean{EncB.Geo7.sevenfold_es8_order7_of_text}, \lean{Oct9.oct9_order8};
+\lean{ErdosSzekeres.SymReduction.rotAbout_eq_crot}, used by \lean{Five.rowC4}; \lean{rowC2} &
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold/src/Geo4/Main4.lean}: 130; \dirn{archive/es7-2026-10-19/results/FORMAL20261122/fivefold/src/Geo5/Main5.lean}: 174;
+\dirn{archive/es7-2026-10-19/results/ENCBLEAN/geo/ES8Geo/Main.lean}: 72; \dirn{archive/es7-2026-10-19/results/FORMAL20261122/sevenfold/src/Geo7/Main7.lean}: 91;
+\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201/src/Oct9/Main.lean}: 124; \dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold/src/Geo4/Main4.lean}: 137;
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fivefold/src/Geo5/Main5.lean}: 184; \dirn{archive/es7-2026-10-19/results/ENCBLEAN/geo/ES8Geo/Main.lean}: 113;
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/sevenfold/src/Geo7/Main7.lean}: 103; \dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201/src/Oct9/Main.lean}: 143;
+RTC: 430; \dirn{archive/es7-2026-10-19/results/FIVELEAN20261201/src/Five/RowC4.lean}: 14;
+\dirn{archive/es7-2026-10-19/results/THMA20261201/src/ThmA/RowC2.lean}: 7\\
+Def.~\ref{def:S-DEF.symmax} & \lean{RowC7.rotSizes}, \lean{RowC7.mirSizes}; \lean{MirrorGen.mirrorSizes};
+\lean{MirrorValues.MirrorMax} & \dirn{archive/es7-2026-10-19/results/ROWC7LEAN20261201/src/RowC7/Main.lean}: 17, 20;
+\dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201/src/MirrorGen/Theorem.lean}: 28; \dirn{archive/es7-2026-10-19/results/MIRRORVALUES20261201/src/MirrorValues/Main.lean}: 17\\
+Def.~\ref{def:S-DEF.layers} & \lean{ErdosSzekeres.LayerLemma.hullVerts}, \lean{ErdosSzekeres.LayerLemma.peel} &
+\dirn{archive/es7-2026-10-19/results/LAYERLEAN/LayerLemma.lean}: 111, 374\\
+Table~\ref{tab:S-DEF.notation} & \lean{MirrorGen.etvSizes}, \lean{MirrorGen.etv_greatest}; \lean{OmissionZRow.N66Bound};
+\lean{ErdosSzekeres.LayerLemma.polar} & \dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201/src/MirrorGen/Theorem.lean}: 25, 36;
+\dirn{archive/es7-2026-10-19/results/ES305N20261119/LemmaZ.lean}: 20; \dirn{archive/es7-2026-10-19/results/LAYERLEAN/LayerLemma.lean}: 932\\
+\end{longtable}}
