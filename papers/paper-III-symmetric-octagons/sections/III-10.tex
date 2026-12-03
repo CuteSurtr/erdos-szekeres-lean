@@ -1,0 +1,944 @@
+% III-10.tex -- Paper III, unit III-10: k = 9, eightfold sets of 128 points without a convex 9-gon (RESULTS.md row D11).
+% Writer draft of 4 December 2026.
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results): RESULTS.md:144-149 (section D), 164 (row D11),
+%   192-194 (open problems); R/OCT9LEAN20261201: README.md sections 1-10, src/Oct9/{Encode,Defs,Lin,Cell,Sound,Clauses,
+%   Reflect,Main,CubeMain}.lean (every declaration translated below was read at its line), controls/{Audit,Ctl,Bad1,Bad2,
+%   Bad3,Bad4}.lean, logs/controls.out, logs/cubes.out; the encoder-B files that OCT9LEAN20261201/src links:
+%   R/ENCBLEAN/EncB/{Coded,Model,ModelLemmas,Gen}.lean and R/ENCBLEAN/geo/ES8Geo/{Interface,Labelling,ModelOfLabelling,
+%   ModelBasic,Capstone2}.lean (ModelOfLabelling, ModelBasic and ArcBridge are byte-identical to the copies in
+%   FORMAL20261122/fourfold, checked with cmp); R/LBK9OCT20261111/README.md (lines 1-63, 110-319, 379-407, 466-506);
+%   R/SATOPEN20261113/README.md (lines 1-30, 64-171, 410-429); R/K9SEARCH/README.md (lines 1-23); R/PRIMEFOLD/README.md
+%   (lines 172-183, 209-232); inv/PLAN.md 5.11, 5.12 item 6, 6 (SATOPEN row), 7.3; inv/CRITIC.md 6 (#25), 7 (D11), 9.2 (N6);
+%   inv/inv-D-octagons.md D11.a-g; inv/inv-LIT-credits.md D11.
+% Notation: polar(c,r,theta) = c + r(cos theta, sin theta) (WRITING_RULES 9); u = 2 pi/8; rho = rho_{c,u}; the reflection of
+%   this section is mu (sigma, s, S are taken by sign pairs and sums). Lean names appear only in status lines and in the
+%   map table at the end.
+% refs out: sec:III-9 sec:III-11 sec:III-A
+%   def:S-DEF.gp def:S-DEF.convex def:S-DEF.invariant def:S-DEF.rotation lem:S-DEF.order lem:S-DEF.es
+%   def:S-DEF.conjecture
+%   sec:S-VERDICT def:S-VERDICT.text def:S-VERDICT.forms lem:S-VERDICT.roundtrip def:S-VERDICT.normal
+%   lem:S-VERDICT.normal def:S-VERDICT.modulo
+%   def:S-VERDICT.trust tab:S-VERDICT.trust rem:S-VERDICT.e3 prop:S-VERDICT.second rem:S-VERDICT.secondcaveats
+%   sec:S-CERT.second sec:S-CERT.storage
+%   sec:S-ENCB def:S-ENCB.layers def:S-ENCB.config lem:S-ENCB.layers def:S-ENCB.polar lem:S-ENCB.labelling
+%   lem:S-ENCB.labelmap def:S-ENCB.model lem:S-ENCB.model def:S-ENCB.formula def:S-ENCB.assign lem:S-ENCB.families
+%   def:S-ENCB.cubes rem:S-ENCB.encA
+%   lem:S-LAYER.decomposition lem:S-LAYER.centre lem:S-LAYER.polar
+% Labels defined here: sec:III-10 sec:III-10.statement sec:III-10.cells sec:III-10.cubes sec:III-10.reflection
+%   sec:III-10.proof sec:III-10.verdicts sec:III-10.earlier def:III-10.monotone thm:III-10.1 rem:III-10.reading
+%   cor:III-10.2 def:III-10.coords lem:III-10.orient def:III-10.cell lem:III-10.chain lem:III-10.range def:III-10.sign
+%   lem:III-10.sign lem:III-10.sines lem:III-10.abel def:III-10.cellsign prop:III-10.cell lem:III-10.chi ex:III-10.cell
+%   def:III-10.cube rem:III-10.cube def:III-10.order lem:III-10.order def:III-10.formula prop:III-10.sound
+%   def:III-10.verdicts cor:III-10.cube lem:III-10.reflect lem:III-10.cover lem:III-10.windows rem:III-10.satopen
+%   tab:III-10.runs tab:III-10.map
+
+\section{Eightfold sets of \texorpdfstring{$128$}{128} points without a convex \texorpdfstring{$9$}{9}-gon}\label{sec:III-10}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+Erd\H{o}s and Szekeres constructed, for every $k\ge3$, a set of $2^{k-2}$ points in general position with no $k$ points
+in convex position~\cite{ES61} (Lemma~\ref{lem:S-DEF.es}(d)), and the Erd\H{o}s--Szekeres conjecture says that
+$\ES(k)=2^{k-2}+1$ (Definition~\ref{def:S-DEF.conjecture}). Row D6 of RESULTS.md
+(Section~\ref{sec:III-9}) gives $(k-1)$-fold symmetric sets of $2^{k-2}$ points without a convex $k$-gon for
+$k=3,4,5,6,8$. The record PRIMEFOLD conjectures that such sets exist for every $k$ for which the size $2^{k-2}$ is
+compatible with a rotation of order $k-1$; it calls this ``a specific form of the suspicion in SMQH, arXiv:2506.00224v1,
+\S7''~\cite[\S7]{SMQH25}, and lists the conjecture as ``Open for $k = 9, 12, 14, 17, 18, 20, \dots$'' (PRIMEFOLD, \S7).
+For $k=9$ the question is whether there is a set of $128$ points in general position, invariant under a rotation of
+order $8$, without $9$ points in convex position. It is open. RESULTS.md, row D11: ``Whether such a set exists is open;
+the best known has 120 points''. The $120$-point sets consist of $15$ nested regular octagons (PRIMEFOLD, \S5, and a
+second, different set in K9SEARCH; both records label them exact computation), and a $128$-point eightfold set found
+by a search has exactly $1{,}136$ convex $9$-gons (K9SEARCH, exact computation).
+
+By the layer lemma (Lemma~\ref{lem:S-LAYER.decomposition}), a set $T$ of $128$ points as in the question does not
+contain the centre $c$ of the rotation, and its convex layers are $16$ strictly nested regular octagons centred at $c$.
+Each layer $i\ge1$ is turned against the outer layer by an angle, its phase $\psi_i$. As the layers are invariant under
+the rotation by $\pi/4$, the phase is taken modulo $\pi/4$, in $[0,\pi/4)$, and for $i\ge1$ it is not $0$
+(Section~\ref{sec:III-10.statement}). RESULTS.md states row D11 as follows: ``k = 9: an 8-fold set of 128 points in
+general position with no convex 9-gon has no weakly monotone run of layer phases on layers 3 to 13, and none on the
+windows of 12 consecutive layers that start at layers 1 to 4 (corrected 25 Nov: the window of layers 0 to 11 is not
+covered). Layer 0 is the outer hull; in Lean the phases are those of every polar labelling [\dots], for every rotation of
+order 8''. Theorem~\ref{thm:III-10.1} below is this statement in its Lean form. Its label is ``Lean-checked modulo 38
+CERTIFIED verdicts'': the Lean theorem assumes that $38$ explicit CNF formulas, printed by a Lean function, are
+unsatisfiable (Section~\ref{sec:S-VERDICT}). The record LBK9OCT20261111 reports, by exact computation, that ``All known
+120-point sets and both 128-point near misses are increasing spirals'', that is, their phases increase from the outer
+layer inwards; modulo its verdicts, the theorem shows that a $128$-point set cannot have weakly monotone phases on any of
+the windows named above.
+
+\paragraph{The route.} The proof combines the polar labelling and the combinatorial model of encoder~B
+(Section~\ref{sec:S-ENCB}) with a case split and a formula of its own. If the phases increase on a window, the number of
+layers of the window whose phase lies below $22.5^\circ$ determines one of $38$ \emph{cubes}
+(Definition~\ref{def:III-10.cube}). For each cube the record writes a formula $C(q)$: encoder~B's transitivity,
+nesting and chain clauses, unit clauses for the order of the window, and angular clauses computed by an exact procedure
+that decides the sign of an orientation on a closed cell of the phase space for all admissible radii
+(Section~\ref{sec:III-10.cells}). The intended assignment of a configuration in the cube satisfies $C(q)$
+(Proposition~\ref{prop:III-10.sound}), so the unsatisfiability of the $38$ printed formulas excludes increasing phases;
+decreasing phases are reduced to increasing ones by a reflection (Lemma~\ref{lem:III-10.reflect}). All of this is
+proved in Lean; the $38$ verdicts and the trust items (E1)--(E6) (Definition~\ref{def:S-VERDICT.trust}) are not.
+
+\paragraph{What is and is not claimed.}
+\begin{itemize}
+\item Whether an eightfold set of $128$ points in general position without a convex $9$-gon exists is open. The theorem
+  says nothing about phase sequences that are weakly monotone on none of its windows, and the window of layers $0$ to
+  $11$ is not covered (Remark~\ref{rem:III-10.reading}(3)).
+\item The theorem is conditional on $38$ CERTIFIED verdicts; they are not checked by the Lean kernel. Trust item (E3) is
+  tested on all $38$ texts and (E1) on one text, neither is proved (Section~\ref{sec:III-10.verdicts}).
+\item RESULTS.md: ``not refereed and not reviewed by anyone''. The prose proofs of this section are expositions of the
+  Lean proofs: written, not refereed.
+\item The cube proofs are kept on the owner's storage and are not public (Section~\ref{sec:S-CERT.storage}).
+\item The earlier formula of LBK9OCT20261111 and its $68$ cube verdicts are not used by the Lean theorem; they are
+  described in Section~\ref{sec:III-10.earlier} as earlier evidence.
+\end{itemize}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Setting and statement}\label{sec:III-10.statement}
+
+Throughout this section $m=8$, $K=9$, $t=16$, $u=2\pi/8=\pi/4$, $c$ is a point and $\rho=\rho_{c,u}$ is the
+counterclockwise rotation by $45^\circ$ about $c$ (Definition~\ref{def:S-DEF.rotation}). General position, convex
+position and invariance are as in Definitions~\ref{def:S-DEF.gp}, \ref{def:S-DEF.convex} and~\ref{def:S-DEF.invariant}.
+We use the notions of Section~\ref{sec:S-ENCB} at $(m,K,t)=(8,9,16)$: the layers
+$L_i=\operatorname{hv}(\operatorname{peel}(T,i))$ of a finite set $T$ (Definition~\ref{def:S-ENCB.layers}), so that
+$L_0$ is the set of vertices of the convex hull of $T$; the \emph{labels} $a=(a_1,a_2)$ with layer $a_1<16$ and sector
+$a_2<8$; the $(8,9,16)$-configurations about $c$ (Definition~\ref{def:S-ENCB.config}); and the polar labellings of
+$16$ layers about $c$ (Definition~\ref{def:S-ENCB.polar}). A polar labelling $\mathcal L$ consists of radii $r_i$,
+phases $\psi_i$ and an offset $\varphi$, with label map $P(i,k)=\operatorname{polar}(c,r_i,\varphi+\psi_i+ku)$, where
+$\operatorname{polar}(c,r,\theta)=c+r(\cos\theta,\sin\theta)$; by (L1)--(L3) of that definition, $0<r_j\le r_i$ for
+$i\le j<16$, $\psi_0=0<\psi_i<\pi/4$ for $0<i<16$, the phases $\psi_0,\dots,\psi_{15}$ are pairwise distinct, and
+$P(i,k)\in L_i$ for $i<16$ and $k\in\mathbb N$. Its orientation table $\chi_{\mathcal L}(a,b,d)$ is the truth value of
+$\orient(P(a),P(b),P(d))>0$, and its phase order is $i\prec_{\mathcal L}j\iff\psi_i<\psi_j$.
+
+\begin{definition}[weakly monotone runs]\label{def:III-10.monotone}
+Let $(\psi_i)_{i\in\mathbb N}$ be real numbers and $\ell\le h$ natural numbers. The sequence is \emph{weakly increasing
+on $\{\ell,\dots,h\}$} if $\psi_i\le\psi_j$ for all $\ell\le i\le j\le h$, and \emph{weakly decreasing on
+$\{\ell,\dots,h\}$} if $\psi_j\le\psi_i$ for all $\ell\le i\le j\le h$. For a polar labelling $\mathcal L$ with phases
+$\psi_i$, let $\operatorname{NM}_{\mathcal L}(\ell,h)$ be the statement that the phases are neither weakly increasing
+nor weakly decreasing on $\{\ell,\dots,h\}$.
+\end{definition}
+
+If $\{\ell,\dots,h\}\subseteq\{\ell',\dots,h'\}$, a sequence that is weakly increasing (decreasing) on the larger set is
+so on the smaller one; hence $\operatorname{NM}_{\mathcal L}(\ell,h)$ implies $\operatorname{NM}_{\mathcal L}(\ell',h')$.
+
+\begin{theorem}[eightfold sets of $128$ points; row D11]\label{thm:III-10.1}
+Assume the verdict hypothesis $\mathsf V$ of Definition~\ref{def:III-10.verdicts}: the $38$ texts printed for the
+cubes of Definition~\ref{def:III-10.cube} are unsatisfiable, in the text form of Definition~\ref{def:S-VERDICT.forms}.
+Let $T$ be a finite set of points in general position with $|T|=128$ and no $9$ points in convex position, let $c$ be a
+point, and let $j\in\{1,3,5,7\}$ be such that $T$ is invariant under the rotation $\rho_{c,2\pi j/8}$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $T$ has a polar labelling of $16$ layers about $c$;
+\item for every polar labelling $\mathcal L$ of $16$ layers of $T$ about $c$, $\operatorname{NM}_{\mathcal L}(3,13)$
+  holds, and $\operatorname{NM}_{\mathcal L}(a,a+11)$ holds for $a=1,2,3,4$.
+\end{enumerate}
+\end{theorem}
+\statusline{RESULTS.md, row D11: ``Lean-checked modulo 38 CERTIFIED verdicts since 2 Dec (OCT9LEAN20261201), not refereed
+and not reviewed by anyone: a new formula (encoder B's order, nesting and chain families and exact phase rules on closed
+cells, no floating point), 38 cube texts, each with a \cakelpr{} verdict and a second check by a checker proved sound in
+Lean; on 2 Dec all 38 proofs were re-checked from the stored files with \cakelpr{} (a re-check, not an independent
+check); proofs kept; trust items E1--E6 (E3 tested on all 38 texts, E1 on one text with Lean's interpreter)''. The case
+$j=1$ is a Lean theorem of its own, which the theorem for $j\in\{1,3,5,7\}$ applies after passing to the rotation by
+$45^\circ$}{\lean{Oct9.oct9_order8}; for $j=1$, \lean{Oct9.oct9}; the hypothesis $\mathsf V$ is
+\lean{Oct9.Verdicts}}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201}}
+
+The proof is given in Section~\ref{sec:III-10.proof}.
+
+\begin{remark}[reading the statement]\label{rem:III-10.reading}
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Every rotation of order $8$.} A rotation of order $8$ about $c$ is a map $\rho_{c,2\pi j/8}$ with
+  $j\in\mathbb Z$ and $\gcd(j,8)=1$ (Definition~\ref{def:S-DEF.rotation}). By Lemma~\ref{lem:S-DEF.order}(a) it equals
+  $\rho_{c,2\pi j'/8}$, where $j'\in\{1,3,5,7\}$ and $j'\equiv j\pmod 8$. So the theorem holds for every set that is
+  invariant under some rotation of order $8$ about $c$. This last step is a written proof, not refereed; the Lean
+  theorem takes $j\in\{1,3,5,7\}$.
+\item \emph{The phases are determined by $T$.} Let $T$ be an $(8,9,16)$-configuration about $c$. All polar labellings
+  of $16$ layers of $T$ about $c$ have the same radii and the same phases; their offsets differ by multiples of $u$.
+  (Written proof, not refereed; not in Lean.) Indeed, for $i<16$ the layer $L_i$ is one orbit of $\rho$ with $8$
+  points (Lemma~\ref{lem:S-ENCB.layers}(a), (c)), say $L_i=\{\operatorname{polar}(c,R_i,\theta_i+ku):k\in\mathbb Z\}$
+  with $R_i>0$. As $P(i,0)\in L_i$ and $|P(i,0)-c|=r_i$, we get $r_i=R_i$ and $\varphi+\psi_i\in\theta_i+u\mathbb Z$,
+  because $\operatorname{polar}(c,R,\alpha)=\operatorname{polar}(c,R,\beta)$ with $R>0$ forces $\alpha-\beta\in2\pi\mathbb
+  Z=8u\mathbb Z$. For $i=0$ this gives $\varphi\in\theta_0+u\mathbb Z$, so $\psi_i\in\theta_i-\theta_0+u\mathbb Z$, and
+  $\psi_i\in[0,u)$ is the representative of this class. Thus $\psi_i$ is the counterclockwise angle from the directions of
+  the vertices of $L_0$ to those of $L_i$, seen from $c$, reduced modulo $45^\circ$. The theorem quantifies over all
+  polar labellings, as the Lean theorem does.
+\item \emph{The window $0,\dots,11$.} Since $\psi_0=0<\psi_i$ for $0<i<16$, the phases are weakly increasing on
+  $\{0,\dots,11\}$ exactly when they are weakly increasing on $\{1,\dots,11\}$, which the theorem does not exclude; they
+  are never weakly decreasing on $\{0,\dots,11\}$. RESULTS.md says that this window ``is not covered''.
+\item \emph{Existence.} If no set $T$ satisfies the hypotheses, the theorem holds vacuously; whether one exists is open.
+  A satisfying assignment of one of the $38$ formulas would not have given a point set: ``A SAT answer for a text would
+  only have meant that the formula, which is weaker than the geometry, has a model'' (OCT9LEAN20261201, \S4).
+\end{enumerate}
+\end{remark}
+
+The record LBK9OCT20261111 states four results for an older formula (Section~\ref{sec:III-10.earlier}); its
+Theorems~3 and~4 are the two parts of Theorem~\ref{thm:III-10.1}(b), and its Theorems~1 and~2 follow from them.
+
+\begin{corollary}[no spiral on layers $1$ to $15$ or $2$ to $14$]\label{cor:III-10.2}
+Under the hypotheses of Theorem~\ref{thm:III-10.1}, every polar labelling $\mathcal L$ of $16$ layers of $T$ about $c$
+satisfies $\operatorname{NM}_{\mathcal L}(1,15)$ and $\operatorname{NM}_{\mathcal L}(2,14)$.
+\end{corollary}
+\statusline{record's label: ``Theorems 3 and 4 (and with them Theorems 1 and 2) are Lean-checked modulo 38 CERTIFIED
+verdicts in OCT9LEAN20261201'' (LBK9OCT20261111, section ``In Lean (2 December 2026)''). The deduction from
+Theorem~\ref{thm:III-10.1} is checked by Lean as an unnamed example in the record's control file
+\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201/controls/Ctl.lean}, for the rotation by $45^\circ$; it is not a
+declaration}{none}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201},
+\dirn{archive/es7-2026-10-19/results/LBK9OCT20261111}}
+
+\begin{proof}
+$\{3,\dots,13\}$ is contained in $\{1,\dots,15\}$ and in $\{2,\dots,14\}$; apply Theorem~\ref{thm:III-10.1}(b) and
+the remark after Definition~\ref{def:III-10.monotone}.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The sign of an orientation on a cell of phases}\label{sec:III-10.cells}
+
+This subsection gives the exact procedure behind the angular clauses of the cube formulas. It decides, from integer
+data, a sign that the orientation of three labelled points has for every choice of phases in a closed cell and every
+admissible choice of radii. Only the radius order of (L1) is used, not strict nesting.
+
+\begin{definition}[phase coordinates]\label{def:III-10.coords}
+For a polar labelling $\mathcal L$ of $16$ layers put $X_l=8\psi_l/\pi$ (twice the phase in units of $45^\circ$) and
+$U_l=1/r_l$ for $l<16$; so $X_0=0$, $0<X_l<2$ for $0<l<16$, $X_l<1$ exactly when $\psi_l<\pi/8$ ($22.5^\circ$), and
+$0<U_i\le U_j$ for $i\le j<16$. For labels $a,b,d$, a vector $e=(e_a,e_b,e_d)\in\mathbb Z^3$, an integer $o$ and a
+family $X=(X_l)_{l\in\mathbb N}$ of reals, let
+\[
+V_{e,o}(X)=e_aX_{a_1}+e_bX_{b_1}+e_dX_{d_1}+2(e_aa_2+e_bb_2+e_dd_2)+o ,
+\]
+and define the \emph{half-gaps}
+\[
+\delta_a=\tfrac{\pi}{16}V_{(0,-1,1),0}(X),\qquad\delta_b=\tfrac{\pi}{16}V_{(1,0,-1),0}(X),\qquad
+\delta_d=\tfrac{\pi}{16}V_{(-1,1,0),0}(X).
+\]
+For a family $U=(U_l)$ of reals let $S_U(X)=U_{a_1}\sin2\delta_a+U_{b_1}\sin2\delta_b+U_{d_1}\sin2\delta_d$.
+\end{definition}
+
+\begin{lemma}[orientation in phase coordinates]\label{lem:III-10.orient}
+Let $\mathcal L$ be a polar labelling of $16$ layers of $T$ about $c$, with $X$ and $U$ as in
+Definition~\ref{def:III-10.coords}, and let $a,b,d$ be labels. Then
+\[
+\orient(P(a),P(b),P(d))=r_{a_1}r_{b_1}r_{d_1}\,S_U(X).
+\]
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Oct9.oct9}, row D11)}{\lean{Oct9.orient_eq}}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201}}
+
+\begin{proof}
+For $x\in\{a,b,d\}$ the direction of $P(x)$ seen from $c$ is
+$\theta_x=\varphi+\psi_{x_1}+x_2u=\varphi+\tfrac{\pi}{8}(X_{x_1}+2x_2)$. Hence $\theta_d-\theta_b=2\delta_a$,
+$\theta_a-\theta_d=2\delta_b$ and $\theta_b-\theta_a=2\delta_d$. By Lemma~\ref{lem:S-LAYER.polar}(a),
+\[
+\orient(P(a),P(b),P(d))=r_{a_1}r_{b_1}\sin(\theta_b-\theta_a)+r_{b_1}r_{d_1}\sin(\theta_d-\theta_b)
++r_{d_1}r_{a_1}\sin(\theta_a-\theta_d),
+\]
+and the radii are positive by (L1). Dividing by $r_{a_1}r_{b_1}r_{d_1}$ gives $U_{d_1}\sin2\delta_d+U_{a_1}\sin2\delta_a
++U_{b_1}\sin2\delta_b=S_U(X)$.
+\end{proof}
+
+So the sign of the orientation is the sign of $S_U(X)$, and $U$ is positive and nondecreasing in the layer. The
+procedure below bounds each half-gap on a cell by integer arithmetic.
+
+\begin{definition}[cells, chain extremes and ranges]\label{def:III-10.cell}
+For a finite list $f=(f_1,\dots,f_n)$ of integers let
+\[
+\operatorname{cmax}(f)=\max_{0\le j\le n}\sum_{i=j+1}^nf_i,\qquad\operatorname{cmin}(f)=-\operatorname{cmax}(-f)
+=\min_{0\le j\le n}\sum_{i=j+1}^nf_i ,
+\]
+the largest and the least sum of a final segment, the empty one included. A \emph{cell} is a pair $(B_0,B_1)$ of finite
+lists of natural numbers (layers) such that no number occurs twice in $B_0$ and $B_1$ together. A family
+$X=(X_l)$ of reals \emph{lies in} the cell if $0\le X_l\le1$ for every $l$ in $B_0$, $1\le X_l\le2$ for every $l$ in
+$B_1$, and $X$ is nondecreasing along each of the two lists ($X_l\le X_{l'}$ whenever $l$ comes before $l'$ in the same
+list). For labels $a,b,d$ and $e\in\mathbb Z^3$, the \emph{coefficient} of a layer $l$ is
+$f_e(l)=\sum e_x$, the sum over those of the three positions $x\in(a,b,d)$ with $x_1=l$. For $o\in\mathbb Z$ put
+$k_{e,o}=2(e_aa_2+e_bb_2+e_dd_2)+o$, let $F_0$ and $F_1$ be the lists of the coefficients $f_e(l)$ of the entries $l$
+of $B_0$ and of $B_1$, in their order, and let $\Sigma F_1$ be the sum of the entries of $F_1$. The \emph{range} of
+$V_{e,o}$ on the cell is the pair of integers
+\[
+\underline v_{e,o}=k_{e,o}+\Sigma F_1+\operatorname{cmin}(F_0)+\operatorname{cmin}(F_1),\qquad
+\overline v_{e,o}=k_{e,o}+\Sigma F_1+\operatorname{cmax}(F_0)+\operatorname{cmax}(F_1).
+\]
+\end{definition}
+
+The cell is closed: a layer with $X_l=1$ may stand in either list. The recursion $\operatorname{cmax}()=0$,
+$\operatorname{cmax}(f_1,\dots,f_n)=\max(f_1+\dots+f_n,\operatorname{cmax}(f_2,\dots,f_n))$ computes $\operatorname{cmax}$
+with integers only.
+
+\begin{lemma}[chain extremes]\label{lem:III-10.chain}
+Let $f=(f_1,\dots,f_n)$ be integers, $h\ge0$, and $0\le Y_1\le Y_2\le\dots\le Y_n\le h$ reals. Then
+$\sum_if_iY_i\le h\operatorname{cmax}(f)$. If $h=1$, then also $\sum_if_iY_i\ge\operatorname{cmin}(f)$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Oct9.oct9}, row D11)}{\lean{Oct9.chain_le},
+\lean{Oct9.chain_ge}}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201}}
+
+\begin{proof}
+Induction on $n$; for $n=0$ both sides of the first inequality are $0$. For $n\ge1$ write
+\[
+\sum_{i=1}^nf_iY_i=Y_1\Bigl(f_1+\sum_{i\ge2}f_i\Bigr)+\sum_{i\ge2}f_i(Y_i-Y_1).
+\]
+The numbers $Y_i-Y_1$, $i\ge2$, are nondecreasing and lie in $[0,h-Y_1]$, so by induction the second sum is at most
+$(h-Y_1)\operatorname{cmax}(f_2,\dots,f_n)$. As $\operatorname{cmax}(f)\ge f_1+\dots+f_n$,
+$\operatorname{cmax}(f)\ge\operatorname{cmax}(f_2,\dots,f_n)$, $Y_1\ge0$ and $h-Y_1\ge0$, the sum is at most
+$Y_1\operatorname{cmax}(f)+(h-Y_1)\operatorname{cmax}(f)=h\operatorname{cmax}(f)$. The second statement is the first
+for $-f$ and $h=1$: $\sum_i(-f_i)Y_i\le\operatorname{cmax}(-f)=-\operatorname{cmin}(f)$.
+\end{proof}
+
+\begin{lemma}[the range of a linear form on a cell]\label{lem:III-10.range}
+Let $X$ lie in the cell $(B_0,B_1)$, and let each of the layers $a_1,b_1,d_1$ be an entry of $B_0$ or of $B_1$ or satisfy
+$X_l=0$. Then $\underline v_{e,o}\le V_{e,o}(X)\le\overline v_{e,o}$ for all $e\in\mathbb Z^3$ and $o\in\mathbb Z$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Oct9.oct9}, row D11)}{\lean{Oct9.rangeOf_sound}, with
+\lean{Oct9.sum_coefAt}, \lean{Oct9.sum_single}}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201}}
+
+\begin{proof}
+For one position $x$ of $(a,b,d)$ with coefficient $e_x$: if $x_1$ is an entry of the concatenation of $B_0$ and $B_1$,
+it occurs there exactly once, and the term $e_xX_{x_1}$ appears once in $\sum_lf_e(l)X_l$ over the entries $l$; otherwise
+$X_{x_1}=0$ and the term vanishes. Hence $V_{e,o}(X)=k_{e,o}+\sum_{l\in B_0}f_e(l)X_l+\sum_{l\in B_1}f_e(l)X_l$. Write
+the last sum as $\Sigma F_1+\sum_{l\in B_1}f_e(l)(X_l-1)$; the numbers $X_l-1$, $l$ in $B_1$, are nondecreasing along
+$B_1$ and lie in $[0,1]$, and the $X_l$, $l$ in $B_0$, are nondecreasing and lie in $[0,1]$. Lemma~\ref{lem:III-10.chain}
+with $h=1$, applied to both lists, gives the bounds.
+\end{proof}
+
+\begin{definition}[sign pairs]\label{def:III-10.sign}
+A \emph{sign pair} is a pair $s=(s^+,s^-)$ of bits. It is \emph{correct for} a real number $x$ if $s^+=1$ implies $x\ge0$
+and $s^-=1$ implies $x\le0$. Put $\bar s=(s^-,s^+)$ and $s\cdot s'=\bigl((s^+\wedge s'^+)\vee(s^-\wedge s'^-),\,
+(s^+\wedge s'^-)\vee(s^-\wedge s'^+)\bigr)$. For integers $\ell$ and $h$ let $n=\lfloor\ell/16\rfloor$, let
+$\mathrm A$ be the bit of $h\le16(n+1)$ and $\mathrm Z$ the bit of ``$h\le\ell$ and $16$ divides $\ell$'', and put
+\[
+\operatorname{sinsg}(\ell,h)=\bigl((\mathrm A\wedge[n\text{ even}])\vee\mathrm Z,\ (\mathrm A\wedge[n\text{ odd}])\vee
+\mathrm Z\bigr).
+\]
+\end{definition}
+
+\begin{lemma}[signs]\label{lem:III-10.sign}
+(a) If $s$ is correct for $x$ and $s'$ for $y$, then $\bar s$ is correct for $-x$, $s\cdot s'$ for $xy$, and $s$ for
+$\lambda x$ whenever $\lambda\ge0$. (b) If $\ell,h$ are integers and $V$ is a real number with $\ell\le V\le h$, then
+$\operatorname{sinsg}(\ell,h)$ is correct for $\sin(\pi V/16)$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Oct9.oct9}, row D11)}{\lean{Oct9.sgOk_neg}, \lean{Oct9.sgOk_mul},
+\lean{Oct9.sgOk_smul}, \lean{Oct9.sinSg_sound}}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201}}
+
+\begin{proof}
+(a) Products of two numbers of equal weak sign are $\ge0$, of opposite weak sign $\le0$; multiplying by $\lambda\ge0$
+keeps a weak sign. (b) If $\mathrm Z=1$, then $\ell\le V\le h\le\ell$, so $V=\ell=16k$ for an integer $k$, and
+$\sin(\pi V/16)=\sin k\pi=0$, which is both $\ge0$ and $\le0$. If $\mathrm A=1$, then $16n\le\ell\le V\le h\le16(n+1)$,
+so $\pi V/16-n\pi\in[0,\pi]$ and $\sin(\pi V/16)=(-1)^n\sin(\pi V/16-n\pi)$ with $\sin(\pi V/16-n\pi)\ge0$; hence
+$\sin(\pi V/16)\ge0$ if $n$ is even and $\le0$ if $n$ is odd.
+\end{proof}
+
+\begin{lemma}[sums of sines]\label{lem:III-10.sines}
+For every family $X$, $\delta_a+\delta_b+\delta_d=0$. For reals $A,B,D$ with $A+B+D=0$,
+\[
+\sin2A+\sin2B+\sin2D=-4\sin A\sin B\sin D,\qquad\sin2A+\sin2B=-2\sin D\,\sin\bigl(A-B+\tfrac\pi2\bigr).
+\]
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Oct9.oct9}, row D11)}{\lean{Oct9.ang_sum}, \lean{Oct9.sin_sum3},
+\lean{Oct9.sin_sum2}}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201}}
+
+\begin{proof}
+$V_{e,0}$ is linear in $e$, and $(0,-1,1)+(1,0,-1)+(-1,1,0)=0$. For the identities put $D=-(A+B)$. Then
+$\sin2A+\sin2B=2\sin(A+B)\cos(A-B)=-2\sin D\sin(A-B+\frac\pi2)$, which is the second identity, and
+$\sin2A+\sin2B-\sin(2A+2B)=2\sin(A+B)\bigl(\cos(A-B)-\cos(A+B)\bigr)=4\sin(A+B)\sin A\sin B=-4\sin A\sin B\sin D$.
+\end{proof}
+
+In particular, as $V_{e,0}$ is linear in $e$ and $V_{e,o}=V_{e,0}+o$: $\delta_a-\delta_b+\frac\pi2=
+\frac\pi{16}V_{(-1,-1,2),8}(X)$, $\delta_b-\delta_d+\frac\pi2=\frac\pi{16}V_{(2,-1,-1),8}(X)$,
+$\delta_d-\delta_a+\frac\pi2=\frac\pi{16}V_{(-1,2,-1),8}(X)$, and $2\delta_a=\frac\pi{16}V_{(0,-2,2),0}(X)$,
+$2\delta_b=\frac\pi{16}V_{(2,0,-2),0}(X)$, $2\delta_d=\frac\pi{16}V_{(-2,2,0),0}(X)$.
+
+\begin{lemma}[Abel summation]\label{lem:III-10.abel}
+Let $l_a,l_b,l_d$ be natural numbers, $s_a,s_b,s_d$ reals, and $U$ a family of reals with $U_l\ge0$ for
+$l\in\{l_a,l_b,l_d\}$ and $U_l\le U_{l'}$ whenever $l\le l'$ are in $\{l_a,l_b,l_d\}$. If for every
+$l\in\{l_a,l_b,l_d\}$ the partial sum $\sum\{s_x: x\in\{a,b,d\},\ l\le l_x\}$ is $\ge0$ (each of the three positions
+counted once), then $U_{l_a}s_a+U_{l_b}s_b+U_{l_d}s_d\ge0$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Oct9.oct9}, row D11)}{\lean{Oct9.abel3},
+\lean{Oct9.abel}}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201}}
+
+\begin{proof}
+Order the three positions as $(l_1,s_1),(l_2,s_2),(l_3,s_3)$ with $l_1\le l_2\le l_3$, and put $u_k=U_{l_k}$, so
+$0\le u_1\le u_2\le u_3$. Then
+\[
+u_1s_1+u_2s_2+u_3s_3=u_1(s_1+s_2+s_3)+(u_2-u_1)(s_2+s_3)+(u_3-u_2)s_3 .
+\]
+The partial sum at $l_1$ is $s_1+s_2+s_3\ge0$. If $u_1<u_2$, then $l_1<l_2$ (for $l_1=l_2$ would give $u_1=u_2$), so the
+positions with layer $\ge l_2$ are the second and the third, and $s_2+s_3\ge0$; if $u_1=u_2$ the middle term is $0$. If
+$u_2<u_3$, then $l_2<l_3$, the only position with layer $\ge l_3$ is the third, and $s_3\ge0$; otherwise the last term is
+$0$. So all three terms are $\ge0$. (The Lean proof treats the six orders of $l_a,l_b,l_d$ and the two cases in which
+all three are equal one by one.)
+\end{proof}
+
+\begin{definition}[the sign on a cell]\label{def:III-10.cellsign}
+Let $(B_0,B_1)$ be a cell and $a,b,d$ labels. For $e\in\mathbb Z^3$ and $o\in\mathbb Z$ let
+$\operatorname{fsg}_{e,o}=\operatorname{sinsg}(\underline v_{e,o},\overline v_{e,o})$, with the range of
+Definition~\ref{def:III-10.cell}. For a set $I$ of the three positions define the sign pair $\operatorname{psg}(I)$ by
+\begin{align*}
+\operatorname{psg}(\{a,b,d\})&=\overline{(\operatorname{fsg}_{(0,-1,1),0}\cdot\operatorname{fsg}_{(1,0,-1),0})
+\cdot\operatorname{fsg}_{(-1,1,0),0}},&
+\operatorname{psg}(\{a,b\})&=\overline{\operatorname{fsg}_{(-1,1,0),0}\cdot\operatorname{fsg}_{(-1,-1,2),8}},\\
+\operatorname{psg}(\{b,d\})&=\overline{\operatorname{fsg}_{(0,-1,1),0}\cdot\operatorname{fsg}_{(2,-1,-1),8}},&
+\operatorname{psg}(\{a,d\})&=\overline{\operatorname{fsg}_{(1,0,-1),0}\cdot\operatorname{fsg}_{(-1,2,-1),8}},\\
+\operatorname{psg}(\{a\})&=\operatorname{fsg}_{(0,-2,2),0},\quad
+\operatorname{psg}(\{b\})=\operatorname{fsg}_{(2,0,-2),0},&
+\operatorname{psg}(\{d\})&=\operatorname{fsg}_{(-2,2,0),0},\quad\operatorname{psg}(\emptyset)=(0,0).
+\end{align*}
+For a layer $l$ let $I_l$ be the set of the positions $x\in\{a,b,d\}$ with $l\le x_1$. The \emph{sign on the cell} is
+\[
+\operatorname{csg}(B_0,B_1;a,b,d)=\Bigl(\bigwedge_{l}\operatorname{psg}(I_l)^+,\ \bigwedge_l\operatorname{psg}(I_l)^-\Bigr),
+\]
+the conjunctions over $l\in\{a_1,b_1,d_1\}$.
+\end{definition}
+
+All of this is integer arithmetic on the cell's lists and the labels; no real number is computed.
+
+\begin{proposition}[the sign on a cell]\label{prop:III-10.cell}
+Let $X$ lie in the cell $(B_0,B_1)$, let each of $a_1,b_1,d_1$ be an entry of $B_0$ or of $B_1$ or satisfy $X_l=0$, and
+let $U$ be a family of reals with $U_l\ge0$ for $l\in\{a_1,b_1,d_1\}$ and $U_l\le U_{l'}$ whenever $l\le l'$ are in
+$\{a_1,b_1,d_1\}$. Then $\operatorname{csg}(B_0,B_1;a,b,d)$ is correct for $S_U(X)$.
+\end{proposition}
+\statusline{Lean-checked (as part of \lean{Oct9.oct9}, row D11)}{\lean{Oct9.cellSg_sound}, with
+\lean{Oct9.sumSg_sound}, \lean{Oct9.formSg_sound}}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201}}
+
+\begin{proof}
+\emph{Step 1: each factor.} By Lemma~\ref{lem:III-10.range} and Lemma~\ref{lem:III-10.sign}(b),
+$\operatorname{fsg}_{e,o}$ is correct for $\sin(\frac\pi{16}V_{e,o}(X))$, for all $e$ and $o$.
+
+\emph{Step 2: each partial sum.} For every set $I$ of positions, $\operatorname{psg}(I)$ is correct for
+$\Sigma_I=\sum_{x\in I}\sin2\delta_x$. Indeed, by Lemma~\ref{lem:III-10.sines} (as $\delta_a+\delta_b+\delta_d=0$) and
+the formulas after it,
+\begin{align*}
+\Sigma_{\{a,b,d\}}&=4\cdot\bigl(-\sin\delta_a\sin\delta_b\sin\delta_d\bigr),&
+\Sigma_{\{a,b\}}&=2\cdot\bigl(-\sin\delta_d\,\sin\tfrac\pi{16}V_{(-1,-1,2),8}(X)\bigr),\\
+\Sigma_{\{b,d\}}&=2\cdot\bigl(-\sin\delta_a\,\sin\tfrac\pi{16}V_{(2,-1,-1),8}(X)\bigr),&
+\Sigma_{\{a,d\}}&=2\cdot\bigl(-\sin\delta_b\,\sin\tfrac\pi{16}V_{(-1,2,-1),8}(X)\bigr),
+\end{align*}
+by the second identity applied to $(A,B,D)=(\delta_a,\delta_b,\delta_d)$, $(\delta_b,\delta_d,\delta_a)$ and
+$(\delta_d,\delta_a,\delta_b)$; for one position, $\Sigma_{\{x\}}=\sin2\delta_x$; and $\Sigma_\emptyset=0$, for which
+$(0,0)$ is correct. Each sine in these formulas is $\sin(\frac\pi{16}V_{e,o}(X))$ for the $(e,o)$ used in
+Definition~\ref{def:III-10.cellsign}; Step~1 and Lemma~\ref{lem:III-10.sign}(a) give the claim.
+
+\emph{Step 3: the sum.} Suppose $\operatorname{csg}^+=1$. Then $\operatorname{psg}(I_l)^+=1$ for each
+$l\in\{a_1,b_1,d_1\}$, so by Step~2 each partial sum $\Sigma_{I_l}$ is $\ge0$; Lemma~\ref{lem:III-10.abel} with
+$s_x=\sin2\delta_x$ and $l_x=x_1$ gives $S_U(X)\ge0$. If $\operatorname{csg}^-=1$, the same argument with
+$s_x=-\sin2\delta_x$ gives $-S_U(X)\ge0$.
+\end{proof}
+
+\begin{lemma}[from a sign to the orientation table]\label{lem:III-10.chi}
+Let $T$ be a finite set in general position with $c\notin T$, let $\mathcal L$ be a polar labelling of $16$ layers of $T$
+about $c$, with $X$ and $U$ as in Definition~\ref{def:III-10.coords}, let $a,b,d$ be pairwise distinct labels, and let
+the sign pair $s$ be correct for $S_U(X)$. If $s^+=1$, then $\chi_{\mathcal L}(a,b,d)$ holds; if $s^-=1$, then
+$\chi_{\mathcal L}(a,b,d)$ fails.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Oct9.oct9}, row D11)}{\lean{Oct9.chi_of_sg}}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201}}
+
+\begin{proof}
+By Lemma~\ref{lem:III-10.orient}, $\orient(P(a),P(b),P(d))$ is $S_U(X)$ times a positive number, and it is not $0$ by
+Lemma~\ref{lem:S-ENCB.labelmap}(c). If $s^+=1$, it is $\ge0$ and nonzero, hence $>0$. If $s^-=1$, it is $\le0$, hence
+not $>0$.
+\end{proof}
+
+Here general position turns a weak sign on a closed cell into the strict sign of the orientation. So the procedure
+needs no perturbation of the phases and no exception at the boundary $X_l=1$ ($22.5^\circ$) of the cells.
+
+\begin{example}\label{ex:III-10.cell}
+For the labels $(0,0),(0,1),(0,2)$ and the empty cell, all three half-gaps are constants:
+$\delta_a=\pi/8$, $\delta_b=-\pi/4$, $\delta_d=\pi/8$. The ranges of $V_{(0,-1,1),0}$, $V_{(1,0,-1),0}$ and
+$V_{(-1,1,0),0}$ are $(2,2)$, $(-4,-4)$ and $(2,2)$, the factor signs are $(1,0)$, $(0,1)$, $(1,0)$, and
+$\operatorname{csg}=(1,0)$: three consecutive vertices of the outer octagon turn left. For $(0,0),(0,1),(3,2)$ and the
+cell $((3),())$ one finds $\operatorname{csg}=(1,0)$: the vertex $P(3,2)$ lies to the left of the edge from $P(0,0)$ to
+$P(0,1)$. For $(0,0),(0,1),(3,0)$ one finds $(0,0)$: the procedure leaves this sign undetermined, and the nesting
+clauses of encoder~B supply it. The record's
+control file \dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201/controls/Ctl.lean} checks these values, and the
+value $(0,1)$ for $(0,1),(0,0),(3,2)$, by evaluation in the Lean kernel; a further control file, which asks for the
+opposite sign in the first case, fails, as it must (\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201/logs/controls.out}).
+\end{example}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Cubes and their formulas}\label{sec:III-10.cubes}
+
+\begin{definition}[windows and cubes]\label{def:III-10.cube}
+The \emph{windows} are, in this order, $(3,13)$, $(1,12)$ and $(4,15)$; the window $(\ell,h)$ stands for the layers
+$\ell,\dots,h$. A \emph{cube} is a triple $q=(\ell,h,r)$ of natural numbers; the cubes of the window $(\ell,h)$ are
+$(\ell,h,r)$ for $r=0,1,\dots,h-\ell+1$, and \emph{the $38$ cubes} are those of the three windows, in this order
+($12+13+13$). A layer $l$ is \emph{in the window} of $q$ if $\ell\le l\le h$, and it is \emph{low} for $q$ if
+$l<\ell+r$. A polar labelling $\mathcal L$ of $16$ layers \emph{lies in} the cube $q=(\ell,h,r)$ if $0<\ell$, $h<16$,
+$\psi_i<\psi_j$ whenever $\ell\le i<j\le h$, and, for $\ell\le i\le h$, $i<\ell+r$ holds exactly when $X_i<1$, that
+is, when $\psi_i<\pi/8$.
+\end{definition}
+
+\begin{remark}[cubes are cases]\label{rem:III-10.cube}
+A cube here is one case of a case split: the phases increase on the window, and exactly its first $r$ layers have phase
+below $22.5^\circ$. Each cube has a formula of its own (Definition~\ref{def:III-10.formula}); it is not a base formula
+with a few unit clauses added, as the cubes of row D1 are (Definition~\ref{def:S-ENCB.cubes}). The record's ledger names
+the cubes \texttt{w3\_13\_r0}, \dots, \texttt{w4\_15\_r12}; a Lean program prints the list of
+Definition~\ref{def:III-10.cube}, and it has the same $38$ names
+(\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201/logs/cubes.out}).
+\end{remark}
+
+For a three-element set of labels, encoder~B fixes a representative $\gamma=(a,b,d)$, a list of three distinct labels,
+and an orientation variable $v_\gamma$ (Definition~\ref{def:S-ENCB.formula}); under the intended assignment,
+$v_\gamma$ means $\chi(a,b,d)$. Let $I_\gamma$ be the set of the layers of $a,b,d$ other than $0$.
+
+\begin{definition}[orders of a representative and their signs]\label{def:III-10.order}
+Let $q=(\ell,h,r)$ be a cube and $\gamma=(a,b,d)$ a representative. An \emph{order} of $\gamma$ is a list $p$ that
+contains every element of $I_\gamma$ exactly once. It is \emph{compatible with $q$} if any two of its entries that are in
+the window of $q$ occur in increasing order. For $0\le k\le|p|$, the \emph{split} of $p$ at $k$ is the cell
+$(p_{\le k},p_{>k})$ of the first $k$ entries and the others; it is \emph{admissible for $q$} if every entry of
+$p_{\le k}$ that is in the window is low and every entry of $p_{>k}$ that is in the window is not low. The \emph{sign of
+$p$} is
+\[
+\operatorname{osg}_q(p;a,b,d)=\Bigl(\bigwedge_k\operatorname{csg}(p_{\le k},p_{>k};a,b,d)^+,\
+\bigwedge_k\operatorname{csg}(p_{\le k},p_{>k};a,b,d)^-\Bigr),
+\]
+the conjunctions over the admissible splits.
+\end{definition}
+
+\begin{lemma}[the sign of the true order]\label{lem:III-10.order}
+Let $\mathcal L$ lie in the cube $q$, with $X$ and $U$ as in Definition~\ref{def:III-10.coords}. Let $p$ be a list of
+layers in $\{1,\dots,15\}$ along which the phases strictly increase, and let each of $a_1,b_1,d_1$ be $0$ or an entry
+of $p$. Then $\operatorname{osg}_q(p;a,b,d)$ is correct for $S_U(X)$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Oct9.oct9}, row D11)}{\lean{Oct9.orderSg_sound}, with
+\lean{Oct9.exists_split}}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201}}
+
+\begin{proof}
+$X=8\psi/\pi$ increases along $p$, so there is $k\le|p|$ with $X_l<1$ for the first $k$ entries and $X_l\ge1$ for the
+others. The split at $k$ is a cell in which $X$ lies: its entries are distinct, as the phases along $p$ are; $0<X_l<1$
+on $p_{\le k}$ and $1\le X_l<2$ on $p_{>k}$ (Definition~\ref{def:III-10.coords}); and $X$ is nondecreasing along both
+parts. It is admissible for $q$: an entry of $p_{\le k}$ in the window has $X_l<1$, so it is low, as $\mathcal L$ lies
+in $q$; an entry of $p_{>k}$ in the window has $X_l\ge1$, so it is not low. Each of $a_1,b_1,d_1$ is an entry of $p$ or
+is $0$, and $X_0=0$. Finally $U=1/r$ is positive and nondecreasing in the layer by (L1). By
+Proposition~\ref{prop:III-10.cell}, $\operatorname{csg}(p_{\le k},p_{>k};a,b,d)$ is correct for $S_U(X)$. This split is
+one of the admissible splits over which $\operatorname{osg}_q$ takes its conjunctions, so $\operatorname{osg}_q^+=1$
+implies $\operatorname{csg}^+=1$ for it, and likewise for $^-$.
+\end{proof}
+
+For layers $x\neq y$ let $\operatorname{lt}(x,y)$ be the literal $Y(x,y)$ if $x<y$ and $\neg Y(y,x)$ if $x>y$; it means
+$\psi_x<\psi_y$.
+
+\begin{definition}[the formula of a cube]\label{def:III-10.formula}
+For a cube $q=(\ell,h,r)$ the clause list $C(q)$ is the concatenation of the following families, over the variables of
+encoder~B at $(m,K,t)=(8,9,16)$ (Definition~\ref{def:S-ENCB.formula}): the phase-order variables $Y(i,j)$, the
+orientation variables $v_\gamma$ and the chain variables.
+\begin{enumerate}[label=(\roman*)]
+\item The phase-order clauses (F1) of $F_B(8,9,16)$: for $1\le i<j<l\le15$, $\neg Y(i,j)\vee\neg Y(j,l)\vee Y(i,l)$ and
+  $Y(i,j)\vee Y(j,l)\vee\neg Y(i,l)$.
+\item The \emph{window units} $Y(x,y)$ for $\ell\le x<y\le h$.
+\item The \emph{angular family} of $q$. For each representative $\gamma=(a,b,d)$, in the order of
+  Definition~\ref{def:S-ENCB.formula}, take the orders $p$ of $\gamma$ that are compatible with $q$, in the
+  lexicographic order of permutations, and give each of them an \emph{outcome}: its \emph{premises} are the literals
+  $\operatorname{lt}(x,y)$ for the pairs of entries $x$ before $y$ in $p$ that are not both in the window of $q$, and its
+  \emph{literal} is $v_\gamma$ if $\operatorname{osg}_q(p;a,b,d)=(1,0)$, $\neg v_\gamma$ if it is $(0,1)$, and undefined
+  otherwise. If there is at least one outcome and all outcomes have one and the same defined literal $w$, the family
+  of $\gamma$ is the unit clause $w$. Otherwise it consists, for each outcome with a defined literal, of the clause
+  formed by the negations of its premises followed by its literal.
+\item The nesting units (F3) of $F_B(8,9,16)$: $o((i,0),(i,1),(j,k))$ for $0\le i<j\le15$ and $0\le k<8$, with the
+  orientation literals $o$ of Definition~\ref{def:S-ENCB.formula}.
+\item The chain clauses (F4) of $F_B(8,9,16)$, for the pivots $(i,0)$, $i<16$, at $K=9$, where a pair or triple is
+  skipped when one of its orientation literals is the negation of the last unit clause of (iii) or (iv) written on its
+  variable (in $F_B$ the units of (F2) and (F3) play this role).
+\end{enumerate}
+As in encoder~B, the clauses are written over closed-form codes of the variables. The Lean theorem concerns the Lean
+definition of $C(q)$ (Table~\ref{tab:III-10.map}), whose printed texts are tied to the certified files by trust item
+(E1); this description in words was written from that definition.
+\end{definition}
+
+The angular family replaces encoder~B's family (F2): its literals come from the exact signs of
+Proposition~\ref{prop:III-10.cell} instead of the angular rules A and~B, and the case data of the cube (the order of the
+window and its low layers) enter through compatibility, admissibility and the omitted premises. A representative gets a
+unit clause when all its compatible orders give the same literal.
+
+\begin{proposition}[soundness of the cube formulas]\label{prop:III-10.sound}
+Let $T$ be a finite set in general position, invariant under $\rho$, with $c\notin T$ and no $9$ points in convex
+position. Let $\mathcal L$ be a polar labelling of $16$ layers of $T$ about $c$ that lies in the cube $q$, and let $\tau$
+be the intended assignment (Definition~\ref{def:S-ENCB.assign}) of the model $(\chi_{\mathcal L},\prec_{\mathcal L})$.
+Then every clause of $C(q)$ contains a literal that is true under $\tau$.
+\end{proposition}
+\statusline{Lean-checked (as part of \lean{Oct9.oct9}, row D11)}{\lean{Oct9.clausesOf_sound}, with
+\lean{Oct9.orbit_sound}, \lean{Oct9.angClOf_sound}, \lean{Oct9.holds_ltLit}, \lean{Oct9.mdl}; for (i), (iv), (v)
+\lean{EncB.transCl_sound}, \lean{EncB.nestLits_sound},
+\lean{EncB.chainCl_sound}}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201},
+\dirn{archive/es7-2026-10-19/results/ENCBLEAN}}
+
+\begin{proof}
+\emph{The model.} By Lemma~\ref{lem:S-ENCB.model}, applied with $m=8$, which is even and at least $3$, and
+$4\le K=9\le2m$, the pair $(\chi_{\mathcal L},\prec_{\mathcal L})$ is a model of type $(8,9,16)$
+(Definition~\ref{def:S-ENCB.model}). Under its intended assignment, $Y(i,j)$ is true exactly when $\psi_i<\psi_j$, and
+$v_\gamma$ is true exactly when $\chi_{\mathcal L}(\gamma_0,\gamma_1,\gamma_2)$ holds. For layers $x\neq y$ below $16$,
+$\operatorname{lt}(x,y)$ is true exactly when $\psi_x<\psi_y$: for $x<y$ this is the meaning of $Y(x,y)$; for $x>y$ the literal
+$\neg Y(y,x)$ is true exactly when $\psi_x\le\psi_y$, which is $\psi_x<\psi_y$ because the phases are distinct (L2).
+
+\emph{Families (i), (iv), (v).} By Lemma~\ref{lem:S-ENCB.families}, every clause of (F1), (F3) and (F4) is true under
+$\tau$, whichever pairs and triples are skipped.
+
+\emph{Family (ii).} For $\ell\le x<y\le h$ we have $x,y<16$ and $\psi_x<\psi_y$ because $\mathcal L$ lies in $q$; so
+the unit clause $Y(x,y)$ is true under $\tau$.
+
+\emph{Family (iii).} Fix a representative $\gamma=(a,b,d)$: three distinct labels. Its layers in $I_\gamma$ lie in
+$\{1,\dots,15\}$. We show three facts about its outcomes.
+
+(1) \emph{If all premises of the outcome of a compatible order $p$ are true and its literal is defined, the literal is
+true.} The phases strictly increase along $p$: for entries $x$ before $y$ that are both in the window, compatibility
+gives $x<y$ and then $\psi_x<\psi_y$ because $\mathcal L$ lies in $q$; for the other pairs the premise $\operatorname{lt}(x,y)$ is
+true, so $\psi_x<\psi_y$. Each of $a_1,b_1,d_1$ is $0$ or an entry of $p$. By Lemma~\ref{lem:III-10.order},
+$\operatorname{osg}_q(p;a,b,d)$ is correct for $S_U(X)$, and by Lemma~\ref{lem:III-10.chi} the value $(1,0)$ forces
+$\chi_{\mathcal L}(a,b,d)$, that is $v_\gamma$, and the value $(0,1)$ forces $\neg\chi_{\mathcal L}(a,b,d)$, that is
+$\neg v_\gamma$.
+
+(2) \emph{Some compatible order has only true premises.} Let $p^*$ be the list of the elements of $I_\gamma$ ordered by
+increasing phase. If $x$ comes before $y$ in $p^*$ and both are in the window, then $x<y$: otherwise $y<x$, and
+$\psi_y<\psi_x$ because $\mathcal L$ lies in $q$, against $\psi_x<\psi_y$; and $x\ne y$. So $p^*$ is compatible with
+$q$, and each of its premises $\operatorname{lt}(x,y)$ is true since $\psi_x<\psi_y$.
+
+(3) \emph{The premises are nonzero literals}, so the negation of a false premise is a true literal.
+
+If the family of $\gamma$ is a unit clause $w$, then $w$ is the literal of every outcome, in particular of
+the outcome of $p^*$, and it is true by (1) and (2). Otherwise each clause consists of the negated premises of an outcome
+and its literal: if all premises are true, the literal is true by (1); if not, the negation of a false premise is a true
+literal of the clause, by (3).
+\end{proof}
+
+\begin{definition}[the texts and the verdict hypothesis]\label{def:III-10.verdicts}
+For a cube $q$ let $\kappa_q$ be the list of the codes of the variables $Y(i,j)$, $1\le i<j\le15$, in lexicographic
+order, then of the orientation variables in the order of their representatives, then of the further codes of $C(q)$ in
+the order of their first occurrence, each once; let $n_q$ be its length, and let
+\[
+\mathrm T_q=\mathrm{text}\bigl(n_q,C(q)^{\kappa_q}\bigr)
+\]
+be the printed text (Definition~\ref{def:S-VERDICT.text}) of the normalized renumbering $C(q)^{\kappa_q}$
+(Definition~\ref{def:S-VERDICT.normal}: in each clause a repeated literal is kept only at its last occurrence, a clause
+that contains a literal and its negation is dropped, and each code is replaced by its position in $\kappa_q$). The
+\emph{verdict hypothesis} $\mathsf V$ says that $\operatorname{UNSAT}_{\mathrm{text}}(\mathrm T_q)$ holds for each of
+the $38$ cubes $q$ (Definition~\ref{def:S-VERDICT.forms}(a)).
+\end{definition}
+
+The string $\mathrm T_q$ is computed in Lean; a program compiled from the record's Lean sources writes it when called with
+$\ell,h,r$ (\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201/src/Oct9/CubeMain.lean}). The hypothesis $\mathsf V$
+is not vacuous: the record's control file checks in Lean that the reference parser accepts every text
+$\mathrm T_q$, by the round-trip lemma (Lemma~\ref{lem:S-VERDICT.roundtrip}(b)), since the literals of
+$C(q)^{\kappa_q}$ are nonzero and at most $n_q$ in absolute value (Lemma~\ref{lem:S-VERDICT.normal}).
+
+\begin{corollary}[a refuted cube has no configuration]\label{cor:III-10.cube}
+Let $q$ be a cube with $\operatorname{UNSAT}_{\mathrm{text}}(\mathrm T_q)$. Let $T$ be a finite set in general position,
+invariant under $\rho$, with $c\notin T$ and no $9$ points in convex position. Then no polar labelling of $16$ layers of
+$T$ about $c$ lies in $q$.
+\end{corollary}
+\statusline{Lean-checked (as part of \lean{Oct9.oct9}, row D11)}{\lean{Oct9.cube_false}, with
+\lean{Oct9.no_model_of_text}, \lean{Oct9.encodeOf_wf}}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201}}
+
+\begin{proof}
+Suppose $\mathcal L$ lies in $q$. By Proposition~\ref{prop:III-10.sound}, the predicate on codes that gives each code the
+value under $\tau$ of the variable it encodes makes a literal true in every clause of $C(q)$. The list $\kappa_q$
+contains every code of $C(q)$, so Lemma~\ref{lem:S-VERDICT.normal} and $\operatorname{UNSAT}_{\mathrm{text}}(\mathrm
+T_q)$ give a contradiction.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The reflected configuration}\label{sec:III-10.reflection}
+
+For a point $c$ and $\varphi\in\mathbb R$ let $\mu=\mu_{c,\varphi}$ be the reflection in the line through $c$ with
+direction $(\cos\varphi,\sin\varphi)$:
+\[
+\mu(p)=c+\bigl(\cos2\varphi\,(p_x-c_x)+\sin2\varphi\,(p_y-c_y),\ \sin2\varphi\,(p_x-c_x)-\cos2\varphi\,(p_y-c_y)\bigr).
+\]
+
+\begin{lemma}[the reflected configuration]\label{lem:III-10.reflect}
+Let $T$ be a finite set in general position, invariant under $\rho$, with $c\notin T$ and no $9$ points in convex
+position, and let $\mathcal L$ be a polar labelling of $16$ layers of $T$ about $c$ with radii $r_i$, phases $\psi_i$ and
+offset $\varphi$. Put $\mu=\mu_{c,\varphi}$ and $T'=\mu(T)$. Then $T'$ is a finite set in general position, invariant
+under $\rho$, with $c\notin T'$ and no $9$ points in convex position, and the radii $r_i$, the offset $\varphi$ and the
+phases $\psi'_0=0$, $\psi'_i=\pi/4-\psi_i$ ($i\ge1$) form a polar labelling $\mathcal L'$ of $16$ layers of $T'$ about $c$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Oct9.oct9}, row D11)}{\lean{Oct9.rf}, \lean{Oct9.reflect},
+\lean{Oct9.rf_rf}, \lean{Oct9.rf_centre}, \lean{Oct9.rf_polar}, \lean{Oct9.orient_rf}, \lean{Oct9.gp_rf},
+\lean{Oct9.convexPosition_image}, \lean{Oct9.ngon_rf}, \lean{Oct9.hullVerts_rf}, \lean{Oct9.peel_rf},
+\lean{Oct9.rotAbout_rf}, \lean{Oct9.rot_neg}, \lean{Oct9.invariant_rf}}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201}}
+
+\begin{proof}
+\emph{Properties of $\mu$.} $\mu$ is affine, with linear part
+$M=\bigl(\begin{smallmatrix}\cos2\varphi&\sin2\varphi\\ \sin2\varphi&-\cos2\varphi\end{smallmatrix}\bigr)$; $M^2$ is the
+identity because $\cos^22\varphi+\sin^22\varphi=1$, so $\mu\circ\mu$ is the identity, $\mu$ is injective, and
+$\mu(c)=c$. As $\cos2\varphi\cos(\varphi+\theta)+\sin2\varphi\sin(\varphi+\theta)=\cos(\varphi-\theta)$ and
+$\sin2\varphi\cos(\varphi+\theta)-\cos2\varphi\sin(\varphi+\theta)=\sin(\varphi-\theta)$,
+\[
+\mu\bigl(\operatorname{polar}(c,r,\varphi+\theta)\bigr)=\operatorname{polar}(c,r,\varphi-\theta)\qquad
+\text{for all }r,\theta.
+\]
+Since $\det M=-1$, $\orient(\mu x,\mu y,\mu z)=-\orient(x,y,z)$. A direct computation gives
+$\rho_{c,\alpha}\circ\mu=\mu\circ\rho_{c,-\alpha}$ for every $\alpha$.
+
+\emph{The set $T'$.} It is in general position: three distinct points of $T'$ are images of three distinct points of
+$T$, whose orientation is nonzero, and $\mu$ negates it. It does not contain $c$: $\mu(p)=c=\mu(c)$ forces $p=c$. It is
+$\rho$-invariant: for $p\in T$, $\rho(\mu(p))=\mu(\rho_{c,-u}(p))$, and $\rho_{c,-u}(p)=\rho^7(p)\in T$
+(Lemma~\ref{lem:S-DEF.order}(a)). An injective affine map maps a set in convex position onto a set in convex position,
+since it maps $\conv(A\setminus\{x\})$ onto $\conv(\mu(A)\setminus\{\mu x\})$. So nine points of $T'$ in convex position
+would give nine points of $\mu(T')=T$ in convex position.
+
+\emph{The layers.} For every finite $S$, $\operatorname{hv}(\mu(S))=\mu(\operatorname{hv}(S))$, because $\mu(x)\in
+\conv(\mu(S)\setminus\{\mu x\})=\mu(\conv(S\setminus\{x\}))$ holds exactly when $x\in\conv(S\setminus\{x\})$ ($\mu$ is an
+injective affine map); by induction, $\operatorname{peel}(\mu(S),n)=\mu(\operatorname{peel}(S,n))$. Hence the layers of
+$T'$ are $L'_i=\mu(L_i)$.
+
+\emph{The labelling.} (L1) is that of $\mathcal L$. (L2): $\psi'_0=0$; for $0<i<16$, $0<\psi_i<\pi/4$ gives
+$0<\psi'_i<\pi/4$; and the $\psi'_i$, $i<16$, are distinct, because $\psi'_i=\psi'_j$ with $i,j\ge1$ gives
+$\psi_i=\psi_j$, and $\psi'_j=0$ with $j\ge1$ would give $\psi_j=\pi/4$. (L3): for every integer $z$,
+$\operatorname{polar}(c,r_i,\varphi+\psi_i+zu)\in L_i$ for $i<16$, because it equals $P(i,z')$ with $z'\in\{0,\dots,7\}$,
+$z'\equiv z\pmod8$, as $8u=2\pi$. Let $k\in\mathbb N$. For $i=0$, the point of $\mathcal L'$ is
+$\operatorname{polar}(c,r_0,\varphi+ku)=\mu(\operatorname{polar}(c,r_0,\varphi-ku))$, and
+$\operatorname{polar}(c,r_0,\varphi-ku)\in L_0$ by the case $z=-k$ (as $\psi_0=0$); so it lies in $\mu(L_0)=L'_0$. For
+$0<i<16$, $\varphi+\psi'_i+ku=\varphi-\bigl(\psi_i-(k+1)u\bigr)$, so
+$\operatorname{polar}(c,r_i,\varphi+\psi'_i+ku)=\mu\bigl(\operatorname{polar}(c,r_i,\varphi+\psi_i-(k+1)u)\bigr)$, and the
+argument of $\mu$ lies in $L_i$ by the case $z=-(k+1)$; so the point lies in $\mu(L_i)=L'_i$.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:III-10.1}}\label{sec:III-10.proof}
+
+\begin{lemma}[cube cover]\label{lem:III-10.cover}
+Let $(\ell,h)$ be one of the three windows and $\mathcal L$ a polar labelling of $16$ layers whose phases strictly
+increase on $\{\ell,\dots,h\}$. Then $\mathcal L$ lies in one of the cubes of the window $(\ell,h)$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Oct9.oct9}, row D11)}{\lean{Oct9.exists_cube},
+\lean{Oct9.window_bounds}}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201}}
+
+\begin{proof}
+For the three windows $0<\ell\le h<16$. The values $X_i=8\psi_i/\pi$, $\ell\le i\le h$, are nondecreasing in $i$. If some
+$i$ in the window has $X_i\ge1$, let $i_0$ be the least one and $r=i_0-\ell$; otherwise let $r=h-\ell+1$. Then $0\le
+r\le h-\ell+1$, so $(\ell,h,r)$ is a cube of the window. For $\ell\le i\le h$: if $i<\ell+r$, then $X_i<1$ by the choice
+of $r$; if $i\ge\ell+r$, then $i\ge i_0$ and $X_i\ge X_{i_0}\ge1$. So $\mathcal L$ lies in $(\ell,h,r)$.
+\end{proof}
+
+\begin{lemma}[the windows]\label{lem:III-10.windows}
+Assume $\mathsf V$. Let $T$ be a finite set in general position, invariant under $\rho$, with $c\notin T$ and no $9$ points
+in convex position, let $\mathcal L$ be a polar labelling of $16$ layers of $T$ about $c$, and let $(\ell,h)$ be one of
+the three windows. Then the phases of $\mathcal L$ neither strictly increase nor strictly decrease on
+$\{\ell,\dots,h\}$, and $\operatorname{NM}_{\mathcal L}(\ell,h)$ holds.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Oct9.oct9}, row D11), with $\mathsf V$ as a hypothesis, as stated; so the
+conclusion rests on the 38 verdicts}{\lean{Oct9.not_increasing}, \lean{Oct9.not_decreasing},
+\lean{Oct9.notMonotone_window}}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201}}
+
+\begin{proof}
+If the phases strictly increased on the window, Lemma~\ref{lem:III-10.cover} would give a cube $q$ of the window in
+which $\mathcal L$ lies; $\mathsf V$ gives $\operatorname{UNSAT}_{\mathrm{text}}(\mathrm T_q)$, and
+Corollary~\ref{cor:III-10.cube} gives a contradiction. If they strictly decreased, let $T'$ and $\mathcal L'$ be as in
+Lemma~\ref{lem:III-10.reflect}. As $\ell>0$, the phases $\psi'_i=\pi/4-\psi_i$, $\ell\le i\le h$, strictly increase,
+and the first case, applied to $T'$ and $\mathcal L'$, gives a contradiction. Finally, the phases $\psi_i$, $i<16$, are
+pairwise distinct (L2) and $h<16$; so phases that are weakly increasing (decreasing) on the window strictly increase
+(decrease) there.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:III-10.1}]
+\emph{Step 1: the rotation by $45^\circ$.} By Lemma~\ref{lem:S-DEF.order}(a), the $j$-th iterate of $\rho_{c,2\pi j/8}$
+is $\rho_{c,2\pi j^2/8}$, and $j^2\in\{1,9,25,49\}$ is $1$ plus a multiple of $8$; so it is $\rho$. As $T$ is invariant
+under $\rho_{c,2\pi j/8}$, it is invariant under its iterates, hence under $\rho$.
+
+\emph{Step 2: the centre.} Since $|T|=128>1$, $T$ has a point $p\ne c$, and Lemma~\ref{lem:S-LAYER.centre} (with
+$m=8$, even) gives $c\notin T$.
+
+\emph{Step 3: part (a).} So $T$ is an $(8,9,16)$-configuration about $c$ ($|T|=128=8\cdot16$), and
+Lemma~\ref{lem:S-ENCB.labelling}, with $m=8$ even and $K=9\le2m$, gives a polar labelling of $16$ layers of $T$ about $c$.
+
+\emph{Step 4: part (b).} Let $\mathcal L$ be a polar labelling of $16$ layers of $T$ about $c$. By
+Lemma~\ref{lem:III-10.windows}, $\operatorname{NM}_{\mathcal L}(3,13)$, $\operatorname{NM}_{\mathcal L}(1,12)$ and
+$\operatorname{NM}_{\mathcal L}(4,15)$ hold; these are the cases $\{3,\dots,13\}$, $a=1$ and $a=4$. For $a=2$ and $a=3$,
+$\{a,\dots,a+11\}$ contains $\{3,\dots,13\}$, and $\operatorname{NM}_{\mathcal L}(a,a+11)$ follows from
+$\operatorname{NM}_{\mathcal L}(3,13)$ by the remark after Definition~\ref{def:III-10.monotone}.
+\end{proof}
+
+Table~\ref{tab:III-10.map} names the Lean declarations of Steps 1--4: in the record, Step~1 is a lemma of its own for
+$j\in\{1,3,5,7\}$, Step~2 is a lemma that applies the centre lemma of the layer lemma's Lean file, and Step~3 is a lemma
+that applies the labelling of encoder~B.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The 38 verdicts}\label{sec:III-10.verdicts}
+
+How verdicts enter Lean theorems, the label ``Lean-checked modulo $N$ CERTIFIED verdicts'', the trust items and the
+second checkers are described in Section~\ref{sec:S-VERDICT} (Definitions~\ref{def:S-VERDICT.modulo}
+and~\ref{def:S-VERDICT.trust}, Table~\ref{tab:S-VERDICT.trust}); the way certificates are described, in
+Section~\ref{sec:S-CERT.second}. Here we give what the record OCT9LEAN20261201 reports for the $38$ texts. The individual
+verdicts and hashes are listed in the certificate appendix (Section~\ref{sec:III-A}).
+
+\paragraph{Solving and checking (1 December 2026).} For each cube the compiled program
+(SHA-256 \texttt{961ff1f2\dots}) printed the text $\mathrm T_q$; CaDiCaL~2.1.3~\cite{CaDiCaL} wrote an LRAT
+proof~\cite{LRAT17} (exit code $20$); \cakelpr{}~\cite{CakeLPR} (build \texttt{c14ff498\dots}, heap $9{,}000$~MB) checked
+the text and the proof, and a verdict counted only with the exact output line \texttt{s VERIFIED UNSAT}. For the second
+check, a
+program that is not trusted restricted the formula and the proof to the clauses that the derivation of the empty clause
+uses, the driver compared every clause of the restricted formula byte for byte with the clause of that number in the
+text, and the streaming checker \texttt{lrats} (\texttt{79f0aa02\dots}, LEANLRAT20261125\slash stream, whose soundness is
+proved in Lean; Proposition~\ref{prop:S-VERDICT.second}(b)) accepted the restricted pair. ``Result: 38 of 38 UNSAT,
+cake\_lpr 38 of 38, lrats 38 of 38'' (OCT9LEAN20261201, \S5). Table~\ref{tab:III-10.runs} gives the sizes. CaDiCaL used at
+most $3.1$~GB, \cakelpr{} at most $102$~s and $9.1$~GB per cube ($2{,}478$~s in all), \texttt{lrats} at most
+$23.5$~s and $1.6$~GB; the restricted formulas keep $0.49$ to $1.52$ million clauses. A second check is never the
+certificate; what it rests on, including the caveat that the fixed streaming checker ``and its binary were not reviewed
+or fuzzed again'', is stated in Remark~\ref{rem:S-VERDICT.secondcaveats}.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}lrlll@{}}
+\toprule
+window & cubes & variables; clauses of the texts & CaDiCaL (s, in all; per cube) & proofs (GB; with zstd)\\
+\midrule
+$3,\dots,13$ & $12$ & $434{,}981$--$439{,}121$; $19.7$--$20.3$ million & $16{,}678$; $572$--$2{,}368$ & $24.5$; $5.97$\\
+$1,\dots,12$ & $13$ & $424{,}267$--$429{,}227$; $18.1$--$18.6$ million & $25{,}137$; $1{,}010$--$3{,}378$ & $31.8$; $7.83$\\
+$4,\dots,15$ & $13$ & $432{,}882$--$437{,}202$; $19.4$--$19.9$ million & $17{,}672$; $470$--$2{,}239$ & $25.7$; $6.21$\\
+\bottomrule
+\end{tabular}
+\caption{The $38$ cube texts of Theorem~\ref{thm:III-10.1}, by window (OCT9LEAN20261201, \S5, which gives the data per
+cube in its ledger \dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201/data/results.jsonl}).}
+\label{tab:III-10.runs}
+\end{table}
+
+\paragraph{Re-check (2 December 2026).} Every text was printed again by the program (same SHA-256), the test of (E3) was
+run on it, the stored proof was decompressed (same SHA-256 as the proof accepted on 1 December), and \cakelpr{} ran
+again on both: ``38 of 38 (texts 38, E3 38, proofs 38, \texttt{s VERIFIED UNSAT} 38)''. In the record's words, ``This is a
+re-check of the stored proofs with the same checker, not an independent check.'' (OCT9LEAN20261201, \S5.)
+
+\paragraph{Where the proofs are.} The $38$ proofs are kept, compressed with zstd ($20{,}018{,}790{,}448$ bytes;
+$81{,}975{,}656{,}763$ bytes decompressed), in the work directory of the run, outside Git, and in the owner's private
+Google Drive archive of the record CLEANUP20261130, folder \texttt{formalize-20261201\_\_d11lean}; they are not public
+(Section~\ref{sec:S-CERT.storage}). The texts are not stored; the program prints them again, ``about 90 s and 5 GB
+each'' (OCT9LEAN20261201, \S5).
+
+\paragraph{Trust items.} In OCT9LEAN20261201, \S7: (E1) ``the executable prints the texts of the theorem''; the Lean
+sources on the printing path use no \texttt{implemented\_by}, \texttt{extern} or \texttt{native\_decide}, and the text of
+the cube $(4,15,12)$, printed by Lean's interpreter, which runs the definitions' intermediate code from the compiled
+module files instead of the program ($1{,}424$~s, $5.3$~GB), has the SHA-256 of the ledger, \texttt{ab42016c\dots};
+``Not checked by an independent generator.'' (E2) ``the
+verdicts of cake\_lpr (\texttt{c14ff498\dots}), and the second checker's''. (E3) \cakelpr{} reads each text as the
+reference parser does: tested on the text of $(3,13,0)$ on 1 December and on all $38$ texts on 2 December, ``not
+proved'' (Remark~\ref{rem:S-VERDICT.e3}). (E4) the Lean compiler and runtime of the program; two recursive definitions on
+the printing path, the chain maximum of Definition~\ref{def:III-10.cell} and the removal of repeated literals, are
+compiled through auxiliary definitions, as Lean's compiler does for recursive definitions, while the kernel checks the
+definitions themselves. (E5) the kernel, Mathlib \texttt{f897ebcf}~\cite{Lean4,Mathlib}, and the definitions. (E6)
+SHA-256. ``No person has reviewed anything here.'' (OCT9LEAN20261201, \S9.)
+
+\paragraph{Checks of the Lean development.} The record reports (OCT9LEAN20261201, \S6): six control files behave as
+expected, two that must compile (the axioms of the two end theorems and of Propositions~\ref{prop:III-10.cell}
+and~\ref{prop:III-10.sound} are the three standard ones; the examples of Example~\ref{ex:III-10.cell},
+Corollary~\ref{cor:III-10.2} and the parse check after Definition~\ref{def:III-10.verdicts}) and four that must fail and
+do (the window $3,\dots,12$ in place of $3,\dots,13$; the theorem without the hypothesis on $9$-gons; the opposite sign in
+Example~\ref{ex:III-10.cell}; $37$ cubes); a rebuild into an empty folder reproduced all $43$ modules with no difference
+in sources or compiled modules; and the $8$ modules of the record were replayed in the Lean kernel. The other $35$
+modules of the import closure have the same source and compiled-module hashes as in the builds of THMA20261201 or
+ROWC7LEAN20261201 and were replayed there ($26$ in THMA20261201, $9$ in STATUS20261201), ``So all 43 modules are
+replayed.'' Tests ``of the printed text, not of the mathematics (which is proved)'': the angular clauses of $6$ cubes,
+printed by a Lean program, hold on the exact signs of the two $128$-point near misses of K9SEARCH ($0$ violations;
+$54$ with the clauses of a wrong cube), and those of two cubes hold on random configurations evaluated in floating
+point ($0$ violations).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Earlier evidence, related records and credit}\label{sec:III-10.earlier}
+
+\paragraph{The earlier formula (LBK9OCT20261111).} Theorems~3 and~4 of the record LBK9OCT20261111 (11--12 November
+2026) state Theorem~\ref{thm:III-10.1}(b). Their evidence is a different formula: encoder~A at $(8,9,16)$
+(Remark~\ref{rem:S-ENCB.encA}), the clauses of
+the chord lemma (row D9), and three families of angular clauses generated by programs (cone, threshold-order and cell
+rules) with bin variables for the phases below $22.5^\circ$; its cubes split on these bin variables in the same way as
+the cubes of Definition~\ref{def:III-10.cube}. The record's $68$ cube verdicts cover Theorems~1--4 of that record
+($16+14+12+13+13$ cubes). Their soundness arguments are written, not refereed
+(\dirn{archive/es7-2026-10-19/results/LBK9OCT20261111/SOUNDNESS.md}); one step of the threshold-order family was a
+floating-point computation with explicit error bounds, and encoder~A classifies its angular patterns in binary64
+arithmetic. RESULTS.md, row
+D11, describes this evidence: ``Earlier evidence for a different formula, kept: the 68 cube verdicts of LBK9OCT20261111
+on written soundness arguments, CERTIFIED again since 1 Dec (solved again, formulas and proofs byte-identical to the
+recorded ones, accepted by cake\_lpr and by a second checker; LBK9OCT20261111/receipts/resolve-20261201), whose two
+floating-point steps were re-checked on 25 Nov (the threshold-order step with outward-rounded interval arithmetic,
+byte-identical clauses; encoder A's binary64 angular classification within 6.8e-16 of the exact directions).'' The
+proofs of 1 December are kept ($21.4$~GB with zstd). The Lean theorem uses none of these formulas, proofs or soundness
+arguments; the record says that its sentence ``not Lean-checked'' ``is superseded for the statements, not for this
+record's formulas'' (LBK9OCT20261111, section ``In Lean (2 December 2026)'').
+
+\begin{remark}[further cases on the earlier formula]\label{rem:III-10.satopen}
+The record SATOPEN20261113 (13--15 November 2026) adds cases on the base formula of LBK9OCT20261111: in an eightfold set of
+$128$ points in general position without a convex $9$-gon, the longest weakly monotone subsequence of
+$\psi_1,\dots,\psi_{15}$ has length at most $13$ (its Theorem~5), and the phases are not a cyclic spiral, also with the
+innermost layer or layer $1$ left free (its Theorems~6, 6$'$ and~6$''$). Its own label is ``C, PROVED (every cube
+cake\_lpr-verified; on the written, unrefereed soundness of LBK9OCT20261111)'', where the record defines PROVED as cube
+verdicts accepted by \cakelpr{} together with a written argument and a script check for the case split, inheriting ``the
+unrefereed written soundness of the clause families''. The $179$ cube proofs of this part of the record were deleted
+on 25 November 2026 after a second acceptance by \cakelpr{}; the cube formulas, the \cakelpr{} outputs and the logs are
+kept (SATOPEN20261113, section ``Proof re-check (24 November 2026)''). These statements are not Lean-checked and are not used in this paper. Some of their cases reduce to
+Theorem~\ref{thm:III-10.1}: for instance, a weakly monotone subsequence of length $14$ that omits one of
+$\psi_1,\psi_2,\psi_3$ contains $\psi_4,\dots,\psi_{15}$ (the window $a=4$), and one that omits one of
+$\psi_{13},\psi_{14},\psi_{15}$ contains $\psi_1,\dots,\psi_{12}$ ($a=1$). The other cases rest only on the cube verdicts
+of the earlier formula.
+\end{remark}
+
+\paragraph{The best known sets.} The $120$-point set of PRIMEFOLD, \S5, consists of $15$ nested regular octagons with
+coordinates in $\mathbb Z[\zeta_8]$: the orientations of all its $280{,}840$ triples agree under two exact methods and
+none is zero, and two dynamic programs and a full enumeration find no convex $9$-gon (the record's label: exact
+computation). K9SEARCH gives a second $120$-point set, a different configuration, and the $128$-point near miss with
+exactly $1{,}136$ convex $9$-gons and no convex $10$-gon (exact computation); its search for a $128$-point set is
+``Evidence only'' (K9SEARCH). The open problems are collected in Section~\ref{sec:III-11}; that one
+orbit of rotated tiny generic clusters cannot give $k=9$ is part of row D6 (Section~\ref{sec:III-9}).
+
+\paragraph{Credit.} The question is the case $k=9$ of PRIMEFOLD's conjecture, which the record calls a specific form of a
+suspicion of Subercaseaux, Mackey, Qian and Heule~\cite[\S7]{SMQH25}. Rotational symmetry in SAT encodings of
+Erd\H{o}s--Szekeres-type problems, and the special case of the layer lemma for $16$ points with fourfold symmetry and no
+convex hexagon, are due to them and to Mackey~\cite{SMQH25,Mac25} (Section~\ref{sec:S-ENCB}). The record
+OCT9LEAN20261201 contains no credit or novelty wording, and no novelty record covers it. For the statements of the
+earlier record, LBK9OCT20261111, \S10, reports a ``Bounded check on 11 November 2026 (evidence, not a priority claim)''
+and says: ``No matching prior result was found for: Theorems 1 and 2 (\S4, \S5; no monotone phase order for 128-point
+8-fold sets), and the cone, threshold-order and cell families as SAT encodings of nested regular polygons. The closest
+methodological relatives are encoder A's own angular rules (\texttt{C7UPPER}), the chord lemma (\texttt{CHORD20261105}),
+the phase-fixed LP of \texttt{SIX60}, and the realizability feedback of arXiv:2607.02958''~\cite{KPH26}. Theorems~1
+and~2 of that record are Corollary~\ref{cor:III-10.2}. This is a dated search, not a priority claim.
+
+%----------------------------------------------------------------------------------------------------------------------
+\begin{small}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}@{}}
+\caption{Lean counterparts of the definitions and statements of this section. Files are in
+\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201/src/Oct9}, except the encoder-B declarations, which are in
+\dirn{archive/es7-2026-10-19/results/ENCBLEAN/EncB/Coded.lean}; the last column gives file and line of the
+declarations, in the order listed.}\label{tab:III-10.map}\\
+\toprule
+statement & Lean declaration(s) & file: lines\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declaration(s) & file: lines\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Def.~\ref{def:III-10.monotone} & \lean{Oct9.NotMonotone} & Main: 91\\
+Thm.~\ref{thm:III-10.1} & \lean{Oct9.oct9_order8}, \lean{Oct9.oct9}; Steps 1--3: \lean{Oct9.invariant_of_order8},
+  \lean{Oct9.centre_not_mem}, \lean{Oct9.labelling}; Step 4: \lean{Oct9.NotMonotone.mono} & Main: 143, 110; 124, 80, 86;
+  105\\
+Def.~\ref{def:III-10.coords} & \lean{Oct9.lx}, \lean{Oct9.lu}, \lean{Oct9.form}, \lean{Oct9.secC}, \lean{Oct9.ang} &
+  Sound: 14, 17; Lin: 98; Defs: 50; Cell: 102\\
+Lemma~\ref{lem:III-10.orient} & \lean{Oct9.orient_eq} & Sound: 51\\
+Def.~\ref{def:III-10.cell} & \lean{Oct9.chainMax}, \lean{Oct9.chainMin}, \lean{Oct9.CellOk}, \lean{Oct9.coefAt},
+  \lean{Oct9.rangeOf} & Defs: 16, 21; Lin: 60; Defs: 24, 28\\
+Lemma~\ref{lem:III-10.chain} & \lean{Oct9.chain_le}, \lean{Oct9.chain_ge} & Lin: 15, 43\\
+Lemma~\ref{lem:III-10.range} & \lean{Oct9.rangeOf_sound}, \lean{Oct9.sum_coefAt}, \lean{Oct9.sum_single} & Lin: 114,
+  100, 68\\
+Def.~\ref{def:III-10.sign} & \lean{Oct9.Sg}, \lean{Oct9.SgOk}, \lean{Oct9.negSg}, \lean{Oct9.mulSg}, \lean{Oct9.sinSg} &
+  Defs: 36; Lin: 138; Defs: 47, 45, 39\\
+Lemma~\ref{lem:III-10.sign} & \lean{Oct9.sgOk_neg}, \lean{Oct9.sgOk_mul}, \lean{Oct9.sgOk_smul}, \lean{Oct9.sinSg_sound}
+  & Lin: 140, 142, 155, 158\\
+Lemma~\ref{lem:III-10.sines} & \lean{Oct9.ang_sum}, \lean{Oct9.sin_sum3}, \lean{Oct9.sin_sum2} & Cell: 109, 114, 123\\
+Lemma~\ref{lem:III-10.abel} & \lean{Oct9.abel3}, \lean{Oct9.abel} & Cell: 14, 29\\
+Def.~\ref{def:III-10.cellsign} & \lean{Oct9.formSg}, \lean{Oct9.sumSg}, \lean{Oct9.cellSg} & Defs: 53, 56, 68\\
+Prop.~\ref{prop:III-10.cell} & \lean{Oct9.cellSg_sound}, \lean{Oct9.sumSg_sound}, \lean{Oct9.formSg_sound} & Cell:
+  171, 128, 104\\
+Lemma~\ref{lem:III-10.chi} & \lean{Oct9.chi_of_sg} & Sound: 71\\
+Def.~\ref{def:III-10.cube} & \lean{Oct9.windows}, \lean{Oct9.cubesOf}, \lean{Oct9.cubes}, \lean{Oct9.Cube},
+  \lean{Oct9.Cube.inW}, \lean{Oct9.Cube.low}, \lean{Oct9.CubeOk} & Main: 15, 18, 21; Defs: 75, 81, 83; Sound: 20\\
+Def.~\ref{def:III-10.order} & \lean{Oct9.freeOf3}, \lean{Oct9.Cube.okOrder}, \lean{Oct9.Cube.okBins},
+  \lean{Oct9.orderSg}, \lean{Oct9.Sorted} & Defs: 100, 86, 89, 92; Sound: 110\\
+Lemma~\ref{lem:III-10.order} & \lean{Oct9.orderSg_sound}, \lean{Oct9.exists_split} & Sound: 112, 92\\
+Def.~\ref{def:III-10.formula} & \lean{Oct9.clausesOf}, \lean{Oct9.yUnits}, \lean{Oct9.outsOf}, \lean{Oct9.premOf},
+  \lean{Oct9.ltLit}, \lean{Oct9.litSg}; \lean{EncB.angClOf}, \lean{EncB.transCl}, \lean{EncB.nestLits},
+  \lean{EncB.chainCl}, \lean{EncB.forcedOf}, \lean{EncB.isFalseIn}, \lean{EncB.orbList} & Defs: 122, 119, 113, 103, 97,
+  106; Coded: 204, 194, 210, 274, 215, 219, 187\\
+Prop.~\ref{prop:III-10.sound} & \lean{Oct9.clausesOf_sound}, \lean{Oct9.orbit_sound}, \lean{Oct9.angClOf_sound},
+  \lean{Oct9.holds_ltLit}, \lean{Oct9.mdl} & Clauses: 148, 49; Sound: 198; Clauses: 13, 42\\
+Def.~\ref{def:III-10.verdicts} & \lean{Oct9.encodeOf}, \lean{Oct9.textOf}, \lean{Oct9.TextUnsat}, \lean{Oct9.Verdicts};
+  $\kappa_q$ is \lean{EncB.allCodesOf} & Encode: 49, 101, 104; Main: 24; Coded: 300\\
+Cor.~\ref{cor:III-10.cube} & \lean{Oct9.cube_false}, \lean{Oct9.no_model_of_text}, \lean{Oct9.encodeOf_wf} &
+  Clauses: 168; Encode: 107, 83\\
+Lemma~\ref{lem:III-10.reflect} & \lean{Oct9.rf}, \lean{Oct9.reflect}, \lean{Oct9.rf_polar}, \lean{Oct9.orient_rf},
+  \lean{Oct9.gp_rf}, \lean{Oct9.ngon_rf}, \lean{Oct9.hullVerts_rf}, \lean{Oct9.peel_rf}, \lean{Oct9.invariant_rf} &
+  Reflect: 14, 154, 43, 53, 58, 82, 95, 119, 144\\
+Lemma~\ref{lem:III-10.cover} & \lean{Oct9.exists_cube}, \lean{Oct9.window_bounds} & Main: 31, 26\\
+Lemma~\ref{lem:III-10.windows} & \lean{Oct9.not_increasing}, \lean{Oct9.not_decreasing},
+  \lean{Oct9.notMonotone_window} & Main: 54, 61, 93\\
+\end{longtable}
+\end{small}

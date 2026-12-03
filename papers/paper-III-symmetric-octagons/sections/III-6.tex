@@ -1,0 +1,739 @@
+% III-6.tex -- Paper III, unit III-6: the sevenfold case (RESULTS.md row D2). Writer draft of 4 December 2026.
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md:144-155 (section D preamble, row D2);
+%   R/FORMAL20261122/sevenfold: README.md; src/Geo7/Main7.lean:21-110; src/EncBO/Compose7.lean:20-69;
+%     src/EncBO/SatisfiableO.lean:35-44; src/Geo7/ModelOfLab.lean:154-162; logs/hash7810.log;
+%   R/LAYERLEAN/LayerLemma.lean:1062-1146 (convexNGon_of_layers, Sevenfold70, sevenfold_octagon) and its copy
+%     R/ENCBLEAN/geo/ES8Geo/Capstone2.lean (Sevenfold70 at 1115, sevenfold_octagon at 1144), which the end theorems
+%     import (same file, byte for byte, in R/FORMAL20261122/sevenfold/src/ES8Geo/);
+%   R/RECERT20261125: README.md, PLAN.md, data/certify.jsonl, data/proofs_zst.sha256, data/B_m7K8t10.cake.out,
+%     data/d2_lean_print_time.txt, data/regen.log;
+%   R/LEANLRAT20261125/stream: README.md sections 1-6, data/sym.jsonl;
+%   R/C7UPPER/README.md; R/K8EXACT20261106/README.md; R/PRIMEFOLD/README.md section 3;
+%   R/LEANLB20261111: README.md sections 1-6; LeanLB/Main.lean:114-147; LeanLB/Statement.lean:30-75;
+%     LeanLB/Data/C7N64.lean; LeanLB/Check/C7N64.lean; LeanLB/G/{Seven,Approx,Checker,Sound,Bridge,Cyclo}.lean;
+%     LeanLB/Geometry.lean:152; R/SYMSETSLEAN20261201/README.md:20;
+%   R/WRITEUP/P1/p1.tex:119-171, 173-183, 551-601, 695-720, 723-832, 1155-1168; R/WRITEUP/P1/k8_soundness_p1.tex:685-714,
+%     899-914, 1001-1068; R/NOVELTY20261106/README.md (via inv-LIT 2.D); R/NOVELTY20261113B/README.md (via inv-LIT 2.D);
+%   inv/PLAN.md 5.2 and register items R-P1, R-M3, R-S8, R-N3; inv/CRITIC.md 6 (#17) and 9.2 (N3, N6);
+%     inv/inv-D-octagons.md D2.
+% Shared blocks used by label only (input by other units of this paper): S-DEF, S-VERDICT, S-CERT (unit III-2),
+%   S-LAYER (unit III-3), S-ENCB (unit III-4).
+% refs out: thm:III-5.1 sec:III-1 sec:III-5 sec:III-8 sec:III-8.checker prop:III-8.1 sec:III-9 sec:III-11 sec:III-A
+%   sec:III-B sec:III-C;
+%   shared blocks: sec:S-DEF.labels def:S-DEF.conjecture def:S-DEF.invariant def:S-DEF.rotation def:S-DEF.symmetric
+%   def:S-DEF.symmax lem:S-DEF.order sec:S-VERDICT def:S-VERDICT.text def:S-VERDICT.parser def:S-VERDICT.forms
+%   def:S-VERDICT.certified def:S-VERDICT.modulo rem:S-VERDICT.reading def:S-VERDICT.trust rem:S-VERDICT.chain
+%   tab:S-VERDICT.trust rem:S-VERDICT.e3 rem:S-VERDICT.secondcaveats sec:S-CERT sec:S-CERT.unsat sec:S-CERT.storage
+%   sec:S-LAYER.top def:S-LAYER.rotation lem:S-LAYER.orbits lem:S-LAYER.rotations lem:S-LAYER.centre
+%   lem:S-LAYER.decomposition lem:S-LAYER.reduction rem:S-LAYER.reduction sec:S-LAYER.evidence sec:S-ENCB
+%   def:S-ENCB.config def:S-ENCB.formula sec:S-ENCB.odd def:S-ENCB.modelO lem:S-ENCB.perturb lem:S-ENCB.modelO
+%   thm:S-ENCB.satisfiableodd thm:S-ENCB.sound lem:S-ENCB.texts rem:S-ENCB.written rem:S-ENCB.encA tab:S-ENCB.uses.
+% Labels defined here: sec:III-6 sec:III-6.statements sec:III-6.sizes sec:III-6.reduction sec:III-6.formula
+%   sec:III-6.verdict sec:III-6.proof sec:III-6.lower sec:III-6.history sec:III-6.credit sec:III-6.map
+%   def:III-6.hyp def:III-6.set def:III-6.s70 thm:III-6.1 cor:III-6.value cor:III-6.structure lem:III-6.sizes
+%   lem:III-6.reduction prop:III-6.formula prop:III-6.cert prop:III-6.seven rem:III-6.label rem:III-6.s70
+%   rem:III-6.reduction rem:III-6.mac rem:III-6.encA rem:III-6.p1 rem:III-6.scope tab:III-6.seven tab:III-6.map.
+
+\section{The sevenfold case}\label{sec:III-6}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section treats row D2 of RESULTS.md, ``\textbf{The 7-fold case of ES(8) = 65, with attainment}: every set of at
+least 65 points invariant under a rotation of order 7 contains a convex octagon, and 64-point ones exist (a centre
+and 9 heptagons)''. By the Erd\H{o}s--Szekeres conjecture for $k=8$ (Definition~\ref{def:S-DEF.conjecture}), every
+$65$ points in general position would contain $8$ points in convex position. The upper bound below proves this for
+sets with a rotational symmetry of order~$7$, modulo one SAT verdict. The lower bound shows that the largest size this
+leaves possible, $64$, is attained. In the notation of Definition~\ref{def:S-DEF.symmax} this is
+$N_{\mathrm{rot}}(7,8)=64$, modulo the same verdict (Corollary~\ref{cor:III-6.value}).
+
+The argument has the shape of the sixfold case (Section~\ref{sec:III-5}, Theorem~\ref{thm:III-5.1}). It has five
+steps. Steps (2)--(4) are Lean theorems, except the verdict itself, which rests on a certificate, and the trust items of
+Section~\ref{sec:S-VERDICT}. Step~(1) is a written proof from Lean-checked lemmas, and step~(5) is Lean-checked for one
+set and exact computation for the others.
+\begin{enumerate}[label=(\arabic*)]
+\item orbit counting (Lemma~\ref{lem:III-6.sizes}): a sevenfold symmetric set has $7t$ or $7t+1$ points. Unlike the
+  sixfold case, the centre may belong to a set in general position;
+\item the reduction (Lemma~\ref{lem:III-6.reduction}): by the layer lemma, sets of at least $65$ points reduce to sets
+  of exactly $70$ points without the centre, that is, ten nested regular heptagons;
+\item encoder~B (Proposition~\ref{prop:III-6.formula}): a $70$-point counterexample yields a model of type $(7,8,10)$
+  for odd orders and hence a satisfying assignment of encoder~B's formula $F_B(7,8,10)$. For odd orders encoder~B uses
+  half-sector variables and a perturbation lemma (Section~\ref{sec:S-ENCB.odd});
+\item the verdict (Proposition~\ref{prop:III-6.cert}): the printed text of $F_B(7,8,10)$ was refuted as one formula,
+  without a split into cubes, so the Lean theorem takes one verdict hypothesis, where the sixfold theorem takes $64$;
+\item the lower bound (Theorem~\ref{thm:III-6.1}(c), Proposition~\ref{prop:III-6.seven}): an explicit $64$-point set,
+  Lean-checked, and seven order types by exact computation.
+\end{enumerate}
+Section~\ref{sec:III-6.statements} states the results. The later subsections prove them, describe the certificate and
+the earlier evidence, and give the credits. Table~\ref{tab:III-6.map} lists the Lean declarations. Notation is that of
+the sections on definitions, verdict hypotheses, certificates, the layer lemma and encoder~B
+(Sections~\ref{sec:S-DEF.labels}, \ref{sec:S-VERDICT}, \ref{sec:S-CERT}, \ref{sec:S-LAYER.top}
+and~\ref{sec:S-ENCB}): $\rho_{c,\theta}$ is the counterclockwise rotation by $\theta$ about $c$
+(Definition~\ref{def:S-DEF.rotation}), $O$ is the origin, and a finite set $S$ is invariant under a map $g$ if
+$g(S)\subseteq S$ (Definition~\ref{def:S-DEF.invariant}). Records are named by their directory names under
+\dirn{archive/es7-2026-10-19/results}, as in RESULTS.md.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The statements}\label{sec:III-6.statements}
+
+The upper bound takes one hypothesis: that the printed text of encoder~B's formula at $(m,K,t)=(7,8,10)$ is
+unsatisfiable, in the text form of a verdict hypothesis (Definition~\ref{def:S-VERDICT.forms}(a)).
+
+\begin{definition}[the verdict hypothesis $\mathrm{V}_7$]\label{def:III-6.hyp}
+Let $F_B(7,8,10)$ be encoder~B's clause list at $(m,K,t)=(7,8,10)$ (Definition~\ref{def:S-ENCB.formula}), let
+$\nu_{7,8,10}$ be its number of variables, and let $s_7=\mathrm{text}(\nu_{7,8,10},F_B(7,8,10))$ be its printed text
+(Definition~\ref{def:S-VERDICT.text}). This is the text that the Lean printer of the record ENCBLEAN computes for
+$(7,8,10)$ and no cube (Lemma~\ref{lem:S-ENCB.texts} and the paragraph before it). The \emph{verdict hypothesis}
+$\mathrm{V}_7$ is $\operatorname{UNSAT}_{\mathrm{text}}(s_7)$: for every natural number $\nu'$ and every clause list
+$G'$ such that the reference parser (Definition~\ref{def:S-VERDICT.parser}) reads $s_7$ as $(\nu',G')$, the clause list
+$G'$ is unsatisfiable.
+\end{definition}
+
+The hypothesis is not vacuous: by Lemma~\ref{lem:S-ENCB.texts}(c), $\mathrm{V}_7$ holds if and only if $F_B(7,8,10)$
+is unsatisfiable. One verdict supports it (Proposition~\ref{prop:III-6.cert}).
+
+\begin{definition}[the set $S_{64}$]\label{def:III-6.set}
+Identify the plane with $\mathbb C$, and let $\zeta=e^{2\pi i/7}$. For $w=(w_0,\dots,w_6)\in\mathbb Z^7$ let
+$\operatorname{cyc}(w)=\sum_{j=0}^{6}w_j\zeta^j$, that is, the point
+$\sum_{j=0}^{6}w_j\,(\cos(2\pi j/7),\sin(2\pi j/7))$. Let $W$ be the list of the $64$ rows of the file
+\dirn{archive/es7-2026-10-19/results/ES8SYM/sets/c7_64pts_small.pts} (SHA-256 \texttt{ebe028f6\dots}; the file
+\dirn{archive/es7-2026-10-19/results/PRIMEFOLD/sets/k8/c7_64pts_small.pts} has the same hash), each a vector of seven
+integers. Put $S_{64}=\{\operatorname{cyc}(w):w\in W\}$. The rows are the zero vector and, for each of nine seeds
+$(a,b,0,0,0,0,0)$ with integers $a,b$ of at most three digits, the seven cyclic shifts of the seed. The seeds are
+listed in Appendix~\ref{sec:III-B}.
+\end{definition}
+
+\begin{theorem}[the sevenfold case of $\ES(8)=65$, with attainment]\label{thm:III-6.1}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Assume $\mathrm{V}_7$. Let $c$ be a point, let $j$ be an integer with $1\le j\le 6$, and let $S$ be a finite set
+  of points in general position that is invariant under $\rho_{c,2\pi j/7}$ and has at least $65$ points. Then $S$
+  contains $8$ points in convex position.
+\item If the clause list $F_B(7,8,10)$ is unsatisfiable, then every finite set of points in general position that is
+  invariant under $\rho_{c,2\pi/7}$ for some point $c$ and has at least $65$ points contains $8$ points in convex
+  position.
+\item The set $S_{64}$ has $64$ points, is in general position, is invariant under $\rho_{O,2\pi/7}$, and contains no
+  $8$ points in convex position.
+\end{enumerate}
+\end{theorem}
+\statusline{RESULTS.md, row D2: ``Upper bound: encoder B's formula CERTIFIED since 25 Nov (regenerated, hash
+b4d29017\dots{} = record, re-certified on Linux with CaDiCaL 2.1.3 and cake\_lpr c14ff498, proof kept, RECERT20261125;
+accepted on 30 Nov also by a second checker, proved sound in Lean, (LEANLRAT20261125/stream)), and via encoder B
+Lean-checked modulo this cake\_lpr verdict and ENCBLEAN's trust items E1, E3--E6
+(\lean{EncB.Geo7.sevenfold_es8_of_text}, FORMAL20261122/sevenfold); encoder A: a CaDiCaL 3.0.1 proof accepted by the
+macOS cake\_lpr build only; on the Lean-checked layer reduction; encoder soundness: written proof, reviewed, not
+refereed, with the gaps (G1)--(G4) of P1. Lower bound: EXACT (seven order types), one set Lean-checked'' (for the word
+``reviewed'' see Section~\ref{sec:S-DEF.labels}). Part~(a) is the Lean theorem for $1\le j\le6$ named below, and for
+$j=1$ the theorem that RESULTS.md names; part~(b) is its clause-list form; part~(c) is the one set that is
+Lean-checked}{(a)
+\lean{EncB.Geo7.sevenfold_es8_order7_of_text}, and for $j=1$ \lean{EncB.Geo7.sevenfold_es8_of_text}; (b)
+\lean{EncB.Geo7.sevenfold_es8}; (c) \lean{LeanLB.sevenfold64}. RESULTS.md's Lean column: \lean{sevenfold_octagon}
+(from \lean{Sevenfold70}); \lean{LeanLB.sevenfold64}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/sevenfold};
+\dirn{archive/es7-2026-10-19/results/C7UPPER}; \dirn{archive/es7-2026-10-19/results/RECERT20261125};
+\dirn{archive/es7-2026-10-19/results/LEANLB20261111}; \dirn{archive/es7-2026-10-19/results/K8EXACT20261106};
+\dirn{archive/es7-2026-10-19/results/PRIMEFOLD} (\S3)}
+
+The Lean theorems of (a) and~(b) state the invariance under the rotation by $2\pi j/7$ for $1\le j\le6$, resp.\ by
+$2\pi/7$, about an arbitrary point~$c$. The Lean theorem of~(c) states the invariance under the rotation by $2\pi/7$
+about the origin. Two further steps are written proofs: that (a) covers every rotation of order~$7$, and the
+structure of $S_{64}$.
+
+\begin{corollary}[the value $N_{\mathrm{rot}}(7,8)=64$]\label{cor:III-6.value}
+Assume $\mathrm{V}_7$.
+\begin{enumerate}[label=(\roman*)]
+\item Every sevenfold symmetric set of at least $65$ points in general position (Definition~\ref{def:S-DEF.symmetric})
+  contains $8$ points in convex position.
+\item A sevenfold symmetric set has $7t$ or $7t+1$ points for some $t\in\mathbb N$. The largest
+  such number below $65$ is $64=7\cdot9+1$, and it is attained by $S_{64}$, which has no $8$ points in convex position.
+  Hence $N_{\mathrm{rot}}(7,8)=64$.
+\end{enumerate}
+\end{corollary}
+\statusline{\WrittenProof{}: the combination of Theorem~\ref{thm:III-6.1}(a) and~(c) with Lemma~\ref{lem:S-DEF.order}(a)
+and Lemma~\ref{lem:III-6.sizes}. Theorem~\ref{thm:III-6.1} carries the label of row D2; no Lean theorem states the
+value}{none}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/sevenfold};
+\dirn{archive/es7-2026-10-19/results/LEANLB20261111}}
+
+\begin{proof}
+(i) Let $S$ be invariant under a rotation $\sigma=\rho_{c,2\pi j/7}$ of order~$7$, so $j\in\mathbb Z$ and
+$\gcd(j,7)=1$. By Lemma~\ref{lem:S-DEF.order}(a), $\sigma=\rho_{c,2\pi j'/7}$, where $0\le j'<7$ and $j'\equiv
+j\pmod 7$. As $7$ does not divide $j$, $1\le j'\le6$. Theorem~\ref{thm:III-6.1}(a), applied with $j'$, gives $8$ points
+in convex position if $|S|\ge65$.
+
+(ii) By Lemma~\ref{lem:S-DEF.order}(b), $S$ is invariant under $\rho_{c,2\pi/7}$, and Lemma~\ref{lem:III-6.sizes} gives
+$|S|\in\{7t,7t+1\}$. The numbers of these forms below $65$ are at most $7\cdot9+1=64$, since $7\cdot 9+1<65\le 7\cdot10$.
+The set $S_{64}$ is invariant under $\rho_{O,2\pi/7}$, a rotation of order~$7$, so it is sevenfold symmetric, and by
+Theorem~\ref{thm:III-6.1}(c) it is a set of the kind counted by $N_{\mathrm{rot}}(7,8)$, with $64$ points. By (i) no such
+set has more than $64$ points. So $N_{\mathrm{rot}}(7,8)=64$.
+\end{proof}
+
+\begin{remark}[reading the label]\label{rem:III-6.label}
+The Lean kernel checks that $\mathrm{V}_7$ implies Theorem~\ref{thm:III-6.1}(a): the reduction, the soundness of the
+encoding and the link between the text and the clause list are inside the Lean proof. It does not check
+$\mathrm{V}_7$. That hypothesis is supported outside Lean: the text $s_7$ has the bytes of a file that \cakelpr{}
+certified (Proposition~\ref{prop:III-6.cert}), and the passage from that verdict to $\mathrm{V}_7$ rests on the trust
+items (E1) and (E3)--(E6) (Remark~\ref{rem:S-VERDICT.chain}). This is what RESULTS.md says with ``via encoder B
+Lean-checked modulo this cake\_lpr verdict and ENCBLEAN's trust items E1, E3--E6''; the verdict takes the place of item
+(E2) (Table~\ref{tab:S-VERDICT.trust}). In the terms of Definition~\ref{def:S-VERDICT.modulo} the upper bound is
+Lean-checked modulo $N=1$ CERTIFIED verdict. It is never Lean-checked without ``modulo''
+(Remark~\ref{rem:S-VERDICT.reading}). Theorem~\ref{thm:III-6.1}(c) has no hypothesis. Corollary~\ref{cor:III-6.value}
+adds a written step to both.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Orbit counting}\label{sec:III-6.sizes}
+
+\begin{lemma}[sizes of sevenfold sets]\label{lem:III-6.sizes}
+Let $c$ be a point, $\rho=\rho_{c,2\pi/7}$, and let $S$ be a finite $\rho$-invariant set. Then $S\setminus\{c\}$ is the
+union of pairwise disjoint sets $\{x,\rho(x),\dots,\rho^6(x)\}$ with $x\in S\setminus\{c\}$, each of exactly $7$
+points, a regular heptagon centred at $c$. Hence $|S\setminus\{c\}|=7t$ for some $t\in\mathbb N$, and $|S|=7t+1$ if
+$c\in S$, $|S|=7t$ otherwise.
+\end{lemma}
+\statusline{\WrittenProof{}, from Lemmas~\ref{lem:S-LAYER.orbits} and~\ref{lem:S-LAYER.rotations} (record's label of
+both: ``Lean-checked'', LAYERLEAN)}{none}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+Put $S'=S\setminus\{c\}$. It is $\rho$-invariant by Lemma~\ref{lem:S-LAYER.rotations}(d). For $x\in S'$ let
+$O(x)=\operatorname{orb}_7(\rho,x)=\{\rho^k(x):0\le k<7\}$. Since $x\ne c$, the minimal period of $x$ under $\rho$ is $7$
+(Lemma~\ref{lem:S-LAYER.rotations}(e)). So $O(x)\subseteq S'$, $x\in O(x)$ and $|O(x)|=7$, by
+Lemma~\ref{lem:S-LAYER.orbits}(a), (b) and~(d). If $O(x)$ and $O(y)$ meet, then $y\in O(x)$ by
+Lemma~\ref{lem:S-LAYER.orbits}(e), applied with $p=7$, as $\rho^7(x)=x$ and $\rho^7(y)=y$. The set $O(x)$ is
+$\rho$-invariant (Lemma~\ref{lem:S-LAYER.orbits}(c)), so $O(y)\subseteq O(x)$ (Lemma~\ref{lem:S-LAYER.orbits}(a)), and
+$O(y)=O(x)$, as both have $7$ points. Hence the distinct sets $O(x)$ partition $S'$, each has $7$ points, and
+$|S'|=7t$ with $t$ their number. Each $O(x)$ is a regular heptagon centred at $c$ (Definition~\ref{def:S-LAYER.rotation}).
+Finally $|S|=|S'|+1$ if $c\in S$, and $|S|=|S'|$ otherwise.
+\end{proof}
+
+By Lemma~\ref{lem:S-DEF.order}(b), the same holds for a set invariant under any rotation of order~$7$ about~$c$. For
+even orders, general position excludes the centre from every invariant set with a second point
+(Lemma~\ref{lem:S-LAYER.centre}); for order~$7$ it does not, and $S_{64}$ contains the centre
+(Corollary~\ref{cor:III-6.structure}).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The reduction to seventy points}\label{sec:III-6.reduction}
+
+\begin{definition}[the seventy-point statement $\mathrm{S}_{70}$]\label{def:III-6.s70}
+$\mathrm{S}_{70}$ is the statement: for every finite set $T$ of points and every point $c$, if $T$ is in general
+position, $c\notin T$, $T$ is invariant under $\rho_{c,2\pi/7}$ and $|T|=70$, then $T$ contains $8$ points in convex
+position. Since $70=7\cdot10$, $\mathrm{S}_{70}$ says that no $(7,8,10)$-configuration exists about any point
+(Definition~\ref{def:S-ENCB.config}).
+\end{definition}
+
+\begin{lemma}[reduction]\label{lem:III-6.reduction}
+Assume $\mathrm{S}_{70}$. Let $c$ be a point and let $S$ be a finite set of points in general position that is
+invariant under $\rho_{c,2\pi/7}$ and has at least $65$ points. Then $S$ contains $8$ points in convex position.
+\end{lemma}
+\statusline{RESULTS.md, row D2: ``on the Lean-checked layer reduction''; the record LAYERLEAN labels its file
+``Lean-checked''}{\lean{ErdosSzekeres.LayerLemma.sevenfold_octagon}, from \lean{ErdosSzekeres.LayerLemma.Sevenfold70},
+through \lean{ErdosSzekeres.LayerLemma.convexNGon_of_layers}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN};
+\dirn{archive/es7-2026-10-19/results/C7UPPER} (\S1)}
+
+\begin{proof}
+We follow the Lean proof. Apply Lemma~\ref{lem:S-LAYER.reduction} with $(m,K,t)=(7,8,10)$; its conditions $m\ge1$ and
+$K\le2m$ hold, as $8\le14$. Its premise~(H) for these values is $\mathrm{S}_{70}$: it concerns finite sets $T$ in
+general position with $c'\notin T$, invariant under $\rho_{c',2\pi/7}$, with $|T|=7\cdot10$, for every point $c'$. Its
+size condition is $7\cdot(10\mathbin{\dot-}1)=63<|S\setminus\{c\}|$, and it holds because
+$|S\setminus\{c\}|\ge|S|-1\ge64$. So $S$ contains $8$ points in convex position.
+\end{proof}
+
+\begin{remark}[on the reduction]\label{rem:III-6.reduction}
+(1) The centre $c$ may belong to $S$, and the size condition is on $S\setminus\{c\}$. In the proof of
+Lemma~\ref{lem:S-LAYER.reduction}, the $70$-point set to which $\mathrm{S}_{70}$ is applied consists of the ten outer
+convex layers $L_0,\dots,L_9$ of $S\setminus\{c\}$, without the centre (Remark~\ref{rem:S-LAYER.reduction}). The
+sixfold case uses Lemma~\ref{lem:S-LAYER.centre} to exclude the centre; here this step is not needed.
+(2) The bound $65$ cannot be lowered: $S_{64}$ has $64$ points and no $8$ points in convex position
+(Theorem~\ref{thm:III-6.1}(c)). Accordingly, a $\rho_{c,2\pi/7}$-invariant set with $64$ points contains $c$ and has
+$|S\setminus\{c\}|=63$ (Lemma~\ref{lem:III-6.sizes}, as $64=7\cdot9+1$), so the size condition of
+Lemma~\ref{lem:S-LAYER.reduction} fails for it.
+(3) The end theorems of row D2 take the declarations of the layer lemma, among them the two named in the status line,
+from the copy of the Lean file of LAYERLEAN in the record ENCBLEAN. That copy contains the file's declarations line for
+line, and the record FORMAL20261122\slash sevenfold uses it verbatim (Section~\ref{sec:S-LAYER.evidence}). So the
+reduction they use has the text checked in LAYERLEAN.
+\end{remark}
+
+\begin{remark}[ten heptagons]\label{rem:III-6.s70}
+The record C7UPPER states the certified fact as: ``Every configuration of 10 nested regular heptagons about a common
+centre, in general position (the centre not included), contains 8 points in convex position.'' This is equivalent to
+$\mathrm{S}_{70}$ (written proof, not refereed). A union of ten pairwise distinct regular heptagons centred at $c$ is
+invariant under $\rho_{c,2\pi/7}$, has $70$ points (distinct orbits are disjoint, Lemma~\ref{lem:III-6.sizes}) and does
+not contain $c$; so $\mathrm{S}_{70}$ implies the statement of C7UPPER. Conversely, by
+Lemma~\ref{lem:S-LAYER.decomposition}, a set $T$ as in $\mathrm{S}_{70}$ without $8$ points in convex position consists
+of ten strictly nested regular heptagons centred at $c$, which the statement of C7UPPER excludes.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{From encoder~B's formula to the seventy-point statement}\label{sec:III-6.formula}
+
+\paragraph{The formula.} Encoder~B and its soundness are described in Section~\ref{sec:S-ENCB}; we use its notation.
+For odd $m$, the antipode of a point of a layer is not a point of the set. Encoder~B therefore places the directions on
+$2m=14$ half-sectors of width $\pi/7$ and adds, for each layer $i\ge1$, a half-sector variable $H(i)$, meant to say
+that the phase of layer~$i$ lies below $\pi/7$. The phases of two layers may coincide modulo $2\pi/7$. The Lean proof
+therefore reads the phase order and the half-sector bits off a slightly rotated copy of the layers, and keeps the
+orientations of the set itself (Lemma~\ref{lem:S-ENCB.perturb}). At $(7,8,10)$ the formula $F_B(7,8,10)$ has $36$
+phase-order variables $Y(i,j)$, $1\le i<j\le9$; $9$ half-sector variables $H(i)$; and $7{,}820$ orientation variables,
+one for each rotation orbit of the $3$-element sets of the $70$ labels (C7UPPER, \S2;
+$\binom{70}{3}/7=7{,}820$). Its chain variables describe chains of up to $6$ labels around a pivot
+(Definition~\ref{def:S-ENCB.formula}). Its printed text $s_7$ has the header \texttt{p cnf 80080 2748538} and
+$67{,}820{,}434$ bytes (FORMAL20261122\slash sevenfold, \S1; RECERT20261125). Encoder~B fixes only the phase of layer~$0$
+($\psi_0=0$; C7UPPER, \S2); it adds no unit clause for symmetry breaking, and the formula was solved as a whole.
+
+\begin{proposition}[from encoder~B's formula to $\mathrm{S}_{70}$]\label{prop:III-6.formula}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item If no model of type $(7,8,10)$ for odd orders exists (Definition~\ref{def:S-ENCB.modelO}), then $\mathrm{S}_{70}$
+  holds.
+\item If $F_B(7,8,10)$ is unsatisfiable, then $\mathrm{S}_{70}$ holds.
+\item If $\mathrm{V}_7$ holds, then $\mathrm{S}_{70}$ holds.
+\end{enumerate}
+\end{proposition}
+\statusline{Lean-checked: (a) as part of \lean{EncB.Geo7.sevenfold_es8_of_text} (row D2); (b) as part of
+\lean{EncB.Geo7.sevenfold_es8} (row D2); (c) as part of \lean{EncB.Geo7.sevenfold_es8_of_text}, whose proof applies
+the declaration of~(a) to \lean{EncB.no_modelO_7810_of_text}}{(a) \lean{EncB.Geo7.sevenfold70_of_no_modelO}, with
+\lean{EncB.Geo7.geo7Bridge} (statement \lean{EncB.Geo7.Geo7Bridge}) from \lean{EncB.Geo7.modelO_of_counterexample}; (b)
+\lean{EncB.Geo7.sevenfold70_of_unsat}, with \lean{EncB.encB_satisfiable_7810}; (c) \lean{EncB.no_modelO_7810_of_text},
+with \lean{EncB.parseDimacs_base7810} and \lean{EncB.encB7810_unsat_of_text}; non-vacuity of~(c):
+\lean{EncB.text7810_iff}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/sevenfold}}
+
+\begin{proof}
+We follow the Lean proofs.
+
+(a) Let $T$ and $c$ be as in $\mathrm{S}_{70}$, and suppose that $T$ contains no $8$ points in convex position. Then
+$T$ is a $(7,8,10)$-configuration about~$c$ (Definition~\ref{def:S-ENCB.config}): it is finite, in general position,
+$c\notin T$, $T$ is invariant under $\rho_{c,2\pi/7}$, and $|T|=70=7\cdot10$. Since $7\ge3$ and $4\le8\le14$,
+Lemma~\ref{lem:S-ENCB.modelO} gives a model of type $(7,8,10)$ for odd orders, contrary to the hypothesis. Hence $T$
+contains $8$ points in convex position. (In Lean, the step to a model is a separate statement: every such $T$ without
+$8$ points in convex position yields a model. The rest is the argument by contradiction just given.)
+
+(b) As $7$ is odd and at least $3$, Theorem~\ref{thm:S-ENCB.satisfiableodd} shows that a model of type $(7,8,10)$ for
+odd orders would make $F_B(7,8,10)$ satisfiable. So no model exists, and (a) applies.
+
+(c) By Lemma~\ref{lem:S-ENCB.texts}(c), $\mathrm{V}_7$ implies that no model of type $(7,8,10)$ for odd orders exists:
+the reference parser reads $s_7$ as $(\nu_{7,8,10},F_B(7,8,10))$, so $\mathrm{V}_7$ gives the unsatisfiability of
+$F_B(7,8,10)$, and Theorem~\ref{thm:S-ENCB.satisfiableodd} does the rest. Then (a) applies.
+\end{proof}
+
+Proposition~\ref{prop:III-6.formula}(b) is the case $(m,K,t)=(7,8,10)$ of Theorem~\ref{thm:S-ENCB.sound}, which is
+Lean-checked as one composition for this parameter triple (Remark~\ref{rem:S-ENCB.written};
+Table~\ref{tab:S-ENCB.uses}). The equivalence of $\mathrm{V}_7$ with the unsatisfiability of $F_B(7,8,10)$
+(Lemma~\ref{lem:S-ENCB.texts}(c)) is a separate Lean theorem of the same record. The end theorems do not use it; it
+shows that $\mathrm{V}_7$ cannot hold merely because the parser rejects the text. The record FORMAL20261122\slash sevenfold
+also states~(c) with the hypothesis on the bytes of the text instead of the text; the end theorems use the text form.
+
+The Lean route does not use the Python program \dirn{archive/es7-2026-10-19/results/C7UPPER/gen_b.py}, which wrote
+the certified file. Its clause list is the Lean definition of $F_B(7,8,10)$, and the printed text is tied to the
+certified file by its SHA-256 (trust item (E1); Proposition~\ref{prop:III-6.cert}). No equality between the Lean
+definition and the program is proved (Section~\ref{sec:S-ENCB}).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The verdict}\label{sec:III-6.verdict}
+
+\begin{proposition}[the verdict on $F_B(7,8,10)$]\label{prop:III-6.cert}
+The formula in the file \dirn{B_m7K8t10.cnf}, of $67{,}820{,}434$ bytes, with header \texttt{p cnf 80080 2748538} and
+SHA-256 \texttt{b4d29017\dots}, is unsatisfiable: the file is certified (Definition~\ref{def:S-VERDICT.certified}). The
+text $s_7$ of Definition~\ref{def:III-6.hyp}, as written by the compiled Lean printer, has the same SHA-256.
+\end{proposition}
+\statusline{RESULTS.md, row D2: ``encoder B's formula CERTIFIED since 25 Nov (regenerated, hash b4d29017\dots{} =
+record, re-certified on Linux with CaDiCaL 2.1.3 and cake\_lpr c14ff498, proof kept, RECERT20261125; accepted on 30 Nov
+also by a second checker, proved sound in Lean, (LEANLRAT20261125/stream))''. RECERT20261125, note of 2 December 2026, on
+the proofs of its three re-certified formulas, this one among them: ``The proofs are now only on the owner's Drive''.
+The second sentence is trust item (E1), checked by running compiled code, not
+proved}{none}{\dirn{archive/es7-2026-10-19/results/RECERT20261125};
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/sevenfold};
+\dirn{archive/es7-2026-10-19/results/LEANLRAT20261125/stream}; \dirn{archive/es7-2026-10-19/results/C7UPPER}}
+
+\paragraph{The certificate.} We describe it as in Section~\ref{sec:S-CERT.unsat}. Appendix~\ref{sec:III-A} gives the
+full hashes.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{The formula.} On 25 November 2026 the record RECERT20261125 regenerated the formula with the program
+  \dirn{archive/es7-2026-10-19/results/C7UPPER/gen_b.py} at $(7,8,10)$, and also printed it with the compiled Lean
+  printer of the record ENCBLEAN (subcommand \texttt{twin-base 7 8 10}). Both outputs are byte for byte the same, and
+  their SHA-256 \texttt{b4d29017\dots} equals the hash recorded in C7UPPER on 3 November 2026 (RECERT20261125,
+  ``Method''; \dirn{archive/es7-2026-10-19/results/RECERT20261125/data/regen.log}). The Lean printer had printed the
+  same hash on 22 November 2026
+  (\dirn{archive/es7-2026-10-19/results/FORMAL20261122/sevenfold/logs/hash7810.log}).
+\item \emph{The solver.} CaDiCaL~2.1.3~\cite{CaDiCaL} with text LRAT output~\cite{LRAT17}, $538$\,s.
+\item \emph{The proof.} $1{,}678{,}550{,}246$ bytes, SHA-256 \texttt{17707d6c\dots}; kept compressed (zstd), SHA-256
+  \texttt{717b67db\dots}.
+\item \emph{The checker build.} \cakelpr{}~\cite{CakeLPR}, build \texttt{c14ff498\dots}, with a heap of $4{,}000$\,MB,
+  $36$\,s.
+\item \emph{The verdict line.} The output file holds exactly the one line \texttt{s VERIFIED UNSAT}.
+\item \emph{The binding.} One line of \dirn{archive/es7-2026-10-19/results/RECERT20261125/data/certify.jsonl}, written
+  after both files were hashed, with the two hashes, the size of the proof, the times and the verdict line.
+\item \emph{The second check, and where the proof is kept.} On 30 November 2026 the streaming checker \texttt{lrats}
+  (binary \texttt{79f0aa02\dots}), whose soundness is proved in Lean, accepted the proof; the formula and proof hashes
+  equal the recorded ones (LEANLRAT20261125\slash stream, \S1;
+  \dirn{archive/es7-2026-10-19/results/LEANLRAT20261125/stream/data/sym.jsonl}). This is a second check,
+  not the certificate, with the limits of Remark~\ref{rem:S-VERDICT.secondcaveats}; among them, the record says that
+  the fixed source of the streaming checker and its binary ``were not reviewed or fuzzed again''. The proof was not
+  given to Lean core's checker (LEANLRAT20261125\slash stream, \S6). The proof is kept in the sense~(iii) of
+  Section~\ref{sec:S-CERT.storage}: since 2 December 2026 only in the owner's private archive. It is not public.
+\end{enumerate}
+
+\paragraph{How the verdict enters the theorem.} The verdict hypothesis of Theorem~\ref{thm:III-6.1}(a) is one text-form
+hypothesis on one text, so the number of verdicts is $N=1$ (Definition~\ref{def:S-VERDICT.forms}). The steps from the
+certified file to $\mathrm{V}_7$ are those of Remark~\ref{rem:S-VERDICT.chain}. For this text the records report:
+\begin{itemize}
+\item (E1): the compiled printer (binary \texttt{3d43fa8b\dots}) writes a text of $67{,}820{,}434$ bytes with header
+  \texttt{p cnf 80080 2748538} and SHA-256 \texttt{b4d29017\dots}, the hash of the certified file (22 and 25 November
+  2026, as in~(a)). This is a check by compiled code, not a proof;
+\item (E3): \cakelpr{} \texttt{c14ff498}, run on the text to print the formula it reads, printed the text ``line for
+  line, header included'' (RECERT20261125, ``Method''). This is a test on this one text, not a proof
+  (Remark~\ref{rem:S-VERDICT.e3});
+\item (E4)--(E6): the Lean compiler and runtime that ran the printer; the Lean kernel, Mathlib \texttt{f897ebcf} and
+  the definitions; SHA-256 (Definition~\ref{def:S-VERDICT.trust}).
+\end{itemize}
+Table~\ref{tab:S-VERDICT.trust} lists the same evidence for row D2. RESULTS.md names ``ENCBLEAN's trust items E1,
+E3--E6''; the verdict of Proposition~\ref{prop:III-6.cert} stands in place of (E2).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:III-6.1}}\label{sec:III-6.proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:III-6.1}(a) and~(b)]
+We follow the Lean proofs. For $j=1$ in~(a): $\mathrm{V}_7$ gives $\mathrm{S}_{70}$
+(Proposition~\ref{prop:III-6.formula}(c)), and Lemma~\ref{lem:III-6.reduction} gives the conclusion. For~(b):
+the unsatisfiability of $F_B(7,8,10)$ gives $\mathrm{S}_{70}$ (Proposition~\ref{prop:III-6.formula}(b)), and
+Lemma~\ref{lem:III-6.reduction} gives the conclusion.
+
+Now let $1\le j\le6$ in~(a), and let $S$ be invariant under $\sigma=\rho_{c,2\pi j/7}$. Choose natural numbers $j'$ and
+$n$ with $jj'=1+7n$:
+\[
+(j,j',n)\in\{(1,1,0),\,(2,4,1),\,(3,5,2),\,(4,2,1),\,(5,3,2),\,(6,6,5)\}.
+\]
+By Lemma~\ref{lem:S-LAYER.orbits}(a), $S$ is invariant under $\sigma^{j'}$. By Lemma~\ref{lem:S-LAYER.rotations}(c),
+$\sigma^{j'}=\rho_{c,2\pi jj'/7}=\rho_{c,2\pi/7+2\pi n}$, and this is $\rho_{c,2\pi/7}$, because $\cos$ and $\sin$ have
+period $2\pi$. So $S$ is invariant under $\rho_{c,2\pi/7}$, and the case $j=1$ applies. This is the direction of
+Lemma~\ref{lem:S-DEF.order}(b) used for $m=7$. The Lean proof treats the six values of $j$ one at a time, with the
+pairs $(j',n)$ above.
+\end{proof}
+
+\paragraph{The lower bound.} Theorem~\ref{thm:III-6.1}(c) is proved by evaluation in the Lean kernel, with a checker
+for convex position that also serves the other explicit sets of row D4. Section~\ref{sec:III-8.checker} describes that
+checker and its soundness for all seven sets (Proposition~\ref{prop:III-8.1}); the proof below gives the steps for the
+sevenfold set. For $m=7$ the coordinates are not integers. The check therefore uses certified integer approximations,
+as follows. Put $\tau=2\cos(2\pi/7)$ and $s=\sin(2\pi/7)>0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:III-6.1}(c)]
+We follow the Lean proof, in five steps.
+
+\emph{Step 1: coordinates in $\mathbb Z[\tau]$.} From $\cos(2\pi/7)=\tau/2$ and $\sin(2\pi/7)=s$, the double- and
+triple-angle formulas give $\cos(4\pi/7)=(\tau^2-2)/2$, $\sin(4\pi/7)=s\tau$, $\sin(6\pi/7)=s(\tau^2-1)$ and
+$\cos(6\pi/7)=(\tau^3-3\tau)/2=(-\tau^2-\tau+1)/2$; the last equality uses
+\begin{equation}\label{eq:III-6.cubic}
+\tau^3+\tau^2-2\tau-1=0 .
+\end{equation}
+This equation follows from $\cos(4x)=\cos(2\pi-3x)=\cos(3x)$ for $x=2\pi/7$: with $c_x=\cos x$, the identity becomes
+$(c_x-1)(8c_x^3+4c_x^2-4c_x-1)=0$, and $c_x\ne1$. The angles $2\pi j/7$ with $j=4,5,6$ have the same cosines as those
+with $7-j$ and the opposite sines. Hence, for every row $w$,
+\[
+\operatorname{cyc}(w)=\bigl(\tfrac12X_w(\tau),\;s\,Y_w(\tau)\bigr),
+\]
+where $X_w$ and $Y_w$ are polynomials of degree at most~$2$ whose integer coefficients are fixed linear forms in
+$w_0,\dots,w_6$:
+$X_w=(2w_0-2w_2-2w_5+w_3+w_4)+(w_1+w_6-w_3-w_4)\,x+(w_2+w_5-w_3-w_4)\,x^2$ and
+$Y_w=(w_1-w_6-w_3+w_4)+(w_2-w_5)\,x+(w_3-w_4)\,x^2$. The orientation of three such points is $s/2$ times the
+orientation of the points $(X_w(\tau),Y_w(\tau))$, and $s/2>0$.
+
+\emph{Step 2: bounds on $\tau$.} Since $0<2\pi/7<\pi/3$, $1<\tau<2$. The polynomial $x^3+x^2-2x-1$ is increasing on
+$[1,\infty)$. Evaluating it at two rational numbers $\ell/2^{64}$ and $(\ell+1)/2^{64}$, with an explicit integer $\ell$
+(both numbers lie in $[1,2]$), gives a negative and a positive value. By~\eqref{eq:III-6.cubic},
+$\ell/2^{64}<\tau<(\ell+1)/2^{64}$.
+
+\emph{Step 3: the finite statements checked by the kernel.} The record LEANLB20261111 stores, besides the rows, a list
+of $64$ entries. Each entry holds the polynomials $(X_w,Y_w)$ of one row and two natural numbers $(U_w,V_w)$, meant as
+approximations of $2^{24}X_w(\tau)$ and $2^{24}Y_w(\tau)$ translated by a fixed integer vector $(\sigma_0,\sigma_1)$. Let
+$M=33{,}811{,}699{,}894$. For three entries $a,b,d$ let $\operatorname{op}(a,b,d)$ be the statement that the integer
+orientation of the three points $(U,V)$ exceeds $8M+8$. For two entries $p,q$ let $\operatorname{ab}(p,q)$ be the
+statement $U_p+V_p+4<U_q+V_q$. The record reports that the Lean kernel evaluates the following finite statements to
+true, by kernel reduction and without compiled code:
+\begin{enumerate}[label=(K\arabic*)]
+\item the list has $64$ entries, and their polynomials are, in order, the $(X_w,Y_w)$ of the $64$ rows $w$ of~$W$;
+\item for every entry, $U_w\le M$ and $V_w\le M$, and the following integer inequalities hold for the pair
+  $(r,n)=(X_w,U_w-\sigma_0)$ and for the pair $(r,n)=(Y_w,V_w-\sigma_1)$. With $D=2^{64}$, $\lambda=2^{24}$, the integer
+  $\ell$ of Step~2 and $r=r_0+r_1x+r_2x^2$, put
+  $\operatorname{low}(r)=D^2r_0+\min(r_1\ell D,\,r_1(\ell+1)D)+\min(r_2\ell^2,\,r_2(\ell+1)^2)$, and let
+  $\operatorname{upp}(r)$ be the same expression with $\max$ in place of $\min$. The inequalities are
+  $(n-1)D^2\le\lambda\operatorname{low}(r)$ and $\lambda\operatorname{upp}(r)\le(n+1)D^2$;
+\item any two entries $p$ before $q$ satisfy $\operatorname{ab}(p,q)$ or $\operatorname{ab}(q,p)$, and any three entries
+  $a$, $b$, $d$, in this order, satisfy $\operatorname{op}(a,b,d)$ or $\operatorname{op}(a,d,b)$;
+\item the check of the programme for convex chains, described below, passes with the bound~$6$;
+\item the set of rows $W$ is closed under the cyclic shift $(w_0,\dots,w_6)\mapsto(w_6,w_0,\dots,w_5)$.
+\end{enumerate}
+The programme of~(K4) is the following. For each entry $p$, the anchor, it takes the entries $q$ with
+$\operatorname{ab}(p,q)$ and sorts them by insertion, using $\operatorname{op}(p,\cdot,\cdot)$ as the comparison. It
+checks that $\operatorname{op}(p,x,y)$ holds whenever $x$ comes before $y$ in the sorted list. Then, by dynamic
+programming, it computes for each pair $x$ before $y$ of the sorted list the largest number of entries of a sub-list
+that ends with $x,y$ and in which every three consecutive entries $a,b,d$ satisfy $\operatorname{op}(a,b,d)$. It fails
+if some value exceeds~$6$. The kernel runs this programme in $24$ ranges of anchors
+(LEANLB20261111, \S2).
+
+\emph{Step 4: what the tests mean.} We begin with the approximations. Put $T=2^{64}\tau$; by Step~2, $\ell<T<\ell+1$, and
+$\ell>0$. For $r=r_0+r_1x+r_2x^2$ we have $D^2r(\tau)=D^2r_0+r_1TD+r_2T^2$. Here $r_1TD$ lies between $r_1\ell D$ and
+$r_1(\ell+1)D$, and $r_2T^2$ between $r_2\ell^2$ and $r_2(\ell+1)^2$, as $\ell^2<T^2<(\ell+1)^2$. So
+$\operatorname{low}(r)\le D^2r(\tau)\le\operatorname{upp}(r)$, and the inequalities of~(K2) give
+$(n-1)D^2\le\lambda D^2r(\tau)\le(n+1)D^2$, that is, $|n-\lambda r(\tau)|\le1$. Hence
+$|U_w-\sigma_0-2^{24}X_w(\tau)|\le1$ and $|V_w-\sigma_1-2^{24}Y_w(\tau)|\le1$ for every entry. Next, the tests.
+Translation does not change orientations. Each approximate coordinate is within $1$ of the scaled exact one, and the
+translated coordinates lie in $[0,M]$. So the integer orientation of three entries
+differs from $2^{48}$ times the orientation of the points $(X_w(\tau),Y_w(\tau))$ by at most $8M+8$. Hence
+$\operatorname{op}(a,b,d)$ implies that the three points of $S_{64}$ of these entries have positive orientation (Step~1).
+Likewise $\operatorname{ab}(p,q)$ implies $h(p)<h(q)$ for the height $h=X(\tau)+Y(\tau)$ of the entries; a margin of $4$
+covers the errors. The bounds on the approximations and these two implications are Lean lemmas.
+
+\emph{Step 5: conclusion.} By (K1) and Step~1, $S_{64}$ is the set of the points of the $64$ entries. By (K3) and
+Step~4, two entries have different heights, so their points are distinct; hence $|S_{64}|=64$. By (K3) and Step~4, any
+three distinct points of $S_{64}$ have nonzero orientation, so $S_{64}$ is in general position. Moreover, for three
+distinct entries, $\operatorname{op}(a,b,d)$ holds if and only if their points have positive orientation: one of
+$\operatorname{op}(a,b,d)$ and $\operatorname{op}(a,d,b)$ holds by~(K3), $\operatorname{op}$ is invariant under cyclic
+shifts of its arguments, and $\operatorname{op}$ implies positive orientation. Next, $\rho_{O,2\pi/7}$ is
+multiplication by $\zeta$, and $\zeta\operatorname{cyc}(w)=\sum_jw_j\zeta^{j+1}=\operatorname{cyc}(w_6,w_0,\dots,w_5)$,
+as $\zeta^7=1$. So~(K5) gives $\rho_{O,2\pi/7}(S_{64})\subseteq S_{64}$.
+
+Suppose finally that $U\subseteq S_{64}$ consists of $8$ points in convex position, and identify each point with its
+entry. Let $p\in U$ have the least height. For $q\in U\setminus\{p\}$, (K3) gives $\operatorname{ab}(p,q)$ or
+$\operatorname{ab}(q,p)$, and the latter would mean $h(q)<h(p)$ (Step~4); so $\operatorname{ab}(p,q)$ holds, and
+$U\setminus\{p\}$ lies in the anchor list of~$p$. Let $a,b,d\in U\setminus\{p\}$ appear in this order in the sorted
+list. By the check of~(K4), $\operatorname{op}(p,a,b)$, $\operatorname{op}(p,a,d)$ and $\operatorname{op}(p,b,d)$ hold,
+so the triples $(p,a,b)$, $(p,a,d)$ and $(d,p,b)$ have positive orientation. The orientation of $(a,b,d)$ is nonzero,
+by general position. If it were negative, $(a,d,b)$ would have positive orientation, and $b$ would lie strictly on the
+inner side of each edge $p\to a$, $a\to d$ and $d\to p$ of the counterclockwise triangle $pad$. Then $b$ would lie in
+the convex hull of $\{p,a,d\}\subseteq U\setminus\{b\}$, contrary to convex position. So $(a,b,d)$ has positive
+orientation, and $\operatorname{op}(a,b,d)$ holds. Thus the $7$ points of $U\setminus\{p\}$, in sorted order, form a
+sub-list of the sorted anchor list in which every three consecutive entries satisfy $\operatorname{op}$. The dynamic
+programme of~(K4) then gives the pair of its last two entries a value of at least~$7$, contrary to the check. Hence no
+$8$ points of $S_{64}$ are in convex position.
+\end{proof}
+
+The rows of the Lean data file are those of the set file, verbatim. A script of the record regenerates the data file
+byte for byte, and the SHA-256 of the source file equals the repository's entry. The record also reports rejection
+tests: an approximation moved by $2$ makes the certificate check fail (LEANLB20261111, \S\S1--3). The margins were
+chosen beforehand by an exact computation; the kernel only checks them. If a margin had been too small, a check would
+have failed; it could not have produced a false theorem (LEANLB20261111, \S\S2 and~6).
+
+\begin{corollary}[the structure of $S_{64}$]\label{cor:III-6.structure}
+The set $S_{64}$ contains the origin $O$. The other $63$ points form $9$ orbits of $\rho_{O,2\pi/7}$, each a regular
+heptagon centred at $O$, and these orbits are the $9$ convex layers of $S_{64}\setminus\{O\}$, strictly nested.
+\end{corollary}
+\statusline{\WrittenProof{}: orbit counting (Lemma~\ref{lem:III-6.sizes}) and the layer lemma in the form of row D5
+(Lemma~\ref{lem:S-LAYER.decomposition}, whose assembly is itself a written proof), applied to
+Theorem~\ref{thm:III-6.1}(c). RESULTS.md, row D2, states the structure in its Result cell: ``64-point ones exist (a
+centre and 9 heptagons)''}{none}{\dirn{archive/es7-2026-10-19/results/LEANLB20261111};
+\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+By Theorem~\ref{thm:III-6.1}(c) and Lemma~\ref{lem:III-6.sizes}, $64=7t+1$ or $64=7t$; as $64=7\cdot9+1$, $O\in S_{64}$
+and $S_{64}\setminus\{O\}$ is the union of $9$ disjoint orbits of $7$ points, each a regular heptagon centred at $O$.
+Lemma~\ref{lem:S-LAYER.decomposition} applies with $m=7$, $K=8\le14$, $c=O$ and $\sigma=\rho_{O,2\pi/7}$, as $S_{64}$ is
+in general position and has no $8$ points in convex position. It shows that the nonempty convex layers of
+$S_{64}\setminus\{O\}$ are single orbits, $7$ points each, and strictly nested, and that they partition
+$S_{64}\setminus\{O\}$. Every orbit of a point of $S_{64}\setminus\{O\}$ lies in the layer of that point, since layers
+are orbits; so the layers are the $9$ orbits.
+\end{proof}
+
+The set $S_{64}$ also gives the case $k=8$ of row D6, sevenfold sets of $2^{k-2}=64$ points without a convex $k$-gon:
+the record SYMSETSLEAN20261201 uses the same Lean theorem for $k=8$ (its README, line~20; Section~\ref{sec:III-9}).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Seven order types}\label{sec:III-6.lower}
+
+Two finite point sets have the same \emph{order type} if a bijection between them keeps the orientation of every
+triple; they have the same order type \emph{up to reflection} if a bijection keeps every orientation, or reverses every
+orientation.
+
+\begin{proposition}[seven sevenfold $64$-point sets]\label{prop:III-6.seven}
+Each of the eight files of \dirn{archive/es7-2026-10-19/results/PRIMEFOLD/sets/k8}, read as in
+Definition~\ref{def:III-6.set}, gives a set of $64$ points in general position, invariant under $\rho_{O,2\pi/7}$,
+consisting of the origin and nine orbits, with no $8$ points in convex position. These sets have seven pairwise
+different order types, also up to reflection; two of the files have the same orientation table.
+\end{proposition}
+\statusline{RESULTS.md, row D2: ``Lower bound: EXACT (seven order types), one set Lean-checked''. The Lean-checked set is
+that of the file \dirn{c7_64pts_small.pts} (Theorem~\ref{thm:III-6.1}(c)); the other seven files are
+EXACT}{\lean{LeanLB.sevenfold64} (for \dirn{c7_64pts_small.pts} only)}{\dirn{archive/es7-2026-10-19/results/PRIMEFOLD}
+(\S3); \dirn{archive/es7-2026-10-19/results/K8EXACT20261106}; \dirn{archive/es7-2026-10-19/results/ES8SYM} (\S6);
+\dirn{archive/es7-2026-10-19/results/WRITEUP/P1} (Section~7)}
+
+\begin{proof}[Exact computation]
+The evidence is exact computation, as the records report it. The rows of each file are vectors $w\in\mathbb Z^7$ for
+the points $\sum_jw_j\zeta^j$, and multiplication by $\zeta$ is the cyclic shift of~$w$. The programs of
+\dirn{archive/es7-2026-10-19/results/PRIMEFOLD/check64} check, for all eight files in one run, the distinctness of the
+points, the exact invariance under the shift, and that all $\binom{64}{3}=41{,}664$ orientation
+signs are nonzero. The signs are decided exactly in $\mathbb Z[\zeta]$, and recomputed with $110$ decimal digits. The
+programs count the subsets in convex position of each size by an anchored dynamic programme, and again by a separate
+enumerator working on the table of signs (PRIMEFOLD, \S3). The record K8EXACT20261106 recomputed all signs of the eight
+files with a separately written exact sign routine in $\mathbb Z[\zeta]$ and found agreement. The draft P1 counts four
+or more separately written programs behind every sevenfold count (its Section~7). The number of $4$-element subsets in
+convex position is the same for sets of the same order type, also up to reflection: whether four points in general
+position are in convex position depends only on the orientations of their triples, and reversing every orientation
+does not change it. The counts of Table~\ref{tab:III-6.seven} are pairwise different. So the seven sets have pairwise
+different order types, also up to reflection. The file \dirn{p7_two_orbit_64.pts} has the same orientation table as
+\dirn{p7_compound_64.pts}, under the labelling by rows (PRIMEFOLD, \S3).
+\end{proof}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+file & how it was found & convex $4$-gons & convex $7$-gons & SHA-256\\
+\midrule
+\dirn{c7_64pts_small} & annealing of layer radii and phases & $416{,}052$ & $4{,}688{,}763$ & \texttt{ebe028f6\dots}\\
+\dirn{c7_64pts_9layers_centre} & the same, at another scale & $416{,}220$ & $4{,}691{,}381$ & \texttt{23e1389d\dots}\\
+\dirn{c7_64_own_s1000} & a second annealer & $392{,}966$ & $3{,}328{,}145$ & \texttt{c9942cc1\dots}\\
+\dirn{c7_64pts_9layers_centre_own} & the same, at another scale & $392{,}553$ & $3{,}252{,}475$ & \texttt{ec481469\dots}\\
+\dirn{p7_compound_64} & one orbit of a two-level $9$-point cluster & $470{,}764$ & $18{,}396{,}499$ & \texttt{ef50ee00\dots}\\
+\dirn{rule_p7_64pts} & a rotated-cluster rule & $487{,}711$ & $30{,}031{,}745$ & \texttt{bb38d29a\dots}\\
+\dirn{m7_x2_G9s_centre} & one orbit of flat $9$-point clusters & $462{,}581$ & $14{,}719{,}287$ & \texttt{ac524df7\dots}\\
+\bottomrule
+\end{tabular}
+\caption{The seven order types of Proposition~\ref{prop:III-6.seven}, files in
+\dirn{archive/es7-2026-10-19/results/PRIMEFOLD/sets/k8} (extension \texttt{.pts}): numbers of $4$- and $7$-element
+subsets in convex position (exact computation; PRIMEFOLD, \S3, and P1, Table~6). No file has $8$ points in convex
+position. The eighth file, \dirn{p7_two_orbit_64} (\texttt{9a55f245\dots}), has the orientation table of
+\dirn{p7_compound_64}. The file \dirn{c7_64pts_small} gives the Lean-checked set $S_{64}$; five of the files are also in
+\dirn{archive/es7-2026-10-19/results/ES8SYM/sets}.}
+\label{tab:III-6.seven}
+\end{table}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Earlier evidence and the cross-check}\label{sec:III-6.history}
+
+\begin{remark}[the verdicts of 3 November 2026]\label{rem:III-6.mac}
+The record C7UPPER (2--3 November 2026) refuted two formulas at $(7,8,10)$ with CaDiCaL~3.0.1 (commit
+\texttt{c6073042}) and checked both proofs with the macOS build \texttt{2fee767a\dots} of \cakelpr{} (C7UPPER, \S3;
+RECERT20261125):
+\begin{itemize}
+\item encoder~B's formula, the file \texttt{b4d29017\dots} of Proposition~\ref{prop:III-6.cert}: a proof of
+  $1{,}630{,}259{,}870$ bytes (\texttt{75f9bd35\dots}), solved in $802$\,s;
+\item encoder~A's formula together with the unit clause $H(1)$ (\texttt{fa297b5b\dots}; base formula
+  \texttt{1a7c0e70\dots}, in which $H(1)$ is variable $7{,}857$): a proof of $1{,}702{,}278{,}368$ bytes
+  (\texttt{c750a805\dots}), solved in $833$\,s.
+\end{itemize}
+On 4 November 2026 both proofs were checked again against freshly generated formulas with matching hashes, with the
+same build (\dirn{archive/es7-2026-10-19/results/C6C7REVIEW/REPLAY.md}). \lratcheck{} also accepted both proofs;
+acceptance by \lratcheck{} alone
+never counts. RECERT20261125 says that this build ``was never reproduced from source''. From 22 to 25 November 2026 the
+Lean theorem's hypothesis rested on the Mac verdict for encoder~B, and the record FORMAL20261122\slash sevenfold called
+its provenance ``weaker than for m = 6''. Since 25 November the label rests on the verdict of
+Proposition~\ref{prop:III-6.cert}. C7UPPER keeps the Mac verdicts ``as earlier evidence''. For encoder~A, RESULTS.md
+says: ``encoder A: a CaDiCaL 3.0.1 proof accepted by the macOS cake\_lpr build only''.
+\end{remark}
+
+\begin{remark}[encoder~A, a cross-check]\label{rem:III-6.encA}
+Encoder~A (\dirn{archive/es7-2026-10-19/results/C7UPPER/gen.py}) writes the same four clause families as encoder~B, with
+another numbering of the variables, and has no Lean counterpart (Remark~\ref{rem:S-ENCB.encA}). Its verdict uses the
+unit clause $H(1)$, which says that the phase of layer~$1$ lies below $\pi/7$. The unit is justified in writing by a
+reflection: the
+map $(x,y)\mapsto(x,-y)$ turns a normalised counterexample into another one, with phases $\theta'_i=2\pi/7-\theta_i$ for
+$i\ge1$. It keeps the order of the layers and changes the value of every $H(i)$, so one of the two satisfies $H(1)$
+(C7UPPER, \S2; P1, soundness section, Lemma ``reflection''; written proof, not refereed). Encoder~A's soundness is a
+written proof with the gaps (G1)--(G4) listed in P1
+(\dirn{archive/es7-2026-10-19/results/WRITEUP/P1/k8_soundness_p1.tex}, lines 1001--1068).
+Encoder~A is a cross-check; no step of Theorem~\ref{thm:III-6.1} uses it.
+\end{remark}
+
+\paragraph{Validation by exact computation.} The record K8EXACT20261106 took the eight files of
+Proposition~\ref{prop:III-6.seven} and their mirror images, dropped the centre, and obtained $16$ configurations of nine
+nested regular heptagons. For each, it derived the assignment of the geometric variables exactly. Both encoders'
+nine-layer formulas, of $1{,}765{,}351$ clauses each, are then satisfied, with the chain variables at their least model.
+The value of $H(1)$ changes between each set and its mirror image, as the reflection argument predicts. This is a
+consistency check of the encoders on real configurations. It is not part of the proof, and it cannot test the
+ten-layer formulas, which have no satisfying assignment at all (Proposition~\ref{prop:III-6.cert}; K8EXACT20261106,
+``Left open'').
+
+\begin{remark}[the draft P1]\label{rem:III-6.p1}
+The draft preprint P1 on rows D1 and D2 (\dirn{archive/es7-2026-10-19/results/WRITEUP/P1}), which is not refereed and
+has not been circulated, predates the Lean route for $m=7$. It says that its main theorem for $m=7$ ``rests on the
+written proof'' (p1.tex, line 144), and it lists ``the sevenfold bound in Lean'' as open (line 1162). Its sevenfold
+certificates are those of Remark~\ref{rem:III-6.mac}, and it describes the lower-bound sets as exact computation only.
+This section follows RESULTS.md, which includes the later records FORMAL20261122\slash sevenfold, RECERT20261125,
+LEANLRAT20261125\slash stream and LEANLB20261111.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Credit and scope}\label{sec:III-6.credit}
+
+RESULTS.md says: ``A literature check of 6 November 2026 (NOVELTY20261106) found no prior or concurrent work on
+octagon-free rotationally symmetric sets; it is a dated search, not a priority claim.'' A later check of 13 November
+2026 found no source with the values for $k=8$, and stated: ``The type of result and the method are in print for k =
+6, 7'' (NOVELTY20261113B). The type of result, the largest point set with a prescribed rotational symmetry and without
+$k$ points in convex position, determined with a SAT encoding that builds the rotation into its variables, is due to
+Subercaseaux, Mackey, Qian and Heule~\cite{SMQH25} and Mackey~\cite{Mac25} for $k\le7$. They also stated a special case
+of the layer lemma (Section~\ref{sec:S-LAYER.top}). They wrote that they suspect symmetric constructions for all
+$k\ge7$~\cite[\S7]{SMQH25}. A sevenfold set of $64=1+9\cdot7$ points with a centre follows the pattern of the fivefold
+$16$-point sets without a convex hexagon, with a centre, that are in print for $k=6$: Subercaseaux, Mackey, Qian and
+Heule~\cite[App.~C, Table~2]{SMQH25}, Mackey~\cite[Fig.~3.33]{Mac25}, and an exactly fivefold $16$-point set with a
+proof in~\cite{HL10} (records ES8SYM, \S8, and NOVELTY20261113B). The record NOVELTY20261113B also names a paper by
+Warrier~\cite{War24} that sets out to construct $64$ points without a convex octagon from a regular heptagon and arrives
+at a roughly sevenfold arrangement of $36$ points. The record judges that paper unsound and says that it ``does not
+anticipate 64, 60 or any exactness statement''. Section~\ref{sec:III-1} gives the credits of the paper as a whole. No
+statement of this section is a priority claim.
+
+\begin{remark}[scope]\label{rem:III-6.scope}
+Row D2 concerns rotations. For an affine bijection of order~$7$ that maps the set into itself, P1 gives a written
+reduction to rotations (p1.tex, Remark~1.3; written proof, not refereed), and its order-preserving form is not
+formalized; it is not part of row D2. The other orders and the half-turn are the subject of
+Sections~\ref{sec:III-8} and~\ref{sec:III-11}. Appendix~\ref{sec:III-C} lists the rigor of each statement of the paper.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Lean declarations}\label{sec:III-6.map}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}
+  >{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
+\caption{Definitions and statements of this section and their Lean declarations. File abbreviations, relative to
+\dirn{archive/es7-2026-10-19/results}: [L] \dirn{LAYERLEAN/LayerLemma.lean}; [C] \dirn{ENCBLEAN/geo/ES8Geo/Capstone2.lean},
+the copy of [L] that the end theorems import (the same file is in \dirn{FORMAL20261122/sevenfold/src/ES8Geo}); [M]
+\dirn{FORMAL20261122/sevenfold/src/Geo7/Main7.lean}; [P] \dirn{FORMAL20261122/sevenfold/src/EncBO/Compose7.lean}; [Q]
+\dirn{FORMAL20261122/sevenfold/src/EncBO/SatisfiableO.lean}; [G] \dirn{FORMAL20261122/sevenfold/src/Geo7/ModelOfLab.lean};
+and, under \dirn{LEANLB20261111/LeanLB}: [S] \dirn{Statement.lean}, [D] \dirn{Data/C7N64.lean}, [K]
+\dirn{Check/C7N64.lean}, [7] \dirn{G/Seven.lean}, [A] \dirn{G/Approx.lean}, [H] \dirn{G/Checker.lean}, [B]
+\dirn{G/Bridge.lean}, [U] \dirn{G/Sound.lean}, [Y] \dirn{G/Cyclo.lean}, [E] \dirn{Geometry.lean}, [N] \dirn{Main.lean}. The
+last column gives file and line.}\label{tab:III-6.map}\\
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endhead
+Definition~\ref{def:III-6.hyp} ($\mathrm{V}_7$) & the hypothesis \lean{h} of \lean{EncB.Geo7.sevenfold_es8_of_text},
+  written out; the printed text is \lean{EncB.cnfText} of \lean{EncB.encode} at $(7,8,10)$ with the empty cube & [M]
+  65--66\\
+Definition~\ref{def:III-6.set} ($S_{64}$) & \lean{LeanLB.setC7N64}, \lean{LeanLB.cycPoint}, \lean{LeanLB.unitRoot};
+  the rows \lean{LeanLB.c7N64Rows} & [S] 75, 49, 45; [D] 11\\
+Lemma~\ref{lem:III-6.sizes} & none (written proof) & --\\
+Definition~\ref{def:III-6.s70} ($\mathrm{S}_{70}$) & \lean{ErdosSzekeres.LayerLemma.Sevenfold70} & [L] 1107; [C] 1115\\
+Lemma~\ref{lem:III-6.reduction} & \lean{ErdosSzekeres.LayerLemma.sevenfold_octagon}, through
+  \lean{ErdosSzekeres.LayerLemma.convexNGon_of_layers} & [L] 1136, 1066; [C] 1144, 1074\\
+Proposition~\ref{prop:III-6.formula}(a) & \lean{EncB.Geo7.Geo7Bridge}, \lean{EncB.Geo7.geo7Bridge},
+  \lean{EncB.Geo7.sevenfold70_of_no_modelO}; \lean{EncB.Geo7.modelO_of_counterexample} & [M] 26, 41, 47; [G] 154\\
+Proposition~\ref{prop:III-6.formula}(b) & \lean{EncB.Geo7.sevenfold70_of_unsat}; \lean{EncB.encB_satisfiable_7810},
+  \lean{EncB.encB_satisfiable_odd} & [M] 52; [Q] 43, 35\\
+Proposition~\ref{prop:III-6.formula}(c) & \lean{EncB.no_modelO_7810_of_text}, \lean{EncB.parseDimacs_base7810},
+  \lean{EncB.encB7810_unsat_of_text}; byte form \lean{EncB.no_modelO_7810_of_bytes}; non-vacuity
+  \lean{EncB.text7810_iff} & [P] 36, 23, 28; 44; 51\\
+Theorem~\ref{thm:III-6.1}(a) & \lean{EncB.Geo7.sevenfold_es8_order7_of_text}, with
+  \lean{EncB.Geo7.invariant_seventh_of_order7} and \lean{EncB.Geo7.invariant_of_inverse}; for $j=1$
+  \lean{EncB.Geo7.sevenfold_es8_of_text} & [M] 103, 91, 80; 64\\
+Theorem~\ref{thm:III-6.1}(b) & \lean{EncB.Geo7.sevenfold_es8} & [M] 56\\
+Theorem~\ref{thm:III-6.1}(c) & \lean{LeanLB.sevenfold64} & [N] 116\\
+\quad Step 1 & \lean{LeanLB.G.lat7}, \lean{LeanLB.G.cycPoint_seven}, \lean{LeanLB.G.t7}, \lean{LeanLB.G.s7} & [7] 86,
+  128, 18, 20\\
+\quad Steps 1--2 (equation~\eqref{eq:III-6.cubic}, bounds) & \lean{LeanLB.G.t7_cubic}, \lean{LeanLB.G.t7_bounds} & [7]
+  33, 58\\
+\quad Step 3 (tests; (K1)--(K5)) & \lean{LeanLB.G.lowB}, \lean{LeanLB.G.uppB}, \lean{LeanLB.G.apxOK},
+  \lean{LeanLB.G.certOK}, \lean{LeanLB.G.opA}, \lean{LeanLB.G.abA}, \lean{LeanLB.G.gpOK}, \lean{LeanLB.G.checkAll};
+  the list \lean{LeanLB.c7N64L}; kernel evaluations \lean{LeanLB.G.c7N64_len}, \lean{LeanLB.G.c7N64_link},
+  \lean{LeanLB.G.c7N64_cert}, \lean{LeanLB.G.c7N64_gp}, \lean{LeanLB.G.c7N64_dp}, \lean{LeanLB.G.c7N64_closed} & [A]
+  22, 27, 76, 111, 116, 121; [H] 65, 55; [D] 87; [K] 12, 100, 15, 19, 71, 103\\
+\quad Step 4 & \lean{LeanLB.G.bounds_evT}, \lean{LeanLB.G.apxOK_sound}, \lean{LeanLB.G.certOK_sound},
+  \lean{LeanLB.G.opA_sound}, \lean{LeanLB.G.abA_sound} & [A] 31, 79, 148, 161, 209\\
+\quad Step 5 & \lean{LeanLB.G.lowerBound}, \lean{LeanLB.G.convexSigns_of_convexPosition},
+  \lean{LeanLB.G.card_le_of_check}, \lean{LeanLB.G.gpOK_sound}; \lean{LeanLB.rot_cycPoint},
+  \lean{LeanLB.invariant_of_rows} & [B] 74, 23; [U] 186, 254; [Y] 46; [E] 152\\
+Corollaries~\ref{cor:III-6.value} and~\ref{cor:III-6.structure} & none (written proofs) & --\\
+Proposition~\ref{prop:III-6.cert} & none (a CERTIFIED verdict) & --\\
+Proposition~\ref{prop:III-6.seven} & \lean{LeanLB.sevenfold64}, for one of the eight files; the others: none (EXACT) &
+  [N] 116\\
+\bottomrule
+\end{longtable}}

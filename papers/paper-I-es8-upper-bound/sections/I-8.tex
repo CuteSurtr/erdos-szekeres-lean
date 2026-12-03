@@ -1,0 +1,296 @@
+% I-8.tex -- Paper I, unit I-8: reproducibility and data (what is outside Git; the deposit; costs).
+% Writer draft of 4 December 2026.
+% refs out: sec:I-6, sec:I-7, sec:I-A, sec:I-B, sec:I-C, sec:S-CERT.storage, rem:S-VERDICT.limits,
+%   rem:S-VERDICT.secondcaveats
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results; machine paths, user names and the e-mail
+%   address that some of these files contain are not reproduced):
+%   RESULTS.md:22-27, 33-58, 66-69, 93, 101-107, 111-113, 121; REVIEW.md:55-99 (sections 3-5; costs: section 4, lines
+%   71-87); README.md:45-61; math.md:1171, 1218, 1236-1237; archive/README.md:41-77; archive/DROPPED.tsv:13-20;
+%   docs/VALIDATION.md (headings; newest entry: ES(8) <= 311);
+%   experiments/omission-compact-checker-2026-11-05/README.md:1354-1362 (cost of the 311 recheck), 1387 (no replay),
+%   1395-1423, 1441-1483 (the 10 November run: 1458-1462 import, 1472-1478 costs, 1480-1481 pins);
+%   .../logs/es310/OPERATOR.md:106-166 (sections B, C; gate 6); .../logs/es310/frozen-shas.txt (nine pins);
+%   .../logs/es310/final310-compact.json (non_library_oleans: 4,432 entries = imported_modules 9,384 - library 4,952;
+%   run.modules_in_es310_tsv 4,098; cap 24G); .../logs/es310/coverage-complete.json (contexts_sha256, merged manifest);
+%   R/ES8UPPER20261105/README.md:45, 79-80, 103-141 (Mac share; lines 120-126: trees across platforms);
+%   R/ES8B64MAC20261110/README.md:3-8, 14-27, 39-50, 54-75; R/ES8B64MAC20261110/logs/bundle-SHA256SUMS (4,272 lines);
+%   R/CLEANUP20261130/README.md:14-24, 32-50, 59-72, 125-137; R/CLEANUP20261130/data/RESTORE.md:33-36, 49-60;
+%   R/CLEANUP20261130/data/folders.tsv:5, 31, 36, 37, 92, 93, 108, 109; R/CLEANUP20261130/tools/queue5.sh:3-4;
+%   R/STATUS20261127/README.md:44-86 (section 3), 88-95 (section 4), 97-109 (section 5); R/STATUS20261130/README.md:59;
+%   R/STATUS20261201/README.md:44-67 (section 4: "Upload of the folders held back");
+%   R/NOVELTY20261115/NOVELTY_MAP_1118.md:59; R/FORMAL20261122/combined/README.md:13-55 (part 3: 3:54:18 wall, 5.0 GB,
+%   69,731/69,731 pins, closure3.tsv 17 MB, "Keep");
+%   R/FORMAL20261122/combined/closure-src/README.md:1-14; R/FORMAL20261122/combined/data/audit3.json (e304z_modules
+%   8,217; closure_tsv_sha256; digest_all); R/FORMAL20261122/combined/src/Combined/ES302Final.lean:14-32;
+%   R/FORMAL20261122/fv302/README.md:9, 18-29 (32,953 chunk sources deleted 25 Nov; regen 83 contexts / 137 modules);
+%   R/FORMAL20261122/res-slices-fv/README.md:10-30 (23,098 files deleted 26 Nov; joins kept; regen 327 + 299 modules);
+%   R/ES304N20261119/README.md:94-111 (8,198 chunk sources deleted 25 Nov; 22 files kept in place, among them 9 pilot
+%   chunks "which came from a pilot exporter that is not in git"; regen 20 + 24 = 44 modules);
+%   R/FORMAL20261122/combined/tools/audit3.py:77-78, 228 (digest_all = SHA-256 of the sorted "module<TAB>olean_sha256"
+%   lines); R/CLEANUP20261126/README.md:41-53; R/N66N20261113/receipts/resolve-20261126
+%   (README.md:7-15, tally.json, tally.py, PLAN.md:17); R/LEANLRAT20261125/README.md:8-28; R/LEANLRAT20261125/stream/
+%   README.md:59-64.
+% Inventories and plan: inv-A sections 4.4, 4.5, 6.5, 6.8, 7.3, 11 (items 1, 16, 18, 19); PLAN sections 3.1 (open
+%   items a, b, d), 3.2, 8 (item 2); register R-A2, R-A5, R-A6, R-A8, R-S3, R-S8; CRITIC N6 (second checks keep their
+%   caveat: one reference to rem:S-VERDICT.secondcaveats) and N7 (the 302 chain was not restore-tested).
+% Decisions: (1) Measured costs only (R-A6). Left out: the projection of about 1,500 CPU-h for the budget-64 search
+%   (ES8UPPER20261105:45), the HEURISTIC 142.1 CPU-h of the budget-69 finder (ES302N20261124:55-56) and the HEURISTIC
+%   230-305 CPU-h estimate of FV302 (ES302N20261124:120). (2) LEAN_STATUS_20261122 (in STATUS20261121_1930) is not used
+%   as a source (R-S3); in particular its sentence that the 310 chunk sources and oleans were deleted on 19 Nov is not
+%   repeated, because no other record on main says so. (3) Records of the unmerged Mac branches (B64SAMPLE20261201,
+%   SECONDCHECKER20261201) are not used (PLAN section 6; WRITING_RULES section 8): main's STATUS20261127 sentence on
+%   the Mac is quoted instead.
+% Writer's own observation, not claimed in the text: at 997b1f3c9 the nine files pinned in frozen-shas.txt have
+%   exactly the pinned SHA-256 digests (shasum -a 256, 4 December 2026).
+% Statement map: none. This unit has no theorem, lemma, proposition, corollary or definition; Lean names do not occur.
+
+\section{Reproducibility and data}\label{sec:I-8}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section says what is needed to check the two bounds of this paper again, where those inputs are, which of them
+are not public, and what each check costs. It reports what the records of the repository~\cite{Repo} say at commit
+\texttt{997b1f3c9} of its branch \texttt{main} (2~December 2026); it reports no check of its own, and it changes no
+status label. The Lean run that checked $\ES(8)\le310$ and its gates are described in Section~\ref{sec:I-6}, the
+theorem for $\ES(8)\le302$ and its trust items in Section~\ref{sec:I-7}, where the proofs of the SAT verdicts are kept
+in Section~\ref{sec:S-CERT.storage}, and the hashes of the certificates in Appendix~\ref{sec:I-C}. Three places outside
+the repository occur below, and none of them is public: the \emph{workstation}, the project's Linux workstation, on
+which both Lean checks ran; the \emph{Drive archive}, the owner's private Google Drive archive described in the record
+\dirn{archive/es7-2026-10-19/results/CLEANUP20261130}; and a \emph{private release}, a release of the owner's private
+archive repository on GitHub.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The repository}\label{sec:I-8.repo}
+
+The repository holds the Lean library (\dirn{ErdosSzekeres}), the certificate bundles of the $\ES(8)$ bounds
+(\dirn{experiments}) and the records, the directories under \dirn{archive/es7-2026-10-19/results}~\cite{Supp}. Its index
+\dirn{RESULTS.md} gives the statements and status labels that this paper uses, and \dirn{REVIEW.md} describes the two
+$\ES(8)$ theorems for readers who do not use Lean, with a table of how each check is reproduced (its \S4). The project
+uses Lean~4.24.0 and Mathlib v4.24.0 (commit \texttt{f897ebcf})~\cite{Lean4,Mathlib}, with the revisions pinned in
+\dirn{lake-manifest.json}; both are public. The library is compiled by the repository's hosted CI workflow, which also
+audits the axioms of 587 named theorems, but ``The finite ES(8) certificates are too large for CI'' (\dirn{README.md},
+section ``Build and verify''). Both end theorems were compiled outside the CI, on the workstation
+(Sections~\ref{sec:I-6} and~\ref{sec:I-7}), and the larger row bundles under \dirn{experiments} ``were checked locally,
+as their records state'' (RESULTS.md, row B5). The validation guide \dirn{docs/VALIDATION.md} has no entry for either
+bound; its newest entry is that of $\ES(8)\le311$.
+
+The branch \texttt{main} begins with a snapshot commit of 14~November 2026. The earlier history is kept on the branch
+\texttt{history} and the tag \texttt{history-2026-11-14} (\dirn{archive/README.md}). The snapshot
+leaves out 22 certificate files of superseded checks, 505.7~MiB in all, which \dirn{archive/DROPPED.tsv} lists with
+size, SHA-256 and Git object identifier; each can be restored from that tag. In the words of \dirn{archive/README.md}:
+``None of them is read by the library build, the CI workflow, \texttt{scripts/}, or the gates of the ES(8)~$\le$~310
+compact check. They are needed only to repeat the older checks, to cut the 4,096 contexts of the budget-64 search again
+from the budget-63 tree, or to run a few optional tools''. The licences of the repository's data and code are stated in
+\dirn{docs/LICENSING.md} and \dirn{docs/THIRD_PARTY.md} (Appendix~\ref{sec:I-B}).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The bound \texorpdfstring{$\ES(8)\le310$}{ES(8) <= 310}}\label{sec:I-8.310}
+
+\paragraph{What a re-run reads.} The Lean check of 10~November 2026 (Section~\ref{sec:I-6}) was run by scripts in
+\dirn{experiments/omission-compact-checker-2026-11-05} that were frozen on 6~November 2026. The file
+\dirn{experiments/omission-compact-checker-2026-11-05/logs/es310/frozen-shas.txt} pins nine files by SHA-256: the
+exporter, merge, driver and coverage scripts of the run, two scripts of the compact check of $\ES(8)\le311$, the source of
+the final Lean file, the freeze script and the assembly script. All nine are in the repository. RESULTS.md says what the
+scripts read: ``They read the budget-64 search data (4,096 context trees and the campaign log) from a fixed absolute
+directory of the machine that ran them'', and ``they reuse the residual export and the geometric chain of A2 from the
+checker's git-ignored \texttt{build/} directory''. Four of the scripts name that absolute directory, a machine path that
+this paper does not print (RESULTS.md gives the lines). The assembly checks the pins of the exporter, merge, driver,
+coverage and shapes scripts itself (gate~6 of
+\dirn{experiments/omission-compact-checker-2026-11-05/logs/es310/OPERATOR.md}, \S C), so a re-run with the frozen
+pipeline needs the data at that directory. Row~A2 is the second Lean check of $\ES(8)\le311$, made with the same checker
+(Appendix~\ref{sec:I-A}); the run of 10~November reused its residual side (127 modules) and its geometric chain
+(196~modules), as compiled in that \texttt{build/} directory. The directory is on the workstation and in the Drive
+archive (the folder list \dirn{archive/es7-2026-10-19/results/CLEANUP20261130/data/folders.tsv}).
+
+\paragraph{Where the search data are.} The search data are the trees and result files of the 4,096 contexts of the
+budget-64 search, with its campaign log. In the words of RESULTS.md, ``1,982 contexts were closed on one machine and
+2,114 on another'': on the workstation, and on a Mac, whose results were brought into the workstation's campaign
+directory before the check by a program that rewrote one field of each result file, the recorded path of a module of
+the search program, and copied the trees byte for byte
+(\dirn{archive/es7-2026-10-19/results/ES8B64MAC20261110}). The data are not in Git, and they are not in the Drive
+archive: its restore instructions list the campaign directory (\texttt{es8-b64-pilot-20261105}) and a package of the
+same data prepared for the deposit service Zenodo (\texttt{zenodo-310-20261114}) under ``Not in the archive (owner
+decision open)'' (\dirn{archive/es7-2026-10-19/results/CLEANUP20261130/data/RESTORE.md}, \S4). These folders were held
+back because ``they hold the computer's name or an e-mail address''
+(\dirn{archive/es7-2026-10-19/results/CLEANUP20261130/tools/queue5.sh}), and the package was not uploaded: the owner's
+open decisions include ``The Zenodo package of the 310 data'', with its check's ``issue A (personal data in files)''
+(\dirn{archive/es7-2026-10-19/results/STATUS20261127}, \S5, item~4). The same status page of 27~November 2026 counts
+7.8~GiB of ``the data that the ES(8)~$\le$~310 re-check reads'', with no off-site copy, and adds: ``The Mac may hold
+copies of some campaign data; that was not checked.'' (\S3.) The newest status page on \texttt{main} still lists the
+``Upload of the folders held back'' among the owner's open decisions
+(\dirn{archive/es7-2026-10-19/results/STATUS20261201}, \S4). As recorded on \texttt{main}, the only copies of the search
+data that the records account for are on the workstation.
+
+\paragraph{What Git holds of the check.} The committed logs identify the inputs by hash. The file
+\dirn{experiments/omission-compact-checker-2026-11-05/logs/es310/final310-compact.json} records the SHA-256 of the
+compiled file of each of the 4,432 modules outside the library that the final check imported, and
+\dirn{experiments/omission-compact-checker-2026-11-05/logs/es310/coverage-complete.json} the SHA-256 of the table of the
+4,096 contexts and of the merged manifest of the export. For the 2,136 contexts that the Mac closed, 2,114 of which were
+imported, \dirn{archive/es7-2026-10-19/results/ES8B64MAC20261110/logs/bundle-SHA256SUMS} gives the SHA-256 of every
+result and tree file as the Mac wrote it. The residual tree, whose branch with state~0 occupied (437,579 leaves) is the
+certificate of the residual bound, is in Git (\dirn{experiments/omission-final313-2026-10-11/certificate}). The 4,096
+certificate modules of the balanced side are not: they ``are generated by the recorded pipeline, not stored in Git''
+(\dirn{math.md}, \S6.8).
+
+\paragraph{Without the search data.} RESULTS.md goes on: ``without them the search must be run again''. Its 4,096
+contexts can be cut again from the budget-63 tree of row~A3, one of the files that the snapshot leaves out
+(Section~\ref{sec:I-8.repo}). A second run of the search need not give the same trees. Two pilot contexts run again on
+the Mac gave
+trees of 593 and 1,211 nodes, against 611 and 1,209 on the workstation, because the linear-programming solver ``can
+return a different optimum of a degenerate LP on another platform''; in the same record's words, ``Each tree is
+replayed exactly on its own, so this is not a soundness issue''
+(\dirn{archive/es7-2026-10-19/results/ES8UPPER20261105}, section on the Mac share). Such a run therefore gives other
+certificate files, which the pipeline must export and Lean must check again, at the cost given in
+Table~\ref{tab:I-8.costs}.
+
+\paragraph{Replays.} The final check imports compiled files that are pinned by SHA-256 and does not compile them again
+(Remark~\ref{rem:S-VERDICT.limits}(2), which quotes \dirn{REVIEW.md} for both theorems). The records report no replay of
+the final environment of this theorem by a second kernel checker. A table of the results of 18~November 2026 lists an
+``optional independent kernel replay (lean4checker not run per the records)'' among the open items of row~A1
+(\dirn{archive/es7-2026-10-19/results/NOVELTY20261115/NOVELTY_MAP_1118.md}), and for the compact recheck of
+$\ES(8)\le311$ the checker's record says that such a replay ``is optional and was not done''
+(\dirn{experiments/omission-compact-checker-2026-11-05/README.md}).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The bound \texorpdfstring{$\ES(8)\le302$}{ES(8) <= 302}}\label{sec:I-8.302}
+
+\paragraph{The import closure.} The Lean module of the end theorem (Section~\ref{sec:I-7}) imports 69,731 modules. The
+module also proves the same statement for 304 points from the same hypotheses, by the Lean check of a balanced tree of
+budget~67 (Appendix~\ref{sec:I-A}), so the modules of that check are in the closure too. The record
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined} accounts for the sources of the 69,731 modules as in
+Table~\ref{tab:I-8.closure} (its folder \dirn{closure-src}).
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{0.84\linewidth}@{}}
+\toprule
+modules & where the source is\\
+\midrule
+4,811 & public: Lean~4.24.0 and Mathlib \texttt{f897ebcf} with its packages\\
+427 & in Git: the library and record directories of the repository\\
+198 & in Git, copied into the folder \dirn{closure-src} of the record: 149 generated sources of the geometric chain of the
+compact check of $\ES(8)\le311$, the 40 files of the library of the residual slices, and 9 assembly files of the check
+of the budget-67 tree\\
+64,295 & not in Git (``about 190 GB of text''): the generated modules of the budget-69 tree (32,953), of the residual
+slices (23,135) and of the budget-67 tree (8,207); their generators are in Git, and most of these sources were deleted
+after the checks (see the text)\\
+\bottomrule
+\end{tabular}
+\caption{The sources of the 69,731 modules that the end theorem of $\ES(8)\le302$ imports, as the record
+FORMAL20261122\slash combined accounts for them (state of 26~November 2026).}
+\label{tab:I-8.closure}
+\end{table}
+
+\paragraph{Generated sources.} After the checks had been accepted, the generated sources were deleted on the
+workstation: the 32,953 chunk sources of the budget-69 tree
+(\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fv302}), 23,098 source files of the residual slices
+(\dirn{archive/es7-2026-10-19/results/FORMAL20261122/res-slices-fv}) and 8,198 chunk sources of the budget-67 tree
+(\dirn{archive/es7-2026-10-19/results/ES304N20261119}). Kept on the workstation were, among others, the joining modules
+of the slices and 9 pilot modules of the budget-67 check, ``which came from a pilot exporter that is not in git''
+(ES304N20261119); for these 9 the generator is not in Git. ``Regenerating them was tested on samples, not in
+full.'' (\dirn{REVIEW.md}, \S5.) The samples were these. For the budget-69 tree, 137 modules of 83 contexts came out
+byte for byte equal (FORMAL20261122\slash fv302); that regeneration ran under Python~3.13.18, and ``another interpreter
+version is untested'' (same record). For the residual slices, 327 modules of 25 units in five ranges of the largest
+slice, and 299 modules of four other slices, came out equal to the campaign's files and to their manifest hashes
+(FORMAL20261122\slash res-slices-fv). For the budget-67 tree, 44 modules, those of 20 randomly chosen contexts and of
+the 12 contexts outside the pilot that span several modules, came out byte-identical (ES304N20261119).
+
+\paragraph{Trees, compiled files and proofs.} The trees from which the sources are generated are kept on the
+workstation, in the private release \texttt{trees-302-20261126} (46 parts, 85.9~GB in all; GitHub's SHA-256 of every
+part equals the local one) and in the Drive archive (\dirn{REVIEW.md}, \S4;
+\dirn{archive/es7-2026-10-19/results/CLEANUP20261126}; CLEANUP20261130). The compiled files of the closure took
+264.0~GiB on 27~November 2026 (STATUS20261127, \S3). The record of the end theorem says: ``the oleans listed in
+\texttt{closure3.tsv} are the evidence of this theorem; no cleanup may delete them''. They are on the workstation and in
+the Drive archive, whose restore instructions list them as one set to be restored together (RESTORE.md, \S4). The list
+of their hashes, \texttt{closure3.tsv} (17~MB), stays in the work directory; Git holds its SHA-256 and a SHA-256
+digest of the sorted list of module names with their hashes
+(\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/data/audit3.json}). None of the 2,759 proofs
+of the verdicts is in Git. Section~\ref{sec:S-CERT.storage} says where they are kept: since 2~December 2026 the 105 cube
+proofs of hypothesis H-N66C exist only in the Drive archive, and the other 2,654 proofs are on the workstation and in
+the Drive archive (STATUS20261127, \S3; CLEANUP20261130).
+
+\paragraph{One build.} The end theorem was built once, on the workstation. Its import audit found that
+``69,731/69,731 olean sha256 equal their pins'' (FORMAL20261122\slash combined, part~3), and its final check does not
+compile the imported files again (Remark~\ref{rem:S-VERDICT.limits}(2)). A rebuild from the trees has not been run
+(Section~\ref{sec:I-8.open}).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Costs}\label{sec:I-8.costs}
+
+Table~\ref{tab:I-8.costs} gives the measured cost of each check, as the records give it. A second check by another
+LRAT checker is not the certificate; its caveats are in Remark~\ref{rem:S-VERDICT.secondcaveats}.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
+\toprule
+check & needs, outside Git & time & memory\\
+\midrule
+$\ES(8)\le310$: the Lean run (Section~\ref{sec:I-6}) & the search data (workstation only); the \texttt{build/}
+directory & 36.7 CPU-h of Lean for the 4,096 chunk modules, the root module and the final module, of which 3,024
+modules (15.2 CPU-h) ran on 10~November; root module 61~s & 20.7~GB peak (root module); assembly under the memory cap
+\texttt{24G}\\
+the parts reused from row~A2 (residual side, geometric chain) & the \texttt{build/} directory & about 10 CPU-h for the
+whole compact check of $\ES(8)\le311$: 7.3 for the certificate modules of both sides, about 2.7 for the 196 modules of the
+chain & up to 28.68~GiB for one module of the chain\\
+$\ES(8)\le302$: the end theorem, with the compiled files kept & the compiled files (workstation, Drive archive) &
+3~h~54~min wall & 5.0~GB\\
+negative control: the same proof cannot give 301 & as above & 2~h~35~min & as above\\
+import audit & as above & 2~h~24~min + 4~min & as above\\
+$\ES(8)\le302$ from scratch & the trees (workstation, Drive archive, private release) & at least 675 CPU-h (about 2--3
+days on 16 cores): budget-69 tree 245 CPU-h (32,953 modules), slice s35\_20 335 CPU-h (21,495), budget-67 tree 72 CPU-h
+(8,217),\textsuperscript{a} the other slices and libraries not summed (s35\_19 alone 22 CPU-h) & 0.4--0.5~GB per module
+(median), up to 1.5~GB; the root of s35\_20 built as sub-roots of up to 2.6~GB each\\
+the 2,759 verdicts, by \cakelpr{} \texttt{c14ff498\dots} & the kept proofs (Section~\ref{sec:S-CERT.storage}) &
+H-N66C: 4.9~h on the 105 kept proofs (121~GB compressed), or a re-solve with CaDiCaL~2.1.3, 36.5~h;\textsuperscript{b}
+H-N66R and H-ROWS: 2,654 kept proofs, per-job times in the records of their re-checks & heap 4--8~GB per proof\\
+second checks & the kept proofs & 4,016~s for 2,654 proofs (Lean core's LRAT checker); 9,215~s of checker time for the
+105 cube proofs (the streaming checker) & 4.7~GB peak; 1.0~GB peak\\
+trust item (E1): the printed texts against the certified files & none & minutes & up to 2.5~GB\\
+\bottomrule
+\end{tabular}
+\caption{Measured costs of the checks of the two theorems. Sources: \dirn{REVIEW.md}, \S4, which says that its
+``Times and memory were measured on one machine: AMD Ryzen 9 9950X3D (16 cores), about 60 GiB RAM, NVMe disk''; for the
+rows on $\ES(8)\le310$ and on the parts reused from row~A2 also the section of 10~November 2026 and the cost table of the
+compact recheck of $\ES(8)\le311$ in \dirn{experiments/omission-compact-checker-2026-11-05/README.md}, both measured on
+the workstation. CPU-h means
+CPU-hours. (a)~8,217 is the number of modules of the check of the budget-67 tree in the import closure
+(FORMAL20261122\slash combined, \dirn{data/audit3.json}); 8,207 of them are generated modules
+(Table~\ref{tab:I-8.closure}). (b)~The sums, over the 105 cubes, of the recorded times of the single-threaded solver
+runs and of the \cakelpr{} runs of the re-solve of 25--26~November 2026
+(\dirn{archive/es7-2026-10-19/results/N66N20261113/receipts/resolve-20261126}). STATUS20261127, \S4, gives ``104.2 CPU-h
+(36.5 h)'' for that re-solve; the re-solve's own plan gives 104.2~h as the sum of the solve times recorded in the
+original campaign, in an estimate that it labels HEURISTIC.}
+\label{tab:I-8.costs}
+\end{table}
+
+The searches that produced the certificates are needed again only if their outputs are lost. Of the budget-64 search,
+the Mac's share of 2,047 contexts took 1,182,893 CPU-seconds (328.6 CPU-hours), with 15 workers in 22~h~53~min, and its
+later run of 89 further contexts took 82,366 CPU-seconds (22.9 CPU-hours) (ES8B64MAC20261110). For the 1,982 contexts
+closed on the workstation the records cited here give no measured CPU time; they record 10,214,522 nodes of the
+budget-64 search for these contexts (ES8UPPER20261105). Figures that the records label as projections or as HEURISTIC,
+such as the estimates made before a search or a Lean campaign, are not used here as costs.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{What has not been tested, and the deposit}\label{sec:I-8.open}
+
+\paragraph{Restore tests.} Between 30~November and 2~December 2026, 144 folders were copied into the Drive archive and
+read back in full (Section~\ref{sec:S-CERT.storage}). Its restore instructions were tested on 1 and 2~December 2026 on
+the workstation, with the original folders hidden: the environment (the Lean toolchain, the Mathlib packages, the
+checkers and a Git bundle of the repository) was restored with every hash equal; the records CATALANLEAN20261201,
+ROWC7LEAN20261201 and OCT9LEAN20261201 were rebuilt with the recorded hashes; and restored proofs of rows C5 and D11 were
+accepted by the restored \cakelpr{} (CLEANUP20261130, \S2). Neither check of this paper was among the tests. RESTORE.md
+lists as not tested ``another computer; another operating system; the folders that are linked together (§4); the 302
+chain (hundreds of CPU-hours)'', and the record adds: ``The Drive copy is one copy at one provider; nothing checks the
+data again after today.'' (CLEANUP20261130, \S8.)
+
+\paragraph{The deposit.} There is no public deposit. RESULTS.md says of the search data of $\ES(8)\le310$: ``A public
+deposit of them is planned, and its identifier will be added here''; at commit \texttt{997b1f3c9} no identifier has been
+added. Apart from the Lean toolchain and Mathlib, none of the inputs outside Git that this section names is public:
+the search data of $\ES(8)\le310$ are on the workstation; the \texttt{build/} directory of the checker, and the trees, the compiled files and the kept proofs of
+$\ES(8)\le302$, are on the workstation, in the Drive archive or in a private release, and the 105 cube proofs only in the
+Drive archive. The supplementary material of this paper~\cite{Supp} is therefore, for now, the record directories of the
+repository. The commit to be cited and a public deposit with an identifier are open items for the author, as the
+entries~\cite{Repo,Supp} of the bibliography say; for the search data of $\ES(8)\le310$, a deposit depends on the
+owner's decision on the personal data in the held-back folders (STATUS20261127, \S5, item~4).

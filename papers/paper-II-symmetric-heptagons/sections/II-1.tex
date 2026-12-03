@@ -1,0 +1,458 @@
+% II-1.tex -- Paper II ("Symmetric point sets and convex heptagons"), unit II-1: introduction and credit.
+% refs out: sec:II-0 sec:II-2 sec:II-3 sec:II-4 sec:II-5 sec:II-6 sec:II-7 sec:II-8 sec:II-9 sec:II-10 sec:II-11 sec:II-A sec:II-B sec:II-C sec:II-OPEN def:S-DEF.es def:S-DEF.gp def:S-DEF.convex def:S-DEF.invariant def:S-DEF.isometry def:S-DEF.rotation def:S-DEF.reflection def:S-DEF.symmetric def:S-DEF.symmax lem:S-DEF.order rem:S-DEF.centre sec:S-DEF.labels def:S-VERDICT.modulo def:S-VERDICT.trust sec:S-CERT sec:S-CERT.storage def:S-MIRROR.etv thm:S-MIRROR.baek sec:S-ENCB
+% Writer draft of 4 December 2026.
+% Sources (repository branch main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md:1-31, 115-142, 181-182; R/WRITEUP/SYMMETRIC.md:11-18, 43-49, 74-79, 106-117, 144-146, 164-176, 280-308;
+%   R/THMA20261201/README.md:1-12, 40-56, 56-66, 100-118, 135; R/FIVELEAN20261201/README.md:1-30; R/SYM5/README.md:15-36;
+%   R/SYMMAX/README.md:8-30; R/C4CUT/README.md:8-18; R/FORMAL20261122/fourfold/README.md:37-39, 112-119;
+%   R/MIRRORETV/README.md:18-26, 200-225; R/SYMLEAN/mirror/README.md:25-35; R/SYM2/README.md:1-34;
+%   R/SYMEVEN/README.md:10-22, 210-219; R/CENTRALLEAN20261201/README.md:1-29; R/ES7SPLIT/README.md:28-46, 288-306;
+%   R/NOVELTY20261115/WATCH_1118.md:229-239; R/MIN12LEAN20261201/README.md:1-51; docs/MINIMAL12_OBSTRUCTION.md:1-24,
+%   180-280; R/LIT/RELATED.md:16-50, 212-240, 268-278; R/LIT/searches.tsv (rows of 24 and 25 Nov 2026);
+%   R/C6C7REVIEW/LITERATURE.md:9-33; R/ETV7SAT20261113/README.md:20-40, 405-423; R/WRITEUP/note/symmetric_es7.tex:46;
+%   R/WRITEUP/P1/p1.tex:90-120, 251-284 (wording of the credit of k <= 6 and of the quotation of SMQH, section 7);
+%   R/SYMLEAN/README.md:172-174; R/SYMLEAN/mirror/README.md:32-34; R/ES7SPLIT/README.md:90-97.
+%   Lean declarations read for the prose statements of the results (no Lean name is printed in this unit):
+%   R/FIVELEAN20261201/src/Five/ThmA.lean:14-27, RowC4.lean:13-15, RowC7.lean:13-18; R/THMA20261201/src/ThmA/RowC2.lean:6-8,
+%   ThmA/Main.lean:22-25, GeoAng/HalfSym.lean:13-20; R/FORMAL20261122/fourfold/src/Geo4/Main4.lean:100-106, 126-142;
+%   R/SYMLEAN/mirror/ReductionThreeClasses.lean:493-510, 890-900, 3526-3530, 4286-4305;
+%   R/ROWC7LEAN20261201/src/RowC7/Main.lean:16-20; R/MIRRORGEN20261201/src/MirrorGen/Theorem.lean:16-29, 216-229;
+%   R/MIRRORVALUES20261201/src/MirrorValues/Main.lean:16-22, 89-90; R/SPLITLEAN20261201/src/Split/Main.lean:17-47,
+%   Theorems.lean:218-226, 275-281, 507-508; R/CENTRALLEAN20261201/src/Central/General.lean:794-796; R/MIN12LEAN20261201/src/Minimal12.lean:62-83,
+%   571-578.
+%   Branch records (heads read in the worktrees): mac-finish-2026-12-01 @ c33a39a36 and es-mac-2026-11-21 @ ee7994318,
+%   the records named in subsection sec:II-1.unmerged.
+%   Plan and corrections: inv/PLAN.md sections 0-2, 4 (outline and 4.1-4.12), 6, 7 (R-C1, R-C2, R-C3, R-C5, R-C11, R-L2,
+%   R-L2b, R-L3, R-L4, R-L6, R-M1-R-M8, R-N1, R-N3, R-S8); inv/CRITIC.md sections 4.2, 6 (items 11, 14), 8.2, 9.2 (N1), 10, 11;
+%   inv/inv-LIT-credits.md sections 1.5, 2.C, 3, 5.4, 6.2; inv/inv-MAC-branch-records.md sections 3-5, 8-10;
+%   build/requests/BIB.txt (no repository web address; read status of cited works).
+% refs out (other units of Paper II, section labels only): sec:II-0 sec:II-2 sec:II-3 sec:II-4 sec:II-5 sec:II-6
+%   sec:II-7 sec:II-8 sec:II-9 sec:II-10 sec:II-11 sec:II-A sec:II-B sec:II-C sec:II-OPEN
+%   (sec:II-0 is the label of the unnumbered section "Results and what is and is not claimed", referred to by name with
+%   \hyperref; sec:II-OPEN is the appendix "Open items before circulation", unit II-OPEN).
+% refs out (shared blocks; S-DEF, S-VERDICT and S-CERT are input by II-2, S-MIRROR by II-4, S-ENCB by II-7):
+%   def:S-DEF.es def:S-DEF.gp def:S-DEF.convex def:S-DEF.invariant def:S-DEF.isometry def:S-DEF.rotation
+%   def:S-DEF.reflection def:S-DEF.symmetric def:S-DEF.symmax lem:S-DEF.order rem:S-DEF.centre sec:S-DEF.labels
+%   def:S-VERDICT.modulo def:S-VERDICT.trust sec:S-CERT sec:S-CERT.storage def:S-MIRROR.etv thm:S-MIRROR.baek sec:S-ENCB
+% Labels defined here: sec:II-1 sec:II-1.problem sec:II-1.symmetric sec:II-1.results sec:II-1.credit sec:II-1.outline
+%   sec:II-1.unmerged
+% This unit has no theorem, lemma, proposition, corollary or definition environment: each result is described in prose
+%   with the leading words of its RESULTS.md label, quoted, and is stated and proved, with its status line, in the
+%   section named. Statement map: empty.
+
+\section{Introduction}\label{sec:II-1}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+We name the records of the project by their directories under \dirn{archive/es7-2026-10-19/results} of its
+repository~\cite{Repo}, on the branch \texttt{main} at commit \texttt{997b1f3c9} unless another branch is named, and we
+call the repository's file \dirn{RESULTS.md} \emph{the index}. The record directories of the rows of the index that this
+paper treats, C1 to~C11, form its supplementary material~\cite{Supp}.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The problem}\label{sec:II-1.problem}
+
+For $k\ge3$ let $\ES(k)$ be the least $N$ such that every set of at least $N$ points in general position in the plane
+contains $k$ points in convex position (Definitions~\ref{def:S-DEF.gp}, \ref{def:S-DEF.convex}
+and~\ref{def:S-DEF.es}). Erd\H{o}s and Szekeres proved that $\ES(k)$ exists~\cite{ES35}, constructed $2^{k-2}$ points in
+general position without $k$ points in convex position~\cite{ES61}, and conjectured that $\ES(k)=2^{k-2}+1$. The
+conjecture holds for $k\le6$: $\ES(4)=5$ (E.~Klein, see~\cite{ES35}), $\ES(5)=9$ (Makai, as reported
+in~\cite[p.~463]{ES35}, and Makai and Tur\'an according to~\cite{ES61}; unpublished; a published proof is due to
+Kalbfleisch, Kalbfleisch and Stanton~\cite{KKS70}), and $\ES(6)=17$, proved by Szekeres and Peters with a computer
+search~\cite{SP06}; later computer proofs of $\ES(6)=17$ include~\cite{Mar19,HS24}.
+
+The smallest open case is $k=7$. The construction of~\cite{ES61} gives $\ES(7)\ge33$; in the project's library this
+construction is Lean-checked for every $k$ (row~B3 of the index, label ``Lean-checked (library, CI)''). The best
+peer-reviewed upper bound that the project's literature searches found is the bound
+\[
+  \ES(k)\le\binom{2k-5}{k-2}-\binom{2k-8}{k-3}+2\qquad(k\ge6)
+\]
+of Nassajian Mojarrad and Vlachos~\cite[Theorem~1.1]{MV16}, which gives $\ES(7)\le113$; Schroeder's
+preprint~\cite{Sch26}, which is not peer-reviewed, states $\ES(7)\le81$
+(\dirn{archive/es7-2026-10-19/results/LIT/RELATED.md}, \S1 and \S6).
+Asymptotically $\ES(k)=2^{k+o(k)}$, by Suk~\cite{Suk17}, with a better error term in~\cite{HMPT20}. This paper does not
+change these bounds; in the words of the index, ``ES(7) itself is open, and nothing here improves its unrestricted
+bounds.'' (\dirn{RESULTS.md}, lines 125--126.) Its subject is the case of symmetric point sets.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Symmetric point sets}\label{sec:II-1.symmetric}
+
+A point set $S$ is invariant under a map $g$ of the plane if $g(S)\subseteq S$ (Definition~\ref{def:S-DEF.invariant}).
+We consider maps $g$ other than the identity that preserve Euclidean distances or are affine bijections
+(Definition~\ref{def:S-DEF.isometry}); among them are the rotations of order $m$ about a point and the reflections in
+lines (Definitions~\ref{def:S-DEF.rotation}, \ref{def:S-DEF.reflection} and~\ref{def:S-DEF.symmetric}). For such a
+symmetry type, $N_{\mathrm{rot}}(m,k)$ and $N_{\mathrm{refl}}(k)$ denote the largest number of points of a set in
+general position with a rotation of order $m$, respectively a reflection, and without a convex $k$-gon
+(Definition~\ref{def:S-DEF.symmax}). The index writes N(3-fold), N(half-turn), N(mirror) and $N_{\mathrm{mirror}}(k)$
+for these numbers; we keep $N(n,a,b)$ for the Erd\H{o}s--Tuza--Valtr function (Definition~\ref{def:S-MIRROR.etv}),
+a different function.
+
+Imposing a symmetry shrinks the search space, and optimality may be easier to prove for structured sets. Subercaseaux,
+Mackey, Qian and Heule~\cite{SMQH25} built rotational symmetry into SAT encodings, combined them with a local-search
+realizer, and found fourfold and fivefold symmetric $16$-point sets without a convex hexagon~\cite[\S6.1,
+App.~C]{SMQH25}; see also Mackey's thesis~\cite{Mac25}. For $k=7$ they observed that a $32$-point set without a convex
+heptagon can have rotational symmetry of order $1$, $2$ or $4$ only, and they stated that no realizable fourfold
+symmetric $32$-point set without a convex heptagon exists~\cite[\S6.2]{SMQH25}. Their conclusion lists the realization
+of a twofold symmetric $32$-point set without a convex heptagon as future work and says~\cite[\S7]{SMQH25}: ``for the
+Erd\H{o}s--Szekeres problem, we suspect that there are symmetric constructions for all $k\ge7$, and proving this could
+represent progress toward the conjectured bound $g(k)=2^{k-2}+1$, since it might be easier to prove optimality for more
+structured solutions.''
+
+This paper treats $k=7$ for every type of symmetry. Its main result says that no set of at least $33$ points in general
+position with a nontrivial symmetry is a counterexample to $\ES(7)=33$, modulo SAT verdicts (Theorem~A below). It also
+determines, modulo SAT verdicts, the largest heptagon-free set of each symmetry type. As the records put it, for
+$k=7$ these results bear on the suspicion just quoted: heptagon-free $32$-point sets exist with a half-turn and with a
+reflection, while every set of $32$ or more points in general position with a rotation of order at least $3$ contains a
+convex heptagon, the latter modulo SAT verdicts (\dirn{archive/es7-2026-10-19/results/WRITEUP/SYMMETRIC.md}, \S0;
+row~C7 of the index). We list the results now, and the credit after them.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Results}\label{sec:II-1.results}
+
+We describe the results in the order of the index, rows C1 to~C11. Each comes with the leading words of its status
+label in the index, quoted (\S\ref{sec:S-DEF.labels}); the full label is in its status line, in the section named,
+and the table in~\hyperref[sec:II-0]{``Results and what is and is not claimed''} collects them. A label ``Lean-checked
+modulo $N$ CERTIFIED verdicts'' means that the Lean theorem takes as hypotheses that $N$ explicit CNF formulas, printed
+by programs defined in Lean, are unsatisfiable, and that the record has, for each of them, an LRAT proof accepted by the
+verified checker \cakelpr{} (Definition~\ref{def:S-VERDICT.modulo}). Such a result also rests on the trust items
+(E1)--(E6) of Definition~\ref{def:S-VERDICT.trust}; of these, (E3), that \cakelpr{} reads each file as Lean's parser
+does, is tested, not proved. The LRAT proofs of the verdicts are kept outside the repository and are not public
+(\S\ref{sec:S-CERT.storage} and Appendix~\ref{sec:II-A}). The proofs written in this paper are expositions of the
+recorded Lean proofs: written proofs, not refereed. The results themselves are not refereed.
+
+\paragraph{Theorem A (row C1; Sections~\ref{sec:II-3} and~\ref{sec:II-8}).} Let $S$ be a set of at least $33$ points
+in general position, and let $g$ be a map of the plane other than the identity that preserves Euclidean distances or
+is an affine bijection, with $g(S)\subseteq S$. Then $S$ contains $7$ points in convex position. Label: ``Lean-checked
+modulo 2,732 CERTIFIED verdicts since 1 Dec'': the $2{,}345$ verdicts of the half-turn class (row~C3) and the $387$ of
+the threefold class (row~C2); ``the fivefold case (C4) needs no verdict''; ``trust items E1--E6 (E3 tested, not
+proved)''.\footnote{The index adds ``Reviewed by AI models, not by a person''. That review was of the record
+THMA20261201 only, whose forms of Theorem~A take $2{,}733$ verdicts
+(\dirn{archive/es7-2026-10-19/results/THMA20261201/README.md}, lines 1 and 4--5); the record FIVELEAN20261201, which states Theorem~A modulo $2{,}732$ verdicts and is also the record of
+row~C4, says: ``Not refereed; not reviewed by anyone.''
+(\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201/README.md}, line~3.)} The forms of Theorem~A for Mathlib's
+Euclidean plane take $2{,}733$ verdicts: these $2{,}732$ and one more, for a fivefold text (Section~\ref{sec:II-8}).
+The bound is sharp: heptagon-free sets of $32$ points with a half-turn and with a reflection exist (row~C7).
+
+Section~\ref{sec:II-3} reduces Theorem~A to five classes of sets. A distance-preserving map $g\ne\mathrm{id}$ that maps
+a finite set of at least two points into itself is a rotation by a root of unity about some point or a reflection in a
+line, and an affine symmetry is reduced to this case by a linear change of coordinates. What remains are five
+statements, each asserting a convex $7$-gon in a set in general position: for $34$ points invariant under a half-turn,
+$33$ points invariant under the rotation by $2\pi/3$ and $35$ points invariant under the rotation by $2\pi/5$, in each
+case about a centre that is not a point of the set, and for two classes of sets invariant under a reflection ($33$
+points, exactly one of them on the mirror; $34$ points, none on it). The reduction is Lean-checked with no SAT input, and so are the two mirror
+classes; the other three are hypotheses of the reduction, which the following results discharge.
+
+\begin{itemize}
+\item \emph{Reflections (row C6; Section~\ref{sec:II-4}).} A set in general position that is invariant under the
+  reflection in some line and has no convex $7$-gon has at most $32$ points. Label: ``Lean-checked without SAT input: it
+  follows from Baek's theorem (Eur. J. Combin. 124 (2025) 104085; the repository's adapted formalization) through the
+  mirror reduction''.
+\item \emph{Half-turns (row C3; Section~\ref{sec:II-5}).} Every set of at least $33$ points in general position that is
+  invariant under the half-turn about some point contains a convex $7$-gon. Label: ``Lean-checked modulo 2,345
+  CERTIFIED verdicts since 1 Dec''. The proof encodes the points by their angular order about the centre; the
+  verdicts are for a cover of the outer layer, eight covers of the second layer with $8\cdot287$ pieces, and $40$
+  hexagonal hulls.
+\item \emph{Threefold rotations (row C2; Section~\ref{sec:II-5}).} Every set of at least $32$ points in general position
+  that is invariant under a rotation of order $3$ about some point contains a convex $7$-gon. Label: ``Lean-checked
+  modulo 387 CERTIFIED verdicts since 1 Dec''. The encoder is the same angular encoder, with the signs of the
+  brackets, which are constants of the formula for the half-turn, as unknowns; the $387$ verdicts are those of a top
+  cover and $386$ further pieces, at the splitting depth that was certified.
+\item \emph{Fivefold rotations (row C4; Section~\ref{sec:II-6}).} Every set of at least $32$ points in general position
+  that is invariant under a rotation of order $5$ about some point contains a convex $7$-gon. Label: ``Lean-checked since
+  1 Dec, no hypotheses and no SAT verdict''. Here the formula of the angular encoder for $35$ points is refuted inside
+  Lean: a refutation with $44{,}273$ formula clauses, $19{,}258$ learned clauses and $340{,}927$ hints is checked by a
+  unit-propagation checker that Lean's kernel evaluates.
+\item \emph{Fourfold rotations (row C5; Section~\ref{sec:II-7}).} Every set of at least $29$ points in general position
+  that is invariant under a rotation of order $4$ about some point contains a convex $7$-gon, provided one explicit CNF
+  text is unsatisfiable. Label: ``Lean-checked modulo one CERTIFIED verdict since 30 Nov''. The formula is that of
+  encoder~B (\S\ref{sec:S-ENCB}) with $1{,}479$ realizability cuts whose validity Lean's kernel checks: $1{,}473$ from
+  three-term Grassmann--Pl\"ucker relations and $6$ from biquadratic final polynomials. Theorem~A does not need this
+  case; row~C7 does.
+\end{itemize}
+These sizes are those of the Lean theorems. The result cells of the index state the threefold case for $33$ points,
+the half-turn case for $34$ points and the fivefold case for at least $35$ points. No set in general position with
+these symmetries has $32$ points and a threefold rotation, $33$ points and a half-turn, or $32$ to $34$ points and a
+fivefold rotation, so the Lean forms concern the same sets as ``at least $33$'', ``at least $34$'' and ``at least
+$35$'' points.\footnote{Let $S$ be in general position with at least three points. If $S$ is invariant under the
+half-turn about $c$ and $c\in S$, then for $q\in S\setminus\{c\}$ the three distinct points $q$, $c$, $2c-q$ of $S$
+lie on a line; so $c\notin S$, the points of $S$ fall into pairs $\{q,2c-q\}$, and $|S|$ is even. The square of a
+rotation of order $4$ about $c$ is the half-turn about $c$, so with such a rotation $c\notin S$ again and every orbit
+has $4$ points: $|S|$ is a multiple of $4$. Under a rotation of prime order $p$ about $c$ every point other than $c$
+has an orbit of exactly $p$ points, so $|S|$ is $tp$ or $tp+1$ for some $t$. The proofs in Sections~\ref{sec:II-3}
+and~\ref{sec:II-5} to~\ref{sec:II-7} use these facts.}
+
+\paragraph{The largest symmetric heptagon-free sets (row C7; Section~\ref{sec:II-8}).} Among sets in general position
+without a convex $7$-gon, the largest that are invariant under the rotation by $2\pi/m$ about some point have $31$
+($m=3$), $28$ ($m=4$), $31$ ($m=5$), $30$ ($m=6$) and $32$ ($m=2$, the half-turn) points, and the largest invariant
+under a reflection have $32$; for $n\ge7$ a finite set invariant under the rotation by $2\pi/n$ about $c$ and without a
+convex $7$-gon is contained in $\{c\}$, without any assumption of general position. By
+Lemma~\ref{lem:S-DEF.order}(b) the five numbers for rotations are $N_{\mathrm{rot}}(m,7)$, and the number for
+reflections is $N_{\mathrm{refl}}(7)$. Label: ``Lean-checked modulo 2,733 CERTIFIED verdicts since 1 Dec, as one
+theorem''; ``the verdicts of C1 (2,732) and of C5 (1). The mirror value and the orders at least 7 need none.
+Lower bounds: EXACT point sets, each checked by two exact methods, and Lean-checked since 26 Nov (kernel evaluation,
+standard axioms)''. These $2{,}733$ verdicts are thus not the $2{,}733$ of the Mathlib-plane forms of
+Theorem~A, whose additional verdict is fivefold, not fourfold; the form of the theorem in the record
+ROWC7LEAN20261201 takes both, $2{,}734$ in all (Section~\ref{sec:II-8}). Appendix~\ref{sec:II-B} gives the coordinates
+of the six extremal sets.
+
+\paragraph{Mirror sets and the Erd\H{o}s--Tuza--Valtr function (row C8; Section~\ref{sec:II-4}).} For every $j\ge2$
+both maxima exist and $N_{\mathrm{refl}}(2j)=2N(2j,j,2j)+2$, $N_{\mathrm{refl}}(2j-1)=2N(2j-1,j,2j-1)$; and
+$N_{\mathrm{refl}}(k)=2,4,8,12,32,46$ for $k=3,\dots,8$. Label: ``Lean-checked since 1 Dec, no hypotheses, no SAT
+input''.
+
+\paragraph{Splits of heptagon-free sets (row C9; Section~\ref{sec:II-9}).} Let $S$ be a set of at least $33$ points in
+general position without a convex $7$-gon, $z$ a point outside the convex hull of $S$ or a nonzero direction, and
+$S=A\cup B$ a split of $S$ seen from $z$, with $B$ the part on the side of $z$ and at least two points in each part.
+Then either $B$
+is a $z$-cap of at most $6$ points in convex position, no three of which form a $z$-cup, and $A$ contains all but at
+most $6$ points of $S$, a $z$-$4$-cap and no $z$-$5$-cap; or $A$ is a $z$-cup of at most $6$ points in convex
+position, no three of which form a $z$-cap, and $B$ contains all but at most $6$ points of $S$, a $z$-$4$-cup and no
+$z$-$5$-cup. Moreover, a $33$-point set in general position without a convex $7$-gon that has such a split exists if
+and only if $N(7,5,7)\ge27$. Label: ``Lean-checked since 1 Dec, no hypotheses, no SAT input''. Whether
+$N(7,5,7)=26$, the case $(7,5,7)$ of the Erd\H{o}s--Tuza--Valtr conjecture, is open (\dirn{RESULTS.md}, lines
+181--182).
+
+\paragraph{Centrally symmetric sets of $2^{k-2}$ points (row C10; Section~\ref{sec:II-10}).} For $k\ge3$ there is a set
+of $2^{k-2}$ points in general position that is invariant under the half-turn about the origin and has no convex
+$k$-gon if and only if $k\ne4$. The centre is the origin in the Lean statement; any other centre follows by a
+translation (Remark~\ref{rem:S-DEF.centre}). Label: ``Lean-checked since 1 Dec for every k, no hypotheses, no SAT
+input''.
+
+\paragraph{A twelve-element order type (row C11; Section~\ref{sec:II-11}).} There is an abstract order type on twelve
+labels (a uniform acyclic rank-three chirotope satisfying the three-term Grassmann--Pl\"ucker sign conditions) with a
+fixed-point-free symmetry of order~$3$, not realizable by points of the real plane, such that every deletion of one
+label is realizable, some six labels are in abstract convex position and no seven are. The index calls it minimal; the
+Lean statement covers the deletions of one label only. Label: ``Lean-checked since 1 Dec, standard axioms, no SAT
+input''; ``the contraction minors and the group of the reorientation class (the note's item 3) are not in Lean'';
+``novelty not established''.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Prior work and credit}\label{sec:II-1.credit}
+
+\paragraph{What the credit statements mean.} The index fixes the phrase used by the records: ``In these records, `no
+matching prior result was found' means only that none was found in the sources listed in WRITEUP/SYMMETRIC.md
+\S5.'' (\dirn{RESULTS.md}, lines 126--128, where the file name is a link.) We use the phrase only where a record does,
+with its scope, and never as a claim of priority. The
+searches behind it are dated: the record's list of 1 November 2026
+(\dirn{archive/es7-2026-10-19/results/WRITEUP/SYMMETRIC.md}, \S5), the searches of 21 October and 6 November 2026
+(\dirn{archive/es7-2026-10-19/results/LIT}, \dirn{archive/es7-2026-10-19/results/NOVELTY20261106}), a watch of
+18 November 2026 (\dirn{archive/es7-2026-10-19/results/NOVELTY20261115}), arXiv and web searches of 24 November and
+arXiv searches of 25 November 2026, whose record adds: ``Other sources (Zenodo, journals, web) were not searched
+again.'' (\dirn{archive/es7-2026-10-19/results/LIT/searches.tsv}, rows of 24 and 25 November;
+\dirn{archive/es7-2026-10-19/results/LIT/RELATED.md}, \S7.) No later literature check is recorded. The records name sources that were not read and that
+could change a credit: the text of the CICM~2025 chapter of~\cite{SMQH25} (its arXiv version~1 was read), the journal
+versions~\cite{BB26} of~\cite{BB25} and~\cite{BV17} of~\cite{BV15}, the journal paper~\cite{ETV96} of Erd\H{o}s, Tuza
+and Valtr (its content was read through the report~\cite{ETV93} and through~\cite{Bae25,BV15,BB25}), and Dumitru's
+announced second version of~\cite{Dum25}. A fresh search before circulation is an open item
+(Appendix~\ref{sec:II-OPEN}).
+
+\paragraph{Fivefold rotations: Dumitru.} The index credits row~C4 as follows: ``B. C. Dumitru (arXiv:2512.24061)
+reported this bound earlier, which has priority; his proofs are not public''.\footnote{The arXiv metadata
+of~\cite{Dum25} give the author's given name without a middle initial; the records that write the initials B.~C. did
+not verify the middle initial (\dirn{archive/es7-2026-10-19/results/LIT/RELATED.md}, \S6). We write his surname only.} Dumitru~\cite[\S7,
+Table~1, row $5^6$ ($H=30$), baseline]{Dum25} reports an unsatisfiable Kissat run for $33$ points whose six outer
+convex layers are pentagons, with three further points constrained only to lie inside every layer. The record SYM5
+gives the implication in writing: a fivefold symmetric $35$-point set without a convex $7$-gon is seven nested
+pentagons, and deleting two points of the innermost one gives such a configuration. In its words, ``No proof files or
+logs for that run are public. It is an earlier reported computational claim, not an independently verified theorem.''
+(\dirn{archive/es7-2026-10-19/results/SYM5/README.md}, lines 29--30.) For the $31$-point fivefold example of row~C7 the
+same record found no matching prior result in the sources of \dirn{archive/es7-2026-10-19/results/WRITEUP/SYMMETRIC.md},
+\S5.
+
+\paragraph{Fourfold rotations: Subercaseaux, Mackey, Qian and Heule.} The index credits row~C5 as follows: ``The
+statement is due to Subercaseaux, Mackey, Qian and Heule (arXiv:2506.00224, \S6.2); this record adds its Lean check''.
+Their statement is for $32$ points~\cite[\S6.2]{SMQH25}, together with the observation that all solutions of their
+model have one of six inner $12$-point patterns; their last step, that none of these patterns is realizable, is stated
+without a method in arXiv version~1 (\dirn{archive/es7-2026-10-19/results/C4CUT/README.md}, lines 12--16). The value
+$N_{\mathrm{rot}}(4,7)=28$ of row~C7 is also theirs: they report realizable $28$-point restrictions, and the record
+SYMMAX says of this value ``the statement is theirs; our file is an explicit realization''
+(\dirn{archive/es7-2026-10-19/results/SYMMAX/README.md}, line~14). Row~C7 of the index gives the value without this
+credit, and we follow SYMMAX. The cuts of row~C5 use biquadratic final polynomials, a method of Bokowski and
+Richter~\cite{BR90}.
+
+\paragraph{Reflections: Baek, and Balko and Valtr.} The mirror bounds rest on Baek's theorem~\cite[Theorem~1.6]{Bae25},
+the case $a=4$ of the Erd\H{o}s--Tuza--Valtr conjecture, published in a peer-reviewed journal
+(Theorem~\ref{thm:S-MIRROR.baek}). The Lean proofs use the repository's formalization of it, adapted from Baek's
+Lean~4 code~\cite{BaeLean}, and bridge lemmas adapted from Schroeder's archive~\cite{Sch26}
+(\dirn{archive/es7-2026-10-19/results/SYMLEAN/README.md}, lines 172--174). Balko and Valtr had reported $N(7,4,7)=16$
+and $N(8,4,8)=22$ from SAT computations over pseudolinear colourings~\cite{BV15,BV17}. The record of the mirror case
+says that the bound $N_{\mathrm{refl}}(7)=32$ ``is a consequence of Baek's theorem (J. Baek, Eur. J. Combin. 124 (2025)
+104085; arXiv:2206.04260, Theorem 1.6) and the mirror reduction.''
+(\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror/README.md}, lines 32--33.) For the mirror reduction itself and
+for its combination with Baek's theorem, no matching prior result was found in the sources inspected
+(\dirn{archive/es7-2026-10-19/results/WRITEUP/SYMMETRIC.md}, \S1); the only reflection-symmetric
+Erd\H{o}s--Szekeres-type statement found there, by Koshelev and Koshka~\cite[\S9.1.2]{KK26}, concerns empty hexagons, a
+different problem. The $32$-point mirror example of row~C7 was found by search; a $32$-point mirror set also follows
+from the classical construction in Lov\'asz's form, as given by Morris and Soltan~\cite[Theorem~2.6]{MS00}, with the
+cluster at angle $-\theta$ chosen as the mirror image of the cluster at $\theta$
+(\dirn{archive/es7-2026-10-19/results/SYMMAX/README.md}, lines 24--27).
+
+\paragraph{The Erd\H{o}s--Tuza--Valtr function.} The function $N(n,a,b)$ and the conjecture on its values are due to
+Erd\H{o}s, Tuza and Valtr~\cite{ETV96,ETV93}. For the identities of row~C8, for the far-flat lower bound and for the
+derivation of $N_{\mathrm{refl}}(7)=32$ and $N_{\mathrm{refl}}(8)=46$ from Baek's theorem, no matching prior result was
+found in the sources of the record MIRRORETV; the same record says that its lower bound $2^{k-2}$ for odd $k$ is an
+instance of Valtr's construction, and ``This is not a novelty claim.''
+(\dirn{archive/es7-2026-10-19/results/MIRRORETV/README.md}, lines 221--225.) That record also names as antecedents
+the cups--caps theorem of~\cite{ES35} and the block construction of~\cite{ES61}.
+
+\paragraph{Central symmetry: Valtr's construction, Baek and Balko.} The $32$-point half-turn example of row~C7 is an
+explicit case of a construction of Valtr described by Baek and Balko~\cite[\S4, Definition~13, Lemma~14,
+\S6.1]{BB25}. For every odd $k$ that construction, with a centrally symmetric base and each cluster paired with its
+image under the half-turn, gives a centrally symmetric set of $2^{k-2}$ points without a convex $k$-gon
+(\dirn{archive/es7-2026-10-19/results/SYM2/README.md}, lines 24--34). For $k=6$ the fourfold $16$-point sets
+of~\cite[App.~C]{SMQH25} and~\cite[Fig.~3.28]{Mac25} are centrally symmetric, and for every even $k\ge8$ Baek and
+Balko's blow-up lemma~\cite[Lemma~14]{BB25}, applied to either of them, gives such sets; the proof of that lemma is
+omitted in the conference version, and its journal version~\cite{BB26} was not read
+(\dirn{archive/es7-2026-10-19/results/SYMEVEN/README.md}, lines 13--19). Accordingly the index says of row~C10:
+``Existence also follows from published work (Valtr's construction as described by Baek and Balko; the fourfold
+16-point sets of Subercaseaux, Mackey, Qian and Heule)'', and the record SYMEVEN says: ``This is not a novelty claim:
+the statement is implied by the results credited above.'' The Lean proof of row~C10 is a different one: it uses the
+repository's form of the Erd\H{o}s--Szekeres construction, not the blow-up lemma
+(\dirn{archive/es7-2026-10-19/results/CENTRALLEAN20261201/README.md}, \S2).
+
+\paragraph{Half-turn, threefold rotations and Theorem A.} For Theorem~A, for the threefold case and for the half-turn
+case, no matching prior result was found in the sources inspected
+(\dirn{archive/es7-2026-10-19/results/WRITEUP/SYMMETRIC.md}, \S\S0--1). The closest results concern other parameters.
+For $16$ points without a convex hexagon the threefold formula is unsatisfiable~\cite[\S6.1]{SMQH25}, \cite[\S3.2.4]{Mac25},
+and a heptagon-free $32$-point set can have rotational symmetry of order $1$, $2$ or $4$ only~\cite[\S6.2]{SMQH25}.
+Dumitru~\cite[Table~1]{Dum25} reports unsatisfiable runs for two convex-layer templates compatible with threefold
+symmetry ($3^{11}$ and $6,6,6,3,6,6$); a threefold $33$-point counterexample may have any of $144$ layer profiles, so
+these runs do not imply the threefold case. For the half-turn, Subercaseaux et al.\ examined only fourfold symmetry at
+$32$ points and listed a twofold $32$-point realization as open~\cite[\S\S6.2, 7]{SMQH25}, and Krapivin, Przybocki and
+Heule found no realization among $200{,}000$ abstract $32$-point solutions, with no symmetry imposed~\cite[\S6]{KPH26}.
+According to the project's draft note of 1 November 2026, the other recent computational work on the $33$-point
+problem~\cite{KPH26,ZLRO26,Sch26} does not treat symmetric sets
+(\dirn{archive/es7-2026-10-19/results/WRITEUP/note/symmetric_es7.tex}, Section~1); a later search found that Krapivin,
+Przybocki and Heule mention symmetry only by citing~\cite{SMQH25}, and that Georgiev, G\'omez-Serrano, Tao and Wagner
+give $2^{k-2}$-point sets without a convex $k$-gon for $k\le8$, with no symmetry stated~\cite{GGTW25}
+(\dirn{archive/es7-2026-10-19/results/LIT/RELATED.md}, \S6). The statements of Theorem~A and of
+its threefold and half-turn cases were stated, and supported by earlier evidence (older encoders, certificates and
+recorded verdicts), in the project's records of October and November 2026; Appendix~\ref{sec:II-C} describes that
+evidence, with its labels.
+
+\paragraph{Splits: Baek and Balko, and Jav\r{u}rek.} Row~C9 uses Baek's theorem at $n=7$ as a black box. The nearest
+notion of split in the literature is that of a decomposable set of Baek and Balko~\cite{BB25}, one part lying ``deep
+below'' the other, whose recursive theorem gives no statement about a single split. A draft of
+Jav\r{u}rek~\cite{Jav26}, not peer-reviewed, ties the same Erd\H{o}s--Tuza--Valtr case $(7,5,7)$ to $\ES(7)$ through a
+different structure, an uncovered hull vertex, in its Lemma~2. The watch record's verdict is: ``Verdict: related (cite
+both); the z-split statement not found in this search.''
+(\dirn{archive/es7-2026-10-19/results/NOVELTY20261115/WATCH_1118.md}, lines 238--239.) In the equivalence of row~C9,
+the direction from $N(7,5,7)\ge27$ to a $33$-point set with a split is the classical gluing of Erd\H{o}s, Tuza and
+Valtr, a $6$-point cap placed far below the $27$ points; of the other direction (from statement~1, the split, to
+statement~2, the inequality, in its numbering) the record of the written proof says: ``The argument for $1\Rightarrow2$
+is a short combination of the classical cap--cup mechanism with Baek's theorem, so it
+may well be known. Priority is not claimed.'' (\dirn{archive/es7-2026-10-19/results/ES7SPLIT/README.md}, lines 90--97
+and 304--305.)
+
+\paragraph{The twelve-element order type.} Minimal nonrealizable oriented matroids and product certificates are
+classical: Bokowski and Sturmfels constructed infinitely many minor-minimal nonrealizable rank-three
+chirotopes~\cite{BS89MZ}, product certificates and their symmetry reduction go back to Bokowski and
+Richter~\cite{BR90}, and the discovery workflow, floating-point Grassmann--Pl\"ucker linear programs followed by exact
+certificates, is Scheucher's~\cite[\S\S4.3.3, 5.2]{Sche14} (\dirn{docs/MINIMAL12_OBSTRUCTION.md}, \S4). That note
+distinguishes the example of row~C11 from the twelve-element member of the family of~\cite{BS89MZ} and from the six
+inner $12$-point patterns of~\cite[\S6.2]{SMQH25}, by its group of symmetries; other classical constructions, among
+them that of Haiman and Kahn discussed in~\cite[\S8.3]{BLSWZ99}, were not compared. Its novelty is not established, as
+the index says.
+
+\paragraph{Methods.} The Lean checks use Lean~4~\cite{Lean4} and Mathlib~\cite{Mathlib}; the SAT proofs were produced by
+CaDiCaL~\cite{CaDiCaL} in the LRAT format~\cite{LRAT17} and accepted by the verified checker
+\cakelpr~\cite{CakeLPR} (\S\ref{sec:S-CERT}). Subercaseaux et al.\ verified the encoding of the empty hexagon theorem
+of Heule and Scheucher~\cite{HS24} in Lean~4 and checked its proof with \cakelpr~\cite{SNGCCH24}, a precedent for the
+combination of Lean and verified proof checking used here.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Organisation}\label{sec:II-1.outline}
+
+Section~\ref{sec:II-2} fixes the definitions and the status labels, and says how SAT verdicts enter Lean theorems and
+how certificates are described. Section~\ref{sec:II-3} reduces Theorem~A to the five classes, for isometries and for
+affine bijections. Section~\ref{sec:II-4} treats reflections: Baek's theorem, the mirror lemma, the mirror classes and
+the identities of row~C8. Section~\ref{sec:II-5} describes the angular encoders and proves the half-turn and threefold
+classes from their verdicts, Section~\ref{sec:II-6} the fivefold class from a refutation checked by Lean's kernel, and
+Section~\ref{sec:II-7} the fourfold case from encoder~B with realizability cuts. Section~\ref{sec:II-8} assembles
+Theorem~A and determines the largest symmetric heptagon-free sets (row~C7). Sections~\ref{sec:II-9}, \ref{sec:II-10}
+and~\ref{sec:II-11} treat rows C9, C10 and~C11. Appendix~\ref{sec:II-A} lists the verdicts and where their proofs are
+kept, Appendix~\ref{sec:II-B} the coordinates of the extremal sets, and Appendix~\ref{sec:II-C} the earlier routes of
+rows C2 to~C6, as history only; Appendix~\ref{sec:II-OPEN} collects the open items before circulation.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Results on unmerged branches}\label{sec:II-1.unmerged}
+
+The following records exist only on the branches \texttt{mac-finish-2026-12-01} at commit \texttt{c33a39a36} and
+\texttt{es-mac-2026-11-21} at commit \texttt{ee7994318} of the repository. They are not in the index on \texttt{main},
+which is the authority, and whether to merge them is the owner's decision. We give each record's headline in plain
+words and its own label, quoted from its \dirn{README.md} at the commit named; nothing in them is used in the theorems
+of this paper. In those records that name their checker build, CERTIFIED means acceptance by the macOS build
+\texttt{2fee767a\dots} of \cakelpr{}, which the record RECERT20261125 on \texttt{main} calls one ``whose build was never
+reproduced from source''.
+
+On \texttt{mac-finish-2026-12-01} at \texttt{c33a39a36}, under \dirn{archive/es7-2026-10-19/results}:
+\begin{itemize}
+\item MINIMAL12LEAN\_20261201, with the library folder \dirn{ErdosSzekeres/Minimal12}: a second formalization of the
+  example of row~C11, not compared with the one on \texttt{main} (it uses another order of the labels). It adds that all
+  proper minors are realizable, by the record's own definition of minors, that neither the sign table nor its negative
+  is realizable by vectors of $\mathbb{R}^3$, and that the symmetry group of the reorientation class is the symmetric
+  group on three letters. The record says that novelty of the example is not established. Label: ``Result
+  (Lean-checked; standard axioms only, no hypotheses, no SAT input, no native evaluation).'' (line~3).
+\item CENTRAL14\_20261201: an explicit uniform acyclic rank-three sign table on $14$ labels, invariant under
+  $i\mapsto13-i$, satisfying the three-term Grassmann--Pl\"ucker sign conditions, with no seven labels all of whose
+  four-element subsets are convex, that no map of the labels to points of the real plane realizes; a companion of
+  row~C11, not part of it, with no minimality claimed. Label: ``Result (Lean-checked; standard axioms only, no SAT
+  input, no native evaluation).'' (line~3).
+\item CAPCAPACITY20261201: let $P$ be a finite set in general position without a convex heptagon, invariant under the
+  rotation by $120^\circ$ about $c$, and let $a,b\in P$ have orbits $A$, $B$ with $b\notin\conv A$ and
+  $a\notin\conv B$; then at most eight orbits of $P$ lie in $\conv(A\cup B)$ and in neither of the two triangles. The
+  record says that row~C2 implies this inequality and claims no novelty or priority. Label: ``Lean-checked'' (line~8).
+\item THREEFOLDORBITS20261201: ten statements of October 2026, nine about point sets with a rotation by $120^\circ$
+  and one about central symmetry; for example, a heptagon-free set in general position with such a rotation has at
+  most eight pairwise incomparable orbits. All their finite cases are refuted by LRAT proofs that \cakelpr{} accepted
+  ($110$ rows). Labels: ``SAT step: CERTIFIED (a stated CNF, an LRAT proof, cake\_lpr, hashes recorded).'', ``From the
+  statement to the formula: written proof, not refereed'', ``Attainment (point sets): EXACT (integers, two programs).''
+  and ``Nothing is Lean-checked.'' (lines 10--15).
+\item NESTEDORBITS20261201: for the rotation by $120^\circ$ about a point, the union of three strictly nested orbits
+  (each orbit triangle in the interior of the previous one) contains no six points in convex position; a set in convex
+  position whose points lie on $t$ strictly nested orbits has at most $t+2$ points, and $t+2$ is attained for every
+  $t\ge1$ (the record writes $h$ for $t$). Label: ``Label of every statement in this section: Lean-checked.''
+  (line~8).
+\item ROTATIONINTERVAL20261201: for $k\ge2$ and a finite set $P$ invariant under the rotation by $2\pi/k$ about $c$
+  without a convex $\lfloor5k/2\rfloor$-gon, there are two rankings of the orbits such that an orbit lies in the convex
+  hull of a nonempty family of orbits if and only if neither of its ranks exceeds the family's maximum in that ranking;
+  with $\lfloor5k/2\rfloor+1$ in place of $\lfloor5k/2\rfloor$ this fails for some set in general position. For $k=3$
+  the hypothesis is the absence of a convex heptagon. The record attributes the criterion for two linear orders that
+  its written proof uses to Adaricheva and Gjonbalaj, and claims no novelty or priority. Label: ``Label:
+  Lean-checked.'' (line~7).
+\item ORBITNAE20261201: for points with no three collinear and a fixed-point-free permutation $\tau$ with $\tau^3=\mathrm{id}$
+  that preserves the sign of every ordered triple, and for $x,y,z$ in three different orbits and every residue
+  $s$ modulo~$3$, the signs of the triples $(x,\tau^jy,\tau^{s-j}z)$, $j=0,1,2$, are not all equal; and the $990$ clauses
+  of this kind for eleven orbits hold for every such configuration. The record claims no novelty or priority. Labels:
+  ``Result A. Label: Lean-checked.'' (line~14) and ``Result B. Label: Lean-checked'' (line~27).
+\item INVOLUTIONCENTRE20261201: for a uniform acyclic oriented matroid of rank three and an involution $g\ne\mathrm{id}$
+  that preserves its chirotope, there is exactly one acyclic one-element extension by an element $c$ for which $g$,
+  extended by $g(c)=c$, is an automorphism; also more general forms (the record writes $h$ for $g$). The record claims
+  no novelty or priority; it relates the statement to sign identities used in the written soundness argument of the
+  earlier half-turn encoder. Label: ``Lean-checked'' (lines 13--19, the label column of items 1 to~7).
+\item NEARMISS33\_20261201: $5{,}196$ saved $33$-point sets in general position with exactly one ($3{,}819$ sets) or two
+  ($1{,}377$ sets) convex heptagons, and $473$ representatives with pairwise different order types; in the record's
+  words, ``no statement about ES(7) follows''. No novelty or priority is claimed. Labels: ``Lean-checked'' (statements 1
+  to~4) and ``exact computation'' (statement~5) (lines 11--15).
+\end{itemize}
+On \texttt{es-mac-2026-11-21} at \texttt{ee7994318}, under \dirn{archive/es7-2026-10-19/results}:
+\begin{itemize}
+\item M57R36N20261121, with its sequel M57R36E20261121: $M(5;7)$ is, in the record's words, ``the largest size of a
+  point set in general position, with distinct x-coordinates, no 5-cap and no convex heptagon'' (our remark, a
+  written step not stated in the record: this is $N(7,5,7)$ of row~C9, since a $7$-cup is a convex $7$-gon); the
+  record gives the earlier bounds
+  $26\le M(5;7)\le36$ from the record ETV7SAT20261113 on \texttt{main}. Case~B of the rung of $36$ points: every set of
+  $36$ points in general position with distinct $x$-coordinates, no $5$-cap and no convex heptagon has at most $13$
+  points that end a $6$-cup, also for $2$-colourings. Case~A is certified on $191/256$ of its cube space, with $34$
+  open cubes (M57R36E20261121), so $M(5;7)\le35$ is not established. Main's record ETV7SAT20261113 records case~B as
+  CERTIFIED as well, by a check of another proof on another machine. Label: ``Result: case B of rung N = 36 is
+  CERTIFIED (modulo the written arguments of ETV7SAT \S2)'' (line~3); the checker is the macOS build named above
+  (line~79).
+\end{itemize}
+Two operational records on \texttt{mac-finish-2026-12-01} also touch this paper. HALFTURNMAC20261201 holds Mac
+certificates for $566$ cases of the earlier central $34$-point search of row~C3 (Appendix~\ref{sec:II-C}) and says:
+``Row C3's label does not change.'' ESARCHIVECHECK20261201 checks archived refutations again with the same build,
+among them formulas of the earlier routes of rows C4, C5 and~C6 and leaves of the rung of $36$ points above; of the
+rows that are superseded or already public it says ``they are a re-check log, not results'' (line~13). Main is the
+authority for every statement of this paper.

@@ -1,0 +1,1010 @@
+% I-7.tex -- Paper I, unit I-7: the bound ES(8) <= 302, Lean-checked modulo 2,759 SAT verdicts (writer draft of
+% 4 December 2026).
+% refs out: sec:I-3 sec:I-4 sec:I-5 sec:I-5.checker sec:I-6 sec:I-8 sec:I-A sec:I-C thm:I-1.2 cor:I-1.3
+%   def:I-3.bounds thm:I-3.composition def:I-4.ranks def:I-4.labels lem:I-4.labels def:I-4.profiles prop:I-4.balstates
+%   prop:I-4.resstates lem:I-4.separation def:I-4.holes lem:I-4.balanced lem:I-4.residual lem:I-4.sourcecup
+%   def:I-4.context lem:I-4.clauses prop:I-4.refutation def:I-5.14 thm:I-5.18 lem:I-5.22 lem:I-5.24 thm:I-6.1
+%   (labels of units I-1, I-3 to I-6 as they stood on 4 December 2026, about 06:00; all were checked to exist then)
+% Labels of shared blocks used here: def:S-DEF.config, def:S-DEF.cap, lem:S-DEF.consecutive, def:S-DEF.convex,
+%   def:S-DEF.forces, lem:S-DEF.es, sec:S-DEF.labels, tab:S-DEF.notation (block S-DEF, input by unit I-2); the labels
+%   sec:S-VERDICT*, def:S-VERDICT.*, lem:S-VERDICT.*, prop:S-VERDICT.*, rem:S-VERDICT.*, tab:S-VERDICT.* and
+%   sec:S-CERT* of the two blocks that this unit inputs (\blockinput{S-VERDICT}, \blockinput{S-CERT}; no other unit
+%   of Paper I inputs them).
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results): RESULTS.md:22-27, 73-89, 166-175;
+%   REVIEW.md (all); R/FORMAL20261122/combined/REMAINS.md (all), README.md, src/Combined/{ES302Final,Switch3519L15,
+%   N66L15,ES302,Residual}.lean; R/ES305N20261119 (README sections 1-3; LemmaZ.lean; FixedStatesZ.lean);
+%   R/ES303N20261120 (README head and section 2; LemmaZStar.lean; BalancedBudgetsZZsN.lean); R/ES302N20261124 (README);
+%   R/FORMAL20261122/fv302 (README; joins/Final.lean, Root.lean; src/CompactChecker/BridgeZZs16.lean);
+%   R/THEORY310N20261113 (section 2, Lemmas A and B); R/ES309N20261113 (steps 1-7); R/ES307N20261118 (T5-T7);
+%   R/N66N20261113 (README sections 2, 6; cubes20261120/README.md; receipts/resolve-20261126/README.md);
+%   R/FORMAL20261122/n66-level15 (README, DESIGN.md; lean/N66E15/{Full,Cover,Bridge}.lean; lean/N66G15/{Assembly,
+%   Model,Small}.lean); R/FORMAL20261122/n66enc/DESIGN.md (the level-14 families, inherited at level 15);
+%   R/FORMAL20261122/n66-l15-rows (README, DESIGN.md; lean/N66R15Geo/{Bound,Final,Assembly,Kinds,Row,Sem}.lean;
+%   lean/N66R15Enc/{Gen,Bridge}.lean); R/FORMAL20261122/res118 (lean/Res118/{Glue,LemmaA,Final,Adapter}.lean);
+%   R/FORMAL20261122/res118-rowblocks (README, DESIGN.md; lean/RowGeo/{Blocks,Sound}.lean);
+%   R/FORMAL20261122/res-slices-fv (README; data/audit-*.json; lean/RS/Final*.lean, Res118FV.lean);
+%   R/LEANLRAT20261125 (README section 1; stream/README.md sections 1-4); R/CLEANUP20261130 (README sections 1, 4;
+%   data/RESTORE.md:36); R/STATUS20261127/README.md:76-86; R/NOVELTY20261115/WATCH_1118.md:137-138;
+%   inv/PLAN.md sections 3.2 and 7.1; inv/CRITIC.md sections 5.1, 6 (#3, #4), 7, 9.2 (N1-N9).
+% Conventions of this unit: the notation of unit I-4 (labels delta^B, delta^R; column heights f_1,...,f_5 indexed from 1,
+%   as in math.md and THEORY310N20261113; owner map pi; occupied set O(c)). Lean and the records ES305N20261119 and
+%   ES303N20261120 index the heights from 0 (f(0),...,f(4)); the text says so once. State and row numbers are those of
+%   the Lean lists (zero-based). Differences of natural numbers in parametric statements are truncated at 0,
+%   as in Lean. Lean names appear only in status lines and in Table tab:I-7.map.
+
+\section{The bound \texorpdfstring{$\ES(8)\le302$}{ES(8) <= 302}, modulo \texorpdfstring{$2{,}759$}{2,759} SAT verdicts}\label{sec:I-7}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, possibly unfinished, not reviewed. The writing of this section was stopped on 4 December 2026 before its writer reported back, so the text may be unfinished; it has not been reviewed. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section proves Theorem~\ref{thm:I-1.2} of the introduction, restated as Theorem~\ref{thm:I-7.main}: if $2{,}759$
+explicit CNF formulas, defined in Lean, are unsatisfiable, then every set of at least $302$ points in general position in the plane contains $8$ points in convex
+position. Under the same hypotheses $\ES(8)\le302$, and every octagon-free set in general position has at most $301$
+points (Corollary~\ref{cor:I-7.es}). For each of the $2{,}759$ formulas, an LRAT proof of the unsatisfiability of the
+formula, or of a list of some of its clauses, was accepted by the verified checker \cakelpr{}~\cite{CakeLPR}. The bound is not a numbered row of the repository's index
+\dirn{RESULTS.md}~\cite{Repo}; the index lists it at its head, with the status ``Lean-checked modulo 2,759 SAT verdicts
+certified by cake\_lpr. Each proof was also accepted by a second checker: 2,654 by Lean core's LRAT checker, and the
+105 N66 cubes (since 30 November) by a streaming checker proved sound in Lean'' \dots{} ``Not reviewed by any person.''
+(\dirn{RESULTS.md}, lines 24--27). The record of the end theorem states the label with its trust items, ``ES(8)
+$\le$ 302, Lean-checked modulo 2,759 cake\_lpr verdicts (H-N66C 105, H-N66R 629, H-ROWS 2,025) and trust items E1-E6
+(E3 tested, not proved)'', and its limits begin ``Unrefereed; part 3 has had no review of any kind''
+(\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md}, lines 12--16); part~3 is the last stage of
+that record, of 26 November 2026, which produced the end theorem. The meaning of the label ``Lean-checked modulo $N$
+CERTIFIED verdicts'', the trust items (E1)--(E6) and the second checkers are described in
+Section~\ref{sec:S-VERDICT}; how certificates are described, in Section~\ref{sec:S-CERT}.
+
+As in the rest of the paper, a \emph{record} is a directory under \dirn{archive/es7-2026-10-19/results} of the
+repository~\cite{Supp}, named by its directory name; a section sign after a record's name refers to the sections of its
+\texttt{README.md}. The prose proofs below are expositions of the Lean proofs named in the status lines and in
+Table~\ref{tab:I-7.map}; they are written, not refereed.
+
+\paragraph{The route.} The proof follows the route of the bound $\ES(8)\le310$ (Sections~\ref{sec:I-3}
+to~\ref{sec:I-6}): an octagon-free set, with one point removed and a projective chart applied, splits into a balanced and
+a residual configuration, and two population bounds $B$ and $R$ give the threshold $B+R+2$. The bound $310$ uses $B=187$
+and $R=121$. Here $B=182$ and $R=118$, and $182+118+2=302$. The improvements come from four ingredients.
+\begin{enumerate}[label=(\roman*)]
+\item On the balanced side, two further rows of demand $70-N$, where $N$ bounds the size of configurations with no
+  $6$-cap, no $6$-cup and no convex octagon (Lemmas~\ref{lem:I-7.Z} and~\ref{lem:I-7.Zs}), and an exact tree certificate,
+  checked in Lean, showing that no admissible hole vector has at most $69$ holes (Theorem~\ref{thm:I-7.tree69}).
+\item On the residual side, the bound $h(F)\ge18$ from nine of the residual rows (Lemma~\ref{lem:I-7.hF}), a row of demand
+  $70-N$ on the states $\mathrm{Lo}$ (Lemma~\ref{lem:I-7.A}), $2{,}025$ further rows of demand one, and six tree
+  certificates (``slices''), checked in Lean, that glue these to at least $36$ residual holes
+  (Theorem~\ref{thm:I-7.slices}, Proposition~\ref{prop:I-7.glue}).
+\item The bound $N(8,6,6)\le54$, from $105+629=734$ SAT verdicts (Theorem~\ref{thm:I-7.n66}).
+\item The validity of the $2{,}025$ rows of demand one, from $2{,}025$ SAT verdicts (Proposition~\ref{prop:I-7.rows}).
+\end{enumerate}
+Sections~\ref{sec:I-7.balanced} and~\ref{sec:I-7.residual} prove the balanced and the residual bound with
+$N(8,6,6)\le B$ and the validity of the unit rows as explicit hypotheses; no SAT verdict enters there.
+Section~\ref{sec:S-VERDICT} then describes how SAT verdicts enter Lean theorems, Sections~\ref{sec:I-7.n66}
+and~\ref{sec:I-7.rows} discharge the two hypotheses from verdicts, and Section~\ref{sec:I-7.main} assembles the theorem.
+Section~\ref{sec:S-CERT} describes certificates in general, and Section~\ref{sec:I-7.verdicts} the $2{,}759$ verdicts of
+this theorem; Section~\ref{sec:I-7.limits} lists what is not claimed. Appendix~\ref{sec:I-C} lists the certificates and
+Section~\ref{sec:I-8} the data outside Git; the earlier bounds $309$ to $303$ of the same route are in
+Appendix~\ref{sec:I-A}.
+
+\paragraph{Credit.} ``The omission method, the original state catalogs, the projective reduction, the minimum-slope
+partition and substantial parts of the geometric formalization come from Michael Schroeder's version-1 archive''
+(\dirn{RESULTS.md}, lines 75--77)~\cite{Sch26}; this section uses them as the proof of $\ES(8)\le310$ does. The records
+of this project document the further ingredients (i)--(iv), the compact checker of Section~\ref{sec:I-5} and the slice
+method. Whether any of them appears in Schroeder's preprint has not been compared; until it is, no priority over that
+preprint is claimed for them. The cup--cap theorem of Erd\H{o}s and Szekeres~\cite{ES35} gives
+$N(8,6,6)\le\binom84=70$. The project's literature watch of 18 November 2026 found no upper bound for $N(8,6,6)$ below
+$70$, in peer-reviewed or other sources (NOVELTY20261115, \texttt{WATCH\_1118.md}, lines 137--138); it predates the
+bound $54$ of Theorem~\ref{thm:I-7.n66}, and no later literature check of $N(8,6,6)$ is recorded.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Notation, and the two population bounds}\label{sec:I-7.notation}
+
+We use the notions of Section~\ref{sec:I-4} for an ordered configuration $c=(p_0,\dots,p_{n-1})$
+(Definition~\ref{def:S-DEF.config}) and recall the parts that this section uses. Indices $i_1<\dots<i_k$ form a
+$k$-cap ($k$-cup) if the points $p_{i_1},\dots,p_{i_k}$ do (Definition~\ref{def:S-DEF.cap}); by
+Lemma~\ref{lem:S-DEF.consecutive} this holds as soon as all consecutive triples are cap (cup) triples, that is, clockwise
+(counterclockwise). So a cap that ends with the pair $(t,u)$, followed by an index $v$ such that $(t,u,v)$ is a cap triple,
+is a cap that ends with $(u,v)$, and likewise for cups; and the last $k$ indices of a cap (cup) with at least $k$
+indices form a $k$-cap ($k$-cup) that ends with the same pair.
+
+\paragraph{Ranks, labels and profiles.} For indices $u<v$, $r^-(u,v)$ and $r^+(u,v)$ are the lengths of the longest cap
+and of the longest cup of $c$ that end with $(u,v)$, and $s^-(u,v)$ is the length of the longest cap that begins with
+$(u,v)$; all three are at least $2$ (Definition~\ref{def:I-4.ranks}). The balanced and the residual label of the pair are
+\[
+  \delta^{\mathrm B}(u,v)=\bigl(r^-(u,v)-1,\ r^+(u,v)-1\bigr),\qquad\delta^{\mathrm R}(u,v)=\bigl(6-s^-(u,v),\
+  r^+(u,v)-1\bigr)
+\]
+(Definition~\ref{def:I-4.labels}); $\delta_1$ is the cap coordinate and $\delta_2$ the cup coordinate. If $c$ has no
+$7$-cap and no $7$-cup, then $\delta^{\mathrm B}(u,v)\in\{1,\dots,5\}^2$; if $c$ has no $6$-cap and no convex octagon,
+then $\delta^{\mathrm R}(u,v)\in\{1,\dots,4\}\times\{1,\dots,6\}$ (Lemma~\ref{lem:I-4.labels}). For the label $\delta$ of
+the system under consideration, the column heights of an index $v$ are
+\[
+  f_a(v)=\max\bigl(\{0\}\cup\{\delta_2(u,v):\ u<v,\ \delta_1(u,v)\ge a\}\bigr),
+\]
+for $1\le a\le5$ (balanced) or $1\le a\le4$ (residual), and $f(v)=(f_1(v),f_2(v),\dots)$ is the \emph{profile} of $v$
+(Definition~\ref{def:I-4.profiles}). Lean and the records of this section index the heights from $0$; their conditions
+on the coordinates $0,\dots,4$ of a profile are conditions on $f_1,\dots,f_5$ here.
+
+\paragraph{States, owners and holes.} The \emph{states} are the positions in the balanced catalog $(P_0,\dots,P_{251})$
+and in the residual catalog $(P_0,\dots,P_{153})$ of Definition~\ref{def:I-4.profiles}; in both, $P_0$ is the zero
+profile, and in the balanced catalog $P_1=(1,0,0,0,0)$. The owner map $\pi$ sends an index $v$ to the state whose
+profile is $f(v)$; it is injective, and the set $O(c)$ of occupied states has $n$ elements
+(Propositions~\ref{prop:I-4.balstates} and~\ref{prop:I-4.resstates}). The hole vector $h$, the number $h(X)=|X\setminus
+O(c)|$ of holes in a set $X$ of states, rows $(S,d)$ and valid rows are those of Definition~\ref{def:I-4.holes}; a vector
+$x$ satisfies the row $(S,d)$ if $x(S)=\sum_{i\in S}x_i\ge d$. For a balanced configuration, $\sum_ih_i+n=252$, and $h$
+satisfies the $3{,}131$ rows of the balanced catalog: $2{,}685$ geometric rows, which the hole vector of every balanced
+configuration satisfies, and $446$ cut rows, which every $0/1$ vector satisfying the geometric rows satisfies
+(Lemma~\ref{lem:I-4.balanced}). For a residual configuration, $\sum_ih_i+n=154$, $h$ satisfies the $2{,}650$ rows of the
+residual catalog, and $h_0=0$ if $n\ge1$ (Lemma~\ref{lem:I-4.residual}).
+
+\paragraph{Population bounds.} A configuration is \emph{balanced} if it has no $7$-cap, no $7$-cup and no convex
+octagon, and \emph{residual} if it has no $6$-cap, no convex octagon and no junction, that is, no index that is the last
+index of a $6$-cup and the first index of a $5$-cap (Section~\ref{sec:I-3}). For $B\in\mathbb{N}$ we write
+$\mathrm{Bal}(B)$ for the balanced bound $B$ and $\mathrm{Res}(B)$ for the residual bound $B$ of
+Definition~\ref{def:I-3.bounds}: every balanced, respectively residual, configuration has at most $B$ points. By
+Theorem~\ref{thm:I-3.composition}(c), if $\mathrm{Bal}(B)$ and $\mathrm{Res}(R)$ hold and $B+R\ge1$, then $B+R+2$ points
+force a convex octagon (Definition~\ref{def:S-DEF.forces}). The bound $\ES(8)\le310$ (Theorem~\ref{thm:I-6.1}) is the
+case $B=187$, $R=121$. In statements with parameters, a difference $a-b$ of natural numbers is truncated at $0$, as in
+Lean; in every application below it is nonnegative.
+
+\begin{definition}[the bound $N(8,6,6)\le B$]\label{def:I-7.n66}
+A configuration is \emph{in the class} if it has no $6$-cap, no $6$-cup and no convex octagon. For $B\in\mathbb{N}$ we
+write $N(8,6,6)\le B$ for the statement that every configuration in the class has at most $B$ points.
+\end{definition}
+
+A point set in general position with pairwise distinct $x$-coordinates, listed by increasing $x$-coordinate, is a
+configuration, and conversely, with the same caps and cups (Definitions~\ref{def:S-DEF.config}
+and~\ref{def:S-DEF.cap}). So the statement of Definition~\ref{def:I-7.n66} says that the value $N(8,6,6)$ of the
+Erd\H{o}s--Tuza--Valtr function (Table~\ref{tab:S-DEF.notation}) is at most $B$ (a written step, not in Lean). It is
+monotone: $N(8,6,6)\le B$ implies $N(8,6,6)\le B'$ for $B\le B'$. The records call the class and its maximum ``N66''.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The balanced side: Lemmas Z and \texorpdfstring{Z$^*$}{Z*}, and the budget-69 tree}\label{sec:I-7.balanced}
+
+In this subsection $\delta=\delta^{\mathrm B}$, and the profiles are those of the balanced label.
+
+\begin{lemma}[the first two states]\label{lem:I-7.fixed}
+Let $c=(p_0,\dots,p_{n-1})$ be a configuration with no $7$-cap and no $7$-cup. If $n\ge1$, then $\pi(0)=0$; if $n\ge2$,
+then $\pi(1)=1$. In particular, if $n\ge2$, the hole vector has $h_0=h_1=0$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{OmissionBalancedZZsN.composition_302_n54}, which
+\lean{Combined.es302_verdicts} uses)}{\lean{OmissionBalancedZF.owner_zero}, \lean{OmissionBalancedZF.owner_one},
+\lean{OmissionBalancedZF.zero_mem_occupied}, \lean{OmissionBalancedZF.one_mem_occupied}}{\dirn{archive/es7-2026-10-19/results/ES305N20261119}}
+
+\begin{proof}
+No index is smaller than $0$, so every height of the index $0$ is the maximum of $\{0\}$: $f(0)=(0,0,0,0,0)$. The only
+index smaller than $1$ is $0$. A cap or cup that ends with $(0,1)$ has no index before $0$, so
+$r^-(0,1)=r^+(0,1)=2$ and $\delta(0,1)=(1,1)$. Hence $f_1(1)=1$, because $\delta_1(0,1)\ge1$, and $f_a(1)=0$ for
+$a\ge2$, because $\delta_1(0,1)<a$: $f(1)=(1,0,0,0,0)$. That $P_0$ is the only entry $(0,0,0,0,0)$ of the catalog and
+$P_1$ the only entry $(1,0,0,0,0)$ is a finite statement about the catalog, checked in Lean by kernel evaluation. So
+$\pi(0)=0$ and $\pi(1)=1$.
+\end{proof}
+
+\begin{definition}[the sets $Z$ and $Z^*$]\label{def:I-7.Z}
+$Z$ is the set of balanced states whose profile $(f_1,\dots,f_5)$ has $f_1\le4$ and $f_5=0$, and $Z^*$ the set of
+balanced states whose profile has $f_1=5$ and $f_5\ge1$.
+\end{definition}
+
+Both sets have $70$ elements: a profile of a state of $Z$ is a nonincreasing sequence $(f_1,\dots,f_4)$ with values in
+$\{0,\dots,4\}$, followed by $0$, and a profile of a state of $Z^*$ is $5$ followed by a nonincreasing sequence
+$(f_2,\dots,f_5)$ with values in $\{1,\dots,5\}$; there are $\binom84=70$ of each. They are disjoint. In Lean, $Z$ and
+$Z^*$ are defined by these conditions on the entries of the catalog, and their sizes, and the lists of their states that
+the tree certificate below uses, are checked by kernel evaluation.
+
+For a configuration with no $7$-cap and no $7$-cup, $f_1(v)$ is the largest $\delta_2(u,v)$ over $u<v$ (since
+$\delta_1(u,v)\ge1$ always), so $f_1(v)+1$ is the length of the longest cup that ends at $v$, when $v\ge1$; and
+$f_5(v)\ge1$ exactly when $\delta_1(u,v)\ge5$ for some $u<v$, that is, when a $6$-cap ends at $v$. So $v$ owns a state of
+$Z$ exactly when no $6$-cup and no $6$-cap of the configuration ends at $v$, and a state of $Z^*$ exactly when both a
+$6$-cup and a $6$-cap end at $v$. (This reading is not needed below; the proofs work with the definitions.)
+
+\begin{lemma}[Lemma Z]\label{lem:I-7.Z}
+Let $c=(p_0,\dots,p_{n-1})$ be a configuration with no $7$-cap and no $7$-cup, and let $W$ be the set of indices $v$
+with $\pi(v)\in Z$.
+\begin{enumerate}[label=(\alph*)]
+\item No indices $v_1<\dots<v_6$ in $W$ form a $6$-cup or a $6$-cap.
+\item If moreover $c$ has no convex octagon, and $N(8,6,6)\le B$, then $h(Z)\ge70-B$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{OmissionBalancedZZsN.composition_302_n54}, which
+\lean{Combined.es302_verdicts} uses)}{(a) \lean{OmissionZRow.zOwners_no_cup}, \lean{OmissionZRow.zOwners_no_cap};
+(b) \lean{OmissionBalancedZZsN.z_row_of}; \lean{OmissionZRow.Z_card}}{\dirn{archive/es7-2026-10-19/results/ES305N20261119}
+(\S3, written proof); \dirn{archive/es7-2026-10-19/results/ES303N20261120}}
+
+\begin{proof}
+(a) Let $v_1<\dots<v_6$ be in $W$. If they form a $6$-cup, it is a cup that ends with $(v_5,v_6)$, so
+$r^+(v_5,v_6)\ge6$ and $\delta_2(v_5,v_6)\ge5$. Since $\delta_1(v_5,v_6)\ge1$, the definition of $f_1(v_6)$ gives
+$f_1(v_6)\ge\delta_2(v_5,v_6)\ge5$, contradicting $f_1(v_6)\le4$. If they form a $6$-cap, then $r^-(v_5,v_6)\ge6$, so
+$\delta_1(v_5,v_6)\ge5$, and $f_5(v_6)\ge\delta_2(v_5,v_6)\ge1$, contradicting $f_5(v_6)=0$.
+
+(b) The points $p_v$, $v\in W$, listed by increasing index, form a configuration: their $x$-coordinates increase, and
+their increasing triples are increasing triples of $c$, with nonzero orientation. By~(a) it has no $6$-cup and no
+$6$-cap, and it has no convex octagon, because a convex octagon of a subset of the point set of $c$ is one of $c$
+(Definition~\ref{def:S-DEF.convex} and the remark after it). By the hypothesis $N(8,6,6)\le B$, $|W|\le B$. The owner
+map sends $W$ onto $Z\cap O(c)$ and is injective, so $|Z\cap O(c)|=|W|\le B$, and $h(Z)=|Z\setminus
+O(c)|=|Z|-|Z\cap O(c)|\ge70-B$.
+\end{proof}
+
+\begin{lemma}[Lemma Z$^*$]\label{lem:I-7.Zs}
+Let $c=(p_0,\dots,p_{n-1})$ be a configuration with no $7$-cap and no $7$-cup, and let $W^*$ be the set of indices $v$
+with $\pi(v)\in Z^*$.
+\begin{enumerate}[label=(\alph*)]
+\item No indices $v_1<\dots<v_6$ in $W^*$ form a $6$-cup or a $6$-cap.
+\item If moreover $c$ has no convex octagon, and $N(8,6,6)\le B$, then $h(Z^*)\ge70-B$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{OmissionBalancedZZsN.composition_302_n54}, which
+\lean{Combined.es302_verdicts} uses)}{(a) \lean{OmissionZStarRow.zsOwners_no_cap}, \lean{OmissionZStarRow.zsOwners_no_cup};
+(b) \lean{OmissionBalancedZZsN.zs_row_of}; \lean{OmissionZStarRow.Zs_card}}{\dirn{archive/es7-2026-10-19/results/ES303N20261120}
+(\S2, written proof); \dirn{archive/es7-2026-10-19/results/THEORY310N20261113} (\S2, Lemma~B)}
+
+\begin{proof}
+(a) Let $v_1<\dots<v_6$ be in $W^*$, and suppose first that they form a $6$-cap. Since $f_1(v_1)=5\ge1$, the maximum
+that defines $f_1(v_1)$ is attained: there is $u<v_1$ with $\delta_2(u,v_1)\ge5$, that is, $r^+(u,v_1)\ge6$. So some cup
+with at least six indices ends with $(u,v_1)$, and its last six indices form a $6$-cup $t_1,\dots,t_4,u,v_1$. The triple
+$(u,v_1,v_2)$ is a cap triple or a cup triple. If it is a cap triple, all consecutive triples of $u,v_1,\dots,v_6$ are
+cap triples, and by Lemma~\ref{lem:S-DEF.consecutive} these seven indices form a $7$-cap. If it is a cup triple, all
+consecutive triples of $t_1,\dots,t_4,u,v_1,v_2$ are cup triples, and these seven indices form a $7$-cup. Both
+contradict the hypothesis. Now suppose that $v_1,\dots,v_6$ form a $6$-cup. Since $f_5(v_1)\ge1$, there is $u<v_1$ with
+$\delta_1(u,v_1)\ge5$, that is, $r^-(u,v_1)\ge6$, and as before a $6$-cap $t_1,\dots,t_4,u,v_1$. If $(u,v_1,v_2)$ is a
+cap triple, $t_1,\dots,t_4,u,v_1,v_2$ is a $7$-cap; if it is a cup triple, $u,v_1,\dots,v_6$ is a $7$-cup. Again both
+contradict the hypothesis.
+
+(b) As in the proof of Lemma~\ref{lem:I-7.Z}(b), with $W^*$, $Z^*$ and $|Z^*|=70$.
+\end{proof}
+
+The cap half of~(a) is the statement of THEORY310N20261113, Lemma~B, that the points where a $6$-cup of a balanced set
+ends contain no $6$-cap; the cup half is its mirror image.
+
+\begin{definition}[balanced exclusion statements]\label{def:I-7.excl}
+For $r,b\in\mathbb{N}$, $\mathrm{Excl}(r,b)$ is the statement: there is no vector $x\in\{0,1\}^{252}$, indexed by the
+balanced states, such that $x_0=x_1=0$, $x$ satisfies the $3{,}131$ rows of the balanced catalog, $x(Z)\ge r$,
+$x(Z^*)\ge r$, and $\sum_ix_i\le b$.
+\end{definition}
+
+\begin{proposition}[balanced bound from an exclusion]\label{prop:I-7.bal}
+Let $B,b\in\mathbb{N}$ with $b\le249$. If $N(8,6,6)\le B$ and $\mathrm{Excl}(70-B,b)$ hold, then $\mathrm{Bal}(251-b)$
+holds.
+\end{proposition}
+\statusline{Lean-checked (as part of \lean{OmissionBalancedZZsN.composition_302_n54}, which
+\lean{Combined.es302_verdicts} uses)}{\lean{OmissionBalancedZZsN.balanced_bound_of_hole_budget_zzsn},
+\lean{OmissionBalancedZZsN.feasible_holes_zzsn}}{\dirn{archive/es7-2026-10-19/results/ES303N20261120}}
+
+\begin{proof}
+Let $c$ be a balanced configuration with $n$ points. If $n\le1$, then $n\le2\le251-b$. Let $n\ge2$, and let $h$ be its
+hole vector. Then $h\in\{0,1\}^{252}$; $h_0=h_1=0$ by Lemma~\ref{lem:I-7.fixed}; $h$ satisfies the $3{,}131$ rows of
+the balanced catalog (Lemma~\ref{lem:I-4.balanced}); $h(Z)\ge70-B$ and $h(Z^*)\ge70-B$ by Lemmas~\ref{lem:I-7.Z}
+and~\ref{lem:I-7.Zs}; and $\sum_ih_i=252-n$. If $n>251-b$, then $\sum_ih_i=252-n\le b$, and $h$ is a vector that
+$\mathrm{Excl}(70-B,b)$ excludes, a contradiction. Hence $n\le251-b$.
+\end{proof}
+
+\begin{theorem}[the budget-69 tree]\label{thm:I-7.tree69}
+$\mathrm{Excl}(16,69)$ holds: no vector $x\in\{0,1\}^{252}$ with $x_0=x_1=0$ satisfies the $3{,}131$ rows of the
+balanced catalog, $x(Z)\ge16$ and $x(Z^*)\ge16$, and has at most $69$ ones.
+\end{theorem}
+\statusline{record's label: ``The budget-69 tree \lean{OmissionBalancedZZsN.ExcludesHoleBudgetZZsN}~16~69 is
+Lean-checked'' (FORMAL20261122\slash fv302); it is part of \lean{Combined.es302_verdicts}}{\lean{E302ZZ.Final.excludes_69},
+\lean{CompactChecker.BridgeZZs16.zzsn16_of_root}, \lean{E302ZZ.root}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fv302};
+\dirn{archive/es7-2026-10-19/results/ES302N20261124}}
+
+\begin{proof}
+This is a finite statement, proved in Lean by a certificate whose leaves the kernel checks with the compact checker of
+Section~\ref{sec:I-5} (Definition~\ref{def:I-5.14}). We describe the certificate and the steps from it to the
+statement.
+
+\emph{The catalog.} The compact checker works with a catalog of $3{,}133$ rows over the $252$ balanced states: rows
+$0$ to $3{,}130$ are those of the balanced packed catalog of the bound $\ES(8)\le310$ (Lemma~\ref{lem:I-5.24}), which
+every $0/1$ vector satisfying the $2{,}685$ geometric balanced rows satisfies, and rows $3{,}131$ and $3{,}132$ have demand $16$ and the supports $Z$ and $Z^*$. That the
+first $3{,}131$ rows of the two catalogs agree, and that the supports of the last two rows are $Z$ and $Z^*$ with demand
+$16$, are checked in Lean, the second by kernel evaluation.
+
+\emph{The tree.} The certificate is a binary tree. Each inner node chooses a state and has two children, in which that
+state is fixed as a hole or as occupied; at the root, state $0$ is fixed as occupied. Each leaf carries the data of the
+compact checker's leaf test, a weighted sum of rows with a capacity, in the sense of Section~\ref{sec:I-5.checker} (the
+inequality is the one of Section~\ref{sec:S-CERT.exact}), or exceeds the budget $69$ by its fixed holes. The tree has
+$87{,}902{,}270$ nodes and $43{,}967{,}444$ leaves, and its minimum margin is $1$; it is stored as $32{,}618$ files, one
+per subtree below a common top part (ES302N20261124, \S4).
+
+\emph{The Lean check.} The $32{,}618$ subtrees were exported to $32{,}953$ generated Lean modules (a large subtree is
+split over several modules; FORMAL20261122\slash fv302). In each, the kernel evaluates the compact checker on the
+subtree and obtains, by the checker's soundness theorem (Theorem~\ref{thm:I-5.18}), that no $0/1$ vector with at most
+$69$ ones that satisfies the $3{,}133$ rows agrees with the fixed values at the subtree's root. Join modules combine
+these statements along the top part with the split step (Lemma~\ref{lem:I-5.22}): if no admissible vector agrees with
+either child of a node, none agrees with the node, since every vector agrees with one of the two children. At the root this gives: no $0/1$ vector
+with $x_0=0$ and at most $69$ ones satisfies the $3{,}133$ rows.
+
+\emph{The bridge.} Let $x$ be a vector as in the statement. It is a $0/1$ vector with $x_0=0$ and at most $69$ ones;
+it satisfies the $2{,}685$ geometric balanced rows, hence rows $0$ to $3{,}130$ of the catalog, and rows $3{,}131$ and
+$3{,}132$, by
+$x(Z)\ge16$ and $x(Z^*)\ge16$. So the root statement excludes it. (The condition $x_1=0$ is not used.)
+\end{proof}
+
+Before its Lean check, the tree was accepted as an EXACT TREE by two checking programs of the project on 24 November
+2026; the raw input of the first was deleted the same day, so that check ``as recorded therefore cannot be re-run''
+(ES302N20261124, \S6). The Lean check reads the kept $32{,}618$ files through its exporter. The program that found the
+tree is not trusted; only the checks count.
+
+\begin{corollary}[the balanced bound $182$]\label{cor:I-7.bal182}
+If $N(8,6,6)\le54$, then $\mathrm{Bal}(182)$ holds: every balanced configuration has at most $182$ points.
+\end{corollary}
+\statusline{Lean-checked (as part of \lean{OmissionBalancedZZsN.composition_302_n54}, which
+\lean{E302ZZ.Final.forces_302_of_n54_res} and \lean{Combined.es302_verdicts} use)}{\lean{OmissionBalancedZZsN.balanced_bound_of_hole_budget_zzsn},
+applied to \lean{E302ZZ.Final.excludes_69} inside \lean{OmissionBalancedZZsN.composition_302_n54}}{\dirn{archive/es7-2026-10-19/results/ES303N20261120};
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fv302}}
+
+\begin{proof}
+Proposition~\ref{prop:I-7.bal} with $B=54$ and $b=69\le249$: its hypothesis $\mathrm{Excl}(70-54,69)=\mathrm{Excl}(16,69)$
+is Theorem~\ref{thm:I-7.tree69}, and $251-69=182$.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The residual side: the bound 118}\label{sec:I-7.residual}
+
+In this subsection $\delta=\delta^{\mathrm R}$, and the profiles are those of the residual label.
+
+\begin{definition}[the sets $\mathrm{Lo}$ and $F$]\label{def:I-7.LoF}
+$\mathrm{Lo}$ is the set of residual states whose profile $(f_1,\dots,f_4)$ has $f_1\le4$, and $F$ the set of residual
+states whose profile has $f_1\ge5$.
+\end{definition}
+
+The two sets partition the $154$ residual states; $|\mathrm{Lo}|=70$ and $|F|=84$, by kernel evaluation over the
+residual catalog (the profiles of the states of $\mathrm{Lo}$ are the $\binom84=70$ nonincreasing sequences with values
+in $\{0,\dots,4\}$). In a residual configuration, $\delta_1(u,v)=6-s^-(u,v)\ge1$, since there is no $6$-cap, so $f_1(v)$
+is the largest $\delta_2(u,v)=r^+(u,v)-1$ over $u<v$, and $v$ owns a state of $F$ exactly when a $6$-cup of the
+configuration ends at $v$.
+
+\begin{lemma}[$h(F)\ge18$]\label{lem:I-7.hF}
+The hole vector of every residual configuration satisfies $h(F)\ge18$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Combined.es302_verdicts})}{\lean{Res118.hF18}, \lean{Res118.three_hF},
+\lean{Res118.nine_demands}, \lean{Res118.nine_mult}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/res118};
+\dirn{archive/es7-2026-10-19/results/ES309N20261113} (step~5)}
+
+\begin{proof}
+Nine of the $2{,}650$ rows of the residual catalog, those with the numbers $973$, $1{,}165$, $1{,}167$, $1{,}171$,
+$1{,}175$, $1{,}179$, $1{,}183$, $1{,}186$ and $2{,}315$, have demand $6$, and every state of $F$ lies in exactly three of
+their supports and every state of $\mathrm{Lo}$ in none; both facts are checked by kernel evaluation. The hole vector
+satisfies the nine rows (Lemma~\ref{lem:I-4.residual}), so summing them gives $9\cdot6\le\sum_{j}h(S_j)=3\,h(F)$, where
+$S_j$ runs over the nine supports. Hence $h(F)\ge18$.
+\end{proof}
+
+\begin{lemma}[Lemma A]\label{lem:I-7.A}
+If $N(8,6,6)\le B$, then the hole vector of every residual configuration satisfies $h(\mathrm{Lo})\ge70-B$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Combined.es302_verdicts})}{\lean{Res118.lo_row}, \lean{Res118.hLo},
+\lean{Res118.loOwners_no_cup}, \lean{Res118.loOwners_no_cap}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/res118};
+\dirn{archive/es7-2026-10-19/results/THEORY310N20261113} (\S2, Lemma~A(ii), written proof)}
+
+\begin{proof}
+Let $c=(p_0,\dots,p_{n-1})$ be residual, and let $W$ be the set of indices $v$ with $\pi(v)\in\mathrm{Lo}$. Suppose that
+$v_1<\dots<v_6$ in $W$ form a $6$-cup. It ends with $(v_5,v_6)$, so $r^+(v_5,v_6)\ge6$ and $\delta_2(v_5,v_6)\ge5$; and
+$s^-(v_5,v_6)\le5$, because a cap of length six that begins with $(v_5,v_6)$ would be a $6$-cap of $c$, so
+$\delta_1(v_5,v_6)\ge1$. Hence $f_1(v_6)\ge5$, contradicting $f_1(v_6)\le4$. So the indices in $W$ contain no $6$-cup;
+they contain no $6$-cap because $c$ has none; and their points contain no convex octagon. As in the proof of
+Lemma~\ref{lem:I-7.Z}(b), the points $p_v$, $v\in W$, form a configuration in the class, so $|W|\le B$, and injectivity
+of the owner map gives $h(\mathrm{Lo})=70-|\mathrm{Lo}\cap O(c)|=70-|W|\ge70-B$.
+\end{proof}
+
+The proof is the Lo half of THEORY310N20261113, Lemma~A(ii): ``R \textbackslash{} R${}_6$ has no 6-cup (and no 6-cap)''.
+
+\begin{definition}[unit rows and slice statements]\label{def:I-7.slice}
+A \emph{support} is a list of residual state numbers; for a support $W$ write also $W$ for the set of its states. The
+\emph{unit row} on $W$ is the row $(W,1)$; it is \emph{valid} if every residual configuration with at least one point
+leaves a state of $W$ unoccupied, that is, $h(W)\ge1$. A list of supports is \emph{valid} if every one of its unit rows
+is. For a list $L$ of supports and $b,t\in\mathbb{N}$, the \emph{slice statement} $\mathrm{Slice}(L;b,t)$ says: there is
+no vector $x\in\{0,1\}^{154}$, indexed by the residual states, such that $x_0=0$, $x$ satisfies the $2{,}650$ rows of
+the residual catalog, $x(F)\ge t$, $x(\mathrm{Lo})\ge b-t$, $x(W)\ge1$ for every support $W$ in $L$, and $\sum_ix_i\le b$.
+\end{definition}
+
+The proof uses four lists of supports, $P$, $Q$, $U$ and $A$, defined in Lean as literal lists with $812$, $208$, $35$
+and $970$ entries (the lengths are checked by kernel evaluation); every entry is a strictly increasing list of
+residual state numbers with $1$ to $16$ elements, which is also checked by kernel evaluation. They are the unit rows of
+the row files of the slice trees, in file order: $P$ and $Q$ together are the $1{,}020$ coupled rows of the earlier
+slices with budget $34$, $U$ the further $35$ rows of the slice with $(b,t)=(35,19)$, and $A$ the further $970$ rows of
+the slice with $(b,t)=(35,20)$ below (FORMAL20261122\slash res118, file \texttt{Final.lean}; ES307N20261118). Their
+concatenations are written $P+Q$ and so on.
+
+\begin{theorem}[the six slices]\label{thm:I-7.slices}
+The following six slice statements hold:
+\begin{gather*}
+\mathrm{Slice}(\varnothing;33,18),\quad \mathrm{Slice}(P+Q;34,18),\quad \mathrm{Slice}(P;34,19),\\
+\mathrm{Slice}(P+Q;35,18),\quad \mathrm{Slice}(P+Q+U;35,19),\quad \mathrm{Slice}(P+Q+A;35,20).
+\end{gather*}
+\end{theorem}
+\statusline{record's label: ``all six slice exclusions are Lean-checked (\lean{RS.s33_18}, \lean{RS.s34_18},
+\lean{RS.s34_19}, \lean{RS.s35_18}, \lean{RS.s35_19}, \lean{RS.s35_20}; standard axioms)'' (FORMAL20261122\slash
+res-slices-fv); part of \lean{Combined.es302_verdicts}}{\lean{RS.s33_18}, \lean{RS.s34_18}, \lean{RS.s34_19},
+\lean{RS.s35_18}, \lean{RS.s35_19}, \lean{RS.s35_20}; \lean{Res118.slice_of_root}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/res-slices-fv};
+\dirn{archive/es7-2026-10-19/results/ES307N20261118}}
+
+\begin{proof}
+Each statement is proved in Lean as Theorem~\ref{thm:I-7.tree69} is, by a tree certificate over the $154$ residual
+states whose root fixes state $0$ as occupied, checked by the compact checker. Its catalog has the $2{,}650$ residual
+rows as rows $0$ to $2{,}649$, the row $(F,t)$ as row $2{,}650$, the row $(\mathrm{Lo},b-t)$ as row $2{,}651$, and the
+unit rows of $L$, in order, from row $2{,}652$ on; a Lean lemma states that a catalog with exactly these rows turns the
+root exclusion into the slice statement, and for each slice the agreement of its catalog with these rows is checked in
+Lean. The trees have $1{,}907$, $20{,}769$, $829{,}241$, $206{,}049$, $7{,}763{,}206$ and $119{,}054{,}033$
+leaves, in the order of the statement, and were checked in $1$, $4$, $148$, $40$, $1{,}411$ and $21{,}495$ generated
+Lean modules (FORMAL20261122\slash res-slices-fv, \texttt{data/audit-*.json}).\footnote{The records of the earlier
+checks of the last two trees count one leaf more, $7{,}763{,}207$ and $119{,}054{,}034$
+(\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md}, table ``The remaining hypotheses'';
+ES307N20261118, T7): they include the pending branch ``state 0 missing'', which the root of the Lean check excludes
+from the start by fixing state $0$ as occupied.} Before their Lean checks, the last two trees were EXACT TREEs in the
+sense of Section~\ref{sec:S-CERT.exact} (REMAINS.md, table ``The remaining hypotheses''); the Lean checks are the
+evidence used here.
+\end{proof}
+
+\begin{proposition}[gluing: the residual bound $118$]\label{prop:I-7.glue}
+Let $P,Q,U,A$ be lists of supports. Assume $N(8,6,6)\le55$, that the four lists $P$, $Q$, $U$ and $A$ are valid, and
+the six slice statements of Theorem~\ref{thm:I-7.slices} for these lists. Then $\mathrm{Res}(118)$ holds: every
+residual configuration has at most $118$ points.
+\end{proposition}
+\statusline{Lean-checked (as part of \lean{Combined.es302_verdicts})}{\lean{Res118.residual_bound_118_of_blocks}; with
+the lists of Lean, \lean{Res118.residual_bound_118_of_slices}; with the six slices discharged,
+\lean{RS.residual_bound_118_fv}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/res118};
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/res-slices-fv}; \dirn{archive/es7-2026-10-19/results/ES307N20261118}}
+
+\begin{proof}
+Let $c$ be a residual configuration with $n$ points, and suppose $n\ge119$. Its hole vector $h$ has
+$\sum_ih_i=154-n\le35$. By Lemma~\ref{lem:I-7.hF}, $h(F)\ge18$; by Lemma~\ref{lem:I-7.A} with $B=55$,
+$h(\mathrm{Lo})\ge15$; and $h(F)+h(\mathrm{Lo})=\sum_ih_i$, since $F$ and $\mathrm{Lo}$ partition the states. So
+$\sum_ih_i\in\{33,34,35\}$, and one of the following six cases holds:
+\begin{enumerate}[label=(\arabic*)]
+\item $\sum_ih_i=33$; then $h(F)\ge18$ and $h(\mathrm{Lo})\ge15=33-18$;
+\item $\sum_ih_i=34$ and $h(F)=18$; then $h(\mathrm{Lo})=16=34-18$;
+\item $\sum_ih_i=34$ and $h(F)\ge19$; then $h(\mathrm{Lo})\ge15=34-19$;
+\item $\sum_ih_i=35$ and $h(F)=18$; then $h(\mathrm{Lo})=17=35-18$;
+\item $\sum_ih_i=35$ and $h(F)=19$; then $h(\mathrm{Lo})=16=35-19$;
+\item $\sum_ih_i=35$ and $h(F)\ge20$; then $h(\mathrm{Lo})\ge15=35-20$.
+\end{enumerate}
+In each case, $h$ is a $0/1$ vector with $h_0=0$ that satisfies the $2{,}650$ rows of the residual catalog
+(Lemma~\ref{lem:I-4.residual}, as $n\ge1$), $h(F)\ge t$, $h(\mathrm{Lo})\ge b-t$ and $\sum_ih_i\le b$, for $(b,t)=(33,18)$, $(34,18)$, $(34,19)$,
+$(35,18)$, $(35,19)$, $(35,20)$ respectively. It also satisfies the unit rows of the list $\varnothing$, $P+Q$, $P$,
+$P+Q$, $P+Q+U$, $P+Q+A$ respectively, since these lists are valid (a concatenation of valid lists is valid) and $n\ge1$.
+So $h$ is a vector that the corresponding slice statement excludes, a contradiction. Hence $n\le118$.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+% Shared block: SAT verdicts as hypotheses of Lean theorems (starts with \subsection).
+\blockinput{S-VERDICT}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The bound \texorpdfstring{$N(8,6,6)\le54$}{N(8,6,6) <= 54}}\label{sec:I-7.n66}
+
+This subsection proves $N(8,6,6)\le54$ from the verdict hypotheses H-N66C and H-N66R of the end theorem. The written
+argument is that of the record N66N20261113 (\S2 and \S6) at ``level~15'' (its subrecord \texttt{cubes20261120}); the
+Lean proof is that of the records FORMAL20261122\slash n66-level15 (the formula and its soundness) and
+FORMAL20261122\slash n66-l15-rows (the rows). We follow the Lean proof.
+
+\paragraph{States of the class.} Let $c$ be a configuration in the class, with the balanced label
+$\delta=\delta^{\mathrm B}$. It has no $6$-cap and no $6$-cup, so $2\le r^\pm(u,v)\le5$ and
+$\delta(u,v)\in\{1,\dots,4\}^2$; hence $f_5(v)=0$, and we call $(f_1(v),\dots,f_4(v))$, a nonincreasing sequence with
+values in $\{0,\dots,4\}$, the \emph{profile of $v$ in the class}. There are $\binom84=70$ such profiles; a fixed list
+numbers them $0,\dots,69$, the \emph{states of the class}, with $(0,0,0,0)$ as state $0$ and $(1,0,0,0)$ as state $1$.
+The owner map, which sends $v$ to the state of its profile, is injective by state separation
+(Lemma~\ref{lem:I-4.separation}), and this is proved in Lean for the class. A profile is a Young diagram in the
+$4\times4$ box, the set of cells $(a,b)$ with $1\le b\le f_a$ (Definition~\ref{def:I-4.profiles}); the \emph{transpose}
+$\tau(s)$ of a state $s$ is the state of the transposed diagram. The map $\tau$ is an involution of the $70$ states that
+fixes $16$ of them, among them $0$ and $1$.
+
+\begin{definition}[valid rows of the class]\label{def:I-7.valid}
+A list $T$ of states of the class is a \emph{valid row} if every configuration in the class leaves some state of $T$
+unoccupied. A list of such lists is valid if each of its members is.
+\end{definition}
+
+\paragraph{Certificates for rows.} The rows are justified by small CNF formulas. A \emph{certificate} $t$ consists of a
+number $m\le32$ of \emph{positions}, a list of \emph{tests} and, optionally, a list of $8$-element sets of positions. Its
+formula $\Phi_{\mathrm{cert}}(t)$ (the clause list of Proposition~\ref{prop:S-VERDICT.links}(b)) has the variables
+$\mathrm{before}(i,j)$, $\mathrm{ge}^{\mathrm{cap}}(i,j,k)$ and $\mathrm{ge}^{\mathrm{cup}}(i,j,k)$ for $k=2,3,4$,
+$\mathrm{ori}(i,j,k)$ and $\mathrm{cvx}(i,j,k,l)$, for positions $i<j<k<l$; they stand for ``the point at position $i$
+lies to the left of the point at position $j$'', ``the label of the two points, in $x$-order, has cap (cup) coordinate
+at least $k$'', ``the three points, in position order, are oriented counterclockwise'' and ``the four points are in
+convex position''. Its clauses are the threshold clauses ($\mathrm{ge}(k+1)$ implies $\mathrm{ge}(k)$); for every ordered
+triple of distinct positions, transitivity of $\mathrm{before}$ and the growth of the labels along caps and cups, with
+the ceiling $4$; for every $4$-set, the signotope clauses (for four points with increasing $x$-coordinates the
+orientations of the four triples, in lexicographic order, change sign at most once) and the definition of
+$\mathrm{cvx}$; the no-octagon clauses (for each listed $8$-set, or for every $8$-set if no list is given: not all of
+its $4$-subsets are in convex position); and one clause for each test. A test is one of
+$\mathrm{E}(u,v)$, with the clause $\neg\mathrm{before}(u,v)$; $\mathrm{D}(u,v,a,b)$, with the clause saying that if
+$\mathrm{before}(u,v)$, then the label of the pair is not $(a,b)$; and $\mathrm{P}(p,q,r)$, with the clause
+$\mathrm{ori}(p,q,r)$. A list $\sigma=(\sigma_0,\dots,\sigma_{m-1})$ of states \emph{passes} a test if the following
+condition on the states, checked from the record's tables, holds: for $\mathrm{E}(u,v)$, no label is possible for a
+pair of points with states $\sigma_u$ and $\sigma_v$, the first to the left of the second; for $\mathrm{D}(u,v,a,b)$, the
+label $(a,b)$ is not possible for such a pair; for $\mathrm{P}(p,q,r)$, the table $\mathrm{tt}$ below is true at
+$(\sigma_p,\sigma_q,\sigma_r)$. The possible labels of a pair from state $s$ to state $s'$ are the cells of the
+diagram $s'$ that are not cells of $s$, with first coordinate at most one more than the number of nonzero columns of
+$s$ and second coordinate at most $f_1+1$, where $(f_1,\dots,f_4)$ is the profile of $s$ (state separation and
+``Lemma~R'' of N66N20261113, \S2.3 and \S2.5). The
+table $\mathrm{tt}$ on ordered triples of states (the six-order test of N66N20261113, \S2.6) is computed from the
+three states alone, from the labels that state separation allows for their pairs; its property used here is proved in
+Lean: if $\mathrm{tt}(a,b,c)$ is true and three points of a
+configuration in the class own $a$, $b$ and $c$, then these three points, taken in the order of their states $a,b,c$,
+are oriented counterclockwise.
+
+The record defines $421$ \emph{templates} and $208$ \emph{cores}, which are certificates. The tests of a core with
+support $S$, a strictly increasing list of $m$ states, are tests that $S$ itself passes, generated from $S$ by a fixed
+procedure.
+
+\begin{lemma}[valid rows]\label{lem:I-7.rowcert}
+Let $S$ and $T$ be lists of states of the class.
+\begin{enumerate}[label=(\alph*)]
+\item If $S$ is a valid row and every state of $S$ occurs in $T$, then $T$ is a valid row.
+\item If $S$ is a valid row, then so is $\tau(S)=(\tau(s))_{s\in S}$.
+\item If $L$ is a list of eight distinct states such that $\mathrm{tt}(L_i,L_j,L_k)$ is true for all $0\le i<j<k\le7$, then
+  $L$ is a valid row.
+\item (Transport.) Let $t$ be a certificate with $m\le32$ positions whose tests and $8$-sets are well formed (their
+  positions are below $m$, and each $8$-set has eight distinct positions), and suppose $\operatorname{UNSAT}(\Phi_{\mathrm{cert}}(t))$. If $\sigma$ is a list of $m$ distinct states
+  that passes every test of $t$, then $\sigma$ is a valid row.
+\item (Cores.) If $k$ is a well-formed core with support $S$ and $\operatorname{UNSAT}(\Phi_{\mathrm{cert}}(k))$, then
+  $S$ is a valid row.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{N66R15Geo.rowsValid_R15}, which \lean{N66R15.n66_bound_54} uses)}{(a)
+\lean{N66R15Geo.rowValid_mono}; (b) \lean{N66R15Geo.rowValid_tau}, \lean{N66G15.mirror_holds}; (c)
+\lean{N66R15Geo.rowValid_cycle}; (d) \lean{N66R15Geo.rowValid_of_cert}, \lean{N66R15Geo.certCnf_sat}; (e)
+\lean{N66R15Geo.rowValid_core}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/n66-l15-rows};
+\dirn{archive/es7-2026-10-19/results/N66N20261113} (\S2.6--2.9, written proofs)}
+
+\begin{proof}
+(a) A state of $S$ that a configuration leaves unoccupied is a state of $T$.
+
+(b) Let $\rho(x,y)=(x,-y)$. The image under $\rho$ of a configuration $C$ in the class, with the same order of points,
+is a configuration: $\rho$ keeps the $x$-coordinates and negates every orientation. It exchanges caps and cups and
+maps convex polygons to convex polygons, so $\rho C$ is in the class. Since caps and cups are exchanged,
+$r^\mp_{\rho C}(u,v)=r^\pm_C(u,v)$: the two coordinates of every label are exchanged, and the state of every point is
+transposed. So $\rho C$ occupies $\tau(s)$ exactly when $C$ occupies $s$. Given $C$, apply the validity of $S$ to
+$\rho C$: some $s$ in $S$ is not occupied by $\rho C$, so $\tau(s)$ is not occupied by $C$; and $\tau(s)$ is in
+$\tau(S)$.
+
+(c) Suppose a configuration in the class occupies the eight states of $L$, and let $q_i$ be the owner of $L_i$. By the
+property of $\mathrm{tt}$, $(q_i,q_j,q_k)$ is counterclockwise for all $i<j<k$. Eight distinct points such that every
+triple, taken in the order of the list $q_0,\dots,q_7$, is counterclockwise are in convex position (a Lean lemma of the
+library); this is a convex octagon of the configuration, which is impossible in the class.
+
+(d) Suppose a configuration in the class occupies all states of $\sigma$, and let $o_i$ be the owner of $\sigma_i$;
+these are $m$ distinct points. The \emph{intended assignment} gives each variable its meaning for the points
+$o_0,\dots,o_{m-1}$. Each clause of $\Phi_{\mathrm{cert}}(t)$ is true under it: the threshold clauses because the
+$\mathrm{ge}$ atoms are thresholds of one number; transitivity because the $x$-order is a linear order; growth because
+appending a point to a cap (cup) that ends with a pair, along a clockwise (counterclockwise) triple, gives a longer cap
+(cup), while the class bounds every label coordinate by $4$; the signotope clauses because four points with increasing
+$x$-coordinates have this sign property; the definition of $\mathrm{cvx}$ because in Lean the meaning of $\mathrm{cvx}$
+is the formula in the orientations that the definition states; the no-octagon clauses because eight points of a
+configuration in the class whose $4$-subsets all satisfy that formula would contain a $6$-cap, a $6$-cup, or a $5$-cap
+and a $5$-cup with the same first and the same last point, and the latter two form a convex octagon (both are Lean
+lemmas of the record); and the clause of each test because $\sigma$ passes it: for $\mathrm{E}$ and $\mathrm{D}$ because
+the label of a pair of points is a possible label for their states, for $\mathrm{P}$ by the property of $\mathrm{tt}$.
+So $\Phi_{\mathrm{cert}}(t)$ is satisfiable, a contradiction.
+
+(e) The tests of $k$ are passed by $S$ itself (a Lean lemma about the procedure that computes them), so (d) applies
+to $\sigma=S$.
+\end{proof}
+
+\paragraph{The rows used.} The proof below uses a list $R_{15}$ of $10{,}859$ rows, each a list of states of the class;
+in Lean it is the concatenation of $109$ constant lists. Each row of $R_{15}$ comes with a certificate of one of five
+kinds, given as data next to the row: \emph{transported} (a template $t$ and a list $\sigma$ of states that passes the
+tests of $t$ and whose states occur in the row; Lemma~\ref{lem:I-7.rowcert}(d) and~(a)), \emph{mirror of transported}
+(a template $t$ and a list $\sigma$ that passes its tests, with $\tau(\sigma)$ contained in the row; (d), (b) and~(a)),
+\emph{core} (a core whose support is contained in the row; (e) and~(a)), \emph{mirror of core} (a core the image of whose
+support under $\tau$ is contained in the row; (e), (b) and~(a)), and \emph{cycle} (eight states of the row as
+in~(c); (c) and~(a)). That every row has a
+certificate of its kind, and that the certificate data pass the required checks, is a finite statement that the kernel
+evaluates, chunk by chunk. The record counts $5{,}318$ transported rows, $5{,}098$ mirrors of transported rows, $197$
+core rows, $194$ mirrors of core rows and $52$ cycle rows (FORMAL20261122\slash n66-l15-rows, \texttt{DESIGN.md}, F1).
+The certificates use exactly the $421$ templates and $208$ cores. Hence:
+
+\emph{If $\operatorname{UNSAT}(\Phi_{\mathrm{cert}}(t))$ holds for each of the $421$ templates and the $208$ cores, then
+the list $R_{15}$ is valid.}
+
+\begin{definition}[the level-15 formula]\label{def:I-7.relax}
+For a list $\mathcal R$ of rows of the class and a cube $c$, a list of pairs (state, sign), the clause list
+$\Phi_{\mathrm{full}}(\mathcal R,c)$ (for $\mathcal R=R_{15}$, the clause list $\Phi_{\mathrm{full}}(c)$ of
+Proposition~\ref{prop:S-VERDICT.links}(c)) uses the following variables: for each of the $70$ states $s$ a
+\emph{selector} $\mathrm{sel}_s$ (``$s$ is occupied''); for states $i,j$ the variables $\mathrm{before}(i,j)$,
+$\mathrm{cap}_{\ge}(i,j,k)$ and $\mathrm{cup}_{\ge}(i,j,k)$, $k=2,3,4$, and for triples of states an orientation
+variable, all about the owners of the states; \emph{chain variables} $C_k(a,b,c)$ and $U_k(a,b,c)$, $k=3,4,5$ (``a
+$k$-cap, respectively $k$-cup, starts at the owner of $a$ and ends with the owners of $b$ and $c$''); \emph{end
+variables} $\mathrm{CE}(p,q)$ and $\mathrm{UE}(p,q)$ (``a $5$-cap, respectively $5$-cup, goes from the owner of $p$ to
+the owner of $q$''); and auxiliary variables of a counter and of the symmetry breaking. Its clauses are:
+\begin{enumerate}[label=(F\arabic*)]
+\item the state-dependent clauses: an ordered pair of owners whose states allow no label is not in that $x$-order; the
+  label of a pair is a possible label for its two states; the orientation of a triple is the one that the table
+  $\mathrm{tt}$ forces;
+\item threshold clauses; \ (F3) transitivity of $\mathrm{before}$; \ (F4) growth of the labels along caps and cups, with
+  the ceiling $4$;
+\setcounter{enumi}{4}
+\item chain start: three owners in $x$-order forming a cap (cup) give $C_3$ ($U_3$);
+\item chain step: $C_k(a,b,c)$, $\mathrm{before}(c,d)$ and a clockwise triple $(b,c,d)$ give $C_{k+1}(a,c,d)$ for
+  $k=3,4$, and likewise for cups;
+\item $C_5(p,u,q)$ gives $\mathrm{CE}(p,q)$, $U_5(p,u,q)$ gives $\mathrm{UE}(p,q)$, and $\neg\mathrm{CE}(p,q)\vee
+  \neg\mathrm{UE}(p,q)$;
+\item signotope clauses for ordered quadruples of owners;
+\end{enumerate}
+each of these with the literals $\neg\mathrm{sel}_s$ of all states $s$ whose owners it mentions; the units
+$\mathrm{sel}_0$ and $\mathrm{sel}_1$; the units of the cube $c$ ($\mathrm{sel}_s$ or $\neg\mathrm{sel}_s$); the row
+clause $\bigvee_{s\in T}\neg\mathrm{sel}_s$ for every row $T$ of $\mathcal R$; the clauses of a sequential counter
+saying that at most $15$ of the $68$ literals $\neg\mathrm{sel}_s$, $2\le s\le69$, are true; and $79$ clauses of a
+lexicographic symmetry breaking for $27$ pairs $(s,\tau(s))$, $s\ne\tau(s)$, from distinct orbits of $\tau$: at the
+first pair whose two selectors differ, $\mathrm{sel}_s$ is false and $\mathrm{sel}_{\tau(s)}$ is true.
+\end{definition}
+
+The \emph{leaf cubes} are the $105$ leaves of a split tree: its $64$ roots fix the selectors of six states in all
+$2^6$ ways, and $41$ further splits each replace a cube by its two extensions by one more selector. A Lean lemma shows by
+induction on the tree that every assignment of the selectors agrees with the units of some leaf cube.
+
+\begin{theorem}[$N(8,6,6)\le54$, modulo $734$ verdicts]\label{thm:I-7.n66}
+Assume
+\begin{itemize}[leftmargin=5.6em,labelwidth=5.1em,labelsep=0.5em,align=left]
+\item[(H-N66C)] $\operatorname{UNSAT}(\Phi_{\mathrm{full}}(c))$ for each of the $105$ leaf cubes $c$, and
+\item[(H-N66R)] $\operatorname{UNSAT}(\Phi_{\mathrm{cert}}(t))$ for each of the $421$ templates and the $208$ cores
+  $t$.
+\end{itemize}
+Then $N(8,6,6)\le54$: every configuration with no $6$-cap, no $6$-cup and no convex octagon has at most $54$ points.
+\end{theorem}
+\statusline{record's label: ``\lean{N66Bound}~54 (and \lean{N66Bound}~55) Lean-checked modulo the 105 level-15 cube
+verdicts (\lean{CubesUnsat105R}) and the 629 row-certificate verdicts (\lean{RowCertsUnsat}: 628 full CNFs plus the
+trimmed sub-CNF of template 208), under trust items E1-E6'' (FORMAL20261122\slash n66-l15-rows, \S1); part of
+\lean{Combined.es302_verdicts}, whose label is that of Theorem~\ref{thm:I-7.main}}{\lean{N66R15.n66_bound_54},
+\lean{N66R15Geo.n66_bound_54_of_rows}, \lean{N66R15Geo.rowsValid_R15}, \lean{N66E15.no_base_model},
+\lean{N66E15.covers_leaves}, \lean{N66G15.lexChoice}, \lean{N66G15.mirror_holds}, \lean{N66G15.capCup55_holds},
+\lean{N66G15.holes_le}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/n66-l15-rows};
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/n66-level15}; \dirn{archive/es7-2026-10-19/results/N66N20261113}}
+
+\begin{proof}
+By (H-N66R) and the paragraph before Definition~\ref{def:I-7.relax}, the list $R_{15}$ is valid. Suppose that a
+configuration $C$ in the class has $n\ge55$ points.
+
+\emph{Symmetry.} Let $x_s$ be true when $C$ occupies $s$, and put $y_s=x_{\tau(s)}$. Say that a vector \emph{agrees}
+on the pair $(s,\tau(s))$ if its values at $s$ and $\tau(s)$ are equal; since $\tau$ is an involution, $x$ agrees on a
+pair exactly when $y$ does. If $x$ agrees on all $27$ pairs, both $x$ and $y$ satisfy the lexicographic condition.
+Otherwise, at the first pair $(s,\tau(s))$ on which $x$ does not agree, $(y_s,y_{\tau(s)})=(x_{\tau(s)},x_s)$, so
+exactly one of $x$ and $y$ is false at $s$ and true at $\tau(s)$, and that one satisfies the lexicographic condition. By
+the proof of Lemma~\ref{lem:I-7.rowcert}(b), $y$ is the occupancy of the mirror image $\rho C$, which is in the class
+and has $n$ points. Replacing $C$ by $\rho C$ if necessary, we may assume that the occupancy of $C$ satisfies the
+lexicographic condition.
+
+\emph{The assignment.} Give every variable its meaning for $C$; this does not depend on a cube. The selectors are the
+occupancy; $\mathrm{before}$, the label thresholds and the orientations are those of the owners; the chain and end
+variables are as stated; the counter variables are the prefix counts of holes; the symmetry-breaking variables say
+``the first $j$ pairs are agreed on''. For every cube $c$, every clause of $\Phi_{\mathrm{full}}(R_{15},c)$ other than
+the units of $c$ is true. A clause that mentions an unoccupied state is true by its literal $\neg\mathrm{sel}_s$. Otherwise all its owners exist, and: (F1) holds by state separation, by the possible-label
+argument and by the property of $\mathrm{tt}$; (F2) and~(F3) as in Lemma~\ref{lem:I-7.rowcert}(d); (F4) because a cap
+(cup) that ends with $(a,b)$, extended along a clockwise (counterclockwise) triple $(a,b,c)$, ends with $(b,c)$, and no
+label coordinate exceeds $4$; (F5) and~(F6) because a sequence with increasing $x$-coordinates whose consecutive triples
+are clockwise is a cap (Lemma~\ref{lem:S-DEF.consecutive}); in~(F7) the first two clauses hold by the meaning of the end
+variables, and the third because a $5$-cap and a $5$-cup with the same first point and the same last point together have
+eight points in convex position (a Lean lemma), which the class excludes; (F8) by the signotope property. The units
+$\mathrm{sel}_0$ and $\mathrm{sel}_1$ hold because $p_0$ and $p_1$ own states $0$ and $1$ (as in
+Lemma~\ref{lem:I-7.fixed}). Each row clause holds because $R_{15}$ is valid. The counter clauses hold because the
+number of holes among the states $2,\dots,69$ is $70-n\le15$, all states being occupied except $70-n$ of them and states
+$0$ and $1$ being occupied. The symmetry-breaking clauses hold because the occupancy satisfies the lexicographic
+condition.
+
+\emph{The cover.} By the cover lemma, the selectors of this assignment agree with the units of some leaf cube $c$; then
+the assignment satisfies $\Phi_{\mathrm{full}}(R_{15},c)=\Phi_{\mathrm{full}}(c)$, contradicting (H-N66C). Hence
+$n\le54$.
+\end{proof}
+
+All parts of this argument are proved in Lean, with no hypothesis beyond (H-N66C) and (H-N66R): the soundness of every
+family of $\Phi_{\mathrm{full}}$, the cover, the counter, the symmetry breaking, the mirror, the $\mathrm{tt}$ property
+and the convex position of a $5$-cap and a $5$-cup with common endpoints. The hypotheses are stated on the Lean clause
+lists; their link to the printed, certified texts is Proposition~\ref{prop:S-VERDICT.links}(b) and~(c), Lean theorems
+of the record FORMAL20261122\slash n66-l15-rows that the end theorem does not use (Section~\ref{sec:S-VERDICT.forms}).
+The certified text of a leaf cube is the list of the clauses of $\Phi_{\mathrm{full}}(c)$ that its proof uses, $98$
+distinct texts for the $105$ leaves; for the $629$ certificates the record certified ``628 full CNFs plus the trimmed
+sub-CNF of template T208'' (REMAINS.md, H-N66R), where T208 names one of the $421$ templates, a different object from the
+$208$ cores.
+
+\begin{remark}[the history of the bound $54$]\label{rem:I-7.n66history}
+The bound $N(8,6,6)\le54$ was obtained in the record N66N20261113\slash\texttt{cubes20261120} on 22 November 2026,
+with the label ``CERTIFIED (every leaf; cake\_lpr) plus the written model soundness of the level-14 record with L =
+15'', that is, with a written soundness argument for the formula. That record also notes that the second acceptance
+of the cube verdicts ran copies of the same tools as the first (\texttt{cubes20261120/README.md}, lines 3--6). The
+same day the soundness of the formula and of the rows was proved in Lean (Theorem~\ref{thm:I-7.n66}). The $105$ cube
+proofs were deleted on 24 November and solved again on 25--26 November, with the proofs kept: $105$ of $105$ were
+accepted by \cakelpr{}, each certified file has the hash recorded for it before the deletion, and $97$ of the $105$
+proofs of the second solve differ from the deleted ones (N66N20261113\slash\texttt{receipts/resolve-20261126}). On 30
+November all $105$ were also accepted by a second checker (Section~\ref{sec:I-7.verdicts}). The current evidence for
+(H-N66C) is these verdicts; their certificates are listed in Appendix~\ref{sec:I-C}.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The residual unit rows}\label{sec:I-7.rows}
+
+\begin{definition}[the row formula]\label{def:I-7.rowcnf}
+Let $W=(w_1<\dots<w_k)$ be a support with $1\le k\le16$. The clause list $\Phi_{\mathrm{row}}(W)$ (that of
+Proposition~\ref{prop:S-VERDICT.links}(a)) describes $k$ points that own the residual states $w_1,\dots,w_k$. Its
+variables are, for positions $i<j<l<m$ in $\{1,\dots,k\}$: $\mathrm{before}(i,j)$; the thresholds
+$\mathrm{cap}_{\ge}(i,j,a)$, $a=2,3,4$, and $\mathrm{cup}_{\ge}(i,j,b)$, $b=2,\dots,6$, of the residual label of the pair
+in $x$-order; $\mathrm{ori}(i,j,l)$; and $\mathrm{cvx}(i,j,l,m)$. Its clauses form ten families: (F1) thresholds;
+(F2) a bound on the cup coordinate of a pair by the first column of the earlier point's state; (F3) a pair of states
+that allows no label in one direction is not in that $x$-order; (F4) the label of a pair is a possible label for its
+two states; (F5) transitivity of $\mathrm{before}$; (F6) growth of the labels along caps and cups; (F7) the orientations
+of triples that the states force; (F8) signotope clauses; (F9) the definition of $\mathrm{cvx}$; (F10) for every
+$8$-subset of the positions, not all of its $4$-subsets are in convex position.
+\end{definition}
+
+\begin{proposition}[unit rows from verdicts]\label{prop:I-7.rows}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $W$ be a support with $1\le k\le16$ strictly increasing entries below $154$. If
+  $\operatorname{UNSAT}(\Phi_{\mathrm{row}}(W))$, then every residual configuration leaves some state of $W$ unoccupied;
+  in particular the unit row on $W$ is valid.
+\item (H-ROWS) If $\operatorname{UNSAT}_{\mathrm{byte}}(\mathrm{utf8}(\mathrm{text}(\nu_{\mathrm{row}}(W),
+  \Phi_{\mathrm{row}}(W))))$ holds for every support $W$ of $P$, $Q$, $U$ and $A$, then the four lists $P$, $Q$, $U$ and
+  $A$ are valid.
+\end{enumerate}
+\end{proposition}
+\statusline{(a): Lean-checked (as part of \lean{Combined.es302_verdicts}); (b): record's label: ``\lean{BlockValid}
+\lean{rowsP/Q/U/A} Lean-checked modulo the 2,025 row verdicts (\lean{RowsTextUnsat}, 2,021 distinct supports) and trust items
+E1--E6'' (FORMAL20261122\slash res118-rowblocks, \S2)}{(a) \lean{RowGeo.missing_of_unsat},
+\lean{RowGeo.validUnitRow_of_unsat}; (b) \lean{RowGeo.blockValid_P}, \lean{RowGeo.blockValid_Q},
+\lean{RowGeo.blockValid_U}, \lean{RowGeo.blockValid_A}, \lean{RowGeo.rowsUnsat_of_texts}, \lean{RowGeo.wf_P},
+\lean{RowGeo.wf_Q}, \lean{RowGeo.wf_U}, \lean{RowGeo.wf_A}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/res118-rowblocks}}
+
+\begin{proof}
+(a) Suppose that a residual configuration $c$ occupies all states of $W$, and let $o_i$ be the owner of $w_i$. Then $c$
+with $o_1,\dots,o_k$ is a context for $(w_1,\dots,w_k)$ in the sense of Definition~\ref{def:I-4.context}. Give each
+variable of $\Phi_{\mathrm{row}}(W)$ the truth value of the corresponding atom of that definition: the $x$-order of the
+owners, the thresholds of their residual labels, the orientations and convex position. The threshold clauses~(F1) are
+true because the threshold variables of a pair are thresholds of one number. Every clause of the other families contains
+all members, other than the constant false, of a clause of Lemma~\ref{lem:I-4.clauses} for $(w_1,\dots,w_k)$, after the
+normalization of atoms described after Definition~\ref{def:I-4.context}: (F2) of~(C9), the source cup bound of
+Lemma~\ref{lem:I-4.sourcecup}; (F3) of~(C2); (F4) of~(C3); (F5) of~(C1); (F6) of~(C4); (F7) of~(C5); (F8) of~(C6);
+(F9) of~(C7); and (F10) of~(C8). By that lemma, each of these clauses is true. So the assignment satisfies
+$\Phi_{\mathrm{row}}(W)$, which contradicts the hypothesis. This is the argument of Proposition~\ref{prop:I-4.refutation};
+in Lean it is proved once for the clause list $\Phi_{\mathrm{row}}(W)$ that Lean defines from $W$, for every $W$ as in the
+statement, including the passage from the atoms to the numbered variables of the formula. A configuration with no point
+occupies no state, so the statement holds trivially then.
+
+(b) Every support of the four lists satisfies the conditions of~(a), by kernel evaluation. For each support,
+Proposition~\ref{prop:S-VERDICT.links}(a) turns the byte-form hypothesis into
+$\operatorname{UNSAT}(\Phi_{\mathrm{row}}(W))$, and (a) gives the validity of its unit row.
+\end{proof}
+
+The supports number $812+208+35+970=2{,}025$, with $2{,}021$ distinct ones (REMAINS.md, H-ROWS); the list $Q$ of $208$
+supports is unrelated to the $208$ cores of Section~\ref{sec:I-7.n66}. Before their Lean formalization the rows were
+certified one by one, with a written soundness argument for the same formulas; Proposition~\ref{prop:I-7.rows}(a)
+replaces that argument by a Lean proof for the formula defined in Lean.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The theorem and its proof}\label{sec:I-7.main}
+
+The six hypotheses of the end theorem are the three verdict hypotheses of Section~\ref{sec:S-VERDICT.forms}: H-N66C and
+H-N66R of Theorem~\ref{thm:I-7.n66}, stated on Lean clause lists, and H-ROWS, four hypotheses, one for each of the lists
+$P$, $Q$, $U$ and $A$, stated on printed bytes (Proposition~\ref{prop:I-7.rows}(b)). They count $105+629+2{,}025=2{,}759$
+verdicts (Definition~\ref{def:S-VERDICT.forms}).
+
+\begin{theorem}[Theorem~\ref{thm:I-1.2}, restated: $\ES(8)\le302$, modulo $2{,}759$ verdicts]\label{thm:I-7.main}
+Assume the verdict hypotheses
+\begin{itemize}[leftmargin=5.6em,labelwidth=5.1em,labelsep=0.5em,align=left]
+\item[(H-N66C)] $\operatorname{UNSAT}(\Phi_{\mathrm{full}}(c))$ for each of the $105$ leaf cubes $c$;
+\item[(H-N66R)] $\operatorname{UNSAT}(\Phi_{\mathrm{cert}}(t))$ for each of the $421$ templates and the $208$ cores $t$;
+\item[(H-ROWS)] $\operatorname{UNSAT}_{\mathrm{byte}}(\mathrm{utf8}(\mathrm{text}(\nu_{\mathrm{row}}(W),
+  \Phi_{\mathrm{row}}(W))))$ for each support $W$ of the lists $P$, $Q$, $U$ and $A$ ($812$, $208$, $35$ and $970$
+  supports).
+\end{itemize}
+Then every set of at least $302$ points in general position in the plane contains $8$ points in convex position; that
+is, $302$ points force a convex octagon.
+\end{theorem}
+\statusline{``Lean-checked modulo 2,759 SAT verdicts certified by cake\_lpr. Each proof was also accepted by a second
+checker: 2,654 by Lean core's LRAT checker, and the 105 N66 cubes (since 30 November) by a streaming checker proved
+sound in Lean'' \dots{} ``Not reviewed by any person.'' (\dirn{RESULTS.md}, lines 24--27); record's label: ``ES(8)
+$\le$ 302, Lean-checked modulo 2,759 cake\_lpr verdicts (H-N66C 105, H-N66R 629, H-ROWS 2,025) and trust items E1-E6
+(E3 tested, not proved)'' (\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md}, lines 12--13);
+``Unrefereed; part 3 has had no review of any kind'' (same, lines 15--16)}{\lean{Combined.es302_verdicts}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined}}
+
+\begin{proof}
+We follow the chain of Lean theorems behind the end theorem (Table~\ref{tab:I-7.map}).
+\begin{enumerate}[label=(\arabic*)]
+\item By (H-N66C), (H-N66R) and Theorem~\ref{thm:I-7.n66}, $N(8,6,6)\le54$; by monotonicity also $N(8,6,6)\le55$.
+\item By (H-ROWS) and Proposition~\ref{prop:I-7.rows}(b), the lists $P$, $Q$, $U$ and $A$ are valid.
+\item By~(1), (2), Theorem~\ref{thm:I-7.slices} and Proposition~\ref{prop:I-7.glue}, $\mathrm{Res}(118)$ holds.
+\item By~(1) and Corollary~\ref{cor:I-7.bal182}, $\mathrm{Bal}(182)$ holds.
+\item By Theorem~\ref{thm:I-3.composition}(c), with $182+118\ge1$, $182+118+2=302$ points force a convex
+  octagon.\qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{corollary}[Corollary~\ref{cor:I-1.3}(b)]\label{cor:I-7.es}
+Under the hypotheses of Theorem~\ref{thm:I-7.main}, $\ES(8)\le302$, and every set of points in general position in the
+plane without a convex octagon has at most $301=1+182+118$ points.
+\end{corollary}
+\statusline{written proof, not refereed (two lines from Theorem~\ref{thm:I-7.main}; the Lean theorem states the
+forcing statement, and no Lean declaration states $\ES(8)\le302$)}{none; the step is
+\lean{ErdosSzekeres.esNumber_le_of_forces}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined}}
+
+\begin{proof}
+By Lemma~\ref{lem:S-DEF.es}(c), $302$ points force a convex octagon exactly when $\ES(8)\le302$. A set in general
+position with at least $302$ points contains a convex octagon, so an octagon-free set has at most $301$ points.
+\end{proof}
+
+\begin{remark}[the Lean check of the end theorem]\label{rem:I-7.leancheck}
+The end theorem was compiled on 26 November 2026 in 3 hours 54 minutes of wall time; its axiom guards print only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and four statement checks pin the types of the
+theorems that it composes (REMAINS.md, update of 26 November; FORMAL20261122\slash combined, ``Part 3''). A negative
+control, the same proof term stated for $301$ points, fails with exactly one type mismatch. An import audit over the
+$69{,}731$ modules of its import closure found every compiled file equal to its pinned SHA-256 hash, and a statement
+audit found six hypotheses, none of which mentions the bound $N(8,6,6)\le B$, the budget-69 tree or a slice. The same six
+hypotheses give $\mathrm{Res}(118)$ and the weaker bound $\ES(8)\le304$ as separate Lean theorems of the same module.
+The composition chain also has forms with fewer verdicts discharged, which keep the tree, the slices or
+$N(8,6,6)\le54$ as hypotheses (REMAINS.md, parts 1 and 2); they are not used here.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+% Shared block: certificates and how they are described (starts with \subsection).
+\blockinput{S-CERT}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The 2,759 verdicts of \texorpdfstring{$\ES(8)\le302$}{ES(8) <= 302}}\label{sec:I-7.verdicts}
+
+Table~\ref{tab:I-7.verdicts} describes the three families of verdicts in the terms of Section~\ref{sec:S-CERT.unsat};
+Appendix~\ref{sec:I-C} lists the hashes, sizes and runs. Each verdict is an acceptance by \cakelpr{}, with the exact
+line \texttt{s VERIFIED UNSAT}, of an LRAT proof written by CaDiCaL~\cite{CaDiCaL}; the $105$ cube proofs of the second
+solve were written by CaDiCaL~2.1.3 (N66N20261113\slash\texttt{receipts/resolve-20261126}), and \dirn{REVIEW.md}
+(\S4) names the \cakelpr{} build \texttt{c14ff498\dots} for checking the kept proofs again (REMAINS.md, table ``The
+remaining hypotheses'').
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}@{}}
+\toprule
+hypothesis & formulas & certified files & second check; where the proofs are\\
+\midrule
+H-N66C & $\Phi_{\mathrm{full}}(c)$ for the $105$ leaf cubes (Definition~\ref{def:I-7.relax}) & for each leaf the printed
+list of the clauses that its proof uses ($98$ distinct texts); solved again on 25--26 November 2026 &
+the streaming checker, $105$ of $105$ (30 November); since 2 December only in the owner's private Drive archive, about
+121\,GB compressed\\
+H-N66R & $\Phi_{\mathrm{cert}}(t)$ for $421$ templates and $208$ cores (Lemma~\ref{lem:I-7.rowcert}) & $628$ full texts
+and the text of a sub-list of the clauses of template T208 & Lean core's LRAT checker, $629$ of $629$ (25 November); on
+the project's workstation and in the Drive archive\\
+H-ROWS & $\Phi_{\mathrm{row}}(W)$ for $2{,}025$ supports, $2{,}021$ distinct (Definition~\ref{def:I-7.rowcnf}) & the
+printed texts & Lean core's LRAT checker, $2{,}025$ of $2{,}025$ (25 November); on the project's workstation and in the
+Drive archive\\
+\bottomrule
+\end{tabular}
+\caption{The three families of verdicts of Theorem~\ref{thm:I-7.main}. Sources: REMAINS.md, table ``The remaining
+hypotheses''; LEANLRAT20261125, \S1; LEANLRAT20261125\slash stream, \S1 and \S4;
+N66N20261113\slash\texttt{receipts/resolve-20261126}; CLEANUP20261130, \S1 and \S4; STATUS20261127, lines 76--86.
+None of the proofs is public.}
+\label{tab:I-7.verdicts}
+\end{table}
+
+\paragraph{Trust items.} The trust items of the theorem are (E1)--(E6) of Definition~\ref{def:S-VERDICT.trust}, which
+quotes them from the trust list of this theorem (\dirn{REVIEW.md}, \S3). For this theorem the record states that (E1)
+is ``Checked by SHA-256 for all 2,025 rows, 105 cubes and 629 certificates'' and that (E3) is ``Tested on all 2,759
+texts, not proved'' (same section; Table~\ref{tab:S-VERDICT.trust}). The three printers are compiled Lean programs,
+one for the row texts and two for the cube and certificate texts of H-N66C and H-N66R; (E4) concerns them. For the
+cubes, the printed texts are those of lists of clauses chosen by descriptors from a program that is not trusted; by
+Proposition~\ref{prop:S-VERDICT.links}(c) soundness does not depend on them.
+
+\paragraph{Second checks.} On 25 November 2026 Lean core's LRAT checker accepted the $2{,}654$ kept proofs of H-ROWS and
+H-N66R, each on the text printed by the frozen printer of its hypothesis ($4{,}016$\,s of checker time in total, peak
+memory 4.7\,GB); for template T208 a form of the driver that tolerates a header with more variables than the clauses
+use was needed (LEANLRAT20261125, \S\S1--2). The $105$ cube proofs, which take up to about 14.9\,GB each uncompressed
+(Section~\ref{sec:S-CERT}), are too large for that driver; on 30 November the streaming checker accepted all $105$,
+with the hashes of formula and proof equal to the recorded ones ($9{,}215$\,s of checker time, peak memory 1.0\,GB;
+LEANLRAT20261125\slash stream, \S\S1 and 4). These are runs of the binary that was fixed after the defect described in
+Remark~\ref{rem:S-VERDICT.secondcaveats}(4), and the caveat quoted there, that the fixed source and binary were not
+reviewed or fuzzed again, applies to them. A second check is not the certificate; the certificate is the \cakelpr{}
+verdict.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{What is not claimed}\label{sec:I-7.limits}
+
+\begin{enumerate}[label=(\arabic*)]
+\item Theorem~\ref{thm:I-7.main} is Lean-checked modulo $2{,}759$ CERTIFIED verdicts; the Lean kernel does not check
+  the verdicts. They rest on \cakelpr{} (E2); (E3) is tested, not proved; (E1) is checked by compiled code
+  (Remark~\ref{rem:S-VERDICT.limits}). The theorem is never called Lean-checked without ``modulo''.
+\item No person has reviewed the proof of $\ES(8)\le302$, and part~3 of its record had no review of any kind. Nothing
+  here is refereed.
+\item The proof was compiled once, on one machine; the final check imports compiled files pinned by SHA-256 and does
+  not recompile them. The generated Lean sources of the trees ($32{,}953$ modules for the budget-69 tree and the modules
+  of the six slices) were deleted after the check; their regeneration from the kept trees was tested on samples, not
+  in full (\dirn{REVIEW.md}, \S5). A restore of ``the 302 chain (hundreds of CPU-hours)'' from the project's archive is
+  listed as ``Not tested'' (\dirn{archive/es7-2026-10-19/results/CLEANUP20261130/data/RESTORE.md}, line~36).
+\item The first of the two checks that accepted the budget-69 tree before its Lean check cannot be re-run
+  (Section~\ref{sec:I-7.balanced}). The intermediate bound $\ES(8)\le303$ ``has no re-checkable evidence of its own and
+  stands through ES(8) $\le$ 302'' (\dirn{archive/es7-2026-10-19/results/ES303N20261120/README.md}, lines 6--7);
+  Appendix~\ref{sec:I-A} gives the history of the bounds $309$ to $303$.
+\item The statements are read from the Lean types, not from the comments of the sources: some comments in the Lean
+  files of this proof are stale (for example ``not yet known'' for the bound $N(8,6,6)\le54$, or ``NOT COMPILED YET''
+  in the module of the end theorem, which was compiled on 26 November).
+\item The proofs of the verdicts are not public; a deposit is an open item (Section~\ref{sec:I-8}). Whether the
+  ingredients (i)--(iv) appear in Schroeder's preprint~\cite{Sch26} has not been compared, and the literature search of
+  the records is dated (the latest for $N(8,6,6)$ is of 18 November 2026).
+\item These are upper bounds only; the conjectured value $\ES(8)=65$ is open.
+\end{enumerate}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Lean map}\label{sec:I-7.map}
+
+Table~\ref{tab:I-7.map} lists the Lean declarations of this section with their files; $R$ abbreviates
+\dirn{archive/es7-2026-10-19/results}, and all files are on branch \texttt{main}, commit \texttt{997b1f3c9}.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}@{}}
+\caption{Lean declarations of Section~\ref{sec:I-7}, with the line of the declaration.}\label{tab:I-7.map}\\
+\toprule
+statement & Lean declaration(s) & file: line\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declaration(s) & file: line\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Def.~\ref{def:I-7.n66} & \lean{OmissionZRow.N66Bound}; \lean{Combined.n66Bound_mono} &
+\dirn{R/ES305N20261119/LemmaZ.lean}: 20; \dirn{R/FORMAL20261122/combined/src/Combined/ES302.lean}: 14\\
+population bounds & \lean{ErdosSzekeres.Omission.Partition.BalancedBound}, \lean{...Partition.ResidualBound};
+\lean{...Partition.forces_of_population_bounds} & \dirn{ErdosSzekeres/Omission/Partition.lean}: 179, 186;
+\dirn{ErdosSzekeres/Omission/PopulationBounds.lean}: 29\\
+Lemma~\ref{lem:I-7.fixed} & \lean{OmissionBalancedZF.owner_zero}, \lean{owner_one}, \lean{zero_mem_occupied},
+\lean{one_mem_occupied} & \dirn{R/ES305N20261119/FixedStatesZ.lean}: 41, 48, 55, 59\\
+Def.~\ref{def:I-7.Z} & \lean{OmissionZRow.Z}, \lean{Z_card}; \lean{OmissionZStarRow.Zs}, \lean{Zs_card} &
+\dirn{R/ES305N20261119/LemmaZ.lean}: 27, 37; \dirn{R/ES303N20261120/LemmaZStar.lean}: 22, 30\\
+Lemma~\ref{lem:I-7.Z} & \lean{OmissionZRow.zOwners_no_cup}, \lean{zOwners_no_cap}; \lean{OmissionBalancedZZsN.z_row_of}
+& \dirn{R/ES305N20261119/LemmaZ.lean}: 104, 115; \dirn{R/ES303N20261120/BalancedBudgetsZZsN.lean}: 19\\
+Lemma~\ref{lem:I-7.Zs} & \lean{OmissionZStarRow.zsOwners_no_cap}, \lean{zsOwners_no_cup};
+\lean{OmissionBalancedZZsN.zs_row_of} & \dirn{R/ES303N20261120/LemmaZStar.lean}: 78, 96;
+\dirn{R/ES303N20261120/BalancedBudgetsZZsN.lean}: 31\\
+Def.~\ref{def:I-7.excl} & \lean{OmissionBalancedZZsN.ExcludesHoleBudgetZZsN} &
+\dirn{R/ES303N20261120/BalancedBudgetsZZsN.lean}: 45\\
+Prop.~\ref{prop:I-7.bal} & \lean{OmissionBalancedZZsN.feasible_holes_zzsn},
+\lean{balanced_bound_of_hole_budget_zzsn} & \dirn{R/ES303N20261120/BalancedBudgetsZZsN.lean}: 52, 87\\
+Thm.~\ref{thm:I-7.tree69} & \lean{E302ZZ.Final.excludes_69}; \lean{CompactChecker.BridgeZZs16.zzsn16_of_root};
+\lean{E302ZZ.root} & \dirn{R/FORMAL20261122/fv302/joins/Final.lean}: 8;
+\dirn{R/FORMAL20261122/fv302/src/CompactChecker/BridgeZZs16.lean}: 244; \dirn{R/FORMAL20261122/fv302/joins/Root.lean}: 102\\
+Cor.~\ref{cor:I-7.bal182} & \lean{OmissionBalancedZZsN.composition_302_n54};
+\lean{E302ZZ.Final.forces_302_of_n54_res} & \dirn{R/ES303N20261120/BalancedBudgetsZZsN.lean}: 104;
+\dirn{R/FORMAL20261122/fv302/joins/Final.lean}: 10\\
+Def.~\ref{def:I-7.LoF} & \lean{Res118.Lo}, \lean{Res118.F}, \lean{Lo_card}, \lean{F_card} &
+\dirn{R/FORMAL20261122/res118/lean/Res118/LemmaA.lean}: 35, 38, 57, 59\\
+Lemma~\ref{lem:I-7.hF} & \lean{Res118.nine_demands}, \lean{nine_mult}, \lean{three_hF}, \lean{hF18} &
+\dirn{R/FORMAL20261122/res118/lean/Res118/Glue.lean}: 79, 86, 99, 111\\
+Lemma~\ref{lem:I-7.A} & \lean{Res118.loOwners_no_cup}, \lean{loOwners_no_cap}, \lean{lo_row}; \lean{Res118.hLo} &
+\dirn{R/FORMAL20261122/res118/lean/Res118/LemmaA.lean}: 115, 127, 157; \dirn{.../Res118/Glue.lean}: 131\\
+Def.~\ref{def:I-7.slice} & \lean{Res118.ValidUnitRow}, \lean{BlockValid}, \lean{ResSliceExcludes};
+\lean{Res118.rows_lengths} & \dirn{R/FORMAL20261122/res118/lean/Res118/Glue.lean}: 39, 46, 59;
+\dirn{.../Res118/Final.lean}: 20\\
+Thm.~\ref{thm:I-7.slices} & \lean{RS.s33_18}, \lean{RS.s34_18}, \lean{RS.s34_19}, \lean{RS.s35_18}, \lean{RS.s35_19},
+\lean{RS.s35_20}; \lean{Res118.slice_of_root} & \dirn{R/FORMAL20261122/res-slices-fv/lean/RS/}: Final3318.lean: 7,
+Final3418.lean: 8, Final3419.lean: 8, Final3518.lean: 8, Final3519.lean: 8, Final3520.lean: 8;
+\dirn{R/FORMAL20261122/res118/lean/Res118/Adapter.lean}: 31\\
+Prop.~\ref{prop:I-7.glue} & \lean{Res118.residual_bound_118_of_blocks}; \lean{Res118.residual_bound_118_of_slices};
+\lean{RS.residual_bound_118_fv} & \dirn{R/FORMAL20261122/res118/lean/Res118/Glue.lean}: 156;
+\dirn{.../Res118/Final.lean}: 25; \dirn{R/FORMAL20261122/res-slices-fv/lean/RS/Res118FV.lean}: 12\\
+Def.~\ref{def:I-7.valid} & \lean{N66G15.RowValid}, \lean{N66G15.RowsValid}, \lean{N66G15.InClass} &
+\dirn{R/FORMAL20261122/n66-level15/lean/N66G15/Assembly.lean}: 24, 27, 19\\
+certificates for rows & \lean{N66R15Enc.certCnf}; \lean{N66R15Enc.templates}, \lean{N66R15Enc.cores} &
+\dirn{R/FORMAL20261122/n66-l15-rows/lean/N66R15Enc/Gen.lean}: 253; \dirn{.../N66R15Enc/DataT.lean}: 10;
+\dirn{.../N66R15Enc/DataC.lean}: 10\\
+Lemma~\ref{lem:I-7.rowcert} & \lean{N66R15Geo.rowValid_mono}, \lean{rowValid_tau}, \lean{rowValid_cycle};
+\lean{N66R15Geo.certCnf_sat}, \lean{rowValid_of_cert}; \lean{N66R15Geo.rowValid_core} &
+\dirn{R/FORMAL20261122/n66-l15-rows/lean/N66R15Geo/Kinds.lean}: 65, 71, 107; \dirn{.../N66R15Geo/Row.lean}: 268, 307;
+\dirn{.../N66R15Geo/Assembly.lean}: 169\\
+the rows used & \lean{N66R15Enc.R1_15}; \lean{N66R15Geo.chkRow_sound}, \lean{N66R15Geo.rowsValid_R15} &
+\dirn{R/FORMAL20261122/n66-l15-rows/lean/N66R15Enc/RowList.lean}: 49; \dirn{.../N66R15Geo/Assembly.lean}: 193, 286\\
+Def.~\ref{def:I-7.relax} & \lean{N66E15.fullS}, \lean{N66E15.fullCnf}; \lean{N66E15.leaves105},
+\lean{N66E15.covers_leaves}, \lean{N66E15.no_base_model} & \dirn{R/FORMAL20261122/n66-level15/lean/N66E15/Full.lean}: 17,
+21; \dirn{.../N66E15/Cover.lean}: 33; \dirn{.../N66E15/Bridge.lean}: 164, 183\\
+Thm.~\ref{thm:I-7.n66} & \lean{N66R15.n66_bound_54}; \lean{N66R15Geo.n66_bound_54_of_rows}; \lean{N66G15.lexChoice},
+\lean{N66G15.holes_le}, \lean{N66G15.mirror_holds}, \lean{N66G15.capCup55_holds}; the hypotheses
+\lean{N66R15Enc.CubesUnsat105R}, \lean{N66R15Geo.RowCertsUnsat} & \dirn{R/FORMAL20261122/n66-l15-rows/lean/N66R15Geo/Final.lean}:
+24; \dirn{.../N66R15Geo/Bound.lean}: 22; \dirn{R/FORMAL20261122/n66-level15/lean/N66G15/Small.lean}: 63, 109;
+\dirn{.../N66G15/MirrorB.lean}: 161; \dirn{.../N66G15/CapCup.lean}: 97; \dirn{.../N66R15Enc/Bridge.lean}: 109;
+\dirn{.../N66R15Geo/Assembly.lean}: 144\\
+links of H-N66C, H-N66R to texts & \lean{N66R15Enc.fullUnsat_of_text}, \lean{N66R15Geo.certUnsat_of_text},
+\lean{N66R15Geo.subUnsat_of_text} & \dirn{R/FORMAL20261122/n66-l15-rows/lean/N66R15Enc/Bridge.lean}: 100;
+\dirn{.../N66R15Geo/End.lean}: 51, 72\\
+Def.~\ref{def:I-7.rowcnf} & \lean{RowEnc.rowCnf}, \lean{RowEnc.rowNv}, \lean{RowEnc.rowText} &
+\dirn{R/FORMAL20261122/res118-rowblocks/lean/RowEnc/Enc.lean}: 255, 252, 261\\
+Prop.~\ref{prop:I-7.rows} & \lean{RowGeo.missing_of_unsat}; \lean{RowGeo.validUnitRow_of_unsat},
+\lean{blockValid_P}, \lean{rowsUnsat_of_texts}; the hypothesis \lean{RowGeo.RowsTextUnsat} &
+\dirn{R/FORMAL20261122/res118-rowblocks/lean/RowGeo/Sound.lean}: 274; \dirn{.../RowGeo/Blocks.lean}: 26, 52, 80, 76\\
+Thm.~\ref{thm:I-7.main} & \lean{Combined.es302_verdicts}, through \lean{Combined.es302_l15_s3519},
+\lean{Combined.es302_l15}, \lean{Combined.es302}, \lean{Combined.residual_bound_118},
+\lean{RowGeo.residual_bound_118_of_texts} & \dirn{R/FORMAL20261122/combined/src/Combined/ES302Final.lean}: 14;
+\dirn{.../Combined/Switch3519L15.lean}: 38; \dirn{.../Combined/N66L15.lean}: 45; \dirn{.../Combined/ES302.lean}: 20;
+\dirn{.../Combined/Residual.lean}: 23; \dirn{R/FORMAL20261122/res118-rowblocks/lean/RowGeo/Blocks.lean}: 85\\
+Rem.~\ref{rem:I-7.leancheck} & \lean{Combined.residual_bound_118_verdicts}, \lean{Combined.es304_verdicts} &
+\dirn{R/FORMAL20261122/combined/src/Combined/ES302Final.lean}: 28, 21\\
+Cor.~\ref{cor:I-7.es} & \lean{ErdosSzekeres.esNumber_le_of_forces} (no declaration states $\ES(8)\le302$) &
+\dirn{ErdosSzekeres/LowerBound/Number.lean}: 15\\
+\end{longtable}}

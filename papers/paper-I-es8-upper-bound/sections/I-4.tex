@@ -1,0 +1,1143 @@
+% Unit I-4 of Paper I (papers/paper-I-es8-upper-bound/sections/I-4.tex): states, holes and omission rows; the balanced
+% catalog (252 states, 3,131 rows), the residual catalog (154 states, 2,650 rows) and Baek's block bound (steps A1.4,
+% A1.5 and A1.7 of inv/PLAN.md 3.1; the geometric part of row B5). Writer draft of 4 December 2026.
+% Sources (repository, branch main @ 997b1f3c9; R = archive/es7-2026-10-19/results; every declaration was read at the
+%   line given in tab:I-4.map): math.md:203-372 and 822-1146 (sections 2, 5, 6.1-6.4); ErdosSzekeres/Omission/
+%   {StateInterface,ActualRanks,BalancedStates,Ferrers,BalancedCatalog,BalancedCatalogData,Domains,BoundingBoxes,
+%   CycleSigns,Realization,CycleGeometry,ResidualRanks,ResidualStates,ResidualCatalog,ResidualCatalogData,
+%   ResidualDomains,ResidualBoxes,ResidualRealization,ResidualCycleGeometry,ListGeometry,BlockCompression,BlockGeometry,
+%   Baek,BaekGeometry,BoundaryGeometry,CoupledSemantics,CoupledLrat,CoupledTemplateFourth,CoupledTemplateFourthGeometry,
+%   TwoHoleAssembly,CoupledDemandTwo,AdditionalResidualRows,GeneralResidualBlocks}.lean and the coupled cores and
+%   variant families; ErdosSzekeres/{ConvexCycleCuts,OrientationPackets,OrientationConvexity,OrientationObstructions}.lean;
+%   ErdosSzekeres/Vendor/ETV/{Config/Defs,Main/Main}.lean; experiments/omission-global-assembly-2026-10-10/
+%   BalancedBudgets.lean; R/FORMAL20261122/combined/closure-src/{BalancedRows,ResidualAllGeometry,Geometry00000,
+%   ResidualBlock00973}.lean (byte-identical to the sources in experiments/omission-global-assembly-2026-10-10/
+%   balanced-rows-sources.tar.gz; checked by SHA-256 for BalancedRows.lean); experiments/omission-cover-certificates-
+%   2026-10-10/{BalancedCoverCutsV2,ResidualCoverCutsV2}.lean; experiments/omission-residual32-{transfer,
+%   context-certificates,added-rows,witness-coupled,fourth-global-variants,sixth-relaxed,rank-certificates}-2026-10-10,
+%   experiments/omission-residual-rank-attainment-2026-10-10, experiments/omission-residual32-bridge2650-2026-10-11
+%   (Lean files and READMEs); experiments/omission-residual-geometry-2026-10-09/README.md;
+%   R/PROOFS20261108/sections/mb.tex:381-507 (written proof of the boundary lemma along the Lean route);
+%   docs/THIRD_PARTY.md:87-124, 165-201, 230-238; docs/LICENSING.md:11-28; docs/PAPER_MAP.md:126-156; RESULTS.md:73-89,
+%   93, 121; inv/PLAN.md 2.2, 3.1 (A1.4, A1.5, A1.7), 3.3 (B5), 7 (R-A3, R-A7, R-N4); inv/CRITIC.md; inv/inv-A-es8-upper.md
+%   A1.4, A1.5, A1.7, 10.6; inv/inv-LIT-credits.md 2.A, 2.B (B5).
+% Counted by this writer (stated as such where printed): the split 42 + 15 + 3 + 24 + 28 + 5 of the 117 coupled rows of
+%   the 2,469-row catalog (experiments/omission-residual32-transfer-2026-10-10/mapping.json); the clause families used by
+%   the soundness proofs of the cores and templates on the proof path (grep of the Lean sources).
+% Status labels follow unit I-3: library lemmas in ErdosSzekeres.Omission (all in the CI audit list) "Lean-checked
+%   (library, CI) (row B5)"; library propositions quote B5's cell in full; library lemmas outside ErdosSzekeres.Omission
+%   or not in the audit list "Lean-checked (as part of <theorem>, row B5)"; declarations of experiments/ on the import
+%   path of the end theorem of row A1 "Lean-checked (as part of ...forces_convex_octagon_310, row A1)" with B5's sentence
+%   on the experiment bundles; statements of this section without a Lean declaration "written proof, not refereed".
+% Notation: ranks r^-, r^+, s^- as in unit I-7; pair labels delta (math.md and unit I-7 write d; here d is a demand);
+%   owner map pi; V_B, V_R as in unit I-B; rows (S_r, d_r) and hole vectors h as in unit I-5; profiles f_1, f_2, ...
+%   indexed from 1 as in math.md (Lean indexes from 0). The letters gamma and lambda are not used (unit I-5: capacity
+%   and loads), nor F (unit I-7: residual F-states), nor B and R (unit I-3: population bounds).
+% Overlaps (also in build/requests/I-4.txt): the convex-position lemmas, the consecutive-triple criterion and the
+%   definition of balanced and residual configurations are unit I-3's and are referred to, not restated; the rounded
+%   cover cut and the 446 balanced cuts are unit I-5's (lem:I-5.6, prop:I-5.8), as is the packed copy of the balanced
+%   catalog (lem:I-5.24).
+% refs out: sec:I-1 sec:I-3 sec:I-5 sec:I-6 sec:I-7 sec:I-B lem:I-3.fourpoint lem:I-3.triangle lem:I-3.positive
+%   cor:I-3.eightcup lem:I-3.consecutive def:I-3.junction lem:I-5.6 prop:I-5.8 lem:I-5.24 thm:I-5.27 thm:I-5.30
+%   lem:S-DEF.orient def:S-DEF.convex def:S-DEF.config def:S-DEF.cap
+% Labels defined here: sec:I-4 sec:I-4.conv sec:I-4.labels sec:I-4.states sec:I-4.holes sec:I-4.cycle sec:I-4.balanced
+%   sec:I-4.block sec:I-4.coupled sec:I-4.residual sec:I-4.map lem:I-4.fourpoints def:I-4.ranks lem:I-4.growth
+%   def:I-4.labels lem:I-4.labels def:I-4.incoming lem:I-4.separation def:I-4.profiles prop:I-4.balstates
+%   prop:I-4.resstates def:I-4.holes lem:I-4.count def:I-4.boxes lem:I-4.signs prop:I-4.cycle lem:I-4.balanced
+%   lem:I-4.1 def:I-4.baek thm:I-4.baek lem:I-4.boundary cor:I-4.capacity def:I-4.block prop:I-4.block
+%   lem:I-4.sourcecup def:I-4.context lem:I-4.clauses prop:I-4.refutation lem:I-4.twoholes lem:I-4.residual lem:I-4.2
+%   tab:I-4.families tab:I-4.map
+%   (lem:I-4.1 and lem:I-4.2 are second labels of lem:I-4.balanced and lem:I-4.residual: units I-6 and I-A refer to
+%   these two results under those names.)
+
+\section{States, holes and omission rows}\label{sec:I-4}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, possibly unfinished, not reviewed. The writing of this section was stopped on 4 December 2026 before its writer reported back, so the text may be unfinished; it has not been reviewed. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section gives the two finite state spaces of the omission method, the hole vector of a configuration and the
+rows, that is, the inequalities on hole vectors, from which the two population bounds of the proof of $\ES(8)\le310$
+are derived. Its two results that the later sections use are Lemma~\ref{lem:I-4.balanced}: the hole vector of a
+balanced configuration with $n$ points has $252-n$ holes and satisfies the $2{,}685$ geometric rows of the balanced
+catalog (and hence all $3{,}131$ rows of that catalog), and Lemma~\ref{lem:I-4.residual}: the hole vector of a
+residual configuration with $n$ points has $154-n$ holes, has no hole at state~$0$ if $n>0$, and satisfies the
+$2{,}650$ rows of the residual catalog. The arithmetic that turns these rows into population bounds is in
+Section~\ref{sec:I-5}, and the proof of the bound in Section~\ref{sec:I-6}.
+
+\paragraph{Credit.} The state spaces, the two catalogs of states, the cycle rows and the block rows are those of
+Michael Schroeder's version-1 archive~\cite{Sch26}. The index of the repository~\cite{Repo} says: ``The omission
+method, the original state catalogs, the projective reduction, the minimum-slope partition and substantial parts of the
+geometric formalization come from Michael Schroeder's version-1 archive'' (\dirn{RESULTS.md}, lines 75--76), and
+``This project added omission inequalities, stronger exact certificates and their Lean checks.'' (lines 80--81). Most
+library modules behind \S\S\ref{sec:I-4.labels}--\ref{sec:I-4.block} are adaptations of the archive's Lean code under
+the MIT licence; the provenance ledger \dirn{docs/THIRD_PARTY.md} lists them, and Table~\ref{tab:I-4.map} marks the
+files whose headers say so. The catalogs, the ordered cycle lists and the compression records are
+data of the archive and stay under CC~BY~4.0 in every derived file (\dirn{docs/LICENSING.md}, lines 11--28). The Lean
+connection of the rows to real point configurations was written in the project; of the balanced part the ledger says:
+``These connections and the generated row-to-arithmetic composition were added here, using the archive's
+balanced-state/cycle strategy. They are not claimed as an independently discovered geometric method.''
+(\dirn{docs/THIRD_PARTY.md}, lines 116--118). The $446$ balanced cuts, the residual cuts and the residual rows after the
+first $1{,}187$ were added by the project. Of the coupled rows (\S\ref{sec:I-4.coupled}) the ledger says: ``The local
+shared order/rank/orientation encodings, finite refutations, actual-owner necessity proofs and template extensions are
+project additions; they are not statements attributed to Suk or HMPT, and no literature priority or endorsement claim
+is made.'' (lines 235--238). Baek's theorem (\S\ref{sec:I-4.block}) is Baek's~\cite{Bae25}, as is the Lean development
+of its proof~\cite{BaeLean}.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Conventions}\label{sec:I-4.conv}
+
+Throughout, $c=(p_0,\dots,p_{n-1})$ is an ordered configuration (Definition~\ref{def:S-DEF.config}): the points have
+strictly increasing $x$-coordinates, and $\orient(p_i,p_j,p_l)\ne0$ for $i<j<l$. We write $x(p)$ for the
+$x$-coordinate of a point~$p$. A triple $u<v<w$ of indices is a \emph{cup triple} if $\orient(p_u,p_v,p_w)>0$ and a
+\emph{cap triple} otherwise, that is, if $\orient(p_u,p_v,p_w)<0$. Indices $i_1<\dots<i_k$ \emph{form a $k$-cap}
+(\emph{$k$-cup}) if the points $p_{i_1},\dots,p_{i_k}$ do (Definition~\ref{def:S-DEF.cap}); by the consecutive-triple
+criterion (Lemma~\ref{lem:I-3.consecutive}) this holds as soon as all consecutive triples $(i_r,i_{r+1},i_{r+2})$ are cap
+triples (cup triples). A subsequence of a cap is a cap, and a subsequence of a cup is a cup, because the defining
+condition concerns all triples. A cap or cup \emph{in} a set $X$ of indices is one whose indices lie in $X$. We say that
+\emph{$c$ has no convex octagon} if its point set $P(c)=\{p_0,\dots,p_{n-1}\}$ contains no convex octagon
+(Definition~\ref{def:S-DEF.convex}).
+
+We use the terms of Section~\ref{sec:I-3} (Definition~\ref{def:I-3.junction}): $c$ is \emph{balanced} if it has no
+$7$-cap and no $7$-cup and no convex octagon; $c$ is \emph{residual} if it has no $6$-cap and no convex octagon and has
+no \emph{junction}, that is, no index $u$ that is the last index of a $6$-cup and the first index of a $5$-cap of~$c$.
+From Section~\ref{sec:I-3} we also use: four-point subsets decide convex position (Lemma~\ref{lem:I-3.fourpoint}); a
+point lies in a triangle exactly when three orientation products are nonnegative (Lemma~\ref{lem:I-3.triangle});
+pairwise distinct points $q_1,\dots,q_k$, $k\ge4$, with $\orient(q_i,q_j,q_l)>0$ for all $i<j<l$ form a convex $k$-gon
+(Lemma~\ref{lem:I-3.positive}(b)); and an $8$-cup gives a convex octagon (Corollary~\ref{cor:I-3.eightcup}).
+
+The coupled rows of \S\ref{sec:I-4.coupled} also use the following facts about four points. For points $a,b,e,g$ write
+\[
+  \sigma_1=[\orient(a,b,e)>0],\quad \sigma_2=[\orient(a,b,g)>0],\quad \sigma_3=[\orient(a,e,g)>0],\quad
+  \sigma_4=[\orient(b,e,g)>0],
+\]
+where $[\,\cdot\,]$ is the truth value of a statement.
+
+\begin{lemma}[four points: sign packets and convexity]\label{lem:I-4.fourpoints}
+Let $a,b,e,g$ be points, with truth values $\sigma_1,\dots,\sigma_4$ as above.
+\begin{enumerate}[label=(\alph*)]
+\item If $x(a)<x(b)<x(e)<x(g)$, then: $\sigma_1=\sigma_3$ implies $\sigma_2=\sigma_1$; $\sigma_2=\sigma_4$ implies
+  $\sigma_3=\sigma_2$; and $\sigma_1=\sigma_4$ implies $\sigma_1=\sigma_2=\sigma_3$.
+\item If the four orientations $\orient(a,b,e)$, $\orient(a,b,g)$, $\orient(a,e,g)$, $\orient(b,e,g)$ are nonzero, then
+  $\{a,b,e,g\}$ is in convex position if and only if exactly two of the four truth values $\neg\sigma_4$, $\sigma_3$,
+  $\neg\sigma_2$, $\sigma_1$ are true.
+\item Let $q_1,\dots,q_8$ be pairwise distinct points of a point set that contains no convex octagon. Then there are
+  $1\le i<j<l<m\le8$ such that $\{q_i,q_j,q_l,q_m\}$ is not in convex position.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{ErdosSzekeres.Omission.CoupledTemplateFourth.hole_bound} and the other
+coupled rows, row~B5); the three declarations are in the list of the CI axiom audit}{(a)
+\lean{ErdosSzekeres.packetValid_of_xordered}; (b) \lean{ErdosSzekeres.convexPosition_four_iff_sign_count}; (c)
+\lean{ErdosSzekeres.exists_nonconvex_quadruple_of_no_octagon}}{\dirn{ErdosSzekeres/OrientationPackets.lean},
+\dirn{ErdosSzekeres/OrientationConvexity.lean}, \dirn{ErdosSzekeres/OrientationObstructions.lean}}
+
+\begin{proof}
+(a) We follow the Lean proof. Expanding the definition of the orientation gives, for all points,
+\begin{align*}
+  (x(e)-x(a))\orient(a,b,g)&=(x(g)-x(a))\orient(a,b,e)+(x(b)-x(a))\orient(a,e,g),\\
+  (x(g)-x(b))\orient(a,e,g)&=(x(g)-x(e))\orient(a,b,g)+(x(g)-x(a))\orient(b,e,g),\\
+  (x(e)-x(b))\orient(a,b,g)&=(x(g)-x(b))\orient(a,b,e)+(x(b)-x(a))\orient(b,e,g).
+\end{align*}
+Under $x(a)<x(b)<x(e)<x(g)$ every difference of $x$-coordinates in these identities is positive. In an identity
+$\mu X=\nu Y+\xi Z$ with $\mu,\nu,\xi>0$, if $Y>0$ and $Z>0$ then $X>0$, and if $Y\le0$ and $Z\le0$ then $X\le0$; so
+$[Y>0]=[Z>0]$ implies $[X>0]=[Y>0]$. The first identity gives the first implication, the second identity the second.
+If $\sigma_1=\sigma_4$, the third identity gives $\sigma_2=\sigma_1$; then $\sigma_2=\sigma_4$, and the second implication
+gives $\sigma_3=\sigma_2$.
+
+(b) This is a written proof of the Lean statement; the Lean proof passes through a criterion for the crossing of the
+diagonals. Write $\Omega_1=\orient(a,b,e)$, $\Omega_2=\orient(a,b,g)$, $\Omega_3=\orient(a,e,g)$,
+$\Omega_4=\orient(b,e,g)$. Two equal points would make one of them zero, so the four points are pairwise distinct, and
+$\{a,b,e,g\}$ fails to be in convex position exactly when one of the points lies in the convex hull of the other three.
+By Lemma~\ref{lem:I-3.triangle}, a point $w$ lies in the convex hull of three points $x,y,z$ with $D=\orient(x,y,z)\ne0$
+exactly when $D\orient(x,y,w)$, $D\orient(y,z,w)$ and $D\orient(z,x,w)$ are nonnegative; here all these orientations are
+$\pm\Omega_k$ by Lemma~\ref{lem:S-DEF.orient}(a), hence nonzero, so the condition is that the three have the sign of
+$D$. Using $\orient(e,a,g)=-\Omega_3$, $\orient(b,g,e)=-\Omega_4$, $\orient(g,a,e)=\Omega_3$, $\orient(a,e,b)=-\Omega_1$,
+$\orient(e,g,b)=\Omega_4$, $\orient(g,a,b)=\Omega_2$, $\orient(b,e,a)=\Omega_1$, $\orient(e,g,a)=\Omega_3$ and
+$\orient(g,b,a)=-\Omega_2$, the four ways of failing are:
+\begin{itemize}
+\item $g\in\conv\{a,b,e\}$: $\Omega_2$, $\Omega_4$ and $-\Omega_3$ have the sign of $\Omega_1$;
+\item $e\in\conv\{a,b,g\}$: $\Omega_1$, $-\Omega_4$ and $\Omega_3$ have the sign of $\Omega_2$;
+\item $b\in\conv\{a,e,g\}$: $-\Omega_1$, $\Omega_4$ and $\Omega_2$ have the sign of $\Omega_3$;
+\item $a\in\conv\{b,e,g\}$: $\Omega_1$, $\Omega_3$ and $-\Omega_2$ have the sign of $\Omega_4$.
+\end{itemize}
+Put $t=(\neg\sigma_4,\sigma_3,\neg\sigma_2,\sigma_1)$. Its entries are true exactly when $\Omega_4$, $-\Omega_3$,
+$\Omega_2$, $-\Omega_1$ respectively are negative. Each of the four cases above, with either sign, fixes $t$:
+for $g$ the patterns $(F,F,F,T)$ and $(T,T,T,F)$; for $e$ the patterns $(T,T,F,T)$ and $(F,F,T,F)$; for $b$ the
+patterns $(F,T,F,F)$ and $(T,F,T,T)$; for $a$ the patterns $(F,T,T,T)$ and $(T,F,F,F)$ (the first pattern of each pair
+for positive sign). These eight patterns are exactly the patterns with one or three true entries. Expanding the
+definition gives the identity $\Omega_4-\Omega_3+\Omega_2-\Omega_1=0$, so the four numbers $\Omega_4$, $-\Omega_3$,
+$\Omega_2$, $-\Omega_1$ are neither all negative nor all positive: $t$ has neither four nor zero true entries. Hence
+the set fails to be in convex position if and only if $t$ has one or three true entries, that is, it is in convex
+position if and only if $t$ has exactly two.
+
+(c) Otherwise every four-element subset of $Q=\{q_1,\dots,q_8\}$ is in convex position, and $|Q|=8$, so $Q$ is in
+convex position by Lemma~\ref{lem:I-3.fourpoint}(b): a convex octagon of the point set.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Pair labels}\label{sec:I-4.labels}
+
+\begin{definition}[ranks of a pair]\label{def:I-4.ranks}
+Let $0\le u<v\le n-1$. The numbers $r^-(u,v)$ and $r^+(u,v)$ are the largest $k$ for which there are indices
+$i_1<\dots<i_{k-2}<u$ such that $i_1,\dots,i_{k-2},u,v$ form a $k$-cap (for $r^-$) or a $k$-cup (for $r^+$); they
+are the lengths of the longest cap and of the longest cup of $c$ that \emph{end with} $(u,v)$. The number $s^-(u,v)$
+is the largest $k$ for which there are indices $v<j_1<\dots<j_{k-2}\le n-1$ such that $u,v,j_1,\dots,j_{k-2}$ form a
+$k$-cap: the length of the longest cap that \emph{begins with} $(u,v)$.
+\end{definition}
+
+The pair $u,v$ alone is a $2$-cap and a $2$-cup, and the lengths are bounded by $n$, so the three maxima exist, are
+attained, and are at least~$2$. The records write $E_-,E_+,F_-$ for $r^-,r^+,s^-$ (\dirn{math.md}, lines 227--229). In
+Lean the caps and cups of this definition are lists of indices whose consecutive triples have the required orientation,
+built one index at a time; by Lemma~\ref{lem:I-3.consecutive} they are the caps and cups above.
+
+\begin{lemma}[growth of the ranks]\label{lem:I-4.growth}
+Let $u<v<w$ be indices of $c$. If $(u,v,w)$ is a cap triple, then $r^-(u,v)<r^-(v,w)$ and $s^-(v,w)<s^-(u,v)$. If
+$(u,v,w)$ is a cup triple, then $r^+(u,v)<r^+(v,w)$.
+\end{lemma}
+\statusline{Lean-checked (library, CI) (row~B5)}{\lean{ErdosSzekeres.Omission.ActualRanks.rank_growth},
+\lean{ErdosSzekeres.Omission.ResidualRanks.rank_growth}}{\dirn{ErdosSzekeres/Omission/ActualRanks.lean},
+\dirn{ErdosSzekeres/Omission/ResidualRanks.lean}}
+
+\begin{proof}
+Let $(u,v,w)$ be a cap triple, and let $i_1,\dots,i_{k-2},u,v$ form a cap with $k=r^-(u,v)$. All consecutive triples of
+$i_1,\dots,i_{k-2},u,v,w$ are cap triples: the last one is $(u,v,w)$, and the others are triples of a cap. By
+Lemma~\ref{lem:I-3.consecutive} these $k+1$ indices form a cap, and it ends with $(v,w)$; so $r^-(v,w)\ge k+1$. In the
+same way, if $v,w,j_1,\dots,j_{k-2}$ form a cap with $k=s^-(v,w)$, then $u,v,w,j_1,\dots,j_{k-2}$ form a cap that begins
+with $(u,v)$, so $s^-(u,v)\ge k+1$. For a cup triple, a cup of length $r^+(u,v)$ that ends with $(u,v)$, followed by
+$w$, is a cup of length $r^+(u,v)+1$ that ends with $(v,w)$.
+\end{proof}
+
+\begin{definition}[pair labels]\label{def:I-4.labels}
+For $0\le u<v\le n-1$ the \emph{balanced label} and the \emph{residual label} of the pair $(u,v)$ are
+\[
+  \delta^{\mathrm B}(u,v)=\bigl(r^-(u,v)-1,\ r^+(u,v)-1\bigr),\qquad
+  \delta^{\mathrm R}(u,v)=\bigl(6-s^-(u,v),\ r^+(u,v)-1\bigr).
+\]
+We write $\delta=(\delta_1,\delta_2)$ for the label of the system under consideration; $\delta_1$ is the \emph{cap
+coordinate} and $\delta_2$ the \emph{cup coordinate}.
+\end{definition}
+
+The records and Section~\ref{sec:I-7} write $d$ for the label (\dirn{math.md}, lines 250--257); here $d$ is reserved
+for the demand of a row. In the residual label, $6-s^-(u,v)$ is the difference of natural numbers; under the hypotheses
+of Lemma~\ref{lem:I-4.labels} below it is never truncated at~$0$.
+
+\begin{lemma}[labels]\label{lem:I-4.labels}
+Let $u<v<w$ be indices of $c$.
+\begin{enumerate}[label=(\alph*)]
+\item If $c$ has no $7$-cap and no $7$-cup, then $1\le\delta^{\mathrm B}_1(u,v)\le5$ and $1\le\delta^{\mathrm
+  B}_2(u,v)\le5$.
+\item If $c$ has no $6$-cap and no convex octagon, then $1\le\delta^{\mathrm R}_1(u,v)\le4$ and $1\le\delta^{\mathrm
+  R}_2(u,v)\le6$.
+\item If $(u,v,w)$ is a cap triple, then $\delta_1(u,v)<\delta_1(v,w)$; if it is a cup triple, then
+  $\delta_2(u,v)<\delta_2(v,w)$. For the residual label this assumes that $c$ has no $6$-cap.
+\item If $c$ is residual, then $\delta^{\mathrm R}(u,v)\ne(1,6)$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (library, CI) (row~B5)}{(a) \lean{ErdosSzekeres.Omission.ActualRanks.balanced_label_bounds};
+(b) \lean{ErdosSzekeres.Omission.ResidualRanks.label_bounds},
+\lean{ErdosSzekeres.Omission.Configuration.residual_avoids_cup}; (c)
+\lean{ErdosSzekeres.Omission.ActualRanks.labels_increasing}, \lean{ErdosSzekeres.Omission.ResidualRanks.labels_increasing};
+(d) \lean{ErdosSzekeres.Omission.ResidualRanks.forbidden_label}}{\dirn{ErdosSzekeres/Omission/ActualRanks.lean},
+\dirn{ErdosSzekeres/Omission/ResidualRanks.lean}, \dirn{ErdosSzekeres/Omission/ResidualRealization.lean}}
+
+\begin{proof}
+(a) A cap of length at least $7$ contains a $7$-cap, its last seven points, and likewise for cups. So $2\le
+r^\pm(u,v)\le6$.
+
+(b) In the same way $2\le s^-(u,v)\le5$, as $c$ has no $6$-cap. A cup of length at least $8$ contains an $8$-cup, which
+gives a convex octagon (Corollary~\ref{cor:I-3.eightcup}); so $2\le r^+(u,v)\le7$.
+
+(c) By Lemma~\ref{lem:I-4.growth}: a cap triple increases $r^-$, hence $\delta^{\mathrm B}_1$, and decreases $s^-$,
+hence increases $\delta^{\mathrm R}_1=6-s^-$ (as $s^-\le5$ when there is no $6$-cap); a cup triple increases $r^+$,
+hence the cup coordinate of both labels.
+
+(d) Suppose $\delta^{\mathrm R}(u,v)=(1,6)$, that is, $s^-(u,v)=5$ and $r^+(u,v)=7$. A $7$-cup that ends with $(u,v)$,
+without its last index $v$, is a $6$-cup whose last index is $u$; a $5$-cap that begins with $(u,v)$ has first index
+$u$. Together they form a junction at $u$, which a residual configuration does not have.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Incoming states and the two catalogs}\label{sec:I-4.states}
+
+\begin{definition}[incoming states]\label{def:I-4.incoming}
+Let $n\in\mathbb{N}$ and let $\delta$ assign to every pair $u<v<n$ a pair $\delta(u,v)\in\mathbb{N}^2$. The
+\emph{incoming state} of $v<n$ is the set
+\[
+  I(v)=\bigl\{z\in\mathbb{N}^2:\ z_1\le\delta_1(u,v)\text{ and }z_2\le\delta_2(u,v)\text{ for some }u<v\bigr\}.
+\]
+\end{definition}
+
+So $I(v)$ is the down-set generated by the labels of the pairs that end at $v$, and $I(0)=\emptyset$.
+
+\begin{lemma}[state separation]\label{lem:I-4.separation}
+Let $n\in\mathbb{N}$, let every triple $u<v<w<n$ be coloured \emph{cap} or \emph{cup}, and let $\delta$ be as in
+Definition~\ref{def:I-4.incoming} such that $\delta_1(u,v)<\delta_1(v,w)$ for every cap-coloured triple and
+$\delta_2(u,v)<\delta_2(v,w)$ for every cup-coloured triple $u<v<w<n$. Then $\delta(u,v)\in I(v)\setminus I(u)$ for
+all $u<v<n$. In particular $I(u)\ne I(v)$ for $u\ne v$.
+\end{lemma}
+\statusline{Lean-checked (library, CI) (row~B5)}{\lean{ErdosSzekeres.Omission.StateInterface.incoming_admissible},
+\lean{ErdosSzekeres.Omission.StateInterface.states_distinct}}{\dirn{ErdosSzekeres/Omission/StateInterface.lean}}
+
+\begin{proof}
+$\delta(u,v)\in I(v)$, as witnessed by $u$ itself. If $\delta(u,v)\in I(u)$, there is $t<u$ with
+$\delta_1(u,v)\le\delta_1(t,u)$ and $\delta_2(u,v)\le\delta_2(t,u)$. The triple $(t,u,v)$ is coloured cap or cup; in the
+first case $\delta_1(t,u)<\delta_1(u,v)$, in the second $\delta_2(t,u)<\delta_2(u,v)$, a contradiction either way. If
+$u<v$ and $I(u)=I(v)$, then $\delta(u,v)\in I(v)=I(u)$, which was just excluded.
+\end{proof}
+
+By Lemma~\ref{lem:I-4.labels}(c), both labels of Definition~\ref{def:I-4.labels}, with triples coloured by
+orientation, satisfy the hypothesis of the lemma (for the residual label when $c$ has no $6$-cap). The lemma is
+\dirn{math.md}'s Lemma~2.1 (lines 275--282).
+
+\begin{definition}[profiles and catalogs]\label{def:I-4.profiles}
+\begin{enumerate}[label=(\alph*)]
+\item A \emph{balanced profile} is a sequence $(f_1,\dots,f_5)$ of integers with $5\ge f_1\ge\cdots\ge f_5\ge0$. A
+  \emph{residual profile} is a sequence $(f_1,\dots,f_4)$ of integers with $6\ge f_1\ge\cdots\ge f_4\ge0$ and with
+  $f_1<6$ or $f_2=6$. The \emph{cells} of a profile $f$ of length $A$ are the pairs $(a,b)$ with $1\le a\le A$ and
+  $1\le b\le f_a$; we write $\operatorname{cells}(f)$ for their set.
+\item Let $\delta$ be the balanced (residual) label of $c$ and $A=5$ ($A=4$). The \emph{column heights} of an index
+  $v$ are
+  \[
+    f_a(v)=\max\bigl(\{0\}\cup\{\delta_2(u,v):\ u<v,\ \delta_1(u,v)\ge a\}\bigr)\qquad(1\le a\le A),
+  \]
+  and $f(v)=(f_1(v),\dots,f_A(v))$ is the \emph{profile of} $v$.
+\item The \emph{balanced catalog} is a fixed list $(P_0,\dots,P_{251})$ of balanced profiles, and the \emph{residual
+  catalog} a fixed list $(P_0,\dots,P_{153})$ of residual profiles. Both keep the order of the archive's
+  catalogs~\cite{Sch26}; in the residual list each profile is stored with a fifth coordinate~$0$. \emph{State~$i$} is
+  the index~$i$ of the list, and $V_{\mathrm B}=\{0,\dots,251\}$ and $V_{\mathrm R}=\{0,\dots,153\}$ are the sets of
+  balanced and residual states. In both catalogs $P_0$ is the zero profile.
+\end{enumerate}
+\end{definition}
+
+In Lean the heights are indexed from $0$ (\dirn{math.md} and Appendix~\ref{sec:I-B} index them from~$1$, as we do).
+Appendix~\ref{sec:I-B} gives the counts of the catalogs and their provenance.
+
+\begin{proposition}[balanced states]\label{prop:I-4.balstates}
+Let $c$ have no $7$-cap and no $7$-cup, with the balanced label $\delta=\delta^{\mathrm B}$.
+\begin{enumerate}[label=(\alph*)]
+\item For every index $v$, every $a\in\{1,\dots,5\}$ and every $b\ge1$: $(a,b)\in I(v)$ if and only if $b\le
+  f_a(v)$. The profile $f(v)$ is a balanced profile.
+\item The balanced catalog has $252$ entries, and every balanced profile is an entry of it.
+\item For an index $v$ let $\pi(v)$ be the least $i$ with $P_i=f(v)$. The map $\pi$ (the \emph{owner map}) is
+  injective. Hence the set $O(c)=\{\pi(v):\ 0\le v\le n-1\}$ of \emph{occupied} states has exactly $n$ elements, and
+  $n\le252$.
+\end{enumerate}
+\end{proposition}
+\statusline{Lean-checked (library, CI). The larger row bundles in \texttt{experiments/} were checked locally, as their
+records state (row~B5)}{(a) \lean{ErdosSzekeres.Omission.ActualRanks.incoming_iff_column},
+\lean{ErdosSzekeres.Omission.ActualRanks.column_le_five}; (b) \lean{ErdosSzekeres.Omission.Ferrers.profile_count},
+\lean{ErdosSzekeres.Omission.BalancedCatalog.catalog_length},
+\lean{ErdosSzekeres.Omission.BalancedCatalog.profiles_covered}; (c)
+\lean{ErdosSzekeres.Omission.ActualRanks.balancedState_injective},
+\lean{ErdosSzekeres.Omission.BalancedCatalog.ownerIndex_injective},
+\lean{ErdosSzekeres.Omission.Configuration.balancedOwner_injective},
+\lean{ErdosSzekeres.Omission.Configuration.occupied_card}}{\dirn{ErdosSzekeres/Omission/BalancedStates.lean},
+\dirn{ErdosSzekeres/Omission/Ferrers.lean}, \dirn{ErdosSzekeres/Omission/BalancedCatalog.lean},
+\dirn{ErdosSzekeres/Omission/Realization.lean}, \dirn{ErdosSzekeres/Omission/CycleGeometry.lean}}
+
+\begin{proof}
+(a) By definition, $(a,b)\in I(v)$ if and only if some $u<v$ has $a\le\delta_1(u,v)$ and $b\le\delta_2(u,v)$; since
+$b\ge1$, this says $b\le f_a(v)$. The set of $u$ over which $f_{a+1}(v)$ is a maximum is contained in that of
+$f_a(v)$, so $f_1(v)\ge\dots\ge f_5(v)$, and $f_a(v)\le5$ by Lemma~\ref{lem:I-4.labels}(a).
+
+(b) This is a finite statement, checked by the Lean kernel by evaluation: a generated list that contains every
+nonincreasing sequence of length $5$ with entries in $\{0,\dots,5\}$ has $252$ entries, the literal catalog has $252$
+entries, and each sequence of the generated list occurs in the catalog. (There are $\binom{10}{5}=252$ balanced
+profiles, as \dirn{math.md}, lines 284--285, notes; Appendix~\ref{sec:I-B} gives the count, which is written, not in
+Lean.)
+
+(c) By (a) and (b), $\pi(v)$ is defined and $P_{\pi(v)}=f(v)$. Let $u<v$ and suppose $\pi(u)=\pi(v)$, so $f(u)=f(v)$.
+By Lemma~\ref{lem:I-4.labels}(c), Lemma~\ref{lem:I-4.separation} applies, so $\delta(u,v)\in I(v)\setminus I(u)$, and
+$\delta(u,v)\in\{1,\dots,5\}^2$ by Lemma~\ref{lem:I-4.labels}(a). By (a) for $v$,
+$\delta_2(u,v)\le f_{\delta_1(u,v)}(v)=f_{\delta_1(u,v)}(u)$, so by (a) for $u$, $\delta(u,v)\in I(u)$: a contradiction.
+\end{proof}
+
+The owner map is \dirn{math.md}'s injective map into the catalog (lines 301--302). Lean takes the least position, as
+above; the catalog lists each balanced profile once (Appendix~\ref{sec:I-B}), so this is its only position.
+
+\begin{proposition}[residual states]\label{prop:I-4.resstates}
+Let $c$ be residual, with the residual label $\delta=\delta^{\mathrm R}$.
+\begin{enumerate}[label=(\alph*)]
+\item For every index $v$, every $a\in\{1,\dots,4\}$ and every $b\ge1$: $(a,b)\in I(v)$ if and only if $b\le
+  f_a(v)$; moreover $6\ge f_1(v)\ge\dots\ge f_4(v)\ge0$.
+\item $f_1(v)<6$ or $f_2(v)=6$. So $f(v)$ is a residual profile.
+\item The residual catalog has $154$ entries, and every residual profile, extended by a fifth coordinate $0$, is an
+  entry of it.
+\item For an index $v$ let $\pi(v)$ be the least $i$ such that $P_i$ is $f(v)$ extended by $0$. The owner map $\pi$ is
+  injective; the set $O(c)$ of occupied states has exactly $n$ elements, and $n\le154$.
+\item If $n\ge1$, then $\pi(0)=0$: the first point owns state~$0$.
+\end{enumerate}
+\end{proposition}
+\statusline{(a)--(d): Lean-checked (library, CI). The larger row bundles in \texttt{experiments/} were checked
+locally, as their records state (row~B5). (e): Lean-checked (as part of
+\lean{ErdosSzekeres.Omission.Compact310.forces_convex_octagon_310}, row~A1), in a bundle of \texttt{experiments/}}{(a)
+\lean{ErdosSzekeres.Omission.ResidualStates.incoming_iff_column},
+\lean{ErdosSzekeres.Omission.ResidualStates.column_le_six}; (b)
+\lean{ErdosSzekeres.Omission.ResidualStates.top_cell_constraint}; (c)
+\lean{ErdosSzekeres.Omission.ResidualStates.profile_count},
+\lean{ErdosSzekeres.Omission.ResidualCatalog.catalog_length},
+\lean{ErdosSzekeres.Omission.ResidualCatalog.profiles_covered}; (d)
+\lean{ErdosSzekeres.Omission.ResidualStates.state_injective},
+\lean{ErdosSzekeres.Omission.ResidualCatalog.ownerIndex_injective},
+\lean{ErdosSzekeres.Omission.Configuration.residualOwner_injective},
+\lean{ErdosSzekeres.Omission.Configuration.residual_occupied_card}; (e)
+\lean{OmissionResidualZeroState.ownerIndex_zero}, \lean{OmissionResidualZeroState.zero_mem_residualOccupied}}{\dirn{ErdosSzekeres/Omission/ResidualStates.lean},
+\dirn{ErdosSzekeres/Omission/ResidualCatalog.lean}, \dirn{ErdosSzekeres/Omission/ResidualRealization.lean},
+\dirn{ErdosSzekeres/Omission/ResidualCycleGeometry.lean};
+(e) \dirn{experiments/omission-residual32-context-certificates-2026-10-10/ZeroState.lean}}
+
+\begin{proof}
+(a) As in Proposition~\ref{prop:I-4.balstates}(a), with the bound $6$ of Lemma~\ref{lem:I-4.labels}(b).
+
+(b) Suppose $f_1(v)=6$. By (a), $(1,6)\in I(v)$, so some $u<v$ has $\delta_1(u,v)\ge1$ and $\delta_2(u,v)\ge6$, hence
+$\delta_2(u,v)=6$ by Lemma~\ref{lem:I-4.labels}(b). By Lemma~\ref{lem:I-4.labels}(d), $\delta_1(u,v)\ne1$, so
+$\delta_1(u,v)\ge2$, $(2,6)\in I(v)$, and $f_2(v)\ge6$ by (a); so $f_2(v)=6$. This is the argument of
+\dirn{math.md}, lines 293--299.
+
+(c) A finite statement checked by the Lean kernel by evaluation, as in Proposition~\ref{prop:I-4.balstates}(b): a
+generated list that contains every nonincreasing sequence of length $4$ with entries in $\{0,\dots,6\}$ that satisfies
+the condition of~(b) has $154$ entries, the literal catalog has $154$ entries, and each sequence of the generated list,
+followed by $0$, occurs in the catalog. (The
+count $\binom{10}{4}-\binom83=154$ is \dirn{math.md}'s, lines 297--298; Appendix~\ref{sec:I-B} gives it.)
+
+(d) As in Proposition~\ref{prop:I-4.balstates}(c), with Lemma~\ref{lem:I-4.labels}(b),~(c) for the residual label.
+
+(e) $I(0)=\emptyset$, so all column heights of the index $0$ are $0$, and the zero profile followed by $0$ is the entry
+$P_0$ of the literal catalog (checked by kernel evaluation).
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Holes and omission rows}\label{sec:I-4.holes}
+
+\begin{definition}[holes and rows]\label{def:I-4.holes}
+Let $c$ be balanced (residual), with owner map $\pi$ and occupied set $O(c)$, and let $V=V_{\mathrm B}$
+($V=V_{\mathrm R}$).
+\begin{enumerate}[label=(\alph*)]
+\item The \emph{hole vector} of $c$ is $h=h(c)\in\{0,1\}^V$ with $h_i=1$ if $i\notin O(c)$ and $h_i=0$ if $i\in O(c)$;
+  a state $i$ with $h_i=1$ is a \emph{hole}. For $X\subseteq V$, $h(X)=\sum_{i\in X}h_i=|X\setminus O(c)|$ is the
+  number of holes in~$X$.
+\item A \emph{row} over $V$ is a pair $(S,d)$ of a \emph{support} $S\subseteq V$ and a \emph{demand} $d\in\mathbb{N}$.
+  A vector $h\in\{0,1\}^V$ \emph{satisfies} the row if $h(S)\ge d$. A row is \emph{valid} for balanced (residual)
+  configurations if the hole vector of every balanced (residual) configuration satisfies it. A \emph{catalog} of rows is
+  a finite list $(S_r,d_r)_{r}$ of rows, numbered from~$0$.
+\end{enumerate}
+\end{definition}
+
+These are \dirn{math.md}'s holes and omission rows (lines 303--308 and 322--327); Section~\ref{sec:I-5} uses the same
+words for arbitrary $0/1$ vectors (there written as maps to $\mathbb{N}$ bounded by~$1$, as in Lean). A row is a
+necessary condition on actual configurations; a $0/1$ vector that satisfies many rows need not be the hole vector of any
+configuration (\dirn{math.md}, lines 329--330).
+
+\begin{lemma}[counting holes]\label{lem:I-4.count}
+\begin{enumerate}[label=(\alph*)]
+\item The hole vector of a balanced configuration with $n$ points satisfies $\sum_{i\in V_{\mathrm B}}h_i+n=252$.
+\item The hole vector of a residual configuration with $n$ points satisfies $\sum_{i\in V_{\mathrm R}}h_i+n=154$, and
+  $h_0=0$ if $n\ge1$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{ErdosSzekeres.Omission.Compact310.forces_convex_octagon_310}, row~A1);
+row~B5: ``The larger row bundles in \texttt{experiments/} were checked locally, as their records state''. The counts of
+occupied states, (c) and (d) of Propositions~\ref{prop:I-4.balstates} and~\ref{prop:I-4.resstates}, are in the
+library}{(a) \lean{OmissionBalanced.feasible_holes}; (b)
+\lean{OmissionResidual32Bridge2650.holes_sum_add_population},
+\lean{OmissionResidualZeroState.zero_mem_residualOccupied}}{\dirn{experiments/omission-global-assembly-2026-10-10/BalancedBudgets.lean},
+\dirn{experiments/omission-residual32-bridge2650-2026-10-11/Residual32Bridge2650/Rows.lean},
+\dirn{experiments/omission-residual32-context-certificates-2026-10-10/ZeroState.lean}}
+
+\begin{proof}
+$\sum_{i\in V}h_i=|V\setminus O(c)|=|V|-|O(c)|$, and $|O(c)|=n$ by Propositions~\ref{prop:I-4.balstates}(c)
+and~\ref{prop:I-4.resstates}(d). If $n\ge1$, state $0$ is occupied by Proposition~\ref{prop:I-4.resstates}(e).
+\end{proof}
+
+This is \dirn{math.md}'s identity~(2.2) (lines 303--308). If no $0/1$ vector with at most $b$ holes satisfies all rows
+of a catalog of valid rows, a configuration has at least $b+1$ holes and so at most $|V|-b-1$ points; for the residual
+catalog it suffices to exclude the vectors with $h_0=0$. Section~\ref{sec:I-5} proves such exclusions
+(Theorems~\ref{thm:I-5.27} and~\ref{thm:I-5.30}).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Cycle rows}\label{sec:I-4.cycle}
+
+\begin{definition}[directed differences, boxes and checked triples]\label{def:I-4.boxes}
+Let $(P_i)$ be the balanced (residual) catalog, and let $G$ be the grid $\{1,\dots,5\}^2$ (the grid
+$\{1,\dots,4\}\times\{1,\dots,6\}$).
+\begin{enumerate}[label=(\alph*)]
+\item For states $i,j$ the \emph{directed difference} is $\Delta(i,j)=\bigl(\operatorname{cells}(P_j)\setminus
+  \operatorname{cells}(P_i)\bigr)\cap G$. Its \emph{box} $\beta(i,j)$ is \emph{absent} if $\Delta(i,j)=\emptyset$;
+  otherwise it is the rectangle $[\underline x,\overline x]\times[\underline y,\overline y]$ whose bounds are the least
+  and the largest first and second coordinates of the elements of $\Delta(i,j)$.
+\item For boxes $\beta,\beta',\beta''$ and $\omega\in\{\text{cup},\text{cap}\}$, the condition
+  $\operatorname{Safe}(\beta,\beta',\beta'';\omega)$ holds if one of the three boxes is absent, or if
+  $\overline x(\beta')\le\underline x(\beta)$ (for $\omega=$ cup), respectively $\overline y(\beta')\le\underline
+  y(\beta)$ (for $\omega=$ cap).
+\item For states $i,j,l$, the condition $\operatorname{Check}(i,j,l)$ is the conjunction of the six conditions
+  \begin{gather*}
+    \operatorname{Safe}(\beta(i,j),\beta(j,l),\beta(i,l);\text{cup}),\quad
+    \operatorname{Safe}(\beta(i,l),\beta(l,j),\beta(i,j);\text{cap}),\quad
+    \operatorname{Safe}(\beta(j,i),\beta(i,l),\beta(j,l);\text{cap}),\\
+    \operatorname{Safe}(\beta(j,l),\beta(l,i),\beta(j,i);\text{cup}),\quad
+    \operatorname{Safe}(\beta(l,i),\beta(i,j),\beta(l,j);\text{cup}),\quad
+    \operatorname{Safe}(\beta(l,j),\beta(j,i),\beta(l,i);\text{cap}).
+  \end{gather*}
+\end{enumerate}
+\end{definition}
+
+The boxes are computed from the catalog by their definition; no table of boxes is an input of the proof
+(\dirn{docs/THIRD_PARTY.md}, lines 112--114).
+
+\begin{lemma}[sign forcing]\label{lem:I-4.signs}
+Let $c$ be balanced (residual), and let $u,v,w$ be pairwise distinct indices of $c$ with
+$\operatorname{Check}(\pi(u),\pi(v),\pi(w))$. Then $\orient(p_u,p_v,p_w)>0$.
+\end{lemma}
+\statusline{Lean-checked (library, CI) (row~B5)}{\lean{ErdosSzekeres.Omission.CycleSigns.safe_force},
+\lean{ErdosSzekeres.Omission.CycleSigns.checked_triple_positive},
+\lean{ErdosSzekeres.Omission.Domains.actual_pair_fits},
+\lean{ErdosSzekeres.Omission.ResidualDomains.actual_pair_fits},
+\lean{ErdosSzekeres.Omission.Configuration.positive_of_checked_states},
+\lean{ErdosSzekeres.Omission.Configuration.residual_positive_of_checked_states}}{\dirn{ErdosSzekeres/Omission/CycleSigns.lean},
+\dirn{ErdosSzekeres/Omission/Domains.lean}, \dirn{ErdosSzekeres/Omission/BoundingBoxes.lean},
+\dirn{ErdosSzekeres/Omission/CycleGeometry.lean}, \dirn{ErdosSzekeres/Omission/ResidualCycleGeometry.lean}}
+
+\begin{proof}
+\emph{Step 1.} For indices $x<y$, the label $\delta(x,y)$ lies in $\Delta(\pi(x),\pi(y))$, so the box
+$\beta(\pi(x),\pi(y))$ is present and contains $\delta(x,y)$. Indeed $\delta(x,y)\in I(y)\setminus I(x)$
+(Lemma~\ref{lem:I-4.separation}), $\delta(x,y)\in G$ (Lemma~\ref{lem:I-4.labels}), and for elements of $G$ membership in
+$I(y)$ is membership in $\operatorname{cells}(f(y))=\operatorname{cells}(P_{\pi(y)})$ (part~(a) of
+Proposition~\ref{prop:I-4.balstates} or~\ref{prop:I-4.resstates}).
+
+\emph{Step 2.} Let $x<y<z$ be indices. If $\operatorname{Safe}(\beta(\pi(x),\pi(y)),\beta(\pi(y),\pi(z)),
+\beta(\pi(x),\pi(z));\text{cup})$, then $(x,y,z)$ is a cup triple; with cap in place of cup, it is a cap triple. By
+Step~1 the three boxes are present, so the safe condition for cup gives $\delta_1(y,z)\le\overline
+x(\beta(\pi(y),\pi(z)))\le\underline x(\beta(\pi(x),\pi(y)))\le\delta_1(x,y)$. A cap triple would give
+$\delta_1(x,y)<\delta_1(y,z)$ (Lemma~\ref{lem:I-4.labels}(c)); so $(x,y,z)$ is a cup triple. The cap case is the same
+with second coordinates.
+
+\emph{Step 3.} Write $i=\pi(u)$, $j=\pi(v)$, $l=\pi(w)$. Exactly one of the six orders of $u,v,w$ holds, and the
+conjunct of $\operatorname{Check}(i,j,l)$ listed for it in Definition~\ref{def:I-4.boxes}(c), read with Step~2, gives
+the orientation of the three points in that order; Lemma~\ref{lem:S-DEF.orient}(a) translates it:
+\begin{itemize}
+\item $u<v<w$: the first conjunct gives $\orient(p_u,p_v,p_w)>0$;
+\item $u<w<v$: the second gives $\orient(p_u,p_w,p_v)<0$, and $\orient(p_u,p_v,p_w)=-\orient(p_u,p_w,p_v)$;
+\item $v<u<w$: the third gives $\orient(p_v,p_u,p_w)<0$, and $\orient(p_u,p_v,p_w)=-\orient(p_v,p_u,p_w)$;
+\item $v<w<u$: the fourth gives $\orient(p_v,p_w,p_u)>0$, which equals $\orient(p_u,p_v,p_w)$;
+\item $w<u<v$: the fifth gives $\orient(p_w,p_u,p_v)>0$, which equals $\orient(p_u,p_v,p_w)$;
+\item $w<v<u$: the sixth gives $\orient(p_w,p_v,p_u)<0$, and $\orient(p_u,p_v,p_w)=-\orient(p_w,p_v,p_u)$.
+\end{itemize}
+In every case $\orient(p_u,p_v,p_w)>0$.
+\end{proof}
+
+The order of the states in the catalog, the order of the states in the list of a row, and the order of their owners in
+$c$ are unrelated; Step~3 covers every chronological order of the owners (\dirn{math.md}, lines 340--347).
+
+\begin{proposition}[cycle rows]\label{prop:I-4.cycle}
+Let $(x_1,\dots,x_k)$ be pairwise distinct balanced (residual) states with $\operatorname{Check}(x_i,x_j,x_l)$ for all
+$1\le i<j<l\le k$. Then every balanced (residual) configuration occupies at most $7$ of the states $x_1,\dots,x_k$.
+Hence its hole vector satisfies $h(\{x_1,\dots,x_k\})\ge k-7$: the row $(\{x_1,\dots,x_k\},k-7)$ is valid. (Here $k-7$
+is the difference of natural numbers, $0$ for $k\le7$.)
+\end{proposition}
+\statusline{Lean-checked (library, CI). The larger row bundles in \texttt{experiments/} were checked locally, as their
+records state (row~B5)}{\lean{ErdosSzekeres.Omission.Configuration.checked_cycle_hole_bound},
+\lean{ErdosSzekeres.Omission.Configuration.list_cycle_hole_bound},
+\lean{ErdosSzekeres.Omission.Configuration.residual_checked_cycle_hole_bound},
+\lean{ErdosSzekeres.Omission.Configuration.residual_list_cycle_hole_bound}}{\dirn{ErdosSzekeres/Omission/CycleGeometry.lean},
+\dirn{ErdosSzekeres/Omission/ResidualCycleGeometry.lean}}
+
+\begin{proof}
+Suppose that eight of the states are occupied, say $x_{i_1},\dots,x_{i_8}$ with $i_1<\dots<i_8$, and let $w_m$ be the
+owner of $x_{i_m}$. The owners are pairwise distinct, because the states are, so the points $p_{w_1},\dots,p_{w_8}$ are
+pairwise distinct. For $m<m'<m''$ the states $x_{i_m},x_{i_{m'}},x_{i_{m''}}$ are listed in this order, so
+$\operatorname{Check}$ holds for them and Lemma~\ref{lem:I-4.signs} gives $\orient(p_{w_m},p_{w_{m'}},p_{w_{m''}})>0$.
+By Lemma~\ref{lem:I-3.positive}(b) the eight points form a convex octagon of $P(c)$, which a balanced or residual
+configuration does not contain. So at most $7$ states of the list are occupied, and
+$h(\{x_1,\dots,x_k\})=k-|\{x_1,\dots,x_k\}\cap O(c)|\ge k-7$.
+\end{proof}
+
+This is \dirn{math.md}'s Lemma~2.2 (lines 332--338). We call such a row a \emph{cycle row} and the list its
+\emph{cycle}; the list order is the order of the convex octagon that eight occupied states would form.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The balanced rows}\label{sec:I-4.balanced}
+
+The balanced catalog of the proof has $3{,}131$ rows, ``3,131 balanced rows (2,685 geometric rows and 446 checked
+cuts)'' (\dirn{RESULTS.md}, line~88). Its rows $0,\dots,2{,}684$ are the \emph{geometric rows}: these are the cycle rows
+of the archive's catalog, ``The resulting original catalogs contain 2,685 balanced cycle rows and 1,187 residual cycle
+or block rows.'' (\dirn{math.md}, lines 361--362). Its rows $2{,}685,\dots,3{,}130$ are the $446$ cut rows of
+Proposition~\ref{prop:I-5.8}.
+
+\begin{lemma}[the balanced rows]\label{lem:I-4.balanced}\label{lem:I-4.1}
+\begin{enumerate}[label=(\alph*)]
+\item The hole vector $h$ of a balanced configuration with $n$ points satisfies each of the $2{,}685$ geometric rows,
+  and $\sum_{i\in V_{\mathrm B}}h_i+n=252$.
+\item Every vector in $\{0,1\}^{252}$ that satisfies the $2{,}685$ geometric rows satisfies all $3{,}131$ rows of the
+  balanced catalog. In particular, the hole vector of every balanced configuration does.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{ErdosSzekeres.Omission.Compact310.forces_convex_octagon_310}, row~A1);
+row~B5: ``The larger row bundles in \texttt{experiments/} were checked locally, as their records
+state''}{(a) \lean{OmissionBalanced.all_geometric_rows}, \lean{OmissionBalanced.feasible_holes}; (b)
+\lean{BalancedCoverCutsV2.all_rows}, \lean{CompactChecker.Bridge311Bal.fcat62_rows}}{\dirn{experiments/omission-global-assembly-2026-10-10}
+(the generated sources in \dirn{balanced-rows-sources.tar.gz}, mirrored as plain files in
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/closure-src});
+\dirn{experiments/omission-cover-certificates-2026-10-10}; \dirn{experiments/omission-compact-checker-2026-11-05}}
+
+\begin{proof}
+(a) For each geometric row $r$ the generated source gives a list $(x^{(r)}_1,\dots,x^{(r)}_{k_r})$ of balanced states.
+The Lean kernel checks by evaluation, for all $2{,}685$ rows, that the entries of the list are pairwise distinct, that
+$\operatorname{Check}(x^{(r)}_i,x^{(r)}_j,x^{(r)}_l)$ holds for all $i<j<l$, that the support $S_r$ is the set of
+entries, and that the demand is $d_r=k_r-7$. The checks are spread over $84$ generated modules of at most $32$ rows
+each. By Proposition~\ref{prop:I-4.cycle}, the hole vector of every balanced configuration satisfies each row. The
+identity is Lemma~\ref{lem:I-4.count}(a).
+
+(b) The first $2{,}685$ rows hold by assumption, and the $446$ cut rows by Proposition~\ref{prop:I-5.8}, whose proof
+applies the rounded cover cut (Lemma~\ref{lem:I-5.6}) to earlier rows. The checker of Section~\ref{sec:I-5} reads a
+packed copy of the catalog; Lemma~\ref{lem:I-5.24} identifies its $3{,}131$ rows with these. With~(a), the hole vector
+of a balanced configuration satisfies all $3{,}131$ rows.
+\end{proof}
+
+The end theorem of row~A1 uses (a) directly: its balanced exclusion is stated for the $2{,}685$ geometric rows, and the
+cut rows enter only inside the proof of that exclusion (Section~\ref{sec:I-5}).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Block rows and Baek's theorem}\label{sec:I-4.block}
+
+Block rows bound the number of occupied states in a residual support by $22$. They rest on a theorem of
+Baek~\cite{Bae25} on the Erd\H{o}s--Tuza--Valtr problem, which the library contains in a combinatorial form
+(Theorem~\ref{thm:I-4.baek}), and on a geometric lemma that turns its conclusion into a convex polygon
+(Lemma~\ref{lem:I-4.boundary}).
+
+\begin{definition}[Baek's configurations]\label{def:I-4.baek}
+Let $(\Gamma,<)$ be a linearly ordered set. A \emph{configuration} $C$ on $\Gamma$ is a ternary relation
+$\mathrm{Cup}_C$ on $\Gamma$, which may be arbitrary; write $\mathrm{Cap}_C(a,b,e)$ for $\neg\mathrm{Cup}_C(a,b,e)$. A
+finite list $(l_0,\dots,l_{m-1})$ of elements of $\Gamma$ is a \emph{$C$-cap} if $l_0<\dots<l_{m-1}$ and
+$\mathrm{Cap}_C(l_i,l_{i+1},l_{i+2})$ for every $i$ with $i+2<m$, and a \emph{$C$-cup} if the same holds with
+$\mathrm{Cup}_C$; only consecutive triples are constrained. For $K\in\mathbb{N}$, a \emph{$K$-gon of $C$} is a pair
+$(l,l')$ of a $C$-cap $l$ and a $C$-cup $l'$, each with at least two entries, with the same first entry and the same
+last entry, and with $|l|+|l'|=K+2$. A finite set $X\subseteq\Gamma$ \emph{contains} a $C$-cap of length $4$ or a
+$K$-gon of $C$ if there is one with all its entries in~$X$.
+\end{definition}
+
+\begin{theorem}[Baek]\label{thm:I-4.baek}
+\begin{enumerate}[label=(\alph*)]
+\item \textup{(Baek~\cite[Theorem~1.6]{Bae25})} For every integer $k\ge3$, every set of $\binom{k-1}{2}+2$ points in
+  the plane in general position with pairwise distinct $x$-coordinates contains a $4$-cap or $k$ points in convex
+  position.
+\item Let $C$ be a configuration on a linearly ordered set $\Gamma$, let $t\in\mathbb{N}$, and let $X\subseteq\Gamma$
+  be finite with $|X|\ge\binom{t+2}{2}+2$. Then $X$ contains a $C$-cap of length $4$ or a $(t+3)$-gon of $C$. In
+  particular (for $t=5$), if $X$ contains neither a $C$-cap of length $4$ nor an $8$-gon of $C$, then $|X|\le22$.
+\end{enumerate}
+\end{theorem}
+\statusline{(a): cited, not reproved here; published in a peer-reviewed journal~\cite{Bae25}. (b): Lean-checked (library,
+CI) (row~B5); the general form is a declaration of the vendored port outside \lean{ErdosSzekeres.Omission}, in the list
+of the CI axiom audit, and the block rows use it through its instance $t=5$}{(b) \lean{main} (the general form);
+\lean{ErdosSzekeres.Omission.Baek.four_cap_or_eight_gon}, \lean{ErdosSzekeres.Omission.Baek.capacity22} (the
+instance)}{\dirn{ErdosSzekeres/Vendor/ETV}, \dirn{ErdosSzekeres/Omission/Baek.lean}, \dirn{docs/THIRD_PARTY.md}}
+
+We do not reproduce the proof of~(b): it is Baek's proof, in Baek's Lean development~\cite{BaeLean} as distributed in
+Schroeder's archive~\cite{Sch26} and ported to the library under the Apache License~2.0
+(\dirn{ErdosSzekeres/Vendor/ETV}; \dirn{docs/THIRD_PARTY.md}, lines 196--201). For $t=5$,
+$\binom72+2=23$. In~(b) the relation $\mathrm{Cup}_C$ is arbitrary, and the statement acquires geometric content only
+through a choice of $C$, as in Corollary~\ref{cor:I-4.capacity}; we do not identify it with a numbered theorem
+of~\cite{Bae25}. In the instance $k=8$ of~(a), $\binom72+2=23$ points contain a $4$-cap or a convex octagon, which is the
+case that the residual catalog uses; the project's literature record reads Schroeder's preprint as carrying this
+capacity into the residual catalog (Section~\ref{sec:I-1}).
+
+\begin{lemma}[a cup and a cap with common ends]\label{lem:I-4.boundary}
+Let $\mu,\nu\in\mathbb{N}$. Let $a_0,\dots,a_{\mu+1}$ be points with $x(a_0)<\dots<x(a_{\mu+1})$ and
+$\orient(a_i,a_j,a_m)>0$ for all $i<j<m$, and let $b_0,\dots,b_{\nu+1}$ be points with $x(b_0)<\dots<x(b_{\nu+1})$ and
+$\orient(b_i,b_j,b_m)<0$ for all $i<j<m$. Suppose $a_0=b_0$ and $a_{\mu+1}=b_{\nu+1}$. Then the set
+$Q=\{a_0,\dots,a_{\mu+1}\}\cup\{b_0,\dots,b_{\nu+1}\}$ has exactly $\mu+\nu+2$ elements and is in convex position.
+\end{lemma}
+\statusline{Lean-checked (library, CI) (row~B5)}{\lean{ErdosSzekeres.Omission.BoundaryGeometry.boundary_polygon},
+\lean{ErdosSzekeres.Omission.BoundaryGeometry.boundary_convex_position},
+\lean{ErdosSzekeres.Omission.BoundaryGeometry.Boundary.card}}{\dirn{ErdosSzekeres/Omission/BoundaryGeometry.lean}}
+
+\begin{proof}
+We follow the Lean proof, as the written proof in the record
+\dirn{archive/es7-2026-10-19/results/PROOFS20261108} (file \dirn{sections/mb.tex}) does. Put $L=a_0=b_0$ and
+$R=a_{\mu+1}=b_{\nu+1}$; then $x(L)<x(R)$. For fixed points $p,q$ the map $w\mapsto\orient(p,q,w)$ is affine.
+
+\emph{Step 1 (the chord).} For $0<i<\mu+1$, $\orient(L,R,a_i)=-\orient(a_0,a_i,a_{\mu+1})<0$; for $0<j<\nu+1$,
+$\orient(L,R,b_j)=-\orient(b_0,b_j,b_{\nu+1})>0$ (Lemma~\ref{lem:S-DEF.orient}(a)).
+
+\emph{Step 2 (only the ends are shared).} The $a_i$ are pairwise distinct, and so are the $b_j$, since their
+$x$-coordinates are. Let $a_i=b_j$. If $0<i<\mu+1$, then $\orient(L,R,a_i)<0$, so $b_j$ is not an interior point of the
+$b$-chain by Step~1; hence $b_j\in\{L,R\}=\{a_0,a_{\mu+1}\}$, contradicting the distinctness of the $a_i$. So
+$a_i\in\{L,R\}=\{b_0,b_{\nu+1}\}$, and $j\in\{0,\nu+1\}$ by the distinctness of the $b_j$. So the two chains share
+exactly $L$ and $R$, and $|Q|=(\mu+2)+(\nu+2)-2$.
+
+\emph{Step 3 (the lower edges).} For $0\le i\le\mu$ and $w\in Q$: $\orient(a_i,a_{i+1},w)\ge0$, with strict inequality
+if $w\notin\{a_i,a_{i+1}\}$. If $w=a_j$, the orientation is $0$ for $j\in\{i,i+1\}$, equals
+$\orient(a_j,a_i,a_{i+1})>0$ for $j<i$, and is $\orient(a_i,a_{i+1},a_j)>0$ for $j>i+1$. If $w=b_j$ with
+$j\in\{0,\nu+1\}$, then $w\in\{a_0,a_{\mu+1}\}$. Let $w=b_j$ with $0<j<\nu+1$. Expanding the definition gives, for all
+points $p,q,w$,
+\begin{multline*}
+  (x(R)-x(L))\orient(p,q,w)\\=(x(R)-x(w))\orient(p,q,L)+(x(w)-x(L))\orient(p,q,R)+(x(q)-x(p))\orient(L,R,w).
+\end{multline*}
+With $p=a_i$ and $q=a_{i+1}$: $x(L)<x(w)<x(R)$; $\orient(a_i,a_{i+1},L)\ge0$ and $\orient(a_i,a_{i+1},R)\ge0$ by the
+case $w\in\{a_j\}$; $x(a_{i+1})-x(a_i)>0$; and $\orient(L,R,w)>0$ by Step~1. So the right-hand side is positive, and
+$\orient(a_i,a_{i+1},w)>0$; and $w\notin\{a_i,a_{i+1}\}$ by Step~2.
+
+\emph{Step 4 (the upper edges).} For $0\le j\le\nu$ and $w\in Q$: $\orient(b_{j+1},b_j,w)\ge0$, with strict inequality
+if $w\notin\{b_j,b_{j+1}\}$. Let $\varrho(x,y)=(x,-y)$. It keeps $x$-coordinates and reverses orientations,
+$\orient(\varrho p,\varrho q,\varrho w)=-\orient(p,q,w)$. So $\varrho b_0,\dots,\varrho b_{\nu+1}$ and $\varrho
+a_0,\dots,\varrho a_{\mu+1}$ satisfy the hypotheses of the lemma with the roles of the two chains exchanged, and Step~3
+for them, applied to the edge $(\varrho b_j,\varrho b_{j+1})$ and the point $\varrho w$, gives the claim, since
+$\orient(\varrho b_j,\varrho b_{j+1},\varrho w)=-\orient(b_j,b_{j+1},w)=\orient(b_{j+1},b_j,w)$.
+
+\emph{Step 5 (each point is exposed).} If an affine function $g$ has $g(p)=0$ and $g>0$ on $Q\setminus\{p\}$, then
+$p\notin\conv(Q\setminus\{p\})$, because $g$ is positive on that convex hull. Such a $g$ exists for every $p\in Q$.
+For $p=L$ take $g(w)=x(w)-x(L)$: every point of $Q$ other than $L$ is some $a_i$ with $i\ge1$ or some $b_j$ with
+$j\ge1$, so its $x$-coordinate exceeds $x(L)$. For $p=R$ take $g(w)=x(R)-x(w)$, by the same argument. For
+$p=a_i$ with $0<i<\mu+1$ take $g(w)=\orient(a_{i-1},a_i,w)+\orient(a_i,a_{i+1},w)$: $g(a_i)=0$; for $w=a_{i-1}$ the first
+term is $0$ and the second positive by Step~3; for every other $w\ne a_i$ the first term is positive and the second
+nonnegative. For $p=b_j$ with $0<j<\nu+1$ take $g(w)=\orient(b_{j+1},b_j,w)+\orient(b_j,b_{j-1},w)$ and use Step~4 in the
+same way. So $Q$ is in convex position.
+\end{proof}
+
+\begin{corollary}[capacity $22$]\label{cor:I-4.capacity}
+Let $c$ be an ordered configuration with no convex octagon, and let $X\subseteq\{0,\dots,n-1\}$ be a set of indices
+such that $c$ has no $4$-cap in $X$. Then $|X|\le22$.
+\end{corollary}
+\statusline{Lean-checked (library, CI) (row~B5)}{\lean{ErdosSzekeres.Omission.BaekGeometry.geometric_capacity22},
+\lean{ErdosSzekeres.Omission.BaekGeometry.hasNGon_octagon}}{\dirn{ErdosSzekeres/Omission/BaekGeometry.lean}}
+
+\begin{proof}
+Let $C$ be the configuration on $(\mathbb{N},<)$ with $\mathrm{Cup}_C(i,j,l)$ if and only if $i,j,l<n$ and
+$\orient(p_i,p_j,p_l)>0$. For indices $i<j<l<n$, $\mathrm{Cap}_C(i,j,l)$ says that $(i,j,l)$ is a cap triple. A
+$C$-cap of length $4$ in $X$ is four indices of $X$ whose two consecutive triples are cap triples; by
+Lemma~\ref{lem:I-3.consecutive} they would form a $4$-cap of $c$ in $X$. An $8$-gon $(l,l')$ of $C$ in $X$ would consist
+of a list $l$ whose consecutive triples are cap triples and a list $l'$ whose consecutive triples are cup triples, with
+common first and last entries and $|l|+|l'|=10$; by Lemma~\ref{lem:I-3.consecutive} the points of $l'$ form a cup and
+those of $l$ a cap, and Lemma~\ref{lem:I-4.boundary}, with $\mu=|l'|-2$ and $\nu=|l|-2$, gives $\mu+\nu+2=8$ points of
+$c$ in convex position, a convex octagon. Both are excluded, so $|X|\le22$ by Theorem~\ref{thm:I-4.baek}(b).
+\end{proof}
+
+\begin{definition}[block certificates]\label{def:I-4.block}
+Let $S\subseteq V_{\mathrm R}$ be a set of residual states. A \emph{block certificate} for $S$ consists of thresholds
+$\theta_1,\dots,\theta_6\in\mathbb{N}$, one for each value of the cup coordinate, and a finite set $\mathcal A$ of
+labels, the \emph{active cells}. Its \emph{compression} is $\kappa(\zeta)=1$ if $\zeta_1\le\theta_{\zeta_2}$ and
+$\kappa(\zeta)=2$ otherwise. The certificate \emph{passes} if
+\begin{enumerate}[label=(\roman*)]
+\item (pairs) for all $i,j\in S$, every label of the directed difference $\Delta(i,j)$ (Definition~\ref{def:I-4.boxes},
+  residual grid) is active; and
+\item (growth) for every $i\in S$ and all active $\zeta,\eta$ with $\zeta\in\operatorname{cells}(P_i)$,
+  $\eta\notin\operatorname{cells}(P_i)$ and $\zeta_1<\eta_1$, we have $\kappa(\zeta)<\kappa(\eta)$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[block rows]\label{prop:I-4.block}
+If a set $S$ of residual states has a block certificate that passes, then every residual configuration occupies at
+most $22$ states of $S$; so the row $(S,|S|-22)$ is valid for residual configurations.
+\end{proposition}
+\statusline{Lean-checked (library, CI). The larger row bundles in \texttt{experiments/} were checked locally, as their
+records state (row~B5)}{\lean{ErdosSzekeres.Omission.BlockGeometry.block_hole_bound},
+\lean{ErdosSzekeres.Omission.BlockGeometry.block_capacity_ranks},
+\lean{ErdosSzekeres.Omission.BlockGeometry.actual_compressed_growth},
+\lean{ErdosSzekeres.Omission.BlockCompression.no_four_cap_of_rank2}}{\dirn{ErdosSzekeres/Omission/BlockGeometry.lean},
+\dirn{ErdosSzekeres/Omission/BlockCompression.lean}}
+
+\begin{proof}
+Let $c$ be residual and let $X$ be the set of owners of the occupied states of $S$; $|X|=|S\cap O(c)|$ because $\pi$ is
+injective. For $x<y$ in $X$, $\delta(x,y)\in\Delta(\pi(x),\pi(y))$ (Step~1 of the proof of Lemma~\ref{lem:I-4.signs}), so
+$\delta(x,y)$ is active by~(i). Let $x<y<z$ in $X$ be a cap triple. Then $\delta(x,y)\in\operatorname{cells}(P_{\pi(y)})$
+and $\delta(y,z)\notin\operatorname{cells}(P_{\pi(y)})$ (Lemma~\ref{lem:I-4.separation} and
+Proposition~\ref{prop:I-4.resstates}(a)), and $\delta_1(x,y)<\delta_1(y,z)$ (Lemma~\ref{lem:I-4.labels}(c)); by~(ii) with
+$i=\pi(y)$, $\kappa(\delta(x,y))<\kappa(\delta(y,z))$. If indices $x_1<x_2<x_3<x_4$ of $X$ formed a $4$-cap, its two
+consecutive triples would give $\kappa(\delta(x_1,x_2))<\kappa(\delta(x_2,x_3))<\kappa(\delta(x_3,x_4))$, three
+strictly increasing values in $\{1,2\}$, which is impossible. So $c$ has no $4$-cap in $X$, and
+Corollary~\ref{cor:I-4.capacity} gives $|X|\le22$. Hence $h(S)=|S|-|S\cap O(c)|\ge|S|-22$.
+\end{proof}
+
+This is \dirn{math.md}'s Lemma~2.3 (lines 349--357). A \emph{block row} is a row $(S,|S|-22)$ given with a passing
+certificate; the Lean kernel checks (i) and~(ii) for each block row by evaluation.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Coupled rows}\label{sec:I-4.coupled}
+
+A \emph{coupled row} says that a set of at most $13$ residual states is never fully occupied. Its proof
+assigns to the owners of the states an interpretation of finitely many propositional atoms, shows that a list of
+clauses holds under this interpretation, and refutes the list. The refutations are written out in the Lean sources:
+each is a propositional formula together with a refutation in the LRAT format, from which a procedure of Mathlib builds
+a proof term that the Lean kernel checks. So these rows rest on no SAT verdict from outside Lean, and the end theorem
+of row~A1 has no hypothesis on them. Two of the clause families depend on a further geometric fact, which we prove
+first; \dirn{math.md} states it as Lemma~6.1 (lines 987--995).
+
+\begin{lemma}[source cup bound]\label{lem:I-4.sourcecup}
+Let $c$ be residual and $u<v$. Then $\delta^{\mathrm R}_2(u,v)\le f_1(u)+1$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{ErdosSzekeres.Omission.Compact310.forces_convex_octagon_310}, row~A1); row~B5:
+``The larger row bundles in \texttt{experiments/} were checked locally, as their records
+state''}{\lean{ErdosSzekeres.Omission.ResidualRankAttainment.cup_label_le_source_height_succ},
+\lean{ErdosSzekeres.Omission.Configuration.residual_cup_label_le_source_shape_succ}}{\dirn{experiments/omission-residual-rank-attainment-2026-10-10}}
+
+\begin{proof}
+Let $k=r^+(u,v)$, attained by a cup $i_1,\dots,i_{k-2},u,v$. If $k=2$, then $\delta^{\mathrm R}_2(u,v)=1$. Otherwise
+$i_1,\dots,i_{k-2},u$ is a cup of length $k-1$ that ends with $(t,u)$, $t=i_{k-2}$; so $r^+(t,u)\ge k-1$ and
+$\delta^{\mathrm R}_2(t,u)\ge k-2$. Since $\delta^{\mathrm R}_1(t,u)\ge1$ (Lemma~\ref{lem:I-4.labels}(b)),
+$f_1(u)\ge\delta^{\mathrm R}_2(t,u)\ge k-2=\delta^{\mathrm R}_2(u,v)-1$.
+\end{proof}
+
+\begin{definition}[contexts, atoms and clauses]\label{def:I-4.context}
+Let $k\ge1$ and let $\sigma=(\sigma_0,\dots,\sigma_{k-1})$ be pairwise distinct residual states.
+\begin{enumerate}[label=(\alph*)]
+\item A \emph{context} for $\sigma$ is a residual configuration $c$ together with pairwise distinct indices
+  $o_0,\dots,o_{k-1}$ of $c$ such that $\pi(o_i)=\sigma_i$. Write $y_i=p_{o_i}$, and for $i\ne j$ let $e_{ij}$ be the
+  residual label of the pair $\{o_i,o_j\}$ with the smaller index first.
+\item The \emph{atoms} are, for $i,j,l,m\in\{0,\dots,k-1\}$ and $t\in\mathbb{N}$: $\mathrm{before}(i,j)$, meaning
+  $o_i<o_j$; $\mathrm{capGe}(i,j,t)$, meaning $t\le(e_{ij})_1$; $\mathrm{cupGe}(i,j,t)$, meaning $t\le(e_{ij})_2$;
+  $\mathrm{pos}(i,j,l)$, meaning $\orient(y_i,y_j,y_l)>0$; and $\mathrm{convex}(i,j,l,m)$, meaning that
+  $\{y_i,y_j,y_l,y_m\}$ is in convex position.
+\item A \emph{clause} is a finite disjunction of atoms, negated atoms and the constants true and false; it \emph{holds}
+  in a context if one of its members is true there.
+\end{enumerate}
+\end{definition}
+
+In Lean the atoms are normalized: an atom with indices in the wrong order is written through one in increasing order
+(for example $\mathrm{before}(j,i)$ with $i<j$ as $\neg\mathrm{before}(i,j)$, which is correct because the owners are
+distinct, and $\mathrm{pos}$ with the sign rule of Lemma~\ref{lem:S-DEF.orient}(a)), and threshold atoms that are
+always true or always false by Lemma~\ref{lem:I-4.labels}(b) are written as constants. For residual states $i,j$ let
+$\Delta^*(i,j)=\Delta(i,j)\setminus\{(1,6)\}$, and let $H(i)$ be the first height $f_1$ of the profile $P_i$. For truth
+values $\tau$ and an atom $\alpha$ write $[\alpha\ne\tau]$ for the literal $\alpha$ if $\tau$ is false and
+$\neg\alpha$ if $\tau$ is true.
+
+\begin{lemma}[valid clauses]\label{lem:I-4.clauses}
+In every context for $\sigma$, the following clauses hold, for pairwise distinct $i,j,l,m\in\{0,\dots,k-1\}$, all
+$t\in\mathbb{N}$ and all truth values $\tau_1,\dots,\tau_4$.
+\begin{enumerate}[label=(C\arabic*)]
+\item (order) $\neg\mathrm{before}(i,j)\vee\neg\mathrm{before}(j,l)\vee\mathrm{before}(i,l)$.
+\item (empty differences) $\neg\mathrm{before}(i,j)$, if $\Delta^*(\sigma_i,\sigma_j)=\emptyset$.
+\item (excluded labels) $\neg\mathrm{before}(i,j)\vee\neg\mathrm{capGe}(i,j,a)\vee\mathrm{capGe}(i,j,a+1)\vee
+  \neg\mathrm{cupGe}(i,j,b)\vee\mathrm{cupGe}(i,j,b+1)$, if $(a,b)\notin\Delta^*(\sigma_i,\sigma_j)$.
+\item (growth) $\neg\mathrm{before}(i,j)\vee\neg\mathrm{before}(j,l)\vee\mathrm{pos}(i,j,l)\vee
+  \neg\mathrm{capGe}(i,j,t)\vee\mathrm{capGe}(j,l,t+1)$, and $\neg\mathrm{before}(i,j)\vee\neg\mathrm{before}(j,l)\vee
+  \neg\mathrm{pos}(i,j,l)\vee\neg\mathrm{cupGe}(i,j,t)\vee\mathrm{cupGe}(j,l,t+1)$.
+\item (fixed signs) $\mathrm{pos}(i,j,l)$, if $\operatorname{Check}(\sigma_i,\sigma_j,\sigma_l)$; and
+  $\neg\mathrm{pos}(i,j,l)$, if $\operatorname{Check}(\sigma_i,\sigma_l,\sigma_j)$ (residual boxes).
+\item (packets) $\neg\mathrm{before}(i,j)\vee\neg\mathrm{before}(j,l)\vee\neg\mathrm{before}(l,m)\vee
+  [\mathrm{pos}(i,j,l)\ne\tau_1]\vee[\mathrm{pos}(i,j,m)\ne\tau_2]\vee[\mathrm{pos}(i,l,m)\ne\tau_3]\vee
+  [\mathrm{pos}(j,l,m)\ne\tau_4]$, if $(\tau_1,\dots,\tau_4)$ violates one of the three implications of
+  Lemma~\ref{lem:I-4.fourpoints}(a) (with $\sigma_1,\dots,\sigma_4$ there replaced by $\tau_1,\dots,\tau_4$).
+\item (convexity) $[\mathrm{pos}(i,j,l)\ne\tau_1]\vee[\mathrm{pos}(i,j,m)\ne\tau_2]\vee[\mathrm{pos}(i,l,m)\ne\tau_3]\vee
+  [\mathrm{pos}(j,l,m)\ne\tau_4]\vee\lambda$, where $\lambda$ is $\mathrm{convex}(i,j,l,m)$ if exactly two of
+  $\neg\tau_4,\tau_3,\neg\tau_2,\tau_1$ are true, and $\neg\mathrm{convex}(i,j,l,m)$ otherwise.
+\item (no octagon) for indices $i_1<\dots<i_8$ in $\{0,\dots,k-1\}$, the disjunction of
+  $\neg\mathrm{convex}(i_\alpha,i_\beta,i_\gamma,i_\epsilon)$ over all $\alpha<\beta<\gamma<\epsilon$.
+\item (source cup) $\neg\mathrm{before}(i,j)\vee\neg\mathrm{cupGe}(i,j,H(\sigma_i)+2)$.
+\end{enumerate}
+Moreover, every clause that contains all members of one of these clauses other than the constant false holds in every
+context.
+\end{lemma}
+\statusline{(C1)--(C8): Lean-checked (as part of \lean{ErdosSzekeres.Omission.CoupledTemplateFourth.hole_bound} and the
+other coupled rows, row~B5). (C9): Lean-checked (as part of
+\lean{ErdosSzekeres.Omission.Compact310.forces_convex_octagon_310}, row~A1), in a bundle of
+\texttt{experiments/}}{\lean{ErdosSzekeres.Omission.Coupled.Context.transitive_clause},
+\lean{ErdosSzekeres.Omission.Coupled.Context.empty_clause},
+\lean{ErdosSzekeres.Omission.Coupled.Context.domain_clause},
+\lean{ErdosSzekeres.Omission.Coupled.Context.growth_clause},
+\lean{ErdosSzekeres.Omission.Coupled.Context.fixed_positive},
+\lean{ErdosSzekeres.Omission.Coupled.Context.fixed_negative},
+\lean{ErdosSzekeres.Omission.Coupled.Context.packet_clause},
+\lean{ErdosSzekeres.Omission.Coupled.Context.convex_clause},
+\lean{ErdosSzekeres.Omission.Coupled.Context.no_octagon_clause},
+\lean{ErdosSzekeres.Omission.Coupled.Context.source_cup_clause},
+\lean{ErdosSzekeres.Omission.Coupled.Context.covered_clause}}{\dirn{ErdosSzekeres/Omission/CoupledSemantics.lean},
+\dirn{experiments/omission-residual-rank-attainment-2026-10-10/CoupledDomain.lean}}
+
+\begin{proof}
+Fix a context. If $\mathrm{before}(i,j)$ holds, then $o_i<o_j$, $e_{ij}=\delta(o_i,o_j)\in\Delta(\sigma_i,\sigma_j)$
+(Step~1 of the proof of Lemma~\ref{lem:I-4.signs}) and $e_{ij}\ne(1,6)$ (Lemma~\ref{lem:I-4.labels}(d)); so
+$e_{ij}\in\Delta^*(\sigma_i,\sigma_j)$. This gives (C2), and (C3), whose last four members together say
+$e_{ij}\ne(a,b)$. (C1) holds because $<$ is transitive. (C4): if $o_i<o_j<o_l$ and the triple is a cap triple, then
+$(e_{jl})_1>(e_{ij})_1$, and if it is a cup triple, then $(e_{jl})_2>(e_{ij})_2$ (Lemma~\ref{lem:I-4.labels}(c)).
+(C5) is Lemma~\ref{lem:I-4.signs}, and for the negated form, $\orient(y_i,y_l,y_j)>0$ gives $\orient(y_i,y_j,y_l)<0$.
+(C6): if $o_i<o_j<o_l<o_m$, the four points have increasing $x$-coordinates, so their four orientation truth values
+satisfy the implications of Lemma~\ref{lem:I-4.fourpoints}(a); hence they are not $\tau_1,\dots,\tau_4$, and one of the
+last four members is true. (C7): the owners are distinct indices of $c$, so the four orientations are nonzero, and
+Lemma~\ref{lem:I-4.fourpoints}(b) applies. (C8) is Lemma~\ref{lem:I-4.fourpoints}(c) for the eight points
+$y_{i_1},\dots,y_{i_8}$ of $P(c)$ (pairwise distinct, since the owners are), with the quadruple ordered by index.
+(C9): if $o_i<o_j$, Lemma~\ref{lem:I-4.sourcecup} gives $(e_{ij})_2\le f_1(o_i)+1=H(\sigma_i)+1$. The last statement
+holds because a true member of the given clause is not the constant false, so it is a member of the larger clause.
+\end{proof}
+
+\begin{proposition}[refutation principle]\label{prop:I-4.refutation}
+Let $\sigma=(\sigma_0,\dots,\sigma_{k-1})$ be pairwise distinct residual states, let $\Phi$ be a finite set of
+propositional clauses over variables $X_1,\dots,X_N$, and let each variable stand for an atom. Suppose that
+\begin{enumerate}[label=(\roman*)]
+\item each clause of $\Phi$, read through this substitution, contains all members other than the constant false of a
+  clause of Lemma~\ref{lem:I-4.clauses} for $\sigma$; and
+\item $\Phi$ is unsatisfiable.
+\end{enumerate}
+Then every residual configuration has a hole among $\sigma_0,\dots,\sigma_{k-1}$: the row
+$(\{\sigma_0,\dots,\sigma_{k-1}\},1)$ is valid.
+\end{proposition}
+\statusline{written proof, not refereed; the statement abstracts the common form of the Lean proofs of the coupled rows,
+each of which is Lean-checked (Lemma~\ref{lem:I-4.residual}); its generic steps are Lean-checked (as part of
+\lean{ErdosSzekeres.Omission.CoupledTemplateFourth.hole_bound} and the other coupled rows,
+row~B5)}{\lean{ErdosSzekeres.Omission.Coupled.Context.satisfies_of_clause},
+\lean{ErdosSzekeres.Omission.Coupled.Context.covered_clause}; for example
+\lean{ErdosSzekeres.Omission.CoupledTemplateFourth.context_impossible},
+\lean{ErdosSzekeres.Omission.CoupledTemplateFourth.exists_missing_index},
+\lean{ErdosSzekeres.Omission.CoupledTemplateFourth.hole_bound}}{\dirn{ErdosSzekeres/Omission/CoupledSemantics.lean},
+\dirn{ErdosSzekeres/Omission/CoupledLrat.lean}, \dirn{ErdosSzekeres/Omission/CoupledTemplateFourth.lean}}
+
+\begin{proof}
+Suppose that a residual configuration $c$ occupies all of $\sigma_0,\dots,\sigma_{k-1}$, and let $o_i$ be the owner of
+$\sigma_i$. The owners are pairwise distinct, so $c$ with $o_0,\dots,o_{k-1}$ is a context. Give each variable the truth
+value of its atom in this context. By Lemma~\ref{lem:I-4.clauses} and~(i) every clause of $\Phi$ is true under this
+assignment, which contradicts~(ii).
+\end{proof}
+
+In the Lean proofs of the coupled rows, (i) is checked clause by clause by kernel evaluation: each clause of the
+formula is matched with an instance of one of (C1)--(C9), and the side conditions of (C2), (C3), (C5) and (C6), which
+are finite statements about the catalog and about truth values, are evaluated by the kernel (by our reading of the
+Lean sources of the cores and templates on the proof path, every clause is matched in this way). Clauses of
+family~(C9) occur only in the second and the fourth rank row, $16$ and $3$ of them (the README of
+\dirn{experiments/omission-residual32-rank-certificates-2026-10-10}). (ii) is the refutation term described above. A \emph{template} is a formula of this kind for $k=13$ whose state-dependent clauses are
+justified by a fixed list of tests on the states; any other injective list of $13$ states that passes the same tests
+(is \emph{compatible} with the template) inherits the refutation, and Lean checks injectivity and compatibility of each
+such list by evaluation. The lists so obtained are the \emph{images} of the template (\dirn{math.md}, lines 910--955).
+
+\begin{lemma}[two holes from deletions]\label{lem:I-4.twoholes}
+Let $T$ be a nonempty finite set of states and $O$ a set of states. If for every $q\in T$ the set
+$T\setminus\{q\}$ contains a state not in $O$, then $T$ contains at least two states not in~$O$. If a row $(S',d')$ is
+satisfied, that is $|S'\setminus O|\ge d'$, and $|S'\setminus T|<d'$, then $T$ contains a state not in~$O$.
+\end{lemma}
+\statusline{Lean-checked (library, CI) (row~B5)}{\lean{ErdosSzekeres.Omission.two_holes_of_deletions},
+\lean{ErdosSzekeres.Omission.hole_of_card_deficit}}{\dirn{ErdosSzekeres/Omission/TwoHoleAssembly.lean}}
+
+\begin{proof}
+If $T$ had at most one state outside $O$, take $q\in T$ to be that state if there is one and any element of $T$
+otherwise; then $T\setminus\{q\}\subseteq O$, contrary to the hypothesis. For the second statement, if $T\subseteq O$
+then $S'\setminus O\subseteq S'\setminus T$, so $d'\le|S'\setminus O|\le|S'\setminus T|<d'$.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The residual rows}\label{sec:I-4.residual}
+
+The residual catalog of the proof has $2{,}650$ rows over the $154$ residual states (\dirn{RESULTS.md}, lines 88--89).
+It is the archive's catalog of $1{,}187$ rows followed by rows that the project added, in the blocks of
+Table~\ref{tab:I-4.families}.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}
+  >{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}@{}}
+\caption{The blocks of the residual catalog (rows numbered from $0$). Sources: the provenance table of
+\dirn{experiments/omission-residual32-transfer-2026-10-10/README.md} for rows $0$--$2{,}468$; the split of its $117$
+coupled rows was counted by us from the file \dirn{mapping.json} of that bundle; \dirn{math.md}, lines 963--965 and
+1045, for rows $2{,}469$--$2{,}649$; the README of
+\dirn{experiments/omission-residual32-rank-certificates-2026-10-10} for the rank rows.}\label{tab:I-4.families}\\
+\toprule
+rows & number & content & proof of validity\\
+\midrule
+\endfirsthead
+\toprule
+rows & number & content & proof of validity\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$0$--$1{,}186$ & $1{,}187$ & the archive's rows: $1{,}164$ cycle rows and $23$ block rows & Propositions~\ref{prop:I-4.cycle}
+  and~\ref{prop:I-4.block}\\
+$1{,}187$--$2{,}294$ & $1{,}108$ & rounded cover cuts from rows $0$--$1{,}186$ and earlier cuts & Lemma~\ref{lem:I-5.6}\\
+$2{,}295$--$2{,}315$ & $21$ & $20$ cycle rows and one block row added by the project & Propositions~\ref{prop:I-4.cycle}
+  and~\ref{prop:I-4.block}\\
+$2{,}316$--$2{,}339$ & $24$ & block rows added by the project, with supports of $24$ to $26$ states &
+  Proposition~\ref{prop:I-4.block}\\
+$2{,}340$--$2{,}456$ & $117$ & coupled rows: $42+15+3+24+28=112$ images of five templates, four rows of four further
+  cores, and one row of demand $2$ on $14$ states & Proposition~\ref{prop:I-4.refutation}; for the last one also
+  Lemma~\ref{lem:I-4.twoholes}\\
+$2{,}457$--$2{,}468$ & $12$ & rounded cover cuts from rows $0$--$2{,}456$ & Lemma~\ref{lem:I-5.6}\\
+$2{,}469$ & $1$ & the core called Sixth ($13$ states) & Proposition~\ref{prop:I-4.refutation}\\
+$2{,}470$--$2{,}597$ & $128$ & images of the Fourth template & Proposition~\ref{prop:I-4.refutation}\\
+$2{,}598$--$2{,}645$ & $48$ & images of a relaxed Sixth template & Proposition~\ref{prop:I-4.refutation}\\
+$2{,}646$--$2{,}649$ & $4$ & the four rank rows (supports of $13$, $13$, $13$ and $12$ states) &
+  Proposition~\ref{prop:I-4.refutation}, with~(C9) for the second and the fourth\\
+\end{longtable}}
+
+\begin{lemma}[the residual rows]\label{lem:I-4.residual}\label{lem:I-4.2}
+Let $c$ be a residual configuration with $n$ points and hole vector $h$. Then $h$ satisfies each of the $2{,}650$ rows of
+the residual catalog, $\sum_{i\in V_{\mathrm R}}h_i+n=154$, and $h_0=0$ if $n\ge1$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{ErdosSzekeres.Omission.Compact310.forces_convex_octagon_310}, row~A1); row~B5:
+``The larger row bundles in \texttt{experiments/} were checked locally, as their records
+state''}{\lean{OmissionResidual32Bridge2650.all_rows_2650},
+\lean{OmissionResidual32Bridge2650.holes_sum_add_population},
+\lean{OmissionResidualZeroState.zero_mem_residualOccupied}; the families of Table~\ref{tab:I-4.map}}{\dirn{experiments/omission-residual32-bridge2650-2026-10-11};
+\dirn{experiments/omission-residual32-transfer-2026-10-10} and the bundles it lists}
+
+\begin{proof}
+The identity and $h_0=0$ are Lemma~\ref{lem:I-4.count}(b). The rows are taken block by block, as in
+Table~\ref{tab:I-4.families}. For each block, the support and the demand of every row of the catalog are shown by kernel
+evaluation to equal those of the row of the family that proves it; so it suffices that each family row is valid,
+except for the cuts, which need only that $h$ is a $0/1$ vector satisfying the earlier rows.
+\begin{itemize}
+\item Rows $0$--$1{,}186$. For each of the $1{,}164$ cycle rows a generated source gives its cycle, and the kernel checks
+  the hypotheses of Proposition~\ref{prop:I-4.cycle} and that the demand is the length minus $7$; for each of the $23$
+  block rows it gives a block certificate, and the kernel checks that it passes and that the demand is $|S|-22$
+  (Proposition~\ref{prop:I-4.block}).
+\item Rows $1{,}187$--$2{,}294$ and $2{,}457$--$2{,}468$. Each cut is given with its premises (earlier rows), weights, a
+  capacity and its demand, and the kernel checks the strict inequality of Lemma~\ref{lem:I-5.6} by evaluation; by that
+  lemma and induction over the cuts, as in the proof of Proposition~\ref{prop:I-5.8}, $h$ satisfies them.
+\item Rows $2{,}295$--$2{,}339$: cycle and block rows, proved by Propositions~\ref{prop:I-4.cycle}
+  and~\ref{prop:I-4.block} with checks by kernel evaluation.
+\item Rows $2{,}340$--$2{,}456$, $2{,}469$--$2{,}649$: coupled rows of demand $1$, valid by
+  Proposition~\ref{prop:I-4.refutation}; each core or template carries its formula and refutation, and each image its
+  compatibility check. The row of demand $2$ has $14$ states $T$; it follows from two cycle rows, one image of the first
+  template and one core: by the kernel-checked finite statement in its source, for every $q\in T$ one of these four rows
+  cannot be satisfied outside $T\setminus\{q\}$, so by the second part of Lemma~\ref{lem:I-4.twoholes} the set
+  $T\setminus\{q\}$ has a hole, and by the first part $h(T)\ge2$.
+\end{itemize}
+\end{proof}
+
+Section~\ref{sec:I-5} uses the lemma through its residual exclusion (Theorem~\ref{thm:I-5.30}), and
+Section~\ref{sec:I-6} for the residual population bound $121$. The catalog of $2{,}469$ rows and its two extensions to
+$2{,}598$ and $2{,}646$ rows were also studied as finite relaxations: \dirn{math.md} (lines 848--864 and 1045--1052)
+records exact $0/1$ vectors that satisfy one catalog but violate a later row, and a normalization of abstract cup labels
+(lines 1054--1120). Neither is used in the proof of $\ES(8)\le310$, and we do not use them here.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Lean declarations of this section}\label{sec:I-4.map}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}
+  >{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
+\caption{Lean declarations of this section, with the lines of the declarations on branch \texttt{main}, commit
+\texttt{997b1f3c9}. Paths are relative to the root of the repository, with the abbreviations O for
+\dirn{ErdosSzekeres/Omission}, X for \dirn{experiments} and CS for
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/closure-src}; the namespace prefix
+\lean{ErdosSzekeres.Omission} is omitted where it is unambiguous. A star marks files whose headers say they are adapted
+from Schroeder's archive (MIT licence; \dirn{docs/THIRD_PARTY.md}); a dagger marks the vendored port of Baek's
+development (Apache License~2.0).}\label{tab:I-4.map}\\
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Lemma~\ref{lem:I-4.fourpoints} & \lean{ErdosSzekeres.packetValid_of_xordered};
+\lean{ErdosSzekeres.convexPosition_four_iff_sign_count}; \lean{ErdosSzekeres.exists_nonconvex_quadruple_of_no_octagon}
+& \dirn{ErdosSzekeres/OrientationPackets.lean}: 39; \dirn{ErdosSzekeres/OrientationConvexity.lean}: 43;
+\dirn{ErdosSzekeres/OrientationObstructions.lean}: 34\\
+Def.~\ref{def:I-4.ranks} & \lean{ActualRanks.EndingPath}, \lean{ActualRanks.rank}; \lean{ResidualRanks.StartingPath},
+\lean{ResidualRanks.rank} & O/ActualRanks.lean$^\ast$: 17, 80; O/ResidualRanks.lean$^\ast$: 15, 74\\
+Lemma~\ref{lem:I-4.growth} & \lean{ActualRanks.rank_growth}; \lean{ResidualRanks.rank_growth} &
+O/ActualRanks.lean$^\ast$: 98; O/ResidualRanks.lean$^\ast$: 89\\
+Def.~\ref{def:I-4.labels} & \lean{ActualRanks.labels}; \lean{ResidualRanks.labels} & O/ActualRanks.lean$^\ast$: 104;
+O/ResidualRanks.lean$^\ast$: 102\\
+Lemma~\ref{lem:I-4.labels} & \lean{ActualRanks.balanced_label_bounds}; \lean{ResidualRanks.label_bounds},
+\lean{Configuration.residual_avoids_cup}; \lean{ActualRanks.labels_increasing}, \lean{ResidualRanks.labels_increasing};
+\lean{ResidualRanks.forbidden_label} & O/ActualRanks.lean$^\ast$: 156, 108; O/ResidualRanks.lean$^\ast$: 105, 116, 141;
+O/ResidualRealization.lean: 8\\
+Def.~\ref{def:I-4.incoming} & \lean{StateInterface.Incoming}, \lean{StateInterface.IncreasingLabels},
+\lean{StateInterface.AdmissibleStates} & O/StateInterface.lean$^\ast$: 24, 18, 27\\
+Lemma~\ref{lem:I-4.separation} & \lean{StateInterface.incoming_admissible}, \lean{StateInterface.states_distinct} &
+O/StateInterface.lean$^\ast$: 32, 44\\
+Def.~\ref{def:I-4.profiles} & \lean{Ferrers.profiles}, \lean{ResidualStates.profiles}; \lean{ActualRanks.column},
+\lean{ResidualStates.column}; \lean{BalancedCatalog.catalog}, \lean{ResidualCatalog.catalog} &
+O/Ferrers.lean$^\ast$: 16; O/ResidualStates.lean$^\ast$: 104, 13; O/BalancedStates.lean$^\ast$: 15;
+O/BalancedCatalogData.lean$^\ast$: 12; O/ResidualCatalogData.lean$^\ast$: 11\\
+Prop.~\ref{prop:I-4.balstates} & \lean{ActualRanks.incoming_iff_column}, \lean{ActualRanks.column_le_five};
+\lean{Ferrers.profile_count}, \lean{BalancedCatalog.catalog_length}, \lean{BalancedCatalog.profiles_covered};
+\lean{ActualRanks.balancedState_injective}, \lean{BalancedCatalog.ownerIndex}, \lean{BalancedCatalog.ownerIndex_injective},
+\lean{Configuration.balancedOwner_injective}, \lean{Configuration.occupied_card} & O/BalancedStates.lean$^\ast$: 41, 31,
+64; O/Ferrers.lean$^\ast$: 43; O/BalancedCatalog.lean$^\ast$: 19, 21, 27, 44; O/Realization.lean: 137;
+O/CycleGeometry.lean: 16\\
+Prop.~\ref{prop:I-4.resstates} & \lean{ResidualStates.incoming_iff_column}, \lean{ResidualStates.column_le_six};
+\lean{ResidualStates.top_cell_constraint}; \lean{ResidualStates.profile_count}, \lean{ResidualCatalog.catalog_length},
+\lean{ResidualCatalog.profiles_covered}; \lean{ResidualStates.state_injective}, \lean{ResidualCatalog.ownerIndex_injective},
+\lean{Configuration.residualOwner_injective}, \lean{Configuration.residual_occupied_card};
+\lean{OmissionResidualZeroState.ownerIndex_zero}, \lean{OmissionResidualZeroState.zero_mem_residualOccupied} &
+O/ResidualStates.lean$^\ast$: 36, 27, 51, 119, 76; O/ResidualCatalog.lean$^\ast$: 17, 19, 42; O/ResidualRealization.lean:
+21; O/ResidualCycleGeometry.lean: 19; X/omission-residual32-context-certificates-2026-10-10/ZeroState.lean: 14, 33\\
+Def.~\ref{def:I-4.holes} & \lean{Configuration.occupied}, \lean{Configuration.residualOccupied};
+\lean{OmissionResidual32Transfer.holesOf} & O/CycleGeometry.lean: 12; O/ResidualCycleGeometry.lean: 13;
+X/omission-residual32-transfer-2026-10-10/Transfer.lean: 17\\
+Lemma~\ref{lem:I-4.count} & \lean{OmissionBalanced.feasible_holes}; \lean{OmissionResidual32Bridge2650.holes_sum_add_population},
+\lean{OmissionResidualZeroState.zero_mem_residualOccupied} & X/omission-global-assembly-2026-10-10/BalancedBudgets.lean:
+13; X/omission-residual32-bridge2650-2026-10-11/Residual32Bridge2650/Rows.lean: 80;
+X/omission-residual32-context-certificates-2026-10-10/ZeroState.lean: 33\\
+Def.~\ref{def:I-4.boxes} & \lean{Domains.difference}, \lean{Domains.boundingBox}, \lean{Domains.computedTable};
+\lean{ResidualDomains.boundingBox}, \lean{ResidualDomains.computedTable}; \lean{CycleSigns.Safe},
+\lean{CycleSigns.CheckTriple} & O/BoundingBoxes.lean: 8, 13, 33; O/ResidualBoxes.lean: 13, 33;
+O/CycleSigns.lean$^\ast$: 15, 20\\
+Lemma~\ref{lem:I-4.signs} & \lean{CycleSigns.safe_force}, \lean{CycleSigns.checked_triple_positive};
+\lean{Domains.actual_pair_fits}, \lean{ResidualDomains.actual_pair_fits}; \lean{Configuration.positive_of_checked_states},
+\lean{Configuration.residual_positive_of_checked_states} & O/CycleSigns.lean$^\ast$: 28, 65; O/Domains.lean$^\ast$: 69;
+O/ResidualDomains.lean$^\ast$: 54; O/CycleGeometry.lean: 23; O/ResidualCycleGeometry.lean: 28\\
+Prop.~\ref{prop:I-4.cycle} & \lean{Configuration.checked_cycle_hole_bound}, \lean{Configuration.list_cycle_hole_bound};
+\lean{Configuration.residual_checked_cycle_hole_bound}, \lean{Configuration.residual_list_cycle_hole_bound} &
+O/CycleGeometry.lean: 89, 113; O/ResidualCycleGeometry.lean: 98, 123\\
+Lemma~\ref{lem:I-4.balanced} & \lean{OmissionBalanced.all_geometric_rows}, \lean{OmissionBalanced.feasible_holes};
+\lean{BalancedCoverCutsV2.all_rows}; \lean{CompactChecker.Bridge311Bal.fcat62_rows} & CS/BalancedRows.lean: 89;
+X/omission-global-assembly-2026-10-10/BalancedBudgets.lean: 13;
+X/omission-cover-certificates-2026-10-10/BalancedCoverCutsV2.lean: 3598;
+X/omission-compact-checker-2026-11-05/CompactChecker/Bridge311Bal.lean: 193\\
+Def.~\ref{def:I-4.baek} & \lean{Config}, \lean{Config.Cap}, \lean{Config.Cup}, \lean{Config.Gon},
+\lean{Config.HasNCap}, \lean{Config.HasNGon} & \dirn{ErdosSzekeres/Vendor/ETV/Config/Defs.lean}$^\dagger$: 20, 38, 41,
+45, 60, 66\\
+Thm.~\ref{thm:I-4.baek}(b) & \lean{main}; \lean{Baek.four_cap_or_eight_gon}, \lean{Baek.capacity22} &
+\dirn{ErdosSzekeres/Vendor/ETV/Main/Main.lean}$^\dagger$: 87; O/Baek.lean$^\ast$: 12, 16\\
+Lemma~\ref{lem:I-4.boundary} & \lean{BoundaryGeometry.boundary_polygon}, \lean{BoundaryGeometry.boundary_convex_position},
+\lean{BoundaryGeometry.Boundary.card} & O/BoundaryGeometry.lean$^\ast$: 403, 317, 359\\
+Cor.~\ref{cor:I-4.capacity} & \lean{BaekGeometry.geometric_capacity22}, \lean{BaekGeometry.hasNGon_octagon} &
+O/BaekGeometry.lean$^\ast$: 111, 94\\
+Def.~\ref{def:I-4.block} & \lean{BlockCompression.Block}, \lean{BlockCompression.compress},
+\lean{BlockCompression.pairsOK}, \lean{BlockCompression.growthOK} & O/BlockCompression.lean$^\ast$: 13, 20, 26, 29\\
+Prop.~\ref{prop:I-4.block} & \lean{BlockGeometry.block_hole_bound}, \lean{BlockGeometry.block_capacity_ranks},
+\lean{BlockGeometry.actual_compressed_growth}; \lean{BlockCompression.no_four_cap_of_rank2} &
+O/BlockGeometry.lean$^\ast$: 113, 86, 69; O/BlockCompression.lean$^\ast$: 49\\
+Lemma~\ref{lem:I-4.sourcecup} & \lean{ResidualRankAttainment.cup_label_le_source_height_succ},
+\lean{Configuration.residual_cup_label_le_source_shape_succ} &
+X/omission-residual-rank-attainment-2026-10-10/RankAttainment.lean: 31, 57\\
+Def.~\ref{def:I-4.context} & \lean{Coupled.Atom}, \lean{Coupled.Context}, \lean{Coupled.Context.atom},
+\lean{Coupled.Context.edge}, \lean{Coupled.Context.clause}, \lean{Coupled.Allowed} & O/CoupledSemantics.lean: 12, 30,
+72, 46, 184, 163\\
+Lemma~\ref{lem:I-4.clauses} & \lean{Coupled.Context.transitive_clause}, \lean{Coupled.Context.empty_clause},
+\lean{Coupled.Context.domain_clause}, \lean{Coupled.Context.growth_clause}, \lean{Coupled.Context.fixed_positive},
+\lean{Coupled.Context.fixed_negative}, \lean{Coupled.Context.packet_clause}, \lean{Coupled.Context.convex_clause},
+\lean{Coupled.Context.no_octagon_clause}, \lean{Coupled.Context.covered_clause}; (C9)
+\lean{Coupled.Context.source_cup_clause} & O/CoupledSemantics.lean: 223, 206, 214, 230, 256, 265, 297, 319, 343, 373;
+X/omission-residual-rank-attainment-2026-10-10/CoupledDomain.lean: 19\\
+Prop.~\ref{prop:I-4.refutation} & \lean{Coupled.Context.satisfies_of_clause}; the command \lean{lrat_raw}; for example
+\lean{CoupledTemplateFourth.Compatible}, \lean{CoupledTemplateFourth.context_impossible},
+\lean{CoupledTemplateFourth.exists_missing_index}, \lean{CoupledTemplateFourth.hole_bound} & O/CoupledSemantics.lean: 385;
+O/CoupledLrat.lean: 10; O/CoupledTemplateFourth.lean: 16, 3129; O/CoupledTemplateFourthGeometry.lean: 8, 33\\
+Lemma~\ref{lem:I-4.twoholes} & \lean{two_holes_of_deletions}, \lean{hole_of_card_deficit} & O/TwoHoleAssembly.lean: 24,
+8\\
+Lemma~\ref{lem:I-4.residual} & \lean{OmissionResidual32Bridge2650.all_rows_2650},
+\lean{OmissionResidual32Bridge2650.holes_sum_add_population}, \lean{OmissionResidualZeroState.zero_mem_residualOccupied}
+& X/omission-residual32-bridge2650-2026-10-11/Residual32Bridge2650/Rows.lean: 38, 80;
+X/omission-residual32-context-certificates-2026-10-10/ZeroState.lean: 33\\
+\quad rows $0$--$1{,}186$ & \lean{OmissionResidual.all_geometric_rows} & CS/ResidualAllGeometry.lean: 29\\
+\quad rows $1{,}187$--$2{,}468$ & \lean{OmissionResidual32Transfer.all_rows}; \lean{ResidualCoverCutsV2.all_rows};
+\lean{OmissionResidual32Transfer.geometric_rows}; \lean{OmissionResidual32Transfer.new_cut_rows} &
+X/omission-residual32-transfer-2026-10-10/Transfer.lean: 70;
+X/omission-cover-certificates-2026-10-10/ResidualCoverCutsV2.lean: 8921;
+X/omission-residual32-transfer-2026-10-10/GeometricBinding.lean: 26, NewCuts.lean: 106\\
+\quad rows $2{,}295$--$2{,}339$ & \lean{AdditionalResidualRows.all_rows}, \lean{GeneralResidualBlocks.all_rows} &
+O/AdditionalResidualRows.lean: 79; O/GeneralResidualBlocks.lean: 124\\
+\quad rows $2{,}340$--$2{,}456$ & \lean{CoupledVariants.all_rows}, \lean{CoupledSecondVariants.all_rows},
+\lean{CoupledThirdVariants.all_rows}, \lean{CoupledFourthVariants.all_rows}, \lean{CoupledFifthVariants.all_rows};
+\lean{CoupledCoreThird.hole_bound}, \lean{CoupledCoreFifth.hole_bound}, \lean{CoupledCoreEleven.hole_bound},
+\lean{CoupledCoreNine.hole_bound}; \lean{CoupledDemandTwo.hole_bound} & O/CoupledVariants.lean: 282;
+O/CoupledSecondVariants.lean: 238; O/CoupledThirdVariants.lean: 40; O/CoupledFourthVariants.lean: 170;
+O/CoupledFifthVariants.lean: 194; O/CoupledThirdObstruction.lean, O/CoupledFifthObstruction.lean,
+O/CoupledElevenObstruction.lean, O/CoupledNineObstruction.lean: 42 each; O/CoupledDemandTwo.lean: 51\\
+\quad rows $2{,}469$--$2{,}597$ & \lean{Residual32AddedRows.all_rows}; \lean{CoupledCoreSixth.hole_bound};
+\lean{CoupledFourthGlobalVariants.all_rows} & X/omission-residual32-added-rows-2026-10-10/AddedRows.lean: 152;
+X/omission-residual32-witness-coupled-2026-10-10/Geometry.lean: 43;
+X/omission-residual32-fourth-global-variants-2026-10-10/FourthGlobalProof/Root.lean: 148\\
+\quad rows $2{,}598$--$2{,}645$ & \lean{CoupledSixthRelaxedVariants.all_rows}, \lean{CoupledTemplateSixthRelaxed.hole_bound}
+& X/omission-residual32-sixth-relaxed-2026-10-10/SixthRelaxedProof/Root.lean: 63, SixthRelaxedTemplateGeometry.lean:
+33\\
+\quad rows $2{,}646$--$2{,}649$ & \lean{CoupledCoreRankSearchOne.hole_bound}, \dots,
+\lean{CoupledCoreRankSearchFour.hole_bound} & X/omission-residual32-rank-certificates-2026-10-10/RankGeometryOne.lean,
+\dots, RankGeometryFour.lean: 38 each\\
+\quad identification & \lean{OmissionResidual32Bridge2650.prefix_matches}, \lean{OmissionResidual32Bridge2650.added_matches},
+\lean{OmissionResidual32Bridge2650.relaxed_matches}, \lean{OmissionResidual32Bridge2650.rank_one_matches}, \dots &
+X/omission-residual32-bridge2650-2026-10-11/Residual32Bridge2650/Matches.lean: 110, 140, 146, 152, 158, 164, 170\\
+\end{longtable}}

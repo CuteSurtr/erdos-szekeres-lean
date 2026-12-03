@@ -1,0 +1,816 @@
+% II-6.tex -- Paper II, unit II-6: the fivefold class, a kernel-checked refutation (RESULTS.md row C4).
+% Writer draft of 4 December 2026.
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results): RESULTS.md rows C1, C4, C7 (lines 132,
+%   135, 138); R/FIVELEAN20261201 (README.md; src/Five/RowC4.lean, Main.lean, Desc.lean, Form.lean, Chain.lean,
+%   CheckF0.lean, CheckS0.lean, CheckS16.lean, Data_*.lean, ThmA.lean, RowC7.lean; src/KRup/Core.lean; controls/*.lean,
+%   controls/run.sh; logs/controls.out, ctl_*.out, replay.out; tools/gen.py, tools/Dump.lean);
+%   R/THMA20261201 (README.md sections 1-6; data/threefold/results_five.jsonl, check2.jsonl; src/Tri/Enc.lean,
+%   Five.lean, Sound.lean, Sound2.lean; src/GeoTri/Five.lean, PerturbM.lean, Perturb.lean, SemTri.lean, EdgeTri.lean;
+%   src/GeoAng/Conf.lean, Exists.lean, Edges.lean, Main.lean; src/GeoHT/HullEdge.lean, Labelling.lean; src/Ang/Enc.lean);
+%   R/SYMLEAN/mirror/ReductionThreeClasses.lean (lines 220, 335, 375, 390, 430, 503, 617, 702);
+%   R/ROWC7LEAN20261201/src/RowC7/Main.lean (lines 17, 47); R/LEANLB7_20261126 (README.md; LeanLB/Main7.lean:114);
+%   R/SYM5/README.md (lines 14-36); ErdosSzekeres/OrientationConvexity.lean:31; ErdosSzekeres/Suk/FourPoint.lean:40;
+%   inv/PLAN.md 4.4 and register R-C5, R-C6, R-L4; inv/CRITIC.md 5.1 (Ang.Geo.exists_generic_odd) and 9.2 N1;
+%   inv/inv-C-heptagons.md C4; inv/inv-LIT-credits.md C4.
+% refs out: sec:II-3, sec:II-5, sec:II-8, sec:II-A, sec:II-B, sec:II-C (other units; only section labels are used,
+%   because PLAN names no numbered labels inside them); shared blocks, included by unit II-2: def:S-DEF.gp,
+%   def:S-DEF.convex, def:S-DEF.invariant, def:S-DEF.rotation, def:S-DEF.symmetric, def:S-DEF.symmax, lem:S-DEF.orient,
+%   lem:S-DEF.order, rem:S-DEF.centre, sec:S-DEF.labels, sec:S-VERDICT, sec:S-VERDICT.trust, def:S-VERDICT.clauses,
+%   def:S-VERDICT.normal, rem:S-VERDICT.reading, sec:S-CERT.storage.
+% Labels defined here: sec:II-6, sec:II-6.thm, sec:II-6.red, sec:II-6.formula, sec:II-6.kernel, sec:II-6.data,
+%   sec:II-6.credit; thm:II-6.1, cor:II-6.2, def:II-6.3, lem:II-6.4, thm:II-6.5, def:II-6.6, lem:II-6.7, lem:II-6.8,
+%   prop:II-6.9, lem:II-6.10, def:II-6.11, def:II-6.12, lem:II-6.13, def:II-6.14, lem:II-6.15, prop:II-6.16,
+%   thm:II-6.17; rem:II-6.order, rem:II-6.collision; tab:II-6.vars, tab:II-6.families, tab:II-6.map.
+% Open items (for the main session and the author):
+%   (1) PLAN R-C6: the proof of Five.rowC4 is that of THMA20261201/src/ThmA/RowC4.lean with the verdict removed, a file
+%       that its docstring attributes to a reviewer of 30 Nov; whether to disclose that authorship is left to the author.
+%   (2) FIVELEAN20261201 section 2 speaks of "17 families" of descriptors; the Lean file Desc.lean has the 16 families
+%       2-17 (the constant clause has no descriptor). Stated with a footnote below.
+%   (3) No verdict-free Lean declaration states N_rot(5,7) = 31; Corollary cor:II-6.2 carries a split status line.
+%   (4) The proofs of the encoder facts of prop:II-6.9 are referred to unit II-5 (request build/requests/II-6.txt).
+%   (5) PLAN R-L4: RESULTS.md row C4 writes "B. C. Dumitru" (quoted verbatim here); the bibliography entry Dum25 prints
+%       "B. Dumitru" (P1's form).
+
+\section{The fivefold class: a kernel-checked refutation}\label{sec:II-6}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section proves that every set of at least $32$ points in general position that is invariant under a rotation of
+order~$5$ contains a convex $7$-gon (Theorem~\ref{thm:II-6.1}). On the way it proves the fivefold class
+$\mathcal{F}_5$ of the reduction of Theorem~A (Section~\ref{sec:II-3}; Theorem~\ref{thm:II-6.5} below), which Theorem~A
+uses in Section~\ref{sec:II-8}. The route is that of the threefold class in Section~\ref{sec:II-5}, with one difference.
+A counterexample is reduced to $35$ points in $7$ orbits of the rotation by $2\pi/5$, none at the centre
+(\S\ref{sec:II-6.red}). It is perturbed, labelled by angle about the centre and turned into a model of an explicit
+clause list $\Phi_5$, the clause list of the angular encoder of Section~\ref{sec:II-5} at the fivefold parameters
+(\S\ref{sec:II-6.formula}). In the threefold and half-turn classes the last step is a hypothesis of the Lean theorem, a
+CERTIFIED verdict on a printed text (Section~\ref{sec:S-VERDICT}). Here no hypothesis remains: a refutation of $\Phi_5$,
+obtained from an LRAT proof~\cite{LRAT17} that CaDiCaL~\cite{CaDiCaL} wrote, is stored as Lean data and checked by a
+unit-propagation checker that Lean's kernel evaluates (\S\ref{sec:II-6.kernel}). The soundness of the checker, the
+comparison of every clause that the refutation uses with a clause of $\Phi_5$, and the geometric part are proved in
+Lean. So the theorem is recorded as Lean-checked without SAT verdicts, and the trust items of
+Section~\ref{sec:S-VERDICT.trust} play no role. The bound was reported earlier by Dumitru~\cite{Dum25}
+(\S\ref{sec:II-6.credit}).
+
+The record of this section is FIVELEAN20261201~\cite[\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201}]{Supp}. It
+uses the encoder and the geometry of the record
+THMA20261201~\cite[\dirn{archive/es7-2026-10-19/results/THMA20261201}]{Supp} and the reduction file of the record
+SYMLEAN~\cite[\dirn{archive/es7-2026-10-19/results/SYMLEAN}]{Supp}. Section~\ref{sec:II-6.data} describes the data
+and the checks that the record reports, and Table~\ref{tab:II-6.map} lists the Lean declarations with their files and
+lines. The proofs below are expositions of the Lean proofs: written, not refereed.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The theorem}\label{sec:II-6.thm}
+
+Points are identified with complex numbers, $(x,y)\leftrightarrow x+iy$, as in Definition~\ref{def:S-DEF.rotation}.
+
+\begin{theorem}[fivefold symmetric sets]\label{thm:II-6.1}
+Let $S$ be a point set in general position with at least $32$ points, let $c$ be a point and let $w$ be a primitive
+fifth root of unity. If $S$ is invariant under the map $g(z)=c+w(z-c)$, then $S$ contains a convex $7$-gon.
+\end{theorem}
+\statusline{Lean-checked since 1 Dec, no hypotheses and no SAT verdict (FIVELEAN20261201: at least 32 points, any
+rotation of order 5; the refutation of the formula is checked by Lean's kernel, so the trust items E1--E6 do not apply)
+(RESULTS.md, row C4); the record FIVELEAN20261201 adds: ``Not refereed; not reviewed by anyone''}{\lean{Five.rowC4}}{\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201}}
+
+\paragraph{The form of the statement.}\label{rem:II-6.order}
+By Lemma~\ref{lem:S-DEF.order}(c), the maps $g$ of the theorem are exactly the rotations of order~$5$ about~$c$, the
+maps $\rho_{c,2\pi j/5}$ with $j\in\{1,2,3,4\}$. Hence every fivefold symmetric point set in general position with at
+least $32$ points contains a convex $7$-gon (Definition~\ref{def:S-DEF.symmetric}); this reading of the theorem uses
+Lemma~\ref{lem:S-DEF.order}(c) and is a written step. The centre~$c$ may belong to~$S$. The Result cell of row~C4
+says ``every set of at least 35 points invariant under a rotation of order 5 contains a convex 7-gon''
+(\dirn{RESULTS.md}, line~135). A fivefold symmetric set has $5t$ or $5t+1$ points, by Lemma~\ref{lem:II-6.4} below
+applied with $p=5$, so $32$, $33$ and $34$ are not sizes of such sets, and the two forms agree on all sizes that occur.
+
+\begin{corollary}[the fivefold maximum]\label{cor:II-6.2}
+$N_{\mathrm{rot}}(5,7)=31$ (Definition~\ref{def:S-DEF.symmax}).
+\end{corollary}
+\statusline{$N_{\mathrm{rot}}(5,7)\le31$: from Theorem~\ref{thm:II-6.1}, whose label is that of row C4 above (the step
+from the theorem: written proof, not refereed); $N_{\mathrm{rot}}(5,7)\ge31$: row C7, ``Lower bounds: EXACT point sets,
+each checked by two exact methods, and Lean-checked since 26 Nov (kernel evaluation, standard axioms)''. The value
+$31$ for the rotation by $2\pi/5$ is also one conjunct of the Lean theorem of row C7, whose label is ``Lean-checked
+modulo 2,733 CERTIFIED verdicts since 1 Dec, as one theorem'' (RESULTS.md, row C7); the proof of that conjunct uses none
+of the verdicts}{\lean{Five.rowC4}; \lean{LeanLB.fivefold31}; the conjunct of \lean{Five.rowC7}, through
+\lean{RowC7.upper5} and \lean{Tri.Geo.fivefold35}}{\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201},
+\dirn{archive/es7-2026-10-19/results/LEANLB7_20261126}, \dirn{archive/es7-2026-10-19/results/ROWC7LEAN20261201},
+\dirn{archive/es7-2026-10-19/results/SYMMAX}}
+
+\begin{proof}
+Let $S$ be a fivefold symmetric point set in general position without a convex $7$-gon. By
+Definition~\ref{def:S-DEF.symmetric}, $S$ is invariant under $\rho_{c,2\pi j/5}$ for a point $c$ and an integer $j$
+with $\gcd(j,5)=1$. By Lemma~\ref{lem:S-DEF.order}(a) this map is $z\mapsto c+e^{2\pi ij/5}(z-c)$, and by
+Lemma~\ref{lem:S-DEF.order}(c) the number $e^{2\pi ij/5}$ is a primitive fifth root of unity. If $|S|\ge32$,
+Theorem~\ref{thm:II-6.1} gives a convex $7$-gon of~$S$, which is excluded. Hence $|S|\le31$, and
+$N_{\mathrm{rot}}(5,7)\le31$.
+
+Conversely, the record LEANLB7\_20261126~\cite[\dirn{archive/es7-2026-10-19/results/LEANLB7_20261126}]{Supp} gives an
+explicit set of $31$ points in general position, invariant under $\rho_{O,2\pi/5}$ and without a convex $7$-gon (the
+set of the file \dirn{archive/es7-2026-10-19/results/SYMMAX/c5_31points.txt}; Appendix~\ref{sec:II-B}). It is fivefold
+symmetric with centre~$O$, so $N_{\mathrm{rot}}(5,7)\ge31$.
+\end{proof}
+
+Section~\ref{sec:II-8} collects the maxima for all symmetry types (row C7).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Reduction to 35 points without the centre}\label{sec:II-6.red}
+
+\begin{definition}[the fivefold class]\label{def:II-6.3}
+$\mathcal{F}_5$ is the statement: for every point set $S$ in general position with exactly $35$ points and every point
+$c\notin S$ such that $S$ is invariant under $\rho_{c,2\pi/5}$, the set $S$ contains a convex $7$-gon.
+\end{definition}
+
+This is the fivefold class of the reduction of Theorem~A in Section~\ref{sec:II-3}, where it enters as a hypothesis.
+The Lean development states it twice, with the same text over two copies of the definitions of invariance and of the
+rotation; the kernel identifies the two statements by unfolding the definitions (Table~\ref{tab:II-6.map}).
+
+\begin{lemma}[orbits of a rotation of prime order]\label{lem:II-6.4}
+Let $p$ be a prime, let $c$ be a point and $w\ne1$ a complex number with $w^p=1$, let $g(z)=c+w(z-c)$, and let $S$ be
+a $g$-invariant point set. Then $p$ divides $|S\setminus\{c\}|$, and for every integer $k\ge0$ with
+$kp\le|S\setminus\{c\}|$ there is a $g$-invariant set $T\subseteq S$ with $c\notin T$ and $|T|=kp$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.rowC4}, row C4)}{\lean{ErdosSzekeres.SymReduction.rot_erase_facts},
+\lean{ErdosSzekeres.SymReduction.orbit_select}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror},
+\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201}}
+
+\begin{proof}
+We follow the Lean proof. Since $w^p=1$, $w\ne0$, so $g$ is injective: $g(z)=g(z')$ gives $w(z-z')=0$. Moreover
+$g(c)=c$, and $g(z)=z$ only for $z=c$, because $g(z)-z=(w-1)(z-c)$ and $w\ne1$. Hence $g$ maps
+$S^\circ=S\setminus\{c\}$ into itself (if $y\in S^\circ$ and $g(y)=c=g(c)$, then $y=c$) and has no fixed point in
+$S^\circ$. By induction on $k$, $g^k(z)=c+w^k(z-c)$, so $g^p$ is the identity.
+
+Let $y\in S^\circ$ and let $s\ge1$ be the least integer with $g^s(y)=y$; it exists because $g^p(y)=y$. Writing $p=qs+r$
+with $0\le r<s$ gives $g^r(y)=y$, so $r=0$ and $s$ divides $p$; and $s\ne1$ because $g(y)\ne y$. As $p$ is prime,
+$s=p$. The points $y,g(y),\dots,g^{p-1}(y)$ are pairwise distinct: $g^i(y)=g^j(y)$ with $0\le i<j<p$ would give
+$g^{j-i}(y)=y$ by injectivity, against the minimality of~$s$. So the orbit
+$O_y=\{y,g(y),\dots,g^{p-1}(y)\}$ has exactly $p$ points, lies in $S^\circ$, and satisfies $g(O_y)\subseteq O_y$, since
+$g(g^{p-1}(y))=y$.
+
+We show by strong induction on $|X|$: for every $g$-invariant $X\subseteq S^\circ$, $p$ divides $|X|$, and for every
+$k\ge0$ with $kp\le|X|$ some $g$-invariant $T\subseteq X$ has $|T|=kp$. If $X=\emptyset$, then $k=0$ and $T=\emptyset$.
+Otherwise let $x\in X$ and $O=O_x\subseteq X$. The set $X\setminus O$ is $g$-invariant. Indeed, let
+$y\in X\setminus O$; then $g(y)\in X$, and $g(y)\notin O$: if $g(y)=g^i(x)$ with $1\le i<p$, then $y=g^{i-1}(x)\in O$
+by injectivity, and if $g(y)=x=g(g^{p-1}(x))$, then $y=g^{p-1}(x)\in O$, both against $y\notin O$. By induction, $p$
+divides $|X\setminus O|$, hence also $|X|=|X\setminus O|+p$.
+For $k\ge1$ with $kp\le|X|$ we have $(k-1)p\le|X\setminus O|$, so by induction some $g$-invariant
+$T'\subseteq X\setminus O$ has $(k-1)p$ points, and $T=T'\cup O$ is $g$-invariant with $kp$ points. Applied to
+$X=S^\circ$, this proves the lemma, since $T\subseteq S^\circ$ gives $T\subseteq S$ and $c\notin T$.
+\end{proof}
+
+\begin{theorem}[the fivefold class]\label{thm:II-6.5}
+$\mathcal{F}_5$ holds.
+\end{theorem}
+\statusline{Lean-checked (as part of \lean{Five.rowC4}, row C4); the record FIVELEAN20261201 names it in its headline,
+and it is also used by the Lean theorems of rows C1 and C7 (Section~\ref{sec:II-8})}{\lean{Tri.Geo.fivefold35}}{\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201}}
+
+The proof is given at the end of \S\ref{sec:II-6.kernel}. We first derive Theorem~\ref{thm:II-6.1} from it.
+
+\begin{proof}[Proof of Theorem~\ref{thm:II-6.1}]
+Let $S^\circ=S\setminus\{c\}$. Since $w$ is a primitive fifth root of unity, $w^5=1$ and $w\ne1$. By
+Lemma~\ref{lem:II-6.4} with $p=5$, the number $|S^\circ|\ge|S|-1\ge31$ is divisible by $5$, so $|S^\circ|\ge35$, and
+the lemma with $k=7$ gives a $g$-invariant set $T\subseteq S$ with $c\notin T$ and $|T|=35$. Let $\zeta=e^{2\pi i/5}$;
+by Definition~\ref{def:S-DEF.rotation} and Lemma~\ref{lem:S-DEF.order}(a), $\rho_{c,2\pi/5}(z)=c+\zeta(z-c)$. The five powers $1,w,\dots,w^4$ are pairwise
+distinct, since $w^i=w^j$ with $0\le i<j<5$ would give $w^{j-i}=1$; so they are all the roots of $z^5=1$, and
+$\zeta=w^e$ for some $0\le e<5$. As $g^e(z)=c+w^e(z-c)$, the rotation $\rho_{c,2\pi/5}$ is the iterate $g^e$, and $T$
+is invariant under it because it is invariant under~$g$. The set $T$ is in general position as a subset of~$S$. By
+Theorem~\ref{thm:II-6.5}, $T$ contains a convex $7$-gon, and this is a convex $7$-gon of~$S$.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The fivefold formula}\label{sec:II-6.formula}
+
+\paragraph{Angular configurations.} We use the notions of Section~\ref{sec:II-5} at the parameters $n=35$, $t=7$,
+$m=5$. \emph{Labels} are the integers $0,\dots,34$; for a label $a$ and an integer $d\ge0$ we write
+$a\oplus d=(a+d)\bmod35$. An \emph{angular configuration} with these parameters consists of real numbers $\theta_q$ and
+$r_q>0$, $q\in\mathbb{Z}$, such that $q\mapsto\theta_q$ is strictly increasing, $\theta_{q+7}=\theta_q+2\pi/5$ and
+$r_{q+7}=r_q$ for all $q$, and such that the points $P_q=\operatorname{polar}(O,r_q,\theta_q)$ satisfy
+$\orient(P_a,P_b,P_d)\ne0$ for pairwise distinct labels $a,b,d$. Then $\theta_{q+35}=\theta_q+2\pi$, so $P_{q+35}=P_q$,
+and $P_{q+7}=\rho_{O,2\pi/5}(P_q)$: the rotation acts on the labels as $q\mapsto q\oplus7$, and the label $a<7$
+represents the orbit $\{a,a+7,a+14,a+21,a+28\}$. The \emph{bracket} of two points is $[p,q]=\det(p,q)=p_xq_y-p_yq_x$.
+For the points of a configuration, $[P_a,P_b]=r_ar_b\sin(\theta_b-\theta_a)$; and for all points,
+\begin{equation}\label{eq:II-6.orient}
+  \orient(p,q,r)=[p,q]+[q,r]+[r,p].
+\end{equation}
+The angular encoder of Section~\ref{sec:II-5} with unknown bracket signs takes as parameters $n,t,m$, a polygon size
+$K$ and a \emph{bracket table}, which says for each pair of labels whether their bracket is known to be positive, known
+to be not positive, or unknown.
+
+\begin{definition}[the fivefold formula]\label{def:II-6.6}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item The \emph{fivefold bracket table} assigns to labels $a,b$, with $d=(b-a)\bmod35$: ``positive'' if $1\le d\le14$;
+``not positive'' if $d=0$ or $21\le d\le34$; ``unknown'' if $15\le d\le20$.
+\item The \emph{fivefold instance} of the encoder has the parameters $(n,t,m,K)=(35,7,5,7)$ and this table. Its
+variables are numbered by \emph{codes}: the code $1$ is the constant ``true'', and every other code has the form
+\[
+  \operatorname{code}(\mathit{tag},a,b,y,z)=((((\mathit{tag}\cdot35+a)\cdot35+b)\cdot35+y)\cdot35+z)+2,\qquad
+  a,b,y,z<35,
+\]
+where the tag says what the variable stands for (Table~\ref{tab:II-6.vars}). Literals are nonzero integers, a code or
+its negative, and clauses are lists of literals, as in Definition~\ref{def:S-VERDICT.clauses}; a predicate $\tau$ on
+codes makes a literal true as in Definition~\ref{def:S-VERDICT.normal}. A bracket whose sign the table knows is written
+as the literal $1$ or $-1$, and so is the orientation of a triple of labels whose three brackets the table knows to be
+positive. Orientations and unknown brackets are shared along the orbits of the rotation: a triple or a pair of labels
+gets the code of a fixed representative of its orbit, with a sign for the order of its labels.
+\item The \emph{fivefold formula} $\Phi_5$ is the clause list of this instance that consists of the base clauses, with
+symmetric polygons of $s=2$ representatives; the hull-edge clauses, with no used orbit; and the start clause, in this
+order. Table~\ref{tab:II-6.families} lists its families. (The encoder writes hull-edge clauses for the labels outside
+a list $U$ of \emph{used} orbits, given by their representatives; a label is \emph{free} if its orbit is not in $U$.
+In $\Phi_5$ the list $U$ is empty, so all $35$ labels are free.)
+\end{enumerate}
+\end{definition}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.80\linewidth}@{}}
+\caption{The variables of the fivefold instance (Definition~\ref{def:II-6.6}), by tag. Not every code is used: a far
+or near chain of three points is a single orientation, and the encoder writes it as an orientation
+literal.}\label{tab:II-6.vars}\\
+\toprule
+tag & the variable $\operatorname{code}(\mathit{tag},a,b,y,z)$ stands for (in the model of
+Proposition~\ref{prop:II-6.9})\\
+\midrule
+\endfirsthead
+\toprule
+tag & the variable $\operatorname{code}(\mathit{tag},a,b,y,z)$ stands for\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$0$ & the triple $(P_b,P_y,P_z)$ turns counterclockwise\\
+$k$, $k+7$ ($k<7$) & a far chain (for $k$), a near chain (for $k+7$) of $k$ points from the label $a$ whose last two
+offsets are $y,z$: labels $a+x_1,\dots,a+x_k$ with $0=x_1<\dots<x_{k-1}=y<x_k=z$ whose consecutive triples all turn
+counterclockwise (far) or all turn clockwise (near)\\
+$k+14$, $k+21$ & the same with last offset $z$, the second-to-last offset being forgotten\\
+$k+28$ & a chain around the centre of $k$ labels $a=l_1<l_2=b<\dots<l_{k-1}=y<l_k=z$, with $[P_{l_i},P_{l_{i+1}}]>0$
+and $(P_{l_i},P_{l_{i+1}},P_{l_{i+2}})$ counterclockwise for all $i$\\
+$35$ & $(y,z)$ is a hull edge: $y\ne z$, $[P_y,P_z]>0$, and $\orient(P_y,P_z,P_x)>0$ for every label $x\notin\{y,z\}$\\
+$36$ & $[P_y,P_z]>0$\\
+\end{longtable}}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.69\linewidth}@{}}
+\caption{The families of clauses of $\Phi_5$ (Definition~\ref{def:II-6.6}), in their order in the list, with the
+number $f$ of their descriptors (Definition~\ref{def:II-6.14}). The right column says what the clauses say about the
+model of Proposition~\ref{prop:II-6.9}; the clauses themselves are those of the encoder of Section~\ref{sec:II-5}
+(the constant clause and families $2$--$12$ form its base part, $13$--$16$ its hull-edge part). Families $6$--$8$ use
+only offsets in the window, and families $10$--$12$ only labels whose brackets with their predecessors the table does
+not know to be not positive.}\label{tab:II-6.families}\\
+\toprule
+$f$ & family & each clause says (with $a<7$ a representative label)\\
+\midrule
+\endfirsthead
+\toprule
+$f$ & family & each clause says\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+-- & constant & the clause $(1)$\\
+$2$ & monotonicity & for $2\le d\le34$: if $[P_a,P_{a\oplus d}]>0$, then $[P_a,P_{a\oplus(d-1)}]>0$; and if
+$[P_a,P_{a\oplus d}]>0$, then $[P_{a\oplus1},P_{a\oplus d}]>0$\\
+$3$ & centre triangles & for $a<b<c<35$: if $[P_a,P_b]$, $[P_b,P_c]$, $[P_c,P_a]$ are positive, then $(P_a,P_b,P_c)$
+turns counterclockwise\\
+$4$ & three-term relations & for labels $b<c<d$ different from $a$: the three products $[P_a,P_b]\orient(P_a,P_c,P_d)$,
+$-[P_a,P_c]\orient(P_a,P_b,P_d)$ and $[P_a,P_d]\orient(P_a,P_b,P_c)$ do not all have the same sign (16 clauses for each
+$a,b,c,d$)\\
+$5$ & four-term relations & for $a<b<c<d<35$: the four numbers $\orient(P_a,P_b,P_c)$, $-\orient(P_a,P_b,P_d)$,
+$\orient(P_a,P_c,P_d)$, $-\orient(P_b,P_c,P_d)$ do not all have the same sign\\
+$6$ & chains in windows & for $3\le k\le6$ and offsets $y<z<w$ in the window of $a$ (the offsets $d\ge1$ whose bracket
+$[P_a,P_{a\oplus d}]$ the table does not know to be not positive): a far (near) chain of $k$ points ending with $y,z$
+extends to one of $k+1$ points ending with $z,w$ if $(P_{a\oplus y},P_{a\oplus z},P_{a\oplus w})$ turns
+counterclockwise (clockwise); for $k=6$ instead: such an extension to $7$ points is impossible if
+$[P_a,P_{a\oplus w}]>0$\\
+$7$ & ends of chains & a chain ending with $y,z$ is a chain ending with $z$\\
+$8$ & two chains & for $3\le k\le6$ and $z$ in the window: there are not both a far chain of $k$ and a near chain of
+$9-k$ points ending with $z$ if $[P_a,P_{a\oplus z}]>0$\\
+$9$ & symmetric polygons & for representatives $a<b<7$: the turns $(P_a,P_b,P_{a+7})$ and $(P_b,P_{a+7},P_{b+7})$
+are not both counterclockwise; by the rotation, these two turns decide all ten turns of the cyclic sequence
+$P_a,P_b,P_{a+7},P_{b+7},\dots,P_{a+28},P_{b+28}$\\
+$10$--$12$ & chains around the centre & start (chains of $4$ labels), extension by one label, and closing: there is no
+chain around the centre of $7$ labels $l_1<\dots<l_7$ with also $[P_{l_7},P_{l_1}]>0$ and the two turns at the ends,
+$(P_{l_6},P_{l_7},P_{l_1})$ and $(P_{l_7},P_{l_1},P_{l_2})$, counterclockwise\\
+$13$, $14$ & hull edges: definition & a hull edge $(x,y)$, $x<7$, has $[P_x,P_y]>0$ ($13$) and
+$\orient(P_x,P_y,P_z)>0$ for each other label $z$ ($14$)\\
+$15$ & existence & some hull edge $(x,y)$ has $x<7$\\
+$16$ & successor & for $x<7$ and each label $w$: if $(w,x)$ is a hull edge, then so is $(x,y)$ for some $y$\\
+$17$ & start & $(0,w)$ is a hull edge for some $w$\\
+\end{longtable}}
+
+The printed text of $\Phi_5$, with the constant removed, has $90{,}916$ variables and $862{,}675$ clauses
+(\S\ref{sec:II-6.data}).
+
+\begin{lemma}[the bracket table]\label{lem:II-6.7}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $(\theta_q,r_q)_{q\in\mathbb{Z}}$ be an angular configuration with the fivefold parameters such that
+$[P_a,P_b]\ne0$ for all distinct labels $a,b$. Then for all labels $a,b$, with $d=(b-a)\bmod35$: if $1\le d\le14$, then
+$[P_a,P_b]>0$; if $d=0$ or $21\le d\le34$, then $[P_a,P_b]$ is not positive.
+\item For all labels $a,b$: the table's entry for $(a\oplus7,b\oplus7)$ is its entry for $(a,b)$; if $a\ne b$, the entry
+for $(b,a)$ is the opposite of the entry for $(a,b)$ (``positive'' and ``not positive'' are exchanged, ``unknown'' is
+kept); the entry for $(a,a)$ is ``not positive''; and $2\cdot((b-a)\bmod35)\ne35$.
+\item When no orbit is used, all $35\ge3$ labels are free.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.rowC4}, row C4)}{(a) \lean{Tri.Geo.fits_five}; (b)
+\lean{Tri.Geo.five_ok}; (c) \lean{Tri.Geo.five_free}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+(a) For every $q$, $\theta_{q+7}=\theta_q+2\pi/5$, hence $\theta_{q+14}=\theta_q+4\pi/5$ and
+$\theta_{q+21}=\theta_q+6\pi/5$. Let $a<b$ be labels and $\delta=\theta_b-\theta_a>0$. If $b-a\le14$, then
+$\delta\le\theta_{a+14}-\theta_a=4\pi/5<\pi$ by monotonicity, so $[P_a,P_b]=r_ar_b\sin\delta>0$. If $b-a\ge21$ and
+$[P_a,P_b]>0$, then $\sin\delta>0$; since $b<a+35$ also $\delta<\theta_{a+35}-\theta_a=2\pi$, so $\delta<\pi$, against
+$\delta\ge\theta_{a+21}-\theta_a=6\pi/5$; so $[P_a,P_b]$ is not positive. For $a<b$ we have $d=b-a$, and the claim
+follows. For $a=b$, $d=0$ and $[P_a,P_a]=0$ is not positive. For $a>b$, $d=35-(a-b)$. If $1\le d\le14$, then
+$a-b\ge21$, so $[P_b,P_a]$ is not positive by the case $b<a$, and it is nonzero by hypothesis; hence
+$[P_a,P_b]=-[P_b,P_a]>0$. If $21\le d\le34$, then $a-b\le14$, so $[P_b,P_a]>0$ and $[P_a,P_b]<0$.
+
+(b) The first three are finitely many statements about labels $a,b<35$, each checked for all pairs by evaluation in
+the kernel; the last one holds because $35$ is odd. (c) is checked in the same way.
+\end{proof}
+
+The next lemma removes every collinearity with the centre; for the rotation of order $3$, Section~\ref{sec:II-5} uses
+the same statement, and the proof below is written for every odd order.
+
+\begin{lemma}[a generic perturbation for odd orders]\label{lem:II-6.8}
+Let $k\ge4$, let $m\ge1$ be odd, let $\rho=\rho_{O,2\pi/m}$, and let $S$ be a point set in general position with
+$O\notin S$, invariant under $\rho$ and without a convex $k$-gon. Then there is a point set $S'$ with $|S'|=|S|$, in
+general position, with $O\notin S'$, invariant under $\rho$, with $[p,q]\ne0$ for all distinct $p,q\in S'$, and without
+a convex $k$-gon.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.rowC4}, row C4)}{\lean{Ang.Geo.exists_generic_odd}; for Step~4,
+\lean{Ang.Geo.hasConvexNGon_of_same_orient}, \lean{ErdosSzekeres.Suk.convexPosition_of_four_subsets},
+\lean{ErdosSzekeres.convexPosition_four_iff_signs}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+We follow the Lean proof. For distinct $p,q$, $[p,q]\ne0$ says that $O,p,q$ are not collinear.
+
+\emph{Step 1: an orbit invariant.} Fix an injective map $e\colon S\to\mathbb{R}$ (an enumeration), and for $p\in S$ let
+$\lambda(p)=\min_{0\le j<m}e(\rho^j(p))$; the points $\rho^j(p)$ lie in $S$ by invariance. Since $\rho^m$ is the
+identity, the points $\rho^j(\rho(p))$, $0\le j<m$, are the points $\rho^j(p)$ in another order, so
+$\lambda(\rho(p))=\lambda(p)$. If $\lambda(p)=\lambda(q)$ for $p,q\in S$, say $e(\rho^i(p))=e(\rho^l(q))$, then
+$\rho^i(p)=\rho^l(q)$ by injectivity of $e$ on $S$, so $q=\rho^{j}(p)$ with $j=(m-l+i)\bmod m$.
+
+\emph{Step 2: the deformation.} For $\varepsilon\in\mathbb{R}$ and $p\in S$ let $f_\varepsilon(p)=\rho_{O,\varepsilon
+\lambda(p)}(p)$, the rotation of $p$ about $O$ by the angle $\varepsilon\lambda(p)$. Then $f_0$ is the identity, and for
+all $a,b,d\in S$ the number $\orient(f_\varepsilon(a),f_\varepsilon(b),f_\varepsilon(d))$ is a continuous function of
+$\varepsilon$. Write each $p\in S$ as $p=\operatorname{polar}(O,|p|,\varphi_p)$ with $|p|>0$. Then
+$[f_\varepsilon(p),f_\varepsilon(q)]=|p|\,|q|\sin\bigl(\varphi_q-\varphi_p+\varepsilon(\lambda(q)-\lambda(p))\bigr)$.
+
+\emph{Step 3: small $\varepsilon>0$.} Each of the following finitely many conditions holds for all sufficiently small
+$\varepsilon>0$, hence all hold for some $\varepsilon>0$:
+\begin{enumerate}[label=(\roman*)]
+\item for $a,b,d\in S$ with $\orient(a,b,d)\ne0$, the number $\orient(f_\varepsilon(a),f_\varepsilon(b),
+f_\varepsilon(d))$ has the sign of $\orient(a,b,d)$ (continuity at $\varepsilon=0$);
+\item for distinct $p,q\in S$, $[f_\varepsilon(p),f_\varepsilon(q)]\ne0$.
+\end{enumerate}
+For (ii) there are three cases. If $\lambda(p)=\lambda(q)$, then $q=\rho^j(p)$ with $0<j<m$ by Step~1 ($j\ne0$ as
+$q\ne p$), and the bracket does not depend on $\varepsilon$: it equals $[p,\rho^j(p)]=|p|^2\sin(2\pi j/m)$. If this were
+$0$, then $2\pi j/m=i\pi$ for an integer $i$, so $im=2j$; as $m$ is odd, $m$ divides $j$, which is impossible for
+$0<j<m$. If $\lambda(p)\ne\lambda(q)$ and $\sin(\varphi_q-\varphi_p)\ne0$, the bracket is nonzero at $\varepsilon=0$
+and hence for small $\varepsilon$. If $\lambda(p)\ne\lambda(q)$ and $\sin(\varphi_q-\varphi_p)=0$, then
+$\varphi_q-\varphi_p=i\pi$ for an integer $i$ and the bracket is $\pm|p|\,|q|\sin(\varepsilon\mu)$ with
+$\mu=\lambda(q)-\lambda(p)\ne0$, which is nonzero for $0<|\varepsilon\mu|<\pi$.
+
+\emph{Step 4: the perturbed set.} Fix such an $\varepsilon$ and let $S'=f_\varepsilon(S)$. By (ii), $f_\varepsilon$ is
+injective on $S$ (equal images would have bracket $0$), so $|S'|=|S|$. By (i) and general position of $S$, all
+orientations of distinct points of $S'$ are nonzero, so $S'$ is in general position. Rotations about $O$ keep the
+distance to $O$, so $O\notin S'$. For $p\in S$,
+$\rho(f_\varepsilon(p))=\rho_{O,2\pi/m+\varepsilon\lambda(p)}(p)=f_\varepsilon(\rho(p))$ because
+$\lambda(\rho(p))=\lambda(p)$, and $\rho(p)\in S$; so $S'$ is $\rho$-invariant. The brackets of distinct points of
+$S'$ are nonzero by (ii). Finally, suppose that $S'$ contains a convex $k$-gon; it is $f_\varepsilon(U)$ for some
+$U\subseteq S$ with $|U|=k$. A finite set of at least four points is in convex position if each of its four-element
+subsets is (by Carath\'eodory's theorem in the plane~\cite{Roc70}), and four points in general position are in convex
+position if and only if the signs of their four orientations satisfy a fixed condition; both are lemmas of the
+library. For every four-element $V\subseteq U$, the set $f_\varepsilon(V)\subseteq f_\varepsilon(U)$ is in convex
+position, its orientations have the signs of those of $V$ by (i), so $V$ is in convex position; hence $U$ is a convex
+$k$-gon of $S$, which is excluded. So $S'$ has no convex $k$-gon.
+\end{proof}
+
+The next proposition is the soundness of the encoder of Section~\ref{sec:II-5}, at the fivefold parameters. The Lean
+lemmas behind it are stated for all parameters that satisfy the following side conditions, and we list how the
+fivefold instance meets them: (P1) the table facts of Lemma~\ref{lem:II-6.7}(b), with $t=7>0$ and $n=35=m\cdot t$;
+(P2) $m=5\ge2$; (P3) $s=2\ge2$ and $5\le K=7\le m\cdot s=10$, so also $K>4$; (P4) the configuration fits the table, by
+Lemma~\ref{lem:II-6.7}(a); (P5) at least three labels are free, by Lemma~\ref{lem:II-6.7}(c).
+
+\begin{proposition}[the model of a labelled configuration]\label{prop:II-6.9}
+Let $X$ be a point set without a convex $7$-gon, and let $(\theta_q,r_q)_{q\in\mathbb{Z}}$ be an angular configuration
+with the fivefold parameters whose points $P_q$ all lie in $X$ and whose brackets $[P_a,P_b]$ are nonzero for all
+distinct labels $a,b$. Let $\tau$ be the predicate on codes with $\tau(1)$ true and, for a code
+$\operatorname{code}(\mathit{tag},a,b,y,z)$ with $a,b,y,z<35$, $\tau$ true exactly when the statement of
+Table~\ref{tab:II-6.vars} for this tag holds (tags $1$--$6$ far chains, $7$--$13$ near chains, $14$--$20$ and
+$21$--$27$ far and near chains with last offset, $28$--$34$ chains around the centre, $35$ hull edges, $36$ and larger
+brackets, the length being the tag minus $0$, $7$, $14$, $21$ or $28$). Then:
+\begin{enumerate}[label=(\alph*)]
+\item $\tau$ makes a literal true in every clause of the families constant to $12$ of Table~\ref{tab:II-6.families};
+\item $\tau$ makes a literal true in every clause of the families $13$--$16$;
+\item if some label $w\ne0$ satisfies $\orient(P_0,P_w,P_z)>0$ for every label $z\notin\{0,w\}$, then $\tau$ makes a
+literal true in the clause of family~$17$.
+\end{enumerate}
+\end{proposition}
+\statusline{Lean-checked (as part of \lean{Five.rowC4}, row C4) in the general form of the declarations named here,
+which the proof of \lean{Tri.Geo.fivefold35_of_no_model} applies at the fivefold parameters
+(\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201/src/Five/Main.lean}, lines 65--66 and 86--96); the proposition at these parameters has no
+declaration of its own}{the model \lean{Tri.Geo.semOf} (a definition) with \lean{Tri.Sem.tau}; \lean{Tri.tau_one},
+\lean{Tri.base_holds}, \lean{Tri.edge_holds}, \lean{Tri.start_holds}, \lean{Tri.Geo.edge_exists},
+\lean{Tri.Geo.edge_next}, \lean{Tri.Geo.edge_start}}{\dirn{archive/es7-2026-10-19/results/THMA20261201},
+\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201}}
+
+\begin{proof}
+This is the soundness theorem of the encoder, proved in Section~\ref{sec:II-5}, applied to the fivefold instance with
+the side conditions (P1)--(P5) above; the predicate $\tau$ is the one that the model of the configuration defines there,
+with no used orbit. Two facts connect the literals with the geometry. For distinct labels $a,b$, the literal that the
+encoder writes for ``$[P_a,P_b]>0$'' is true under $\tau$ exactly when $[P_a,P_b]>0$; and for pairwise distinct labels
+$a,b,d$, the literal that it writes for ``$(P_a,P_b,P_d)$ turns counterclockwise'' is true exactly when this triple
+turns counterclockwise. For brackets that the table knows, where the literal is $1$ or $-1$, this is
+Lemma~\ref{lem:II-6.7}(a); for triples whose three brackets the table knows to be positive, it is~\eqref{eq:II-6.orient};
+and for the shared codes it holds because the rotation $\rho_{O,2\pi/5}$ keeps orientations and brackets and acts on the
+labels as $q\mapsto q\oplus7$. We recall why each family holds; the polygon and hull-edge lemmas cited are those of
+Section~\ref{sec:II-5}.
+\begin{itemize}
+\item Constant: $\tau(1)$ is true.
+\item Monotonicity ($2$): if $[P_a,P_{a\oplus d}]>0$ with $2\le d\le34$, then $0<\theta_{a+d}-\theta_a<2\pi$ and the
+sine is positive, so $\theta_{a+d}-\theta_a<\pi$; then $\theta_{a+d-1}-\theta_a$ and $\theta_{a+d}-\theta_{a+1}$ lie in
+$(0,\pi)$, as $\theta$ is strictly increasing, and the two brackets are positive.
+\item Centre triangles ($3$): by~\eqref{eq:II-6.orient}, three positive brackets give a positive orientation.
+\item Three-term relations ($4$): for all points, $[p,q]\orient(p,r,s)-[p,r]\orient(p,q,s)+[p,s]\orient(p,q,r)=0$, a
+polynomial identity; as all brackets and orientations of distinct labels are nonzero, the three products are nonzero
+and cannot have one sign.
+\item Four-term relations ($5$): for all points,
+$\orient(p,q,r)-\orient(p,q,s)+\orient(p,r,s)-\orient(q,r,s)=0$, and the four terms are nonzero.
+\item Chains in windows ($6$--$8$): the extension clauses and the ends of chains hold by the definition of the chain
+variables. If $[P_a,P_{a\oplus z}]>0$, the points from $P_a$ to $P_{a+z}$ lie in a window of less than a half-turn,
+and a far chain and a near chain from offset~$0$ to offset~$z$, with $k$ and $l$ points and $k+l\ge6$, form a convex
+polygon with $k+l-2$ vertices (the window-polygon lemma). For the closing clauses of family~$6$ take a chain of $7$
+points and the chain of the other kind with the two points of offsets $0$ and $w$; for family~$8$ take $k+l=9$. Either
+way $X$ would contain a convex $7$-gon.
+\item Symmetric polygons ($9$): if the two turns of the clause are counterclockwise, then so are all ten turns of the
+cyclic sequence, because the rotation keeps orientations; then the ten points form a convex polygon (the
+symmetric-polygon lemma), and $X$ would contain a convex $7$-gon.
+\item Chains around the centre ($10$--$12$): start and extension hold by the definition of these variables; a closed
+chain of $7$ labels as in the closing clause is a convex $7$-gon (the closed-chain lemma).
+\item Hull edges ($13$--$16$): families $13$ and $14$ are the definition of a hull edge. Some pair of points of the
+configuration is an edge of the convex hull of $\{P_0,\dots,P_{34}\}$ with all other points strictly on its left (the
+hull-edge lemma), and its bracket is positive because that set is invariant under $\rho_{O,2\pi/5}$ (the centre lies
+on the inner side of every such edge); shifting both labels by a multiple of $7$, that is, rotating, gives a hull edge
+whose first label is below $7$ (family~$15$). After a hull edge $(w,x)$ the next point in angular order around $P_x$
+gives a hull edge $(x,y)$ (family~$16$). This uses at least three free labels, (P5).
+\item Start ($17$): the hypothesis of (c) says that $(0,w)$ has all other points on its left, and its bracket is
+positive as for family~$15$; so $(0,w)$ is a hull edge.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[from no model to the fivefold class]\label{lem:II-6.10}
+If no predicate $\tau$ on codes with $\tau(1)$ makes a literal true in every clause of $\Phi_5$, then $\mathcal{F}_5$
+holds.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.rowC4}, row C4)}{\lean{Tri.Geo.fivefold35_of_no_model};
+\lean{Ang.Geo.exists_conf}, \lean{HT.Geo.exists_hull_edge}}{\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201},
+\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+We follow the Lean proof. Let $S$ be a point set in general position with $|S|=35$, and $c\notin S$ a point such that
+$S$ is invariant under $\rho_{c,2\pi/5}$; suppose that $S$ has no convex $7$-gon.
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{Translate.} Let $S_1=\{p-c:\ p\in S\}$. Translation is injective, so $|S_1|=35=5\cdot7$; it keeps
+orientations (Lemma~\ref{lem:S-DEF.orient}(a)), so $S_1$ is in general position; the translation back by $c$ maps a
+convex $7$-gon of $S_1$ to a convex $7$-gon of $S$, so $S_1$ has none; $O\notin S_1$ since $c\notin S$; and $S_1$ is invariant under
+$\rho_{O,2\pi/5}$, because $\rho_{O,2\pi/5}(p-c)=\rho_{c,2\pi/5}(p)-c$ (Remark~\ref{rem:S-DEF.centre}).
+\item \emph{Perturb.} Lemma~\ref{lem:II-6.8} with $k=7$ and $m=5$ gives a set $S_2$ with $35$ points, in general
+position, $O\notin S_2$, invariant under $\rho_{O,2\pi/5}$, with nonzero brackets of distinct points and without a
+convex $7$-gon. In particular distinct points of $S_2$ have distinct directions from~$O$: if $p=\operatorname{polar}(O,
+|p|,\varphi)$ and $q=\operatorname{polar}(O,|q|,\varphi)$, then $[p,q]=|p|\,|q|\sin0=0$, so $p=q$.
+\item \emph{A hull edge.} As $S_2$ is in general position with at least two points, there are $u\ne v$ in $S_2$ with
+$\orient(u,v,q)<0$ for every $q\in S_2\setminus\{u,v\}$ (the hull-edge lemma of Section~\ref{sec:II-5}).
+\item \emph{Label by angle.} By the labelling lemma of Section~\ref{sec:II-5} (for a set of $m\cdot t$ points in
+general position, not containing $O$, invariant under $\rho_{O,2\pi/m}$ and with pairwise distinct directions, here
+$m=5$, $t=7$), there is an angular configuration with the fivefold parameters whose points $P_q$ all lie in $S_2$, such
+that every point of $S_2$ is $P_q$ for a label $q$, and $P_0=v$. Let $w$ be a label with $P_w=u$. Distinct labels give
+distinct points (as $35\ge3$), so the brackets of distinct labels are nonzero by Step~2, and $w\ne0$ since $u\ne v$.
+\item \emph{The start edge.} For every label $z\notin\{0,w\}$ we have $P_z\notin\{u,v\}$, and
+$\orient(P_0,P_w,P_z)=\orient(v,u,P_z)=-\orient(u,v,P_z)>0$ by Step~3 and Lemma~\ref{lem:S-DEF.orient}(a).
+\item \emph{The model.} Proposition~\ref{prop:II-6.9}, applied with $X=S_2$ and this configuration, gives a predicate
+$\tau$ on codes with $\tau(1)$ that makes a literal true in every clause of the families constant to $16$, and, by
+Step~5, also in the clause of family~$17$. These are all the clauses of $\Phi_5$.
+\end{enumerate}
+This contradicts the hypothesis. Hence $S$ contains a convex $7$-gon.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The refutation in the kernel}\label{sec:II-6.kernel}
+
+It remains to show that no predicate on codes with $\tau(1)$ makes a literal true in every clause of $\Phi_5$. The
+record THMA20261201 printed $\Phi_5$, with the constant removed, as a DIMACS text, and CaDiCaL wrote an LRAT
+proof~\cite{LRAT17} of its unsatisfiability (\S\ref{sec:II-6.data}). An LRAT proof adds clauses one by one; each added
+clause comes with \emph{hints}, the numbers of earlier clauses from which it follows by unit propagation, and the last
+added clause is empty. FIVELEAN20261201 stores such a proof as Lean data and checks it with a generic checker whose
+definitions use only recursion on natural numbers and lists and the arithmetic of natural numbers, which Lean's kernel
+evaluates. The checker reads clauses and hints packed into natural numbers.
+
+\begin{definition}[packed literals and clauses]\label{def:II-6.11}
+Fix a natural number $B$, the \emph{base}. For $n\in\mathbb{N}$, the list $\operatorname{dig}_B(n)$ consists of the
+base-$B$ digits of $n$, from the least significant one: $n\bmod B$, $\lfloor n/B\rfloor\bmod B$, and so on, stopping when
+the remaining quotient is $0$ or after $512$ digits. A \emph{packed literal} is a natural number $l$: $l=0$ is the
+literal ``false'', $l=1$ the literal ``true'', $l=2v$ with $v\ge1$ the variable $v$, and $l=2v+1$ with $v\ge1$ its
+negation. For a predicate $\sigma$ on variables, the packed literal $l$ \emph{holds} under $\sigma$ if $l=1$, or if
+$l\ge2$ is even and $\sigma(l/2)$ is true, or if $l\ge3$ is odd and $\sigma((l-1)/2)$ is false; the literal $0$ never
+holds. The \emph{complement} of $l$ is $\bar l$, the number $l$ with its lowest binary digit changed ($2v$ and $2v+1$ are
+exchanged, and so are $0$ and $1$); $\bar l$ holds exactly when $l$ does not. A \emph{packed clause} is a natural number
+$n$, read as the clause whose literals are the entries of $\operatorname{dig}_B(n)$; it \emph{holds} under $\sigma$ if
+one of these entries holds. The number $0$ is the empty clause, which never holds.
+\end{definition}
+
+\begin{definition}[the propagation check]\label{def:II-6.12}
+Let $B$ and $D$ be natural numbers (the base of clauses and the base of hints), and let $F_0,\dots,F_{N_F-1}$
+(\emph{formula clauses}), $L_0,\dots,L_{N_S-1}$ (\emph{learned clauses}) and $H_0,\dots,H_{N_S-1}$ (\emph{hint numbers})
+be natural numbers. \emph{Clause number} $i$ is $F_i$ if $i<N_F$ and $L_{i-N_F}$ otherwise. A \emph{partial assignment}
+is a finite set $A$ of packed literals (stored as the set bits of a natural number).
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Evaluation.} For a set $A$ and a packed clause $n$, the value $E(A,n)$ is computed by one pass over the
+entries $l$ of $\operatorname{dig}_B(n)$ with a candidate $u$, initially $0$. An entry $l$ with $\bar l\in A$ is skipped.
+Otherwise, if $u=0$ or $u=l$, the candidate becomes $l$; if $u\notin\{0,l\}$, the pass stops with the value $1$. At the
+end of the entries the value is $u$, except that the value is $1$ whenever $n$ has $512$ or more base-$B$ digits.
+\item \emph{Propagation.} For a set $A$, a natural number $h$ and a bound $\ell$, the propagation $R(A,h,\ell)$ processes
+the base-$D$ digits of $h$ from the least significant one, at most $4096$ of them. If the remaining number $h$ is $0$, it
+rejects. Otherwise let $i=h_0-1$, where $h_0=h\bmod D$ (with $0-1$ read as $0$). If $i\ge\ell$, it rejects. Let
+$e=E(A,C_i)$, where $C_i$ is clause number $i$. If $e=0$, it accepts; if $e=1$, it rejects; otherwise it replaces $A$ by
+$A\cup\{e\}$ and $h$ by $\lfloor h/D\rfloor$ and goes on. After $4096$ digits it rejects.
+\item \emph{Steps.} Step $k<N_S$ is \emph{accepted} if $R(\bar L_k,H_k,N_F+k)$ accepts, where $\bar L_k$ is the set of
+the complements of the entries of $\operatorname{dig}_B(L_k)$.
+\end{enumerate}
+\end{definition}
+
+So a step is checked as in an LRAT checker: the negation of the learned clause is assumed, each hinted clause, which
+must come before the step, is either falsified (and the step is accepted) or reduced to one literal, which is added; the
+order of the hints is part of the data.
+
+\begin{lemma}[soundness of the check]\label{lem:II-6.13}
+Let $\sigma$ be a predicate on variables, and let the data be as in Definition~\ref{def:II-6.12}.
+\begin{enumerate}[label=(\alph*)]
+\item If every literal of $A$ holds and the clause $n$ holds under $\sigma$, then $E(A,n)\ne0$, and if $E(A,n)\ne1$, the
+literal $E(A,n)$ holds.
+\item If every literal of $A$ holds and every clause with number below $\ell$ holds, then $R(A,h,\ell)$ does not accept.
+\item If step $k$ is accepted and every clause with number below $N_F+k$ holds, then $L_k$ holds.
+\item If every formula clause $F_i$, $i<N_F$, holds under $\sigma$, every step $k<N_S$ is accepted, and $L_k=0$ for some
+$k<N_S$, then we have a contradiction. So no $\sigma$ makes all formula clauses hold.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.rowC4}, row C4)}{(a) \lean{KRup.ev_sound}, (b) \lean{KRup.rup_sound},
+(c) \lean{KRup.negM_sound} and \lean{KRup.step_sound}, (d) \lean{KRup.refute}}{\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201}}
+
+\begin{proof}
+(a) Consider the pass of Definition~\ref{def:II-6.12}(a). We show that before each entry the following holds: some
+entry not yet read holds, or $u\ne0$ and $u$ holds. At the start this is the hypothesis, since $u=0$ and the clause
+holds. A skipped entry $l$ does not hold, because $\bar l\in A$ holds; so the property passes to the next entry. If an
+entry $l$ is not skipped and $u\in\{0,l\}$, the candidate becomes $l$: if $l$ holds, then $l\ne0$ and the second
+alternative holds; if $l$ does not hold, then $u$ does not hold either ($u=0$ never holds, and $u=l$), so some later
+entry holds. If the pass stops with the value $1$, or the clause has $512$ or more digits, the value is $1$ and the
+claim holds trivially. Otherwise the pass reaches the end of the entries; then no entry is left, so $u\ne0$ and $u$
+holds, and the value is $u$.
+
+(b) By induction on the number of processed digits. At a digit $h_0$ with $i=h_0-1<\ell$, the clause $C_i$ holds, so by
+(a) the value $e$ is not $0$ and the propagation does not accept there; if $e=1$ it rejects; otherwise $e$ holds, so
+every literal of $A\cup\{e\}$ holds, and the induction goes on. In all other cases it rejects.
+
+(c) Suppose that $L_k$ does not hold. Then no entry of $\operatorname{dig}_B(L_k)$ holds, so the complement of each
+entry holds, and every literal of $\bar L_k$ holds. Every clause with number below $N_F+k$ holds, so by (b) the
+propagation $R(\bar L_k,H_k,N_F+k)$ does not accept, against the assumption that step $k$ is accepted.
+
+(d) By strong induction on $i<N_F+N_S$, clause number $i$ holds: for $i<N_F$ by hypothesis, and for $i=N_F+k$ by (c),
+since all clauses with smaller numbers hold. In particular $L_k=0$ holds for the given $k$; but the number $0$ has no
+digits, so the empty clause does not hold. This is a contradiction.
+\end{proof}
+
+The formula clauses of the data are not taken on trust: each is compared with a clause of $\Phi_5$, named by a
+\emph{descriptor}.
+
+\begin{definition}[descriptors and the formula-clause check]\label{def:II-6.14}
+A \emph{descriptor} is a natural number $\delta$, read through its base-$64$ digits
+$(f,a,b,c,d,e,g)=(\delta_6,\delta_5,\dots,\delta_0)$, where $\delta_j=\lfloor\delta/64^j\rfloor\bmod64$. For each family
+number $f\in\{2,\dots,17\}$ of Table~\ref{tab:II-6.families} there are a \emph{range condition}
+$\operatorname{ok}_f(a,b,c,d,e,g)$ and a clause $\operatorname{Cl}_f(a,b,c,d,e,g)$ of the encoder's literals: the clause
+of family $f$ with these indices (for instance, for $f=3$ the indices $a,b,c$ of a centre triangle, with range condition
+$a<7$ and $a<b<c<35$). For other $f$ the range condition is false. Let further $\kappa(1),\kappa(2),\dots$ be a table of
+codes, $\kappa(v)$ being the code of the variable $v$ of the packed clauses. The formula clause $F_i$ with descriptor
+$\delta_i$ \emph{passes the check} if $\operatorname{ok}(\delta_i)$ holds and every literal $x\ne-1$ of
+$\operatorname{Cl}(\delta_i)$ is \emph{represented} in $F_i$: some entry $l\ge2$ of $\operatorname{dig}_B(F_i)$ satisfies
+$x\ge0$, $l$ even and $\kappa(l/2)=x$, or $x<0$, $l$ odd and $\kappa((l-1)/2)=-x$.
+\end{definition}
+
+\begin{lemma}[the formula clauses]\label{lem:II-6.15}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item If $\operatorname{ok}_f(a,b,c,d,e,g)$ holds, then $\operatorname{Cl}_f(a,b,c,d,e,g)$ is a clause of $\Phi_5$.
+\item Let $\tau$ be a predicate on codes with $\tau(1)$ that makes a literal true in every clause of $\Phi_5$, and let
+$\sigma(v)=\tau(\kappa(v))$. If the formula clause $F_i$ passes the check, then $F_i$ holds under $\sigma$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.rowC4}, row C4)}{(a) \lean{Five.mem_fiveAll}, (b)
+\lean{Five.form_sound}}{\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201}}
+
+\begin{proof}
+(a) By cases on $f$. For each family, the range condition is the conjunction of the bounds under which the encoder
+lists the clause of these indices in that family of $\Phi_5$ (labels below $35$, a representative below $7$, the order
+of the labels, offsets in the window, lengths of chains, and for family~$4$ a number $g<16$ whose four binary digits
+choose one of its sixteen clauses); so the clause is one of the list. Families $15$ and $17$ consist of one clause
+each.
+
+(b) By (a), $\operatorname{Cl}(\delta_i)$ is a clause of $\Phi_5$, so it has a literal $x$ that $\tau$ makes true; then
+$x\ne0$, since no predicate makes the literal $0$ true. The literal $x$ is not $-1$, because $\tau(1)$ holds. By the
+check, some entry $l$ of $\operatorname{dig}_B(F_i)$ represents $x$. If $x>0$, then $l=2v$ with $v\ge1$ and
+$\kappa(v)=x$, and $\sigma(v)=\tau(x)$ is true, so $l$ holds. If $x<0$, then $l=2v+1$ with $v\ge1$ and $\kappa(v)=-x$,
+and $\sigma(v)=\tau(-x)$ is false, so $l$ holds. Hence $F_i$ holds.
+\end{proof}
+
+Neither the injectivity of $\kappa$ nor the absence of further literals in $F_i$ is used: further literals only weaken
+the clause. So the data could only fail the check; a wrong descriptor, a wrong code or a missing literal cannot make the
+argument unsound.
+
+\begin{proposition}[the kernel computations]\label{prop:II-6.16}
+For the data of the record FIVELEAN20261201, with $B=2^{15}=32{,}768$, $D=2^{16}=65{,}536$, $N_F=44{,}273$ formula
+clauses with their descriptors, $N_S=19{,}258$ learned clauses with their hint numbers, and the table of the codes of
+$14{,}141$ variables:
+\begin{enumerate}[label=(\alph*)]
+\item every formula clause $F_i$, $i<44{,}273$, passes the check of Definition~\ref{def:II-6.14};
+\item every step $k<19{,}258$ is accepted;
+\item $L_{19{,}257}=0$.
+\end{enumerate}
+\end{proposition}
+\statusline{Lean-checked (as part of \lean{Five.rowC4}, row C4), by kernel evaluation}{\lean{Five.all_forms},
+\lean{Five.all_steps}, \lean{Five.last_step}}{\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201}}
+
+\begin{proof}
+Each statement is a statement about explicit natural numbers and is decided by evaluating the Boolean functions of
+Definitions~\ref{def:II-6.12} and~\ref{def:II-6.14} in Lean's kernel. For (a), the indices $0,\dots,44{,}272$ are
+divided into $173$ consecutive blocks of at most $256$ indices; for (b), the steps into $301$ consecutive blocks of at
+most $64$ steps. For each block, the Lean proof has the kernel evaluate the conjunction of the checks of the block to
+``true''; a short Lean argument shows that a true conjunction over a block gives the check for each index of the block,
+and that the blocks cover $0,\dots,44{,}272$ and $0,\dots,19{,}257$ without gaps. Statement (c) is one evaluation of the
+entry $L_{19{,}257}$ of the data. The record reports that all these evaluations were accepted (\S\ref{sec:II-6.data}).
+\end{proof}
+
+\begin{theorem}[$\Phi_5$ has no model]\label{thm:II-6.17}
+No predicate $\tau$ on codes with $\tau(1)$ makes a literal true in every clause of $\Phi_5$.
+\end{theorem}
+\statusline{Lean-checked (as part of \lean{Five.rowC4}, row C4)}{\lean{Tri.Geo.no_model}}{\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201}}
+
+\begin{proof}
+Suppose that $\tau$ does, and let $\sigma(v)=\tau(\kappa(v))$. By Proposition~\ref{prop:II-6.16}(a) and
+Lemma~\ref{lem:II-6.15}(b), every formula clause $F_i$ of the data holds under $\sigma$. By
+Proposition~\ref{prop:II-6.16}(b) and~(c), every step is accepted and $L_{19{,}257}=0$. Lemma~\ref{lem:II-6.13}(d) gives a
+contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:II-6.5}]
+By Theorem~\ref{thm:II-6.17}, the hypothesis of Lemma~\ref{lem:II-6.10} holds, and the lemma gives $\mathcal{F}_5$.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The data, the recorded checks and what is trusted}\label{sec:II-6.data}
+
+\paragraph{Where the data come from.} The record THMA20261201 printed $\Phi_5$ as a DIMACS text, called
+\texttt{five35} (SHA-256 \texttt{6ebec820\dots}), after removing the constant, duplicate literals and tautologies and
+renumbering the codes (Section~\ref{sec:S-VERDICT}, the paragraph ``Texts with the constant removed''). Its header is
+\texttt{p cnf 90916 862675} (\dirn{archive/es7-2026-10-19/results/THMA20261201/data/threefold/results_five.jsonl}).
+CaDiCaL~2.1.3 refuted it in $33$ seconds; the proof, trimmed by a program that is not trusted, was accepted by
+\cakelpr{}~\cite{CakeLPR} (build \texttt{c14ff498\dots}) with the line \texttt{s VERIFIED UNSAT} and kept (SHA-256
+\texttt{fafb6b52\dots} of the trimmed proof; $1.1$ MB compressed), and it was also accepted by a second checker, the LRAT checker of Lean's core library
+(THMA20261201, \S3; Appendix~\ref{sec:II-A}). In THMA20261201 this CERTIFIED verdict is the hypothesis of a fivefold
+theorem. It is also one of the $2{,}733$ verdicts of the forms of Theorem~A in THMA20261201 ($2{,}345$ half-turn,
+$387$ threefold and this fivefold one), and of the $2{,}734$ verdicts of the form of row C7 in ROWC7LEAN20261201 (the
+same and the fourfold one). The label of row C7 counts a different set of $2{,}733$ verdicts, the $2{,}732$ half-turn
+and threefold ones and the fourfold one, without the fivefold verdict (Corollary~\ref{cor:II-6.2};
+Section~\ref{sec:II-8}). The proof of this section does not use the fivefold verdict.
+
+\paragraph{The Lean data.} A program of FIVELEAN20261201 read the text, the kept proof, and the descriptors of the clauses
+of $\Phi_5$ in the order of the text, which a Lean program of the record prints. It kept only the steps on which the
+final empty clause depends, shortened the hints of each step to those that its conflict needs, renumbered the variables
+and the clauses, and wrote the data as Lean definitions of tables of natural numbers: the descriptors and the packed
+forms of the $44{,}273$ clauses of the text that the proof uses, the codes of the $14{,}141$ of the $90{,}916$ variables
+that occur in them, the $19{,}258$ learned clauses, and their hints, $340{,}927$ in all (FIVELEAN20261201, \S2). In the
+record's words about the two programs: ``Neither tool is trusted.'' Soundness does not depend on them: the kernel
+compares each formula clause with $\Phi_5$ through its descriptor and checks each step
+(Lemma~\ref{lem:II-6.15} and the remark after it, Proposition~\ref{prop:II-6.16}). The descriptors form $16$ families,
+numbered $2$ to $17$ as in Table~\ref{tab:II-6.families}.\footnote{The record speaks of ``descriptors of the clauses (17
+families)'' (FIVELEAN20261201, \S2), while the Lean definition of the descriptor clauses has the sixteen families
+$2$--$17$. The constant clause of $\Phi_5$, which has no descriptor because it is not in the printed text, may be what
+makes the count seventeen; the record does not say.} The data
+are part of the repository, so this refutation is in Git, in renumbered form (Section~\ref{sec:S-CERT.storage}).
+
+\paragraph{What is trusted.} Theorem~\ref{thm:II-6.1} has the label Lean-checked: the definitions in its statement
+(general position, convex $7$-gons, invariance, the map $g$ and primitive roots of unity) and Lean's kernel with the
+library Mathlib are trusted, and the record reports the standard axioms only (propext, Classical.choice, Quot.sound;
+Section~\ref{sec:S-DEF.labels}). The finite computations of Proposition~\ref{prop:II-6.16} and the table checks of
+Lemma~\ref{lem:II-6.7}(b),~(c) are evaluations by the kernel itself, not by compiled code. No SAT solver, no \cakelpr{} verdict, no printed text and no parser enter the proof; in
+the words of row C4, ``the refutation of the formula is checked by Lean's kernel, so the trust items E1--E6 do not
+apply'' (Remark~\ref{rem:S-VERDICT.reading}).
+
+\paragraph{Recorded checks.} The record reports the following (FIVELEAN20261201, \S4). The development was compiled from
+source ($230$ modules); the kernel checks of Proposition~\ref{prop:II-6.16} are $25$ modules, ``25 CPU-minutes in all,
+at most 6.3 GB each''. A rebuild from empty on 1 December gave the same sources and compiled modules, and a kernel replay
+of the $38$ modules of the fivefold development and of the checker accepted all of them, with no axiom declared. Four
+controls that must fail do fail: $31$ points instead of $32$ in Theorem~\ref{thm:II-6.1} (a $31$-point fivefold set
+without a convex $7$-gon exists, Corollary~\ref{cor:II-6.2}); the last step with its first hint left out; a formula clause
+compared with the descriptor of another clause; and the last step without the learned clauses. The record says of itself:
+``Not refereed; not reviewed by anyone.'' (FIVELEAN20261201, line~3.)
+
+\paragraph{What is not covered.} ``The half-turn and threefold verdicts (C2, C3) and the fourfold one (C5) stay hypotheses
+of their theorems: their proofs are too large for the kernel (C5: 2.3 million hints and another encoder).''
+(FIVELEAN20261201, \S3.)
+
+\begin{remark}[two theorems of the same name]\label{rem:II-6.collision}
+The record THMA20261201 contains another Lean theorem with the same short name as the theorem of row C4, in another
+namespace. It has the statement of Theorem~\ref{thm:II-6.1} and in addition the verdict on the text \texttt{five35} as a
+hypothesis. Row C4 names the theorem without that hypothesis; Table~\ref{tab:II-6.map} gives both names in full.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Credit and earlier evidence}\label{sec:II-6.credit}
+
+Row C4 of \dirn{RESULTS.md} says: ``B. C. Dumitru (arXiv:2512.24061) reported this bound earlier, which has priority; his
+proofs are not public''~\cite{Dum25}. The record SYM5~\cite[\dirn{archive/es7-2026-10-19/results/SYM5}]{Supp}
+describes the overlap. Dumitru ``reports an unsatisfiable Kissat run for 33 points whose first six convex layers are
+pentagons, with three further points, constrained only to lie inside every layer'', with a public
+generator~\cite{DumRepo}; and ``By the layer lemma (\S2), a 5-fold set of 35 points without a convex 7-gon is seven
+nested pentagons. Deleting two points of the innermost one gives such a configuration.''
+(\dirn{archive/es7-2026-10-19/results/SYM5/README.md}, lines 22--24 and 27--28.) The layer lemma is row D5 of
+\dirn{RESULTS.md}; row C4 says that ``the layer lemma is Lean-checked (D5)''. The same record adds: ``No proof files or
+logs for that run are public. It is an earlier reported computational claim, not an independently verified theorem.''
+(lines 29--30). The Lean proof of this section uses neither Dumitru's computation nor the layer lemma.
+
+The Status cell of row C4 also lists earlier evidence that this proof does not use: a Lean theorem through encoder~B,
+``Lean-checked modulo one CERTIFIED verdict since 25 Nov''; a formula in layer form, CERTIFIED since 25 Nov; and earlier
+proofs that were accepted by the macOS \cakelpr{} build \texttt{2fee767a}. Appendix~\ref{sec:II-C} describes these
+routes with their labels.
+
+%----------------------------------------------------------------------------------------------------------------------
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}
+  >{\raggedright\arraybackslash}p{0.37\linewidth}@{}}
+\caption{Lean declarations of this section, with their lines on branch \texttt{main}, commit \texttt{997b1f3c9}. Paths
+are relative to \dirn{archive/es7-2026-10-19/results}; RTC stands for
+\dirn{SYMLEAN/mirror/ReductionThreeClasses.lean}, F for \dirn{FIVELEAN20261201/src} and T for
+\dirn{THMA20261201/src}. Several files under F are links to files under T; the lines are those of the files under
+T.}\label{tab:II-6.map}\\
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Thm.~\ref{thm:II-6.1} & \lean{Five.rowC4} & F/\dirn{Five/RowC4.lean}: 14\\
+Rem.~\ref{rem:II-6.collision} & \lean{rowC4} (root namespace; with the verdict on \texttt{five35}) &
+T/\dirn{ThmA/RowC4.lean}: 7\\
+Cor.~\ref{cor:II-6.2} & \lean{LeanLB.fivefold31}; \lean{RowC7.upper5}; \lean{RowC7.rotSizes}; \lean{Five.rowC7} &
+\dirn{LEANLB7_20261126/LeanLB/Main7.lean}: 114; \dirn{ROWC7LEAN20261201/src/RowC7/Main.lean}: 47, 17;
+F/\dirn{Five/RowC7.lean}: 14\\
+Def.~\ref{def:II-6.3} & \lean{ErdosSzekeres.SymReduction.Fivefold35}; \lean{Tri.Geo.Fivefold35} (over the copies
+\lean{HT.Geo.Invariant} and \lean{Tri.Geo.rotAbout}) & RTC: 503; T/\dirn{GeoTri/Five.lean}: 113;
+T/\dirn{GeoHT/Labelling.lean}: 18; T/\dirn{GeoTri/Main.lean}: 158\\
+Lemma~\ref{lem:II-6.4} & \lean{ErdosSzekeres.SymReduction.rot_erase_facts},
+\lean{ErdosSzekeres.SymReduction.orbit_select}; \lean{ErdosSzekeres.SymReduction.crot},
+\lean{ErdosSzekeres.SymReduction.crot_iterate}, \lean{ErdosSzekeres.SymReduction.Invariant.iterate} & RTC: 702, 220,
+375, 390, 335\\
+Thm.~\ref{thm:II-6.5} & \lean{Tri.Geo.fivefold35} & F/\dirn{Five/Main.lean}: 99\\
+proof of Thm.~\ref{thm:II-6.1} & \lean{ErdosSzekeres.SymReduction.rotAbout_eq_crot},
+\lean{ErdosSzekeres.SymReduction.isPrimitiveRoot_rot5} & RTC: 430, 617\\
+angular configurations & \lean{Ang.Geo.Conf}, \lean{Ang.Geo.pol} (the map $\operatorname{polar}(O,\cdot,\cdot)$),
+\lean{Ang.Geo.br} (the bracket) & T/\dirn{GeoAng/Conf.lean}: 43, 16, 22\\
+Def.~\ref{def:II-6.6} & \lean{Tri.five35}, \lean{Tri.fiveAll}; \lean{Tri.Par}, \lean{Tri.Par.baseCl},
+\lean{Tri.Par.edgeCl}, \lean{Tri.Par.startCl}, \lean{Tri.Par.oLit}, \lean{Tri.Par.triLit}; \lean{Ang.code} &
+T/\dirn{Tri/Five.lean}: 11, 24; T/\dirn{Tri/Enc.lean}: 14, 157, 167, 177, 27, 49; T/\dirn{Ang/Enc.lean}: 28\\
+Lemma~\ref{lem:II-6.7} & \lean{Tri.Geo.fits_five}, \lean{Tri.Geo.five_ok}, \lean{Tri.Geo.five_free};
+\lean{Tri.Geo.Fits}, \lean{Tri.ParOk} & T/\dirn{GeoTri/Five.lean}: 35, 16, 110; T/\dirn{GeoTri/SemTri.lean}: 13;
+T/\dirn{Tri/Sound.lean}: 13\\
+Lemma~\ref{lem:II-6.8} & \lean{Ang.Geo.exists_generic_odd}; \lean{Ang.Geo.hasConvexNGon_of_same_orient};
+\lean{ErdosSzekeres.Suk.convexPosition_of_four_subsets}; \lean{ErdosSzekeres.convexPosition_four_iff_signs} &
+T/\dirn{GeoTri/PerturbM.lean}: 88; T/\dirn{GeoTri/Perturb.lean}: 16; \dirn{ErdosSzekeres/Suk/FourPoint.lean}: 40
+(repository root); \dirn{ErdosSzekeres/OrientationConvexity.lean}: 31 (repository root)\\
+Prop.~\ref{prop:II-6.9} (no declaration of its own; general lemmas applied inside the proof of
+\lean{Tri.Geo.fivefold35_of_no_model}) & \lean{Tri.Geo.semOf} (a definition), \lean{Tri.Sem}, \lean{Tri.Sem.tau},
+\lean{Tri.tau_one}, \lean{Tri.base_holds}, \lean{Tri.edge_holds}, \lean{Tri.start_holds}, \lean{Tri.Geo.edge_exists},
+\lean{Tri.Geo.edge_next}, \lean{Tri.Geo.edge_start} & T/\dirn{GeoTri/SemTri.lean}: 80; T/\dirn{Tri/Sound.lean}: 22,
+65, 86; T/\dirn{Tri/Sound2.lean}: 50, 142, 199; T/\dirn{GeoTri/EdgeTri.lean}: 36, 73, 105; applied at
+F/\dirn{Five/Main.lean}: 65--66, 86--96\\
+Lemma~\ref{lem:II-6.10} & \lean{Tri.Geo.fivefold35_of_no_model}; \lean{HT.Geo.exists_hull_edge};
+\lean{Ang.Geo.exists_conf} & F/\dirn{Five/Main.lean}: 17; T/\dirn{GeoHT/HullEdge.lean}: 120;
+T/\dirn{GeoAng/Exists.lean}: 155\\
+Def.~\ref{def:II-6.11} & \lean{KRup.digs}, \lean{KRup.holdsL}, \lean{KRup.HoldsC} & F/\dirn{KRup/Core.lean}: 16, 103,
+120\\
+Def.~\ref{def:II-6.12} & \lean{KRup.ev}, \lean{KRup.rup}, \lean{KRup.negM}, \lean{KRup.stepOk}, \lean{KRup.clauseAt} &
+F/\dirn{KRup/Core.lean}: 23, 32, 41, 45, 29\\
+Lemma~\ref{lem:II-6.13} & \lean{KRup.ev_sound}, \lean{KRup.rup_sound}, \lean{KRup.negM_sound}, \lean{KRup.step_sound},
+\lean{KRup.refute} & F/\dirn{KRup/Core.lean}: 122, 171, 212, 232, 239\\
+Def.~\ref{def:II-6.14} & \lean{Five.cl}, \lean{Five.okD}, \lean{Five.dg}, \lean{Five.isLit}, \lean{Five.formOk}; the
+tables \lean{Five.dsAt}, \lean{Five.fcAt}, \lean{Five.vcAt}, \lean{Five.lcAt}, \lean{Five.hcAt} & F/\dirn{Five/Desc.lean}:
+17, 47; F/\dirn{Five/Form.lean}: 30, 16, 33; F/\dirn{Five/Data_ds.lean}, \dirn{Data_fc.lean}, \dirn{Data_vc.lean},
+\dirn{Data_lc.lean}, \dirn{Data_hc.lean}\\
+Lemma~\ref{lem:II-6.15} & \lean{Five.mem_fiveAll}, \lean{Five.form_sound} & F/\dirn{Five/Desc.lean}: 92;
+F/\dirn{Five/Form.lean}: 66\\
+Prop.~\ref{prop:II-6.16} & \lean{Five.all_forms}, \lean{Five.all_steps}, \lean{Five.last_step} (blocks in
+\dirn{Five/CheckF0.lean}--\dirn{CheckF7.lean}, \dirn{CheckS0.lean}--\dirn{CheckS16.lean}) & F/\dirn{Five/Chain.lean}:
+55, 76, 78\\
+Thm.~\ref{thm:II-6.17} & \lean{Tri.Geo.no_model} & F/\dirn{Five/Main.lean}: 13\\
+\end{longtable}}

@@ -1,0 +1,321 @@
+% refs out: sec:II-1 sec:II-1.credit sec:II-1.unmerged sec:II-2 sec:II-2.verdicts sec:II-3 thm:II-3.1 sec:II-4 sec:II-5 sec:II-6 sec:II-7 sec:II-8
+%   sec:II-9 sec:II-10 sec:II-11 sec:II-A sec:II-B sec:II-C (section labels fixed by the writing rules; sec:II-1.credit and
+%   sec:II-1.unmerged are defined in II-1.tex, sec:II-2.verdicts in II-2.tex, thm:II-3.1 (the reduction with three
+%   classes, SymReduction.heptagon_of_nontrivial_isometry_3 and _affineEquiv_3) in II-3.tex, all seen on 4 Dec);
+%   theorem labels seen in the sibling files on 4 Dec: thm:II-5.1 (row C3), thm:II-5.2 (row C2), thm:II-7.1 (row C5,
+%   rotation by pi/2) and cor:II-7.order4 (row C5, any rotation of order 4), thm:II-9.1 and thm:II-9.2 (row C9),
+%   thm:II-11.1 (row C11);
+%   theorem labels still guessed in the form thm:<unit>.<n> (to be resolved by the assembler): thm:II-4.1 (row C6,
+%   MirrorOdd.mirror_seven_line), thm:II-4.2 (row C8, MirrorGen.mirror_even, MirrorGen.mirror_odd, MirrorValues.values),
+%   thm:II-6.1 (row C4, Five.rowC4), thm:II-8.1 (row C1, Five.theoremA and Five.theoremA_affine), thm:II-8.2 (row C7,
+%   Five.rowC7), thm:II-10.1 (row C10, Central.central_iff);
+%   shared blocks (included by II-2 and II-4): sec:S-DEF.labels def:S-DEF.symmax lem:S-DEF.order rem:S-DEF.centre
+%   def:S-MIRROR.etv rem:S-MIRROR.port sec:S-VERDICT def:S-VERDICT.modulo def:S-VERDICT.trust sec:S-CERT.storage.
+% Paper II, unit II-0 (papers/paper-II-symmetric-heptagons/sections/II-0.tex): abstract, table of results and the
+% paragraph "What is and is not claimed". Writer draft of 4 December 2026.
+% Layout (unit instruction): the file starts with the abstract, the only exception to the \section rule, followed by an
+% unnumbered section labelled sec:II-0. No theorem-like environment is defined here, so no status line is needed; Lean
+% names appear only in the map column of the results table.
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md:5 ("Nothing here has been refereed."), 29-31, 33-58 (legend; lines 45-50 and 54-56 on review),
+%   123-142 (section C: header and rows C1-C11; the Status excerpts below are quoted word for word), 181-182;
+%   R/FIVELEAN20261201/README.md:3, 5-12; src/Five/ThmA.lean:14-29 (Verdicts, theoremA, theoremA_affine);
+%   src/Five/RowC4.lean:13-15; src/Five/RowC7.lean:13-18;
+%   R/THMA20261201/README.md:4-5, 41-55, 57-84, 103-110, 117-118; src/ThmA/Main.lean:22-43; src/ThmA/RowC1.lean:78-81,
+%   107-110; src/ThmA/RowC2.lean:6-8; src/GeoAng/HalfSym.lean:16-20; src/Tri/Texts.lean:47-54; src/Ang/Compose.lean:178-183;
+%   R/FORMAL20261122/fourfold/README.md:4-5, 77-81; src/Geo4/Main4.lean:100-107, 136-141;
+%   R/SYMLEAN/mirror/ReductionThreeClasses.lean:490-524 (case classes), 3526-3530 (mirror_seven_line), 4273-4308;
+%   R/SYMLEAN/README.md:166-174 (credit of the Lean proof: Baek's Lean code, bridge lemmas from Schroeder's archive);
+%   docs/THIRD_PARTY.md:26-41; R/ROWC7LEAN20261201/README.md:3, 25-33; src/RowC7/Main.lean:16-21, 105, 145;
+%   R/LEANLB7_20261126/README.md:3-24; R/MIRRORGEN20261201/README.md:3; src/MirrorGen/Theorem.lean:16-29, 216-229;
+%   R/MIRRORVALUES20261201/README.md:3; src/MirrorValues/Main.lean:16-20, 89-91;
+%   R/SPLITLEAN20261201/README.md:3, 19-32; src/Split/Theorems.lean:218-229, 274-280, 507-508;
+%   R/CENTRALLEAN20261201/README.md:3; src/Central/General.lean:794-796;
+%   R/MIN12LEAN20261201/README.md:4, 51; src/Minimal12.lean:62-86, 571-578; R/SYMMAX/README.md:14;
+%   R/NOVELTY20261106/README.md:89-92, 101 (wording rules); R/WRITEUP/P1/p1.tex:57-86 (abstract) and 231-249 (model of
+%   the paragraph "What is and is not claimed");
+%   inv/PLAN.md sections 2.3, 2.6, 4 (draft abstract, outline, 4.1-4.12), 7 (R-C1 to R-C13, R-L2, R-L4, R-L6, R-S8, R-N3);
+%   inv/CRITIC.md sections 4.2 (abstract corrections), 6 (items 5-15), 7, 8.2, 9.2 (N1, N3); WRITING_RULES.md sections 4,
+%   8 and 9.
+% CRITIC 4.2 corrections applied to PLAN's draft abstract: row C7 carries its own label (2,733 verdicts: those of
+%   Theorem A and the fourfold one); C11's "minimal" is qualified (deletions only in Lean, contraction minors not in
+%   Lean, novelty not established); Baek's theorem is called peer-reviewed (published); no literature bound on ES(7) is
+%   quoted, so "refereed" does not occur for one; the share of other authors in the formalization used here is stated
+%   (Baek's own Lean code, bridge lemmas adapted from Schroeder's archive). The word "new" of the Status cells of rows C2
+%   and C3 is left out of the excerpts (WRITING_RULES section 4, priority words).
+% Labels defined here: sec:II-0, tab:II-0.results.
+
+\begin{abstract}
+Let $\ES(k)$ be the least $N$ such that every set of $N$ points in general position in the plane contains $k$ points
+in convex position. Erd\H{o}s and Szekeres conjectured that $\ES(k)=2^{k-2}+1$; for $k=7$, that is $\ES(7)=33$, the
+conjecture is open. We study point sets in general position with a nontrivial symmetry. Each result carries, word for
+word, the status label of the project's index of results.
+
+Theorem~A, Lean-checked modulo 2,732 CERTIFIED verdicts: every set of at least $33$ points in general position that an
+isometry or an affine bijection of the plane other than the identity maps into itself contains $7$ points in convex
+position. It is sharp: explicit $32$-point sets without $7$ points in convex position, invariant under a half-turn or
+under a reflection, are EXACT and Lean-checked by kernel evaluation. A reduction, Lean-checked without SAT input,
+leaves five classes of symmetric sets of fixed size. The two mirror classes follow from Baek's theorem on the
+Erd\H{o}s--Tuza--Valtr function, in an adaptation of Baek's own Lean formalization; the fivefold class follows from a
+formula that Lean's kernel refutes by checking a stored LRAT proof; the half-turn and threefold classes follow, through
+angular encoders defined and proved sound in Lean, from 2,345 and 387 CNF formulas printed by programs compiled from
+Lean, whose unsatisfiability the verified checker \cakelpr{} certified. These verdicts are hypotheses of the Lean
+theorem. The link between them and the certified files rests on six stated trust items; one of them, that \cakelpr{}
+reads each formula as the Lean parser does, is tested, not proved.
+
+Lean-checked modulo 2,733 CERTIFIED verdicts, those of Theorem~A and one fourfold verdict: the largest sets in general
+position without $7$ points in convex position that are invariant under the rotation by $2\pi/m$ about a point have
+$32$, $31$, $28$, $31$ and $30$ points for $m=2,\dots,6$, and at most the centre for $m\ge7$; those invariant under a
+reflection have at most $32$, and $32$ occurs. Of the upper bounds behind these values, the half-turn, threefold and
+fourfold ones are Lean-checked modulo 2,345, 387 and one CERTIFIED verdicts, respectively, the fivefold one with no
+hypotheses, and the mirror one without SAT input. Lean-checked with no hypotheses and no SAT input: for $k\ge3$ the
+largest mirror-symmetric sets in general position without a convex $k$-gon have $2N(k,k/2,k)+2$ points for even $k$
+and $2N(k,(k+1)/2,k)$ points for odd $k$, where $N(n,a,b)$ is the Erd\H{o}s--Tuza--Valtr function, namely
+$2,4,8,12,32,46$ points for $k=3,\dots,8$; for $k\ge3$ a set of $2^{k-2}$ points in general position that is invariant
+under the half-turn about the origin and contains no $k$ points in convex position exists if and only if $k\ne4$, and
+existence also follows from published work; in a set of at least $33$ points in general position without $7$ points
+in convex position, every split into two parts of at least two points, seen from a point outside its convex hull or
+from a direction, is unbalanced (one part is a convex chain of at most $6$ points), and some $33$-point such set has
+such a split if and only if $N(7,5,7)\ge27$; and an abstract order type on twelve labels with a fixed-point-free
+symmetry of order~$3$, six labels in abstract convex position and no seven, is not realizable by points of the plane
+while every deletion of one label is realizable. Its minimality under contractions is not checked in Lean, and its
+novelty is not established.
+
+The fivefold bound was reported earlier by Dumitru, with priority. The fourfold statement, for $32$ points, is due to
+Subercaseaux, Mackey, Qian and Heule, whom the project's records also credit with the fourfold maximum $28$. The mirror
+bounds for $7$ and $8$ points in convex position rest on Baek's peer-reviewed theorem. $\ES(7)$ stays open, and nothing
+here improves its bounds. Nothing here has been refereed or reviewed by a person. The proofs written in this paper are
+expositions of the Lean proofs, written and not refereed; where a result is Lean-checked, the Lean check as recorded is
+the evidence.
+\end{abstract}
+
+\phantomsection
+\section*{Results and what is and is not claimed}\label{sec:II-0}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+Table~\ref{tab:II-0.results} lists the results of this paper: rows C1--C11 of section~C of the index
+\dirn{RESULTS.md} of the project repository~\cite{Repo}, branch \texttt{main}, commit \texttt{997b1f3c9}. That index is
+the authority for their statements and status labels. The notions are those of Section~\ref{sec:II-2}. In particular,
+$N_{\mathrm{rot}}(m,k)$ and $N_{\mathrm{refl}}(k)$ are the symmetric maxima of Definition~\ref{def:S-DEF.symmax}, and
+$N(n,a,b)$ is the Erd\H{o}s--Tuza--Valtr function of Definition~\ref{def:S-MIRROR.etv}. A convex $k$-gon of a point set
+is a $k$-element subset in convex position; other points of the set may lie inside it. The status labels are those of
+the index, quoted in Section~\ref{sec:S-DEF.labels}; Definition~\ref{def:S-VERDICT.modulo} says how we read a label
+``Lean-checked modulo $N$ CERTIFIED verdicts'', and Section~\ref{sec:II-2.verdicts} says which theorem of this paper
+takes which verdicts.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.035\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}
+  >{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.195\linewidth}
+  >{\raggedright\arraybackslash}p{0.085\linewidth}@{}}
+\caption{The results of this paper. \emph{Row}: the row of section~C of \dirn{RESULTS.md}. \emph{Statement}: the
+Lean form of the result in words, with all its hypotheses; a verdict is the unsatisfiability of one printed CNF text
+(Section~\ref{sec:II-2.verdicts}). \emph{Status}: excerpts of the Status cell of the row, quoted word for word and in
+the order of the cell; ``\dots'' marks text left out, and the full cell is in \dirn{RESULTS.md}. For rows C1 and C4 the
+words of the record FIVELEAN20261201 on review are added (Section~\ref{sec:S-DEF.labels}): the review by AI models
+named in row C1 covered the record THMA20261201, whose forms of Theorem~A take 2,733 verdicts. Every row that is
+Lean-checked modulo verdicts (C1, C2, C3, C5, C7) also rests on the trust items (E1)--(E6) of
+Definition~\ref{def:S-VERDICT.trust}, of which (E3) is tested, not proved; the records list them (THMA20261201, \S5,
+for the texts of rows C1--C3; FORMAL20261122\slash fourfold for row C5; both for row C7). \emph{Lean; record}: the
+Lean declarations that carry the label, and the records, which are directories under
+\dirn{archive/es7-2026-10-19/results}. \emph{Here}: where this paper proves the result.}\label{tab:II-0.results}\\
+\toprule
+row & statement & status (\dirn{RESULTS.md}, excerpts) & Lean; record & here\\
+\midrule
+\endfirsthead
+\toprule
+row & statement & status (\dirn{RESULTS.md}, excerpts) & Lean; record & here\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+C1 &
+\emph{Theorem~A.} Let $S$ be a set of at least $33$ points in general position, and let $g\ne\mathrm{id}$ be an
+isometry, or an affine bijection, of the plane with $g(S)\subseteq S$. Then $S$ contains a convex $7$-gon, provided the
+2,345 half-turn verdicts of row C3 and the threefold verdicts of row C2 hold (387 texts for the splitting depth $d=1$,
+the one certified): 2,732 verdicts. The forms in Mathlib's Euclidean plane take 2,733 verdicts (also the fivefold
+text); the records state no such form with 2,732. Sharp by row C7. &
+``Lean-checked modulo 2,732 CERTIFIED verdicts since 1 Dec'' \dots{} ``trust items E1--E6 (E3 tested, not proved).
+Reviewed by AI models, not by a person.'' FIVELEAN20261201: ``Not refereed; not reviewed by anyone.'' &
+\lean{Five.theoremA}, \lean{Five.theoremA_affine}; with 2,733 verdicts \lean{rowC1_isometry}, \lean{rowC1_affine},
+\lean{ThmA.theoremA}. FIVELEAN20261201, THMA20261201, SYMLEAN &
+\S\ref{sec:II-3} (reduction, Thm.~\ref{thm:II-3.1}), \S\ref{sec:II-8}, Thm.~\ref{thm:II-8.1}\\
+\midrule
+C2 &
+Every set of at least $32$ points in general position that is invariant under a rotation of order~$3$ about some point
+contains a convex $7$-gon, provided the threefold verdicts hold (387 texts for $d=1$). In Lean the rotation is
+$z\mapsto c+w(z-c)$ with $w$ a primitive cube root of unity. So $N_{\mathrm{rot}}(3,7)\le31$. The Result cell says
+$33$ points; no such set has $32$ points. &
+``Lean-checked modulo 387 CERTIFIED verdicts since 1 Dec'' &
+\lean{rowC2}. THMA20261201 &
+\S\ref{sec:II-5}, Thm.~\ref{thm:II-5.2}\\
+\midrule
+C3 &
+Every set of at least $33$ points in general position that is invariant under the half-turn about some point contains
+a convex $7$-gon, provided the 2,345 half-turn verdicts hold. So $N_{\mathrm{rot}}(2,7)\le32$. The Result cell says
+$34$ points; no such set has $33$ points. &
+``Lean-checked modulo 2,345 CERTIFIED verdicts since 1 Dec'' &
+\lean{Ang.Geo.halfTurn_heptagon_of_verdicts}. THMA20261201 &
+\S\ref{sec:II-5}, Thm.~\ref{thm:II-5.1}\\
+\midrule
+C4 &
+Every set of at least $32$ points in general position that is invariant under a rotation of order~$5$ about some point
+contains a convex $7$-gon. No hypotheses. In Lean the rotation is $z\mapsto c+w(z-c)$ with $w$ a primitive fifth root
+of unity. So $N_{\mathrm{rot}}(5,7)\le31$. The Result cell says at least $35$ points; no such set has $32$, $33$ or
+$34$ points. &
+``Lean-checked since 1 Dec, no hypotheses and no SAT verdict'' \dots{} ``B. C. Dumitru (arXiv:2512.24061) reported
+this bound earlier, which has priority; his proofs are not public''. FIVELEAN20261201: ``Not refereed; not reviewed by
+anyone.'' &
+\lean{Five.rowC4}. FIVELEAN20261201 &
+\S\ref{sec:II-6}, Thm.~\ref{thm:II-6.1}\\
+\midrule
+C5 &
+Every set of at least $29$ points in general position that is invariant under the rotation by $\pi/2$ or by $3\pi/2$
+about some point contains a convex $7$-gon, provided one verdict holds: the fourfold text, encoder~B with $1{,}479$
+kernel-checked cuts. So $N_{\mathrm{rot}}(4,7)\le28$. &
+``Lean-checked modulo one CERTIFIED verdict since 30 Nov'' \dots{} ``The statement is due to Subercaseaux, Mackey, Qian
+and Heule (arXiv:2506.00224, \S6.2); this record adds its Lean check'' &
+\lean{EncB.Cut4.fourfold_heptagon_order4_of_text}; for $\pi/2$ \lean{EncB.Cut4.fourfold_heptagon_of_text}.
+FORMAL20261122\slash fourfold &
+\S\ref{sec:II-7}, Thm.~\ref{thm:II-7.1}, Cor.~\ref{cor:II-7.order4}\\
+\midrule
+C6 &
+Every set in general position that is invariant under the reflection in some line and contains no convex $7$-gon has
+at most $32$ points: $N_{\mathrm{refl}}(7)\le32$. No hypotheses. &
+``Lean-checked without SAT input: it follows from Baek's theorem (Eur. J. Combin. 124 (2025) 104085; the repository's
+adapted formalization) through the mirror reduction'' &
+\lean{MirrorOdd.mirror_seven_line}. SYMLEAN\slash mirror &
+\S\ref{sec:II-4}, Thm.~\ref{thm:II-4.1}\\
+\midrule
+C7 &
+Provided the 2,732 verdicts of row C1 and the fourfold verdict of row C5 hold (2,733 in all): among the sets in general
+position without a convex $7$-gon, the largest that are invariant under the rotation by $2\pi/m$ about some point have
+$32$, $31$, $28$, $31$ and $30$ points for $m=2,3,4,5,6$, and the largest that are invariant under the reflection in
+some line have $32$ points. For $n\ge7$, a set that is invariant under the rotation by $2\pi/n$ about a point $c$ and
+contains no convex $7$-gon is contained in $\{c\}$; general position is not needed. By
+Lemma~\ref{lem:S-DEF.order}(b), a written step, the values are $N_{\mathrm{rot}}(m,7)$. The form in ROWC7LEAN20261201
+takes 2,734 verdicts (also the fivefold text). &
+``Lean-checked modulo 2,733 CERTIFIED verdicts since 1 Dec, as one theorem'' \dots{} ``the verdicts of C1 (2,732) and
+of C5 (1). The mirror value and the orders at least 7 need none. Lower bounds: EXACT point sets, each checked by two
+exact methods, and Lean-checked since 26 Nov (kernel evaluation, standard axioms)'' &
+\lean{Five.rowC7}; with 2,734 verdicts \lean{RowC7.rowC7}. FIVELEAN20261201, ROWC7LEAN20261201, LEANLB7\_20261126,
+SYMMAX, SYM2 &
+\S\ref{sec:II-8}, Thm.~\ref{thm:II-8.2}; App.~\ref{sec:II-B}\\
+\midrule
+C8 &
+For every $j\ge2$ the maxima exist, and $N_{\mathrm{refl}}(2j)=2N(2j,j,2j)+2$ and
+$N_{\mathrm{refl}}(2j-1)=2N(2j-1,j,2j-1)$. Moreover $N_{\mathrm{refl}}(k)=2,4,8,12,32,46$ for $k=3,\dots,8$. No
+hypotheses. &
+``Lean-checked since 1 Dec, no hypotheses, no SAT input'' \dots{} ``Not refereed'' &
+\lean{MirrorGen.mirror_even}, \lean{MirrorGen.mirror_odd}, \lean{MirrorValues.values}. MIRRORGEN20261201,
+MIRRORVALUES20261201 &
+\S\ref{sec:II-4}, Thm.~\ref{thm:II-4.2}\\
+\midrule
+C9 &
+Let $S$ be a set of at least $33$ points in general position without a convex $7$-gon, $z$ a point outside the convex
+hull of $S$ or a nonzero direction, and $S=A\cup B$ a $z$-split with $|A|,|B|\ge2$ (Section~\ref{sec:II-9}). Then $B$ is a
+$z$-cap of at most $6$ points in convex position, no three of which form a $z$-cup, and $A$ has at least $|S|-6$ points
+and contains a $z$-$4$-cap but no $z$-$5$-cap; or the same holds with $A$ and $B$, and caps and cups, exchanged.
+Moreover, some $33$-point set in general position without a convex $7$-gon has such a split if and only if
+$N(7,5,7)\ge27$; in Lean: some $27$ points in general position with distinct $x$-coordinates contain no $5$-cap and no
+convex $7$-gon. No hypotheses. &
+``Lean-checked since 1 Dec, no hypotheses, no SAT input'' \dots{} ``The 27-point witness and the split counts are
+EXACT. Not refereed'' &
+\lean{Split.split_theorem}, \lean{Split.split_iff_etv}. SPLITLEAN20261201, ES7SPLIT &
+\S\ref{sec:II-9}, Thms.~\ref{thm:II-9.1}, \ref{thm:II-9.2}\\
+\midrule
+C10 &
+For $k\ge3$, a set of $2^{k-2}$ points in general position that is invariant under the half-turn about the origin and
+contains no convex $k$-gon exists if and only if $k\ne4$. For another centre, translate (Remark~\ref{rem:S-DEF.centre},
+a written step). &
+``Lean-checked since 1 Dec for every k, no hypotheses, no SAT input'' \dots{} ``Existence also follows from published
+work (Valtr's construction as described by Baek and Balko; the fourfold 16-point sets of Subercaseaux, Mackey, Qian and
+Heule).'' \dots{} ``Not refereed'' &
+\lean{Central.central_iff}. CENTRALLEAN20261201 &
+\S\ref{sec:II-10}, Thm.~\ref{thm:II-10.1}\\
+\midrule
+C11 &
+There is an abstract order type $\chi$ on $12$ labels, that is, an alternating sign function on triples of labels,
+nonzero on distinct labels, acyclic and satisfying the three-term Grassmann--Pl\"ucker sign conditions, with a
+fixed-point-free symmetry of order~$3$, such that $\chi$ is not realizable by points of the plane, every deletion of one
+label is realizable, some $6$ labels are in abstract convex position and no $7$ are. The Result cell says ``minimal'';
+in Lean only the deletions of one label are checked. &
+``Lean-checked since 1 Dec, standard axioms, no SAT input'' \dots{} ``the contraction minors and the group of the
+reorientation class (the note's item 3) are not in Lean. Also EXACT (standard-library verifiers); novelty not
+established'' &
+\lean{Minimal12.minimal12}. MIN12LEAN20261201 &
+\S\ref{sec:II-11}, Thm.~\ref{thm:II-11.1}\\
+\end{longtable}}
+
+\paragraph{What is and is not claimed.} The results are computer-assisted, and none of them has been refereed. The
+index says: ``Nothing here has been refereed.'' (\dirn{RESULTS.md}, line~5), and ``no result of this project has been
+refereed by a journal or an outside reviewer'' (lines 55--56). No person has reviewed them either: the records of the
+Lean checks of this paper either say so or report reviews by AI models only. In the words of the index, ``some records
+say that a step was checked by an AI model consulted for review; that model is never a person'', and ``\,`independent
+review', `internal review', `reviewer' and `referee' or `refereed' in the project's own records mean a review by AI
+models, never by a person'' (\dirn{RESULTS.md}, lines 45--50). The label of row C1 says so for that row. The results
+do not touch the unrestricted problem: ``ES(7) itself is open, and nothing here improves its unrestricted bounds.''
+(\dirn{RESULTS.md}, lines 125--126). Theorem~A excludes symmetric counterexamples to $\ES(7)=33$; it says
+nothing about sets without a symmetry.
+
+Each result carries, in Table~\ref{tab:II-0.results} and in the status line under its theorem, the label of its row,
+word for word; a label is never strengthened, and ``modulo'' is never dropped (Section~\ref{sec:S-DEF.labels}). Six
+rows, C4, C6, C8, C9, C10 and C11, are recorded as Lean-checked without verdict hypotheses, in Lean~4~\cite{Lean4} with
+Mathlib~\cite{Mathlib} and the three standard axioms only. Five rows, C1, C2, C3, C5 and C7, are recorded as
+Lean-checked modulo CERTIFIED verdicts. Their Lean theorems take as hypotheses that explicit CNF formulas are
+unsatisfiable. The formulas are defined in Lean and printed as DIMACS texts by programs compiled from Lean
+(Section~\ref{sec:S-VERDICT}). For each of them the verified checker \cakelpr{}~\cite{CakeLPR} accepted an LRAT
+proof~\cite{LRAT17} found by CaDiCaL~\cite{CaDiCaL}, and a second checker accepted the same proof; the second check is
+not the certificate. For these rows the encoding is part of the Lean proof: the step from a symmetric point set
+without a convex $7$-gon to a model of the formulas is Lean-checked, not a written argument. What lies between a
+certified file and a Lean hypothesis is listed as the trust items (E1)--(E6) (Definition~\ref{def:S-VERDICT.trust}).
+Among them, (E3), that \cakelpr{} reads each file as the Lean parser does, was tested on every text and is not proved.
+The numbers of verdicts count the texts in the lists that the records print; the Lean end theorems quantify over
+these lists without stating their lengths, and the threefold number 387 is that of the splitting depth $d=1$, the one
+certified (Section~\ref{sec:II-2.verdicts}). The proofs behind the
+verdicts are kept outside the repository and are not public; the records keep their hashes, and a public deposit is
+an open item (Section~\ref{sec:S-CERT.storage}, Appendix~\ref{sec:II-A} and~\cite{Supp}).
+
+Some steps are not in Lean; where they are used, they are labelled as written proofs. Those that affect the
+statements of Table~\ref{tab:II-0.results} are the following. In rows C2 and C4 Lean states the invariance under the
+map $z\mapsto c+w(z-c)$ with $w$ a primitive cube or fifth root of unity; that these maps are exactly the rotations of
+order $3$ or $5$ about $c$ is Lemma~\ref{lem:S-DEF.order}(c). Row C7
+is stated in Lean for the rotation by $2\pi/m$; a set is invariant under a rotation of order $m$ about a point $c$ if
+and only if it is invariant under the rotation by $2\pi/m$ about $c$ (Lemma~\ref{lem:S-DEF.order}(b)). Row C10 is
+stated in Lean for the half-turn about the origin; any other centre follows by translation
+(Remark~\ref{rem:S-DEF.centre}). In row C9 the Lean form of $N(7,5,7)\ge27$ asks for $27$ points
+with distinct $x$-coordinates, no $5$-cap and no convex $7$-gon; that this is $N(7,5,7)\ge27$ is a written step
+(subsets keep these properties, and a $7$-cup is a convex $7$-gon). Further results of the record ES7SPLIT,
+among them the $27$-point witness and the split counts, are EXACT computations or written proofs, not Lean-checked. In
+row C11 the contraction minors and the group of the reorientation class are not in Lean, so the word ``minimal'' of
+its Result cell is Lean-checked for deletions of one label only. The forms of Theorem~A in Mathlib's Euclidean plane
+take 2,733 verdicts; the records state none with 2,732. Where a Result cell of the index gives other numbers of points
+than the Lean theorem (rows C2, C3 and C4: $33$, $34$ and at least $35$ points, against at least $32$, $33$ and $32$),
+the theorems of this
+paper state the Lean form; by counting orbits, the two agree on the sizes that such sets can have.
+
+The proofs in this paper are expositions: written, not refereed. They follow the Lean proofs, but they are not checked
+by machine. Where a result is Lean-checked, the Lean check, as the records report it, is the evidence; the prose adds
+none. Where a step is written only, its label says so.
+
+No statement here is a priority claim. The fivefold bound (row C4) was reported earlier by Dumitru~\cite{Dum25}, with
+priority, and his proofs are not public. The fourfold statement (row C5) is due to Subercaseaux, Mackey, Qian and
+Heule~\cite[\S6.2]{SMQH25} for $32$ points, and the record SYMMAX credits them with the fourfold maximum $28$ of row
+C7 (``the statement is theirs; our file is an explicit realization''). The Lean proofs of the mirror classes of
+Theorem~A, of rows C6 and C9, of the mirror value of row C7 and of the values of row C8 for $k=7$ and $k=8$ use Baek's
+theorem~\cite[Theorem~1.6]{Bae25}, published in a peer-reviewed journal. They use it in the repository's adaptation
+of Baek's own Lean formalization~\cite{BaeLean}, with bridge lemmas adapted from Schroeder's version-1
+archive~\cite{Sch26} (Remark~\ref{rem:S-MIRROR.port}). The existence statement of row C10 also follows from published
+work: Valtr's construction as described by Baek and Balko~\cite{BB25}, and the fourfold $16$-point sets
+of~\cite{SMQH25}. Minimal nonrealizable oriented matroids and product certificates are
+classical~\cite{BS89MZ,BR90}, as the note \dirn{docs/MINIMAL12_OBSTRUCTION.md} says; the novelty of the example of row
+C11 is not established. Section~\ref{sec:II-1.credit} gives the credits in full.
+
+The Status cells of rows C1--C6 also name other encoders, formulas, certificates and recorded verdicts: earlier
+evidence, earlier or superseded routes, or a different formula. The proofs of this paper do not use them;
+Appendix~\ref{sec:II-C} describes them as history, with their own labels.
+Records that exist only on branches not merged into \texttt{main} are not results of this paper;
+Section~\ref{sec:II-1.unmerged} names those that concern it. The authority is the index on branch \texttt{main} at commit
+\texttt{997b1f3c9}~\cite{Repo}; the records are listed in~\cite{Supp}.

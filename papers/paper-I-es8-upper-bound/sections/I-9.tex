@@ -1,0 +1,413 @@
+% Paper I, unit I-9 (papers/paper-I-es8-upper-bound/sections/I-9.tex): open problems. Writer draft, 4 December 2026.
+% Primary source (PLAN outline row I-9): RESULTS.md, lines 168-180 (the item on ES(8) of the list "Open problems").
+% Other sources (repository, branch main @ 997b1f3c9; R/ = archive/es7-2026-10-19/results/):
+%   RESULTS.md:5, 22-27, 33-58, 75-89, 93, 97, 119, 121, 166-182;
+%   R/ES8UPPER20261105/README.md:9-28 and pilot/witness_solutions.jsonl (second line: the 71-hole vector);
+%   R/ES8SLACK/README.md:6-13, 112-160, 200-213 and witnesses.json (field "notes");
+%   docs/ES8_REMAINING.md:3-16, 75-85; math.md:1244-1248;
+%   R/ES306N20261119/README.md:3-11, 97-139 (the abandoned budget-65 campaign);
+%   R/ES303N20261120/README.md:57-68 and BalancedBudgetsZZsN.lean:19-113; R/ES305N20261119/LemmaZ.lean:20,
+%   FixedStatesZ.lean:55, 59; R/FORMAL20261122/comp-audit/AUDIT.md:13, 20-21, 259-261;
+%   R/CLEANUP20261126/README.md:39; R/STATUS20261127/README.md:6-7;
+%   R/N66N20261113/README.md:63-67, 202-205; R/FORMAL20261122/n66-l15-rows/lean/N66R15Geo/Final.lean:22-25;
+%   R/FORMAL20261122/combined/src/Combined/ES302Final.lean:12-32; R/FORMAL20261122/res118/lean/Res118/Glue.lean:131;
+%   experiments/omission-global-assembly-2026-10-10/BalancedBudgets.lean:9-40;
+%   experiments/omission-residual32-bridge2650-2026-10-11/Residual32Bridge2650/Rows.lean:38-121;
+%   experiments/omission-cover-certificates-2026-10-10/BalancedCoverCutsV2.lean:3598-3601;
+%   experiments/omission-compact-checker-2026-11-05/assembly/Final310Compact.lean:5-13;
+%   experiments/omission-final313-2026-10-11/Final313/Final.lean:16; ErdosSzekeres/Omission/PopulationBounds.lean:29-32;
+%   ErdosSzekeres/Omission/Partition.lean:179-189;
+%   experiments/es8-lower-bound-search-2026-10-11/README.md:1-65, 67-136, 226-273; R/ES8SAT/README.md:1-25;
+%   inv/PLAN.md sections 0-2, 3 (row I-9, 3.1, 3.2, 3.3), 7.1; inv/CRITIC.md; inv/inv-A-es8-upper.md 4.4, 6.1, 11;
+%   inv/inv-LIT-credits.md 2.A, 2.E, 3.4.2.
+% refs out: thm:I-1.1 (Theorem I.1 of PLAN 3.1 = row A1: 310 points force a convex octagon), thm:I-1.2 (Theorem I.2 of
+%   PLAN 3.2: ES(8) <= 302, Lean-checked modulo 2,759 SAT verdicts), sec:I-1, sec:I-3, sec:I-4, sec:I-5, sec:I-6,
+%   sec:I-7, sec:I-B; shared blocks (included by I-2 and I-7): def:S-DEF.config, def:S-DEF.cap, def:S-DEF.conjecture,
+%   lem:S-DEF.es, tab:S-DEF.notation, def:S-VERDICT.trust, rem:S-VERDICT.reading.
+% Labels defined here: sec:I-9, sec:I-9.1, sec:I-9.2, sec:I-9.3, def:I-9.1, lem:I-9.2, prop:I-9.3, prop:I-9.4,
+%   prop:I-9.5, tab:I-9.1. (The numbers follow the order of the environments in this section.)
+% Requests to other units: build/requests/I-9.txt (two disagreements between RESULTS.md and records, for I-OPEN).
+
+\section{Open problems}\label{sec:I-9}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+The index of results of the repository~\cite{Repo}, \dirn{RESULTS.md}, ends with a list of open problems (lines
+166--196). This section treats its item on $\ES(8)$ (lines 168--180) and the questions that the proofs of
+Theorems~\ref{thm:I-1.1} and~\ref{thm:I-1.2} leave open. The other items of that list concern convex heptagons,
+symmetric point sets and convex $k$-gons for $k\ge9$; they are outside the scope of this paper. The item opens with the
+present bounds: ``65 $\le$ ES(8) $\le$ 310 (B3, A1); ES(8) $\le$ 302 is Lean-checked modulo 2,759 SAT verdicts (see the top of
+this file).'' (lines 168--169). Here B3 is the row of the lower bound $\ES(8)\ge2^{6}+1=65$ of Erd\H{o}s and
+Szekeres~\cite{ES61} (Lemma~\ref{lem:S-DEF.es}(d)), A1 is the row of Theorem~\ref{thm:I-1.1}, and the bound $302$ is
+Theorem~\ref{thm:I-1.2}, whose label is ``Lean-checked modulo 2,759 SAT verdicts certified by cake\_lpr''
+(\dirn{RESULTS.md}, line~25). No bound on $\ES(8)$ is improved in this section. It describes what the records show about
+the limits of the method of the two theorems (Sections~\ref{sec:I-9.1} and~\ref{sec:I-9.2}) and about the lower side
+(Section~\ref{sec:I-9.3}), and it states the open problems that follow from them.
+
+\paragraph{Problem A (the value of $\ES(8)$).} Determine $\ES(8)$. The Erd\H{o}s--Szekeres conjecture
+(Definition~\ref{def:S-DEF.conjecture}) predicts $\ES(8)=2^{8-2}+1=65$, that is, every set of $65$ points in general
+position contains a convex octagon. A set of $65$ points in general position without a convex octagon would disprove
+the conjecture. The repository's status page says of the lower bound $65$: ``Raising it would disprove the
+Erd\H{o}s--Szekeres conjecture.'' (\dirn{docs/ES8_REMAINING.md}, line~79.) Its guide for reviewers adds about the two
+upper bounds: ``These are upper bounds only. ES(8) = 65, the conjectured value, is open.'' (\dirn{REVIEW.md}, \S5.)
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The upper side: what the two catalogs can give}\label{sec:I-9.1}
+
+Both theorems bound the two parts of an octagon-free set separately (Section~\ref{sec:I-3}). We recall the notions of
+Sections~\ref{sec:I-3} and~\ref{sec:I-4} that this subsection uses. A \emph{balanced configuration} is an ordered
+configuration (Definition~\ref{def:S-DEF.config}) that has no $7$-cap and no $7$-cup (Definition~\ref{def:S-DEF.cap})
+and whose point set contains no convex octagon. A \emph{residual configuration} is an ordered configuration that has
+no $6$-cap and no junction in the sense of Section~\ref{sec:I-3} and whose point set contains no convex octagon. The
+points of a balanced configuration occupy pairwise distinct states among the $252$ \emph{balanced states}, and the points
+of a residual configuration pairwise distinct states among the $154$ \emph{residual states} (Section~\ref{sec:I-4}). A
+\emph{row} of a catalog is a pair $(T,d)$ of a set $T$ of states and a natural number $d$, its demand. A vector
+$h\in\{0,1\}^{Q}$, where $Q$ is the set of states of the catalog, \emph{satisfies} the row if $\sum_{i\in T}h_i\ge d$. The
+\emph{holes} of $h$ are the states $i$ with $h_i=1$, and $|h|=\sum_{i\in Q}h_i$ is their number. The \emph{hole vector}
+of a configuration has $h_i=1$ exactly for the states $i$ that no point of the configuration occupies; a configuration
+with $n$ points therefore has a hole vector with $|Q|-n$ holes, and its hole vector satisfies every row of its catalog
+(Section~\ref{sec:I-4}). The balanced catalog consists of ``3,131 balanced rows (2,685 geometric rows and 446 checked
+cuts) over 252 states'', the residual catalog of ``2,650 residual rows over 154 states'' (\dirn{RESULTS.md}, lines
+88--89). The cuts follow from the geometric rows for $0/1$ vectors: every $h\in\{0,1\}^{252}$ that satisfies the $2{,}685$
+geometric rows satisfies the $446$ cuts (Sections~\ref{sec:I-4} and~\ref{sec:I-5}; Table~\ref{tab:I-9.1}). The omission
+method, the original state catalogs, the projective reduction and the minimum-slope partition come from Schroeder's
+version-1 archive~\cite{Sch26}, as Section~\ref{sec:I-1} states; Appendix~\ref{sec:I-B} gives the attribution of the
+catalogs.
+
+\begin{definition}[exclusion at a budget]\label{def:I-9.1}
+Let $b\in\mathbb{N}$.
+\begin{enumerate}[label=(\alph*)]
+\item $\mathrm{Excl}_{\mathrm{bal}}(b)$ is the statement: no vector $h\in\{0,1\}^{252}$ with $|h|\le b$ satisfies all
+  $2{,}685$ geometric rows of the balanced catalog.
+\item $\mathrm{Excl}_{\mathrm{res}}(b)$ is the statement: no vector $h\in\{0,1\}^{154}$ with $h_0=0$ (state $0$
+  occupied) and $|h|\le b$ satisfies all $2{,}650$ rows of the residual catalog.
+\end{enumerate}
+\end{definition}
+
+By the remark on the cuts above, (a) does not change if all $3{,}131$ balanced rows are required. Both statements are
+monotone: if $\mathrm{Excl}_{\mathrm{bal}}(b)$ holds and $b'\le b$, then $\mathrm{Excl}_{\mathrm{bal}}(b')$ holds,
+because a vector with at most $b'$ holes has at most $b$ holes; the same holds for $\mathrm{Excl}_{\mathrm{res}}$. The
+Lean forms of both definitions are named in Table~\ref{tab:I-9.1}. The following lemma is the composition of the proof
+of Theorem~\ref{thm:I-1.1} (Section~\ref{sec:I-6}) with the two budgets left free.
+
+\begin{lemma}[budgets and bounds]\label{lem:I-9.2}
+Let $b\le250$ and $b'\le153$ be natural numbers such that $\mathrm{Excl}_{\mathrm{bal}}(b)$ and
+$\mathrm{Excl}_{\mathrm{res}}(b')$ hold. Then every balanced configuration has at most $251-b$ points, every residual
+configuration has at most $153-b'$ points, and every set of at least $406-b-b'$ points in general position contains a
+convex octagon.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{ErdosSzekeres.Omission.Compact310.forces_convex_octagon_310}, row~A1), for
+each of the three implications of the proof, which the Lean theorems state for arbitrary budgets and bounds; the
+composition is part of row~B5, ``Lean-checked (library, CI)''; the arithmetic that joins the three implications:
+written proof, not refereed}{\lean{OmissionBalanced.balanced_bound_of_hole_budget},
+\lean{OmissionResidual32Bridge2650.residual_bound_of_excludes2650},
+\lean{ErdosSzekeres.Omission.Partition.forces_of_population_bounds}}{\dirn{experiments/omission-global-assembly-2026-10-10},
+\dirn{experiments/omission-residual32-bridge2650-2026-10-11}, \dirn{experiments/omission-compact-checker-2026-11-05}}
+
+\begin{proof}
+We follow the Lean proof.
+
+\emph{Balanced part.} Let a balanced configuration have $n$ points and let $h$ be its hole vector. Then $h$ satisfies
+the $2{,}685$ geometric rows and $|h|=252-n$. If $n\ge252-b$, then $|h|\le b$, and $h$ contradicts
+$\mathrm{Excl}_{\mathrm{bal}}(b)$. Hence $n\le251-b$.
+
+\emph{Residual part.} Let a residual configuration have $n$ points. If $n=0$, then $n\le153-b'$. If $n\ge1$, the state
+$0$ is occupied (Section~\ref{sec:I-4}), so the hole vector $h$ has $h_0=0$; it satisfies the $2{,}650$ residual rows,
+and $|h|=154-n$. If $n\ge154-b'$, then $|h|\le b'$, and $h$ contradicts $\mathrm{Excl}_{\mathrm{res}}(b')$. Hence
+$n\le153-b'$.
+
+\emph{Composition.} Put $B=251-b\ge1$ and $R=153-b'$. The projective chart, the minimum-slope partition and the
+population composition of Section~\ref{sec:I-3} show: if every balanced configuration has at most $B$ points, every
+residual configuration has at most $R$ points and $B+R\ge1$, then every set of at least $B+R+2$ points in general position
+contains a convex octagon. Since $B+R+2=406-b-b'$, the lemma follows.
+\end{proof}
+
+The proof of Theorem~\ref{thm:I-1.1} is the case $(b,b')=(64,32)$: $406-64-32=310$, with an octagon-free set of at most
+$1+187+121=309$ points. The next proposition says how far the lemma can reach with the two catalogs as they stand.
+
+\begin{proposition}[the limits of the two catalogs]\label{prop:I-9.3}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item $\mathrm{Excl}_{\mathrm{res}}(32)$ holds, and $\mathrm{Excl}_{\mathrm{res}}(33)$ fails: there are vectors
+  $h\in\{0,1\}^{154}$ with $h_0=0$ and exactly $33$ holes that satisfy all $2{,}650$ residual rows. Hence
+  $\mathrm{Excl}_{\mathrm{res}}(b')$ holds if and only if $b'\le32$.
+\item $\mathrm{Excl}_{\mathrm{bal}}(64)$ holds, and $\mathrm{Excl}_{\mathrm{bal}}(71)$ fails: there is a vector
+  $h\in\{0,1\}^{252}$ with exactly $71$ holes that satisfies all $3{,}131$ balanced rows. Hence
+  $\mathrm{Excl}_{\mathrm{bal}}(b)$ holds for $b\le64$ and fails for $b\ge71$.
+\item Let $h_{\mathrm{bal}}^{\min}$ be the least number of holes of a vector in $\{0,1\}^{252}$ that satisfies the
+  $2{,}685$ geometric balanced rows. Then $65\le h_{\mathrm{bal}}^{\min}\le71$, and $\mathrm{Excl}_{\mathrm{bal}}(b)$
+  holds if and only if $b\le h_{\mathrm{bal}}^{\min}-1$.
+\item If $\mathrm{Excl}_{\mathrm{bal}}(b)$ and $\mathrm{Excl}_{\mathrm{res}}(b')$ hold, then
+  $406-b-b'\ge375-h_{\mathrm{bal}}^{\min}\ge304$, with equality in the first inequality for
+  $(b,b')=(h_{\mathrm{bal}}^{\min}-1,32)$. So Lemma~\ref{lem:I-9.2} gives the forcing number
+  $375-h_{\mathrm{bal}}^{\min}$, which lies between $304$ and $310$, and no smaller one.
+\end{enumerate}
+\end{proposition}
+\statusline{the first halves of (a) and (b): Lean-checked (as part of
+\lean{ErdosSzekeres.Omission.Compact310.forces_convex_octagon_310}, row~A1; for (a) also row~A5, ``Lean-checked on one
+machine''). The vectors in (a) and (b): EXACT, in the words of \dirn{RESULTS.md}, lines 171--174, ``an exact 71-hole
+vector satisfies all 3,131 balanced rows'' and ``33-hole vectors satisfy all 2,650 residual rows''; record's labels
+``Exact result of 5 November: a 71-hole balanced vector'' (ES8UPPER20261105) and ``exact computation ($\le$ 33)''
+(ES8SLACK, claim C3). The deductions in (a)--(d): written proof, not refereed}{\lean{E310.residual_excludes_32},
+\lean{E310.balanced_excludes_64} (generated declarations, see Table~\ref{tab:I-9.1}),
+\lean{ErdosSzekeres.Omission.residual_excludes_2650_zero}, \lean{ErdosSzekeres.Omission.Compact310.balanced_population_187};
+none for the vectors}{\dirn{archive/es7-2026-10-19/results/ES8UPPER20261105},
+\dirn{archive/es7-2026-10-19/results/ES8SLACK}, \dirn{experiments/omission-compact-checker-2026-11-05},
+\dirn{experiments/omission-final313-2026-10-11}}
+
+\begin{proof}
+(a) $\mathrm{Excl}_{\mathrm{res}}(32)$ is the residual exclusion that the proof of Theorem~\ref{thm:I-1.1} uses: an
+exact branch-and-bound certificate whose branch with state $0$ occupied has $437{,}579$ leaves, checked in Lean
+(Section~\ref{sec:I-5}; \dirn{RESULTS.md}, rows A1 and A5). The vectors are those of the record
+\dirn{archive/es7-2026-10-19/results/ES8SLACK} (its \S2), stored in its file \dirn{witnesses.json}: three vectors on
+the $154$ residual states, each with exactly $33$ holes and state $0$ occupied, that satisfy all $2{,}650$ rows. The
+record checks them with unbounded integer arithmetic, once with the hashes of the catalog asserted and once by a
+separately written program that compares the rows with the Lean catalog row by row (its \S2, ``Checks''). One of
+them is an assignment found by an earlier solver run, kept in
+\dirn{experiments/omission-residual32-cpsat-2026-10-11}. By monotonicity, $\mathrm{Excl}_{\mathrm{res}}(b')$ holds for
+$b'\le32$, and it fails for $b'\ge33$, since a vector with $33$ holes has at most $b'$ holes.
+
+(b) $\mathrm{Excl}_{\mathrm{bal}}(64)$ is the balanced exclusion that the proof of Theorem~\ref{thm:I-1.1} uses, checked
+in Lean through $4{,}096$ trees with $7{,}048{,}218$ leaves (Section~\ref{sec:I-5}; \dirn{RESULTS.md}, row A1). The
+vector is that of the record \dirn{archive/es7-2026-10-19/results/ES8UPPER20261105}: a $0/1$ vector with $71$ holes that
+``satisfies all 3,131 balanced constraints'', the second line of its file \dirn{pilot/witness_solutions.jsonl}. The
+record reports a direct check against the catalog file (SHA-256 \texttt{acaf6323}\dots): ``71 distinct states and 0 of
+3,131 constraints violated'' (its lines 21--25). The $3{,}131$ rows of that file are the $2{,}685$ geometric rows and the
+$446$ cuts (\dirn{RESULTS.md}, line~88; the record \dirn{archive/es7-2026-10-19/results/ES8SLACK} matches the rows of
+this file with the rows of the Lean library, with no mismatch, its \S3, ``Checks''). So the vector satisfies the
+geometric rows, and $\mathrm{Excl}_{\mathrm{bal}}(71)$ fails. The rest of (b) follows by monotonicity, as in (a).
+
+(c) By (b), some vector satisfies the geometric rows, so $h_{\mathrm{bal}}^{\min}$ is defined, and
+$h_{\mathrm{bal}}^{\min}\le71$. By definition, $\mathrm{Excl}_{\mathrm{bal}}(b)$ holds if and only if every vector that
+satisfies the geometric rows has more than $b$ holes, that is, if and only if $b<h_{\mathrm{bal}}^{\min}$. Since
+$\mathrm{Excl}_{\mathrm{bal}}(64)$ holds, $h_{\mathrm{bal}}^{\min}\ge65$.
+
+(d) By (a) and (c), $b'\le32$ and $b\le h_{\mathrm{bal}}^{\min}-1$, so
+$406-b-b'\ge406-(h_{\mathrm{bal}}^{\min}-1)-32=375-h_{\mathrm{bal}}^{\min}\ge375-71=304$. For
+$(b,b')=(h_{\mathrm{bal}}^{\min}-1,32)$ both statements hold by (a) and (c), $b\le70\le250$, and the forcing number of
+Lemma~\ref{lem:I-9.2} is $375-h_{\mathrm{bal}}^{\min}$, which is at most $375-65=310$.
+\end{proof}
+
+The vectors of Proposition~\ref{prop:I-9.3} are ``Boolean countermodels only; they are not point configurations''
+(\dirn{archive/es7-2026-10-19/results/ES8SLACK/witnesses.json}, field \texttt{notes}). They limit the method, not
+$\ES(8)$: ``That is a statement about this proof method, not about ES(8).''
+(\dirn{archive/es7-2026-10-19/results/ES8UPPER20261105/README.md}, lines 27--28.) In the words of the index, ``these
+rows cannot give better than ES(8) $\le$ 304'' (\dirn{RESULTS.md}, lines 171--172), and ``the residual side cannot improve
+without new geometric rows, since 33-hole vectors satisfy all 2,650 residual rows'' (lines
+173--174).\footnote{The record \dirn{archive/es7-2026-10-19/results/ES8SLACK} (\S4, 1 November 2026) states the same
+kind of ceiling, $375-h_{\mathrm{bal}}^{\min}$, for a wider class of arguments, which also use conditions on the states
+of the first points, and gives the value $303$ for the vector with $72$ holes known then. With the vector with $71$ holes
+of 5 November the formula gives $304=375-71$, the value of \dirn{RESULTS.md}
+(\dirn{archive/es7-2026-10-19/results/ES8UPPER20261105/README.md}, lines 26--28).} The record ES8SLACK also reports, as
+computational evidence, that each of its three residual vectors violates one or two valid rows that are not in the
+catalog (instances of the coupled templates of the library), and that a fourth vector with $33$ holes and state $0$
+occupied satisfies all $2{,}650$ rows and avoids every instance of the eight templates (its \S2, ``Caveat'', lines
+144--159). By this evidence, adding those template rows would not exclude every vector with $33$ holes.
+
+\paragraph{Problem B (the balanced optimum).} Determine $h_{\mathrm{bal}}^{\min}$, which lies between $65$ and $71$ by
+Proposition~\ref{prop:I-9.3}(c). In particular, decide $\mathrm{Excl}_{\mathrm{bal}}(65)$. If it holds, then
+Lemma~\ref{lem:I-9.2} with $(b,b')=(65,32)$ shows that $309$ points force a convex octagon, without any SAT verdict; an
+exclusion certificate checked in Lean as in the proof of Theorem~\ref{thm:I-1.1} would make this bound Lean-checked
+without hypotheses. The index says: ``balanced budget 65 has not been attempted'' (\dirn{RESULTS.md},
+line~170).\footnote{The record \dirn{archive/es7-2026-10-19/results/ES306N20261119} describes a campaign for balanced
+budget~65 over the $3{,}131$ balanced rows, started on 19 November 2026 (its \S6.1). It was ``stopped at 17:19 with 40
+contexts done'' (line~10), and the record's update of 23 November says that ``the open-partial budget-65 campaign is
+abandoned'' (line~3). No exclusion at budget~65 is recorded, so the problem stays open either way. We follow
+\dirn{RESULTS.md}, the authority for this paper, and record the difference here.}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Beyond the two catalogs: the route of Theorem~\ref{thm:I-1.2}}\label{sec:I-9.2}
+
+Theorem~\ref{thm:I-1.2} passes below the value $304$ of Proposition~\ref{prop:I-9.3}(d) by adding rows to both catalogs
+(Section~\ref{sec:I-7}). On the balanced side, Lemmas~Z and~Z$^{*}$ give, for two sets $Z$ and $Z^{*}$ of $70$ balanced
+states each, the rows ``at least $70-B$ holes in $Z$'' and ``at least $70-B$ holes in $Z^{*}$'' whenever every ordered
+configuration with no $6$-cap, no $6$-cup and no convex octagon has at most $B$ points; with $B=54$ an exclusion at
+budget $69$ gives the balanced bound $251-69=182$. On the residual side, the row of Lemma~A, which rests on such a
+bound in the same way, and $2{,}025$ further rows, together with finite certificates checked in Lean, give the residual
+bound $118$. Then $182+118+2=302$. The theorem
+rests on SAT verdicts at two places: the bound $B=54$ is derived from $734$ of its $2{,}759$ verdicts ($105$ cube
+formulas and $629$ row-certificate formulas), and the $2{,}025$ residual rows from the other $2{,}025$
+(Section~\ref{sec:I-7}).
+
+\paragraph{Problem C (a bound below 310 without verdict hypotheses).} Prove that some number $N\le309$ of points forces a
+convex octagon, with a proof that is Lean-checked without hypotheses; in particular, remove the verdict hypotheses of
+Theorem~\ref{thm:I-1.2}. In the words of the repository's guide for reviewers, ``The Lean kernel does not check the 2,759
+unsatisfiability facts. They rest on cake\_lpr (E2), and E3 is tested but not proved.'' (\dirn{REVIEW.md}, \S5.) The
+trust items (E1)--(E6) of Definition~\ref{def:S-VERDICT.trust} remain for Theorem~\ref{thm:I-1.2}. A refutation checked
+by the Lean kernel itself leaves no verdict hypothesis and no trust item (Remark~\ref{rem:S-VERDICT.reading}(5)); no
+such check of the $2{,}759$ formulas is recorded. Problem~B, if $\mathrm{Excl}_{\mathrm{bal}}(65)$ holds, is one route to
+Problem~C.
+
+\paragraph{Problem D (the class with no $6$-cap and no $6$-cup).} Determine $N(8,6,6)$, the largest number of points of
+a set in general position with pairwise distinct $x$-coordinates, without a convex octagon, a $6$-cap or a $6$-cup (the
+function $N(n,a,b)$ of Table~\ref{tab:S-DEF.notation}; the records call this class N66). In particular, is
+$N(8,6,6)\le53$? The known bounds are $50\le N(8,6,6)\le54$, the upper one modulo verdicts:
+\begin{itemize}
+\item The block construction of Erd\H{o}s and Szekeres~\cite{ES61}, as extended by Erd\H{o}s, Tuza and
+  Valtr~\cite{ETV93,ETV96}, gives $N(n,a,b)\ge E(n,a,b)=\sum_{i=n-b}^{a-2}\binom{n-2}{i}$ for $2\le a,b\le n\le a+b-2$, and
+  Erd\H{o}s, Tuza and Valtr conjectured equality in this range.\footnote{The project read the technical report of
+  1993~\cite{ETV93}, not the journal version~\cite{ETV96}; see the notes of the two bibliography entries.} For
+  $(n,a,b)=(8,6,6)$ this gives $E(8,6,6)=\binom62+\binom63+\binom64=15+20+15=50$. The record
+  \dirn{archive/es7-2026-10-19/results/N66N20261113} builds such a set of $50$ points with exact coordinates (its
+  \S5: ``Exact ETV 50-point set for (a, b, n) = (6, 6, 8)'', line~204).
+\item Without SAT input, the cups--caps theorem of Erd\H{o}s and Szekeres~\cite{ES35} gives
+  $N(8,6,6)\le\binom84=70$. A record on an unmerged branch gives a smaller bound without SAT input; see the end of
+  Section~\ref{sec:I-1}.
+\item The proof of Theorem~\ref{thm:I-1.2} derives $N(8,6,6)\le54$ from $734$ of its verdicts, as above.
+\end{itemize}
+A smaller bound $B$ raises the demands $70-B$ of the rows of Lemmas~Z and~Z$^{*}$ and of the row of Lemma~A. The Lean
+library contains the next step of the route of Theorem~\ref{thm:I-1.2} as a theorem with three hypotheses.
+
+\begin{proposition}[a conditional step to $301$]\label{prop:I-9.4}
+Suppose that
+\begin{enumerate}[label=(\roman*)]
+\item every ordered configuration with no $6$-cap and no $6$-cup whose point set contains no convex octagon has at most
+  $53$ points, that is, $N(8,6,6)\le53$;
+\item no vector $h\in\{0,1\}^{252}$ with $h_0=h_1=0$ and $|h|\le70$ satisfies the $3{,}131$ balanced rows,
+  $\sum_{i\in Z}h_i\ge17$ and $\sum_{i\in Z^{*}}h_i\ge17$, where $Z$ and $Z^{*}$ are the sets of $70$ balanced states of
+  Lemmas~Z and~Z$^{*}$ (Section~\ref{sec:I-7});
+\item every residual configuration has at most $118$ points.
+\end{enumerate}
+Then every set of at least $301$ points in general position contains a convex octagon.
+\end{proposition}
+\statusline{record's label: ``Each theorem is Lean-checked as the implication it states''
+(\dirn{archive/es7-2026-10-19/results/FORMAL20261122/comp-audit/AUDIT.md}, line~13, whose list of audited statements
+includes this theorem); the same record says: ``This audit adds no evidence for any hypothesis and states no new
+bound.'' (line~21)}{\lean{OmissionBalancedZZsN.composition_301_n53}}{\dirn{archive/es7-2026-10-19/results/ES303N20261120},
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/comp-audit}}
+
+\begin{proof}
+We follow the Lean proof. Let a balanced configuration have $n$ points. If $n\le1$, then $n\le181$. Let $n\ge2$ and let
+$h$ be its hole vector. The points with index $0$ and $1$ occupy the states $0$ and $1$ (Section~\ref{sec:I-7}), so
+$h_0=h_1=0$. The vector $h$ satisfies the $2{,}685$ geometric rows (Section~\ref{sec:I-4}) and hence the $446$ cuts. By
+Lemmas~Z and~Z$^{*}$ with the bound~(i), at least $70-53=17$ states of $Z$ and at least $17$ states of $Z^{*}$ are holes
+(Section~\ref{sec:I-7}). Finally $|h|=252-n$. If $n\ge182$, then $|h|\le70$, and $h$ contradicts~(ii). Hence every
+balanced configuration has at most $181$ points. By~(iii) every residual configuration has at most $118$ points, and the
+composition of Section~\ref{sec:I-3} (as in the proof of Lemma~\ref{lem:I-9.2}) shows that every set of at least
+$181+118+2=301$ points in general position contains a convex octagon.
+\end{proof}
+
+Hypothesis (iii) holds modulo the $2{,}759$ verdicts of Theorem~\ref{thm:I-1.2}, whose proof derives the residual bound
+$118$ from them (Section~\ref{sec:I-7}; Table~\ref{tab:I-9.1}). Hypotheses (i) and (ii) are open; no record on the main
+branch establishes either. With the parametric form of Lemmas~Z and~Z$^{*}$ (Section~\ref{sec:I-7}), the exclusion~(ii)
+with the demands $16$ in place of $17$, together with $N(8,6,6)\le54$, would give the same conclusion. An exploratory
+search for that exclusion was stopped after ``98 of 16,384 contexts, no witness, no result claimed''
+(\dirn{archive/es7-2026-10-19/results/CLEANUP20261126/README.md}, line~39).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The lower side}\label{sec:I-9.3}
+
+``On the lower side no 65-point octagon-free set is known.'' (\dirn{RESULTS.md}, line~176.) The records test the
+$64$-point sets of the lower-bound construction for extensions by one point. The construction behind $\ES(8)\ge65$ joins
+blocks of points that are placed far to the right of and far above or below each other (\dirn{math.md}, \S1.1;
+Lemma~\ref{lem:S-DEF.es}(d)); $\mathrm{witness}(8)$ is the $64$-point set with integer coordinates that the script
+\dirn{scripts/es_lower_bound_witness.py} prints. The record
+\dirn{experiments/es8-lower-bound-search-2026-10-11} (``A family of stacking constructions'') varies the stacking tree,
+that is, the order in which the blocks are joined, and the realization of the blocks. It realizes $4{,}128$ such
+$64$-point sets with integer coordinates, which give $1{,}592$ order types up to relabelling and reflection, each checked for general position, pairwise distinct $x$-coordinates and a largest subset in
+convex position of exactly $7$ points; the sets that fit the coordinate bound of its test program represent
+$1{,}233$ of these order types.
+
+\begin{proposition}[one-point extensions of the stacking sets]\label{prop:I-9.5}
+Let $S$ be one of the $1{,}234$ sets of $64$ points tested in the record
+\dirn{experiments/es8-lower-bound-search-2026-10-11}: $\mathrm{witness}(8)$, a second realization of its order type,
+and one set for each of the other $1{,}232$ order types of the family that fit the coordinate bound.\footnote{\dirn{RESULTS.md}
+(lines 176--177) counts them as ``The 64-point witness and 1,232 further stacking constructions'', that is, one set for each of
+the $1{,}233$ order types; the record also tested a second realization of the order type of $\mathrm{witness}(8)$
+(lines 246 and 271--273 there).} Then $S$ contains no convex octagon, and for every point $p\notin S$ such that
+$S\cup\{p\}$ is in general position, $S\cup\{p\}$ contains a convex octagon.
+\end{proposition}
+\statusline{EXACT; \dirn{RESULTS.md}, lines 176--178: ``The 64-point witness and 1,232 further stacking constructions
+cannot be extended to 65 points without a convex octagon'', with the record linked as ``exact computation''. The record
+says: ``This is a finite exact computation by unverified C and Python code, cross-validated as above; it is not a Lean
+proof.''\footnote{The record's section on the family ends: ``A 65-point set without a convex octagon need not contain
+any of them. The results are evidence only.'' (lines 259--261.) These sentences concern the bearing of the tests on
+$\ES(8)$; the tests of the family use the same exact program as the test of $\mathrm{witness}(8)$ (lines 267--268), and
+\dirn{RESULTS.md} calls the extension tests an exact computation. We follow \dirn{RESULTS.md}.}}{none}{\dirn{experiments/es8-lower-bound-search-2026-10-11}}
+
+\begin{proof}
+We describe the finite computation of the record and why it decides the claim. That $S$ has no convex octagon is
+checked for each set (largest subset in convex position: $7$ points). Let $L$ be the set of the $\binom{64}2=2{,}016$
+lines through two points of $S$. If $S\cup\{p\}$ is in general position, then $p$ lies on no line of $L$, so it lies in
+an open face of the arrangement of $L$. For $a,b\in S$ the sign of $\orient(a,b,p)$ is the side of the line $ab$ on
+which $p$ lies, and it is constant on each face. Hence the face of $p$ determines the orientations of all triples of
+$S\cup\{p\}$. For a finite set $T$ in general position, a point $t\in T$ lies in $\conv(T\setminus\{t\})$ if and only if
+it lies in a triangle $uvw$ with $u,v,w\in T\setminus\{t\}$ (Carath\'eodory's theorem in the plane), and, since no three
+points of $T$ are collinear, this holds if and only if $\orient(u,v,t)$, $\orient(v,w,t)$ and $\orient(w,u,t)$ all have
+the sign of $\orient(u,v,w)$. So whether a subset of $S\cup\{p\}$ is in convex position depends only on the face of
+$p$, and it suffices to test one point in each face. Since $S$ has no convex octagon, a convex octagon of $S\cup\{p\}$
+contains $p$.
+
+The record's program takes, at every vertex $v$ of the arrangement and in every angular sector at $v$, the point
+$p=v+\varepsilon d$ for a direction $d$ in the sector and an infinitesimal $\varepsilon>0$, computes the needed signs
+exactly in integer arithmetic with asserted coordinate bounds, and decides exactly whether a convex octagon through $p$
+exists. It counts the distinct sign vectors reached and compares the count with the number of faces given by Euler's
+formula, $F=1+|L|+\sum_v(m_v-1)$, where $m_v$ is the number of lines of $L$ through $v$. For $\mathrm{witness}(8)$ the
+arrangement has $1{,}909{,}613$ faces, all reached, and none of them admits a point without a convex octagon; for the
+$76$ sets of the family test of 11 October all faces were reached ($1{,}909{,}148$ to $1{,}911{,}468$ per set), and for every
+tested set no face admits a $65$th point without a convex octagon. A second program, with other face representatives
+(points $v+\delta u+\delta^2w$ along every edge), another face count ($F=E-V+1$, by exact sorting along each line) and
+another convexity test, covers every face for $\mathrm{witness}(8)$ and for two sets of the family. (The record,
+\S\S``Exact saturation of the witnesses'' and ``A family of stacking constructions''.)
+\end{proof}
+
+The proposition concerns these sets with their coordinates: ``Saturation depends on the coordinates, not only on the
+order type'' (record, line~258), and ``A 65-point set without a convex octagon need not contain any of them''
+(lines 259--260). The $359$ order types of the family with larger coordinates were not tested (lines 272--273). The
+record also reports that the recursion of cup, cap and convex-subset bounds behind the construction, run over all
+stacking trees, certifies no set of $65$ points: if every convex subset has at most $c$ points, the largest size that it certifies is exactly $2^{c-1}$, which is
+$64$ for $c=7$ (lines 228--235).
+
+Two searches went further, without a proof. The record \dirn{archive/es7-2026-10-19/results/ES8SAT} walks through
+octagon-free $64$-point sets, starting from $\mathrm{witness}(8)$ and from two other realizations of its order type, by
+moving one point at a time to positions where the moved point lies in no convex octagon; after every ten accepted moves
+the exact program above decides whether a point can be added. ``7,384 exact tests on octagon-free 64-point sets reached
+by single-point moves found no point that can be added'' (\dirn{RESULTS.md}, lines 179--180, which add: ``a finite
+search, not a proof''). A heuristic search by simulated annealing found no $65$-point set without a convex octagon;
+the record calls this ``evidence only'', and its controls show that the method does not find a $64$-point octagon-free
+set from a random start (\dirn{experiments/es8-lower-bound-search-2026-10-11/README.md}, lines 67--76 and 132--136).
+On this side the open problem is Problem~A itself: a set of $65$ points in general position without a convex octagon,
+or a proof that none exists.
+
+%----------------------------------------------------------------------------------------------------------------------
+\begin{table}[ht]
+\centering\small
+\caption{Lean declarations behind the statements of Section~\ref{sec:I-9}. Paths are relative to the repository root;
+$R$ abbreviates \dirn{archive/es7-2026-10-19/results}.}\label{tab:I-9.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.41\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
+\toprule
+statement & Lean declaration & file, line\\
+\midrule
+Definition~\ref{def:I-9.1}(a) & \lean{OmissionBalanced.ExcludesHoleBudget} &
+\dirn{experiments/omission-global-assembly-2026-10-10/BalancedBudgets.lean}, 9\\
+Definition~\ref{def:I-9.1}(b) & \lean{OmissionResidual32Bridge2650.Excludes2650Zero} &
+\dirn{experiments/omission-residual32-bridge2650-2026-10-11/Residual32Bridge2650/Rows.lean}, 98\\
+the cuts from the geometric rows & \lean{BalancedCoverCutsV2.all_rows} &
+\dirn{experiments/omission-cover-certificates-2026-10-10/BalancedCoverCutsV2.lean}, 3598\\
+Lemma~\ref{lem:I-9.2} & \lean{OmissionBalanced.balanced_bound_of_hole_budget};
+\lean{OmissionResidual32Bridge2650.residual_bound_of_excludes2650};
+\lean{ErdosSzekeres.Omission.Partition.forces_of_population_bounds} & \dirn{BalancedBudgets.lean} (as above), 35;
+\dirn{Rows.lean} (as above), 105; \dirn{ErdosSzekeres/Omission/PopulationBounds.lean}, 29\\
+Proposition~\ref{prop:I-9.3}(a), first half & \lean{ErdosSzekeres.Omission.residual_excludes_2650_zero} (row A5);
+\lean{E310.residual_excludes_32} (row A1) &
+\dirn{experiments/omission-final313-2026-10-11/Final313/Final.lean}, 16; the second is a declaration of the generated
+module \lean{E310.Final}, which is not stored in Git, used at
+\dirn{experiments/omission-compact-checker-2026-11-05/assembly/Final310Compact.lean}, line~9\\
+Proposition~\ref{prop:I-9.3}(b), first half & \lean{E310.balanced_excludes_64}, which gives
+\lean{ErdosSzekeres.Omission.Compact310.balanced_population_187} & generated (as above), used at
+\dirn{Final310Compact.lean}, line~7; the second at line~6\\
+Proposition~\ref{prop:I-9.4} & \lean{OmissionBalancedZZsN.composition_301_n53}; its parts
+\lean{OmissionBalancedZZsN.balanced_bound_of_hole_budget_zzsn}, \lean{OmissionBalancedZZsN.z_row_of},
+\lean{OmissionBalancedZZsN.zs_row_of}; hypotheses \lean{OmissionZRow.N66Bound} (i),
+\lean{OmissionBalancedZZsN.ExcludesHoleBudgetZZsN} (ii), \lean{ErdosSzekeres.Omission.Partition.ResidualBound} (iii) &
+$R$\dirn{/ES303N20261120/BalancedBudgetsZZsN.lean}, 110; 87, 19, 31, 45; $R$\dirn{/ES305N20261119/LemmaZ.lean}, 20;
+\dirn{ErdosSzekeres/Omission/Partition.lean}, 186\\
+hypothesis (iii) modulo the verdicts & \lean{Combined.residual_bound_118_verdicts} &
+$R$\dirn{/FORMAL20261122/combined/src/Combined/ES302Final.lean}, 28\\
+$N(8,6,6)\le54$ modulo verdicts & \lean{N66R15.n66_bound_54} &
+$R$\dirn{/FORMAL20261122/n66-l15-rows/lean/N66R15Geo/Final.lean}, 24\\
+Proposition~\ref{prop:I-9.5} & none & --\\
+\bottomrule
+\end{tabular}
+\end{table}

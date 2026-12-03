@@ -1,0 +1,676 @@
+% refs out: sec:II-1 sec:II-7 def:S-DEF.orient def:S-DEF.gp def:S-DEF.convex lem:S-DEF.orient sec:S-CERT.exact
+% Unit II-11 of Paper II ("Symmetric point sets and convex heptagons"): RESULTS.md row C11, a nonrealizable twelve-element
+% order type that is minimal under deletions. Writer draft of 4 December 2026.
+% Sources (repository, branch main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md:5, 125-126, 142; R/MIN12LEAN20261201/src/Minimal12.lean (read in full; declarations and lines in
+%   tab:II-11.map); R/MIN12LEAN20261201/README.md:1-59; R/MIN12LEAN20261201/controls/{Audit,Ctl,Bad,Bad2,Bad3,Bad4}.lean,
+%   controls/run.sh, logs/{build.tsv,controls.out,ctl_Audit.out,table_check.out}, tools/table_check.py;
+%   docs/MINIMAL12_OBSTRUCTION.md:1-276 (main's version); docs/certificates/minimal12/{certificate.json,verify.py};
+%   R/C3a/README.md:1-5; R/FORMAL20261122/fourfold/README.md:32-40; R/NOVELTY20261115/NOVELTY_MAP_1118.md:85;
+%   inv/PLAN.md 4.11 and register R-C11, R-C13, R-L7, R-M1; inv/CRITIC.md 4.2, 6 (item 15), 10 (C11);
+%   inv/inv-C-heptagons.md C11; inv/inv-LIT-credits.md C11; build/requests/S-DEF.txt item 3 (no review words added).
+% Decisions: main's (deletions-only) statement only (PLAN R-C11; the Mac formalization is pointed to sec:II-1 and not
+%   used). The labels 0..11 are those of the Lean file; Table tab:II-11.coords also gives the note's labels. The note's
+%   orbit-product argument is a remark, not the proof (PLAN 4.11). No Lean names outside status lines and tab:II-11.map.
+%   The 48 integer points (tab:II-11.coords) are reproduced because they define the object of the theorem; the lists of
+%   111 circuits and 24 rows are described and pointed to (WRITING_RULES 4). Letters: the note's involution rho is
+%   written iota here (rho is the rotation of S-DEF); the six-set is U; h (holes, Paper I) is not used.
+% Labels defined here: sec:II-11 sec:II-11.defs sec:II-11.example sec:II-11.theorem sec:II-11.proof sec:II-11.more
+%   def:II-11.ot def:II-11.real def:II-11.convex def:II-11.example lem:II-11.identities lem:II-11.geom thm:II-11.1
+%   rem:II-11.scope lem:II-11.finite lem:II-11.deletion lem:II-11.abstract lem:II-11.six lem:II-11.seven lem:II-11.row
+%   prop:II-11.nonreal rem:II-11.note rem:II-11.exact tab:II-11.coords tab:II-11.seeds tab:II-11.map
+
+\section{A deletion-minimal nonrealizable twelve-element order type}\label{sec:II-11}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+Row C11 of the index \dirn{RESULTS.md} of the repository~\cite{Repo} is about a table of orientation signs, not about
+a point set: ``A minimal nonrealizable 12-element oriented matroid with a free threefold symmetry and no abstract convex
+7-gon'' (\dirn{RESULTS.md}, line~142, column Result). A SAT formula about point sets that is written in terms of
+orientation signs can have models that no point set realizes; the record of an early formula of the project for
+threefold-symmetric sets says: ``A SAT model is an abstract signotope until it is realized with exact coordinates and
+re-checked.'' (\dirn{archive/es7-2026-10-19/results/C3a/README.md}, lines 4--5.) The example of this section was
+extracted from a saved candidate of that search (Remark~\ref{rem:II-11.exact}). It is presented in the technical note
+\dirn{docs/MINIMAL12_OBSTRUCTION.md} (``Technical note --- 22 October 2026'', with an update of 1~December 2026;
+\emph{the note} below), which calls it ``a reproducible example and a realizability filter for the present
+Erd\H{o}s--Szekeres search'' (lines 17--18). It is not a set of points and gives no bound; of its whole section~C the
+index says: ``ES(7) itself is open, and nothing here improves its unrestricted bounds.'' (\dirn{RESULTS.md}, lines
+125--126.)
+
+Theorem~\ref{thm:II-11.1} is the Lean form of row~C11, and \S\ref{sec:II-11.proof} proves it along the Lean proof. The
+word ``minimal'' of the row needs a qualifier. Here, as in Lean, it means \emph{minimal under deletions}: the sign table
+is not realizable, but the table obtained by deleting any one label is. The note asserts more, that every proper minor
+is realizable, contractions included, and it determines the group of the permutations that preserve the reorientation
+class of the table. RESULTS.md says: ``the contraction minors and the group of the reorientation class (the note's item
+3) are not in Lean'' (line~142). Remark~\ref{rem:II-11.scope} says what this leaves out. The theorem takes no SAT verdict
+as a hypothesis: every finite step of its proof is checked by evaluation in Lean's kernel.
+
+\paragraph{Credits.} The note says: ``Minimal nonrealizable oriented matroids and product certificates are classical.''
+(lines 18--19). It recalls that Bokowski and Sturmfels constructed infinitely many minor-minimal nonrealizable
+rank-three chirotopes~\cite{BS89MZ} (lines 185--186). It distinguishes the present example from the twelve-element
+member of their family, and from the six inner twelve-point patterns of the fourfold search of Subercaseaux, Mackey,
+Qian and Heule~\cite[\S6.2]{SMQH25}, by its group of permutations (the note's item~3, which is not in Lean); it adds
+that the comparison with these patterns ``uses the cited preprint and encoder, not six recovered sign tables or the
+full final publisher version'' (lines 215--216). The note credits product certificates and their symmetry reduction to
+Bokowski and Richter~\cite{BR90} (lines 184--185), and the discovery workflow (floating-point Grassmann--Pl\"ucker linear programs followed by exact
+certificate verification, and the extraction of smaller nonrealizable restrictions from large candidates) to
+Scheucher~\cite[\S\S4.3.3, 5.2]{Sche14}; it claims neither that workflow nor the symmetry reduction as its own method
+(lines 218--222). Other classical constructions, ``including the Haiman--Kahn construction discussed in \emph{Oriented
+Matroids}, \S8.3''~\cite{BLSWZ99}, ``have not been compared at the level of complete sign tables'' (lines 225--227).
+RESULTS.md says ``novelty not established'' (line~142), and the project's novelty map of 18 November 2026 gives the
+row's literature status as ``not searched'' (\dirn{archive/es7-2026-10-19/results/NOVELTY20261115/NOVELTY_MAP_1118.md},
+line~85).
+
+\paragraph{Another formalization.} A second Lean formalization of the same example, with another numbering of the
+labels, exists on a branch that is not merged into the main branch; see the paragraph on results on unmerged branches
+in Section~\ref{sec:II-1}. Nothing in this section uses it.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Sign maps, realizations and abstract convex position}\label{sec:II-11.defs}
+
+In this section a \emph{label} is an element of $[n]=\{0,1,\dots,n-1\}$; the example has $n=12$. For a real number
+$x$, in particular an integer, $\operatorname{sign}(x)$ is $1$, $-1$ or $0$ according as $x>0$, $x<0$ or $x=0$; thus
+$\operatorname{sign}(xy)=\operatorname{sign}(x)\operatorname{sign}(y)$ and $\operatorname{sign}(-x)=
+-\operatorname{sign}(x)$. The orientation $\orient(p,q,r)$ of three points is that of
+Definition~\ref{def:S-DEF.orient}; we use it for points with integer and with real coordinates. Lean's file for this
+row uses its own copy of the same formula, on pairs of numbers (Table~\ref{tab:II-11.map}).
+
+\begin{definition}[sign maps, abstract order types, symmetries]\label{def:II-11.ot}
+A \emph{sign map} on $[n]$ is a function $\chi\colon[n]^3\to\{-1,0,1\}$. It is an \emph{abstract order type} if it has
+the following five properties.
+\begin{enumerate}[label=\textup{(O\arabic*)}]
+\item $\chi(j,i,k)=-\chi(i,j,k)$ for all $i,j,k\in[n]$.
+\item $\chi(j,k,i)=\chi(i,j,k)$ for all $i,j,k\in[n]$.
+\item $\chi(i,j,k)\ne0$ for all pairwise distinct $i,j,k\in[n]$.
+\item \textup{(Three-term Grassmann--Pl\"ucker condition.)} For all pairwise distinct $a,b,c,d,e\in[n]$ and each
+  $s\in\{-1,1\}$, the three numbers
+  \[
+    \chi(a,b,c)\,\chi(a,d,e),\qquad -\chi(a,b,d)\,\chi(a,c,e),\qquad \chi(a,b,e)\,\chi(a,c,d)
+  \]
+  are not all equal to~$s$.
+\item \textup{(Acyclicity.)} For all pairwise distinct $a,b,c,d\in[n]$ and each $s\in\{-1,1\}$, the four numbers
+  $\chi(b,c,d)$, $-\chi(a,c,d)$, $\chi(a,b,d)$, $-\chi(a,b,c)$ are not all equal to~$s$.
+\end{enumerate}
+A permutation $\pi$ of $[n]$ is a \emph{symmetry} of $\chi$ if $\chi(\pi(i),\pi(j),\pi(k))=\chi(i,j,k)$ for all
+$i,j,k\in[n]$, and it is \emph{fixed-point-free} if $\pi(i)\ne i$ for every $i$.
+\end{definition}
+
+By (O1) with $i=j$, $\chi(i,i,k)=0$; with (O2), $\chi$ vanishes on every triple with a repeated label. The record of
+the row, \dirn{archive/es7-2026-10-19/results/MIN12LEAN20261201} (\emph{the record} below), calls a sign map with
+(O1)--(O5) ``an abstract order type (a uniform acyclic rank-three chirotope)'' (its \dirn{README.md}, lines 18--19).
+Property (O3) is uniformity, (O4) is the sign form of the three-term Grassmann--Pl\"ucker relations, and (O5) says that
+no four labels form a positive circuit; Lemma~\ref{lem:II-11.identities} shows where (O4) and (O5) come from. We use the
+definition exactly as stated. The note's verifier also checks the general rank-three exchange axiom for the example
+(note, lines 89--90; Remark~\ref{rem:II-11.exact}), a check that is not part of the Lean proof.
+
+\begin{definition}[realizations]\label{def:II-11.real}
+Let $\chi$ be a sign map on $[n]$ and $V\subseteq[n]$. Points $P_0,\dots,P_{n-1}\in\mathbb{R}^2$ \emph{realize $\chi$
+off $V$} if
+\[
+  \operatorname{sign}\orient(P_i,P_j,P_k)=\chi(i,j,k)\qquad\text{for all pairwise distinct }i,j,k\in[n]\setminus V.
+\]
+The sign map $\chi$ is \emph{realizable off $V$} if such points exist, and \emph{realizable} if it is realizable off
+$\emptyset$. For a label $v$, \emph{realizable off $v$} means realizable off $\{v\}$; we also say that the
+\emph{deletion} of $v$ is realizable.
+\end{definition}
+
+The points are indexed by all of $[n]$, but the points with labels in $V$ play no role. If $V\subseteq V'$, points that
+realize $\chi$ off $V$ also realize it off $V'$. Let $\chi$ have property (O3), let $P_0,\dots,P_{n-1}$ realize $\chi$
+off $V$, and let $n-|V|\ge3$. Then $\orient(P_i,P_j,P_k)\ne0$ for all pairwise distinct $i,j,k\notin V$. Given two
+distinct labels $i,j\notin V$, choose a third label $k\notin V$; since $\orient(P_i,P_j,P_k)\ne0$,
+Lemma~\ref{lem:S-DEF.orient}(b) gives $P_i\ne P_j$. So the points $P_i$, $i\notin V$, are pairwise distinct, and by the
+same lemma the set of these points is in general position (Definition~\ref{def:S-DEF.gp}).
+
+\begin{definition}[abstract convex position]\label{def:II-11.convex}
+Let $\chi$ be a sign map on $[n]$. For pairwise distinct labels $a,b,c,d$, the label $a$ \emph{lies inside} $bcd$
+(with respect to $\chi$) if $\chi(a,b,c)=\chi(a,c,d)=\chi(a,d,b)$. A set $s\subseteq[n]$ of labels is in \emph{abstract
+convex position} if there are no pairwise distinct $a,b,c,d\in s$ such that $a$ lies inside $bcd$. An \emph{abstract
+convex $k$-gon} is a $k$-element set of labels in abstract convex position.
+\end{definition}
+
+A subset of a set in abstract convex position is in abstract convex position, because the condition concerns the
+quadruples of elements of the set. For a realizable sign map these notions are the geometric ones
+(Lemma~\ref{lem:II-11.geom}).
+
+\begin{lemma}[two identities]\label{lem:II-11.identities}
+Let $a,b,c,d,e$ be points of $\mathbb{R}^2$, or points with integer coordinates, and write $[xyz]=\orient(x,y,z)$.
+Then
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $[abc][ade]-[abd][ace]+[abe][acd]=0$;
+\item $[bcd]-[acd]+[abd]-[abc]=0$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Minimal12.minimal12}, row~C11)}{(a) for real points
+\lean{Minimal12.T_sum}; (a) and (b) for integer points inside the proof of
+\lean{Minimal12.abstract}}{\dirn{archive/es7-2026-10-19/results/MIN12LEAN20261201}}
+
+\begin{proof}
+Both are polynomial identities in the coordinates; Lean proves them by normalizing polynomials. A direct proof: with
+$\det(v,w)=v_xw_y-v_yw_x$ we have $\orient(p,q,r)=\det(q-p,r-p)$ (Definition~\ref{def:S-DEF.orient}). Put $u=b-a$,
+$v=c-a$, $w=d-a$ and $z=e-a$. For any three vectors of the plane,
+\[
+  \det(v,w)\,u-\det(u,w)\,v+\det(u,v)\,w=0:
+\]
+the $x$-coordinate of the left side is $(v_xw_y-v_yw_x)u_x-(u_xw_y-u_yw_x)v_x+(u_xv_y-u_yv_x)w_x$, and its six
+products cancel in pairs; the $y$-coordinate is the same expression with $u_y,v_y,w_y$ in place of the last factors
+$u_x,v_x,w_x$, and its products cancel in the same way. Applying the linear map $x\mapsto\det(x,z)$ gives
+$\det(v,w)\det(u,z)-\det(u,w)\det(v,z)+\det(u,v)\det(w,z)=0$, and this is (a), since $[abc]=\det(u,v)$,
+$[ade]=\det(w,z)$, $[abd]=\det(u,w)$, $[ace]=\det(v,z)$, $[abe]=\det(u,z)$ and $[acd]=\det(v,w)$. For (b),
+$[bcd]=\det(v-u,w-u)=\det(v,w)-\det(v,u)-\det(u,w)=\det(v,w)+\det(u,v)-\det(u,w)$, while $[acd]=\det(v,w)$,
+$[abd]=\det(u,w)$ and $[abc]=\det(u,v)$.
+\end{proof}
+
+\begin{lemma}[the geometric meaning]\label{lem:II-11.geom}
+Let $\chi$ be a sign map on $[n]$ with property \textup{(O3)}, let $V\subseteq[n]$ with $n-|V|\ge3$, and let
+$P_0,\dots,P_{n-1}$ realize $\chi$ off $V$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For pairwise distinct labels $a,b,c,d\notin V$, the label $a$ lies inside $bcd$ if and only if $P_a$ lies in the
+  interior of the triangle $\conv\{P_b,P_c,P_d\}$.
+\item A set $s\subseteq[n]\setminus V$ is in abstract convex position if and only if the point set $\{P_i:i\in s\}$,
+  which has $|s|$ elements, is in convex position (Definition~\ref{def:S-DEF.convex}).
+\end{enumerate}
+\end{lemma}
+\statusline{\WrittenProof}{none}{none}
+
+\begin{proof}
+For labels $x,y,z$ write $[xyz]=\orient(P_x,P_y,P_z)$. For pairwise distinct $x,y,z\notin V$ the number $[xyz]$ is
+nonzero and has the sign $\chi(x,y,z)$.
+
+(a) Put $\Delta=[bcd]\ne0$. For a point $X$ let
+$f(X)=\orient(X,P_c,P_d)\,P_b+\orient(P_b,X,P_d)\,P_c+\orient(P_b,P_c,X)\,P_d-\Delta\,X$. Each orientation in $f(X)$ is
+an affine function of $X$, so $f$ is an affine map of the plane. It vanishes at $P_b$, $P_c$ and $P_d$: for $X=P_b$ the
+second and the third orientation have two equal arguments and vanish, and the remaining one equals $\Delta$; the cases $P_c$
+and $P_d$ are alike. Since $\Delta\ne0$, the points $P_b,P_c,P_d$ are not on one line
+(Lemma~\ref{lem:S-DEF.orient}(b)), so every point of the plane is an affine combination of them and $f$ vanishes
+everywhere. By Lemma~\ref{lem:S-DEF.orient}(a), $\orient(P_b,P_a,P_d)=[adb]$ and $\orient(P_b,P_c,P_a)=[abc]$, so
+$f(P_a)=0$ reads
+\[
+  P_a=\lambda_bP_b+\lambda_cP_c+\lambda_dP_d,\qquad \lambda_b=\frac{[acd]}{\Delta},\quad\lambda_c=\frac{[adb]}{\Delta},
+  \quad\lambda_d=\frac{[abc]}{\Delta}.
+\]
+By Lemma~\ref{lem:II-11.identities}(b) and $[abd]=-[adb]$, $[acd]+[adb]+[abc]=[bcd]=\Delta$, so
+$\lambda_b+\lambda_c+\lambda_d=1$: these are the barycentric coordinates of $P_a$ with respect to the triangle, and
+$P_a$ lies in the interior of the triangle if and only if all three are positive. The three numerators are nonzero.
+If $a$ lies inside $bcd$, then $[abc]$, $[acd]$ and $[adb]$ have one common sign $s\ne0$; so has their sum $\Delta$,
+and all three coordinates are positive. Conversely, if all three coordinates are positive, then $[abc]$, $[acd]$ and
+$[adb]$ all have the sign of $\Delta$, so $\chi(a,b,c)=\chi(a,c,d)=\chi(a,d,b)$.
+
+(b) The points $P_i$, $i\in s$, are pairwise distinct, as shown after Definition~\ref{def:II-11.real}. If $a\in s$ lies
+inside $bcd$ for some $b,c,d\in s$, then by (a) $P_a\in\conv\{P_b,P_c,P_d\}\subseteq\conv(\{P_i:i\in s\}\setminus
+\{P_a\})$, so the point set is not in convex position. Conversely, let $P_a\in\conv(\{P_i:i\in s\}\setminus\{P_a\})$
+for some $a\in s$. By Carath\'eodory's theorem in the plane~\cite{Roc70}, $P_a\in\conv(W)$ for a set $W$ of one, two
+or three of the points $P_i$, $i\in s\setminus\{a\}$. The set $W$ cannot have one element, since the points are distinct,
+nor two elements $P_b,P_c$, since then $P_a,P_b,P_c$ would lie on one line and $[abc]=0$. So $W=\{P_b,P_c,P_d\}$ with
+$b,c,d$ pairwise distinct, and the barycentric coordinates of $P_a$ found in (a) are nonnegative. They are nonzero, so
+they are positive, and by (a) the label $a$ lies inside $bcd$.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The example}\label{sec:II-11.example}
+
+\begin{definition}[the example]\label{def:II-11.example}
+Let $n=12$. For $c\in\{0,1,2,3\}$ and a label $\ell\in[12]$ let $p^c_\ell\in\mathbb{Z}^2$ be the entry of
+Table~\ref{tab:II-11.coords} in row $\ell$ and column $c$, with $p^c_c=(0,0)$ for the omitted entry. For labels
+$i,j,k$ let $c(i,j,k)$ be the least $c\in\{0,1,2,3\}$ with $c\notin\{i,j,k\}$, and put
+\[
+  \chi(i,j,k)=\operatorname{sign}\orient\bigl(p^{c}_i,\,p^{c}_j,\,p^{c}_k\bigr)\qquad\text{with }c=c(i,j,k).
+\]
+Let $\tau\colon[12]\to[12]$ be the map $\tau(i)=i+8\bmod 12$. It is a permutation, with inverse
+$\tau^{-1}(i)=i+4\bmod12$.
+\end{definition}
+
+\begin{table}[ht]
+\centering\small
+\caption{The four coordinate columns of the example (Definition~\ref{def:II-11.example}). Row $\ell$ gives the label
+$\ell$, the note's name of that label, and the points $p^0_\ell,\dots,p^3_\ell$. Column $c$ omits the label $c$ (dash;
+$p^c_c=(0,0)$ is a placeholder that $\chi$ never uses). Source: the record's Lean file
+\dirn{archive/es7-2026-10-19/results/MIN12LEAN20261201/src/Minimal12.lean}, lines 25--29, which are the note's table,
+lines 53--66.}\label{tab:II-11.coords}
+\begin{tabular}{@{}rrcccc@{}}
+\toprule
+label $\ell$ & note & column $0$ (note: Delete 0) & column $1$ (Delete 2) & column $2$ (Delete 3) & column $3$ (Delete 4)\\
+\midrule
+0 & 0 & -- & $(-12,14)$ & $(-10,25)$ & $(-20,5)$\\
+1 & 2 & $(32,7)$ & -- & $(40,-19)$ & $(24,-3)$\\
+2 & 3 & $(-37,3)$ & $(-29,-4)$ & -- & $(-39,-5)$\\
+3 & 4 & $(-17,-27)$ & $(-23,-16)$ & $(-66,-7)$ & --\\
+4 & 8 & $(13,10)$ & $(8,7)$ & $(25,11)$ & $(12,5)$\\
+5 & 10 & $(-16,-30)$ & $(-14,-36)$ & $(-34,-31)$ & $(-20,-26)$\\
+6 & 11 & $(7,33)$ & $(3,29)$ & $(29,46)$ & $(12,19)$\\
+7 & 12 & $(1,29)$ & $(-6,35)$ & $(23,45)$ & $(6,19)$\\
+8 & 16 & $(2,-17)$ & $(-4,-17)$ & $(4,-25)$ & $(-8,-20)$\\
+9 & 18 & $(-28,16)$ & $(-10,40)$ & $(3,52)$ & $(-18,24)$\\
+10 & 19 & $(19,-24)$ & $(13,-25)$ & $(16,-65)$ & $(10,-28)$\\
+11 & 20 & $(26,-6)$ & $(22,-20)$ & $(31,-33)$ & $(20,-9)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Column $c$ is a configuration of eleven integer points, labelled by the labels other than $c$; in the note's words,
+``Each column is an independent eleven-point coordinate configuration'' (line~48). A triple contains at most
+three of the four labels $0,1,2,3$, so $c(i,j,k)$ exists, and it is never one of $i,j,k$; so $\chi$ uses only genuine
+entries of the table. By Lemma~\ref{lem:II-11.finite}(a) below, every column that contains a triple gives it the same
+sign, so $\chi$ does not depend on the choice of the column. The labels $0,\dots,11$ are the labels of the record; the
+note calls them $0,2,3,4,8,10,11,12,16,18,19,20$, in this order (the record's \dirn{README.md}, line~18), and its
+columns ``Delete~0'', ``Delete~2'', ``Delete~3'', ``Delete~4'' are our columns $0,1,2,3$. The record reports that the
+$48$ entries of its tables equal the note's table, a comparison made by a script and not in Lean (its
+\dirn{tools/table_check.py}, with the log line ``48 table entries equal: True''); Table~\ref{tab:II-11.coords}
+reproduces the tables of the Lean file. In the note's labels $\tau=(0\;16\;8)(2\;18\;10)(3\;19\;11)(4\;20\;12)$ (note,
+line~73). The orbits of $\tau$ are $\{0,4,8\}$, $\{1,5,9\}$, $\{2,6,10\}$ and $\{3,7,11\}$, the residue classes
+modulo~$4$, and each of them contains exactly one of the labels $0,1,2,3$ that the four columns omit.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The theorem}\label{sec:II-11.theorem}
+
+\begin{theorem}\label{thm:II-11.1}
+Let $\chi$ and $\tau$ be the sign map and the permutation of Definition~\ref{def:II-11.example}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\chi$ is an abstract order type on $[12]$ \textup{(Definition~\ref{def:II-11.ot})}.
+\item $\tau^3$ is the identity, $\tau(i)\ne i$ for every label $i$, and $\chi(\tau(i),\tau(j),\tau(k))=\chi(i,j,k)$
+  for all labels $i,j,k$.
+\item $\chi$ is not realizable: there are no points $P_0,\dots,P_{11}\in\mathbb{R}^2$ with
+  $\operatorname{sign}\orient(P_i,P_j,P_k)=\chi(i,j,k)$ for all pairwise distinct labels $i,j,k$.
+\item For every label $v$, $\chi$ is realizable off $v$: there are points $P_0,\dots,P_{11}\in\mathbb{R}^2$ with
+  $\operatorname{sign}\orient(P_i,P_j,P_k)=\chi(i,j,k)$ for all pairwise distinct labels $i,j,k$ different from $v$.
+\item Some six labels are in abstract convex position \textup{(Definition~\ref{def:II-11.convex})}, and no seven labels
+  are.
+\end{enumerate}
+In particular, there is an abstract order type on twelve labels with a fixed-point-free symmetry of order~$3$ that is
+not realizable, although the deletion of any one label is realizable, and that has an abstract convex $6$-gon but no
+abstract convex $7$-gon.
+\end{theorem}
+\statusline{\textbf{Lean-checked} since 1 Dec, standard axioms, no SAT input (MIN12LEAN20261201): an abstract order
+type on twelve labels with a fixed-point-free symmetry of order 3, not realizable over the reals, every deletion of one
+label realizable, a convex six and no convex seven; the contraction minors and the group of the reorientation class
+(the note's item 3) are not in Lean. Also EXACT (standard-library verifiers); novelty not
+established}{\lean{Minimal12.minimal12}}{\dirn{archive/es7-2026-10-19/results/MIN12LEAN20261201};
+\dirn{docs/MINIMAL12_OBSTRUCTION.md}; \dirn{docs/certificates/minimal12}}
+
+The record reports the Lean check as follows: ``Lean-checked (Lean 4.24.0, Mathlib \texttt{f897ebcf}, axioms
+\texttt{[propext, Classical.choice, Quot.sound]}), no SAT input, no hypotheses'' (its \dirn{README.md}, line~8). The
+Lean theorem is stated for the sign map defined from the tables in the Lean file; that these tables are the note's is
+the script comparison mentioned after Definition~\ref{def:II-11.example}. The statements (a)--(e) follow the order of
+the six conjuncts of the Lean statement: (b) consists of the two facts on $\tau$ and the invariance of $\chi$, (d) of
+the deletions, and (e) of the last two conjuncts, the existence of a set of six labels in abstract convex position and
+the absence of one with seven.
+
+\begin{remark}[what the theorem does and does not say]\label{rem:II-11.scope}
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Minimality.} The note's assertion~2 concerns every proper minor, those obtained by deletion and those
+  involving a contraction. Part~(d) concerns the deletion of one label, and hence of any nonempty set of labels, since
+  a realization off $v$ is one off every set that contains~$v$. The note adds the minors involving a contraction by a
+  general fact: ``a proper minor involving a contraction has rank at most two. Every oriented matroid
+  of rank at most two is realizable, allowing parallel elements and loops.'' (lines 103--105). This step is not in
+  Lean, and it is not proved here; in this paper the ``minimal'' of row~C11 refers to deletions only.
+\item \emph{Symmetries.} The note also states that the permutations of the labels that preserve the reorientation
+  class of $\chi$ form a group isomorphic to the symmetric group on three letters (its assertion~3, proved by a
+  computation in its~\S4). This is ``the group of the reorientation class (the note's item 3)'' that RESULTS.md names
+  as not in Lean. Part~(b) gives only the symmetry $\tau$. The sign-reversing involution $\iota$ of
+  Remark~\ref{rem:II-11.note} is not in Lean either.
+\item \emph{The negated sign map.} The reflection $(x,y)\mapsto(x,-y)$ changes the sign of every orientation; so
+  points that realize $-\chi$ would, after reflection, realize $\chi$. Hence $-\chi$ is not realizable either. This
+  one-line step is written, not taken from the Lean file of the record.
+\item \emph{The largest abstract convex sets.} Since subsets of a set in abstract convex position are in abstract
+  convex position, (e) implies that no set of seven or more labels is in abstract convex position; the largest ones
+  have six labels, the note's ``maximum abstract convex subset size six'' (line~39). Again a written step.
+\item \emph{Realizations of the deletions.} Part~(d) and Lemma~\ref{lem:II-11.geom} show that each deletion is
+  realized by eleven points in general position in which a set of labels is in convex position exactly when it is in
+  abstract convex position; by~(e), these eleven points contain no convex $7$-gon. This is a written step, and nothing
+  of this kind holds for $\chi$ itself, which has no realization.
+\end{enumerate}
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:II-11.1}}\label{sec:II-11.proof}
+
+We follow the Lean proof. Several of its steps are finite statements about explicit data: the integer points of
+Table~\ref{tab:II-11.coords}, the twelve labels, and two finite lists that the record's Lean file holds (a list of
+$111$ quadruples of labels and a list of $24$ rows). Lean proves each such statement by evaluating it in its kernel; we
+say which finite statement is evaluated and why it gives the step. The lists are described, not reproduced; they are
+in the record's Lean file (Table~\ref{tab:II-11.map}).
+
+\begin{lemma}[finite facts]\label{lem:II-11.finite}
+For a label $v$ define points $Q^v_0,\dots,Q^v_{11}\in\mathbb{Z}^2$ by
+\[
+  Q^v_i=p^v_i\ \ (v\le3),\qquad Q^v_i=p^{v-4}_{\tau(i)}\ \ (4\le v\le7),\qquad Q^v_i=p^{v-8}_{\tau^{-1}(i)}\ \ (v\ge8).
+\]
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\operatorname{sign}\orient(Q^v_i,Q^v_j,Q^v_k)=\chi(i,j,k)$ for every label $v$ and all labels $i,j,k$ different
+  from $v$, not necessarily distinct.
+\item $\chi(\tau(i),\tau(j),\tau(k))=\chi(i,j,k)$ for all labels $i,j,k$.
+\item $\chi(i,j,k)\ne0$ for all pairwise distinct labels $i,j,k$.
+\item $\tau^3$ is the identity, and $\tau(i)\ne i$ for every label $i$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Minimal12.minimal12}, row~C11)}{(a) \lean{Minimal12.del_check}, with the
+points $Q^v$ given by \lean{Minimal12.rel}; (b) \lean{Minimal12.chi_tau}; (c) \lean{Minimal12.chi_unif}; (d) inside
+\lean{Minimal12.minimal12}}{\dirn{archive/es7-2026-10-19/results/MIN12LEAN20261201}}
+
+\begin{proof}
+Each of (a)--(c) is a statement about all labels $v,i,j,k$ (respectively $i,j,k$) in $[12]$ and the points of
+Table~\ref{tab:II-11.coords}. For each choice of the labels it computes the orientation of three integer points and
+compares its sign with a value of $\chi$, which is itself the sign of such an orientation. Lean proves (a), (b) and (c)
+by evaluating these finite statements in its kernel, and (d) by evaluation as well. Part~(d) is also clear by hand:
+$\tau^3(i)=i+24\equiv i$ and $\tau(i)=i+8\not\equiv i\pmod{12}$.
+
+The content of (a) is the following. For $v\le3$ it says that column $v$ gives the sign $\chi(i,j,k)$ to every triple
+of labels that the column contains, so any two columns that contain a triple agree on it; this is the note's statement
+that ``the columns agree on every overlap'' (lines 50--51). For $4\le v\le7$ let $c=v-4$. The points $Q^v$ are column $c$
+relabelled by $\tau$, and $\tau(i)=c$ only for $i=\tau^{-1}(c)=v$; so for labels $i,j,k\ne v$ the labels
+$\tau(i),\tau(j),\tau(k)$ differ from $c$, and the case $v=c$ of (a) and then (b) give
+$\operatorname{sign}\orient(Q^v_i,Q^v_j,Q^v_k)=\chi(\tau(i),\tau(j),\tau(k))=\chi(i,j,k)$. The case $v\ge8$ is the
+same with $c=v-8$ and $\tau^{-1}$ in place of $\tau$. This is the note's construction: ``The four omissions represent
+all four $\tau$-orbits, so these relabelings realize all twelve single-element deletions.'' (lines 84--85). Lean does
+not use this reduction; it evaluates all twelve cases.
+\end{proof}
+
+\begin{lemma}[the deletions are realizable]\label{lem:II-11.deletion}
+For every label $v$, the points $Q^v_0,\dots,Q^v_{11}$ of Lemma~\ref{lem:II-11.finite}, viewed as points of
+$\mathbb{R}^2$, realize $\chi$ off $v$. In particular $\chi$ is realizable off every label.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Minimal12.minimal12}, row~C11)}{\lean{Minimal12.deletion}, with
+\lean{Minimal12.del_check}, \lean{Minimal12.det_toR}, \lean{Minimal12.sg_eq}}{\dirn{archive/es7-2026-10-19/results/MIN12LEAN20261201}}
+
+\begin{proof}
+Let $i,j,k$ be pairwise distinct labels different from $v$. The orientation is a polynomial with integer coefficients
+in the coordinates, so for points with integer coordinates it is the same number whether computed in $\mathbb{Z}$ or in
+$\mathbb{R}$, and the sign of an integer is its sign as a real number. Hence
+$\operatorname{sign}\orient(Q^v_i,Q^v_j,Q^v_k)=\chi(i,j,k)$ by Lemma~\ref{lem:II-11.finite}(a).
+\end{proof}
+
+\begin{lemma}[the axioms]\label{lem:II-11.abstract}
+The sign map $\chi$ is an abstract order type.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Minimal12.minimal12}, row~C11)}{\lean{Minimal12.abstract}, with
+\lean{Minimal12.exists_other}, \lean{Minimal12.chi_eq}, \lean{Minimal12.sum_zero_signs},
+\lean{Minimal12.four_zero_signs}, \lean{Minimal12.chi_unif}}{\dirn{archive/es7-2026-10-19/results/MIN12LEAN20261201}}
+
+\begin{proof}
+Property (O3) is Lemma~\ref{lem:II-11.finite}(c). Each instance of (O1), (O2), (O4) or (O5) involves a set $I$ of at
+most five labels: $\{i,j,k\}$, $\{a,b,c,d,e\}$ or $\{a,b,c,d\}$. Since there are twelve labels, there is a label
+$v\notin I$. Write $[xyz]=\orient(Q^v_x,Q^v_y,Q^v_z)\in\mathbb{Z}$; by Lemma~\ref{lem:II-11.finite}(a),
+$\chi(x,y,z)=\operatorname{sign}[xyz]$ for all $x,y,z\in I$, distinct or not.
+
+(O1) and (O2): $[jik]=-[ijk]$ and $[jki]=[ijk]$ by Lemma~\ref{lem:S-DEF.orient}(a), and
+$\operatorname{sign}(-x)=-\operatorname{sign}(x)$.
+
+(O4): Put $X=[abc][ade]$, $Y=-[abd][ace]$ and $Z=[abe][acd]$. Since the sign of a product is the product of the signs,
+the three numbers of (O4) are $\operatorname{sign}X$, $\operatorname{sign}Y$ and $\operatorname{sign}Z$. By
+Lemma~\ref{lem:II-11.identities}(a), $X+Y+Z=0$. Three integers with sum $0$ are neither all positive nor all negative,
+so the three signs are not all equal to $1$, nor all equal to $-1$.
+
+(O5): The four numbers of (O5) are the signs of $[bcd]$, $-[acd]$, $[abd]$ and $-[abc]$, whose sum is $0$ by
+Lemma~\ref{lem:II-11.identities}(b); as before, they are not all equal to $1$ or all equal to $-1$.
+\end{proof}
+
+\begin{lemma}[a convex six]\label{lem:II-11.six}
+The set $U=\{1,2,5,6,9,10\}$ of six labels is in abstract convex position.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Minimal12.minimal12}, row~C11)}{\lean{Minimal12.six_convex}, with
+\lean{Minimal12.six}, \lean{Minimal12.six_all}}{\dirn{archive/es7-2026-10-19/results/MIN12LEAN20261201}}
+
+\begin{proof}
+Lean evaluates in its kernel the finite statement: for all $a,b,c,d\in U$, either $a,b,c,d$ are not pairwise
+distinct, or $a$ does not lie inside $bcd$. This is the definition of abstract convex position for $U$; and $U$ has six
+elements, which Lean also checks by evaluation.
+\end{proof}
+
+In the note's labels $U=\{2,3,10,11,18,19\}$, the vertices of the note's ``supporting-edge hull cycle''
+$(2,11,18,3,10,19)$, which it calls ``a convex six-set'' (lines 92--98). $U$ is the union of the two $\tau$-orbits
+$\{1,5,9\}$ and $\{2,6,10\}$.
+
+\begin{lemma}[no convex seven]\label{lem:II-11.seven}
+No set of seven labels is in abstract convex position.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Minimal12.minimal12}, row~C11)}{\lean{Minimal12.no_seven}, with
+\lean{Minimal12.circ_ok}, \lean{Minimal12.allHit_sound}, \lean{Minimal12.all_hit}}{\dirn{archive/es7-2026-10-19/results/MIN12LEAN20261201}}
+
+\begin{proof}
+The record's Lean file holds a list $\mathcal{C}$ of $111$ quadruples $(a;b,c,d)$ of labels, the ``interior-point
+circuits'' (lines 209--225 of the file). Lean evaluates in its kernel:
+\begin{enumerate}[label=(\roman*)]
+\item for every quadruple $(a;b,c,d)$ of $\mathcal{C}$, the labels $a,b,c,d$ are pairwise distinct and $a$ lies inside
+  $bcd$.
+\end{enumerate}
+For natural numbers $f,k$ and a finite set $Y$ of natural numbers define a truth value $\beta(f,k,Y)$ by recursion on
+$f$: $\beta(f,0,Y)$ is true if some quadruple of $\mathcal{C}$ has all four labels in $Y$, and false otherwise;
+$\beta(0,k+1,Y)$ is true; and $\beta(f+1,k+1,Y)$ is true if both $\beta(f,k,Y\cup\{f\})$ and $\beta(f,k+1,Y)$ are true.
+Lean evaluates in its kernel:
+\begin{enumerate}[label=(\roman*),resume]
+\item $\beta(12,7,\emptyset)$ is true.
+\end{enumerate}
+The recursion runs through all $\binom{12}{7}=792$ seven-element subsets of the labels (the record: ``kernel recursion
+over the 792 subsets'', \dirn{README.md}, line~38).
+
+\emph{Claim.} If $\beta(f,k,Y)$ is true, then for every $k$-element set $s\subseteq\{0,\dots,f-1\}$ some quadruple of
+$\mathcal{C}$ has all four labels in $s\cup Y$. We prove this by induction on $f$, for all $k$ and $Y$. If $k=0$, then
+$s=\emptyset$, and the claim is the definition of $\beta(f,0,Y)$. If $f=0$ and $k\ge1$, there is no $k$-element subset
+of $\emptyset$. Let $f=f'+1$ and $k=k'+1$, so that $\beta(f',k',Y\cup\{f'\})$ and $\beta(f',k'+1,Y)$ are true. If
+$f'\in s$, then $s\setminus\{f'\}$ is a $k'$-element subset of $\{0,\dots,f'-1\}$, and the induction hypothesis for
+$\beta(f',k',Y\cup\{f'\})$ gives a quadruple with its labels in $(s\setminus\{f'\})\cup Y\cup\{f'\}=s\cup Y$. If
+$f'\notin s$, then $s\subseteq\{0,\dots,f'-1\}$ has $k'+1$ elements, and the induction hypothesis for
+$\beta(f',k'+1,Y)$ applies.
+
+Now let $s$ be a set of seven labels. By (ii) and the claim with $f=12$ and $Y=\emptyset$, some $(a;b,c,d)\in
+\mathcal{C}$ has $a,b,c,d\in s$; by (i) these labels are pairwise distinct and $a$ lies inside $bcd$. So $s$ is not in
+abstract convex position.
+\end{proof}
+
+The proof uses only (i) and (ii). By the note, the $111$ quadruples are all the four-element sets of labels with a
+label inside the other three: ``Of the 495 four-subsets, 111 have an interior-point circuit. Each of the 792
+seven-subsets contains at least one of these witnesses'' (lines 98--100).
+
+\paragraph{Rows.} The remaining step is nonrealizability. A \emph{row} is a tuple $(a,b,c,d,e;m,o)$ of five labels
+and two indices $m,o\in\{0,1,2\}$. To the labels $a,\dots,e$ belong three \emph{terms}, indexed by $w\in\{0,1,2\}$; the
+term $w$ has two triples of labels $t_w^1,t_w^2$ and a predicted sign $\sigma_w$:
+\[
+\begin{array}{lll}
+  t_0^1=\{a,b,c\},\ t_0^2=\{a,d,e\}, & \sigma_0=\chi(a,b,c)\,\chi(a,d,e),\\
+  t_1^1=\{a,b,d\},\ t_1^2=\{a,c,e\}, & \sigma_1=-\chi(a,b,d)\,\chi(a,c,e),\\
+  t_2^1=\{a,b,e\},\ t_2^2=\{a,c,d\}, & \sigma_2=\chi(a,b,e)\,\chi(a,c,d).
+\end{array}
+\]
+The row is \emph{valid} if $a,b,c,d,e$ are pairwise distinct, $m\ne o$, and $\sigma_w\ne\sigma_m$ for both $w\ne m$.
+So in a valid row the term $m$ has the minority sign, and $o$ is one of the two other terms.
+
+\begin{lemma}[one comparison]\label{lem:II-11.row}
+Let $P_0,\dots,P_{11}\in\mathbb{R}^2$ realize $\chi$. For labels $x,y,z$ write $[xyz]=\orient(P_x,P_y,P_z)$, and for an
+unordered triple $t=\{x,y,z\}$ of pairwise distinct labels put $g(t)=\log\lvert[xyz]\rvert$. Then for every valid row
+$(a,b,c,d,e;m,o)$,
+\[
+  g(t_o^1)+g(t_o^2)<g(t_m^1)+g(t_m^2).
+\]
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Minimal12.minimal12}, row~C11)}{\lean{Minimal12.row_lt}, with
+\lean{Minimal12.T_sign}, \lean{Minimal12.T_ne}, \lean{Minimal12.T_sum}, \lean{Minimal12.three_lt},
+\lean{Minimal12.log_T}, \lean{Minimal12.G_key}}{\dirn{archive/es7-2026-10-19/results/MIN12LEAN20261201}}
+
+\begin{proof}
+The function $g$ is well defined: by Lemma~\ref{lem:S-DEF.orient}(a), permuting $x,y,z$ changes $[xyz]$ at most in
+sign, and $[xyz]\ne0$, since it has the sign $\chi(x,y,z)\ne0$ (Lemma~\ref{lem:II-11.finite}(c)). Put
+$T_0=[abc][ade]$, $T_1=-[abd][ace]$ and $T_2=[abe][acd]$. Since $P$ realizes $\chi$ and the labels are pairwise
+distinct, $\operatorname{sign}T_w=\sigma_w$, and $\sigma_w\ne0$ by Lemma~\ref{lem:II-11.finite}(c); so $T_w\ne0$. By
+Lemma~\ref{lem:II-11.identities}(a), $T_0+T_1+T_2=0$. Let $o'$ be the index other than $m$ and $o$. As the row is
+valid, $\sigma_o$ and $\sigma_{o'}$ differ from $\sigma_m$; all three lie in $\{-1,1\}$, so
+$\sigma_o=\sigma_{o'}=-\sigma_m$. Thus $T_o$ and $T_{o'}$ have one common sign, and $T_m=-(T_o+T_{o'})$ gives
+$\lvert T_m\rvert=\lvert T_o\rvert+\lvert T_{o'}\rvert>\lvert T_o\rvert>0$. The logarithm is strictly increasing, so
+$\log\lvert T_o\rvert<\log\lvert T_m\rvert$; and $\log\lvert T_w\rvert=\log\lvert[t_w^1]\rvert+\log\lvert[t_w^2]
+\rvert=g(t_w^1)+g(t_w^2)$, where $[t]$ is the orientation of the points of the triple $t$ in any order.
+\end{proof}
+
+\begin{proposition}[nonrealizability]\label{prop:II-11.nonreal}
+The sign map $\chi$ is not realizable.
+\end{proposition}
+\statusline{Lean-checked (as part of \lean{Minimal12.minimal12}, row~C11)}{\lean{Minimal12.not_realizable}, with
+\lean{Minimal12.rows_ok}, \lean{Minimal12.rows_cancel},
+\lean{Minimal12.sum_flatMap_lt}}{\dirn{archive/es7-2026-10-19/results/MIN12LEAN20261201}}
+
+\begin{proof}
+The record's Lean file holds a list $\mathcal{R}$ of $24$ rows (lines 315--322 of the file). Lean evaluates in its
+kernel:
+\begin{enumerate}[label=(\roman*)]
+\item every row of $\mathcal{R}$ is valid;
+\item the list of the $48$ triples $t_m^1,t_m^2$ of the rows of $\mathcal{R}$, two per row, is a permutation of the
+  list of their $48$ triples $t_o^1,t_o^2$. (Lean compares unordered triples through a numerical code of the sorted
+  triple.)
+\end{enumerate}
+Suppose that $P_0,\dots,P_{11}$ realize $\chi$. By (i), Lemma~\ref{lem:II-11.row} applies to each of the $24$ rows, and
+adding the $24$ strict inequalities gives
+\[
+  \sum_{(a,b,c,d,e;m,o)\in\mathcal{R}}\bigl(g(t_o^1)+g(t_o^2)\bigr)\;<\;\sum_{(a,b,c,d,e;m,o)\in\mathcal{R}}
+  \bigl(g(t_m^1)+g(t_m^2)\bigr).
+\]
+By (ii) the two sides are sums of $g$ over the same $48$ triples, counted with multiplicity, so they are equal. This
+contradiction proves the proposition.
+\end{proof}
+
+In product form, the $24$ inequalities $\lvert T_o\rvert<\lvert T_m\rvert$ multiply to an inequality between two
+products of the same $48$ absolute orientations; the note describes the certificate so: ``The expanded certificate has
+24 unit-coefficient comparisons and cancels exactly on 48 distinct ordinary bracket factors.'' (lines 158--159). The
+record of the fourfold class (Section~\ref{sec:II-7}) uses certificates of this form, ``rows
+$\log|T_{\mathrm{mi}}|>\log|T_o|$ with positive integer weights whose bracket exponents cancel'', and calls them
+biquadratic final polynomials after Bokowski and Richter~\cite{BR90}
+(\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold/README.md}, lines 39--40); here every weight is~$1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:II-11.1}]
+Part~(a) is Lemma~\ref{lem:II-11.abstract}. Part~(b) is Lemma~\ref{lem:II-11.finite}(d) and~(b). Part~(c) is
+Proposition~\ref{prop:II-11.nonreal}. Part~(d) is Lemma~\ref{lem:II-11.deletion}. Part~(e) is
+Lemmas~\ref{lem:II-11.six} and~\ref{lem:II-11.seven}. The final sentence follows: by (b), $\tau$ is a fixed-point-free
+symmetry of $\chi$ (Definition~\ref{def:II-11.ot}) of order~$3$, since $\tau^3$ is the identity and $\tau$ is not.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The note's argument, the exact checks and the provenance}\label{sec:II-11.more}
+
+\begin{remark}[the note's argument]\label{rem:II-11.note}
+The note proves nonrealizability with the symmetries of $\chi$ (its \S2). Besides $\tau$ it uses the involution
+$\iota=(1\;10)(2\;9)(3\;7)(4\;8)(5\;6)$ of the labels, which fixes $0$ and $11$; in the note's labels this is its
+permutation $\rho=(2\;19)(3\;18)(4\;12)(8\;16)(10\;11)$ (line~79). The note states that $\iota$ reverses all signs,
+$\chi(\iota(i),\iota(j),\iota(k))=-\chi(i,j,k)$, and that $\iota\tau\iota=\tau^{-1}$, so that the group
+$G=\langle\tau,\iota\rangle$ has order six; its verifier checks these facts in exact arithmetic
+(Remark~\ref{rem:II-11.exact}), and they are not in Lean. For points $P_0,\dots,P_{11}$ that realize $\chi$ and an
+unordered triple $t$ of labels, put $X_t=\prod_{\pi\in G}\lvert[\pi(t)]\rvert$; then $X_{\pi(t)}=X_t$ for $\pi\in G$.
+The four rows of Table~\ref{tab:II-11.seeds} are the note's four comparisons. The image of a valid row under any
+$\pi\in G$ is again valid: $\tau$ preserves and $\iota$ reverses all signs, and each predicted sign is $\pm1$ times a
+product of two values of $\chi$, so it is preserved by both (the note: each term ``contains two bracket factors'',
+lines 147--149). Multiplying the inequality $\lvert T_o\rvert<\lvert T_m\rvert$ of each comparison over its six images
+gives an inequality between products of orbit products, each named by one of its triples (using $X_{\pi(t)}=X_t$).
+With
+\[
+  A=X_{\{0,1,3\}},\ B=X_{\{0,1,7\}},\ C=X_{\{0,2,3\}},\ D=X_{\{0,2,7\}},\ E=X_{\{1,3,5\}},\ F=X_{\{1,2,3\}},\
+  H=X_{\{1,5,11\}}
+\]
+(in the note's labels the triples $\{0,2,4\}$, $\{0,2,12\}$, $\{0,3,4\}$, $\{0,3,12\}$, $\{2,4,10\}$, $\{2,3,4\}$,
+$\{2,10,20\}$, lines 141--143), the four inequalities are $AD>BC$, $E>F$, $CH>DE$ and $BF>AH$; in the second, the
+common positive factor $X_{\{1,2,10\}}=X_{\{1,9,10\}}$ (the two triples are exchanged by $\iota$) is cancelled. Their
+product says $ABCDEFH>ABCDEFH$. In the note's words: ``This proves assertion 1 for ordinary real realizations, without
+a metric symmetry assumption.'' (lines 156--158). The $24$ rows of Proposition~\ref{prop:II-11.nonreal} are the images
+of the four comparisons under the six elements of $G$; the header of the Lean file says so: ``four comparisons and
+their images under a group of order six refute realizability'' (lines 14--15 of the file). So the Lean proof is the
+expanded form of the note's argument. The expansion needs only the sign table: it uses neither $\iota$ nor $G$.
+\end{remark}
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{The note's four comparisons (note, lines 121--126) as rows $(a,b,c,d,e;m,o)$ in the labels of
+Table~\ref{tab:II-11.coords}, with the note's labels, the predicted signs $(\sigma_0,\sigma_1,\sigma_2)$ of the three
+terms, the triples of the larger term $m$ and of the smaller term $o$, and the inequality between the orbit products
+of Remark~\ref{rem:II-11.note} that the comparison gives.}\label{tab:II-11.seeds}
+\begin{tabular}{@{}llcllc@{}}
+\toprule
+row & note's labels & $(\sigma_0,\sigma_1,\sigma_2)$ & triples of term $m$ & triples of term $o$ & gives\\
+\midrule
+$(0,1,2,3,7;1,2)$ & $0;\ 2,3,4,12$ & $(+,-,+)$ & $\{0,1,3\},\{0,2,7\}$ & $\{0,1,7\},\{0,2,3\}$ & $AD>BC$\\
+$(1,2,9,10,11;1,2)$ & $2;\ 3,18,19,20$ & $(+,-,+)$ & $\{1,2,10\},\{1,9,11\}$ & $\{1,2,11\},\{1,9,10\}$ & $E>F$\\
+$(1,4,7,9,11;2,0)$ & $2;\ 8,12,18,20$ & $(-,-,+)$ & $\{1,4,11\},\{1,7,9\}$ & $\{1,4,7\},\{1,9,11\}$ & $CH>DE$\\
+$(3,0,1,2,10;2,0)$ & $4;\ 0,2,3,19$ & $(+,+,-)$ & $\{0,3,10\},\{1,2,3\}$ & $\{0,1,3\},\{2,3,10\}$ & $BF>AH$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[exact checks, controls and provenance]\label{rem:II-11.exact}
+RESULTS.md also gives the row the label EXACT, with ``standard-library verifiers'' (line~142); \S\ref{sec:S-CERT.exact}
+says how exact computations are reported. The note's verifier \dirn{docs/certificates/minimal12/verify.py} reads the
+data file \dirn{docs/certificates/minimal12/certificate.json}, and the note describes it so: ``These commands use
+integer arithmetic and the standard library only. The main verifier derives all 220 signs from the four coordinate
+columns, checks their overlaps, all twelve deletions, the chirotope and acyclicity axioms, all seven-subsets, and the
+24-row contradiction. Its self-test rejects deliberately corrupted coordinates and a changed GP comparison.'' (lines
+242--246). The same program checks that $\tau$ preserves and $\iota$ reverses every sign and that the two generate a
+group of six permutations. The record reports that the verifier ``was run again on 1 Dec (EXACT, as before)''
+(\dirn{README.md}, line~47). The note also derives from the certificate a clause of $28$ sign literals that excludes
+the pattern from searches with a free threefold symmetry (its \S3, checked by
+\dirn{docs/certificates/minimal12/verify_cut.py}); that clause is not in Lean and is not used here.
+
+The record also reports controls of its Lean file (\dirn{README.md}, lines 44--46; \dirn{logs/controls.out}): a
+control file that must compile does, and it checks, among other things, that each of the four columns gives the sign
+$\chi$ to every triple it contains; and four statements that are false fail as they should: that one column, with its
+placeholder, realizes all signs; that a row with its two compared terms exchanged is valid; that every six labels
+contain a quadruple of $\mathcal{C}$ (the set $U$ does not); and that the rows still cancel when the row at the head
+of the list $\mathcal{R}$ is removed.
+The record also reports that the file was compiled from source on 1~December 2026 and that its compiled form equals
+that of 30~November byte for byte (lines 42--43).
+
+The note says: ``The sign table was extracted from the saved 24-point candidate'' (line~251), a file
+\dirn{models/model_m8_k7.json} of the record C3a, the early threefold formula quoted at the start of this section; the
+note records its SHA-256 in \dirn{certificate.json} as provenance, and ``verification does not rely on the source file
+or its surrounding search claims'' (lines 255--256).
+\end{remark}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.53\linewidth}
+  >{\raggedright\arraybackslash}p{0.18\linewidth}@{}}
+\caption{Lean declarations for this section, with their lines in the record's file
+\dirn{archive/es7-2026-10-19/results/MIN12LEAN20261201/src/Minimal12.lean} (branch \texttt{main}, commit
+\texttt{997b1f3c9}). All are in the namespace \texttt{Minimal12}. The file works with points of
+$\mathbb{R}\times\mathbb{R}$ and $\mathbb{Z}\times\mathbb{Z}$ and its own orientation function, by the formula of
+Definition~\ref{def:S-DEF.orient}; the sign of a real number is Mathlib's \nolinkurl{SignType.sign}.}\label{tab:II-11.map}\\
+\toprule
+statement here & Lean declaration(s) & line(s)\\
+\midrule
+\endfirsthead
+\toprule
+statement here & Lean declaration(s) & line(s)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+orientation; sign of an integer & \lean{Minimal12.det}; \lean{Minimal12.sg} & 21; 41\\
+Definition~\ref{def:II-11.ot} (O1)--(O5) & \lean{Minimal12.AbstractOrderType} (fields \lean{swap}, \lean{cyc},
+\lean{unif}, \lean{gp}, \lean{acyclic}); a symmetry is stated directly in the theorem & 62--71\\
+Definition~\ref{def:II-11.real} & \lean{Minimal12.RealizableOff}; \lean{Minimal12.Realizable} (off the empty set) &
+74; 79\\
+Definition~\ref{def:II-11.convex} & \lean{Minimal12.AbstractConvex}; ``lies inside'' as a truth value:
+\lean{Minimal12.insideB} & 82; 206\\
+Definition~\ref{def:II-11.example} & tables \lean{Minimal12.cols}, \lean{Minimal12.pt}; $c(i,j,k)$:
+\lean{Minimal12.colOf}; $\chi$: \lean{Minimal12.chi}; $\tau$: \lean{Minimal12.tau} (\lean{Minimal12.tauFun},
+\lean{Minimal12.tauInv}) & 25, 32, 35, 44, 53 (47, 50)\\
+Lemma~\ref{lem:II-11.identities} & (a) real points: \lean{Minimal12.T_sum} (terms \lean{Minimal12.T}); integer
+points: inside \lean{Minimal12.abstract} & 416 (396); 181\\
+Lemma~\ref{lem:II-11.geom} & none (written) & --\\
+Lemma~\ref{lem:II-11.finite} & (a) \lean{Minimal12.del_check}, points $Q^v$: \lean{Minimal12.rel}; (b)
+\lean{Minimal12.chi_tau}; (c) \lean{Minimal12.chi_unif}; (d) inside \lean{Minimal12.minimal12} & 91, 88; 94; 96;
+574\\
+Lemma~\ref{lem:II-11.deletion} & \lean{Minimal12.deletion}; \lean{Minimal12.toR}, \lean{Minimal12.det_toR},
+\lean{Minimal12.sg_eq} & 117; 110, 112, 98\\
+Lemma~\ref{lem:II-11.abstract} & \lean{Minimal12.abstract}; \lean{Minimal12.exists_other}, \lean{Minimal12.chi_eq},
+\lean{Minimal12.sg_mul}, \lean{Minimal12.sg_neg}, \lean{Minimal12.sum_zero_signs}, \lean{Minimal12.four_zero_signs} &
+181; 169, 178, 123, 127, 152, 160\\
+Lemma~\ref{lem:II-11.six} & \lean{Minimal12.six} ($U$), \lean{Minimal12.six_all}, \lean{Minimal12.six_convex} & 552,
+554, 557\\
+Lemma~\ref{lem:II-11.seven} & $\mathcal{C}$: \lean{Minimal12.circ}; (i) \lean{Minimal12.circ_all},
+\lean{Minimal12.circ_ok}; $\beta$: \lean{Minimal12.allHit}, with \lean{Minimal12.hit}; claim:
+\lean{Minimal12.allHit_sound}; (ii) \lean{Minimal12.all_hit}; the lemma: \lean{Minimal12.no_seven} & 209; 230, 233;
+248, 244; 253; 284; 286\\
+rows, terms, validity & $\mathcal{R}$: \lean{Minimal12.rows}; triples: \lean{Minimal12.trip}; $\sigma_w$:
+\lean{Minimal12.sgn}; validity: \lean{Minimal12.rowOk}, \lean{Minimal12.dist5}; codes of triples:
+\lean{Minimal12.key}, \lean{Minimal12.keys}, \lean{Minimal12.bigKeys}, \lean{Minimal12.smallKeys} & 315; 325; 331; 345,
+342; 306, 337, 353, 356\\
+Lemma~\ref{lem:II-11.row} & \lean{Minimal12.row_lt}; $g$: \lean{Minimal12.G} with \lean{Minimal12.lab},
+\lean{Minimal12.G_key}; \lean{Minimal12.T_sign}, \lean{Minimal12.T_ne}, \lean{Minimal12.three_lt},
+\lean{Minimal12.log_T} & 488; 366, 363, 385; 444, 456, 423, 473\\
+Proposition~\ref{prop:II-11.nonreal} & \lean{Minimal12.not_realizable}; (i) \lean{Minimal12.rows_ok}; (ii)
+\lean{Minimal12.rows_cancel}; summing: \lean{Minimal12.sum_flatMap_lt} & 534; 350; 358; 523\\
+Theorem~\ref{thm:II-11.1} & \lean{Minimal12.minimal12} & 574\\
+\end{longtable}}

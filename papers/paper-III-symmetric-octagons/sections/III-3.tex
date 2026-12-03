@@ -1,0 +1,851 @@
+% III-3.tex -- Paper III, unit III-3: nested regular polygons (the layer lemma, the chord lemma, the two-layer
+% threshold). RESULTS.md rows D5, D9 and the part of D10 that RESULTS.md calls Lemma 2 (main @ 997b1f3c9).
+% Writer draft of 4 December 2026.
+% Row D5 is the shared block S-LAYER, included below with \blockinput (no other unit of Paper III includes it).
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md:158 (D5), :162 (D9), :163 (D10), :164 (D11, for the scope of the chord families);
+%   R/CHORDLEAN20261201/src/ChordLean/Chord.lean:1-101, README.md, SHA256SUMS, logs/, controls/;
+%   R/CHORD20261105/README.md:1-139;
+%   R/TWOLAYERLEAN20261201/src/TwoLayer/{Basic,OnlyIf,Main}.lean (all lines), README.md, SHA256SUMS, logs/, controls/;
+%   R/ALGAN20261112/README.md:3-5, 154-279 (section 5), lean/Identities.lean:9-27;
+%   ErdosSzekeres/Suk/Reflection.lean:6, 34; scripts/AxiomAudit.lean:136;
+%   R/OCT9LEAN20261201/README.md:41; R/LBK9OCT20261111/README.md:75-76; R/ROT45CHORD20261105/README.md:1-12;
+%   R/NOVELTY20261106/README.md:67, 112-113; R/LIT/RELATED.md:255-266 (via inv-LIT 2.D);
+%   R/NOVELTY20261113B/README.md:135, 540-566, 719-722, 839; R/NOVELTY20261115/NOVELTY_MAP_1118.md:94-95;
+%   inv/PLAN.md sections 0-2, 5 (outline row III-3), 5.5, 5.9, 5.10, register R-D5, R-D6, R-P5, R-L7, R-N4;
+%   inv/CRITIC.md (spot-checks 19, 23, 24; abstract qualifier for D9); WRITING_RULES.md sections 4, 8 and 9.
+% Notation: rho is the rotation rho_{c,2pi/m} of S-LAYER; the radius ratio of the two-layer threshold is r (RESULTS.md
+%   writes rho for it); polar(c,r,theta) = c + r(cos theta, sin theta) as in S-LAYER (WRITING_RULES 9). The letter h is
+%   not used (Catalan index of row D7); the diameter rule is written with m even and k + m/2.
+% refs out: sec:III-2 sec:III-4 sec:III-5 sec:III-6 sec:III-8 sec:III-10 lem:S-DEF.orient
+%   (S-DEF is included by unit III-2; all labels of S-LAYER are defined in this unit through the block.)
+% Labels defined here (S-LAYER's labels are listed in the block):
+%   sec:III-3 sec:III-3.chord sec:III-3.twolayer sec:III-3.tools sec:III-3.below sec:III-3.above sec:III-3.proof
+%   sec:III-3.identities eq:III-3.height eq:III-3.angles
+%   def:III-3.1 lem:III-3.2 lem:III-3.3 (= lem:III-3.chord) rem:III-3.4 rem:III-3.5
+%   def:III-3.6 (= def:III-3.twolayer) lem:III-3.7 (= lem:III-3.threshold) rem:III-3.8
+%   lem:III-3.9 lem:III-3.10 lem:III-3.11 lem:III-3.12 lem:III-3.13 lem:III-3.14 lem:III-3.15 lem:III-3.16
+%   lem:III-3.17 lem:III-3.18 lem:III-3.19 tab:III-3.map
+% Entry points for other units: PLAN's "Lemma III.5" (row D5) = lem:S-LAYER.decomposition (with lem:S-LAYER.hull-orbit,
+%   lem:S-LAYER.layers, lem:S-LAYER.nesting); PLAN's "Lemma III.9" (row D9) = lem:III-3.chord (= lem:III-3.3);
+%   PLAN's "Lemma III.10" (row D10, Lemma 2) = lem:III-3.threshold (= lem:III-3.7). PLAN's "Proposition III.11"
+%   (row D10, the 56-point model) belongs to unit III-8.
+
+\section{Nested regular polygons}\label{sec:III-3}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+The layered SAT encodings of this paper treat a point set that is invariant under a rotation of order $m$ as a family
+of regular $m$-gons with a common centre. This section collects three facts about such families.
+\begin{itemize}
+\item \emph{The layer lemma} (row D5 of \dirn{RESULTS.md}; \S\ref{sec:S-LAYER.top}). If a finite set is invariant
+  under a rotation of order $m$ about a point $c$ and has no $K$ points in convex position for some $K\le2m$, then the
+  nonempty convex layers of the set with $c$ removed are single orbits of the rotation, each contained in the convex
+  hull of the one before, regular $m$-gons centred at $c$ for $m\ge3$, and strictly nested if the set is in general
+  position and $m\ge2$. Through encoder~B (Section~\ref{sec:III-4}) it reduces the upper bounds of
+  Sections~\ref{sec:III-5} and~\ref{sec:III-6}, and the statement on $k=9$ of Section~\ref{sec:III-10}, to
+  configurations of nested regular polygons.
+\item \emph{The chord lemma} (row D9; \S\ref{sec:III-3.chord}). For regular $m$-gons centred at the origin, two
+  vertices of one of them less than half a turn apart and a vertex of any of them whose direction makes an angle of at
+  least $90^\circ$ with the outer normal of their chord form a counterclockwise triple, whatever the radii are; for even
+  $m$ and two opposite vertices, the sign of the orientation is the sign of a cosine of the angles alone.
+\item \emph{The two-layer threshold} (row D10, the part that \dirn{RESULTS.md} calls Lemma~2;
+  \S\ref{sec:III-3.twolayer}). For $m\ge4$, the regular $m$-gon of radius $1$ and a concentric regular $m$-gon of radius
+  $r\in(0,1]$ turned by $D\in(0,2\pi/m)$ together contain $m+1$ points in convex position exactly when
+  $r>\cos(\pi/m+\delta)/\cos(\pi/m)$, where $\delta=\min(D,2\pi/m-D)$. The other part of row D10, an abstract fourfold
+  $56$-point model, is treated in Section~\ref{sec:III-8}.
+\end{itemize}
+
+\paragraph{Status and conventions.} \dirn{RESULTS.md} labels row D5, row D9 and the Lemma~2 part of row D10
+``Lean-checked''; the status line under each statement quotes the label. The statements below are given in their Lean
+forms. Where a statement or a step goes beyond the Lean form, for example to another centre, to other radii or to the
+decomposition of a set into layers, it is marked as a written proof, not refereed. The proofs are written proofs that
+follow the Lean proofs lemma by lemma; they are expositions and are not refereed, and where a statement is
+Lean-checked, the Lean check, as recorded, is the evidence. Lean names occur only in the status lines and in
+Tables~\ref{tab:S-LAYER.map} and~\ref{tab:III-3.map}. As in the rest of this paper, $\rho$ denotes the rotation
+$\rho_{c,2\pi/m}$ of \S\ref{sec:S-LAYER.top}; the radius ratio of the two-layer threshold, which \dirn{RESULTS.md}
+writes $\rho$, is written $r$ here. The definitions of points, orientation, general position and convex position are
+those of Section~\ref{sec:III-2}. The subsection on the layer lemma refers to other parts of this paper in words: the
+definitions block is in Section~\ref{sec:III-2}, the section on encoder~B is Section~\ref{sec:III-4}, the sections on
+the sixfold and the sevenfold case are Sections~\ref{sec:III-5} and~\ref{sec:III-6}, and the $k=9$ theorem is in
+Section~\ref{sec:III-10}.
+
+\blockinput{S-LAYER}
+
+%======================================================================================================================
+\subsection{The chord lemma}\label{sec:III-3.chord}
+
+In this subsection and the next the centre is the origin $O$, as in the Lean statements; Remark~\ref{rem:III-3.4}
+passes to other centres. We use $\operatorname{polar}(c,r,\theta)=c+r(\cos\theta,\sin\theta)$ as in
+\S\ref{sec:S-LAYER.chains}; here $c=O$, so $\operatorname{polar}(O,r,\theta)=(r\cos\theta,\,r\sin\theta)$. For
+$u\in\mathbb{R}$ and a point $p=(p_x,p_y)$ let
+\[
+  \ell_u(p)=p_x\cos u+p_y\sin u ,
+\]
+the \emph{height} of $p$ in the direction $u$. The map $\ell_u$ is linear, and the addition formula
+$\cos(t-u)=\cos t\cos u+\sin t\sin u$ gives
+\begin{equation}\label{eq:III-3.height}
+  \ell_u\bigl(\operatorname{polar}(O,r,t)\bigr)=r\cos(t-u)\qquad\text{for all }r,t,u\in\mathbb{R}.
+\end{equation}
+
+\begin{definition}[regular polygons centred at the origin]\label{def:III-3.1}
+Let $m\ge1$ and let $(R_i)_{i\in\mathbb{N}}$ and $(\theta_i)_{i\in\mathbb{N}}$ be families of real numbers. For
+$i\in\mathbb{N}$ and $k\in\mathbb{Z}$ the \emph{vertex $(i,k)$} is
+\[
+  x_{i,k}=\operatorname{polar}\bigl(O,\,R_i,\,\theta_i+2\pi k/m\bigr).
+\]
+The points $x_{i,k}$, $k\in\mathbb{Z}$, form \emph{layer $i$}, with radius $R_i$ and phase $\theta_i$.
+\end{definition}
+
+Since $2\pi(k+m)/m=2\pi k/m+2\pi$, we have $x_{i,k+m}=x_{i,k}$. If $R_i>0$ and $m\ge3$, layer $i$ is the regular
+$m$-gon $\operatorname{orb}_m(\rho,x_{i,0})$ centred at $O$ of Definition~\ref{def:S-LAYER.rotation}, with
+$\rho=\rho_{O,2\pi/m}$: in complex coordinates $x_{i,k}=R_ie^{i(\theta_i+2\pi k/m)}=e^{2\pi ik/m}x_{i,0}=\rho^k(x_{i,0})$
+by Lemma~\ref{lem:S-LAYER.rotations}(a) and~(c). No relation between the radii of different layers is assumed. The
+two lemmas below hold for every family of regular $m$-gons centred at $O$ with positive radii, nested or not; ``nested''
+in row D9 describes the setting in which they are applied.
+
+\begin{lemma}[a chord of a circle and a third point]\label{lem:III-3.2}
+Let $R,r,\gamma,\eta,\alpha,\varphi,\beta\in\mathbb{R}$, and let $p$ be a point.
+\begin{enumerate}[label=(\alph*)]
+\item $\orient\bigl(\operatorname{polar}(O,R,\gamma-\eta),\ \operatorname{polar}(O,R,\gamma+\eta),\
+  \operatorname{polar}(O,r,\beta)\bigr)=2R\sin\eta\,\bigl(R\cos\eta-r\cos(\beta-\gamma)\bigr)$.
+\item \emph{(Chord.)} If $R>0$, $r\ge0$, $0<\varphi<\pi$ and $\cos\bigl(\beta-(\alpha+\varphi/2)\bigr)\le0$, then
+  \[
+    \orient\bigl(\operatorname{polar}(O,R,\alpha),\ \operatorname{polar}(O,R,\alpha+\varphi),\
+    \operatorname{polar}(O,r,\beta)\bigr)>0 .
+  \]
+\item \emph{(Diameter.)} $\orient\bigl(\operatorname{polar}(O,R,\alpha),\ -\operatorname{polar}(O,R,\alpha),\ p\bigr)
+  =2R\,\ell_{\alpha-\pi/2}(p)$.
+\end{enumerate}
+\end{lemma}
+\statusline{RESULTS.md, row D9: ``Lean-checked since 1 Dec (the lemma; CHORDLEAN20261201), no hypotheses. The clause
+families generated from it are not formalized; for m = 6 every generated clause has an EXACT certificate, confirmed by a
+reviewer with a second exact method'' (in RESULTS.md a reviewer is an AI model, not a person); (b) and (c) are two of
+the four declarations that the row names, and (a) is Lean-checked as part of
+(b)}{\lean{ChordLean.orient_chord}, \lean{ChordLean.chord},
+\lean{ChordLean.diameter}}{\dirn{archive/es7-2026-10-19/results/CHORDLEAN20261201},
+\dirn{archive/es7-2026-10-19/results/CHORD20261105}}
+
+In (b) the two points lie on the circle of radius $R$ about $O$, at angular distance $\varphi<\pi$. Put
+$\gamma=\alpha+\varphi/2$. Both points have height $R\cos(\varphi/2)>0$ in the direction $\gamma$
+by~\eqref{eq:III-3.height}, so the line of their chord is $\{x:\ell_\gamma(x)=R\cos(\varphi/2)\}$, and
+$\operatorname{polar}(O,1,\gamma)$ is the unit normal of the chord that points away from $O$. By (a)
+and~\eqref{eq:III-3.height}, the orientation in (b) equals $2R\sin(\varphi/2)\bigl(R\cos(\varphi/2)-\ell_\gamma(q)\bigr)$
+for the third point $q=\operatorname{polar}(O,r,\beta)$: the triple is counterclockwise exactly when $q$ lies strictly on
+the same side of the line of the chord as $O$. The hypothesis of (b) says that the direction $\beta$ of $q$ makes an
+angle of at least $90^\circ$ with the outer normal, so that $\ell_\gamma(q)=r\cos(\beta-\gamma)\le0$.
+
+\begin{proof}
+(a) By Lemma~\ref{lem:S-LAYER.polar}(a) with centre $O$, the left side equals
+\[
+  R^2\sin(2\eta)+Rr\sin(\beta-\gamma-\eta)+rR\sin(\gamma-\eta-\beta)
+  =R^2\sin(2\eta)+Rr\bigl(\sin(\beta-\gamma-\eta)-\sin(\beta-\gamma+\eta)\bigr).
+\]
+With $\sin2\eta=2\sin\eta\cos\eta$ and $\sin(x-\eta)-\sin(x+\eta)=-2\cos x\sin\eta$ for $x=\beta-\gamma$, this is
+$2R^2\sin\eta\cos\eta-2Rr\sin\eta\cos(\beta-\gamma)$, the right side. (Lean proves the identity directly, by expanding
+both sides with the addition formulas.)
+
+(b) We follow the Lean proof. Apply (a) with $\gamma=\alpha+\varphi/2$ and $\eta=\varphi/2$, so that
+$\gamma-\eta=\alpha$ and $\gamma+\eta=\alpha+\varphi$. As $0<\varphi/2<\pi/2$, $\sin(\varphi/2)>0$ and
+$\cos(\varphi/2)>0$. As $r\ge0$ and $\cos(\beta-\gamma)\le0$, we have $r\cos(\beta-\gamma)\le0$, so
+$R\cos(\varphi/2)-r\cos(\beta-\gamma)\ge R\cos(\varphi/2)>0$. The orientation is the product of the positive numbers
+$2R$, $\sin(\varphi/2)$ and $R\cos(\varphi/2)-r\cos(\beta-\gamma)$.
+
+(c) Put $q=\operatorname{polar}(O,R,\alpha)=(R\cos\alpha,R\sin\alpha)$. By the definition of $\orient$ and the
+bilinearity and antisymmetry of $\det$, $\orient(q,-q,p)=\det(-2q,\,p-q)=-2\det(q,p)+2\det(q,q)=-2\det(q,p)$, and
+$\det(q,p)=R\cos\alpha\,p_y-R\sin\alpha\,p_x$. Hence $\orient(q,-q,p)=2R(p_x\sin\alpha-p_y\cos\alpha)
+=2R\bigl(p_x\cos(\alpha-\pi/2)+p_y\sin(\alpha-\pi/2)\bigr)=2R\,\ell_{\alpha-\pi/2}(p)$, because
+$\cos(\alpha-\pi/2)=\sin\alpha$ and $\sin(\alpha-\pi/2)=-\cos\alpha$. This is the Lean computation.
+\end{proof}
+
+\begin{lemma}[the chord lemma: chord rule and diameter rule]\label{lem:III-3.3}\label{lem:III-3.chord}
+Let $m\ge1$, let $(R_i)_{i\in\mathbb{N}}$ and $(\theta_i)_{i\in\mathbb{N}}$ be families of real numbers with $R_i>0$
+for every $i\in\mathbb{N}$, let $x_{i,k}$ be the vertices of Definition~\ref{def:III-3.1}, and let $i,j\in\mathbb{N}$
+and $k,l\in\mathbb{Z}$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Chord rule.)} Let $d\in\mathbb{N}$ with $0<d$ and $2d<m$. If
+  \[
+    \cos\Bigl(\theta_i+\frac{2\pi l}{m}-\Bigl(\theta_j+\frac{2\pi k}{m}+\frac{\pi d}{m}\Bigr)\Bigr)\le0 ,
+  \]
+  then $\orient\bigl(x_{j,k},\,x_{j,k+d},\,x_{i,l}\bigr)>0$.
+\item \emph{(Diameter rule.)} If $m$ is even, then
+  \[
+    \operatorname{sign}\orient\bigl(x_{j,k},\,x_{j,k+m/2},\,x_{i,l}\bigr)
+    =\operatorname{sign}\cos\Bigl(\theta_i+\frac{2\pi l}{m}-\Bigl(\theta_j+\frac{2\pi k}{m}-\frac{\pi}{2}\Bigr)\Bigr),
+  \]
+  where $\operatorname{sign}$ maps negative numbers to $-1$, zero to $0$ and positive numbers to $1$.
+\end{enumerate}
+\end{lemma}
+\statusline{RESULTS.md, row D9: ``Lean-checked since 1 Dec (the lemma; CHORDLEAN20261201), no hypotheses. The clause
+families generated from it are not formalized; for m = 6 every generated clause has an EXACT certificate, confirmed by a
+reviewer with a second exact method'' (in RESULTS.md a reviewer is an AI model, not a person)}{\lean{ChordLean.chord_rule},
+\lean{ChordLean.diameter_rule}}{\dirn{archive/es7-2026-10-19/results/CHORDLEAN20261201},
+\dirn{archive/es7-2026-10-19/results/CHORD20261105}}
+
+Part (a) is the chord rule of row D9: two vertices of layer $j$ that are $d<m/2$ steps apart, that is, less than half a
+turn apart, and a vertex of any layer $i$ (also $i=j$) whose direction makes an angle of at least $90^\circ$ with the
+outer normal of their chord, the direction $\theta_j+2\pi k/m+\pi d/m$, form a counterclockwise triple. Part (b) is
+the diameter rule: for even $m$, $x_{j,k+m/2}=-x_{j,k}$, and the sign of the orientation is the sign of the cosine of
+the angle between the direction of $x_{i,l}$ and the direction of $x_{j,k}$ turned by $-90^\circ$. In both parts the
+hypothesis and the sign involve only the phases $\theta_i,\theta_j$, the indices and $m$, so they hold for all
+positive radii. The angular hypothesis of (a) cannot be dropped (Remark~\ref{rem:III-3.4}(1)); (b) includes the case
+of orientation $0$. In the Lean statements $m$ is any natural number; the hypotheses of (a) force $m\ge3$, and in (b)
+Lean writes $m=2s$ with $s\ge1$, so that $x_{j,k+s}$ is the vertex opposite to $x_{j,k}$.
+
+\begin{proof}
+We follow the Lean proofs. (a) Put $\alpha=\theta_j+2\pi k/m$, $\varphi=2\pi d/m$ and $\beta=\theta_i+2\pi l/m$. Then
+$x_{j,k}=\operatorname{polar}(O,R_j,\alpha)$, $x_{j,k+d}=\operatorname{polar}(O,R_j,\alpha+\varphi)$ because
+$2\pi(k+d)/m=2\pi k/m+2\pi d/m$, and $x_{i,l}=\operatorname{polar}(O,R_i,\beta)$. From $0<d$ and $2d<m$ we get
+$m>0$, $\varphi>0$ and $\varphi<\pi$; and $\varphi/2=\pi d/m$, so the hypothesis reads
+$\cos(\beta-(\alpha+\varphi/2))\le0$. Lemma~\ref{lem:III-3.2}(b) with $R=R_j>0$ and $r=R_i\ge0$ gives the claim.
+
+(b) Write $m=2s$ with $s\ge1$, and let $\alpha$ and $\beta$ be as in (a). Since $2\pi(k+s)/m=2\pi k/m+\pi$,
+$x_{j,k+s}=\operatorname{polar}(O,R_j,\alpha+\pi)=-\operatorname{polar}(O,R_j,\alpha)=-x_{j,k}$, by
+$\cos(t+\pi)=-\cos t$ and $\sin(t+\pi)=-\sin t$. By Lemma~\ref{lem:III-3.2}(c) and~\eqref{eq:III-3.height},
+\[
+  \orient(x_{j,k},x_{j,k+s},x_{i,l})=2R_j\,\ell_{\alpha-\pi/2}\bigl(\operatorname{polar}(O,R_i,\beta)\bigr)
+  =2R_jR_i\cos\bigl(\beta-(\alpha-\pi/2)\bigr).
+\]
+Since $2R_jR_i>0$, both sides of (b) are the sign of $\cos(\beta-(\alpha-\pi/2))$.
+\end{proof}
+
+\begin{remark}[the angular hypothesis; other centres; convex layers]\label{rem:III-3.4}
+(1) \emph{The hypothesis of Lemma~\ref{lem:III-3.2}(b) is needed.} Take $R=1$, $\alpha=0$, $\varphi=\pi/2$ and the
+third point $q=\operatorname{polar}(O,10,\pi/4)$, far out in the direction $\gamma=\pi/4$ of the outer normal; here
+$\cos(\beta-\gamma)=1>0$. By Lemma~\ref{lem:III-3.2}(a) with $\eta=\pi/4$, the orientation is
+$2\sin(\pi/4)\bigl(\cos(\pi/4)-10\bigr)=\sqrt2\,(\sqrt2/2-10)<0$: the triple is clockwise. The record
+\dirn{archive/es7-2026-10-19/results/CHORDLEAN20261201} proves this inequality in Lean in one of its control files,
+together with an instance in which the hypothesis holds.
+
+(2) \emph{Other centres.} Translations do not change orientations (Lemma~\ref{lem:S-DEF.orient}(a)). So
+Lemmas~\ref{lem:III-3.2} and~\ref{lem:III-3.3} hold for every centre $c$ with $\operatorname{polar}(c,\cdot,\cdot)$ in
+place of $\operatorname{polar}(O,\cdot,\cdot)$ and $c+x_{i,k}$ in place of $x_{i,k}$; in Lemma~\ref{lem:III-3.2}(c) the
+point $-\operatorname{polar}(O,R,\alpha)$ becomes $2c-\operatorname{polar}(c,R,\alpha)$ and $\ell_{\alpha-\pi/2}(p)$
+becomes $\ell_{\alpha-\pi/2}(p-c)$. This is a written step, not in Lean.
+
+(3) \emph{Convex layers.} Let $S$, $c$, $\rho=\rho_{c,2\pi/m}$, $t$ and the layers $L_n$ ($n<t$) be as in
+Lemma~\ref{lem:S-LAYER.decomposition}, so that $L_n=\operatorname{orb}_m(\rho,x_n)$ with $x_n\ne c$. Write
+$x_n-c=\operatorname{polar}(O,R_n,\theta_n)$ with $R_n=|x_n-c|>0$. By Lemma~\ref{lem:S-LAYER.rotations}(a) and~(c),
+$\rho^k(x_n)=c+e^{2\pi ik/m}(x_n-c)=\operatorname{polar}(c,R_n,\theta_n+2\pi k/m)$ in complex coordinates. So the layers
+are the polygons $\{c+x_{n,k}:0\le k<m\}$ of Definition~\ref{def:III-3.1} with these radii and phases (for $n\ge t$ put,
+say, $R_n=1$ and $\theta_n=0$), and by (2) the chord rule and the diameter rule apply to every triple of points of
+$S\setminus\{c\}$ two of which lie in one layer. This is a written step, not in Lean.
+\end{remark}
+
+\begin{remark}[the clause families, and where the lemma is used]\label{rem:III-3.5}
+The record \dirn{archive/es7-2026-10-19/results/CHORD20261105} (5 November 2026) states the lemma, with a written
+proof, in the phase conventions of encoder~A's generating program: layer $0$ has phase $0$; for even $m$ the phase of
+every other layer $i$ lies in $(0,2\pi/m)$; for odd $m$ it is $\psi_i$ or $\psi_i+\pi/m$ with $\psi_i\in(0,\pi/m)$,
+according to a literal. Since Lemma~\ref{lem:III-3.3} holds for all phases, it covers both conventions
+(\dirn{archive/es7-2026-10-19/results/CHORDLEAN20261201/README.md}, \S1). From the lemma the record generates clauses
+for the layered SAT encodings. Given the literals that fix the order of the phases of two layers (and, for odd $m$,
+their shifts), the difference of the two phases ranges over an open interval with rational endpoints in degrees, and
+whether the hypothesis of the chord rule holds on the whole interval is decided by exact rational interval
+arithmetic. Each clause consists of an orientation literal and the negations of such condition literals. The record
+gives $976$ clauses for $m=6$ and $t=10$ layers ($544$ units and $432$ binary clauses), $2{,}126$ for $m=5$ and
+$t=13$, and $1{,}313$ for $m=4$ and $t=17$ (\S\S1 and 3 there). For these families \dirn{RESULTS.md} says, in row D9:
+``The clause families generated from it are not formalized; for m = 6 every generated clause has an EXACT certificate,
+confirmed by a reviewer with a second exact method''; here the reviewer is an AI model, not a person.
+
+The families were used by older encodings: by the formula of
+\dirn{archive/es7-2026-10-19/results/LBK9OCT20261111} for $k=9$, whose $68$ cube verdicts row D11 lists as earlier
+evidence for a different formula, and by the runs for fourfold and fivefold sets of
+\dirn{archive/es7-2026-10-19/results/ROT45CHORD20261105}. No Lean-checked theorem of this paper uses them; in particular
+the Lean formula of the $k=9$ theorem (Section~\ref{sec:III-10}) does not contain them
+(\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201/README.md}, \S3).
+\end{remark}
+
+\paragraph{Evidence.} The record \dirn{archive/es7-2026-10-19/results/CHORDLEAN20261201} (1 December 2026) labels the
+four declarations of Lemmas~\ref{lem:III-3.2}(b), (c) and~\ref{lem:III-3.3} ``Lean-checked'', with Lean~4.24.0 and
+Mathlib (commit \texttt{f897ebcf})~\cite{Lean4,Mathlib} and the three standard axioms of the status labels. It reports
+that the Lean file was compiled from source, together with the two library modules that it imports (its build log
+lists the three modules), and that three control files behave as expected: the first prints the four statements and
+checks that each depends only on the standard axioms; the second proves the two instances of
+Remark~\ref{rem:III-3.4}(1); the third, an attempt to prove the statement of Lemma~\ref{lem:III-3.2}(b) without the
+angular hypothesis, fails to compile, as expected. The record's list of file hashes gives SHA-256 \texttt{737c2fffe7cb}\dots{} for the Lean file. The
+record says: ``Not refereed; not reviewed by anyone.'' The command that rebuilds the file and reruns the controls is
+in \S4 of its README.
+
+\paragraph{Credit.} The novelty verdict of 6 November 2026 for the lemma, together with certificates built on it,
+reads: ``Known methods. The lemma is unpublished but elementary half-plane geometry.''
+(\dirn{archive/es7-2026-10-19/results/NOVELTY20261106/README.md}, line~67.) The project's notes on related work add
+that no published statement of the lemma was found and that neither the lemma nor those certificates are a new result
+(\dirn{archive/es7-2026-10-19/results/LIT/RELATED.md}, lines 255--266).
+
+%======================================================================================================================
+\subsection{The two-layer threshold}\label{sec:III-3.twolayer}
+
+This subsection proves the part of row D10 that \dirn{RESULTS.md} calls Lemma~2. Throughout, $m\ge1$ is a natural
+number, $a=\pi/m$, and the centre is the origin $O$.
+
+\begin{definition}[two concentric regular $m$-gons]\label{def:III-3.6}\label{def:III-3.twolayer}
+For $r,D\in\mathbb{R}$ and $n\in\mathbb{Z}$ let
+\[
+  v_n=\operatorname{polar}(O,1,2an),\qquad w_n=\operatorname{polar}(O,r,D+2an),
+\]
+and let $T(m,r,D)=\{v_k:0\le k<m\}\cup\{w_k:0\le k<m\}$: the vertices of the regular $m$-gon of radius $1$ with a
+vertex at angle $0$ (the \emph{outer} polygon) and of the regular $m$-gon of radius $r$ turned by $D$ (the
+\emph{inner} polygon).
+\end{definition}
+
+\begin{lemma}[two-layer threshold; Lemma~2 of row D10]\label{lem:III-3.7}\label{lem:III-3.threshold}
+Let $m\ge4$, $0<D<2\pi/m$, $0<r\le1$ and $\delta=\min(D,\,2\pi/m-D)$. Then $T(m,r,D)$ contains $m+1$ points in convex
+position if and only if
+\[
+  \frac{\cos(\pi/m+\delta)}{\cos(\pi/m)}<r .
+\]
+\end{lemma}
+\statusline{RESULTS.md, row D10: ``Lemma 2: Lean-checked since 1 Dec for every $m\ge4$, no hypotheses
+(TWOLAYERLEAN20261201; the proof is shorter than the written
+one)''}{\lean{TwoLayer.threshold}}{\dirn{archive/es7-2026-10-19/results/TWOLAYERLEAN20261201},
+\dirn{archive/es7-2026-10-19/results/ALGAN20261112}}
+
+The proof is in \S\ref{sec:III-3.proof}. It follows the Lean proof, which is shorter than the record's written proof
+(\dirn{archive/es7-2026-10-19/results/ALGAN20261112/README.md}, \S5): at or below the threshold, every $m+1$ points of
+$T(m,r,D)$ that are in convex position would contain five consecutive points $w_{n-1},v_n,w_n,v_{n+1},w_{n+1}$, which
+are not in convex position (\S\ref{sec:III-3.below}); above it, the lemma exhibits $m+1$ points in convex position
+(\S\ref{sec:III-3.above}). The written proof of the record instead distinguishes whether $O$ is interior to the convex
+hull of the $m+1$ points and treats even and odd $m$ separately; the two proofs agree in the pairing step
+(\dirn{archive/es7-2026-10-19/results/TWOLAYERLEAN20261201/README.md}, \S2).
+
+\begin{remark}[the Lean form and the words of row D10]\label{rem:III-3.8}
+(1) \emph{Other radii, rotations and centres.} Row D10 speaks of ``two concentric regular m-gons with radius ratio
+$\rho$ and rotation offset D in $(0, 2\pi/m)$''. The Lean statement fixes the centre $O$, the outer radius $1$, a vertex
+of the outer polygon at angle $0$, and $0<r\le1$; its $r$ is the row's $\rho$. Let $c$ be a point, $R>0$ and
+$\phi\in\mathbb{R}$, and let $g(p)=c+R\,\rho_{O,\phi}(p)$. Then $g(v_n)=\operatorname{polar}(c,R,\phi+2an)$ and
+$g(w_n)=\operatorname{polar}(c,rR,\phi+D+2an)$, and $g$ is a bijection of the plane that preserves convex combinations,
+as does its inverse; so $g$ maps sets in convex position to sets in convex position, and so does $g^{-1}$. Hence
+Lemma~\ref{lem:III-3.7} holds for any two concentric regular $m$-gons of radii $R$ and $rR$ with $0<r\le1$ whose phases
+differ by $D$. This is a written step, not stated in Lean
+(\dirn{archive/es7-2026-10-19/results/TWOLAYERLEAN20261201/README.md}, \S1).
+
+(2) \emph{Two negative statements of row D10.} The row adds: ``false for m = 3; with $\delta$ read as the raw offset D
+the formula is false for D $>$ $\pi$/m, corrected 25 Nov''. The second statement follows from
+Lemma~\ref{lem:III-3.7} by a written step. Let $m\ge4$ and $a<D<2a$. Then $\delta=2a-D<a$, so
+$0<a<a+\delta<2a\le\pi/2$ and $a+\delta<a+D<\pi$; as the cosine is decreasing on $[0,\pi]$, this gives
+$\cos(a+D)/\cos a<\cos(a+\delta)/\cos a$ and $0<\cos(a+\delta)/\cos a<1$. For every $r$ with $0<r\le\cos(a+\delta)/\cos
+a$ and $r>\cos(a+D)/\cos a$ the formula with the raw offset predicts $m+1$ points in convex position, and
+Lemma~\ref{lem:III-3.7} excludes them. For $m=3$ the basis is floating-point tests in
+\dirn{archive/es7-2026-10-19/results/ALGAN20261112/README.md}, \S5 (computational evidence); Lemma~\ref{lem:III-3.7}
+does not apply to $m=3$. The record's two negative control files only check that the Lean theorem cannot be applied
+with $m\ge3$ in place of $m\ge4$, or with $D$ in place of $\delta$.
+
+(3) \emph{An example.} For $m=4$ and $D=\pi/6$ we have $\delta=\pi/6$, and the threshold is
+$\cos(5\pi/12)/\cos(\pi/4)=(\sqrt3-1)/2\approx0.366$. So $T(4,3/10,\pi/6)$ contains no five points in convex position,
+and $T(4,2/5,\pi/6)$ does. A control file of the record proves the value of the threshold and these two consequences in
+Lean.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Tools}\label{sec:III-3.tools}
+
+\begin{lemma}[angles and the points of $T(m,r,D)$]\label{lem:III-3.9}
+Let $m\ge1$ and $r,D\in\mathbb{R}$.
+\begin{enumerate}[label=(\alph*)]
+\item If $m\ge4$ and $0<D<2a$, then $0<a\le\pi/4$ and $D+2a<\pi$.
+\item If $n,n'\in\mathbb{Z}$ and $n\equiv n'\pmod m$, then $v_n=v_{n'}$ and $w_n=w_{n'}$.
+\item Every point of $T(m,r,D)$ is $v_k$ or $w_k$ for some $k$ with $0\le k<m$, and $v_n,w_n\in T(m,r,D)$ for every
+  $n\in\mathbb{Z}$.
+\item If $0<r<1$, then $v_n\ne w_{n'}$ for all $n,n'\in\mathbb{Z}$. If $m\ge4$, $0<D<2a$ and $r>0$, then
+  $w_{n+1}\ne w_n$ and $w_{n-1}\ne w_n$ for every $n\in\mathbb{Z}$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{TwoLayer.threshold}, row D10)}{\lean{TwoLayer.angle_facts},
+\lean{TwoLayer.pol_add_int}, \lean{TwoLayer.v_mod}, \lean{TwoLayer.w_mod}, \lean{TwoLayer.mem_twoLayer},
+\lean{TwoLayer.v_mem}, \lean{TwoLayer.w_mem}, \lean{TwoLayer.norm_pol}, \lean{TwoLayer.v_ne_w},
+\lean{TwoLayer.w_ne}}{\dirn{archive/es7-2026-10-19/results/TWOLAYERLEAN20261201}}
+
+\begin{proof}
+(a) From $m\ge4$, $0<a\le\pi/4$; so $D+2a<4a\le\pi$.
+
+(b) Write $n'=n+mj$ with $j\in\mathbb{Z}$. Then $2an'=2an+2\pi j$, and the cosine and the sine have period $2\pi$.
+
+(c) The first statement is the definition. For $n\in\mathbb{Z}$ let $k$ be the remainder of $n$ modulo $m$; by (b),
+$v_n=v_k$ and $w_n=w_k$, which lie in $T(m,r,D)$.
+
+(d) The point $\operatorname{polar}(O,s,t)$ has squared distance $s^2(\cos^2t+\sin^2t)=s^2$ from $O$. So $v_n$ has
+distance $1$ and $w_{n'}$ has distance $r\ne1$ from $O$. For the second statement let $j\in\{1,-1\}$ and $u=D+2an$.
+By~\eqref{eq:III-3.height}, $\ell_u(w_{n+j})=r\cos(2aj)=r\cos2a<r=\ell_u(w_n)$, since $r>0$, and $\cos2a<\cos0=1$
+because $0<2a\le\pi/2$ by (a) and the cosine is strictly decreasing on $[0,\pi]$. So $w_{n+j}\ne w_n$.
+\end{proof}
+
+From (a) we get, for $m\ge4$ and $0<D<2a$,
+\begin{equation}\label{eq:III-3.angles}
+\begin{gathered}
+  \sin a,\ \cos a,\ \sin2a,\ \sin D,\ \sin(2a-D),\ \sin(D+2a),\ \cos(a-D)>0,\\
+  \cos2a<1,\qquad\cos(a+D)<\cos a .
+\end{gathered}
+\end{equation}
+Indeed, $0<2a\le\pi/2$, so the numbers $a$, $2a$, $D$, $2a-D$ and $D+2a$ lie in $(0,\pi)$, where the sine is positive;
+the numbers $a$ and $a-D\in(-a,a)$ lie in $(-\pi/2,\pi/2)$, where the cosine is positive; and the cosine is strictly
+decreasing on $[0,\pi]$, so $\cos2a<\cos0=1$, and $\cos(a+D)<\cos a$ because $0<a<a+D<\pi$. These are elementary
+written steps; the Lean proofs derive each of them where it is used.
+
+\begin{lemma}[extreme points and linear maps]\label{lem:III-3.10}
+\begin{enumerate}[label=(\alph*)]
+\item Let $S$ be a set of points, let $p\ne q$ be points and let $u\in\mathbb{R}$. Assume that $\ell_u(q)\le\ell_u(p)$,
+  and that $\ell_u(x)<\ell_u(p)$ for every $x\in S$ with $x\ne p$ and $x\ne q$. Then $p\notin\conv(S\setminus\{p\})$.
+\item For every linear map $f\colon\mathbb{R}^2\to\mathbb{R}$ there are $M\ge0$ and $u\in\mathbb{R}$ such that
+  $f(\operatorname{polar}(O,s,t))=sM\cos(t-u)$ for all $s,t\in\mathbb{R}$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{TwoLayer.threshold}, row D10)}{\lean{TwoLayer.dirLin},
+\lean{TwoLayer.dirLin_pol}, \lean{TwoLayer.comb_lt}, \lean{TwoLayer.notMem_hull_of_dir},
+\lean{TwoLayer.functional_polar}}{\dirn{archive/es7-2026-10-19/results/TWOLAYERLEAN20261201}}
+
+\begin{proof}
+(a) We follow the Lean proof. Let $C$ be the union of the open half-plane $\{x:\ell_u(x)<\ell_u(p)\}$ and the ray
+$\{q+\tau(q-p):\tau\ge0\}$. Every point $z=q+\tau(q-p)$ of the ray satisfies
+$\ell_u(z)=\ell_u(q)+\tau(\ell_u(q)-\ell_u(p))\le\ell_u(q)\le\ell_u(p)$, by linearity of $\ell_u$.
+
+$C$ is convex: let $x,y\in C$ and $\lambda,\mu>0$ with $\lambda+\mu=1$ (combinations with a zero weight are $x$ or
+$y$). If $x$ lies in the open half-plane, then $\ell_u(\lambda x+\mu y)=\lambda\ell_u(x)+\mu\ell_u(y)<\ell_u(p)$,
+since $\ell_u(x)<\ell_u(p)$, $\lambda>0$ and $\ell_u(y)\le\ell_u(p)$; so $\lambda x+\mu y\in C$; likewise if $y$ lies in
+it. If $x=q+\tau(q-p)$ and $y=q+\tau'(q-p)$ with $\tau,\tau'\ge0$, then $\lambda x+\mu y=q+(\lambda\tau+\mu\tau')(q-p)$
+lies on the ray.
+
+$C$ contains $S\setminus\{p\}$: a point $x\in S$ with $x\ne p$ is either $q=q+0\cdot(q-p)$ or lies in the open
+half-plane. Hence $\conv(S\setminus\{p\})\subseteq C$. But $p\notin C$: $\ell_u(p)<\ell_u(p)$ is false, and
+$p=q+\tau(q-p)$ with $\tau\ge0$ gives $(1+\tau)(p-q)=0$, so $p=q$, which is excluded.
+
+(b) Put $A=f(1,0)$ and $B=f(0,1)$, and $M=(A^2+B^2)^{1/2}\ge0$. Choose $u$ with $(A,B)=M(\cos u,\sin u)$ (any $u$ if
+$M=0$). By linearity, $f(x,y)=Ax+By=M\ell_u(x,y)$, and~\eqref{eq:III-3.height} gives
+$f(\operatorname{polar}(O,s,t))=sM\cos(t-u)$. (Lean takes $M$ and $u$ as the modulus and the argument of the complex
+number $A+iB$.)
+\end{proof}
+
+\begin{lemma}[combinations]\label{lem:III-3.11}
+\begin{enumerate}[label=(\alph*)]
+\item Let $S$ be a set of points with $O\in\conv(S)$, let $y,z\in S$, and let $\lambda,\mu\ge0$ with $\lambda+\mu\le1$.
+  Then $\lambda y+\mu z\in\conv(S)$.
+\end{enumerate}
+For all $s,D,\alpha,t\in\mathbb{R}$:
+\begin{enumerate}[label=(\alph*),resume]
+\item if $\sin(D+2\alpha)\ne0$, then
+  \[
+    \operatorname{polar}(O,s,t+D)=\frac{s\sin2\alpha}{\sin(D+2\alpha)}\,\operatorname{polar}(O,1,t)
+    +\frac{\sin D}{\sin(D+2\alpha)}\,\operatorname{polar}(O,s,t+D+2\alpha);
+  \]
+\item if $\sin2\alpha\ne0$, then
+  \[
+    \operatorname{polar}(O,s,t+D)=\frac{s\sin(2\alpha-D)}{\sin2\alpha}\,\operatorname{polar}(O,1,t)
+    +\frac{s\sin D}{\sin2\alpha}\,\operatorname{polar}(O,1,t+2\alpha);
+  \]
+\item $\operatorname{polar}(O,s,t-2\alpha)+\operatorname{polar}(O,s,t+2\alpha)=2\cos2\alpha\cdot\operatorname{polar}(O,s,t)$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{TwoLayer.threshold}, row D10)}{\lean{TwoLayer.mem_hull_of_comb},
+\lean{TwoLayer.comb_vw}, \lean{TwoLayer.comb_vv},
+\lean{TwoLayer.sum_neighbours}}{\dirn{archive/es7-2026-10-19/results/TWOLAYERLEAN20261201}}
+
+\begin{proof}
+(a) $\lambda y+\mu z=\lambda y+\mu z+(1-\lambda-\mu)O$ is a convex combination of the three points $y,z,O$ of the
+convex set $\conv(S)$.
+
+For (b) and (c) write $E_\xi=\operatorname{polar}(O,1,\xi)$. Then $\det(E_\xi,E_\zeta)=\cos\xi\sin\zeta-\sin
+\xi\cos\zeta=\sin(\zeta-\xi)$, and the identity~\eqref{eq:S-LAYER.cramer} with $X=E_{\xi_1}$, $Y=E_{\xi_2}$,
+$Z=E_{\xi_3}$ reads
+\[
+  \sin(\xi_2-\xi_1)\,E_{\xi_3}+\sin(\xi_3-\xi_2)\,E_{\xi_1}+\sin(\xi_1-\xi_3)\,E_{\xi_2}=0 .
+\]
+(b) With $(\xi_1,\xi_2,\xi_3)=(t,\,t+D,\,t+D+2\alpha)$ this gives
+$\sin(D+2\alpha)E_{t+D}=\sin2\alpha\,E_t+\sin D\,E_{t+D+2\alpha}$. Multiply by $s/\sin(D+2\alpha)$ and use
+$sE_\xi=\operatorname{polar}(O,s,\xi)$.
+(c) With $(\xi_1,\xi_2,\xi_3)=(t,\,t+D,\,t+2\alpha)$ it gives $\sin2\alpha\,E_{t+D}=\sin(2\alpha-D)E_t+\sin D\,
+E_{t+2\alpha}$. Multiply by $s/\sin2\alpha$.
+(d) $\cos(t-2\alpha)+\cos(t+2\alpha)=2\cos t\cos2\alpha$ and $\sin(t-2\alpha)+\sin(t+2\alpha)=2\sin t\cos2\alpha$.
+
+Lean proves (b)--(d) coordinate by coordinate with the addition formulas.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{No polygon at or below the threshold}\label{sec:III-3.below}
+
+In this subsubsection we use the condition
+\begin{equation*}
+  \text{(H)}\qquad r\cos a\le\cos(a+D).
+\end{equation*}
+
+\begin{lemma}[two combinations]\label{lem:III-3.12}
+Let $m\ge4$, $0<D<2a$ and $n\in\mathbb{Z}$.
+\begin{enumerate}[label=(\alph*)]
+\item If $r>0$, then there are $\lambda,\mu>0$ with $\lambda+\mu=r\cos(a-D)/\cos a$ and $w_n=\lambda v_n+\mu v_{n+1}$.
+\end{enumerate}
+Assume moreover (H).
+\begin{enumerate}[label=(\alph*),resume]
+\item $r<1$.
+\item If $r>0$, then $r\cos(a-D)\le\cos a$.
+\item If $r>0$, then there are $\lambda',\mu'>0$ with $\lambda'+\mu'\le1$ and $w_n=\lambda'v_n+\mu'w_{n+1}$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{TwoLayer.threshold}, row D10)}{\lean{TwoLayer.w_comb_vv},
+\lean{TwoLayer.rho_lt_one}, \lean{TwoLayer.nesting},
+\lean{TwoLayer.w_comb_vw}}{\dirn{archive/es7-2026-10-19/results/TWOLAYERLEAN20261201}}
+
+Under (H) and $r>0$, the weights in (a) have sum $\lambda+\mu\le1$ by (c), so $w_n=\lambda v_n+\mu v_{n+1}+
+(1-\lambda-\mu)O$ lies in the triangle $Ov_nv_{n+1}$: the inner polygon lies inside the outer one. By (d), $w_n$ lies in
+the triangle $Ov_nw_{n+1}$.
+
+\begin{proof}
+We follow the Lean proofs; the positivity statements are those of~\eqref{eq:III-3.angles}.
+
+(a) Put $\lambda=r\sin(2a-D)/\sin2a$ and $\mu=r\sin D/\sin2a$; they are positive because $r$, $\sin(2a-D)$, $\sin D$ and
+$\sin2a$ are. Lemma~\ref{lem:III-3.11}(c) with $s=r$, $\alpha=a$ and $t=2an$ gives $w_n=\lambda v_n+\mu v_{n+1}$, since
+$v_{n+1}=\operatorname{polar}(O,1,2an+2a)$. By $\sin P+\sin Q=2\sin\frac{P+Q}2\cos\frac{P-Q}2$ with $P=2a-D$ and $Q=D$,
+$\sin(2a-D)+\sin D=2\sin a\cos(a-D)$; with $\sin2a=2\sin a\cos a$ this gives $\lambda+\mu=r\cos(a-D)/\cos a$.
+
+(b) By~\eqref{eq:III-3.angles}, $\cos(a+D)<\cos a$ and $\cos a>0$. If $r\ge1$, then
+$r\cos a\ge\cos a>\cos(a+D)$, contrary to (H).
+
+(c) Expanding, $\cos(a+D)\cos(a-D)=\cos^2a\cos^2D-\sin^2a\sin^2D=\cos^2a-\sin^2D\le\cos^2a$. Multiplying (H) by
+$\cos(a-D)>0$ gives $r\cos a\cos(a-D)\le\cos(a+D)\cos(a-D)\le\cos^2a$, and dividing by $\cos a>0$ gives
+$r\cos(a-D)\le\cos a$.
+
+(d) Put $\lambda'=r\sin2a/\sin(D+2a)$ and $\mu'=\sin D/\sin(D+2a)$; they are positive. Lemma~\ref{lem:III-3.11}(b) with
+$s=r$, $\alpha=a$ and $t=2an$ gives $w_n=\lambda'v_n+\mu'w_{n+1}$, since $w_{n+1}=\operatorname{polar}(O,r,2an+D+2a)$.
+By $\sin P-\sin Q=2\cos\frac{P+Q}2\sin
+\frac{P-Q}2$ with $P=D+2a$ and $Q=D$, $\sin(D+2a)-\sin D=2\sin a\cos(a+D)$. Since $\sin(D+2a)>0$ and $\sin a>0$,
+\begin{align*}
+  \lambda'+\mu'\le1&\iff r\sin2a+\sin D\le\sin(D+2a)\\
+  &\iff2r\sin a\cos a\le2\sin a\cos(a+D)\iff r\cos a\le\cos(a+D),
+\end{align*}
+which is (H).
+\end{proof}
+
+\begin{lemma}[five consecutive points]\label{lem:III-3.13}
+Let $m\ge4$, $0<D<2a$ and $r>0$ with (H), and let $n\in\mathbb{Z}$. Then no finite set in convex position contains all
+five points $w_{n-1}$, $v_n$, $w_n$, $v_{n+1}$, $w_{n+1}$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{TwoLayer.threshold}, row D10)}{\lean{TwoLayer.five},
+\lean{TwoLayer.mem_hull_four}}{\dirn{archive/es7-2026-10-19/results/TWOLAYERLEAN20261201}}
+
+\begin{proof}
+We follow the Lean proof. Let $X$ be a finite set in convex position that contains the five points. We show that
+$w_n$ is a convex combination of the four points $v_n$, $v_{n+1}$, $w_{n-1}$, $w_{n+1}$; these lie in
+$X\setminus\{w_n\}$, because $r<1$ by Lemma~\ref{lem:III-3.12}(b) and so Lemma~\ref{lem:III-3.9}(d) applies. Then
+$w_n\in\conv(X\setminus\{w_n\})$, which contradicts convex position.
+
+By Lemma~\ref{lem:III-3.12}(a) there are $\lambda,\mu>0$ with $w_n=\lambda v_n+\mu v_{n+1}$ and
+$\nu:=\lambda+\mu=r\cos(a-D)/\cos a$; by Lemma~\ref{lem:III-3.12}(c), $0<\nu\le1$. Put $C=\cos2a$, so that $C<1$
+by~\eqref{eq:III-3.angles}, and $\Lambda=1-\nu C$. Then $\Lambda>0$: if $C\le0$, then $\Lambda\ge1$; if $C>0$, then
+$\nu C\le C<1$. The weights
+\[
+  \alpha_1=\frac{\lambda(1-C)}{\Lambda},\qquad\alpha_2=\frac{\mu(1-C)}{\Lambda},\qquad
+  \alpha_3=\alpha_4=\frac{1-\nu}{2\Lambda}
+\]
+are nonnegative, and $\alpha_1+\alpha_2+\alpha_3+\alpha_4=\bigl(\nu(1-C)+1-\nu\bigr)/\Lambda=(1-\nu C)/\Lambda=1$.
+Moreover $\alpha_1v_n+\alpha_2v_{n+1}=\frac{1-C}\Lambda(\lambda v_n+\mu v_{n+1})=\frac{1-C}\Lambda w_n$. By
+Lemma~\ref{lem:III-3.11}(d) with $s=r$, $\alpha=a$ and $t=D+2an$, $w_{n-1}+w_{n+1}=2Cw_n$, so
+$\alpha_3w_{n-1}+\alpha_4w_{n+1}=\frac{(1-\nu)C}\Lambda w_n$. The sum is
+$\frac{(1-C)+(1-\nu)C}{\Lambda}w_n=\frac{1-\nu C}{\Lambda}w_n=w_n$.
+\end{proof}
+
+\begin{lemma}[residues]\label{lem:III-3.14}
+Let $m\ge1$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $V,W$ be sets of residues modulo $m$ with $|V|+|W|\ge m+1$. Then there is a residue $k\in V\cap W$ with
+  $k+1\in V\cup W$.
+\item Let $t\in\mathbb{R}$ and $k\in\mathbb{Z}$ with $\cos\bigl(2a(k-t)\bigr)>0$. Put $\kappa_m=\lceil m/2\rceil$. Then
+  $k\equiv\lfloor t-m/4\rfloor+1+i\pmod m$ for some integer $i$ with $0\le i<\kappa_m$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{TwoLayer.threshold}, row D10); Lean writes $\kappa_m$ as $(m+1)/2$ with
+division rounding down}{\lean{TwoLayer.exists_pair},
+\lean{TwoLayer.run}}{\dirn{archive/es7-2026-10-19/results/TWOLAYERLEAN20261201}}
+
+\begin{proof}
+We follow the Lean proofs. (a) Suppose not. Then the map $k\mapsto k+1$, which is injective on the residues, maps
+$V\cap W$ into the complement of $V\cup W$, so $|V\cap W|\le m-|V\cup W|$. But $|V\cup W|+|V\cap W|=|V|+|W|\ge m+1$.
+
+(b) Let $x=2a(k-t)$ and let $j$ be an integer nearest to $x/(2\pi)$, so that $|x-2\pi j|\le\pi$. Since
+$\cos(x-2\pi j)=\cos x>0$, and the cosine is at most $0$ on $\{y:\pi/2\le|y|\le\pi\}$, we have $|x-2\pi j|<\pi/2$. Put
+$n=k-mj$, so that $n\equiv k\pmod m$. As $2am=2\pi$, $x-2\pi j=2a(n-t)$, and $|n-t|<\pi/(4a)=m/4$. Put
+$n_0=\lfloor t-m/4\rfloor+1$ and $i=n-n_0$. Since $n>t-m/4\ge\lfloor t-m/4\rfloor$ and $n$ is an integer, $n\ge n_0$, so
+$i\ge0$. Since $n<t+m/4$ and $n_0>t-m/4$, $i<m/2$, so the integer $i$ satisfies $i<\lceil m/2\rceil$. Finally
+$k\equiv n=n_0+i\pmod m$.
+\end{proof}
+
+\begin{lemma}[no polygon at or below the threshold]\label{lem:III-3.15}
+Let $m\ge4$, $0<D<2a$ and $r>0$ with (H). Then $T(m,r,D)$ does not contain $m+1$ points in convex position.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{TwoLayer.threshold}, row D10; the record's audit file also checks the axioms
+of this lemma)}{\lean{TwoLayer.no_polygon}}{\dirn{archive/es7-2026-10-19/results/TWOLAYERLEAN20261201}}
+
+\begin{proof}
+We follow the Lean proof. Suppose that $X\subseteq T(m,r,D)$ has $m+1$ points and is in convex position. By
+Lemma~\ref{lem:III-3.12}(b), $r<1$.
+
+\emph{Step 1 (the residues used by $X$).} Let $V$ be the set of residues $k$ modulo $m$ with $v_k\in X$, and $W$ the
+set of those with $w_k\in X$; by Lemma~\ref{lem:III-3.9}(b) this depends only on the residue. By
+Lemma~\ref{lem:III-3.9}(c), every point of $X$ is $v_k$ for some $k\in V$ or $w_k$ for some $k\in W$, so
+$m+1=|X|\le|V|+|W|$.
+
+\emph{Step 2 (a pair and its successor).} By Lemma~\ref{lem:III-3.14}(a) there is $n\in\mathbb{Z}$ with $v_n,w_n\in X$
+and with $v_{n+1}\in X$ or $w_{n+1}\in X$. In the first case put $z=v_{n+1}$; Lemma~\ref{lem:III-3.12}(a) gives
+$\lambda,\mu>0$ with $w_n=\lambda v_n+\mu z$ and $\lambda+\mu=r\cos(a-D)/\cos a$, which is at most $1$ by
+Lemma~\ref{lem:III-3.12}(c). In the second case put $z=w_{n+1}$; Lemma~\ref{lem:III-3.12}(d) gives $\lambda,\mu>0$
+with $w_n=\lambda v_n+\mu z$ and $\lambda+\mu\le1$. In both cases
+$w_n=\lambda v_n+\mu z$ with $\lambda,\mu>0$ and $\lambda+\mu\le1$, the point $z$ lies in $X$, and $z\ne w_n$ and
+$v_n\ne w_n$ by Lemma~\ref{lem:III-3.9}(d).
+
+\emph{Step 3 (the origin is outside).} Let $Y=X\setminus\{w_n\}$; then $v_n,z\in Y$. If $O\in\conv(Y)$, then
+$w_n=\lambda v_n+\mu z\in\conv(Y)$ by Lemma~\ref{lem:III-3.11}(a), which contradicts convex position. So
+$O\notin\conv(Y)$.
+
+\emph{Step 4 (a positive linear map).} There is a linear map $f\colon\mathbb{R}^2\to\mathbb{R}$ with $f(y)>0$ for every
+$y\in\conv(Y)$. In Lean this is Mathlib's geometric Hahn--Banach theorem for a point outside a closed convex set; the
+convex hull of the finite set $Y$ is closed. In the plane it can also be seen directly. The set $\conv(Y)$ is compact
+and nonempty, being the image of a simplex under a continuous map ($|Y|=m\ge4$), so it has a point $y^*$ of least
+distance to $O$, and $y^*\ne O$. For $y\in\conv(Y)$ and $0<\epsilon\le1$ the point $y^*+\epsilon(y-y^*)$ lies in
+$\conv(Y)$, so $|y^*+\epsilon(y-y^*)|^2\ge|y^*|^2$, that is, $2\epsilon\langle y^*,y-y^*\rangle+\epsilon^2|y-y^*|^2\ge0$.
+Dividing by $\epsilon$ and letting $\epsilon\to0$ gives $\langle y^*,y\rangle\ge|y^*|^2>0$; take
+$f=\langle y^*,\cdot\rangle$. Moreover $f(w_n)=\lambda f(v_n)+\mu f(z)>0$. So $f(x)>0$ for every $x\in X$.
+
+\emph{Step 5 (two runs).} By Lemma~\ref{lem:III-3.10}(b), $f(\operatorname{polar}(O,s,t))=sM\cos(t-u)$ for some
+$M\ge0$ and $u\in\mathbb{R}$. If $v_k\in X$, then $0<f(v_k)=M\cos(2ak-u)$, so $\cos(2ak-u)>0$, that is,
+$\cos(2a(k-t_V))>0$ with $t_V=u/(2a)$. If $w_k\in X$, then $0<f(w_k)=rM\cos(D+2ak-u)$ with $r>0$, so
+$\cos(2a(k-t_W))>0$ with $t_W=(u-D)/(2a)$. Put $\kappa_m=\lceil m/2\rceil$, $s_V=\lfloor t_V-m/4\rfloor+1$ and
+$s_W=\lfloor t_W-m/4\rfloor+1$. By Lemma~\ref{lem:III-3.14}(b), $V$ is contained in the run
+$\{s_V+i:0\le i<\kappa_m\}$ of residues, and $W$ in the run $\{s_W+i:0\le i<\kappa_m\}$.
+
+\emph{Step 6 (the count).} Each run has at most $\kappa_m$ residues, so $m+1\le|V|+|W|\le2\kappa_m$. For even $m$,
+$2\kappa_m=m$, which is impossible. So $m$ is odd, $2\kappa_m=m+1$, and $|V|=|W|=\kappa_m$; hence $V$ and $W$ are the
+whole runs. As $m$ is odd and $m\ge4$, $m\ge5$ and $\kappa_m\ge3$.
+
+\emph{Step 7 (the two runs start together or one apart).} $t_W=t_V-D/(2a)$ with $0<D/(2a)<1$, so $t_V-1<t_W<t_V$, and
+$\lfloor t_V-m/4\rfloor-1\le\lfloor t_W-m/4\rfloor\le\lfloor t_V-m/4\rfloor$. So $s_W=s_V$ or $s_W=s_V-1$.
+
+\emph{Step 8 (five consecutive points).} By Steps 6 and 7 and Lemma~\ref{lem:III-3.9}(b), $X$ contains $v_{s_V}$,
+$v_{s_V+1}$, $v_{s_V+2}$ and $w_{s_W}$, $w_{s_W+1}$, $w_{s_W+2}$. If $s_W=s_V$, put $n'=s_V+1$; if $s_W=s_V-1$, put
+$n'=s_V$. In both cases $X$ contains $w_{n'-1}$, $v_{n'}$, $w_{n'}$, $v_{n'+1}$ and $w_{n'+1}$, which contradicts
+Lemma~\ref{lem:III-3.13}.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{A polygon above the threshold}\label{sec:III-3.above}
+
+\begin{lemma}[heights of the vertices]\label{lem:III-3.16}
+Let $m\ge4$, $0<D<2a$ and $0<r\le1$, and let $i,j,k,l\in\{0,\dots,m-1\}$.
+\begin{enumerate}[label=(\alph*)]
+\item $\ell_{2ak}(w_l)<1$.
+\item If $i\ne j$, then $\ell_{2aj}(v_i)<1$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{TwoLayer.threshold}, row D10); (b) needs only $m\ge4$ in
+Lean}{\lean{TwoLayer.v_high}, \lean{TwoLayer.v_low}}{\dirn{archive/es7-2026-10-19/results/TWOLAYERLEAN20261201}}
+
+\begin{proof}
+We follow the Lean proofs, using~\eqref{eq:III-3.height}. (a) $\ell_{2ak}(w_l)=r\cos x$ with $x=D+2a(l-k)$. Suppose
+$r\cos x\ge1$. Then $\cos x>0$, so $1\le r\cos x\le\cos x\le1$ by $r\le1$, and $\cos x=1$. As $|l-k|\le m-1$ and
+$0<D<2a$, $x>-2a(m-1)=2a-2\pi>-2\pi$ and $x<2a+2a(m-1)=2\pi$. The only point of $(-2\pi,2\pi)$ where the cosine is $1$ is
+$0$; so $D=2a(k-l)$ with $0<k-l<1$, impossible for an integer $k-l$.
+(b) $\ell_{2aj}(v_i)=\cos(2a(i-j))$, and $0<|2a(i-j)|<2am=2\pi$, so $2a(i-j)$ is not a multiple of $2\pi$ and the cosine
+is less than $1$.
+\end{proof}
+
+By~\eqref{eq:III-3.height}, also $\ell_{2aj}(v_j)=\cos0=1$ for every $j$ (in Lean this one-line step is part of the
+proof of the next lemma).
+
+\begin{lemma}[a polygon above the threshold]\label{lem:III-3.17}
+Let $m\ge4$, $0<D<2a$ and $0<r\le1$, and assume
+\[
+  \cos(a+D)<r\cos a\qquad\text{and}\qquad\cos(3a-D)<r\cos a .
+\]
+Then $T(m,r,D)$ contains $m+1$ points in convex position.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{TwoLayer.threshold}, row D10; the record's audit file also checks the axioms
+of this lemma)}{\lean{TwoLayer.polygon}}{\dirn{archive/es7-2026-10-19/results/TWOLAYERLEAN20261201}}
+
+\begin{proof}
+We follow the Lean proof: the outer polygon without one vertex, together with the two inner vertices next to the gap.
+Let $P=\{v_0,\dots,v_{m-2}\}$, $A=w_{m-2}$, $B=w_{m-1}$ and $X=P\cup\{A,B\}\subseteq T(m,r,D)$.
+
+\emph{$X$ has $m+1$ points.} Recall $\ell_{2aj}(v_j)=1$. For $0\le i\ne j\le m-2$, $v_i\ne v_j$ by
+Lemma~\ref{lem:III-3.16}(b). For $0\le k,l<m$, $v_k\ne w_l$ by Lemma~\ref{lem:III-3.16}(a) (they have different heights
+in the direction $2ak$). And $A\ne B$ by Lemma~\ref{lem:III-3.9}(d). So $|X|=(m-1)+2=m+1$.
+
+\emph{The points $v_j$.} Let $0\le j\le m-2$ and $u=2aj$. Then $\ell_u(v_j)=1$, while every other point of $X$ has height
+less than $1$ in the direction $u$ (Lemma~\ref{lem:III-3.16}). Lemma~\ref{lem:III-3.10}(a), with $S=X$, $p=v_j$ and
+$q=A$, gives $v_j\notin\conv(X\setminus\{v_j\})$.
+
+\emph{The points $A$ and $B$.} Let $u=D+2a(m-2)+a$, the direction of the outer normal of the edge from $A$ to $B$
+of the inner polygon. By~\eqref{eq:III-3.height}, $\ell_u(A)=r\cos(-a)=r\cos a$ and $\ell_u(B)=r\cos a$. For
+$0\le k\le m-2$ put $l=m-2-k\in\{0,\dots,m-2\}$; since the cosine is even, $\ell_u(v_k)=\cos(2ak-u)=\cos x$ with
+$x=2al+a+D$. As $2am=2\pi$, $a+D\le x\le2a(m-2)+a+D=2\pi-(3a-D)$. If $x\le\pi$, then $0\le a+D\le x\le\pi$ and, the
+cosine being decreasing on $[0,\pi]$, $\cos x\le\cos(a+D)<r\cos a$. If $x\ge\pi$, then $\cos x=\cos(2\pi-x)$ with
+$0<3a-D\le2\pi-x\le\pi$, so $\cos x\le\cos(3a-D)<r\cos a$. So every point of $P$ is strictly lower than $A$ and $B$ in
+the direction $u$, and $A$ and $B$ have the same height. Lemma~\ref{lem:III-3.10}(a) with $p=A$, $q=B$, and again with
+$p=B$, $q=A$, gives $A\notin\conv(X\setminus\{A\})$ and $B\notin\conv(X\setminus\{B\})$.
+
+So $X$ is in convex position.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{The reflection, and the proof of Lemma~\ref{lem:III-3.7}}\label{sec:III-3.proof}
+
+\begin{lemma}[reflection]\label{lem:III-3.18}
+Let $\varsigma(x,y)=(x,-y)$ be the reflection in the horizontal axis.
+\begin{enumerate}[label=(\alph*)]
+\item $\varsigma(\operatorname{polar}(O,s,t))=\operatorname{polar}(O,s,-t)$ for all $s,t\in\mathbb{R}$.
+\item $\varsigma(T(m,r,D))\subseteq T(m,r,2a-D)$ for all $r,D\in\mathbb{R}$.
+\item Let $g$ be an invertible linear map of the plane, $S$ a finite set and $k\in\mathbb{N}$. If $S$ contains $k$ points
+  in convex position, then so does $g(S)$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{TwoLayer.threshold}, row D10); (c) is a lemma of the repository's library,
+among those whose axioms the library's audit file prints}{\lean{TwoLayer.reflect_pol}, \lean{TwoLayer.reflect_sub},
+\lean{ErdosSzekeres.Suk.reflectY},
+\lean{ErdosSzekeres.HasConvexNGon.linearEquiv}}{\dirn{archive/es7-2026-10-19/results/TWOLAYERLEAN20261201};
+\dirn{ErdosSzekeres/Suk/Reflection.lean}, \dirn{scripts/AxiomAudit.lean}}
+
+\begin{proof}
+(a) $\cos(-t)=\cos t$ and $\sin(-t)=-\sin t$.
+(b) Write $w'_n=\operatorname{polar}(O,r,(2a-D)+2an)$ for the inner points of $T(m,r,2a-D)$. By (a),
+$\varsigma(v_k)=\operatorname{polar}(O,1,-2ak)=v_{-k}$, and $\varsigma(w_k)=\operatorname{polar}(O,r,-D-2ak)=w'_{-k-1}$,
+because $-D-2ak=(2a-D)+2a(-k-1)$. Both lie in $T(m,r,2a-D)$ by Lemma~\ref{lem:III-3.9}(c).
+(c) Let $U\subseteq S$ be in convex position with $|U|=k$. As $g$ is injective, $g(U)\subseteq g(S)$ has $k$ points and
+$g(U)\setminus\{g(x)\}=g(U\setminus\{x\})$ for $x\in U$. A linear map maps convex combinations to convex combinations, so
+$\conv(g(U\setminus\{x\}))=g(\conv(U\setminus\{x\}))$. If $g(x)$ were in this set, then $g(x)=g(y)$ for some
+$y\in\conv(U\setminus\{x\})$, and $x=y$ by injectivity, contrary to convex position. So $g(U)$ is in convex position.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:III-3.7}]
+We follow the Lean proof. Write $a=\pi/m$, so that $\delta=\min(D,2a-D)$ and $0<\delta\le D$, $\delta\le2a-D$. By
+\eqref{eq:III-3.angles}, $\cos a>0$, so the inequality of the lemma is equivalent to $\cos(a+\delta)<r\cos a$.
+
+\emph{If.} Assume $\cos(a+\delta)<r\cos a$. Since $0\le a+\delta\le a+D<\pi$ and the cosine is decreasing on
+$[0,\pi]$, $\cos(a+D)\le\cos(a+\delta)<r\cos a$. Since $a+\delta\le a+(2a-D)=3a-D<3a\le3\pi/4$, likewise
+$\cos(3a-D)\le\cos(a+\delta)<r\cos a$. Lemma~\ref{lem:III-3.17} gives $m+1$ points in convex position.
+
+\emph{Only if.} Assume that $T(m,r,D)$ contains $m+1$ points in convex position, and suppose that
+$r\cos a\le\cos(a+\delta)$. If $\delta=D$, this is (H), and Lemma~\ref{lem:III-3.15} is contradicted. Otherwise
+$\delta=2a-D$. Put $D'=2a-D$; then $0<D'<2a$ and $r\cos a\le\cos(a+D')$. By Lemma~\ref{lem:III-3.18}(c) with the
+invertible linear map $\varsigma$, the set $\varsigma(T(m,r,D))$ contains $m+1$ points in convex position; by
+Lemma~\ref{lem:III-3.18}(b) it is contained in $T(m,r,D')$, which therefore contains them too. This contradicts
+Lemma~\ref{lem:III-3.15} for $D'$.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{The critical triples}\label{sec:III-3.identities}
+
+Row D10 also lists, as Lean declarations, three identities of \dirn{archive/es7-2026-10-19/results/ALGAN20261112}, the
+record that states Lemma~2 with a written proof (12 November 2026). They are not used by the Lean proof above; they
+explain where the threshold comes from. The record reports that each of them was checked with Lean~4.24.0 in the
+repository's project and depends only on the three standard axioms; it keeps no log of that check, and row D10 gives
+the command that checks the file.
+
+\begin{lemma}[critical triples and the nesting bound]\label{lem:III-3.19}
+For all $s,D,\alpha\in\mathbb{R}$:
+\begin{enumerate}[label=(\alph*)]
+\item $s^2\sin2\alpha-s\sin(D+2\alpha)+s\sin D=2s\sin\alpha\,\bigl(s\cos\alpha-\cos(D+\alpha)\bigr)$;
+\item $\cos(\alpha+D)\cos(\alpha-D)=\cos^2\alpha-\sin^2D$, and if $\sin D\ne0$, then
+  $\cos(\alpha+D)\cos(\alpha-D)<\cos^2\alpha$.
+\end{enumerate}
+\end{lemma}
+\statusline{record's label: ``Lean-checked identities'' (\dirn{archive/es7-2026-10-19/results/ALGAN20261112/README.md},
+\S5); a standalone file, not part of the library build; listed in the Lean column of row D10 of
+RESULTS.md}{\lean{twoLayer_orient_identity}, \lean{threshold_product},
+\lean{g_lt_f}}{\dirn{archive/es7-2026-10-19/results/ALGAN20261112}}
+
+\begin{proof}
+(a) $\sin2\alpha=2\sin\alpha\cos\alpha$ and $\sin(D+2\alpha)-\sin D=2\sin\alpha\cos(D+\alpha)$.
+(b) Expand as in the proof of Lemma~\ref{lem:III-3.12}(c); if $\sin D\ne0$, then $\sin^2D>0$.
+\end{proof}
+
+The following consequences are written steps. By Lemma~\ref{lem:S-LAYER.polar}(a),
+$\orient(v_0,w_0,w_1)=r\sin D+r^2\sin2a-r\sin(D+2a)$, which is the left side of (a) for $s=r$ and $\alpha=a$. The
+rotation by $2an$ about $O$ maps $v_0,w_0,w_1$ to $v_n,w_n,w_{n+1}$ and does not change orientations (it is linear with
+determinant $\cos^2+\sin^2=1$). So
+\[
+  \orient(v_n,w_n,w_{n+1})=2r\sin a\,\bigl(r\cos a-\cos(a+D)\bigr)\qquad(n\in\mathbb{Z}),
+\]
+and for $m\ge4$, $0<D<2a$ and $r>0$, where $\sin a>0$ and $\cos a>0$, the triple $(v_n,w_n,w_{n+1})$ is counterclockwise
+exactly when $r>\cos(a+D)/\cos a$; at equality the three points are collinear. This is the key computation of the
+record's written proof (\dirn{archive/es7-2026-10-19/results/ALGAN20261112/README.md}, \S5). Applied to
+$T(m,r,2a-D)$ and carried back by the reflection of Lemma~\ref{lem:III-3.18}, which reverses orientations, it shows that
+the triple $(w_{n-2},w_{n-1},v_n)$ of $T(m,r,D)$ is counterclockwise exactly when $r>\cos(3a-D)/\cos a$. Since
+$a+\delta=\min(a+D,\,3a-D)$ and the cosine is decreasing on $[0,\pi]$, the threshold of Lemma~\ref{lem:III-3.7} is the
+larger of these two values, the two values that appear in Lemma~\ref{lem:III-3.17}. By (b) with $\alpha=a$ and $\delta$
+in place of $D$: for $m\ge4$ and $0<D<2a$, so that $0<\delta\le a$ and $\cos(a-\delta)=\cos(a-D)>0$, the threshold
+$\cos(a+\delta)/\cos a$ is smaller than $\cos a/\cos(a-D)$, the bound on $r$ in Lemma~\ref{lem:III-3.12}(c), at which
+the inner polygon touches the outer one; the record calls the latter the nesting bound.
+
+\paragraph{Evidence.} The record \dirn{archive/es7-2026-10-19/results/TWOLAYERLEAN20261201} (1 December 2026) labels
+Lemma~\ref{lem:III-3.7} ``Lean-checked'', with Lean~4.24.0 and Mathlib (commit \texttt{f897ebcf})~\cite{Lean4,Mathlib},
+the three standard axioms and no hypotheses, for every $m\ge4$. It reports that its three Lean files were compiled from
+source together with the library modules that they import (its build log lists $13$ modules), and that four control
+files behave as expected: an audit file prints the statement of the lemma and the definitions of the set $T(m,r,D)$,
+of its points and of the polar points, and checks that the lemma and Lemmas~\ref{lem:III-3.15} and~\ref{lem:III-3.17}
+depend only on the standard axioms; a second file proves the example of Remark~\ref{rem:III-3.8}(3); and two files that
+apply the lemma with $m\ge3$ in place of $m\ge4$, or with the raw offset $D$ in place of $\delta$, fail to compile, as
+expected. The record's list of file hashes gives SHA-256 \texttt{87aae432a609}\dots, \texttt{8b47d012029b}\dots{} and
+\texttt{75ea4d32b906}\dots{} for the three Lean files, called TB, TO and TM in Table~\ref{tab:III-3.map}. The record says: ``Not refereed; not reviewed by
+anyone.'' The commands that rebuild the files and rerun the controls are in \S5 of its README. The record
+\dirn{archive/es7-2026-10-19/results/ALGAN20261112} (12 November 2026) states Lemma~2 with a written proof for every
+$m\ge4$, not refereed; its update of 1 December 2026 points to the Lean check.
+
+\paragraph{Credit.} The literature check of 13 November 2026 recorded in
+\dirn{archive/es7-2026-10-19/results/NOVELTY20261113B/README.md} credits the ``if'' half of Lemma~\ref{lem:III-3.7}, in
+generic form, to Lemma~1 of Dehnhardt, Harborth and L\'angi~\cite[Lemma~1]{DHL}: points of an outer polygon beyond
+exactly the same edge of an inner polygon are in convex position with it. That lemma has no regular polygons, no
+threshold and no converse. Mathar~\cite[eq.~(12)]{Mathar} has the same ratio, in a circumscription problem. The check
+also names a school paper with three concentric regular pentagons and their centre~\cite{HL10}, and the work of
+\'Abrego and Fern\'andez-Merchant~\cite{AFM} and of Subercaseaux, Mackey, Qian and Heule~\cite{SMQH25} as related work
+on layered symmetric sets. That check did not find prior work stating the converse (no $m+1$ points in convex position
+at or below the threshold) together with the explicit threshold as a criterion for convex position; Mathar's ratio
+comes with no statement about convex position. It is a dated search, not a priority claim, and it adds that, the lemma
+being elementary, a folklore or olympiad-style source cannot be excluded. The record \dirn{archive/es7-2026-10-19/results/ALGAN20261112} says of the
+statement: ``Its value here is as an exact, reusable building block. Not claimed as a new theorem.''
+
+%======================================================================================================================
+\paragraph{Map.} Table~\ref{tab:III-3.map} lists the Lean counterparts of the definitions and statements of
+\S\S\ref{sec:III-3.chord} and~\ref{sec:III-3.twolayer}; those of the layer lemma are in Table~\ref{tab:S-LAYER.map}.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.53\linewidth}
+  >{\raggedright\arraybackslash}p{0.14\linewidth}@{}}
+\caption{Statements of \S\S\ref{sec:III-3.chord} and~\ref{sec:III-3.twolayer} and their Lean declarations. CH is
+\dirn{archive/es7-2026-10-19/results/CHORDLEAN20261201/src/ChordLean/Chord.lean}; TB, TO and TM are
+\dirn{Basic.lean}, \dirn{OnlyIf.lean} and \dirn{Main.lean} in
+\dirn{archive/es7-2026-10-19/results/TWOLAYERLEAN20261201/src/TwoLayer}; AL is
+\dirn{archive/es7-2026-10-19/results/ALGAN20261112/lean/Identities.lean}; RF is
+\dirn{ErdosSzekeres/Suk/Reflection.lean}. The last column gives the line of each declaration.}\label{tab:III-3.map}\\
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endhead
+\eqref{eq:III-3.height} & \lean{TwoLayer.dirLin}, \lean{TwoLayer.dirLin_pol} (the expression is written out in
+  \lean{ChordLean.diameter}) & TB 27, 34\\
+Def.~\ref{def:III-3.1} & \lean{ChordLean.pol}, \lean{ChordLean.vert} & CH 19, 56\\
+Lemma~\ref{lem:III-3.2} (row D9) & \lean{ChordLean.orient_chord}, \lean{ChordLean.chord}, \lean{ChordLean.diameter} &
+  CH 23, 31, 47\\
+Lemma~\ref{lem:III-3.3} (row D9) & \lean{ChordLean.chord_rule}, \lean{ChordLean.diameter_rule} & CH 60, 79\\
+Def.~\ref{def:III-3.6} & \lean{TwoLayer.pol}, \lean{TwoLayer.v}, \lean{TwoLayer.w}, \lean{TwoLayer.twoLayer} & TB 21;
+  TO 21, 24, 45\\
+Lemma~\ref{lem:III-3.7} (row D10) & \lean{TwoLayer.threshold} & TM 408\\
+Lemma~\ref{lem:III-3.9} & \lean{TwoLayer.angle_facts}, \lean{TwoLayer.pol_add_int}, \lean{TwoLayer.v_mod},
+  \lean{TwoLayer.w_mod}, \lean{TwoLayer.mem_twoLayer}, \lean{TwoLayer.v_mem}, \lean{TwoLayer.w_mem},
+  \lean{TwoLayer.norm_pol}, \lean{TwoLayer.v_ne_w}, \lean{TwoLayer.w_ne} & TO 144, 16, 26, 35, 108; TM 167, 173; TO 160,
+  164, 172\\
+Lemma~\ref{lem:III-3.10} & \lean{TwoLayer.comb_lt}, \lean{TwoLayer.notMem_hull_of_dir}, \lean{TwoLayer.functional_polar}
+  & TB 37, 44; TO 94\\
+Lemma~\ref{lem:III-3.11} & \lean{TwoLayer.mem_hull_of_comb}, \lean{TwoLayer.comb_vw}, \lean{TwoLayer.comb_vv},
+  \lean{TwoLayer.sum_neighbours} & TB 90, 119, 141, 157\\
+Lemma~\ref{lem:III-3.12} & \lean{TwoLayer.w_comb_vv}, \lean{TwoLayer.rho_lt_one}, \lean{TwoLayer.nesting},
+  \lean{TwoLayer.w_comb_vw} & TO 209, 151, 193, 233\\
+Lemma~\ref{lem:III-3.13} & \lean{TwoLayer.five}, \lean{TwoLayer.mem_hull_four} & TO 257; TB 101\\
+Lemma~\ref{lem:III-3.14} & \lean{TwoLayer.exists_pair}, \lean{TwoLayer.run} & TO 117, 51\\
+Lemma~\ref{lem:III-3.15} & \lean{TwoLayer.no_polygon} & TM 15\\
+Lemma~\ref{lem:III-3.16} & \lean{TwoLayer.v_high}, \lean{TwoLayer.v_low} & TM 205, 248\\
+Lemma~\ref{lem:III-3.17} & \lean{TwoLayer.polygon} & TM 270\\
+Lemma~\ref{lem:III-3.18} & \lean{TwoLayer.reflect_pol}, \lean{TwoLayer.reflect_sub}, \lean{ErdosSzekeres.Suk.reflectY},
+  \lean{ErdosSzekeres.HasConvexNGon.linearEquiv} & TM 179, 187; RF 34, 6\\
+Lemma~\ref{lem:III-3.19} (listed in row D10) & \lean{twoLayer_orient_identity}, \lean{threshold_product},
+  \lean{g_lt_f} & AL 9, 20, 25\\
+\bottomrule
+\end{longtable}}

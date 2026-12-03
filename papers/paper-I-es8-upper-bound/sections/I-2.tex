@@ -1,0 +1,111 @@
+% Unit I-2 of Paper I (papers/paper-I-es8-upper-bound/sections/I-2.tex): definitions, configurations, caps and cups,
+% and status labels. Writer draft of 4 December 2026.
+% Layout: an introductory text; the shared block S-DEF, included with \blockinput{S-DEF} (no other unit of Paper I
+% includes it), which holds the definitions of PLAN section 2.1 (points, orientation, general and convex position,
+% forcing, ES(k), ordered configurations, caps and cups, symmetries, convex layers), the notation of PLAN 2.2 and the
+% status labels of PLAN 2.3; and one subsection specific to Paper I, on where the labels of its results are stated and
+% what the words in them mean that the legend does not define.
+% This file makes no statement of its own with a Lean counterpart; the block's definitions and lemmas are mapped in
+% tab:S-DEF.map. Facts on configurations that only the proof of the bound uses (sub-configurations, the colouring of
+% increasing triples and its chains, "an 8-cup is a convex octagon", ranks and states) are left to the units that use
+% them (I-3 and I-4, whose sources in PLAN section 3 include them), so that no statement is made twice in Paper I.
+% Lean names appear only in the block (status lines, "In Lean" lines, tables); the running text below names none.
+% Sources (repository, branch main @ 997b1f3c9): RESULTS.md lines 19-20, 24-27, 66, 93-99, 111-112, 117-121;
+%   archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md lines 12-13; scripts/check_axioms.py lines 9
+%   and 33; scripts/AxiomAudit.lean (587 lines "#print axioms"); lakefile.toml (default target ErdosSzekeres);
+%   ErdosSzekeres.lean (67 imports, all of library modules); .github/workflows/ci.yml lines 74-79;
+%   ErdosSzekeres/Omission/ProjectiveTransfer.lean:146 (the reduction to an ordered configuration, for the sentence on
+%   Section 3); inv/PLAN.md sections 0-2, the outline row of I-2 and register items R-A1, R-A4, R-A9, R-A10, R-A12,
+%   R-L1, R-L2, R-S1, R-S2; inv/CRITIC.md 4.2, N4, N6; WRITING_RULES sections 4, 8 and 9.
+% refs out: sec:I-3 sec:I-4 sec:I-5 sec:I-6 sec:I-7 sec:I-A sec:S-VERDICT sec:S-CERT
+% Labels defined here: sec:I-2 sec:I-2.labels
+
+\section{Definitions, configurations, caps and cups, and status labels}\label{sec:I-2}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section fixes the definitions on which the statements of this paper rest and the status labels that qualify
+them. Subsections~\ref{sec:S-DEF.points} to~\ref{sec:S-DEF.notation} form a block of definitions that is shared, word
+for word, with the companion papers on symmetric point sets. This paper uses its definitions of points, orientation,
+general position, convex position and convex $k$-gons (Subsection~\ref{sec:S-DEF.points}), of forcing and of the
+Erd\H{o}s--Szekeres number (Subsection~\ref{sec:S-DEF.es}) and of ordered configurations, caps and cups
+(Subsection~\ref{sec:S-DEF.caps}), together with the status labels (Subsection~\ref{sec:S-DEF.labels}) and the
+notation (Subsection~\ref{sec:S-DEF.notation}). The subsections on symmetric point sets and on convex layers
+(Subsections~\ref{sec:S-DEF.sym} and~\ref{sec:S-DEF.layers}) are not needed for the proofs of the two bounds of this
+paper.
+
+The two bounds on $\ES(8)$ of this paper are proved in the form ``$N$ points force a convex octagon''
+(Definition~\ref{def:S-DEF.forces}): for $N=310$ without hypotheses, and for $N=302$ under the hypotheses stated in
+Section~\ref{sec:I-7}. The bounds $\ES(8)\le310$ and $\ES(8)\le302$ follow by Lemma~\ref{lem:S-DEF.es}(c), the
+second under the same hypotheses. Ordered configurations, caps and cups enter because the proof replaces a nonempty
+octagon-free point set in general position by an ordered configuration with one point fewer that has no $7$-cap and
+no convex octagon (Section~\ref{sec:I-3}). Notions that only the proofs use, such as the partition of an ordered
+configuration into a balanced and a residual part, and the states and holes, are defined where they are used
+(Sections~\ref{sec:I-3} and~\ref{sec:I-4}). Subsection~\ref{sec:I-2.labels} says where the labels of the results of
+this paper are stated, and explains the words in them that the legend in Subsection~\ref{sec:S-DEF.labels} does not
+define.
+
+\blockinput{S-DEF}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The status labels of this paper}\label{sec:I-2.labels}
+
+The results of this paper that the index \dirn{RESULTS.md} of the repository~\cite{Repo} lists carry the labels of
+its rows A1--A7, B1--B3 and~B5 and of its entry for the bound $\ES(8)\le302$, which is not a numbered row
+(\dirn{RESULTS.md}, lines 24--27); a result that the index does not list carries the label of its record, marked as
+the record's label. The labels are quoted as Subsection~\ref{sec:S-DEF.labels} describes, and those of the index are
+distributed as follows.
+
+\begin{description}[font=\normalfont\bfseries]
+\item[Row A1, the bound $\ES(8)\le310$.] Its label is ``Lean-checked, standard axioms only, no hypotheses: on 10
+  November 2026 by a compact reflective checker, in real mode, with all six gates passed. Not refereed''
+  (\dirn{RESULTS.md}, line~93). The words ``standard axioms only'' say that the proof uses no axioms beyond the three
+  that the legend's entry Lean-checked names; the repository's axiom audit accepts only these three and calls them
+  ``standard Lean axioms''
+  (\dirn{scripts/check_axioms.py}, lines 9 and~33). The words ``no hypotheses'' say that the Lean theorem takes no
+  hypotheses, unlike a theorem labelled ``Lean-checked modulo~X''. The compact reflective checker is described in
+  Section~\ref{sec:I-5}, and the run of 10 November 2026, its real mode and its six gates in Section~\ref{sec:I-6};
+  Sections~\ref{sec:I-3} to~\ref{sec:I-6} together give the proof.
+\item[The bound $\ES(8)\le302$.] The label of this entry begins ``Lean-checked modulo 2,759 SAT verdicts certified by
+  cake\_lpr'' and ends ``Not reviewed by any person'' (\dirn{RESULTS.md}, lines 25--27). Its record gives a longer
+  label of its own, which names the three groups of verdicts and the trust items: ``Lean-checked modulo 2,759
+  cake\_lpr verdicts (H-N66C 105, H-N66R 629, H-ROWS 2,025) and trust items E1-E6 (E3 tested, not proved)''
+  (\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md}, lines 12--13). Section~\ref{sec:I-7}
+  states this bound with its hypotheses and its label; it also contains the description of the verdict
+  hypotheses and of the certificates to which Subsection~\ref{sec:S-DEF.labels} refers
+  (Subsections~\ref{sec:S-VERDICT} and~\ref{sec:S-CERT}), including the second checks that the entry reports and their
+  limits. Like every label of the form ``Lean-checked modulo~X'', this label is never shortened to ``Lean-checked''.
+\item[Row B5, the geometric omission rows.] Its label is ``Lean-checked (library, CI). The larger row bundles in
+  \dirn{experiments/} were checked locally, as their records state'' (\dirn{RESULTS.md}, line~121). The row's
+  statement reads: ``The geometric omission rows behind A1--A7: balanced and residual geometry, projective transfer,
+  minimum-slope partition, Baek's block bound, additional and coupled residual rows, the residual32 rows and the
+  population composition'' (same line). In this paper they form the geometric part of the proof of the bound
+  $\ES(8)\le310$, in Sections~\ref{sec:I-3} and~\ref{sec:I-4}.
+\item[Rows B1--B3, background.] Their labels are ``Lean-checked (library, CI)'' (rows B1 and~B3) and ``Lean-checked
+  (library, CI). The paper's extensions to pseudo-configurations and convex bodies are not formalized'' (row~B2;
+  \dirn{RESULTS.md}, lines 117--119). These rows are formalizations of published theorems, which this paper uses as
+  background: row~B3 contains the lower bound $\ES(8)\ge65$ and the classical bounds of
+  Lemma~\ref{lem:S-DEF.es}(d), and rows B1 and~B2 contain the asymptotic bounds of Suk~\cite{Suk17} and of Holmsen,
+  Nassajian Mojarrad, Pach and Tardos~\cite{HMPT20}.
+\item[Rows A2--A7 and the later records.] Rows A2--A7 give the bounds $\ES(8)\le311$ to $\ES(8)\le317$. Each of their
+  labels contains the legend's word ``superseded'': these bounds are implied by row~A1. Appendix~\ref{sec:I-A} gives
+  them with their labels. It also describes the records of the bounds between row~A1 and the bound $\ES(8)\le302$,
+  which the index puts as follows: ``Results after 12 November (ES(8) $\le$ 309 to 302) are in the ES30xN records and
+  the STATUS pages, not yet in this index.'' (\dirn{RESULTS.md}, lines 19--20). Those records label their results
+  partly in words that the legend does not define. Their labels are quoted only as the records' own labels, and none
+  of them is the label of a result of this paper.
+\end{description}
+
+The words ``(library, CI)'' are explained at the head of section~B of the index: ``These are in the default library
+build, which the hosted CI workflow compiles. The theorems named in this section are among the 587 whose axioms the CI
+audit checks'' (\dirn{RESULTS.md}, lines 111--112). The default library build is the Lean library whose root is the
+file \dirn{ErdosSzekeres.lean} and whose modules lie in the directory \dirn{ErdosSzekeres}; it is the default target
+of \dirn{lakefile.toml}. The hosted workflow, \dirn{.github/workflows/ci.yml}, compiles this library with warnings
+treated as errors and then runs the axiom audit: it runs Lean on the file \dirn{scripts/AxiomAudit.lean}, which prints
+the axioms of each theorem it lists, and accepts for each of them only the three axioms that the legend's entry
+Lean-checked names (\dirn{scripts/check_axioms.py}). The index puts the certificate bundles of the bounds on
+$\ES(8)$ in the directory \dirn{experiments/}, which is not part of this library: ``The certificate bundles of the
+ES(8) bounds and of several library results are in experiments/'' (\dirn{RESULTS.md}, line~66). The words
+``checked locally'' in the label of row~B5 concern such bundles; their records
+say how they were checked.

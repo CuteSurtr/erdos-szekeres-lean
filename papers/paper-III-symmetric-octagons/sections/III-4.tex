@@ -1,0 +1,585 @@
+% III-4.tex -- Paper III, unit III-4: encoder B and its soundness in Lean; encoder A as a cross-check (RESULTS.md rows
+% D1, D2, D11). Writer draft of 4 December 2026.
+% Includes the shared block S-ENCB (\blockinput{S-ENCB}); no other unit of Paper III includes it. The block's own
+% statements are mapped in its own statement map; this file adds the instances that rows D1, D2 and D11 use, the
+% reflection of a polar labelling, and encoder A.
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results): RESULTS.md rows D1, D2, D11 (lines 154,
+%   155, 164); R/ENCBLEAN (EncB/Compose.lean, Cover.lean, Satisfiable.lean, Render.lean, SoundOrbit.lean,
+%   SoundChain.lean; geo/ES8Geo/Main.lean, Audit.lean, Labelling.lean, ModelOfLabelling.lean; README.md);
+%   R/FORMAL20261122/sevenfold (src/Geo7/Main7.lean, ModelOfLab.lean; src/EncBO/Compose7.lean, SatisfiableO.lean;
+%   README.md); R/OCT9LEAN20261201 (src/Oct9/Main.lean, Clauses.lean, Defs.lean, Reflect.lean; README.md);
+%   R/LAYERLEAN/LayerLemma.lean (the two propositions for 66 and 70 points); R/WRITEUP/P1 (p1.tex sections 4 and 8,
+%   k8_soundness_p1.tex); R/C7UPPER (gen.py, addunits.py, README.md); R/C6UPPER/README.md sections 2, 3, 3b;
+%   R/K8EXACT20261106/README.md; R/LBK9OCT20261111/README.md (header); R/RECERT20261125/README.md.
+% refs out: sec:III-2 sec:III-3 sec:III-5 sec:III-6 sec:III-10 sec:III-A lem:S-LAYER.reduction lem:S-LAYER.centre
+%   def:S-DEF.reflection lem:S-DEF.orient sec:S-VERDICT def:S-VERDICT.forms def:S-VERDICT.trust
+%   prop:S-VERDICT.links tab:S-VERDICT.rows
+% Labels defined here: sec:III-4 sec:III-4.instances sec:III-4.encA thm:III-4.1 prop:III-4.2 rem:III-4.3 def:III-4.4
+%   tab:III-4.encoders lem:III-4.5 thm:III-4.6 rem:III-4.7 rem:III-4.8 tab:III-4.map.
+
+\section{Encoder~B and its soundness in Lean; encoder~A as a cross-check}\label{sec:III-4}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+By the layer lemma (Section~\ref{sec:III-3}) and the reduction to sets of exactly $mt$ points
+(Lemma~\ref{lem:S-LAYER.reduction}), the upper bounds of rows D1 and D2 come down to two statements about
+configurations in the sense of Definition~\ref{def:S-ENCB.config}: no $(6,8,11)$-configuration and no
+$(7,8,10)$-configuration exists about any point. That is, every set of $66$ points in general position that is
+invariant under the rotation by $2\pi/6$ about a point outside the set contains $8$ points in convex position, and so
+does every set of $70$ points in general position that is invariant under the rotation by $2\pi/7$ about a point
+outside the set. Row D11 concerns $(8,9,16)$-configurations. This section translates such statements into the
+unsatisfiability of formulas in conjunctive normal form and proves that the translation is sound.
+
+Subsection~\ref{sec:S-ENCB} is the shared description of encoder~B: the polar labelling of the layers, the
+combinatorial model, the clause families of the formula $F_B(m,K,t)$, the cube covers and the printed texts, with the
+proof that every configuration that rows D1 and D2 exclude yields a satisfying assignment.
+Subsection~\ref{sec:III-4.instances} states what rows D1, D2 and D11 take from it, in the form in which their Lean
+theorems use it (Theorem~\ref{thm:III-4.1} and Proposition~\ref{prop:III-4.2}). Subsection~\ref{sec:III-4.encA}
+describes a second program, encoder~A, whose verdicts the records keep as a cross-check; its soundness is a written
+proof only (Theorem~\ref{thm:III-4.6}).
+
+The theorems of this section are implications. They say what the unsatisfiability of certain formulas implies, not
+that the formulas are unsatisfiable. The verdicts, that is, which formulas were refuted, by which solver and checker,
+and where the proofs are kept, are given with rows D1, D2 and D11 (Sections~\ref{sec:III-5}, \ref{sec:III-6}
+and~\ref{sec:III-10}) and in Appendix~\ref{sec:III-A}. How a verdict enters a Lean theorem, and the trust items
+(E1)--(E6), are described in Section~\ref{sec:III-2} (Subsection~\ref{sec:S-VERDICT}). The prose proofs are
+expositions, written and not refereed; where a statement is Lean-checked, the Lean check as recorded is the evidence.
+
+\blockinput{S-ENCB}
+
+%======================================================================================================================
+\subsection{Encoder~B at the parameters of rows D1, D2 and D11}\label{sec:III-4.instances}
+
+We use the notation of Subsection~\ref{sec:S-ENCB}: $C_0,\dots,C_{63}$ are the $64$ cubes of $F_B(6,8,11)$
+(Definition~\ref{def:S-ENCB.cubes}), $\mathrm{text}_i=\mathrm{text}(\nu_{6,8,11},F_B(6,8,11)\wedge C_i)$ is the
+printed text of the $i$-th cube formula, and $\mathrm{parse}$ is the reference parser (Lemma~\ref{lem:S-ENCB.texts}
+and the paragraph before it). As in Definition~\ref{def:S-VERDICT.forms}, $\operatorname{UNSAT}_{\mathrm{text}}(s)$
+says of a string $s$ that every clause list $G$ with $\mathrm{parse}(s)=(\nu,G)$ for some $\nu$ is unsatisfiable.
+
+\begin{theorem}[encoder~B at $(6,8,11)$ and $(7,8,10)$]\label{thm:III-4.1}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Consider the hypotheses (a1) $\operatorname{UNSAT}_{\mathrm{text}}(\mathrm{text}_i)$ for every $i<64$; (a2)
+$F_B(6,8,11)\wedge C_i$ is unsatisfiable for every $i<64$; (a3) $F_B(6,8,11)$ is unsatisfiable. Then (a1) and (a2)
+are equivalent, and (a2) implies (a3). Under (a3), and hence under each of the three, no model of type $(6,8,11)$
+exists, and every set $T$ of $66$ points in general position that is invariant under the rotation $\rho_{c,2\pi/6}$
+for some point $c\notin T$ contains $8$ points in convex position.
+\item Consider the hypotheses (b1) $\operatorname{UNSAT}_{\mathrm{text}}(\mathrm{text}(\nu_{7,8,10},F_B(7,8,10)))$ and
+(b2) $F_B(7,8,10)$ is unsatisfiable. They are equivalent. Under them no model of type $(7,8,10)$ for odd orders
+exists, and every set $T$ of $70$ points in general position that is invariant under the rotation $\rho_{c,2\pi/7}$
+for some point $c\notin T$ contains $8$ points in convex position.
+\end{enumerate}
+\end{theorem}
+\statusline{Lean-checked (as part of \lean{EncB.Geo.sixfold_es8_of_texts} and \lean{EncB.Geo.sixfold_es8}, row D1, and
+of \lean{EncB.Geo7.sevenfold_es8_of_text}, row D2, and \lean{EncB.Geo7.sevenfold_es8} of the record
+FORMAL20261122/sevenfold). The conclusions about sets of $66$ and $70$ points are the propositions
+\lean{ErdosSzekeres.LayerLemma.Sixfold66} and \lean{ErdosSzekeres.LayerLemma.Sevenfold70} of the record LAYERLEAN.
+The equivalences (a1)$\Leftrightarrow$(a2) and (b1)$\Leftrightarrow$(b2) are the separate theorems
+\lean{EncB.Geo.texts_iff_cubesUnsat64} and \lean{EncB.text7810_iff}, which the end theorems do not use. The theorem
+does not assert its hypotheses; that the verdicts of rows D1 and D2 supply (a1) and (b1) rests on the trust items
+(E1)--(E6) (Definition~\ref{def:S-VERDICT.trust}; for row D2 RESULTS.md names E1, E3--E6), with (E3) tested, not
+proved}{(a) \lean{EncB.Geo.sixfold66_of_no_model}, \lean{EncB.Geo.sixfold66_of_unsat},
+\lean{EncB.Geo.sixfold66_of_cubes64}, \lean{EncB.no_model_6811_of_texts}, \lean{EncB.encB_satisfiable_6811},
+\lean{EncB.cubesUnsat64_of_texts_get}, \lean{EncB.encB_unsat_of_cubes64}, \lean{EncB.Geo.texts_iff_cubesUnsat64};
+(b) \lean{EncB.Geo7.geo7Bridge}, \lean{EncB.Geo7.sevenfold70_of_no_modelO}, \lean{EncB.Geo7.sevenfold70_of_unsat},
+\lean{EncB.no_modelO_7810_of_text}, \lean{EncB.encB7810_unsat_of_text}, \lean{EncB.encB_satisfiable_7810},
+\lean{EncB.text7810_iff}}{\dirn{archive/es7-2026-10-19/results/ENCBLEAN};
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/sevenfold}; for the two propositions
+\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+We follow the Lean proofs. A set $T$ as in the conclusion of (a) that contains no $8$ points in convex position is a
+$(6,8,11)$-configuration about $c$: it is finite and in general position, $c\notin T$, $\rho(T)\subseteq T$ for
+$\rho=\rho_{c,2\pi/6}$, and $|T|=66=6\cdot11$. Likewise for (b), with $70=7\cdot10$. So it suffices to show that
+the hypotheses exclude configurations.
+
+(a) Let $T$ be a $(6,8,11)$-configuration about $c$. Since $m=6$ is even, $m\ge3$ and $4\le8\le12$,
+Lemma~\ref{lem:S-ENCB.labelling} gives a polar labelling $\mathcal L$ of $11$ layers of $T$ about $c$, and
+Lemma~\ref{lem:S-ENCB.model} makes $(\chi_{\mathcal L},\prec_{\mathcal L})$ a model of type $(6,8,11)$. By
+Theorem~\ref{thm:S-ENCB.satisfiable}, the intended assignment of this model satisfies $F_B(6,8,11)$, which
+contradicts (a3); so under (a3) no model of type $(6,8,11)$ exists and no $(6,8,11)$-configuration exists. By
+Lemma~\ref{lem:S-ENCB.cover}(c), (a2) implies (a3). By Lemma~\ref{lem:S-ENCB.texts}(b), (a1) and (a2) are
+equivalent. In the Lean proof of the end theorem in text form, the hypothesis (a1) is turned into (a2) and then into
+(a3), and the absence of a model gives the conclusion; the proof from (a2) omits the step from (a1) to (a2).
+
+(b) Let $T$ be a $(7,8,10)$-configuration about $c$. Since $m=7\ge3$ and $4\le8\le14$,
+Lemma~\ref{lem:S-ENCB.modelO} gives a model of type $(7,8,10)$ for odd orders, and by
+Theorem~\ref{thm:S-ENCB.satisfiableodd} its intended assignment satisfies $F_B(7,8,10)$, which contradicts (b2). By
+Lemma~\ref{lem:S-ENCB.texts}(c), (b1) and (b2) are equivalent.
+\end{proof}
+
+Conversely, (a3) implies (a2), because every clause of $F_B(6,8,11)$ is a clause of $F_B(6,8,11)\wedge C_i$, so an
+assignment that satisfies the cube formula satisfies $F_B(6,8,11)$. So the three hypotheses of (a) say the same thing,
+and the $64$ cubes only split the work of the solver; the split uses no meaning of its six variables
+(Lemma~\ref{lem:S-ENCB.cover}), so it needs no symmetry breaking. The end theorems of rows D1 and D2 combine
+Theorem~\ref{thm:III-4.1} with the reduction lemma (Lemma~\ref{lem:S-LAYER.reduction} at $(m,K,t)=(6,8,11)$
+and $(7,8,10)$; for $m=6$ also Lemma~\ref{lem:S-LAYER.centre}); they are stated, with their verdicts and labels, in
+Sections~\ref{sec:III-5} and~\ref{sec:III-6}. The form of their hypotheses, on printed texts or on Lean clause lists,
+is that of Proposition~\ref{prop:S-VERDICT.links}(d) and Table~\ref{tab:S-VERDICT.rows}.
+
+Row D11 uses encoder~B only in part: its formula takes the phase-order, nesting and chain families of encoder~B and
+replaces the angular family (F2) by clauses of its own.
+
+\begin{proposition}[what row D11 takes from encoder~B]\label{prop:III-4.2}
+Let $T$ be a set of $128$ points in general position that is invariant under the rotation $\rho=\rho_{c,2\pi/8}$
+about a point $c$.
+\begin{enumerate}[label=(\alph*)]
+\item $c\notin T$.
+\item If $T$ has no $9$ points in convex position, then $T$ is an $(8,9,16)$-configuration about $c$, and $T$ has a
+polar labelling of $16$ layers about $c$.
+\item If $T$ has no $9$ points in convex position and $\mathcal L$ is a polar labelling of $16$ layers of $T$ about
+$c$, then $(\chi_{\mathcal L},\prec_{\mathcal L})$ is a model of type $(8,9,16)$. Its intended assignment makes true
+every phase-order clause (F1) for $t=16$, every nesting unit (F3) for $(m,t)=(8,16)$, and every chain clause (F4) for
+$(m,K,t)=(8,9,16)$, whichever pairs and triples (F4) skips.
+\end{enumerate}
+\end{proposition}
+\statusline{Lean-checked (as part of \lean{Oct9.oct9} and \lean{Oct9.oct9_order8}, row D11). Parts (a) and (b) are
+the separate declarations \lean{Oct9.centre_not_mem} and \lean{Oct9.labelling}; part (c) is part of
+\lean{Oct9.clausesOf_sound}, where the model \lean{Oct9.mdl} is \lean{EncB.Geo.modelOfLabelling} at $(8,9,16)$ and the
+three families are handled by the general theorems \lean{EncB.transCl_sound}, \lean{EncB.nestLits_sound} and
+\lean{EncB.chainCl_sound}, the last for every rule of skipping}{\lean{Oct9.centre_not_mem}, \lean{Oct9.labelling},
+\lean{Oct9.mdl}, \lean{Oct9.clausesOf_sound}, \lean{EncB.Geo.labelling_of_counterexample},
+\lean{EncB.Geo.modelOfLabelling}, \lean{EncB.transCl_sound}, \lean{EncB.nestLits_sound},
+\lean{EncB.chainCl_sound}, \lean{ErdosSzekeres.LayerLemma.centre_not_mem_of_even}}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201};
+\dirn{archive/es7-2026-10-19/results/ENCBLEAN}}
+
+\begin{proof}
+We follow the Lean proof. (a) As $|T|=128>1$, the set $T$ has a point $p\ne c$. Since $m=8$ is even,
+Lemma~\ref{lem:S-LAYER.centre} gives $c\notin T$.
+
+(b) By (a), $T$ is finite and in general position, $c\notin T$, $\rho(T)\subseteq T$, $|T|=128=8\cdot16$, and $T$ has
+no $9$ points in convex position: it is an $(8,9,16)$-configuration about $c$. Since $8$ is even and $9\le16$,
+Lemma~\ref{lem:S-ENCB.labelling} gives the polar labelling.
+
+(c) Since $8\ge3$ is even and $4\le9\le16$, Lemma~\ref{lem:S-ENCB.model} makes $(\chi_{\mathcal L},\prec_{\mathcal L})$
+a model of type $(8,9,16)$, and Lemma~\ref{lem:S-ENCB.families}, with $m=8\ge2$ for (F3), shows that its intended
+assignment makes the clauses of (F1), (F3) and (F4) true, whichever pairs and triples are skipped.
+\end{proof}
+
+The other clauses of the formula of row D11 (unit clauses that fix the phase order on a window of layers, and angular
+clauses obtained from exact phase rules on closed cells), its $38$ cubes, and its use of Lemma~\ref{lem:III-4.5} below
+for decreasing phases are described with row D11 in Section~\ref{sec:III-10}.
+
+\begin{remark}[what the Lean routes of rows D1, D2 and D11 do not use]\label{rem:III-4.3}
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{No generating program.} The Lean theorems concern formulas defined in Lean. For rows D1 and D2 the
+certified files were written by Python programs, which the Lean route does not use: the texts printed from the Lean
+definition are tied to these files by their hashes, trust item (E1) (Definition~\ref{def:S-VERDICT.trust};
+Remark~\ref{rem:S-ENCB.written}). For row D11 the printed texts themselves were solved.
+\item \emph{No symmetry-breaking unit.} At $(6,8,11)$ the $64$ cubes cover all sign patterns of
+$Y(1,2),\dots,Y(3,4)$, and at $(7,8,10)$ the formula is refuted as a whole. So no reflection argument is needed;
+according to P1, a reflection step was planned for the Lean development of the record ENCBLEAN and dropped because the
+$64$ cubes make it unnecessary~\cite[\dirn{archive/es7-2026-10-19/results/WRITEUP/P1}]{Repo}. A reflection is needed
+only by encoder~A's verdicts (Subsection~\ref{sec:III-4.encA}) and, for another purpose, by row D11.
+\item \emph{No perturbation of the set.} For even $m$ the phases of different layers are distinct
+(Lemma~\ref{lem:S-ENCB.layers}(g)). For odd $m$ only the phase data are perturbed, while the orientations stay those
+of the given set (Lemma~\ref{lem:S-ENCB.perturb}).
+\item \emph{No evaluation of the formulas.} The formulas $F_B(6,8,11)$ and $F_B(7,8,10)$ have $2{,}387{,}083$ and
+$2{,}748{,}538$ clauses (Subsection~\ref{sec:S-ENCB.formula}). The Lean proofs of rows D1 and D2 never compute them:
+the declarations that mention these parameters apply theorems proved for all $m$, $K$ and $t$, and the numerical side
+conditions, such as $4\le8\le12$, are separate lemmas. The records ENCBLEAN and FORMAL20261122\slash sevenfold check
+this by audit scripts that search the sources.
+\end{enumerate}
+\end{remark}
+
+\paragraph{The Lean checks, as recorded.} The record ENCBLEAN reports that its combinatorial part was checked with
+Lean~4.24.0 and its standard library only, and its geometric part with Mathlib at commit \texttt{f897ebcf}; that the
+axiom checks of its theorems report only the three standard axioms of the status labels (Section~\ref{sec:III-2}); that
+the
+statements and axioms of its geometric end theorems are fixed by test commands in the Lean sources, so that the build
+fails if one of them changes; and that its audit script checks the hashes of the copied files and the absence of
+unproved steps, of added axioms and of evaluation by compiled code. The record FORMAL20261122\slash sevenfold reports
+that its $45$ modules were built against Mathlib, with no error or warning; that the $32$
+modules copied from ENCBLEAN compiled to files byte-identical to those of ENCBLEAN; and that the statements and axioms
+of its main theorems are fixed in the same way, with the three standard axioms. The record OCT9LEAN20261201 uses the
+Lean files of ENCBLEAN unchanged (Subsection~\ref{sec:S-ENCB}); its own checks are described in
+Section~\ref{sec:III-10}. Table~\ref{tab:III-4.map} lists the declarations of this section outside
+Subsection~\ref{sec:S-ENCB} with their files and lines.
+
+%======================================================================================================================
+\subsection{Encoder~A, a cross-check}\label{sec:III-4.encA}
+
+Rows D1 and D2 also record verdicts for formulas of a second program, encoder~A
+(Remark~\ref{rem:S-ENCB.encA}). As said there, encoder~A has no Lean counterpart, it is used by no Lean theorem, and
+the two programs are separate implementations of one encoding, not independent encodings. This subsection states
+what encoder~A's formula is (Definition~\ref{def:III-4.4}), what its verdicts would show and on what that rests
+(Theorem~\ref{thm:III-4.6}). The statements and proofs are those of the draft preprint P1 on rows D1 and D2, Sections~4
+and~5 (\dirn{archive/es7-2026-10-19/results/WRITEUP/P1}, not refereed and not circulated), rewritten in the notation of
+Subsection~\ref{sec:S-ENCB}; where P1 and RESULTS.md differ, RESULTS.md is followed (Remark~\ref{rem:III-4.8}).
+
+\begin{definition}[encoder~A's formula]\label{def:III-4.4}
+Let $m\ge3$, $K\ge4$ and $t\ge1$. \emph{Encoder~A's formula} $F_A(m,K,t)$ is the clause list that the program
+\dirn{archive/es7-2026-10-19/results/C7UPPER/gen.py} writes on input $(m,K,t)$, as read from its
+source~\cite[\dirn{archive/es7-2026-10-19/results/WRITEUP/P1}]{Repo}. Labels, the rotation $\operatorname{rot}$ of
+labels, the set $Q_i$ of a layer $i$ and the meaning of the variables $Y(i,j)$ and $H(i)$ are those of
+Definitions~\ref{def:S-ENCB.config} and~\ref{def:S-ENCB.formula}.
+\begin{itemize}
+\item \emph{Variables.} The numbering begins with one orientation variable $v_\gamma$ for each orbit of
+$\operatorname{rot}$ on the $3$-element sets of labels, where $\gamma$ is the lexicographically least of the sorted
+lists of $\operatorname{rot}^s(U)$, $0\le s<m$, for a set $U$ of the orbit; these are numbered in the order in which the
+orbits appear when the $3$-element sets of labels are enumerated lexicographically. Then come the $Y(i,j)$,
+$1\le i<j\le t-1$, in lexicographic order; then, for odd $m$, the $H(i)$, $1\le i\le t-1$; then chain variables
+$R^{(i)}_l(q,q')$, numbered in the order in which the clauses below introduce them. For distinct labels $a,b,d$ the literal $o_A(a,b,d)$ is $v_\gamma$ or $\neg
+v_\gamma$, where $\gamma$ represents the orbit of $\{a,b,d\}$, according as the permutation that sorts $(a,b,d)$,
+composed with the permutation that sorts the rotated list into $\gamma$, is even or odd.
+\item (A1) The phase-order clauses (F1) of Definition~\ref{def:S-ENCB.formula}.
+\item (A2) For each representative $\gamma$, let $M_\gamma$ be the set of layers of its labels and $n=|M_\gamma|$. A
+\emph{pattern} of $\gamma$ is an ordering $(x_1,\dots,x_n)$ of $M_\gamma$ with $x_1=0$ if $0\in M_\gamma$, together with,
+for odd $m$, a bit $\beta_x\in\{0,1\}$ for each $x\in M_\gamma\setminus\{0\}$; put $\beta_0=0$. Its \emph{premises} are,
+for $1\le s<n$ with $x_s\ne0$, the literal $Y(x_s,x_{s+1})$ if $x_s<x_{s+1}$ and $\neg Y(x_{s+1},x_s)$ otherwise (meant
+as $x_s\prec x_{s+1}$), and, for odd $m$, the literals $H(x)$ for $\beta_x=0$ and $\neg H(x)$ for $\beta_x=1$. Let $w=\pi/m$ for odd $m$ and $w=2\pi/m$ for even $m$. The program gives the layer $x_s$ the
+\emph{sampled phase} $\vartheta_{x_s}=w(s-1)/(n+1)$ if $0\in M_\gamma$ and $\vartheta_{x_s}=ws/(n+1)$ otherwise, plus
+$\beta_{x_s}\pi/m$ for odd $m$. It computes in binary64 floating-point arithmetic the directions
+$\vartheta_{a_1}+2\pi a_2/m$, reduced modulo $2\pi$, of the three labels $a$ of $\gamma$, sorts them and forms the
+three counterclockwise gaps between consecutive directions. If a gap is within $10^{-9}$ of $0$ or of $\pi$, the
+pattern has no literal. Otherwise, if all gaps are less than $\pi$, its literal is $v_\gamma$ or $\neg v_\gamma$
+according as the permutation that sorts the labels of $\gamma$ by direction is even or odd. If a gap exceeds $\pi$,
+let $(a',b',d')$ be the labels in counterclockwise order of their directions, beginning after the largest gap: the
+literal is $o_A(a',b',d')$ if $b'_1\le a'_1$ and $b'_1\le d'_1$, and there is none otherwise. The clauses of $\gamma$
+are then formed by the rule of (F2): one unit clause if all patterns have one and the same literal, and otherwise, for
+each pattern with a literal, the clause that consists of the negations of its premises and its literal.
+\item (A3) The nesting units (F3) of Definition~\ref{def:S-ENCB.formula}, as literals $o_A$.
+\item (A4) \emph{Chains, built forwards.} A literal $\ell$ is \emph{forced} if the unit clause $\ell$ was written in
+(A2) or (A3). For each layer $i<t$, with the pivot $p=(i,0)$: for each ordered pair $(q,q')$ of distinct labels of
+$Q_i$ such that $\neg o_A(p,q,q')$ is not forced, the base clause $R^{(i)}_2(q,q')\vee\neg o_A(p,q,q')$; and for
+$2\le l\le K-2$, each pair $(q,q')$ whose variable $R^{(i)}_l(q,q')$ occurs in an earlier clause, and each label
+$q''\in Q_i\setminus\{q,q'\}$ such that neither $\neg o_A(p,q',q'')$ nor $\neg o_A(q,q',q'')$ is forced, the clause
+$\neg R^{(i)}_l(q,q')\vee\neg o_A(p,q',q'')\vee\neg o_A(q,q',q'')\vee R^{(i)}_{l+1}(q',q'')$, without its last literal
+when $l=K-2$. In every clause of (A4) a literal $\neg\ell$ with $\ell$ forced is left out.
+\end{itemize}
+The clauses come in the order (A1), (A2), (A3), (A4). The \emph{reflection unit} is the unit clause $Y(1,2)$ for even
+$m$ and $H(1)$ for odd $m$, in encoder~A's numbering.
+\end{definition}
+
+Encoder~B decides each pattern by comparing integer keys and builds its chains backwards; encoder~A samples one phase
+vector per pattern and builds its chains forwards. The variable $R^{(i)}_l(q,q')$ is meant as ``there is a chain of
+length $l$ around $(i,0)$ that ends with $q,q'$'', where encoder~B's $F^{(i)}_l(a,b)$ is meant as one that starts with
+$a,b$. That Definition~\ref{def:III-4.4} describes the program is established by reading its source, gap (G1) of
+Remark~\ref{rem:III-4.8}. Table~\ref{tab:III-4.encoders} lists the formulas of both encoders that rows D1 and D2 use.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}rr>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\toprule
+$(m,K,t)$, encoder & program & variables & clauses & formula & symmetry breaking and split\\
+\midrule
+$(6,8,11)$, B & \texttt{gen\_b2.py} (\texttt{3d47459a}\dots) & $78{,}059$ & $2{,}387{,}083$ & \texttt{479e31a9}\dots &
+none; $64$ cubes, the sign patterns of the variables $1$, $2$, $3$, $10$, $11$, $18$, which are $Y(1,2)$, \dots, $Y(3,4)$\\
+$(6,8,11)$, A & \texttt{gen.py} (\texttt{4564e7f0}\dots) & $78{,}059$ & $2{,}387{,}083$ & \texttt{542c8a3a}\dots &
+unit $Y(1,2)$, variable $7{,}635$; $32$ cubes, the sign patterns of the variables $7{,}636$, $7{,}637$, $7{,}644$,
+$7{,}645$, $7{,}652$, which are $Y(1,3)$, $Y(1,4)$, $Y(2,3)$, $Y(2,4)$, $Y(3,4)$\\
+$(7,8,10)$, B & \texttt{gen\_b.py}; \texttt{gen\_b2.py} writes the same bytes & $80{,}080$ & $2{,}748{,}538$ &
+\texttt{b4d29017}\dots & none; no split\\
+$(7,8,10)$, A & \texttt{gen.py} & $80{,}080$ & $2{,}748{,}538$ & \texttt{1a7c0e70}\dots; with the unit
+\texttt{fa297b5b}\dots & unit $H(1)$, variable $7{,}857$; no split\\
+\bottomrule
+\end{tabular}
+\caption{The formulas of the two encoders that rows D1 and D2 use: generating program (with the SHA-256 of the
+program), numbers of variables and clauses, SHA-256 of the formula, and the unit clause and cube split of the
+verdicts. Encoder~B's programs are in \dirn{archive/es7-2026-10-19/results/C6UPPER/encb} and
+\dirn{archive/es7-2026-10-19/results/C7UPPER}, encoder~A's in \dirn{archive/es7-2026-10-19/results/C7UPPER}; the
+formula with the unit $H(1)$ has one clause more. Sources: P1, Sections~4 and~5, and the records C6UPPER (Sections~3
+and~3b), C7UPPER and K8EXACT20261106, where fresh runs of the programs reproduce the formulas byte for byte. The
+verdicts and their labels are given in Remark~\ref{rem:S-ENCB.encA}, Sections~\ref{sec:III-5}, \ref{sec:III-6} and
+Appendix~\ref{sec:III-A}.}
+\label{tab:III-4.encoders}
+\end{table}
+
+The symmetry-breaking units rest on a reflection. For even $m$ it can be stated for polar labellings.
+
+\begin{lemma}[reflection of a polar labelling]\label{lem:III-4.5}
+Let $m\ge1$, let $T$ be a finite set and $c$ a point, and let $\mathcal L$ be a polar labelling of $t$ layers of $T$
+about $c$, with offset $\varphi$, radii $r_i$ and phases $\psi_i$ (Definition~\ref{def:S-ENCB.polar}). Let $\ell$ be
+the line through $c$ with direction $(\cos\varphi,\sin\varphi)$, and $\sigma_\ell$ the reflection in $\ell$
+(Definition~\ref{def:S-DEF.reflection}); in coordinates,
+\[
+\sigma_\ell(p)=c+\bigl(\cos2\varphi\,(p_x-c_x)+\sin2\varphi\,(p_y-c_y),\;\sin2\varphi\,(p_x-c_x)-\cos2\varphi\,(p_y-c_y)\bigr).
+\]
+\begin{enumerate}[label=(\alph*)]
+\item $\sigma_\ell(\operatorname{polar}(c,r,\varphi+\theta))=\operatorname{polar}(c,r,\varphi-\theta)$ for all
+$r,\theta\in\mathbb R$; $\sigma_\ell$ is an affine bijection with $\sigma_\ell\circ\sigma_\ell=\mathrm{id}$ and $\sigma_\ell(c)=c$;
+$\orient(\sigma_\ell p,\sigma_\ell q,\sigma_\ell r)=-\orient(p,q,r)$ for all points $p,q,r$; and $\rho\circ\sigma_\ell=\sigma_\ell\circ\rho^{-1}$
+for $\rho=\rho_{c,u}$, $u=2\pi/m$.
+\item $\operatorname{hv}(\sigma_\ell X)=\sigma_\ell(\operatorname{hv}(X))$ and $\operatorname{peel}(\sigma_\ell
+X,n)=\sigma_\ell(\operatorname{peel}(X,n))$ for every finite set $X$ and every $n$. The set $\sigma_\ell(T)$ has $|T|$ points;
+it is in general position if $T$ is; $c\in\sigma_\ell(T)$ if and only if $c\in T$; it is $\rho$-invariant if $T$ is; and
+for every $k$ it has $k$ points in convex position if and only if $T$ has.
+\item The offset $\varphi$, the radii $r_i$ and the phases $\psi'_0=0$ and $\psi'_i=u-\psi_i$ for $i\ge1$ form a polar
+labelling of $t$ layers of $\sigma_\ell(T)$ about $c$. For $1\le i,j<t$, $\psi'_i<\psi'_j$ if and only if $\psi_j<\psi_i$.
+\item Let $m\ge2$ be even, $K\le2m$ and $t\ge3$. If an $(m,K,t)$-configuration about $c$ exists, then there is an
+$(m,K,t)$-configuration about $c$ with a polar labelling of $t$ layers about $c$ whose phases satisfy
+$\psi_1<\psi_2$.
+\end{enumerate}
+\end{lemma}
+\statusline{(a)--(c): for general $m$ and $t$, \WrittenProof{}; for $(m,t)=(8,16)$, Lean-checked (as part of
+\lean{Oct9.oct9}, row D11), where the reflection turns decreasing phases into increasing ones. (d): \WrittenProof{};
+it is the case of even $m$ of the reflection lemma of P1's soundness section, there stated for normalised
+configurations about the origin}{for $(m,t)=(8,16)$: \lean{Oct9.rf}, \lean{Oct9.rf_rf}, \lean{Oct9.rf_centre},
+\lean{Oct9.rf_polar}, \lean{Oct9.orient_rf}, \lean{Oct9.rotAbout_rf}, \lean{Oct9.hullVerts_rf}, \lean{Oct9.peel_rf},
+\lean{Oct9.gp_rf}, \lean{Oct9.invariant_rf}, \lean{Oct9.ngon_rf}, \lean{Oct9.image_image}, \lean{Oct9.reflect};
+otherwise none}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201};
+\dirn{archive/es7-2026-10-19/results/WRITEUP/P1}; \dirn{archive/es7-2026-10-19/results/C6UPPER}}
+
+\begin{proof}
+Write $e(\theta)=(\cos\theta,\sin\theta)$. In the notation of Definition~\ref{def:S-DEF.reflection}, the line
+$\ell$ has the unit normal $n=(-\sin\varphi,\cos\varphi)$ and $d=\langle n,c\rangle$, so
+$\sigma_\ell(p)=p-2\langle n,p-c\rangle n=c+(I-2nn^{\top})(p-c)$, and $I-2nn^{\top}$ is the matrix $\begin{pmatrix}\cos2\varphi&\sin2\varphi\\ \sin2\varphi&-\cos2\varphi\end{pmatrix}$
+that appears in the formula.
+
+(a) Let $R$ be that matrix, so that $\sigma_\ell(p)=c+R(p-c)$. Then $R^2=I$, as
+$\cos^22\varphi+\sin^22\varphi=1$, so $\sigma_\ell\circ\sigma_\ell=\mathrm{id}$; $\sigma_\ell(c)=c$; and $\sigma_\ell$ is affine and
+bijective. By the addition formulas, $R\,e(\varphi+\theta)=\bigl(\cos(2\varphi-\varphi-\theta),
+\sin(2\varphi-\varphi-\theta)\bigr)=e(\varphi-\theta)$, which gives the formula for $\sigma_\ell(\operatorname{polar}(c,r,\varphi+\theta))$. Since $\det R=-1$,
+$\orient(\sigma_\ell p,\sigma_\ell q,\sigma_\ell r)=\det\bigl(R(q-p),R(r-p)\bigr)=\det R\cdot\orient(p,q,r)=-\orient(p,q,r)$. Every
+point is $\operatorname{polar}(c,r,\varphi+\theta)$ for some $r\ge0$ and $\theta$, and
+$\rho(\operatorname{polar}(c,r,\theta'))=\operatorname{polar}(c,r,\theta'+u)$ (Subsection~\ref{sec:S-ENCB.setting});
+hence $\rho\sigma_\ell(\operatorname{polar}(c,r,\varphi+\theta))=\operatorname{polar}(c,r,\varphi-\theta+u)=
+\sigma_\ell(\operatorname{polar}(c,r,\varphi+\theta-u))=\sigma_\ell\rho^{-1}(\operatorname{polar}(c,r,\varphi+\theta))$, where
+$\rho^{-1}=\rho_{c,-u}$.
+
+(b) An affine bijection $g$ and its inverse map convex combinations to convex combinations, so $g(\conv
+Y)=\conv(g Y)$ for every set $Y$; as $g$ is injective, $g(X\setminus\{x\})=gX\setminus\{gx\}$, and therefore
+$x\in\conv(X\setminus\{x\})$ if and only if $gx\in\conv(gX\setminus\{gx\})$. This gives $\operatorname{hv}(\sigma_\ell
+X)=\sigma_\ell(\operatorname{hv}(X))$, and by induction on $n$, as $\sigma_\ell$ commutes with set differences,
+$\operatorname{peel}(\sigma_\ell X,n)=\sigma_\ell(\operatorname{peel}(X,n))$. The same equivalence, applied to a subset $U$ of
+$T$, shows that $U$ is in convex position if and only if $\sigma_\ell(U)$ is; as $U\mapsto\sigma_\ell(U)$ is a bijection between
+the $k$-element subsets of $T$ and those of $\sigma_\ell(T)$, the statement on convex position follows. $|\sigma_\ell(T)|=|T|$
+because $\sigma_\ell$ is injective. If $p,q,r\in T$ are distinct, $\orient(\sigma_\ell p,\sigma_\ell q,\sigma_\ell r)=-\orient(p,q,r)\ne0$
+when $T$ is in general position, so $\sigma_\ell(T)$ is in general position (Lemma~\ref{lem:S-DEF.orient}(b)). As $\sigma_\ell$ is
+a bijection fixing $c$, $c\in\sigma_\ell(T)$ if and only if $c=\sigma_\ell(c)\in T$. Finally, if $\rho(T)\subseteq T$, then
+$\rho(T)=T$ because $\rho$ is injective and $T$ finite, so $\rho^{-1}(T)=T$, and $\rho(\sigma_\ell T)=\sigma_\ell(\rho^{-1}T)=
+\sigma_\ell(T)$ by (a).
+
+(c) (L1) is unchanged. (L2): $\psi'_0=0$; for $0<i<t$, $0<\psi_i<u$ gives $0<\psi'_i<u$; and if $\psi'_i=\psi'_j$ with
+$i,j<t$, then either $i,j\ge1$, so $\psi_i=\psi_j$ and $i=j$ by (L2) for $\mathcal L$, or one of them is $0$, and then
+so is the other, since $\psi'_j>0$ for $j\ge1$. (L3): to begin with, $P(i,z)=\operatorname{polar}(c,r_i,\varphi+\psi_i+zu)$
+lies in the layer $L_i$ of $T$ for every $i<t$ and every integer $z$, because $\operatorname{polar}(c,r,\theta)$
+depends on $\theta$ only modulo $2\pi=mu$, so $P(i,z)=P(i,k)$ for the $k\in\{0,\dots,m-1\}$ with $k\equiv z\pmod m$,
+and (L3) for $\mathcal L$ applies. Let $i<t$ and $k\in\mathbb N$. If $i=0$, then by (a)
+$\operatorname{polar}(c,r_0,\varphi+\psi'_0+ku)=\sigma_\ell(\operatorname{polar}(c,r_0,\varphi-ku))=\sigma_\ell(P(0,-k))$, as
+$\psi_0=0$. If $i\ge1$, then $\operatorname{polar}(c,r_i,\varphi+u-\psi_i+ku)=
+\sigma_\ell(\operatorname{polar}(c,r_i,\varphi+\psi_i-(k+1)u))=\sigma_\ell(P(i,-k-1))$. In both cases the point lies in
+$\sigma_\ell(L_i)=\sigma_\ell(\operatorname{hv}(\operatorname{peel}(T,i)))=\operatorname{hv}(\operatorname{peel}(\sigma_\ell T,i))$ by
+(b). The last statement holds because $u-\psi_i<u-\psi_j$ if and only if $\psi_j<\psi_i$.
+
+(d) Let $T$ be an $(m,K,t)$-configuration about $c$. By Lemma~\ref{lem:S-ENCB.labelling} it has a polar labelling
+$\mathcal L$ of $t$ layers about $c$, and $\psi_1\ne\psi_2$ by (L2), as $1,2<t$. If $\psi_1<\psi_2$, we are done.
+Otherwise, by (b), $\sigma_\ell(T)$ is finite and in general position, $c\notin\sigma_\ell(T)$, $\rho(\sigma_\ell T)\subseteq\sigma_\ell(T)$,
+$|\sigma_\ell(T)|=mt$, and $\sigma_\ell(T)$ has no $K$ points in convex position; so it is an $(m,K,t)$-configuration about $c$,
+and by (c) it has a polar labelling with $\psi'_1=u-\psi_1<u-\psi_2=\psi'_2$.
+\end{proof}
+
+For odd $m$ the reflection unit $H(1)$ says that the phase of layer $1$ lies below $\pi/m$, in the lower half-sector.
+P1 proves the corresponding statement for a configuration whose layers have pairwise different phases modulo $\pi/m$
+and phases different from $\pi/m$, which it obtains by perturbing the set itself; reflection then exchanges the two
+half-sectors (P1's soundness section, lemmas on genericity and on reflection; written proofs, not refereed). The Lean
+route of row D2 does not need this (Remark~\ref{rem:III-4.3}).
+
+\begin{theorem}[soundness of encoder~A]\label{thm:III-4.6}
+Let $m\in\{6,7\}$, $4\le K\le2m$ and $t\ge3$.
+\begin{enumerate}[label=(\alph*)]
+\item If an $(m,K,t)$-configuration about some point exists, then $F_A(m,K,t)$ together with the reflection unit is
+satisfiable.
+\item Consequently, if each of the $32$ formulas $F_A(6,8,11)\wedge Y(1,2)\wedge C$, where $C$ runs through the
+sign-pattern cubes of $Y(1,3),Y(1,4),Y(2,3),Y(2,4),Y(3,4)$, is unsatisfiable, then no $(6,8,11)$-configuration exists
+about any point; and if $F_A(7,8,10)\wedge H(1)$ is unsatisfiable, then no $(7,8,10)$-configuration exists about any
+point.
+\end{enumerate}
+\end{theorem}
+\statusline{\WrittenProof{}: P1's soundness section, Theorem ``soundness'', part~(b), and Corollary ``from
+unsatisfiability to the Lean propositions''. RESULTS.md, row D1: ``Encoder A's soundness is a written proof,
+not refereed, with the gaps (G1)--(G4) listed in P1''; row D2: ``encoder soundness: written proof, reviewed,
+not refereed, with the gaps (G1)--(G4) of P1'' (in RESULTS.md, ``reviewed'' means read by a separate internal
+reviewer, that is, by AI models, not by a person)}{none}{\dirn{archive/es7-2026-10-19/results/WRITEUP/P1};
+\dirn{archive/es7-2026-10-19/results/C7UPPER}; \dirn{archive/es7-2026-10-19/results/C6UPPER}}
+
+\begin{proof}
+This is P1's written proof, in the notation of Subsection~\ref{sec:S-ENCB}; for $m=6$ we use the Lean-checked lemmas of
+that subsection where P1 uses written ones. The proof concerns the formula of Definition~\ref{def:III-4.4}.
+
+(a) Let $T$ be an $(m,K,t)$-configuration about $c$.
+
+\emph{Step 1: phases and the reflection unit.} For $m=6$, by Lemma~\ref{lem:III-4.5}(d) we may assume that $T$ has a
+polar labelling $\mathcal L$ of $t$ layers about $c$ with $\psi_1<\psi_2$. Let $P$ be its label map,
+$\chi=\chi_{\mathcal L}$ and $\prec=\prec_{\mathcal L}$; by Lemma~\ref{lem:S-ENCB.model}, $(\chi,\prec)$ is a model of
+type $(6,K,t)$, and $1\prec2$. For $m=7$ we use P1's construction: by its genericity lemma, part~(b), applied after a
+translation that moves $c$ to the origin (P1's lemma on affine images), there is a $(7,K,t)$-configuration, again
+called $T$, with a label map $P(i,k)=\operatorname{polar}(c,r_i,\varphi+\theta_i+2\pi k/7)$ onto $T$ such that $P(i,k)$
+lies in the layer $L_i$ of $T$, $\theta_0=0$, $0<\theta_i<2\pi/7$ and $\theta_i\ne\pi/7$ for $0<i<t$, and the reduced
+phases $\psi_i\in[0,\pi/7)$ with $\psi_i\equiv\theta_i\pmod{\pi/7}$ are pairwise distinct for $i<t$. By P1's reflection
+lemma, which replaces $\theta_i$ by $2\pi/7-\theta_i$ for $i\ge1$, we may assume $\theta_1<\pi/7$. Let $\chi(a,b,d)$ be
+the truth value of $\orient(P(a),P(b),P(d))>0$, let $i\prec j$ mean $\psi_i<\psi_j$, and let $\epsilon_i=0$ if
+$\theta_i<\pi/7$ and $\epsilon_i=1$ otherwise.
+
+\emph{Step 2: the assignment.} Let $\alpha$ give $Y(i,j)$ the value of $i\prec j$; for $m=7$, $H(i)$ the value of
+$\epsilon_i=0$; the orientation variable $v_\gamma$ the value $\chi(\gamma_0,\gamma_1,\gamma_2)$; and $R^{(i)}_l(q,q')$
+the value of the statement that there are labels $q_1,\dots,q_l\in Q_i$ with $q_{l-1}=q$, $q_l=q'$,
+$\chi((i,0),q_s,q_{s+1})$ for $1\le s<l$ and $\chi(q_s,q_{s+1},q_{s+2})$ for $1\le s\le l-2$. By Step~1, the
+reflection unit is true under $\alpha$.
+
+\emph{Step 3: orientation literals.} For distinct labels $a,b,d$, the literal $o_A(a,b,d)$ is true under $\alpha$ if
+and only if $\chi(a,b,d)$ holds. The proof of Lemma~\ref{lem:S-ENCB.olit}(b) applies: it uses only that the
+representative is a sorted rotation of the list $(a,b,d)$ and that $\chi$ is invariant under $\operatorname{rot}$ and
+alternating on distinct labels, which holds by (M2) and (M3) for $m=6$, and for $m=7$ because rotations about $c$
+preserve $\orient$ and $T$ is in general position.
+
+\emph{Step 4: the families.} (A1) and (A3) are the families (F1) and (F3) in another numbering, and their clauses are
+true under $\alpha$ as in the proof of Lemma~\ref{lem:S-ENCB.families}: $\prec$ is a strict total order on
+$\{1,\dots,t-1\}$, since the phases are distinct, and the nesting orientations are positive by
+Lemma~\ref{lem:S-ENCB.layers}(f), with Step~3.
+
+(A2): Fix a representative $\gamma$. The premises of a pattern are true under $\alpha$ if and only if its ordering
+is the $\prec$-order of $M_\gamma$ (a strict total order is determined by its comparisons of consecutive elements,
+and layer $0$, with the least phase $\psi_0=0$, leads both) and, for $m=7$, its bits are the $\epsilon_x$. For
+every pattern, the sampled phases realise its ordering, and for $m=7$ its bits, on $M_\gamma$, with phases in
+$[0,2\pi/m)$ whose reductions modulo $w$ are distinct. By P1's lemma on the key order, the six objects of $\gamma$, its
+three points and their antipodes, are therefore in the same counterclockwise order for the sampled phases as the
+objects of encoder~B's pattern with the same ordering and bits (Definition~\ref{def:S-ENCB.formula}, (F2), and
+Subsection~\ref{sec:S-ENCB.odd}); and for the pattern with true premises the order is that of the actual directions
+from $c$ of the points of $T$ and of their antipodes (for $m=6$ by Lemma~\ref{lem:S-ENCB.arcs}(a), for $m=7$ by the same
+lemma of P1 applied to the phases $\theta_i$). P1 shows that
+encoder~A's floating-point decisions on the sampled phases are the exact ones (P1's proposition on encoder~A's angular
+and nesting clauses, part~(i)): every exact gap equals $\pi$ or lies at distance at least $\pi/(4m)$ from $0$ and from
+$\pi$, and in all cases that can occur, $54$ for $m=6$ and $105$ for $m=7$, the computed directions lie within
+$8.7\cdot10^{-16}$ of the exact ones and need no reduction modulo $2\pi$, which P1 establishes by exact computation
+(\dirn{archive/es7-2026-10-19/results/WRITEUP/note/k8_soundness_checks.py}); so the sorted order of the three
+directions is the exact one, each computed gap lies within $10^{-14}$ of the exact gap, and all comparisons with
+$10^{-9}$ and with $\pi$ come out as in exact arithmetic. Hence, by P1's lemma on the circular dichotomy, encoder~A finds all gaps
+below $\pi$ exactly when the cyclic word of point and antipode objects alternates, a gap above $\pi$ exactly when the
+three points are cyclically consecutive, with $(a',b',d')$ the points of this block in counterclockwise order, and a
+gap within $10^{-9}$ of $0$ or $\pi$ exactly when two of the six directions coincide, which happens only for a
+point and the antipode of a point of the same layer, for even $m$. For the pattern with true premises, the literal of
+encoder~A, when it has one, is therefore true under $\alpha$. In the alternating case it is $v_\gamma$ or $\neg
+v_\gamma$ according as the permutation that lists the labels of $\gamma$ in counterclockwise order is even or odd;
+$\chi$ holds for the labels in counterclockwise order by rule~A ((M4) for $m=6$; part~(b) of P1's lemma on the circular
+dichotomy for $m=7$), and $\chi$ is unchanged by a cyclic shift and negated by a transposition of distinct labels ((M3),
+resp.\ the alternation of $\orient$), so the literal is true. In the block case it is $o_A(a',b',d')$ with
+$b'_1\le a'_1$ and $b'_1\le d'_1$, which is true by rule~B ((M5) for $m=6$; part~(c) of the same lemma with the radius
+order of Lemma~\ref{lem:S-ENCB.layers}(d) for $m=7$) and Step~3. As in Step~4 of the proof of Lemma~\ref{lem:S-ENCB.angular}, a
+unit clause of $\gamma$ is the literal of this pattern, hence true, and a conditional clause of another pattern
+contains the negation of a false premise.
+
+(A4): The clauses are true under $\alpha$ as in the proof of Lemma~\ref{lem:S-ENCB.families}, with chains extended at
+the end instead of the beginning. A base clause is true because $(q,q')$ is a sequence as in Step~2 of length $2$ if
+$\chi((i,0),q,q')$. An extension clause is true because a witness of $R^{(i)}_l(q,q')$ followed by $q''$ witnesses
+$R^{(i)}_{l+1}(q',q'')$ when $\chi((i,0),q',q'')$ and $\chi(q,q',q'')$ hold. A closing clause is true, because
+otherwise there would be labels $q_1,\dots,q_{K-1}\in Q_i$ with the conditions of Step~2; this is excluded by (M7)
+for $m=6$, and for $m=7$ by Lemma~\ref{lem:S-ENCB.chains}, applied to $p=P(i,0)\in L_i$ and the points $P(q_s)$, which
+lie in $\operatorname{peel}(T,i)$ and differ from $P(i,0)$. A literal $\neg\ell$ is left out of a clause of (A4) only
+if the unit clause $\ell$ was written in (A2) or (A3); then $\ell$ is true under $\alpha$, so $\neg\ell$ is false, and
+leaving it out does not change the truth value of the clause. Clauses that are not written only weaken the formula.
+
+So $\alpha$ satisfies $F_A(m,K,t)$ and the reflection unit.
+
+(b) If a $(6,8,11)$-configuration existed, (a) would give an assignment that satisfies $F_A(6,8,11)$ and $Y(1,2)$. By
+Lemma~\ref{lem:S-ENCB.cover}(a) it satisfies all literals of one of the $32$ sign-pattern cubes $C$, hence the formula
+$F_A(6,8,11)\wedge Y(1,2)\wedge C$. If a $(7,8,10)$-configuration existed, (a) would give an assignment that satisfies
+$F_A(7,8,10)\wedge H(1)$.
+\end{proof}
+
+With Theorem~\ref{thm:III-4.6}(b), the verdicts that RESULTS.md records for encoder~A
+(Remark~\ref{rem:S-ENCB.encA}) give the statements of Theorem~\ref{thm:III-4.1} a second time, on this written proof
+instead of the Lean route. The theorem makes no claim for other $m$: the rounding argument has been carried out only
+for $m=6$ and $m=7$. At $m=8$ encoder~A is part of the earlier evidence for row D11, for a different formula, which
+RESULTS.md keeps: there the record LBK9OCT20261111 re-checked ``encoder A's binary64 angular classification within
+6.8e-16 of the exact directions'' (RESULTS.md, row D11) on 25 November 2026, and adds that the exact directions differ
+from $0$ and $\pi$ by at least $\pi/16$. The Lean theorem of row D11 does not use encoder~A.
+
+\begin{remark}[evidence that the two encoders agree]\label{rem:III-4.7}
+The following checks compare the encoders or test them on explicit configurations. None of them is part of a proof,
+and none of them makes the encodings independent.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Forced literals} (P1, Section~5, the proposition on encoder~A, part~(ii)). For every triple orbit that
+has a clause in either encoder and every pattern of its layers, the set of orientation literals forced by encoder~A's
+angular and nesting clauses was compared with the set forced by encoder~B's clauses without chain variables: at
+$(6,8,11)$, $10{,}417$ clauses on each side, $5{,}297$ orbits and $23{,}852$ orbit--pattern pairs; at $(7,8,10)$,
+$74{,}099$ clauses on each side, $6{,}221$ orbits and $185{,}549$ pairs; $0$ mismatches. P1 calls this an exact
+computation by one program that shares encoder~A's literal translation.
+\item \emph{Representatives} (P1, Section~5). The orbit representatives of the two encoders coincide on all
+$45{,}760$ triples at $(m,t)=(6,11)$ and all $54{,}740$ at $(7,10)$; Theorem~\ref{thm:III-4.6} does not use this.
+\item \emph{Real sets} (record K8EXACT20261106; record's label: ``Exact computation''). The eight files of sevenfold
+$64$-point sets of row D2 and their mirror images, with the centre removed, give $16$ configurations of $9$ nested
+regular heptagons. With the orientation, phase-order and half-sector variables computed exactly and the chain
+variables at their least model, each of them satisfies every one of the $1{,}765{,}351$ clauses of encoder~B's and of
+encoder~A's formulas at $(7,8,9)$; $H(1)$ changes between each set and its mirror image, and exactly one of the two
+satisfies encoder~A's formula with the unit $H(1)$.
+\item \emph{Calibration} (P1, Section~4, and the record C7UPPER). For $(m,K)=(3,4),(4,5),(5,6),(6,7)$ the encoding
+is reported satisfiable exactly at the known maximum number of layers and unsatisfiable one layer beyond; P1 reports
+that the four unsatisfiable formulas were regenerated with matching hashes and certified by \cakelpr{} on 5 November
+2026
+(\dirn{archive/es7-2026-10-19/results/LRATCHECK20261105/recheck}).
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[the gaps (G1)--(G4) of P1, and what has changed since]\label{rem:III-4.8}
+RESULTS.md refers, for encoder~A, to four gaps that P1 lists for its written soundness proof (P1's soundness section,
+``Gaps that remain''). In short:
+\begin{enumerate}[label=(G\arabic*)]
+\item the correspondence between the programs and the clause families is established by reading the source code;
+there is no formal semantics of the programs, and the Python interpreter is trusted to run them as written;
+\item the passage from a file in DIMACS format to the statements on $66$ and $70$ points is a written proof;
+\item encoder~A's angular clauses rest on binary64 arithmetic, covered for $m\in\{6,7\}$ only, as in Step~4 of the
+proof of Theorem~\ref{thm:III-4.6};
+\item P1 states for each of its written proofs how far it has been checked, marks those that are new in P1, and lists
+the steps that only encoder~A uses (the reflection lemma among them).
+\end{enumerate}
+For encoder~B, (G1) and (G2) are replaced by the Lean route of Theorem~\ref{thm:III-4.1} and the trust items
+(E1)--(E6) (Definition~\ref{def:S-VERDICT.trust}): at $(6,8,11)$ through the record ENCBLEAN, as P1 already says, and
+at $(7,8,10)$ through the record FORMAL20261122\slash sevenfold, whose verdict was re-certified on Linux on 25 November
+2026 (record RECERT20261125; RESULTS.md, row D2). P1 has not been brought up to date on this point: it still states
+that part~(a) of its main theorem ``for $m=7$ rests on the written proof''. Here RESULTS.md is followed. For
+encoder~A, (G1)--(G4) stand, and its route uses the reflection argument, which the Lean route of encoder~B does not
+need (Remark~\ref{rem:III-4.3}).
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}
+  >{\raggedright\arraybackslash}p{0.37\linewidth}@{}}
+\caption{The Lean declarations of the statements of this section outside Subsection~\ref{sec:S-ENCB}, with their
+files and lines (repository \texttt{main} at commit \texttt{997b1f3c9}; paths under
+\dirn{archive/es7-2026-10-19/results}). The record OCT9LEAN20261201 uses byte-identical copies of the files of
+ENCBLEAN named in the last rows. Definition~\ref{def:III-4.4} and Theorem~\ref{thm:III-4.6} have no Lean
+counterpart.}\label{tab:III-4.map}\\
+\toprule
+statement & Lean declarations & file: line\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declarations & file: line\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Theorem~\ref{thm:III-4.1}(a) & \lean{EncB.Geo.sixfold66_of_no_model}, \lean{EncB.Geo.sixfold66_of_unsat},
+\lean{EncB.Geo.sixfold66_of_cubes64} & \dirn{ENCBLEAN/geo/ES8Geo/Main.lean}: 78, 87, 91\\
+& \lean{EncB.no_model_6811_of_texts} & \dirn{ENCBLEAN/EncB/Compose.lean}: 72\\
+& \lean{EncB.encB_satisfiable_6811} & \dirn{ENCBLEAN/EncB/Satisfiable.lean}: 43\\
+& \lean{EncB.cubesUnsat64_of_texts_get} & \dirn{ENCBLEAN/EncB/Render.lean}: 833\\
+& \lean{EncB.encB_unsat_of_cubes64} & \dirn{ENCBLEAN/EncB/Cover.lean}: 114\\
+& \lean{EncB.Geo.texts_iff_cubesUnsat64} & \dirn{ENCBLEAN/geo/ES8Geo/Audit.lean}: 17\\
+& \lean{ErdosSzekeres.LayerLemma.Sixfold66} & \dirn{LAYERLEAN/LayerLemma.lean}: 1102\\
+Theorem~\ref{thm:III-4.1}(b) & \lean{EncB.Geo7.Geo7Bridge}, \lean{EncB.Geo7.geo7Bridge},
+\lean{EncB.Geo7.sevenfold70_of_no_modelO}, \lean{EncB.Geo7.sevenfold70_of_unsat} &
+\dirn{FORMAL20261122/sevenfold/src/Geo7/Main7.lean}: 26, 41, 47, 52\\
+& \lean{EncB.encB7810_unsat_of_text}, \lean{EncB.no_modelO_7810_of_text}, \lean{EncB.text7810_iff} &
+\dirn{FORMAL20261122/sevenfold/src/EncBO/Compose7.lean}: 28, 36, 51\\
+& \lean{EncB.encB_satisfiable_7810} & \dirn{FORMAL20261122/sevenfold/src/EncBO/SatisfiableO.lean}: 43\\
+& \lean{ErdosSzekeres.LayerLemma.Sevenfold70} & \dirn{LAYERLEAN/LayerLemma.lean}: 1107\\
+Proposition~\ref{prop:III-4.2} & \lean{Oct9.centre_not_mem}, \lean{Oct9.labelling} &
+\dirn{OCT9LEAN20261201/src/Oct9/Main.lean}: 80, 86\\
+& \lean{Oct9.mdl}, \lean{Oct9.clausesOf_sound} & \dirn{OCT9LEAN20261201/src/Oct9/Clauses.lean}: 42, 148\\
+& \lean{EncB.Geo.labelling_of_counterexample} & \dirn{ENCBLEAN/geo/ES8Geo/Labelling.lean}: 76\\
+& \lean{EncB.Geo.modelOfLabelling} & \dirn{ENCBLEAN/geo/ES8Geo/ModelOfLabelling.lean}: 16\\
+& \lean{EncB.transCl_sound}, \lean{EncB.nestLits_sound} & \dirn{ENCBLEAN/EncB/SoundOrbit.lean}: 174, 212\\
+& \lean{EncB.chainCl_sound} & \dirn{ENCBLEAN/EncB/SoundChain.lean}: 202\\
+& \lean{ErdosSzekeres.LayerLemma.centre_not_mem_of_even} & \dirn{LAYERLEAN/LayerLemma.lean}: 582\\
+Lemma~\ref{lem:III-4.5}, for $(m,t)=(8,16)$ & \lean{Oct9.rf}, \lean{Oct9.rf_rf}, \lean{Oct9.rf_centre},
+\lean{Oct9.rf_polar}, \lean{Oct9.orient_rf}, \lean{Oct9.gp_rf}, \lean{Oct9.ngon_rf}, \lean{Oct9.image_image},
+\lean{Oct9.hullVerts_rf}, \lean{Oct9.peel_rf}, \lean{Oct9.rotAbout_rf}, \lean{Oct9.invariant_rf},
+\lean{Oct9.reflect} & \dirn{OCT9LEAN20261201/src/Oct9/Reflect.lean}: 14, 27, 38, 43, 53, 58, 82, 87, 95, 119, 127,
+144, 154\\
+\end{longtable}
+}

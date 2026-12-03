@@ -1,0 +1,833 @@
+% I-5.tex -- Paper I, unit I-5: exact certificates. Weighted bounds, rounded cover cuts, certificate trees, the compact
+% reflective checker and its soundness, and the two finite exclusions (steps A1.6 and A1.8 of the proof of ES(8) <= 310).
+% Writer draft of 4 December 2026.
+%
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   math.md:376-465 (section 3.1), 1122-1152 (section 6.4), 1199-1248 (sections 6.7, 6.8);
+%   ErdosSzekeres/OmissionCertificates.lean, ErdosSzekeres/Omission/CoverCuts.lean, ErdosSzekeres/OmissionPacking.lean;
+%   experiments/omission-cover-certificates-2026-10-10/{README.md,BalancedCoverCutsV2.lean};
+%   experiments/omission-compact-checker-2026-11-05/README.md (Design; the sections of 6 November; 10 November) and
+%   CompactChecker/{Packed,Fast,Fast2,WordPack,Split,Path,Fcat62,Fcat2650,Bridge311Bal,Bridge311Res,Bridge311Defs}.lean,
+%   drive_es310.py:121-159, merge_es310.py:29-44, export_es310.py:1-60, export_es311.py:296-431,
+%   logs/es310/final310-compact.json, logs/es310/coverage-complete.json, assembly/Final310Compact.lean;
+%   experiments/omission-global-assembly-2026-10-10/BalancedBudgets.lean;
+%   experiments/omission-residual32-bridge2650-2026-10-11/Residual32Bridge2650/Rows.lean;
+%   experiments/omission-final313-2026-10-11/README.md; R/ES8UPPER20261105/README.md; R/ES8B64MAC20261110/README.md;
+%   R/FORMAL20261122/fv302/README.md (one sentence); docs/THIRD_PARTY.md:59-65; RESULTS.md:75-89, 93-97, 101-107, 171;
+%   inv/PLAN.md section 3.1 (steps A1.6, A1.8) and register R-A2, R-A3, R-A5, R-A7; inv/CRITIC.md.
+%
+% refs out: sec:I-3, sec:I-4, sec:I-6, sec:I-7, sec:I-8, sec:I-B, sec:I-C (units of this paper; only their section
+%   labels are used), sec:S-CERT.exact (shared block S-CERT: the EXACT TREE leaf test), def:S-DEF.config and
+%   sec:S-DEF.labels (shared block S-DEF).
+%
+% Labels defined here: sec:I-5, sec:I-5.setting, sec:I-5.weighted, sec:I-5.cuts, sec:I-5.leaves, sec:I-5.packing,
+%   sec:I-5.checker, sec:I-5.soundness, sec:I-5.paths, sec:I-5.catalogs, sec:I-5.exclusions, sec:I-5.trust, sec:I-5.map;
+%   def:I-5.1, def:I-5.2, lem:I-5.3, cor:I-5.4, lem:I-5.5, lem:I-5.6, ex:I-5.7, prop:I-5.8, lem:I-5.9, rem:I-5.10,
+%   lem:I-5.11, def:I-5.12, def:I-5.13, def:I-5.14, lem:I-5.15, lem:I-5.16, lem:I-5.17, thm:I-5.18, rem:I-5.19,
+%   rem:I-5.20, def:I-5.21, lem:I-5.22, lem:I-5.23, lem:I-5.24, lem:I-5.25, lem:I-5.26, thm:I-5.27, lem:I-5.28,
+%   cor:I-5.29, thm:I-5.30, lem:I-5.31, cor:I-5.32, rem:I-5.33, tab:I-5.map.
+%
+% Notation: S-CERT's letters for trees and leaves (V, V_1, V_0, U, gamma, lambda_i, b); rows r with support S_r and
+%   demand d_r as in math.md; h for hole vectors (PLAN 2.2: h means holes, in Paper I only). F is not used (the
+%   residual F-states of unit I-7), nor B and R (the population bounds of unit I-3). The leaf base is beta, the
+%   catalog base beta_0; K, J, k are the entry and word parameters of the checker.
+% Lean names appear only in status lines and in Table tab:I-5.map.
+
+\section{Exact certificates and the compact reflective checker}\label{sec:I-5}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+Sections~\ref{sec:I-3} and~\ref{sec:I-4} reduce the bound $\ES(8)\le310$ to two finite statements about vectors of
+\emph{holes}. In Section~\ref{sec:I-4}, every balanced configuration with $n$ points receives a hole vector on the
+$252$ balanced states that has $252-n$ holes and satisfies the $2{,}685$ balanced rows, and every residual
+configuration with $n$ points receives a hole vector on the $154$ residual states that has $154-n$ holes, satisfies
+the $2{,}650$ residual rows and, if $n>0$, has no hole at state~$0$. This section proves the two finite statements,
+steps A1.6 and A1.8 of the proof:
+\begin{enumerate}[label=(\alph*)]
+\item no hole vector on the $252$ balanced states with at most $64$ holes satisfies the $2{,}685$ balanced rows
+  (Theorem~\ref{thm:I-5.27}); hence every balanced configuration has at most $251-64=187$ points
+  (Corollary~\ref{cor:I-5.29});
+\item no hole vector on the $154$ residual states with no hole at state~$0$ and at most $32$ holes satisfies the
+  $2{,}650$ residual rows (Theorem~\ref{thm:I-5.30}); hence every residual configuration has at most $153-32=121$
+  points (Corollary~\ref{cor:I-5.32}).
+\end{enumerate}
+Section~\ref{sec:I-6} combines the two bounds with the reduction of Section~\ref{sec:I-3}.
+
+Both statements concern finitely many $0/1$ vectors, far too many to enumerate. They are proved by certificate trees:
+a tree splits the vectors by fixing the values of chosen states, and at each leaf an integer combination of rows
+excludes every vector that agrees with the leaf. Section~\ref{sec:S-CERT.exact} describes such trees and the leaf
+test that the repository's script recomputes in exact integers. Here we give the arithmetic behind the leaves
+(weighted bounds, rounded cover cuts and leaves with fixed states), the encoding in which the trees are handed to
+Lean, the checker that evaluates them, its soundness theorem, and the bridges by which the exclusions reach the
+population bounds. The programs that searched for the trees are not trusted. Every leaf, every split and every
+identification of two catalogs is checked by the Lean kernel~\cite{Lean4}, and the soundness of the checker is a
+theorem proved in Lean. Nothing in this section uses geometry: the geometric content of the proof is in the rows
+(Section~\ref{sec:I-4}).
+
+\paragraph{The method of proof by reflection.} The checker is a function with Boolean values, defined in Lean, that
+takes a catalog of rows, a budget, a tree and a partial assignment of states. Its soundness theorem says: if the
+function returns \emph{true}, the budget is excluded. A tree is then checked by a theorem stating that the function
+returns \emph{true} on the tree, and that theorem is proved by evaluation in the kernel. The functions that the
+kernel evaluates use only natural-number primitives and recursors (\dirn{experiments/omission-compact-checker-2026-11-05/README.md},
+section of 6 November 2026). This is the ``compact reflective checker'' of the label of row~A1; the record of the
+check is \dirn{experiments/omission-compact-checker-2026-11-05}.
+
+\paragraph{Credit.} RESULTS.md credits the method: ``The omission method, the original state catalogs, the
+projective reduction, the minimum-slope partition and substantial parts of the geometric formalization come from
+Michael Schroeder's version-1 archive'' (\dirn{RESULTS.md}, lines 75--76; \cite{Sch26}), and ``This project added
+omission inequalities, stronger exact certificates and their Lean checks.'' (lines 80--81). On the arithmetic of the
+certificates, \dirn{docs/THIRD_PARTY.md} (lines 59--65) records that the repository's searches with larger budgets
+use Schroeder's catalogs and, for tree refinement, extend the branch trees published with his archive by further
+integer certificates, and that ``The arithmetic checker and \texttt{OmissionCertificates.lean} were implemented
+independently. Their mathematical weighted-capacity argument is the one used by the source's omission
+certificates.'' Data derived from Schroeder's catalogs are under CC BY 4.0 (Appendix~\ref{sec:I-B}).
+
+\paragraph{Status of the statements.} Every lemma, proposition, theorem and corollary of this section is a Lean
+declaration on which the theorem $\ES(8)\le310$ depends. Following Section~\ref{sec:S-DEF.labels}, each is labelled
+``Lean-checked (as part of \dots)'' with that theorem named. The label of the theorem itself, row~A1 of RESULTS.md,
+is: ``\textbf{Lean-checked}, standard axioms only, no hypotheses: on 10 November 2026 by a compact reflective checker,
+in real mode, with all six gates passed. Not refereed''. The proofs below are expositions that follow the Lean proofs;
+they are written, not refereed.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Hole vectors and rows}\label{sec:I-5.setting}
+
+\begin{definition}[row systems, hole vectors and excluded budgets]\label{def:I-5.1}
+A \emph{row system} consists of a finite set $V$ of \emph{states}, a finite set $\mathcal{R}$ of \emph{rows} and, for
+each row $r\in\mathcal{R}$, a \emph{support} $S_r\subseteq V$ and a \emph{demand} $d_r\in\mathbb{N}$. Repetitions are
+allowed: two rows may have the same support and demand. A \emph{hole vector} is a map $h\colon V\to\mathbb{N}$ with
+$h_i\le1$ for every $i\in V$; the state $i$ is a \emph{hole} of $h$ if $h_i=1$. For $T\subseteq V$ we write
+$h(T)=\sum_{i\in T}h_i$, the number of holes in $T$. The vector $h$ \emph{satisfies} the row $r$ if $d_r\le h(S_r)$.
+For a \emph{budget} $b\in\mathbb{N}$ and sets $V_1,V_0\subseteq V$, let $\operatorname{Feas}(b;V_1,V_0)$ be the set
+of hole vectors $h$ that satisfy every row and have $h(V)\le b$, $h_i=1$ for $i\in V_1$ and $h_i=0$ for $i\in V_0$; put
+$\operatorname{Feas}(b)=\operatorname{Feas}(b;\emptyset,\emptyset)$. The budget $b$ is \emph{excluded at}
+$(V_1,V_0)$ if $\operatorname{Feas}(b;V_1,V_0)=\emptyset$, and \emph{excluded} if $\operatorname{Feas}(b)=\emptyset$.
+The states of $U=V\setminus(V_1\cup V_0)$ are the \emph{free} states.
+\end{definition}
+
+The sets $V_1$ and $V_0$ are the states fixed as holes and as non-holes, as in Section~\ref{sec:S-CERT.exact}. Hole
+vectors are the $0/1$ vectors of the records; as in Lean, they are maps to the natural numbers bounded by~$1$. In this
+paper $V$ is the set $\{0,\dots,251\}$ of balanced states or the set $\{0,\dots,153\}$ of residual states, and a hole
+of a configuration is a state that no point of it occupies (Section~\ref{sec:I-4}).
+
+\begin{definition}[weights, loads and capacities]\label{def:I-5.2}
+Let a row system be given. \emph{Weights} are a map $w\colon\mathcal{R}\to\mathbb{N}$. The \emph{load} of the state
+$i$ is $\lambda_i=\sum_{r\in\mathcal{R}:\,i\in S_r}w_r$, the total weight of the rows whose support contains $i$, and
+the \emph{weighted demand} is $D=\sum_{r\in\mathcal{R}}w_rd_r$. A \emph{capacity} is a number $\gamma\in\mathbb{N}$.
+For an integer $x$ we write $x_+=\max(x,0)$. For natural numbers $a$ and $c$, $(a-c)_+$ is the difference that the
+subtraction of natural numbers computes in Lean.
+\end{definition}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Weighted bounds}\label{sec:I-5.weighted}
+
+The following bound is math.md's Lemma~3.1 (\dirn{math.md}, lines 378--394).
+
+\begin{lemma}[weighted capacity bound]\label{lem:I-5.3}
+Let $h$ be a hole vector that satisfies every row. For all weights $w$ and every capacity $\gamma$,
+\[
+  D\;\le\;\gamma\,h(V)+\sum_{i\in V}(\lambda_i-\gamma)_+ .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $h$ satisfies every row and every weight is nonnegative, $D=\sum_rw_rd_r\le\sum_rw_r\,h(S_r)$. Exchanging the
+order of summation,
+\[
+  \sum_{r\in\mathcal{R}}w_r\,h(S_r)=\sum_{r\in\mathcal{R}}\ \sum_{i\in S_r}w_rh_i=\sum_{i\in V}\lambda_ih_i .
+\]
+For every state $i$ we have $\lambda_ih_i\le\gamma h_i+(\lambda_i-\gamma)_+$: if $h_i=0$ the left side is $0$, and
+if $h_i=1$ it reads $\lambda_i\le\gamma+(\lambda_i-\gamma)_+$. Summing over $i$ gives
+$\sum_i\lambda_ih_i\le\gamma\,h(V)+\sum_i(\lambda_i-\gamma)_+$.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{ErdosSzekeres.OmissionCertificates.weighted_capacity_bound}}{\dirn{ErdosSzekeres/OmissionCertificates.lean}}
+
+\begin{corollary}[exclusion by a strict margin]\label{cor:I-5.4}
+If some weights $w$ and some capacity $\gamma$ satisfy $\gamma b+\sum_{i\in V}(\lambda_i-\gamma)_+<D$, then the budget
+$b$ is excluded.
+\end{corollary}
+
+\begin{proof}
+A vector $h\in\operatorname{Feas}(b)$ would give, by Lemma~\ref{lem:I-5.3} and $h(V)\le b$,
+$D\le\gamma h(V)+\sum_i(\lambda_i-\gamma)_+\le\gamma b+\sum_i(\lambda_i-\gamma)_+<D$.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{ErdosSzekeres.OmissionCertificates.excludes_budget}}{\dirn{ErdosSzekeres/OmissionCertificates.lean}}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Rounded cover cuts}\label{sec:I-5.cuts}
+
+A rounded cover cut is an additional row derived from given rows by the same arithmetic, applied to a subset of the
+states
+(\dirn{math.md}, lines 396--417). For $T\subseteq V$, weights $w$ and a capacity $\gamma$ put
+\[
+  E_T=\sum_{i\in T}(\lambda_i-\gamma)_++\sum_{i\in V\setminus T}\lambda_i .
+\]
+
+\begin{lemma}[bound on a subset]\label{lem:I-5.5}
+Let $T\subseteq V$. Every hole vector $h$ that satisfies every row has $D\le\gamma\,h(T)+E_T$.
+\end{lemma}
+
+\begin{proof}
+As in the proof of Lemma~\ref{lem:I-5.3}, $D\le\sum_{i\in V}\lambda_ih_i$. For $i\in T$ we use
+$\lambda_ih_i\le\gamma h_i+(\lambda_i-\gamma)_+$, and for $i\notin T$ we use $\lambda_ih_i\le\lambda_i$, which holds
+because $h_i\le1$. Summing gives $\sum_i\lambda_ih_i\le\gamma\,h(T)+E_T$.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{ErdosSzekeres.OmissionCertificates.weighted_subset_capacity_bound}}{\dirn{ErdosSzekeres/Omission/CoverCuts.lean}}
+
+\begin{lemma}[rounded cover cut]\label{lem:I-5.6}
+Let $T\subseteq V$ and $q\in\mathbb{N}$. If $\gamma\,(q-1)_++E_T<D$ for some weights $w$ and some capacity $\gamma$,
+then $h(T)\ge q$ for every hole vector $h$ that satisfies every row.
+\end{lemma}
+
+\begin{proof}
+Suppose that $h(T)<q$. Then $q\ge1$ and $h(T)\le q-1=(q-1)_+$, so $\gamma\,h(T)\le\gamma\,(q-1)_+$. By
+Lemma~\ref{lem:I-5.5}, $D\le\gamma\,h(T)+E_T\le\gamma\,(q-1)_++E_T<D$, a contradiction.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{ErdosSzekeres.OmissionCertificates.rounded_cover_cut}}{\dirn{ErdosSzekeres/Omission/CoverCuts.lean}}
+
+The pair $(T,q)$ is an additional row: every hole vector that satisfies the given rows satisfies it. The hypothesis is a
+strict inequality between natural numbers, so no rounding of real numbers is involved. For $\gamma>0$ the largest
+target it allows is the ceiling of $(D-E_T)/\gamma$, whence the name (\dirn{math.md}, lines 409--411).
+
+\begin{example}[math.md, lines 412--413]\label{ex:I-5.7}
+Take three rows of demand~$1$ with weight~$1$ each, let $T$ be the union of their supports, suppose that every state
+lies in at most two of the three supports, and take $\gamma=2$. Then $\lambda_i\le2$ for $i\in T$ and $\lambda_i=0$
+for $i\notin T$, so $E_T=0$ and $D=3$. Since $2\cdot(2-1)+0<3$, Lemma~\ref{lem:I-5.6} gives $h(T)\ge2$: one hole
+meets at most two of the three supports.
+\end{example}
+
+The balanced catalog of the proof has $3{,}131$ rows: ``2,685 geometric rows and 446 checked cuts''
+(\dirn{RESULTS.md}, line~88). The cut rows are proved by Lemma~\ref{lem:I-5.6} in the Lean file
+\dirn{experiments/omission-cover-certificates-2026-10-10/BalancedCoverCutsV2.lean}. Its record says: ``Derived rows may
+be used as premises of later rows; the saved cut DAG fixes a topological order. Numerical solvers propose the
+multipliers, but Lean rechecks the full integer inequality.''
+(\dirn{experiments/omission-cover-certificates-2026-10-10/README.md}).
+
+\begin{proposition}[the $446$ balanced cut rows]\label{prop:I-5.8}
+The file names $446$ rows $(T_t,q_t)$, $t=0,\dots,445$, each a set $T_t$ of balanced states with a target $q_t$.
+Every hole vector on the $252$ balanced states that satisfies the $2{,}685$ balanced rows of Section~\ref{sec:I-4}
+has $h(T_t)\ge q_t$ for every $t$.
+\end{proposition}
+
+\begin{proof}
+For each $t$ the file gives a list of premises, each of which is one of the $2{,}685$ balanced rows or a cut row
+$(T_{t'},q_{t'})$ with $t'<t$, together with a weight for each premise, a capacity and the target $q_t$. The premises
+form a row system on the $252$ states, and the strict inequality of Lemma~\ref{lem:I-5.6} for this system, the set
+$T_t$ and the target $q_t$ is a closed statement about natural numbers, because all supports, demands and weights are
+explicit. Lean proves it by evaluation in the kernel. We argue by induction on $t$. Let $h$ satisfy the $2{,}685$
+balanced rows. Then $h$ satisfies every premise of the cut $t$: the balanced rows by assumption, and the cut rows
+$(T_{t'},q_{t'})$, $t'<t$, by the induction hypothesis. Lemma~\ref{lem:I-5.6}, applied to the system of premises,
+gives $h(T_t)\ge q_t$. (In Lean each cut is a separate theorem; a cut can use only cuts proved before it.)
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{BalancedCoverCutsV2.all_rows}}{\dirn{experiments/omission-cover-certificates-2026-10-10}}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Leaves with fixed states}\label{sec:I-5.leaves}
+
+At a leaf of a certificate tree some states are fixed. Section~\ref{sec:S-CERT.exact} proves the leaf test that the
+repository's script recomputes: if $V_1$ and $V_0$ are disjoint and
+\[
+  \gamma\,(b-|V_1|)_++\sum_{i\in U}(\lambda_i-\gamma)_+\;<\;\sum_{r\in\mathcal{R}}w_r\,(d_r-|S_r\cap V_1|)_+ ,
+  \tag{$\ast$}
+\]
+then the budget $b$ is excluded at $(V_1,V_0)$. (In Lean this test is stated for the rows restricted to the free
+states; their loads are $\lambda_i$ on $U$ and $0$ on $V_1\cup V_0$, and $(0-\gamma)_+=0$, so the sum of excesses is
+the one displayed.) The checker of Section~\ref{sec:I-5.checker} evaluates a different test, which uses the loads of
+the unrestricted rows, the \emph{full loads}; it is inequality (3.3) of math.md (\dirn{math.md}, lines 419--429).
+
+\begin{lemma}[full-load leaf test]\label{lem:I-5.9}
+Let $V_1,V_0\subseteq V$ and $U=V\setminus(V_1\cup V_0)$, and let $w$ be weights, $\gamma$ a capacity and $b$ a
+budget, with loads $\lambda_i$ and weighted demand $D$. If
+\[
+  \gamma\,(b-|V_1|)_++\sum_{i\in U}(\lambda_i-\gamma)_++\sum_{i\in V_1}\lambda_i\;<\;D ,
+  \tag{$\ast\ast$}
+\]
+then $\operatorname{Feas}(b;V_1,V_0)=\emptyset$.
+\end{lemma}
+
+\begin{proof}
+If $V_1$ and $V_0$ meet, no hole vector has both values on a common state, and the claim holds. Otherwise we show
+that ($\ast\ast$) implies ($\ast$); the test of Section~\ref{sec:S-CERT.exact} then gives the claim. For each row $r$
+we have $d_r\le(d_r-|S_r\cap V_1|)_++|S_r\cap V_1|$. Multiplying by $w_r$ and summing over the rows,
+\[
+  D\;\le\;\sum_rw_r\,(d_r-|S_r\cap V_1|)_++\sum_rw_r\,|S_r\cap V_1| .
+\]
+Exchanging the order of summation, $\sum_rw_r\,|S_r\cap V_1|=\sum_r\sum_{i\in S_r\cap V_1}w_r=\sum_{i\in V_1}\lambda_i$.
+Hence ($\ast\ast$) gives
+\[
+  \gamma\,(b-|V_1|)_++\sum_{i\in U}(\lambda_i-\gamma)_+\;<\;D-\sum_{i\in V_1}\lambda_i\;\le\;
+  \sum_rw_r\,(d_r-|S_r\cap V_1|)_+ ,
+\]
+which is ($\ast$).
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{ErdosSzekeres.OmissionCertificates.conditioned_excludes_of_full_load}, which applies \lean{ErdosSzekeres.OmissionCertificates.conditioned_excludes_budget} (the test ($\ast$))}{\dirn{ErdosSzekeres/OmissionCertificates.lean}}
+
+\begin{remark}\label{rem:I-5.10}
+Moving $\sum_{i\in V_1}\lambda_i$ to the right, test ($\ast\ast$) is test ($\ast$) with each clipped demand
+$(d_r-|S_r\cap V_1|)_+$ replaced by the difference $d_r-|S_r\cap V_1|$, which may be negative. The two tests agree
+unless a row of positive weight has more than $d_r$ of its states in $V_1$; then ($\ast$) is the weaker requirement.
+So ($\ast\ast$) implies ($\ast$), but not conversely. The full-load form has the advantage that the loads $\lambda_i$ do not depend on the fixed states, so a checker can compute them
+once per leaf from the rows and the weights, and read the fixed states only when it sums over the columns.
+math.md also states an equivalent form of ($\ast\ast$), its inequality (3.4), obtained by adding
+$\sum_{i\in V_1\cup V_0}(\lambda_i-\gamma)_+$ to both sides (\dirn{math.md}, lines 430--437). If $V_1=V_0=\emptyset$,
+both tests are the hypothesis of Corollary~\ref{cor:I-5.4}.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Loads from one packed sum}\label{sec:I-5.packing}
+
+A checker must compute the loads $\lambda_i$ of a leaf, one for each state. The checker computes all of them at once
+from a single sum of large integers (\dirn{math.md}, lines 443--453). For a base $\beta\ge2$ and a set
+$T\subseteq\{0,\dots,n-1\}$, the \emph{code} of $T$ is $\rho_\beta(T)=\sum_{i\in T}\beta^i$.
+
+\begin{lemma}[loads from one packed sum]\label{lem:I-5.11}
+Let $\beta>1$ and let $(S_t,w_t)_{t\in P}$ be a finite family of subsets $S_t\subseteq\{0,\dots,n-1\}$ with weights
+$w_t\in\mathbb{N}$, in which a subset may occur several times, and let $\lambda_i=\sum_{t\in P:\,i\in S_t}w_t$. Suppose
+that $\sum_{t\in P}w_t<\beta$. If $c_0,\dots,c_{n-1}$ are natural numbers below $\beta$ with
+\[
+  \sum_{i=0}^{n-1}c_i\beta^i=\sum_{t\in P}w_t\,\rho_\beta(S_t),
+\]
+then $c_i=\lambda_i$ for $i=0,\dots,n-1$.
+\end{lemma}
+
+\begin{proof}
+Exchanging the order of summation, $\sum_tw_t\,\rho_\beta(S_t)=\sum_t\sum_{i\in S_t}w_t\beta^i=\sum_i\lambda_i\beta^i$.
+Every load satisfies $\lambda_i\le\sum_tw_t<\beta$. So $(c_i)$ and $(\lambda_i)$ are two sequences of $n$ digits
+below $\beta$ with the same value $\sum_ix_i\beta^i$, and it remains to show that such sequences are equal. We
+argue by induction on $n$; for $n=0$ there is nothing to show. For $n\ge1$, reduce the equal values modulo~$\beta$:
+all terms with $i\ge1$ vanish, so $c_0\equiv\lambda_0\pmod\beta$, and $c_0=\lambda_0$ because both are below~$\beta$.
+Subtracting $c_0=\lambda_0$ and dividing by $\beta>0$ gives $\sum_{i=1}^{n-1}c_i\beta^{i-1}=
+\sum_{i=1}^{n-1}\lambda_i\beta^{i-1}$, and the induction hypothesis gives $c_i=\lambda_i$ for $i\ge1$.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{ErdosSzekeres.OmissionCertificates.load_eq_of_sparse_packed}, through \lean{ErdosSzekeres.OmissionCertificates.load_eq_of_packed} and \lean{ErdosSzekeres.OmissionCertificates.pack_injective_of_lt}}{\dirn{ErdosSzekeres/OmissionPacking.lean}}
+
+In Lean the left side is evaluated by Horner's rule and the right side as a sum over the listed pairs (row, weight);
+this changes only the representation (\dirn{math.md}, line~453).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The compact reflective checker}\label{sec:I-5.checker}
+
+For the budget-$64$ tree of the present bound, with its $7{,}048{,}218$ leaves, ``the per-leaf export of \S6.7 is
+impractical, so the leaves were
+checked in blocks by a compact reflective checker'' (\dirn{math.md}, lines 1225--1226). The record states its purpose:
+it checks ``blocks of leaves'' with one evaluation in the kernel per block, ``over a packed encoding''
+(\dirn{experiments/omission-compact-checker-2026-11-05/README.md}, lines 4--5). The version that checked the bound is
+the fused checker of 6 November 2026 (same record, section ``6 November 2026: fused, row-cached checker''). We now
+define the objects it reads and what it computes.
+
+\begin{definition}[packed catalogs]\label{def:I-5.12}
+A \emph{packed catalog} is a finite binary tree each of whose leaves is either empty or holds a \emph{catalog row}:
+a list $L$ of natural numbers, a demand $d\in\mathbb{N}$ and a \emph{stored code} in~$\mathbb{N}$. The row with number
+$r\in\mathbb{N}$ is found from the root: at an inner node one goes to the left subtree if $r$ is even and to the right
+subtree if $r$ is odd, and replaces $r$ by $\lfloor r/2\rfloor$; at a leaf one stops. An empty leaf yields the empty
+list and demand~$0$. Write $L_r$ and $d_r$ for the list and the demand found for $r$. For $n,\beta_0\in\mathbb{N}$ the
+catalog is \emph{well-formed} for $(n,\beta_0)$ if the list of every catalog row has no repeated entry and all its
+entries below~$n$, and its stored code is $\sum_{i\in L}\beta_0^{\,i}$. For $m\in\mathbb{N}$, the \emph{row system of
+the catalog} with $m$ rows over $n$ states has the states $V=\{0,\dots,n-1\}$, the rows $r=0,\dots,m-1$, and for row
+$r$ the support $S_r=\{i<n:\ i\text{ occurs in }L_r\}$ and the demand~$d_r$.
+\end{definition}
+
+Two packed catalogs occur in the proof, both checked to be well-formed by evaluation in the kernel: the
+\emph{balanced packed catalog}, $3{,}131$ rows over $252$ states, well-formed for $(252,2^{22})$; and the
+\emph{residual packed catalog}, $2{,}650$ rows over $154$ states, well-formed for $(154,2^{17})$
+(Section~\ref{sec:I-5.catalogs} identifies them with the catalogs of Section~\ref{sec:I-4}). The checker never reads
+the stored codes: it recomputes each code from the list, in a base of its own. Well-formedness is used only to know
+that the lists have no repeated entries and no entries outside $\{0,\dots,n-1\}$.
+
+\begin{definition}[masks]\label{def:I-5.13}
+A \emph{mask} is a finite list $\mu=(\mu_0,\mu_1,\dots)$ of natural numbers. For $n\in\mathbb{N}$, the states fixed
+by~$\mu$ are $V_1(\mu)=\{i<n:\ \mu_i=1\}$ (fixed holes) and $V_0(\mu)=\{i<n:\ \mu_i=2\}$ (fixed non-holes); a
+position beyond the end of the list counts as~$0$, and every other value means \emph{free}. The two sets are disjoint.
+For $v,x\in\mathbb{N}$, $\mu[v:=x]$ is the list $\mu$ with its entry at position $v$ replaced by $x$; it equals $\mu$
+if $v$ is not a position of $\mu$, and it has the length of $\mu$. The \emph{zero mask} $0^n$ is the list of $n$
+zeros. For a packed catalog, numbers $m,n$ and a budget $b$, we write
+$\operatorname{Feas}(b;\mu)=\operatorname{Feas}(b;V_1(\mu),V_0(\mu))$ for the row system of the catalog with $m$ rows
+over $n$ states.
+\end{definition}
+
+\begin{definition}[packed trees and the checker]\label{def:I-5.14}
+A \emph{packed tree} is an \emph{over-budget leaf}, a \emph{weighted leaf} $(\gamma;y_1,\dots,y_s)$ with a capacity
+$\gamma$ and a list of natural numbers $y_1,\dots,y_s$ (\emph{words}), or a \emph{split} $(v;T_0,T_1)$ with a state
+number $v$ and two packed trees, the \emph{zero child} $T_0$ and the \emph{one child} $T_1$. The checker takes a
+packed catalog, numbers $m$, $n$, $b$ (budget), $\beta$ (the \emph{leaf base}) and $K$, $J$, $k$ (the \emph{encoding
+parameters}), a packed tree $T$ and a mask $\mu$. It returns \emph{true} exactly when $\mu$ has length $n$ and $T$ is
+\emph{accepted at} $\mu$, which is defined by recursion on $T$ as follows.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Entries.} The \emph{entries} of a weighted leaf are the base-$J$ digits of its words, $k$ digits per word,
+  beginning with the least significant digit: the word $y$ gives $\lfloor y/J^j\rfloor\bmod J$ for
+  $j=0,\dots,k-1$. An entry $e$ stands
+  for the pair $(r,w)=(\lfloor e/K\rfloor,\ e\bmod K)$ of a row number and a weight. An entry is \emph{kept} if $r<m$
+  and $d_r\ge1$.
+\item \emph{A weighted leaf.} Put $N=(n+1)\beta$. The checker computes
+  \[
+    Q=\sum_{\text{entries }(r,w)}w\cdot\operatorname{val}(r),\qquad
+    \operatorname{val}(r)=\begin{cases}\sum_{i\in L_r}\beta^i+\beta^nd_r&\text{if the entry is kept,}\\
+    0&\text{otherwise,}\end{cases}
+  \]
+  the digits $c_i=\lfloor Q/\beta^i\rfloor\bmod\beta$ for $i=0,\dots,n-1$, and $X=\sum_{i=0}^{n-1}\operatorname{col}(\mu_i,c_i)$,
+  where $\operatorname{col}(1,c)=c+N$, $\operatorname{col}(2,c)=0$ and $\operatorname{col}(x,c)=(c-\gamma)_+$ for
+  $x\notin\{1,2\}$. The leaf is accepted at $\mu$ if
+  \[
+    \beta>1,\qquad \lfloor Q/\beta^n\rfloor<\beta\qquad\text{and}\qquad
+    \gamma\,\bigl(b-\lfloor X/N\rfloor\bigr)_++(X\bmod N)\;<\;\lfloor Q/\beta^n\rfloor .
+  \]
+\item \emph{An over-budget leaf} is accepted at $\mu$ if $b<\lfloor X_0/N\rfloor$, where $X_0$ is computed as $X$ in
+  (ii) with $\gamma=0$ and $Q=0$. (Division by $0$ gives $0$, as in Lean.)
+\item \emph{A split} $(v;T_0,T_1)$ is accepted at $\mu$ if $T_0$ is accepted at $\mu[v:=2]$ and $T_1$ is accepted at
+  $\mu[v:=1]$: the zero child fixes $v$ as a non-hole, the one child fixes it as a hole.
+\end{enumerate}
+\end{definition}
+
+The parameters $K$, $J$, $k$ and $\beta$ only fix how the data are written; the soundness theorem below holds for all
+values of them. In the check of the bound the exporting program chose them as follows
+(\dirn{experiments/omission-compact-checker-2026-11-05/export_es310.py}, line~37; the record's README, lines 414--415
+and 1464; and the parameters recorded in
+\dirn{experiments/omission-compact-checker-2026-11-05/logs/es310/final310-compact.json}): $k=16$ entries per
+word; $K=2^{17}$, or the least power of~$2$ above the largest weight of the context; $J=2^{12}K$, so that every row
+number below $3{,}131<2^{12}$ fits into an entry; and, in each block of at most $64$ leaves, $\beta$ the least power
+of~$2$ above the largest weighted demand of a leaf of the block. The quotient $\lfloor Q/\beta^n\rfloor$ is then the
+weighted demand of the kept entries, and the digits $c_i$ are their loads; the next subsection proves that the test
+forces this whenever it accepts.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Soundness of the checker}\label{sec:I-5.soundness}
+
+\begin{lemma}[an accepted weighted leaf]\label{lem:I-5.15}
+Let the packed catalog be well-formed for $(n,\beta_0)$, for some $\beta_0$, and let $\mu$ be a mask of length $n$. If
+a weighted leaf $(\gamma;y_1,\dots,y_s)$ is accepted at $\mu$, then $\operatorname{Feas}(b;\mu)=\emptyset$.
+\end{lemma}
+
+\begin{proof}
+Let $E'$ be the list of kept entries $(r_t,w_t)$ of the leaf, and put
+\[
+  P=\sum_{t\in E'}w_t\,\rho_\beta(S_{r_t}),\qquad D'=\sum_{t\in E'}w_td_{r_t},\qquad W=\sum_{t\in E'}w_t .
+\]
+The steps follow the Lean proof; their order matters.
+
+\emph{Step 1: $Q=P+\beta^nD'$.} Entries that are not kept contribute $0$. For a kept entry, the list $L_{r_t}$ has no
+repeated entry and all its entries are below $n$, because the catalog is well-formed; so
+$\sum_{i\in L_{r_t}}\beta^i=\rho_\beta(S_{r_t})$, and the entry contributes $w_t\rho_\beta(S_{r_t})+\beta^nw_td_{r_t}$.
+
+\emph{Step 2: $D'\le\lfloor Q/\beta^n\rfloor$.} By Step~1, $\beta^nD'\le Q$, and $\beta^n\ge1$ because $\beta>1$.
+
+\emph{Step 3: $W\le D'<\beta$.} Acceptance gives $\lfloor Q/\beta^n\rfloor<\beta$, so $D'<\beta$ by Step~2. Every
+kept entry has $d_{r_t}\ge1$, so $W\le D'$.
+
+\emph{Step 4: $P<\beta^n$.} Let $\lambda_i=\sum_{t\in E':\,i\in S_{r_t}}w_t$ be the loads of the kept entries.
+Exchanging sums, $P=\sum_{i<n}\lambda_i\beta^i$, and $\lambda_i\le W<\beta$ by Step~3. A number with $n$ digits below
+$\beta$ in base $\beta$ is below $\beta^n$.
+
+\emph{Step 5: the digits are the loads.} By Steps 1 and~4, $Q\bmod\beta^n=P$ and $\lfloor Q/\beta^n\rfloor=D'$. The
+digits $c_0,\dots,c_{n-1}$ of Definition~\ref{def:I-5.14}(ii) are below $\beta$ and satisfy
+$\sum_{i<n}c_i\beta^i=Q\bmod\beta^n=P$. Lemma~\ref{lem:I-5.11}, applied to the family $(S_{r_t},w_t)_{t\in E'}$, whose
+weight sum $W$ is below $\beta$ by Step~3, gives $c_i=\lambda_i$ for every $i$.
+
+\emph{Step 6: the column sum and the count of fixed holes.} Put $N=(n+1)\beta$ and let $y_i=c_i$ if $\mu_i=1$,
+$y_i=0$ if $\mu_i=2$, and $y_i=(c_i-\gamma)_+$ otherwise. Since $\mu$ has length $n$,
+$X=\sum_{i<n}y_i+N\cdot|V_1(\mu)|$. Each $y_i\le c_i\le\beta-1$, so $\sum_iy_i\le n(\beta-1)<N$. Hence
+$X\bmod N=\sum_iy_i$ and
+$\lfloor X/N\rfloor=|V_1(\mu)|$.
+
+\emph{Step 7: the full-load test.} By Steps 5 and~6 the last inequality of acceptance reads
+\[
+  \gamma\,(b-|V_1(\mu)|)_++\sum_{i\in U}(\lambda_i-\gamma)_++\sum_{i\in V_1(\mu)}\lambda_i\;<\;D',
+\]
+with $U$ the free states of $\mu$. This is ($\ast\ast$) of Lemma~\ref{lem:I-5.9} for the row system whose rows are
+the kept entries $t\in E'$, with support $S_{r_t}$, demand $d_{r_t}$ and weight $w_t$, and for the fixed sets
+$V_1(\mu)$ and $V_0(\mu)$. By that lemma no hole vector that agrees with $\mu$ and has at most $b$ holes satisfies
+all these rows. Every one of them is one of the rows $0,\dots,m-1$ of the catalog, since a kept entry has $r_t<m$; so a
+vector in $\operatorname{Feas}(b;\mu)$ would satisfy them all. Hence $\operatorname{Feas}(b;\mu)=\emptyset$.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{CompactChecker.leafF2_sound}, with \lean{CompactChecker.sparseSum_rowVal}, \lean{CompactChecker.weight_le_dem}, \lean{CompactChecker.packed_lt}, \lean{CompactChecker.colLoop_split} and \lean{CompactChecker.leaf_core2}}{\dirn{experiments/omission-compact-checker-2026-11-05}}
+
+\begin{lemma}[an accepted over-budget leaf]\label{lem:I-5.16}
+Let $\mu$ be a mask of length $n$. If an over-budget leaf is accepted at $\mu$, then $|V_1(\mu)|>b$, and so
+$\operatorname{Feas}(b;\mu)=\emptyset$.
+\end{lemma}
+
+\begin{proof}
+With $\gamma=0$ and $Q=0$ all digits are $0$, so $\operatorname{col}(\mu_i,0)=N$ if $\mu_i=1$ and $0$ otherwise, and
+$X_0=N\cdot|V_1(\mu)|$. If $\beta=0$, then $N=0$, the quotient is $0$ and the leaf is not accepted. If $\beta\ge1$,
+then $\lfloor X_0/N\rfloor=|V_1(\mu)|$, and acceptance says $b<|V_1(\mu)|$. A hole vector that agrees with $\mu$ has
+a hole at every state of $V_1(\mu)$, hence more than $b$ holes.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{CompactChecker.overF_sound}}{\dirn{experiments/omission-compact-checker-2026-11-05}}
+
+\begin{lemma}[splitting]\label{lem:I-5.17}
+For every mask $\mu$ and every $v\in\mathbb{N}$: if $\operatorname{Feas}(b;\mu[v:=2])=\emptyset$ and
+$\operatorname{Feas}(b;\mu[v:=1])=\emptyset$, then $\operatorname{Feas}(b;\mu)=\emptyset$.
+\end{lemma}
+
+\begin{proof}
+Let $h\in\operatorname{Feas}(b;\mu)$. Positions other than $v$ keep their values in $\mu[v:=x]$. If $v<n$, then
+$h_v\in\{0,1\}$. If $h_v=0$, then $h$ agrees with $\mu[v:=2]$: at $v$ the value $2$ of $\mu[v:=2]$ asks for a non-hole, and
+elsewhere nothing changed; so $h\in\operatorname{Feas}(b;\mu[v:=2])$, a contradiction. If $h_v=1$, then likewise
+$h\in\operatorname{Feas}(b;\mu[v:=1])$. If $v\ge n$, the entry at position $v$ is not read, so $V_1$ and $V_0$ are the
+same for $\mu$ and $\mu[v:=2]$, and $h\in\operatorname{Feas}(b;\mu[v:=2])$, a contradiction.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{CompactChecker.split_feas}}{\dirn{experiments/omission-compact-checker-2026-11-05}}
+
+\begin{theorem}[soundness of the compact checker]\label{thm:I-5.18}
+Let a packed catalog be well-formed for $(n,\beta_0)$, for some $\beta_0$. If the checker returns \emph{true} on the
+catalog, the numbers $m,n,b,\beta,K,J,k$, a packed tree $T$ and a mask $\mu$, then $\operatorname{Feas}(b;\mu)=
+\emptyset$: no hole vector on $\{0,\dots,n-1\}$ that agrees with $\mu$ and has at most $b$ holes satisfies the rows
+$0,\dots,m-1$ of the catalog.
+\end{theorem}
+
+\begin{proof}
+The checker returns \emph{true} only if $\mu$ has length $n$ and $T$ is accepted at $\mu$. We show by induction on
+$T$ that acceptance at a mask $\mu$ of length $n$ gives $\operatorname{Feas}(b;\mu)=\emptyset$. For an over-budget
+leaf this is Lemma~\ref{lem:I-5.16}, and for a weighted leaf Lemma~\ref{lem:I-5.15}. For a split $(v;T_0,T_1)$,
+the masks $\mu[v:=2]$ and $\mu[v:=1]$ have length $n$, the children are accepted there, and the induction hypothesis
+gives $\operatorname{Feas}(b;\mu[v:=2])=\operatorname{Feas}(b;\mu[v:=1])=\emptyset$; Lemma~\ref{lem:I-5.17} concludes.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{CompactChecker.checkF2_sound} (the checker soundness that row~A1 names); \lean{CompactChecker.checkF2_feas} (the same statement, in the form that the generated modules apply); \lean{CompactChecker.treeF2_feas}}{\dirn{experiments/omission-compact-checker-2026-11-05}}
+
+The theorem has no hypothesis beyond well-formedness. It needs no bound on the weights, no relation between the
+parameters, and no disjointness or freshness of the states on which the tree splits: a split on a state that is
+already fixed, or on a number $v\ge n$, is covered by Lemma~\ref{lem:I-5.17}.
+
+\begin{remark}[why rows of demand $0$ are dropped]\label{rem:I-5.19}
+Step~3 of the proof of Lemma~\ref{lem:I-5.15} bounds the weight sum by the weighted demand, and needs $d_r\ge1$ for
+every kept entry. The record tests this: a variant of the checker that keeps rows of demand~$0$ accepts a leaf
+whose exclusion is false, ``because a carry from the column digit lands in the demand digits''; a companion theorem
+shows that the all-zero hole vector is feasible for that leaf. Its other rejection tests change one weight; add
+entries until the weighted demand exceeds the leaf base, where a variant without the test
+$\lfloor Q/\beta^n\rfloor<\beta$ accepts; move an entry to a row number $\ge m$; lower $m$; truncate a leaf; and
+change the length of the mask. Each modified leaf is rejected
+(\dirn{experiments/omission-compact-checker-2026-11-05/README.md}, lines 206--236).
+\end{remark}
+
+\begin{remark}[other checkers in the repository]\label{rem:I-5.20}
+The library has a checker for certificate trees whose weighted leaves carry an explicit weight for every row, with a
+soundness theorem of the same conclusion; it uses the test ($\ast$) (\dirn{ErdosSzekeres/OmissionCertificates.lean}).
+The record of the compact checker also has two earlier packed checkers with soundness theorems of the same conclusion.
+None of the three is used by the checks of this section, which use Theorem~\ref{thm:I-5.18} only; their Lean names
+are in Table~\ref{tab:I-5.map}.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Paths, blocks and roots}\label{sec:I-5.paths}
+
+A tree with millions of leaves is not checked by one evaluation. It is cut into \emph{blocks} of at most $64$
+leaves; each block is checked by one evaluation in the kernel, at the mask of the path that leads to it, and the
+blocks are joined by Lemma~\ref{lem:I-5.17}, in the form of Lemma~\ref{lem:I-5.22} below, at the level of statements,
+without evaluating them again.
+
+\begin{definition}[paths and path masks]\label{def:I-5.21}
+A \emph{path} is a finite list $p=((v_1,x_1),\dots,(v_\ell,x_\ell))$ of decisions with $x_j\in\{1,2\}$, listed from
+the innermost decision outwards: $(v_1,x_1)$ is the decision taken last on the way down from the root. For a mask $\mu$, the mask after $p$ is defined by $\operatorname{pm}(\mu,())=\mu$ and
+$\operatorname{pm}(\mu,(v,x)\cdot p)=\operatorname{pm}(\mu,p)[v:=x]$, where $(v,x)\cdot p$ is the path $p$ with the
+decision $(v,x)$ put in front.
+\end{definition}
+
+\begin{lemma}[splitting along a path]\label{lem:I-5.22}
+For every mask $\mu$, path $p$ and $v\in\mathbb{N}$: if $\operatorname{Feas}(b;\operatorname{pm}(\mu,(v,2)\cdot p))=
+\emptyset$ and $\operatorname{Feas}(b;\operatorname{pm}(\mu,(v,1)\cdot p))=\emptyset$, then
+$\operatorname{Feas}(b;\operatorname{pm}(\mu,p))=\emptyset$.
+\end{lemma}
+
+\begin{proof}
+By definition $\operatorname{pm}(\mu,(v,x)\cdot p)=\operatorname{pm}(\mu,p)[v:=x]$; apply Lemma~\ref{lem:I-5.17} to
+the mask $\operatorname{pm}(\mu,p)$.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{CompactChecker.split_pm}}{\dirn{experiments/omission-compact-checker-2026-11-05}}
+
+\paragraph{How a tree is written for Lean.} A program, the \emph{exporter}, writes Lean modules from a tree. For
+each block it writes the block's packed tree and two theorems: that the checker returns \emph{true} on the block at
+the mask $\operatorname{pm}(0^n,p)$, where $p$ is the path from the root of the whole tree to the block, proved by
+evaluation in the kernel; and the exclusion $\operatorname{Feas}(b;\operatorname{pm}(0^n,p))=\emptyset$, obtained from
+it by Theorem~\ref{thm:I-5.18}. For each inner node above the blocks it writes the exclusion at its path, obtained from
+the exclusions of its two children by Lemma~\ref{lem:I-5.22}. Each statement carries its path literally, so that
+Lemma~\ref{lem:I-5.22} applies without computation; a \emph{root} module finally derives the exclusion at the path of
+the root (\dirn{experiments/omission-compact-checker-2026-11-05/README.md}, lines 330--347). The record states the
+division of labour: ``Only Lean decides correctness. The manifests and the coverage check are bookkeeping: a missing
+or wrong chunk makes that chunk or a Root fail to compile.'' (lines 346--347). In particular, what a module proves is
+the exclusion at the stated path, whatever program wrote it: a block that the checker does not accept makes the
+evaluation, and so the module, fail, and a missing block leaves a join without one of its two hypotheses.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The packed catalogs}\label{sec:I-5.catalogs}
+
+The checker reads the packed catalogs of Section~\ref{sec:I-5.checker}. Three lemmas identify them with the rows of
+Section~\ref{sec:I-4}.
+
+\begin{lemma}[codes determine supports]\label{lem:I-5.23}
+Let $B>1$. If $S,S'\subseteq\{0,\dots,n-1\}$ and $\rho_B(S)=\rho_B(S')$, then $S=S'$. Consequently, if a packed
+catalog is well-formed for $(n,\beta_0)$, for some $\beta_0$, and $\sum_{i\in L_r}B^i=\rho_B(S)$ for a row $r$, then
+the support of row $r$ is $S$.
+\end{lemma}
+
+\begin{proof}
+$\rho_B(S)=\sum_{i<n}\mathbf{1}_S(i)B^i$ has digits in $\{0,1\}$, which are below $B$; by uniqueness of base-$B$
+digits (proof of Lemma~\ref{lem:I-5.11}) $\mathbf{1}_S=\mathbf{1}_{S'}$. For the consequence, well-formedness gives
+$\sum_{i\in L_r}B^i=\rho_B(S_r)$, as in Step~1 of the proof of Lemma~\ref{lem:I-5.15}.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{CompactChecker.Bridge311Bal.rowCode_injective'}, \lean{CompactChecker.Bridge311Bal.fsupp_eq_of_codeR} (and their copies in \lean{CompactChecker.Bridge311Res})}{\dirn{experiments/omission-compact-checker-2026-11-05}}
+
+\begin{lemma}[the balanced packed catalog]\label{lem:I-5.24}
+For $r<2{,}685$, row $r$ of the balanced packed catalog has the support and the demand of the balanced row with number
+$r$ of Section~\ref{sec:I-4}. For $0\le t<446$, row $2{,}685+t$ has the support $T_t$ and the demand $q_t$ of the cut
+row $t$ of Proposition~\ref{prop:I-5.8}. Consequently, every hole vector on the $252$ balanced states that satisfies
+the $2{,}685$ balanced rows satisfies all $3{,}131$ rows of the balanced packed catalog.
+\end{lemma}
+
+\begin{proof}
+For each $r<2{,}685$ the kernel decides, in chunks of $128$ rows, that the demand of row $r$ equals the demand of the
+balanced row $r$, and that the code of $L_r$ in base $2^{25}$ equals the stored code of the balanced row $r$ in the
+balanced catalog's module, which proves that this stored code is the code of the row's support in base $2^{25}$.
+Lemma~\ref{lem:I-5.23} with $B=2^{25}$ gives equal supports. For the cut rows the kernel decides that the demand of
+row $2{,}685+t$ is $q_t$ and that the code of its list in base $2^{22}$ equals $\rho_{2^{22}}(T_t)$, computed from the
+literal set $T_t$; Lemma~\ref{lem:I-5.23} gives the supports. The consequence: rows $r<2{,}685$ hold by assumption, and
+rows $2{,}685+t$ by Proposition~\ref{prop:I-5.8}.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{CompactChecker.Bridge311Bal.fcat62_rows}, with \lean{CompactChecker.Bridge311Bal.base_all}, \lean{CompactChecker.Bridge311Bal.cut_all} and \lean{CompactChecker.fcat62_wf}}{\dirn{experiments/omission-compact-checker-2026-11-05}}
+
+\begin{lemma}[balanced bridge]\label{lem:I-5.25}
+For every budget $b$: if $\operatorname{Feas}(b;0^{252})=\emptyset$ for the balanced packed catalog with $m=3{,}131$
+and $n=252$, then no hole vector on the $252$ balanced states with at most $b$ holes satisfies the $2{,}685$ balanced
+rows.
+\end{lemma}
+
+\begin{proof}
+Such a vector satisfies all $3{,}131$ packed rows by Lemma~\ref{lem:I-5.24}. The zero mask fixes no state,
+$V_1(0^{252})=V_0(0^{252})=\emptyset$, so the vector lies in $\operatorname{Feas}(b;0^{252})$, a contradiction.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{CompactChecker.Bridge311Bal.balanced_of_root}}{\dirn{experiments/omission-compact-checker-2026-11-05}}
+
+\begin{lemma}[residual packed catalog and bridge]\label{lem:I-5.26}
+For $r<2{,}650$, row $r$ of the residual packed catalog has the support and the demand of the residual row with number
+$r$ of Section~\ref{sec:I-4}. Consequently, for every budget $b$: if $\operatorname{Feas}(b;0^{154}[0:=2])=\emptyset$
+for the residual packed catalog with $m=2{,}650$ and $n=154$, then no hole vector $h$ on the $154$ residual states with
+$h_0=0$ and at most $b$ holes satisfies the $2{,}650$ residual rows.
+\end{lemma}
+
+\begin{proof}
+As in Lemma~\ref{lem:I-5.24}: the kernel decides, in chunks of $128$ rows, that demands agree and that the code of
+$L_r$ in base $2^{17}$ is the stored code of the residual row $r$, which the residual catalog's module proves to be
+the code of that row's support; Lemma~\ref{lem:I-5.23} gives equal supports. The mask $0^{154}[0:=2]$ has
+$V_1=\emptyset$ and $V_0=\{0\}$. A hole vector $h$ with $h_0=0$, at most $b$ holes and all residual rows satisfied
+therefore lies in $\operatorname{Feas}(b;0^{154}[0:=2])$, a contradiction.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{CompactChecker.Bridge311Res.residual_of_root}, with \lean{CompactChecker.Bridge311Res.res_support}, \lean{CompactChecker.Bridge311Res.res_demand} and \lean{CompactChecker.fcat2650_wf}}{\dirn{experiments/omission-compact-checker-2026-11-05}}
+
+The conclusions of Lemmas~\ref{lem:I-5.25} and~\ref{lem:I-5.26} are, word for word, the two arithmetic statements
+that the population bounds below consume; a separate module of the record checks that they are these statements
+(\dirn{experiments/omission-compact-checker-2026-11-05/README.md}, lines 364--375).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The two exclusions and the population bounds}\label{sec:I-5.exclusions}
+
+\begin{theorem}[balanced exclusion at budget $64$]\label{thm:I-5.27}
+No hole vector on the $252$ balanced states with at most $64$ holes satisfies the $2{,}685$ balanced rows of
+Section~\ref{sec:I-4}.
+\end{theorem}
+
+\begin{proof}
+\emph{The certificate.} The tree of the bound $\ES(8)\le311$ (row A3 of RESULTS.md) excludes the budget $63$ over the
+$3{,}131$ balanced rows; it has $782{,}437$ leaves (\dirn{math.md}, lines 1199--1214). Its $4{,}096$ nodes at depth
+$12$ are the \emph{contexts}; each is given by the $12$ decisions on its path, and every vector agrees with the
+decisions of exactly one of them (\dirn{archive/es7-2026-10-19/results/ES8UPPER20261105}). For each context a
+branch-and-bound search with linear-programming strong branching, the search of the earlier trees, built a tree
+excluding the budget $64$ below the context (\dirn{math.md}, lines 1184--1185 and 1222--1224). All $4{,}096$ contexts
+closed, ``1,982 contexts were closed on one
+machine and 2,114 on another'' (\dirn{RESULTS.md}, lines 105--107; the second share is recorded in
+\dirn{archive/es7-2026-10-19/results/ES8B64MAC20261110}), with $7{,}048{,}218$ leaves in all (\dirn{RESULTS.md},
+row~A1). The search is not trusted: the exporter refuses a context whose search result does not report an exact
+replay of its leaves, and replays every leaf twice itself, in exact integers and with a transcription of the Lean
+leaf test (\dirn{experiments/omission-compact-checker-2026-11-05/export_es310.py}, lines 25--37). Neither replay is
+part of the proof.
+
+\emph{The Lean check.} The generated modules are not in Git (Section~\ref{sec:I-5.trust}); what follows is what
+their templates fix and what the records report. The exporter writes the modules of a context with the parameters of
+Section~\ref{sec:I-5.checker}, the balanced packed catalog, $m=3{,}131$, $n=252$ and $b=64$; within a module the
+blocks and the inner nodes above them are joined as in Section~\ref{sec:I-5.paths} up to the exclusion at the
+context's path of $12$ decisions (\dirn{experiments/omission-compact-checker-2026-11-05/export_es310.py}, lines
+31--44). The record of the coverage check reports $4{,}096$ contexts, one module for each, and a root module with
+$4{,}095$ joining theorems and no others for the insides of contexts
+(\dirn{experiments/omission-compact-checker-2026-11-05/logs/es310/coverage-complete.json}). By the template of the
+root module (\dirn{experiments/omission-compact-checker-2026-11-05/merge_es310.py}, lines 29--44), these theorems
+join the $4{,}096$ context exclusions by Lemma~\ref{lem:I-5.22} over the inner nodes of the top $12$ levels, and its
+final theorem is $\operatorname{Feas}(64;0^{252})=\emptyset$ for the balanced packed catalog. By the template of the
+final module (\dirn{experiments/omission-compact-checker-2026-11-05/drive_es310.py}, lines 125--159),
+Lemma~\ref{lem:I-5.25} with $b=64$ is applied to this theorem, which gives the claim. The record reports that all
+$4{,}096$ context modules, the root module and the final module compiled, the last of them on 10 November 2026, in
+the run described in Section~\ref{sec:I-6}.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{E310.balanced_excludes_64}, from the root theorem \lean{E310B.root} (both generated; not in Git)}{\dirn{experiments/omission-compact-checker-2026-11-05}; \dirn{archive/es7-2026-10-19/results/ES8UPPER20261105}; \dirn{archive/es7-2026-10-19/results/ES8B64MAC20261110}}
+
+\begin{lemma}[from an exclusion to a balanced bound]\label{lem:I-5.28}
+Let $b\in\mathbb{N}$. If no hole vector on the $252$ balanced states with at most $b$ holes satisfies the $2{,}685$
+balanced rows, then every balanced configuration has at most $(251-b)_+$ points.
+\end{lemma}
+
+\begin{proof}
+Let a balanced configuration have $n$ points. By Section~\ref{sec:I-4} it has a hole vector that satisfies the
+$2{,}685$ balanced rows and has $252-n$ holes. If $n>(251-b)_+$, then $n\ge252-b$ and the vector has at most $b$
+holes, which the hypothesis excludes.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{OmissionBalanced.balanced_bound_of_hole_budget}}{\dirn{experiments/omission-global-assembly-2026-10-10}}
+
+\begin{corollary}[balanced population bound]\label{cor:I-5.29}
+Every balanced configuration has at most $187$ points: for every $n$ and every ordered configuration of $n$ points
+(Definition~\ref{def:S-DEF.config}) with no $7$-cap, no $7$-cup and no convex octagon, $n\le187$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:I-5.27} and Lemma~\ref{lem:I-5.28} with $b=64$; $251-64=187$.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{ErdosSzekeres.Omission.Compact310.balanced_population_187}}{\dirn{experiments/omission-compact-checker-2026-11-05}}
+
+\begin{theorem}[residual exclusion at budget $32$]\label{thm:I-5.30}
+No hole vector $h$ on the $154$ residual states with $h_0=0$ and at most $32$ holes satisfies the $2{,}650$ residual
+rows of Section~\ref{sec:I-4}.
+\end{theorem}
+
+\begin{proof}
+\emph{The certificate.} It is the tree of row~A5 of RESULTS.md (12 October 2026). A branch-and-bound search with
+linear-programming strong branching found no assignment with at most $32$ holes over the residual rows with state $0$
+occupied. ``The assembled tree has 875,159 nodes and 437,580 leaves; its root branches on state 0, and only the zero
+branch (state 0 occupied) is exported'', and ``Every leaf is a weighted row combination with a positive exact integer
+margin (minimum 1)'' (\dirn{experiments/omission-final313-2026-10-11/README.md}). The zero branch has $437{,}579$
+leaves; the one branch is a single unfinished leaf for $h_0=1$, outside the certificate (\dirn{math.md}, lines
+1137--1152). Here $437{,}579$ is the number of leaves of the certificate and $437{,}580$ that of the stored tree, as
+in RESULTS.md (row~A5). The tree is committed in Git
+(\dirn{experiments/omission-final313-2026-10-11/certificate}).
+
+\emph{The Lean check.} The tree was checked in Lean on 12 October 2026 (row~A5: the catalog, $10{,}325$ parts and a
+root), and again on 5--6 November 2026 by the compact checker, in the reproduction of $\ES(8)\le311$ of row~A2: $126$ modules with
+$10{,}325$ blocks of at most $64$ leaves, four entries per word, leaf base at most $2^{22}$, least margin~$1$, and a root
+module (\dirn{experiments/omission-compact-checker-2026-11-05/README.md}, lines 414--415 and 522--543). These modules
+are generated and not in Git. Their root theorem, as the record states it (same README, lines 336--338), is
+$\operatorname{Feas}(32;0^{154}[0:=2])=\emptyset$ for the residual packed catalog with $m=2{,}650$ and $n=154$, the
+exclusion at the path $((0,2))$, which fixes state~$0$ as a non-hole. The record reports that the check of
+$\ES(8)\le310$ reuses these $127$ compiled modules (same README, line~1473). By the template of the final module
+(\dirn{experiments/omission-compact-checker-2026-11-05/drive_es310.py}, lines 148--153), Lemma~\ref{lem:I-5.26} with
+$b=32$ is applied to the root theorem, which gives the claim.
+\end{proof}
+\statusline{row~A5 of RESULTS.md, for this statement: ``Lean-checked on one machine (catalog, 10,325 parts and root). The tree is an EXACT TREE (437,580 leaves; its state-0-occupied branch of 437,579 leaves is the certificate). Superseded as a bound; the residual tree was checked again in A2 and reused in A1''. In the proof of $\ES(8)\le310$: Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{E310.residual_excludes_32}, from the root theorem \lean{E311R.root} (both generated; not in Git); row~A5's form: \lean{ErdosSzekeres.Omission.residual_excludes_2650_zero}}{\dirn{experiments/omission-final313-2026-10-11}; \dirn{experiments/omission-compact-checker-2026-11-05}}
+
+\begin{lemma}[from an exclusion to a residual bound]\label{lem:I-5.31}
+Let $b\in\mathbb{N}$. If no hole vector $h$ on the $154$ residual states with $h_0=0$ and at most $b$ holes satisfies
+the $2{,}650$ residual rows, then every residual configuration has at most $(153-b)_+$ points.
+\end{lemma}
+
+\begin{proof}
+Let a residual configuration have $n>(153-b)_+$ points. Then $n>0$, so by Section~\ref{sec:I-4} its hole vector has
+no hole at state~$0$; it satisfies the $2{,}650$ residual rows and has $154-n$ holes; and $n\ge154-b$, so it has at
+most $b$ holes. The hypothesis excludes such a vector.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{OmissionResidual32Bridge2650.residual_bound_of_excludes2650}}{\dirn{experiments/omission-residual32-bridge2650-2026-10-11}}
+
+\begin{corollary}[residual population bound]\label{cor:I-5.32}
+Every residual configuration has at most $121$ points: for every $n$ and every ordered configuration of $n$ points
+with no $6$-cap, no convex octagon and no junction (as defined in Section~\ref{sec:I-3}), $n\le121$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:I-5.30} and Lemma~\ref{lem:I-5.31} with $b=32$; $153-32=121$.
+\end{proof}
+\statusline{Lean-checked (as part of the theorem $\ES(8)\le310$, row~A1)}{\lean{OmissionResidual32Bridge2650.residual_bound_121_of_excludes}; \lean{ErdosSzekeres.Omission.Compact310.residual_population_121}}{\dirn{experiments/omission-residual32-bridge2650-2026-10-11}; \dirn{experiments/omission-compact-checker-2026-11-05}}
+
+\begin{remark}[the budgets and the bound]\label{rem:I-5.33}
+If $b_B$ and $b_R$ are excluded budgets on the balanced and on the residual side, Corollaries~\ref{cor:I-5.29}
+and~\ref{cor:I-5.32} generalize to the bounds $251-b_B$ and $153-b_R$, and the reduction of Section~\ref{sec:I-3}
+gives the threshold $(251-b_B)+(153-b_R)+2=406-b_B-b_R$, as ES8UPPER20261105 puts it: ``The omission bound is
+T = 406 $-$ b\_B $-$ b\_R''. The budgets $(64,32)$ give $310$ (Section~\ref{sec:I-6}). The present rows limit
+further progress: ``an exact 71-hole vector satisfies all 3,131 balanced rows, so these rows cannot give better
+than ES(8) $\le$ 304'' (\dirn{RESULTS.md}, line~171), and over the $2{,}650$ residual rows there are hole vectors
+with $33$ holes that satisfy every row, so the residual budget $32$ cannot be raised without further rows
+(ES8UPPER20261105). The bound $\ES(8)\le302$ of
+Section~\ref{sec:I-7} adds rows; the record of its budget-$69$ tree says that the tree is checked by this checker
+over a catalog with ``the Z-row and Z*-row at 16'' (\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fv302/README.md},
+lines 12--13); the header of that catalog's Lean file describes it as the $3{,}131$ rows of the balanced packed
+catalog with these two rows added as rows $3{,}131$ and $3{,}132$ (same record,
+\dirn{src/CompactChecker/FcatZZs16.lean}, lines 3--4).
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{What the kernel checks, and what lies outside it}\label{sec:I-5.trust}
+
+\begin{itemize}
+\item \emph{Checked by the kernel:} the soundness of the checker (Theorem~\ref{thm:I-5.18}) and of the lemmas it uses;
+  each block, by evaluation of the checker; each join (Lemma~\ref{lem:I-5.22}); the well-formedness of the two packed
+  catalogs and their identification with the rows of Section~\ref{sec:I-4} (Lemmas~\ref{lem:I-5.24}
+  and~\ref{lem:I-5.26}); the $446$ cut rows (Proposition~\ref{prop:I-5.8}); and the steps to the population bounds.
+  The axiom report of the theorem $\ES(8)\le310$ lists the standard axioms only (row~A1).
+\item \emph{Not trusted, and not needed for correctness:} the search programs and the linear programs that proposed
+  the trees and the weights; the exporters; the manifests and the coverage checks, which the record calls
+  ``bookkeeping''.
+\item \emph{Outside the kernel's view:} Lean does not compare an imported compiled module with its source, so the
+  consistency of the build rests on recorded hashes (\dirn{experiments/omission-compact-checker-2026-11-05/README.md},
+  lines 1391--1393). The run, its gates and its costs are described in Section~\ref{sec:I-6}.
+\item \emph{Data outside Git:} the $4{,}096$ generated context modules, the root module and the final module of the
+  balanced side are generated from the search data and are not stored in Git (\dirn{math.md}, lines 1236--1237). The
+  $127$ residual modules are generated too, from the tree that is in Git, and are not stored in Git either (their
+  sources are in the checker's git-ignored build directory:
+  \dirn{experiments/omission-compact-checker-2026-11-05/README.md}, line~522).
+  The search data are not in the repository either: ``A public deposit of them is planned, and its identifier will be
+  added here; without them the search must be run again'' (\dirn{RESULTS.md}, lines 105--107). Section~\ref{sec:I-8}
+  and Appendix~\ref{sec:I-C} list the data, their hashes and where they are kept.
+\end{itemize}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Lean map}\label{sec:I-5.map}
+
+Table~\ref{tab:I-5.map} lists the Lean declarations of this section with file and line on branch \texttt{main} at
+commit \texttt{997b1f3c9}~\cite{Repo}. Paths are relative to the repository root; ``CC'' abbreviates
+\dirn{experiments/omission-compact-checker-2026-11-05/CompactChecker}. The declarations of the library files
+\dirn{ErdosSzekeres/OmissionCertificates.lean}, \dirn{ErdosSzekeres/OmissionPacking.lean} and
+\dirn{ErdosSzekeres/Omission/CoverCuts.lean} are in the default library build, and the axioms of those cited here are
+among those that the CI audit checks (\dirn{scripts/AxiomAudit.lean}). Declarations marked ``generated'' are written by the scripts
+named and are not in Git.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}
+  >{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
+\caption{Lean counterparts of Section~\ref{sec:I-5}.}\label{tab:I-5.map}\\
+\toprule
+statement & Lean declaration & file:line\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declaration & file:line\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Def.~\ref{def:I-5.1} & the excluded proposition, inline in the statements below; catalog form \lean{CompactChecker.FFeas} & \dirn{CC/Fast.lean}:177\\
+Def.~\ref{def:I-5.2} & \lean{ErdosSzekeres.OmissionCertificates.load} & \dirn{ErdosSzekeres/OmissionCertificates.lean}:9\\
+Lemma~\ref{lem:I-5.3} & \lean{ErdosSzekeres.OmissionCertificates.weighted_capacity_bound} & \dirn{ErdosSzekeres/OmissionCertificates.lean}:24\\
+Cor.~\ref{cor:I-5.4} & \lean{ErdosSzekeres.OmissionCertificates.excludes_budget} & \dirn{ErdosSzekeres/OmissionCertificates.lean}:54\\
+Lemma~\ref{lem:I-5.5} & \lean{ErdosSzekeres.OmissionCertificates.weighted_subset_capacity_bound} & \dirn{ErdosSzekeres/Omission/CoverCuts.lean}:19\\
+Lemma~\ref{lem:I-5.6} & \lean{ErdosSzekeres.OmissionCertificates.rounded_cover_cut} & \dirn{ErdosSzekeres/Omission/CoverCuts.lean}:55\\
+Prop.~\ref{prop:I-5.8} & \lean{BalancedCoverCutsV2.all_rows} (one theorem per cut, \lean{BalancedCoverCutsV2.cut0} \dots\ \lean{cut445}) & \dirn{experiments/omission-cover-certificates-2026-10-10/BalancedCoverCutsV2.lean}:3598\\
+test ($\ast$) & \lean{ErdosSzekeres.OmissionCertificates.conditioned_excludes_budget} & \dirn{ErdosSzekeres/OmissionCertificates.lean}:93\\
+Lemma~\ref{lem:I-5.9} & \lean{ErdosSzekeres.OmissionCertificates.conditioned_excludes_of_full_load} & \dirn{ErdosSzekeres/OmissionCertificates.lean}:136\\
+code $\rho_\beta$ & \lean{ErdosSzekeres.OmissionCertificates.rowCode} & \dirn{ErdosSzekeres/OmissionPacking.lean}:50\\
+Lemma~\ref{lem:I-5.11} & \lean{ErdosSzekeres.OmissionCertificates.load_eq_of_sparse_packed}; \lean{load_eq_of_packed}; \lean{pack_injective_of_lt} & \dirn{ErdosSzekeres/OmissionPacking.lean}:110; :64; :31\\
+Def.~\ref{def:I-5.12} & \lean{CompactChecker.FCat}, \lean{FCat.get}, \lean{FCat.wf}, \lean{fsupp}, \lean{FCat.dem} & \dirn{CC/Fast.lean}:22, :27, :32, :57, :60\\
+Def.~\ref{def:I-5.13} & \lean{CompactChecker.mset}; \lean{CompactChecker.setF}; \lean{CompactChecker.zerosF} & \dirn{CC/Packed.lean}:113; \dirn{CC/Fast2.lean}:121; \dirn{CC/Path.lean}:29\\
+Def.~\ref{def:I-5.14} & \lean{CompactChecker.PTree}; \lean{CompactChecker.checkF2}, \lean{treeF2}, \lean{leafF2}, \lean{leafTest}, \lean{rowVal}, \lean{colF}, \lean{colLoop}, \lean{overF}; entries: \lean{expandW}, \lean{pushDigits} & \dirn{CC/Packed.lean}:165; \dirn{CC/Fast2.lean}:136, :125, :111, :103, :70, :91, :95, :117; \dirn{CC/WordPack.lean}:17, :13\\
+Lemma~\ref{lem:I-5.15} & \lean{CompactChecker.leafF2_sound} (with \lean{sparseSum_rowVal}, \lean{weight_le_dem}, \lean{packed_lt}, \lean{colLoop_split}, \lean{leaf_core2}) & \dirn{CC/Fast2.lean}:484 (:354, :381, :463, :302, :413)\\
+Lemma~\ref{lem:I-5.16} & \lean{CompactChecker.overF_sound} & \dirn{CC/Fast2.lean}:532\\
+Lemma~\ref{lem:I-5.17} & \lean{CompactChecker.split_feas} & \dirn{CC/Split.lean}:10\\
+Thm.~\ref{thm:I-5.18} & \lean{CompactChecker.checkF2_sound}; \lean{checkF2_feas}; \lean{treeF2_feas} & \dirn{CC/Fast2.lean}:591; :574; :545\\
+Rem.~\ref{rem:I-5.19} & rejection tests, e.g.\ \lean{CompactChecker.Chunk733G4Reject.cat0_feasible} & \dirn{CC/Chunk733G4Reject.lean}:105\\
+Rem.~\ref{rem:I-5.20} & not used by the checks of this section: \lean{ErdosSzekeres.OmissionCertificates.CertificateTree.check_sound}, \lean{split_excludes}, \lean{excludes_of_check}; \lean{CompactChecker.checkPacked_sound}; \lean{CompactChecker.checkF_sound} & \dirn{ErdosSzekeres/OmissionCertificates.lean}:223, :180, :263; \dirn{CC/Packed.lean}:308; \dirn{CC/Fast.lean}:290\\
+Def.~\ref{def:I-5.21} & \lean{CompactChecker.pmask} & \dirn{CC/Path.lean}:33\\
+Lemma~\ref{lem:I-5.22} & \lean{CompactChecker.split_pm} & \dirn{CC/Path.lean}:51\\
+Lemma~\ref{lem:I-5.23} & \lean{CompactChecker.Bridge311Bal.rowCode_injective'}; \lean{fsupp_eq_of_codeR} & \dirn{CC/Bridge311Bal.lean}:31; :47\\
+Lemma~\ref{lem:I-5.24} & \lean{CompactChecker.Bridge311Bal.fcat62_rows} (\lean{base_all}, \lean{cut_all}); \lean{CompactChecker.fcat62_wf} & \dirn{CC/Bridge311Bal.lean}:193 (:152, :180); \dirn{CC/Fcat62.lean} (last theorem)\\
+Lemma~\ref{lem:I-5.25} & \lean{CompactChecker.Bridge311Bal.balanced_of_root} & \dirn{CC/Bridge311Bal.lean}:216\\
+Lemma~\ref{lem:I-5.26} & \lean{CompactChecker.Bridge311Res.residual_of_root} (\lean{res_support}, \lean{res_demand}); \lean{CompactChecker.fcat2650_wf} & \dirn{CC/Bridge311Res.lean}:164 (:154, :159); \dirn{CC/Fcat2650.lean} (last theorem)\\
+statements consumed & \lean{OmissionBalanced.ExcludesHoleBudget}; \lean{OmissionResidual32Bridge2650.Excludes2650Zero}; checked copies in \lean{CompactChecker.Bridge311Defs} & \dirn{experiments/omission-global-assembly-2026-10-10/BalancedBudgets.lean}:9; \dirn{experiments/omission-residual32-bridge2650-2026-10-11/Residual32Bridge2650/Rows.lean}:98; \dirn{CC/Bridge311Defs.lean}:39, :44\\
+Thm.~\ref{thm:I-5.27} & \lean{E310.balanced_excludes_64} (generated); \lean{E310B.root} (generated) & template \dirn{experiments/omission-compact-checker-2026-11-05/drive_es310.py}:142; root statement: \dirn{experiments/omission-compact-checker-2026-11-05/merge_es310.py}:29--44\\
+Lemma~\ref{lem:I-5.28} & \lean{OmissionBalanced.balanced_bound_of_hole_budget} & \dirn{experiments/omission-global-assembly-2026-10-10/BalancedBudgets.lean}:35\\
+Cor.~\ref{cor:I-5.29} & \lean{ErdosSzekeres.Omission.Compact310.balanced_population_187} & \dirn{experiments/omission-compact-checker-2026-11-05/assembly/Final310Compact.lean}:6\\
+Thm.~\ref{thm:I-5.30} & \lean{E310.residual_excludes_32} (generated); \lean{E311R.root} (generated); row A5: \lean{ErdosSzekeres.Omission.residual_excludes_2650_zero} & template \dirn{experiments/omission-compact-checker-2026-11-05/drive_es310.py}:148; \dirn{experiments/omission-final313-2026-10-11/Final313/Final.lean}:16\\
+Lemma~\ref{lem:I-5.31} & \lean{OmissionResidual32Bridge2650.residual_bound_of_excludes2650} & \dirn{experiments/omission-residual32-bridge2650-2026-10-11/Residual32Bridge2650/Rows.lean}:105\\
+Cor.~\ref{cor:I-5.32} & \lean{OmissionResidual32Bridge2650.residual_bound_121_of_excludes}; \lean{ErdosSzekeres.Omission.Compact310.residual_population_121} & \dirn{Rows.lean}:119 (as above); \dirn{experiments/omission-compact-checker-2026-11-05/assembly/Final310Compact.lean}:8\\
+\end{longtable}}

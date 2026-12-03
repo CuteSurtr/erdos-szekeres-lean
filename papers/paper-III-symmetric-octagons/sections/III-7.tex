@@ -1,0 +1,691 @@
+% Unit III-7 of Paper III (papers/paper-III-symmetric-octagons/sections/III-7.tex): reflections and rotations of order at
+% least 8 (RESULTS.md row D3). Writer draft of 4 December 2026.
+% refs out: sec:III-3, sec:III-5, sec:III-6, sec:III-8, sec:III-B (other units of Paper III);
+%   labels of the blocks that unit III-2 inputs: def:S-DEF.point, def:S-DEF.orient, def:S-DEF.gp, def:S-DEF.convex,
+%   def:S-DEF.config, def:S-DEF.cap, def:S-DEF.invariant, def:S-DEF.rotation, def:S-DEF.reflection,
+%   def:S-DEF.symmetric, def:S-DEF.symmax, lem:S-DEF.orient, lem:S-DEF.order, sec:S-DEF.labels, sec:S-CERT.unsat,
+%   sec:S-CERT.lratcheck, sec:S-CERT.storage.
+%   The labels of the shared block S-MIRROR (sec:S-MIRROR.*, def:S-MIRROR.*, thm:S-MIRROR.*, lem:S-MIRROR.*,
+%   cor:S-MIRROR.*, rem:S-MIRROR.*, tab:S-MIRROR.map) are defined in this unit, which inputs the block; no other unit
+%   of Paper III inputs it.
+% Labels defined here: sec:III-7, sec:III-7.upper, sec:III-7.lower, sec:III-7.rot, sec:III-7.credit, thm:III-7.1,
+%   def:III-7.2, lem:III-7.3, lem:III-7.4, lem:III-7.5, thm:III-7.6, rem:III-7.7, def:III-7.8, lem:III-7.9,
+%   lem:III-7.10, rem:III-7.11, prop:III-7.12, rem:III-7.13, lem:III-7.14, lem:III-7.15, lem:III-7.16, cor:III-7.17,
+%   rem:III-7.18, tab:III-7.map. (The numbers in the labels are not the printed numbers.)
+% Sources (repository, branch main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md:144-157 (section D header, rows D3 and D4);
+%   R/SYMLEAN/mirror/ReductionThreeClasses.lean:1561-1579, 1662-1769, 1951-2196, 3071-3098, 3100-3152, 3155-3232,
+%     3366-3412, 3414-3543, 4154-4197; R/SYMLEAN/mirror/axioms.out and README.md;
+%   ErdosSzekeres/Omission/BaekGeometry.lean:94-121; ErdosSzekeres/Omission/Baek.lean:12-20;
+%     ErdosSzekeres/Omission/ListGeometry.lean:85-98;
+%   R/LEANLB20261111: README.md:1-140; LeanLB/Main.lean:77-94, 202-203; LeanLB/Checker.lean; LeanLB/CheckerSound.lean:
+%     131-286, 318; LeanLB/Bridge.lean:21-143; LeanLB/Statement.lean:32-66; LeanLB/Geometry.lean:22-51, 94-194;
+%     LeanLB/Check/MirN46.lean; LeanLB/Data/MirN46.lean (head);
+%   R/MIRRORVALUES20261201/src/MirrorValues/Main.lean:17-22, 86-91, controls/Ctl.lean;
+%   R/ES8SYM: lean/C6check.lean (all), lean/C6check.out, README.md:1-90, 119-156, 224-260, proofs/layers.md:1-43,
+%     proofs/mirror.md, mirror/hashes.txt, mirror/encA_n23_cake.out, mirror/encB_r23_cake.out, mirror/encA_n23_solve.log,
+%     sets/mirror_46points_k8.txt;
+%   R/WRITEUP/CERTIFICATES.md:1-48, 413-420; R/WRITEUP/P1/p1.tex:185-213, 262-276;
+%   R/WRITEUP/note/symmetric_extremal.tex:253-270, 520-526; R/PROOFS20261108/sections/mb.tex:507-910,
+%     sections/ec.tex:273-470, MAP.tsv:194-196, 349; R/MIRRORETV/README.md:9-27;
+%   R/ROWC7LEAN20261201/src/RowC7/Main.lean:105-106;
+%   inv/PLAN.md sections 2, 5.3 and R-D4; inv/CRITIC.md sections 4.2, 6 (item 18), 9.1, 10 (D3);
+%   inv/inv-D-octagons.md section D3; inv/inv-LIT-credits.md section 2.D (D3); WRITING_RULES.md.
+% Notes for reviewers:
+%   - The shared block S-MIRROR gives no written proof of the bridge from Baek's configurations to points (its hand-off
+%     note); Lemma lem:III-7.4 is therefore proved from Baek's published geometric theorem (thm:S-MIRROR.baek), and the
+%     Lean route through the vendored abstract form is described, not re-proved.
+%   - The two SAT certificates of row D3 (Remark rem:III-7.11) were accepted by the cake_lpr build that the tools table
+%     of WRITEUP/CERTIFICATES.md lists (2fee767a..., macOS arm8); S-CERT requires naming a build other than c14ff498.
+
+\section{Reflections and rotations of order at least 8}\label{sec:III-7}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section treats two symmetry types: reflections, and rotations of order at least~$8$. They form row~D3 of the
+index \dirn{RESULTS.md}, which reads: ``Mirror: N\_mirror(8) = 46. A rotation of order at least 8 allows only the
+centre'' (\dirn{RESULTS.md}, line~156). Its $N_{\mathrm{mirror}}(8)$ is our $N_{\mathrm{refl}}(8)$, the largest number
+of points of a mirror symmetric point set in general position without a convex octagon
+(Definition~\ref{def:S-DEF.symmax}).
+
+For reflections, the upper bound $46$ follows from Baek's theorem on the Erd\H{o}s--Tuza--Valtr
+problem~\cite{Bae25} through the elementary mirror lemma. Both tools are in \S\ref{sec:S-MIRROR.main}, the shared
+block on Baek's theorem and the mirror lemma, which this section includes; the Lean proof of the bound uses no SAT
+input. The bound is attained by an explicit set of $46$ points (\S\ref{sec:III-7.lower}). For a rotation of order
+$m\ge8$ the argument is elementary: the orbit of a point other than the centre consists of $m\ge8$ points on a circle,
+and any eight of them are in convex position (\S\ref{sec:III-7.rot}). Lean checks this statement in a form over the
+complex numbers with centre~$0$; its translation to point sets of the plane is a written step
+(Corollary~\ref{cor:III-7.17}).
+
+We use the conventions of the definitions section: point sets are finite (Definition~\ref{def:S-DEF.point});
+orientation, general position and convex position are as in Definitions~\ref{def:S-DEF.orient}, \ref{def:S-DEF.gp}
+and~\ref{def:S-DEF.convex}; $\sigma_\ell$ is the reflection in a line~$\ell$ (Definition~\ref{def:S-DEF.reflection}),
+$\rho_{c,\theta}$ the rotation by $\theta$ about~$c$ (Definition~\ref{def:S-DEF.rotation}), and invariance is as in
+Definition~\ref{def:S-DEF.invariant}. As in the block S-MIRROR, $\mu(p)=(p_x,-p_y)$ is the reflection in the $x$-axis
+and caps are defined by all triples (Definition~\ref{def:S-MIRROR.cap}). Each statement ends with a status line
+(\S\ref{sec:S-DEF.labels}). The proofs below are expositions: written, not refereed. Where a statement is
+Lean-checked, the Lean check, as the records report it, is the evidence; the proofs follow the Lean proofs step by
+step.
+
+\begin{theorem}[reflections; rotations of order at least $8$]\label{thm:III-7.1}
+\begin{enumerate}[label=(\alph*)]
+\item Let $n_0,n_1,d\in\mathbb{R}$ with $n_0^2+n_1^2=1$, and let $\sigma$ be the reflection in the line
+  $\ell=\{p:\ n_0p_x+n_1p_y=d\}$. Let $S$ be a point set in general position such that $\sigma(p)\in S$ for every
+  $p\in S$. If $S$ contains no $8$ points in convex position, then $|S|\le46$.
+\item There is a point set of $46$ points in general position, invariant under the reflection $(x,y)\mapsto(-x,y)$
+  in the line $x=0$, that contains no $8$ points in convex position.
+\item Let $m\ge8$ be an integer, and let $S\subseteq\mathbb{C}$ be a set, not necessarily finite, such that
+  $e^{2\pi i/m}z\in S$ for every $z\in S$. Call a family $(z_0,\dots,z_7)$ of complex numbers \emph{convex
+  independent} if for every set $I\subseteq\{0,\dots,7\}$ and every $k\in\{0,\dots,7\}$, $z_k\in\conv\{z_i:\ i\in I\}$
+  implies $k\in I$; here $\mathbb{C}$ is a real vector space and $\conv$ is the convex hull over~$\mathbb{R}$. Suppose
+  that no family $(z_0,\dots,z_7)$ of pairwise distinct elements of $S$ is convex independent. Then $S\subseteq\{0\}$.
+\end{enumerate}
+Since every line of the plane is of the form of $\ell$ in~(a), parts (a) and~(b) give $N_{\mathrm{refl}}(8)=46$.
+\end{theorem}
+\statusline{RESULTS row~D3: ``Upper bound Lean-checked from Baek's theorem without SAT input (also two CERTIFIED SAT
+encodings); 46 attained (EXACT, and Lean-checked). Order at least 8: Lean-checked''. Part~(c) is the statement that
+Lean checks for ``order at least 8''; it is stated over $\mathbb{C}$ with centre~$0$, and its planar form,
+Corollary~\ref{cor:III-7.17}, is a written proof, not refereed}{(a) \lean{MirrorOdd.mirror_eight_line}; (b)
+\lean{LeanLB.exists_mirror46}, from \lean{LeanLB.mirror46}; (a) and~(b) in one statement, in the record of row~C8:
+\lean{MirrorValues.max8}; (c) \lean{RefuteC6.part_a}}{\dirn{archive/es7-2026-10-19/results/ES8SYM},
+\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror}, \dirn{archive/es7-2026-10-19/results/MIRRORETV},
+\dirn{archive/es7-2026-10-19/results/LEANLB20261111}}
+
+Part~(a) is proved in \S\ref{sec:III-7.upper}: first for the reflection $\mu$ in the $x$-axis
+(Theorem~\ref{thm:III-7.6}), then for an arbitrary line, which a rigid motion takes to the $x$-axis
+(Lemma~\ref{lem:III-7.10}). Part~(b) and the value $N_{\mathrm{refl}}(8)=46$ are proved in \S\ref{sec:III-7.lower},
+part~(c) and its planar form in \S\ref{sec:III-7.rot}. Table~\ref{tab:III-7.map} at the end of the section lists the
+Lean declarations with file and line.
+
+\blockinput{S-MIRROR}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The upper bound \texorpdfstring{$46$}{46} for reflections}\label{sec:III-7.upper}
+
+We follow the Lean proof. It first bounds sets that are invariant under the reflection $\mu$ in the $x$-axis: the
+points above the axis have pairwise distinct $x$-coordinates, contain no $4$-cap by the mirror lemma, and are
+therefore at most $22$ by Baek's theorem, while at most two points lie on the axis. A rigid motion then moves an
+arbitrary mirror line to the $x$-axis.
+
+\begin{definition}[upper part and axis part]\label{def:III-7.2}
+For a point set $S$ put $R(S)=\{p\in S:\ p_y>0\}$ and $A(S)=\{p\in S:\ p_y=0\}$.
+\end{definition}
+
+\begin{lemma}[splitting a set that is invariant under $\mu$]\label{lem:III-7.3}
+Let $S$ be a point set.
+\begin{enumerate}[label=(\alph*)]
+\item If $S$ is invariant under $\mu$, then $|S|=2|R(S)|+|A(S)|$.
+\item If $S$ is in general position, then $|A(S)|\le2$.
+\item If $S$ is in general position and invariant under $\mu$, then the points of $R(S)$ have pairwise distinct
+  $x$-coordinates.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{MirrorOdd.mirror_eight_line}, row~D3). Lean states~(c) more generally, for
+every subset of $S$ whose points have $y$-coordinate at least~$0$ and of which at most one point lies on the
+$x$-axis}{(a) \lean{MirrorOdd.card_split}; (b) \lean{MirrorOdd.card_A_le}; (c)
+\lean{MirrorOdd.injOn_x}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror}}
+
+\begin{proof}
+(a) Let $S^-=\{p\in S:\ p_y<0\}$; then $S$ is the disjoint union of $R(S)$, $A(S)$ and $S^-$. For $p\in R(S)$ the point
+$\mu(p)$ lies in $S$ and has $y$-coordinate $-p_y<0$, so $\mu$ maps $R(S)$ into $S^-$; in the same way $\mu$ maps $S^-$
+into $R(S)$. Since $\mu(\mu(p))=p$, the two maps are inverse to each other, so $|S^-|=|R(S)|$ and
+$|S|=|R(S)|+|A(S)|+|S^-|=2|R(S)|+|A(S)|$.
+
+(b) If $a,b,q$ were three distinct points of $A(S)$, then
+$\orient(a,b,q)=(b_x-a_x)(q_y-a_y)-(b_y-a_y)(q_x-a_x)=0$, because all their $y$-coordinates are $0$. This
+contradicts general position (Lemma~\ref{lem:S-DEF.orient}(b)).
+
+(c) Let $p,q\in R(S)$ with $p\ne q$ and $p_x=q_x$. The point $\mu(p)$ lies in $S$, and it differs from $p$ and from
+$q$, because its $y$-coordinate $-p_y$ is negative while $p_y$ and $q_y$ are positive. The three points $p$, $q$ and
+$\mu(p)$ have the same $x$-coordinate, so
+$\orient(p,q,\mu(p))=(q_x-p_x)(-p_y-p_y)-(q_y-p_y)(p_x-p_x)=0$, which contradicts general position.
+\end{proof}
+
+The next lemma is the upper bound $N(8,4,8)\le22$ of Baek's theorem (Theorem~\ref{thm:S-MIRROR.baek}), in the form in
+which the proof of Theorem~\ref{thm:III-7.6} uses it: for ordered configurations (Definition~\ref{def:S-DEF.config}).
+
+\begin{lemma}[Baek's bound $22$ for ordered configurations]\label{lem:III-7.4}
+Let $c_0,\dots,c_{n-1}$ be an ordered configuration that has no $4$-cap (Definition~\ref{def:S-DEF.cap}), and suppose
+that its point set $\{c_0,\dots,c_{n-1}\}$ contains no $8$ points in convex position. Then $n\le22$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{MirrorOdd.mirror_eight_line}, row~D3); in Lean it is derived from the
+vendored form of Baek's theorem (Theorem~\ref{thm:S-MIRROR.baek-lean} and Corollary~\ref{cor:S-MIRROR.baek23}(c))
+through the bridge of Remark~\ref{rem:S-MIRROR.bridge}. The written proof below cites Baek's published theorem}{%
+\lean{MirrorOdd.capacity22g}, from \lean{ErdosSzekeres.Omission.BaekGeometry.geometric_capacity22} and
+\lean{ErdosSzekeres.Omission.Baek.capacity22}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror},
+\dirn{ErdosSzekeres/Omission}}
+
+\begin{proof}
+Let $P=\{c_0,\dots,c_{n-1}\}$. The $x$-coordinates of the $c_i$ increase strictly, so $|P|=n$, the points of $P$ have
+pairwise distinct $x$-coordinates, and $P$ is in general position (the remark after
+Definition~\ref{def:S-DEF.config}). The set $P$ contains no $4$-cap in the sense of Definition~\ref{def:S-MIRROR.cap}:
+a $4$-element subset of $P$, listed by increasing $x$-coordinate, is $c_{f(0)},c_{f(1)},c_{f(2)},c_{f(3)}$ for indices
+$f(0)<f(1)<f(2)<f(3)$, and if it were a cap, the configuration would have a $4$-cap. Suppose $n\ge23$, and let $Q$ be a
+subset of $P$ with $23=\binom{7}{2}+2$ points. It is in general position and its points have pairwise distinct
+$x$-coordinates. By Baek's theorem (Theorem~\ref{thm:S-MIRROR.baek}, with its parameter equal to $8$), $Q$ contains a
+$4$-cap or $8$ points in convex position, and then so does $P\supseteq Q$. Both are excluded, so $n\le22$.
+\end{proof}
+
+In Lean the lemma is derived from the abstract form of Baek's theorem, not from its published geometric statement. For
+the configuration $C_c$ on $\{0,\dots,n-1\}$ of Remark~\ref{rem:S-MIRROR.bridge}, Corollary~\ref{cor:S-MIRROR.baek23}(c)
+bounds $n$ by $22$ unless $\{0,\dots,n-1\}$ contains a $C_c$-cap of length~$4$ or an $8$-gon of~$C_c$; the bridge facts
+(i) and~(ii) of that remark turn these into a $4$-cap of the configuration and into $8$ points of $P$ in convex
+position. Remark~\ref{rem:S-MIRROR.bridge} says where written proofs of the bridge facts are; we do not repeat them.
+
+\begin{lemma}[a $4$-cap above the axis and its mirror image]\label{lem:III-7.5}
+Let $c_0,c_1,c_2,c_3$ be a $4$-cap (Definition~\ref{def:S-MIRROR.cap}) with $(c_i)_y>0$ for $i=0,\dots,3$, and let
+$P$ be a point set that contains $c_i$ and $\mu(c_i)$ for $i=0,\dots,3$. Then $P$ contains $8$ points in convex
+position.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{MirrorOdd.mirror_eight_line}, row~D3)}{\lean{MirrorOdd.cap_mirror_octagon},
+with \lean{MirrorOdd.cyc8}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror}}
+
+\begin{proof}
+This is the case of a cap of four points ($m=4$) of the mirror lemma, Theorem~\ref{thm:S-MIRROR.mirror}. Its proof
+takes the list
+\[
+  (q_0,\dots,q_7)=\bigl(\mu(c_0),\mu(c_1),\mu(c_2),\mu(c_3),c_3,c_2,c_1,c_0\bigr),
+\]
+shows that the $q_r$ are pairwise distinct and that $\orient(q_r,q_s,q_t)>0$ for all $0\le r<s<t\le7$, and concludes
+with Lemma~\ref{lem:S-MIRROR.cycle} that these eight points of $P$ are in convex position.
+
+The Lean proof of this case does not call the general theorem (Remark~\ref{rem:S-MIRROR.uses}); it checks the same
+list directly. Each of the $28$ inequalities $q_r\ne q_s$ follows by comparing one coordinate: the $x$-coordinates if
+$q_r$ and $q_s$ come from different points $c_i$, and the $y$-coordinates if they are $c_i$ and $\mu(c_i)$. Each of
+the $56$ inequalities $\orient(q_r,q_s,q_t)>0$ is a linear consequence, closed by a linear-arithmetic step with hints
+chosen in advance, of the four cap inequalities $\orient(c_i,c_j,c_l)<0$ ($0\le i<j<l\le3$) and of the $24$ positive
+products $(c_i)_y\bigl((c_j)_x-(c_l)_x\bigr)$ ($0\le i\le3$, $0\le l<j\le3$). For example, by
+Lemma~\ref{lem:S-MIRROR.orient}(c) and~(d),
+\[
+  \orient\bigl(\mu(c_0),\mu(c_1),c_3\bigr)=-\orient\bigl(c_0,c_1,\mu(c_3)\bigr)
+  =-\orient(c_0,c_1,c_3)+2(c_3)_y\bigl((c_1)_x-(c_0)_x\bigr)>0 .
+\]
+Lemma~\ref{lem:S-MIRROR.cycle} with $k=8$ then gives the conclusion.
+\end{proof}
+
+\begin{theorem}[the reflection in the $x$-axis]\label{thm:III-7.6}
+Let $S$ be a point set in general position that is invariant under $\mu$ and contains no $8$ points in convex position.
+Then $|S|\le46$.
+\end{theorem}
+\statusline{Lean-checked (as part of \lean{MirrorOdd.mirror_eight_line}, row~D3)}{\lean{MirrorOdd.mirror_eight}; the
+ordered configuration of $R(S)$: \lean{MirrorOdd.cfg},
+\lean{MirrorOdd.sortPt_image}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror}}
+
+\begin{proof}
+Let $R=R(S)$ and $A=A(S)$. Since $R\subseteq S$, the set $R$ is in general position, and it contains no $8$ points in
+convex position, because a convex octagon of $R$ is one of $S$. By Lemma~\ref{lem:III-7.3}(c) the points of $R$ have
+pairwise distinct $x$-coordinates. Listed by increasing $x$-coordinate they form an ordered configuration
+$c_0,\dots,c_{|R|-1}$ with point set $R$ (the remark after Definition~\ref{def:S-DEF.config}).
+
+This configuration has no $4$-cap. Suppose that $c_{f(0)},\dots,c_{f(3)}$, with $f(0)<\dots<f(3)$, were one. These
+four points lie in $R$, so their $y$-coordinates are positive, and they and their images under $\mu$ lie in $S$,
+because $S$ is invariant under $\mu$. Lemma~\ref{lem:III-7.5} with $P=S$ would give $8$ points of $S$ in convex
+position, which is excluded.
+
+By Lemma~\ref{lem:III-7.4}, $|R|\le22$. By Lemma~\ref{lem:III-7.3}(a) and~(b),
+$|S|=2|R|+|A|\le2\cdot22+2=46$.
+\end{proof}
+
+\begin{remark}[on the proof of Theorem~\ref{thm:III-7.6}]\label{rem:III-7.7}
+(1) Only the points strictly above the axis enter the bound $|R(S)|\le22$ of the proof; the at most two points on the
+axis are simply counted. (The Lean proof of the heptagon bound for reflections, row~C6, also adds a point of the axis
+to $R(S)$ and uses the case of caps of four points of the mirror lemma for caps with an end point on the axis,
+Theorem~\ref{thm:S-MIRROR.mirror-axis}; see Remark~\ref{rem:S-MIRROR.uses}.)
+
+(2) The Lean file proves Theorem~\ref{thm:III-7.6} a second time, as a consistency check, from a general reduction for
+convex $2j$-gons with $j=4$ and the bound $22$ of Lemma~\ref{lem:III-7.4}. That reduction uses the general mirror lemma,
+Theorem~\ref{thm:S-MIRROR.mirror}, in place of Lemma~\ref{lem:III-7.5}; it gives the upper half of the identity for
+even $k=2j$ of row~C8 of the index. The theorem of row~D3 rests on the proof given above
+(Remark~\ref{rem:S-MIRROR.uses}). Both Lean proofs are listed in Table~\ref{tab:III-7.map}.
+\end{remark}
+
+To pass from the $x$-axis to an arbitrary line we use a rigid motion.
+
+\begin{definition}[moving a line to the $x$-axis]\label{def:III-7.8}
+Let $n_0,n_1,d\in\mathbb{R}$. For points $p$ and $q$ put
+\begin{align*}
+  \varphi(p)&=\bigl(n_1(p_x-dn_0)-n_0(p_y-dn_1),\ n_0(p_x-dn_0)+n_1(p_y-dn_1)\bigr),\\
+  \psi(q)&=\bigl(n_1q_x+n_0q_y+dn_0,\ -n_0q_x+n_1q_y+dn_1\bigr).
+\end{align*}
+With the matrix $M=\left(\begin{smallmatrix}n_1&-n_0\\ n_0&n_1\end{smallmatrix}\right)$ and the vector
+$\eta=(n_0,n_1)$ these are $\varphi(p)=M(p-d\eta)$ and $\psi(q)=M^{\mathsf T}q+d\eta$. We write $\varphi_{n_0,n_1,d}$
+and $\psi_{n_0,n_1,d}$ when the parameters matter.
+\end{definition}
+
+If $n_0^2+n_1^2=1$, the second coordinate of $\varphi(p)$ is $n_0p_x+n_1p_y-d$, the signed distance of $p$ from the line
+$\ell=\{p:\ n_0p_x+n_1p_y=d\}$; so $\varphi$ maps $\ell$ to the $x$-axis.
+
+\begin{lemma}[the rigid motion]\label{lem:III-7.9}
+Let $n_0^2+n_1^2=1$, let $\ell$ and $\sigma=\sigma_\ell$ be as in Theorem~\ref{thm:III-7.1}(a), and let
+$\varphi=\varphi_{n_0,n_1,d}$ and $\psi=\psi_{n_0,n_1,d}$. Then for all points $p,q,a,b,t$:
+\begin{enumerate}[label=(\alph*)]
+\item $\varphi(\sigma(p))=\mu(\varphi(p))$;
+\item $\orient(\varphi(a),\varphi(b),\varphi(t))=\orient(a,b,t)$;
+\item $\psi(\varphi(p))=p$ and $\varphi(\psi(q))=q$; so $\varphi$ and $\psi$ are bijections of the plane, inverse to
+  each other.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{MirrorOdd.mirror_eight_line}, row~D3)}{(a) \lean{MirrorOdd.frame_lineRefl};
+(b) \lean{MirrorOdd.orient_frame}; (c) \lean{MirrorOdd.unframe_frame}, \lean{MirrorOdd.frame_unframe},
+\lean{MirrorOdd.frame_injective}, \lean{MirrorOdd.unframe_injective}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror}}
+
+\begin{proof}
+Put $\nu=n_0^2+n_1^2=1$. Multiplying out gives $\det M=n_1^2+n_0^2=\nu$ and
+$M^{\mathsf T}M=MM^{\mathsf T}=\nu I$, where $I$ is the identity matrix, and $M\eta=(n_1n_0-n_0n_1,\ n_0^2+n_1^2)=(0,\nu)$.
+
+(c) $\psi(\varphi(p))=M^{\mathsf T}M(p-d\eta)+d\eta=p$ and $\varphi(\psi(q))=M(M^{\mathsf T}q+d\eta-d\eta)=MM^{\mathsf T}q=q$.
+
+(b) $\varphi(b)-\varphi(a)=M(b-a)$ and $\varphi(t)-\varphi(a)=M(t-a)$, and $\det(Mv,Mw)=\det M\cdot\det(v,w)$ for all
+vectors $v,w$. Hence $\orient(\varphi(a),\varphi(b),\varphi(t))=\nu\,\orient(a,b,t)=\orient(a,b,t)$.
+
+(a) By Definition~\ref{def:S-DEF.reflection}, $\sigma(p)=p-2(n_0p_x+n_1p_y-d)\,\eta$. Hence
+$\varphi(\sigma(p))=M(p-d\eta)-2(n_0p_x+n_1p_y-d)\,M\eta=\varphi(p)-2(n_0p_x+n_1p_y-d)\,(0,1)$. The number
+$n_0p_x+n_1p_y-d$ is the second coordinate of $\varphi(p)$, so $\varphi(\sigma(p))$ has the first coordinate of
+$\varphi(p)$ and the negative of its second coordinate, that is, $\varphi(\sigma(p))=\mu(\varphi(p))$.
+
+(The Lean proofs check the same identities by polynomial arithmetic: each of the four differences, such as
+$\varphi(\sigma(p))-\mu(\varphi(p))$, is a multiple of $\nu-1$.)
+\end{proof}
+
+\begin{lemma}[transport to the $x$-axis]\label{lem:III-7.10}
+Let $n_0^2+n_1^2=1$, let $\ell$ and $\sigma$ be as in Theorem~\ref{thm:III-7.1}(a), and let $k\in\mathbb{N}$. Let $S$
+be a point set in general position that contains no $k$ points in convex position and satisfies $\sigma(p)\in S$ for
+every $p\in S$. Then $S'=\varphi_{n_0,n_1,d}(S)$ is a point set in general position, invariant under $\mu$, with
+$|S'|=|S|$, and it contains no $k$ points in convex position.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{MirrorOdd.mirror_eight_line}, row~D3)}{\lean{MirrorOdd.transport}, with
+\lean{MirrorOdd.hasConvexNGon_affineMap}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror}}
+
+\begin{proof}
+Write $\varphi=\varphi_{n_0,n_1,d}$ and $\psi=\psi_{n_0,n_1,d}$; we use Lemma~\ref{lem:III-7.9} throughout. Since
+$\varphi$ is injective, $|S'|=|S|$. Three distinct points of $S'$ are $\varphi(a),\varphi(b),\varphi(t)$ with distinct
+$a,b,t\in S$, and $\orient(\varphi(a),\varphi(b),\varphi(t))=\orient(a,b,t)\ne0$ by general position of $S$
+(Lemma~\ref{lem:S-DEF.orient}(b)); so $S'$ is in general position, again by Lemma~\ref{lem:S-DEF.orient}(b). For
+$q=\varphi(p)\in S'$ we have $\mu(q)=\varphi(\sigma(p))\in S'$, because $\sigma(p)\in S$; so $S'$ is invariant
+under~$\mu$.
+
+The map $\psi$ is a linear map followed by a translation, so $\psi\bigl(\sum_j\lambda_jq_j\bigr)=\sum_j\lambda_j\psi(q_j)$
+whenever $\sum_j\lambda_j=1$. The convex hull of a finite set is the set of its convex combinations
+(Definition~\ref{def:S-DEF.point}), so $\psi(\conv Y)=\conv\psi(Y)$ for every finite set $Y$. Suppose that some
+$T'\subseteq S'$ with $|T'|=k$ is in convex position, and put $T=\psi(T')$. Then $T\subseteq\psi(S')=S$ and $|T|=k$,
+since $\psi$ is injective. Let $t'\in T'$. By injectivity, $T\setminus\{\psi(t')\}=\psi(T'\setminus\{t'\})$, so
+$\conv\bigl(T\setminus\{\psi(t')\}\bigr)=\psi\bigl(\conv(T'\setminus\{t'\})\bigr)$. If $\psi(t')$ lay in this set, then
+$t'\in\conv(T'\setminus\{t'\})$ by injectivity, contrary to the convex position of $T'$. Hence $T$ is a set of $k$
+points of $S$ in convex position, which contradicts the hypothesis on~$S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:III-7.1}(a)]
+Let $S$ be as in~(a). By Lemma~\ref{lem:III-7.10} with $k=8$, the set $S'=\varphi_{n_0,n_1,d}(S)$ is a point set in
+general position, invariant under $\mu$, without $8$ points in convex position, and $|S'|=|S|$. By
+Theorem~\ref{thm:III-7.6}, $|S|=|S'|\le46$.
+\end{proof}
+
+\begin{remark}[two SAT certificates for the bound $22$]\label{rem:III-7.11}
+The label of row~D3 also names ``two CERTIFIED SAT encodings''. They are not used by the proof above, and no theorem
+here takes them as hypotheses. Each of the two verdicts certifies that one CNF formula for $23$ points is
+unsatisfiable. By the written soundness arguments for the two encodings, cited below, either verdict gives the
+geometric statement recorded with them: there is no set of $23$ points in general position with pairwise distinct
+$x$-coordinates, without a $4$-cap and without $8$ points in convex position
+(\dirn{archive/es7-2026-10-19/results/ES8SYM}, \S4). Since these properties pass to subsets, every such set then has at
+most $22$ points, which is the bound of Lemma~\ref{lem:III-7.4} for sets. In both formulas the points are indexed $0,\dots,22$ in the order of
+their $x$-coordinates, and there is one variable for the sign of each increasing triple of indices.
+\begin{itemize}
+\item \emph{Encoding A} (generator \dirn{archive/es7-2026-10-19/results/ES8SYM/mirror/encode.py}). Further variables
+  record that a $k$-cup, $3\le k\le7$, begins at a given point and ends with two given points. The clauses say: the
+  signs on every four points satisfy the signotope conditions, which hold for every such set of points; no two
+  consecutive turns are clockwise (no $4$-cap); cups extend by counterclockwise turns; there is no $8$-cup; and every
+  point between the two ends of a $7$-cup, in the order of $x$-coordinates, lies below the segment joining these ends,
+  since otherwise the cup and that point would be $8$ points in convex position. Header \texttt{p cnf 8521 124939},
+  SHA-256 \texttt{d7088e45}\dots; LRAT proof of $1{,}848{,}737{,}159$ bytes, SHA-256 \texttt{c81ea660}\dots.
+\item \emph{Encoding B} (generator \dirn{archive/es7-2026-10-19/results/ES8SYM/mirror/enc_rmax.py}), written without
+  access to encoding~A, with clause families of the same kinds. Header \texttt{p cnf 12102 144991}, SHA-256
+  \texttt{47f4cc18}\dots; LRAT proof of $1{,}865{,}183{,}930$ bytes, SHA-256 \texttt{46f99989}\dots.
+\end{itemize}
+Both proofs were written by CaDiCaL~3.0.1~\cite{CaDiCaL}, and for both \cakelpr{} with a heap of $3{,}000$\,MB printed
+\texttt{s VERIFIED UNSAT} (in about $127$\,s and $99$\,s). The record \dirn{archive/es7-2026-10-19/results/WRITEUP/CERTIFICATES.md},
+which lists the archive that holds these two proofs, names in its table of tools the \cakelpr{} build \texttt{2fee767a}\dots{}
+(\texttt{a36874a8}, an arm8 build); on that build see item~(d) of \S\ref{sec:S-CERT.unsat}. \lratcheck{} also accepted
+both proofs, which does not count (\S\ref{sec:S-CERT.lratcheck}). As controls the record states that ``n = 22 is
+satisfiable in both encodings, and the real 22-point halves satisfy them''. The soundness of the two encodings, that
+is, the step from the geometric statement to the formulas, is a written proof
+(\dirn{archive/es7-2026-10-19/results/ES8SYM/proofs/mirror.md}, \S3 and~\S4), not refereed and not in Lean. The
+records place the two proofs outside Git, in a local archive (ES8SYM, \S4, and
+\dirn{archive/es7-2026-10-19/results/WRITEUP/CERTIFICATES.md}); a public release of that archive is left to the
+owner's decision (\S\ref{sec:S-CERT.storage}). Their hashes and the logs of the solver and of both checkers are in
+\dirn{archive/es7-2026-10-19/results/ES8SYM/mirror}.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{A mirror symmetric set of \texorpdfstring{$46$}{46} points}\label{sec:III-7.lower}
+
+\begin{proposition}[a set of $46$ points]\label{prop:III-7.12}
+Let $M_{46}$ be the set of the $46$ points $(x,y)\in\mathbb{Z}^2$ listed, one per row, in the record file
+\dirn{archive/es7-2026-10-19/results/ES8SYM/sets/mirror_46points_k8.txt}. Then $|M_{46}|=46$, $M_{46}$ is in general
+position, it is invariant under the reflection $(x,y)\mapsto(-x,y)$, and it contains no $8$ points in convex position.
+\end{proposition}
+\statusline{RESULTS row~D3: ``46 attained (EXACT, and Lean-checked)''; row~D4, of which this set is one of seven:
+``Lean-checked (\texttt{decide +kernel} on the explicit sets)''}{\lean{LeanLB.mirror46}; the transfer from the
+kernel's computation: \lean{LeanLB.lowerBound_of_check}, \lean{LeanLB.card_le_of_check},
+\lean{LeanLB.convexSigns_of_convexPosition}}{\dirn{archive/es7-2026-10-19/results/LEANLB20261111},
+\dirn{archive/es7-2026-10-19/results/ES8SYM}}
+
+The file has SHA-256 \texttt{bf3b8e95}\dots{} (\dirn{archive/es7-2026-10-19/results/ES8SYM}, \S2). Its rows are $22$
+points with $x$-coordinates between $10^{15}$ and $10^{15}+150{,}299$ and $y$-coordinates $0,10^6,2\cdot10^6,\dots,
+21\cdot10^6$, the $22$ mirror images $(-x,y)$ of these points, and two points on the line $x=0$. Appendix~\ref{sec:III-B}
+describes the data of the sets of this paper; the record \dirn{archive/es7-2026-10-19/results/LEANLB20261111} holds the
+rows in a Lean data file that its scripts regenerate byte for byte from the record file.
+
+\begin{proof}
+We state the finite statements that the Lean kernel evaluates for this set, and why they imply the proposition. The
+same checker serves the other six sets of row~D4 (\S\ref{sec:III-8}).
+
+Let $\Lambda$ be the list of the $46$ rows translated by the integer vector $(1000000000150299,0)$, so that all
+coordinates are natural numbers. For points with integer coordinates, $\orient$ is computed exactly in the integers,
+and a translation does not change it (Lemma~\ref{lem:S-DEF.orient}(a)). The Lean proof establishes each of the
+following statements by evaluation in the Lean kernel.
+\begin{enumerate}[label=(K\arabic*)]
+\item For every row $(x,y)$, the pair $(-x,y)$ is also a row.
+\item $\Lambda$ is the list of the rows translated by $(1000000000150299,0)$, and it has $46$ entries.
+\item The entries of $\Lambda$ are pairwise distinct, and $\orient(a,b,q)\ne0$ for any three entries $a,b,q$ at three
+  distinct positions of~$\Lambda$.
+\item For every entry $p$ of $\Lambda$ (the \emph{anchor}) the following holds. Let $A_p$ be the list of the entries $q$
+  of $\Lambda$
+  with $q_y>p_y$, or with $q_y=p_y$ and $q_x>p_x$. Sort $A_p$ by insertion, putting $a$ before $b$ when
+  $\orient(p,a,b)>0$, into a list $a_1,\dots,a_r$. Then $\orient(p,a_i,a_j)>0$ for all $1\le i<j\le r$. Moreover,
+  define numbers $V(i,j)$ for $1\le i<j\le r$, in increasing order of $j$, by
+  \[
+    V(i,j)=1+\max\bigl(\{1\}\cup\{V(h,i):\ 1\le h<i,\ \orient(a_h,a_i,a_j)>0\}\bigr);
+  \]
+  then $V(i,j)\le6$ for all $i<j$.
+\end{enumerate}
+The kernel evaluates the anchors of (K4) in six ranges, which the Lean proof then combines; the record reports
+$163{,}185$ orientation tests of the dynamic programme over all anchors (the number $\binom{46}{4}$), a kernel build of
+$32$\,s for this module and a peak memory of $4.0$\,GiB (\dirn{archive/es7-2026-10-19/results/LEANLB20261111}, \S2).
+
+\emph{The meaning of (K4).} Call a sequence of points a \emph{left chain} if every three consecutive points of it are
+counterclockwise. For $s\ge2$, let $a_{g_1},\dots,a_{g_s}$ ($g_1<\dots<g_s$) be a subsequence of $a_1,\dots,a_r$ that is
+a left chain. Then $V(g_{s-1},g_s)\ge s$, by induction on~$s$: for $s=2$ because $V(i,j)\ge2$ always, and for $s\ge3$
+because $\orient(a_{g_{s-2}},a_{g_{s-1}},a_{g_s})>0$ and, by induction, $V(g_{s-2},g_{s-1})\ge s-1$. So (K4) says
+that around every anchor $p$, every subsequence of the sorted list $A_p$ that is a left chain has at most $6$ points.
+
+\emph{Why (K1)--(K4) imply the proposition.} The rows are the points of $M_{46}$, and by (K2) and~(K3) they are $46$
+distinct points; so $|M_{46}|=46$. By (K3), and because translation does not change orientations, every three distinct
+points of $M_{46}$ have nonzero orientation, so $M_{46}$ is in general position (Lemma~\ref{lem:S-DEF.orient}(b)). By
+(K1), the reflection $(x,y)\mapsto(-x,y)$ maps $M_{46}$ into itself.
+
+Suppose that $U\subseteq M_{46}$ is a set of $8$ points in convex position, and let $U'$ be its translate, a set of
+$8$ entries of $\Lambda$. It is again in convex position, because a translation is a bijection that maps convex
+combinations to convex combinations, so that it maps $\conv(U\setminus\{u\})$ onto $\conv(U'\setminus\{u'\})$ when it
+maps $u$ to~$u'$. Let $p$ be the point of $U'$ with the least $y$-coordinate, and among
+those the least $x$-coordinate. The other seven points of $U'$ lie in $A_p$. Sorting by insertion only rearranges
+$A_p$, so in the sorted list $a_1,\dots,a_r$ of (K4) these seven points form a subsequence $u_1,\dots,u_7$, and
+$\orient(p,u_i,u_j)>0$ for $i<j$ by~(K4). We show that $u_1,\dots,u_7$ is a left
+chain. Let $a=u_{i-1}$, $b=u_i$, $c=u_{i+1}$; then $\orient(p,a,b)$, $\orient(p,a,c)$ and $\orient(p,b,c)$ are
+positive. Suppose $\orient(a,b,c)\le0$; by general position $\orient(a,b,c)<0$. For all points $p,a,b,c$,
+\begin{gather*}
+  \orient(p,a,c)\,b=\orient(b,a,c)\,p+\orient(p,b,c)\,a+\orient(p,a,b)\,c,\\
+  \orient(b,a,c)+\orient(p,b,c)+\orient(p,a,b)=\orient(p,a,c),
+\end{gather*}
+as one checks by expanding both sides. Here $\orient(b,a,c)=-\orient(a,b,c)>0$ by Lemma~\ref{lem:S-DEF.orient}(a), so
+the three coefficients on the right are positive and sum to $\orient(p,a,c)>0$. Hence $b$ is a convex combination of
+$p$, $a$ and $c$, three points of $U'$ other than~$b$, which contradicts the convex position of~$U'$. So
+$u_1,\dots,u_7$ is a subsequence of the sorted list that is a left chain with $7>6$ points, contrary to~(K4). Hence
+$M_{46}$ contains no $8$ points in convex position.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:III-7.1}(b) and of $N_{\mathrm{refl}}(8)=46$]
+Proposition~\ref{prop:III-7.12} gives~(b). A mirror symmetric point set (Definition~\ref{def:S-DEF.symmetric}) is
+invariant under the reflection $\sigma_\ell$ in some line $\ell$, and every line is
+$\{p:\ n_0p_x+n_1p_y=d\}$ for some $n_0,n_1,d$ with $n_0^2+n_1^2=1$ (Definition~\ref{def:S-DEF.reflection}). So by
+Theorem~\ref{thm:III-7.1}(a) every mirror symmetric point set in general position without a convex octagon has at most
+$46$ points. The set $M_{46}$ is such a set with $46$ points: its axis is the line $x=0$, which is $\ell$ for
+$(n_0,n_1,d)=(1,0,0)$, and then $\sigma_\ell(x,y)=(-x,y)$. Hence $N_{\mathrm{refl}}(8)=46$.
+\end{proof}
+
+\begin{remark}[a second set; exact counts]\label{rem:III-7.13}
+The record \dirn{archive/es7-2026-10-19/results/ES8SYM} has a second set of $46$ points,
+\dirn{archive/es7-2026-10-19/results/ES8SYM/sets/mirror46_A_S.txt} (SHA-256 \texttt{ac4a3e22}\dots), symmetric in the
+line $y=0$, with $22$ mirror pairs and two points on the axis. It is checked by exact computation in the record, with
+at least two separate exact programs, and not in Lean. For both sets the record reports no collinear triple, no $8$
+points in convex position, largest subsets in convex position of $7$ points, and $106{,}853$ convex $4$-gons and
+$427{,}054$ convex $7$-gons in $M_{46}$, against $106{,}131$ and $416{,}878$ in the second set
+(\dirn{archive/es7-2026-10-19/results/ES8SYM}, \S2). Exact computations of this kind on explicit sets are what the
+label EXACT denotes (\S\ref{sec:S-DEF.labels}).
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Rotations of order at least \texorpdfstring{$8$}{8}}\label{sec:III-7.rot}
+
+In this subsection we identify a point $(x,y)$ with the complex number $x+iy$, as in
+Definition~\ref{def:S-DEF.rotation}. $\mathbb{C}$ is a real vector space of dimension~$2$, $|z|$ is the modulus, and
+$\conv$ is the convex hull over~$\mathbb{R}$. For $r\in\mathbb{R}$ let $D_r=\{z\in\mathbb{C}:\ |z|\le r\}$, and for an
+integer $m\ge1$ let $\zeta_m=e^{2\pi i/m}$; multiplication by $\zeta_m$ is the rotation by $2\pi/m$ about~$0$. The Lean
+file of this part, \dirn{archive/es7-2026-10-19/results/ES8SYM/lean/C6check.lean}, uses Mathlib's complex numbers,
+convex hulls and convex independence, and it imports nothing from the project's library.
+
+\begin{lemma}[points of a circle are extreme points of the disc]\label{lem:III-7.14}
+Let $r\in\mathbb{R}$ and $x\in\mathbb{C}$ with $|x|=r$. If $z_1,z_2\in D_r$ and $a,b$ are real numbers with $a>0$,
+$b>0$, $a+b=1$ and $x=az_1+bz_2$, then $z_1=x$ and $z_2=x$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{RefuteC6.part_a}, row~D3)}{\lean{RefuteC6.sphere_subset_extremePoints}}{%
+\dirn{archive/es7-2026-10-19/results/ES8SYM}}
+
+\begin{proof}
+The Lean proof applies Mathlib's strict convexity of the norm of $\mathbb{C}$; we give the computation behind it. For
+$z_1,z_2\in\mathbb{C}$ and real $a,b$ with $a+b=1$,
+\[
+  |az_1+bz_2|^2=a|z_1|^2+b|z_2|^2-ab\,|z_1-z_2|^2 .\tag{$*$}
+\]
+Indeed, with $\langle z,w\rangle=\operatorname{Re}(z\bar w)$ the left side is
+$a^2|z_1|^2+b^2|z_2|^2+2ab\langle z_1,z_2\rangle$; since $|z_1-z_2|^2=|z_1|^2+|z_2|^2-2\langle z_1,z_2\rangle$, the
+right side is $(a-ab)|z_1|^2+(b-ab)|z_2|^2+2ab\langle z_1,z_2\rangle$; and $a-ab=a(1-b)=a^2$, $b-ab=b^2$.
+
+Now let $z_1,z_2,a,b$ be as in the lemma. Since $0\le|z_1|\le r$, we have $r\ge0$, and $|z_1|^2\le r^2$,
+$|z_2|^2\le r^2$. If $z_1\ne z_2$, then $ab|z_1-z_2|^2>0$, and $(*)$ gives $r^2=|x|^2<ar^2+br^2=r^2$, a contradiction.
+So $z_1=z_2$, and $x=(a+b)z_1=z_1$.
+\end{proof}
+
+\begin{lemma}[points of a circle form a convex independent family]\label{lem:III-7.15}
+Let $J$ be a set, $f\colon J\to\mathbb{C}$ an injective map and $r\in\mathbb{R}$ with $|f(j)|=r$ for every $j\in J$.
+Then for every $I\subseteq J$ and every $k\in J$, $f(k)\in\conv f(I)$ implies $k\in I$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{RefuteC6.part_a}, row~D3)}{\lean{RefuteC6.convexIndependent_of_norm_eq}}{%
+\dirn{archive/es7-2026-10-19/results/ES8SYM}}
+
+\begin{proof}
+Suppose that $f(k)\in\conv f(I)$ and $k\notin I$, and let $E=D_r\setminus\{f(k)\}$. The set $E$ is convex. Indeed, let
+$y,z\in E$, let $a,b\ge0$ with $a+b=1$, and let $w=ay+bz$. Then $|w|\le a|y|+b|z|\le r$, so $w\in D_r$. If $w$ were
+$f(k)$, then $w=z$ if $a=0$ and $w=y$ if $b=0$, both different from $f(k)$, while for $a,b>0$
+Lemma~\ref{lem:III-7.14}, applied to $x=f(k)$, would give $y=f(k)$; each case is impossible, so $w\in E$. For $i\in I$
+we have $|f(i)|=r$, so $f(i)\in D_r$, and $i\ne k$, so $f(i)\ne f(k)$ by injectivity. Thus $f(I)\subseteq E$, and since
+$E$ is convex, $\conv f(I)\subseteq E$. This contradicts $f(k)\in\conv f(I)$, as $f(k)\notin E$. (The Lean proof uses
+Mathlib's reformulation of convex independence, $f(k)\notin\conv f(I\setminus\{k\})$ for all $I$ and $k$, with the same
+two steps.)
+\end{proof}
+
+\begin{lemma}[eight points of an orbit]\label{lem:III-7.16}
+Let $m\ge8$ be an integer and $p\in\mathbb{C}$ with $p\ne0$, and put $\zeta=\zeta_m$. The eight complex numbers
+$p,p\zeta,p\zeta^2,\dots,p\zeta^7$ are pairwise distinct, and the family $(p\zeta^k)_{0\le k\le7}$ is convex independent
+(in the sense of Theorem~\ref{thm:III-7.1}(c)).
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{RefuteC6.part_a}, row~D3)}{\lean{RefuteC6.orbit_injective},
+\lean{RefuteC6.orbit_convexIndependent}, with \lean{RefuteC6.zeta} and
+\lean{RefuteC6.zeta_prim}}{\dirn{archive/es7-2026-10-19/results/ES8SYM}}
+
+\begin{proof}
+The number $\zeta$ is a primitive $m$-th root of unity: for $l\in\mathbb{N}$, $\zeta^l=e^{2\pi il/m}$ equals $1$ if and
+only if $l/m$ is an integer, because $e^w=1$ holds exactly for $w\in2\pi i\mathbb{Z}$ (in Lean this is Mathlib's lemma
+that $e^{2\pi i/m}$ is a primitive $m$-th root of unity). Suppose $p\zeta^j=p\zeta^k$ with $0\le j<k\le7$. As $p\ne0$
+and $\zeta\ne0$, this gives $\zeta^{k-j}=1$, so $m$ divides $k-j$; but $0<k-j\le7<m$. So the eight numbers are pairwise
+distinct. Moreover $|\zeta|=1$, so $|p\zeta^k|=|p|$ for every $k$, and Lemma~\ref{lem:III-7.15} with $J=\{0,\dots,7\}$,
+$f(k)=p\zeta^k$ and $r=|p|$ shows that the family is convex independent.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:III-7.1}(c)]
+We follow the Lean proof. Let $p\in S$ and suppose $p\ne0$. By induction on $k$, $p\zeta_m^k\in S$ for every
+$k\ge0$: $p\zeta_m^0=p\in S$, and if $p\zeta_m^k\in S$, then $p\zeta_m^{k+1}=e^{2\pi i/m}\,(p\zeta_m^k)\in S$ by the
+hypothesis on~$S$. So $(p\zeta_m^k)_{0\le k\le7}$ is a family of pairwise distinct elements of $S$, and it is convex
+independent by Lemma~\ref{lem:III-7.16}. This contradicts the hypothesis, so every element of $S$ is $0$, that is,
+$S\subseteq\{0\}$.
+\end{proof}
+
+\begin{corollary}[rotations of order at least $8$ in the plane]\label{cor:III-7.17}
+Let $m\ge8$ be an integer, $c$ a point, and $S$ a point set that is invariant under a rotation of order $m$ about $c$,
+that is, under $\rho_{c,2\pi j/m}$ for some integer $j$ with $\gcd(j,m)=1$ (Definition~\ref{def:S-DEF.rotation}).
+General position is not assumed. If $S$ contains no $8$ points in convex position, then $S\subseteq\{c\}$. Consequently
+$N_{\mathrm{rot}}(m,8)=1$ for every $m\ge8$.
+\end{corollary}
+\statusline{written proof, not refereed. The step from Theorem~\ref{thm:III-7.1}(c) to point sets of the plane, with an
+arbitrary centre $c$ and with $j\ne1$, is not in Lean; the words ``Order at least 8: Lean-checked'' of row~D3 rest on
+the complex form, Theorem~\ref{thm:III-7.1}(c)}{none for the planar form (the complex form is
+\lean{RefuteC6.part_a})}{\dirn{archive/es7-2026-10-19/results/ES8SYM/proofs/layers.md} (Lemma~2(a)),
+\dirn{archive/es7-2026-10-19/results/PROOFS20261108}}
+
+\begin{proof}
+By Lemma~\ref{lem:S-DEF.order}(b), $S$ is invariant under $\rho=\rho_{c,2\pi/m}$. Let
+$\kappa(p)=(p_x-c_x)+i(p_y-c_y)$. The map $\kappa$ is a bijection of the plane onto $\mathbb{C}$, with inverse
+$z\mapsto(c_x+\operatorname{Re}z,\ c_y+\operatorname{Im}z)$, and it is affine over~$\mathbb{R}$:
+$\kappa\bigl(\sum_j\lambda_jp_j\bigr)=\sum_j\lambda_j\kappa(p_j)$ whenever $\sum_j\lambda_j=1$. Hence
+$\kappa(\conv Y)=\conv\kappa(Y)$ for every finite set $Y$ of points. In complex form
+$\rho_{c,\theta}(z)=c+e^{i\theta}(z-c)$ (Definition~\ref{def:S-DEF.rotation}), so
+$\kappa(\rho_{c,\theta}(p))=e^{i\theta}\kappa(p)$ for every point $p$ and every $\theta\in\mathbb{R}$. Let
+$\tilde S=\kappa(S)\subseteq\mathbb{C}$. We check the two hypotheses of Theorem~\ref{thm:III-7.1}(c) for $\tilde S$.
+
+\emph{Invariance.} For $z=\kappa(p)$ with $p\in S$ we have $e^{2\pi i/m}z=\kappa(\rho(p))\in\tilde S$, because
+$\rho(p)\in S$.
+
+\emph{No convex independent family.} Let $(z_0,\dots,z_7)$ be a family of pairwise distinct elements of $\tilde S$, and
+suppose that it is convex independent. The points $t_k=\kappa^{-1}(z_k)$, $0\le k\le7$, lie in $S$ and are pairwise
+distinct; let $T=\{t_0,\dots,t_7\}$, a set of $8$ points of $S$. It is in convex position: if
+$t_k\in\conv(T\setminus\{t_k\})$ for some $k$, then
+$z_k=\kappa(t_k)\in\kappa\bigl(\conv(T\setminus\{t_k\})\bigr)=\conv\{z_i:\ i\ne k\}$, and convex independence with
+$I=\{i:\ i\ne k\}$ gives $k\in I$, which is false. So $S$ contains $8$ points in convex position, contrary to the
+hypothesis.
+
+By Theorem~\ref{thm:III-7.1}(c), $\tilde S\subseteq\{0\}$. Since $\kappa(p)=0$ only for $p=c$, $S\subseteq\{c\}$.
+
+For the value: the set $\{c\}$ is a point set in general position (it has fewer than three points), it is invariant
+under every rotation about $c$, and it contains no $8$ points in convex position; so $N_{\mathrm{rot}}(m,8)\ge1$
+(Definition~\ref{def:S-DEF.symmax}). Every $m$-fold symmetric point set has a centre (Definition~\ref{def:S-DEF.symmetric});
+if it contains no convex octagon, it is contained in that one-point set by the first part, so it has at most one
+point. Hence $N_{\mathrm{rot}}(m,8)=1$.
+\end{proof}
+
+\begin{remark}[what is in Lean, and the companion arithmetic]\label{rem:III-7.18}
+(1) Theorem~\ref{thm:III-7.1}(c) assumes neither finiteness nor general position, and of the symmetry only the
+inclusion $\zeta_mS\subseteq S$. Its conclusion allows $S=\emptyset$ and $S=\{0\}$; both satisfy its hypotheses, since
+a family of eight pairwise distinct elements needs eight elements.
+
+(2) The Lean statement is about Mathlib's complex numbers and Mathlib's convex independence of families indexed by
+$\{0,\dots,7\}$, and its file imports nothing from the project's library; so it does not involve the definitions of
+points, general position and convex position of Definitions~\ref{def:S-DEF.point}--\ref{def:S-DEF.convex}. The link
+(the identification of the plane with $\mathbb{C}$, the move of the centre to~$0$, rotations $\rho_{c,2\pi j/m}$ with
+$j\ne1$, and the passage from families to sets in convex position) is the written proof of
+Corollary~\ref{cor:III-7.17}. The draft P1 says the same of this case: the caption of its Table~1
+(\dirn{archive/es7-2026-10-19/results/WRITEUP/P1/p1.tex}) calls the row ``elementary'' and says that a version over
+$\mathbb{C}$ with centre~$0$ is Lean-checked, whose link to the conventions of P1's section on definitions ``is not
+formalized''. The record \dirn{archive/es7-2026-10-19/results/PROOFS20261108} lists the planar form as a written step,
+not in Lean (line~196 of its file \dirn{archive/es7-2026-10-19/results/PROOFS20261108/MAP.tsv}). For heptagons the
+corresponding planar statement, for rotations by $2\pi/m$ with $m\ge7$ about an arbitrary centre, is part of the Lean
+proof of row~C7 (Table~\ref{tab:III-7.map}).
+
+(3) The same file checks the arithmetic of a companion statement for $m=4,5,6,7$, part~(b) of Lemma~2 of
+\dirn{archive/es7-2026-10-19/results/ES8SYM/proofs/layers.md}: for natural numbers $t$ and $e\le1$,
+$65\le4t\iff t\ge17$, $65\le5t+e\iff t\ge13$, $65\le6t\iff t\ge11$ and $65\le7t+e\iff t\ge10$; and also
+$65\le4\cdot16+1$, which shows why the centre has to be excluded for $m=4$. Part~(b) of that lemma, a written proof
+(not refereed), combines this arithmetic with the layer lemma (\S\ref{sec:III-3}), by which the points other than the
+centre of an octagon-free set in general position with $m\in\{4,5,6,7\}$ form $t$ nested regular $m$-gons, and with
+the remark that for even $m$ general position excludes the centre once the set has another point. It concludes that
+such a set with at least $65$ points needs $t\ge17$, $13$, $11$ or $10$ layers, respectively. The header of the Lean
+file says of this geometric input that it ``is NOT formalised here''. The sixfold and sevenfold cases are treated in
+\S\ref{sec:III-5} and~\S\ref{sec:III-6}, the other orders in \S\ref{sec:III-8}.
+
+(4) The record's output file \dirn{archive/es7-2026-10-19/results/ES8SYM/lean/C6check.out} lists, for the Lean form
+of Theorem~\ref{thm:III-7.1}(c) and for the four arithmetic statements of~(3), only the three standard axioms of the
+label Lean-checked (\S\ref{sec:S-DEF.labels}). The record compiled the file with the repository's Lean~4.24.0 and
+Mathlib, and it states that the committed copy differs from the compiled file only in four comment lines
+(\dirn{archive/es7-2026-10-19/results/ES8SYM}, \S9).
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Credits}\label{sec:III-7.credit}
+
+The upper bound of Theorem~\ref{thm:III-7.1}(a) is a consequence of Baek's theorem~\cite[Theorem~1.6]{Bae25} through
+the elementary mirror lemma; Baek's paper states no theorem about symmetric sets
+(Remark~\ref{rem:S-MIRROR.baek-credit}(4)). The record \dirn{archive/es7-2026-10-19/results/ES8SYM} puts it as follows:
+``The mirror bound 46 is Baek's theorem plus the mirror lemma (\S4); Balko and Valtr reported r = 22 by SAT in the
+pseudolinear model (2015).'' (its \S8). There $r$ is the largest size of a set in general position with pairwise
+distinct $x$-coordinates, without a $4$-cap and without $8$ points in convex position, that is, $N(8,4,8)$ of
+Definition~\ref{def:S-MIRROR.etv} (an $8$-cup is a set of $8$ points in convex position, by
+Lemma~\ref{lem:S-MIRROR.cycle}); the report of Balko and Valtr is~\cite{BV15}. The Lean proof uses the repository's adaptation of Baek's Lean
+development~\cite{BaeLean} and bridge files adapted from Schroeder's archive~\cite{Sch26}
+(Remark~\ref{rem:S-MIRROR.port}). For ``the value 46 as a statement about mirror-symmetric sets'', the literature check
+of 1 November 2026 in the same record reports that ``no matching prior result was found in the sources inspected'',
+and it adds: ``This is not a novelty claim.'' (its \S8). The case of rotations of order at least $8$ is elementary;
+the draft P1 marks its row of Table~1 ``elementary''. No priority is claimed for anything in this section.
+
+%----------------------------------------------------------------------------------------------------------------------
+{\small
+\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}@{}}
+\caption{Lean declarations of this section, outside the block S-MIRROR (branch \texttt{main}, commit
+\texttt{997b1f3c9}; the block has its own Table~\ref{tab:S-MIRROR.map}). RTC is
+\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror/ReductionThreeClasses.lean}; LB is
+\dirn{archive/es7-2026-10-19/results/LEANLB20261111/LeanLB}; C6 is
+\dirn{archive/es7-2026-10-19/results/ES8SYM/lean/C6check.lean}. The record
+\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror/axioms.out} lists only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound} for \lean{MirrorOdd.mirror_eight}, \lean{MirrorOdd.mirror_eight_line} and
+\lean{MirrorOdd.mirror_eight'}; the audit file of LB enforces the same three axioms for \lean{LeanLB.mirror46},
+\lean{LeanLB.exists_mirror46}, \lean{LeanLB.lowerBound_of_check} and \lean{LeanLB.card_le_of_check}; for C6 see
+Remark~\ref{rem:III-7.18}(4).}\label{tab:III-7.map}\\
+\toprule
+Statement & Lean declaration(s) & File: line\\
+\midrule
+\endfirsthead
+\toprule
+Statement & Lean declaration(s) & File: line\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Thm.~\ref{thm:III-7.1}(a) & \lean{MirrorOdd.mirror_eight_line} & RTC: 3536\\
+Thm.~\ref{thm:III-7.1}(b) & \lean{LeanLB.exists_mirror46}, \lean{LeanLB.mirror46} & LB/Main.lean: 202, 79\\
+Thm.~\ref{thm:III-7.1}, $N_{\mathrm{refl}}(8)=46$ & \lean{MirrorValues.MirrorMax}, \lean{MirrorValues.max8}
+  & \dirn{archive/es7-2026-10-19/results/MIRRORVALUES20261201/src/MirrorValues/Main.lean}: 17, 86\\
+Thm.~\ref{thm:III-7.1}(c) & \lean{RefuteC6.part_a} & C6: 85\\
+Def.~\ref{def:III-7.2} & \lean{MirrorOdd.Rset}, \lean{MirrorOdd.Aset} & RTC: 3157, 3158\\
+Lem.~\ref{lem:III-7.3} & (a) \lean{MirrorOdd.card_split}; (b) \lean{MirrorOdd.card_A_le}; (c) \lean{MirrorOdd.injOn_x}
+  & RTC: 3160, 3195, 3206\\
+Lem.~\ref{lem:III-7.4} & \lean{MirrorOdd.capacity22g}; \lean{ErdosSzekeres.Omission.BaekGeometry.geometric_capacity22};
+  \lean{ErdosSzekeres.Omission.Baek.capacity22}
+  & RTC: 3371; \dirn{ErdosSzekeres/Omission/BaekGeometry.lean}: 111; \dirn{ErdosSzekeres/Omission/Baek.lean}: 16\\
+Lem.~\ref{lem:III-7.5} & \lean{MirrorOdd.cap_mirror_octagon}, \lean{MirrorOdd.cyc8} & RTC: 1951, 1662\\
+Thm.~\ref{thm:III-7.6} & \lean{MirrorOdd.mirror_eight}; \lean{MirrorOdd.cfg}, \lean{MirrorOdd.sortPt_image}
+  & RTC: 3379; 3143, 3135\\
+Rem.~\ref{rem:III-7.7}(2) & \lean{MirrorOdd.mirror_eight'}, from \lean{MirrorOdd.mirror_even_general} & RTC: 4195, 4158\\
+Def.~\ref{def:III-7.8} & \lean{MirrorOdd.frame}, \lean{MirrorOdd.unframe}; the reflection \lean{MirrorOdd.lineRefl}
+  & RTC: 3442, 3451; 3438\\
+Lem.~\ref{lem:III-7.9} & (a) \lean{MirrorOdd.frame_lineRefl}; (b) \lean{MirrorOdd.orient_frame}; (c)
+  \lean{MirrorOdd.unframe_frame}, \lean{MirrorOdd.frame_unframe}, \lean{MirrorOdd.frame_injective},
+  \lean{MirrorOdd.unframe_injective} & RTC: 3473; 3479; 3459, 3466, 3484, 3489\\
+Lem.~\ref{lem:III-7.10} & \lean{MirrorOdd.transport}, \lean{MirrorOdd.hasConvexNGon_affineMap} & RTC: 3496, 3418\\
+Prop.~\ref{prop:III-7.12} & \lean{LeanLB.mirror46}; the set \lean{LeanLB.setMirN46} and the reflection
+  \lean{LeanLB.lineRefl} & LB/Main.lean: 79; LB/Statement.lean: 66, 41\\
+Prop.~\ref{prop:III-7.12}, (K1)--(K4) & \lean{LeanLB.mirN46_closed}; \lean{LeanLB.mirN46_link},
+  \lean{LeanLB.mirN46_len}; \lean{LeanLB.mirN46_gp}; \lean{LeanLB.mirN46_dp}; the checker \lean{LeanLB.checkAll},
+  \lean{LeanLB.gpOK} & LB/Check/MirN46.lean: 39; 36, 12; 15; 25; LB/Checker.lean: 79, 93\\
+Prop.~\ref{prop:III-7.12}, the transfer & \lean{LeanLB.lowerBound_of_check},
+  \lean{LeanLB.convexSigns_of_convexPosition}; \lean{LeanLB.card_le_of_check}, \lean{LeanLB.runDP_sound}
+  & LB/Bridge.lean: 95, 29; LB/CheckerSound.lean: 240, 143\\
+Lem.~\ref{lem:III-7.14} & \lean{RefuteC6.sphere_subset_extremePoints} & C6: 24\\
+Lem.~\ref{lem:III-7.15} & \lean{RefuteC6.convexIndependent_of_norm_eq} & C6: 43\\
+Lem.~\ref{lem:III-7.16} & \lean{RefuteC6.orbit_injective}, \lean{RefuteC6.orbit_convexIndependent};
+  \lean{RefuteC6.zeta}, \lean{RefuteC6.zeta_prim} & C6: 66, 75; 60, 62\\
+Cor.~\ref{cor:III-7.17} & none (written step) & --\\
+Rem.~\ref{rem:III-7.18}(2), heptagons & \lean{RowC7.upper_big}
+  & \dirn{archive/es7-2026-10-19/results/ROWC7LEAN20261201/src/RowC7/Main.lean}: 105\\
+Rem.~\ref{rem:III-7.18}(3) & \lean{RefuteC6.thr_m4}, \lean{RefuteC6.thr_m5}, \lean{RefuteC6.thr_m6},
+  \lean{RefuteC6.thr_m7}, \lean{RefuteC6.m4_with_centre_counter} & C6: 108, 109, 110, 111, 115\\
+\end{longtable}
+}

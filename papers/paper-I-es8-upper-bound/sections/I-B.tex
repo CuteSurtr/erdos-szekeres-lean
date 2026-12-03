@@ -1,0 +1,403 @@
+% Unit I-B of Paper I (appendix): the state catalogs and the families of omission rows, counts only, and the
+% attribution of the catalog data (CC BY 4.0). Writer draft of 4 December 2026.
+% Sources (repository, branch main @ 997b1f3c9):
+%   math.md:242-308 (sections 2.1-2.2), 320-372 (2.3), 415-417 (3.1), 835-846 and 963-976 (5.1, 5.3), 1019-1052 (6.2),
+%   1131-1135 (6.4), 1268-1272 (7); RESULTS.md:22-27, 75-89, 93, 97, 121; NOTICE:1-29; docs/LICENSING.md:3-46;
+%   docs/THIRD_PARTY.md:44-124, 165-238, 253-256; docs/SCHROEDER-CC-BY-4.0.md:1-11;
+%   ErdosSzekeres/Omission/{Ferrers,BalancedStates,BalancedCatalog,BalancedCatalogData,ResidualStates,ResidualCatalog,
+%   ResidualCatalogData,AdditionalResidualRows,GeneralResidualBlocks}.lean (headers and the lines cited in the table);
+%   experiments/omission-residual-geometry-2026-10-09/README.md:12-23, 101-111;
+%   experiments/omission-cover-certificates-2026-10-10/README.md:1-25;
+%   experiments/omission-residual32-transfer-2026-10-10/README.md:1-62 (table at 46-53) and Transfer.lean:70;
+%   experiments/omission-residual32-bridge2650-2026-10-11/README.md:121-131 (table at 123-130) and Residual32Bridge2650/Rows.lean:36-121;
+%   experiments/omission-residual32-added-rows-2026-10-10/README.md:18-21;
+%   experiments/omission-compact-checker-2026-11-05/CompactChecker/Bridge311Bal.lean:7-19, 193, 216, Fcat62.lean:5-6, 6267;
+%   under archive/es7-2026-10-19/results/: ES305N20261119/FixedStatesZ.lean:1-61, LemmaZ.lean:27-37;
+%   ES303N20261120/LemmaZStar.lean:22-30, BalancedBudgetsZZsN.lean:19-50, 101-107;
+%   FORMAL20261122/res118/lean/Res118/LemmaA.lean:1-59, 157 and Glue.lean:1-23, 39-131;
+%   FORMAL20261122/combined/REMAINS.md:96-100; FORMAL20261122/combined/closure-src/README.md:1-14;
+%   FORMAL20261122/n66-l15-rows/README.md:15-33 and lean/N66R15Geo/{Assembly.lean:144, 286, Final.lean:5-29};
+%   FORMAL20261122/n66-level15/lean/N66G15/Assembly.lean:22-27; N66N20261113/README.md:72-131;
+%   N66N20261113/cubes20261120/README.md:1-24 (line 19); NOVELTY20261115/WATCH_1116.md:77-78.
+%   inv/PLAN.md section 3 (row I-B) and register R-A3, R-A5, R-A7, R-L5, R-L8; inv/CRITIC.md sections 5.1, 6 (#3, #4), 7.
+% Every count printed here is stated by a record, a README or a Lean declaration named in Table tab:I-B.lean; the
+%   counting arguments for 252, 154, 70 and 84 are written here (they agree with the kernel checks of the table).
+% refs out: sec:I-1, sec:I-4, sec:I-5, sec:I-7, sec:I-A, sec:I-C
+% Labels defined here: sec:I-B, sec:I-B.catalogs, sec:I-B.balanced, sec:I-B.residual, sec:I-B.302,
+%   sec:I-B.attribution, sec:I-B.lean, tab:I-B.balanced, tab:I-B.residual, tab:I-B.302, tab:I-B.lean.
+% No theorem, lemma, proposition or definition environment: the statements belong to units I-4, I-5 and I-7; this
+%   appendix gives counts, index ranges, origins and the attribution only.
+
+\section{Catalogs and row families}\label{sec:I-B}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This appendix lists the finite data on which the proofs of $\ES(8)\le310$ and $\ES(8)\le302$ operate: the catalogs of
+states and the families of omission rows. For each family it gives the size, the place in the literal lists of the
+Lean sources, the kind of argument that makes its rows valid and the origin of its data. Table~\ref{tab:I-B.lean}
+names the Lean declarations behind the main counts; the other counts are cited from the records where they appear.
+The appendix gives counts only: it prints no catalog listing and no row support, and the only catalog entries it
+names are states~$0$ and~$1$. States, owners, holes, supports and demands are as defined in
+Section~\ref{sec:I-4}; the certificates that
+use the rows are listed in Section~\ref{sec:I-C}. Subsection~\ref{sec:I-B.attribution} gives the attribution and the
+licences of the catalog data.
+
+\paragraph{Conventions.} A catalog is a literal list of profiles, and \emph{state~$i$} is its entry of index~$i$,
+counted from~$0$. A row is a pair $(S,d)$ of a support~$S$, a set of states, and a demand $d\ge0$; a vector
+$h\in\{0,1\}^V$ of holes on a set~$V$ of states satisfies it if $h(S)=\sum_{i\in S}h_i\ge d$. \emph{Row~$r$} of a
+row catalog is its entry of index~$r$, counted from~$0$, as in the Lean sources and the records; index ranges are
+inclusive. Counts are counts of literal rows, and two rows may have the same support.
+
+\subsection{The state catalogs}\label{sec:I-B.catalogs}
+
+The \emph{profile} of a state is the sequence of column heights $f_1\ge f_2\ge\cdots$ of its down-set of incoming
+labels (Section~\ref{sec:I-4}): $f_a$ is the largest cup coordinate of an incoming label whose cap coordinate is at
+least~$a$, and $f_a=0$ if there is none. The records number the heights from~$0$ and write $f(0),f(1),\dots$ for
+$f_1,f_2,\dots$.
+\begin{itemize}
+\item The \emph{balanced catalog} lists the profiles $(f_1,\dots,f_5)$ of integers with $5\ge f_1\ge\cdots\ge
+  f_5\ge0$; we write $V_{\mathrm B}=\{0,\dots,251\}$ for its states. A nonincreasing sequence of five values in
+  $\{0,\dots,5\}$ is a multiset of size~$5$ drawn from $6$ values, so there are $\binom{6+5-1}{5}=\binom{10}{5}=252$
+  balanced profiles.
+\item The \emph{residual catalog} lists the profiles $(f_1,\dots,f_4)$ of integers with $6\ge f_1\ge\cdots\ge
+  f_4\ge0$ and with $f_1<6$ or $f_2=6$ (Section~\ref{sec:I-4}); we write $V_{\mathrm R}=\{0,\dots,153\}$ for its states.
+  There are $\binom{7+4-1}{4}=\binom{10}{4}=210$ nonincreasing sequences of four values in $\{0,\dots,6\}$. The side
+  condition excludes those with $f_1=6$ and $f_2\le5$, whose tails $(f_2,f_3,f_4)$ are the $\binom{6+3-1}{3}=
+  \binom{8}{3}=56$ nonincreasing sequences of three values in $\{0,\dots,5\}$. So there are $210-56=154$ residual
+  profiles. The literal list stores each of them with a fifth coordinate~$0$ appended.
+\end{itemize}
+Both literal lists keep the order of the archive's catalogs \cite[\dirn{docs/THIRD_PARTY.md}, lines 105--106 and
+183--184]{Repo}. Lean checks that the balanced list has $252$ entries and contains every balanced profile, and that the
+residual list has $154$ entries and contains every residual profile with the appended zero
+(Table~\ref{tab:I-B.lean}). The profiles are pairwise distinct and exactly as many as the entries, so each profile
+occurs exactly once and the lists contain nothing else (this counting step is written here, not in Lean); the states
+are thus in bijection with the profiles, and we identify a state with its profile. In both catalogs state~$0$ is the
+zero profile: it is the state of the point of index~$0$ of every nonempty configuration, which has no incoming pair.
+In the balanced catalog state~$1$ is $(1,0,0,0,0)$, the state of the point of index~$1$, whose only incoming label is
+$(1,1)$ \cite[\dirn{math.md}, \S6.4]{Repo}, \cite[\dirn{archive/es7-2026-10-19/results/ES305N20261119}]{Supp}.
+
+The bound $\ES(8)\le302$ uses four named sets of states (Section~\ref{sec:I-7}):
+\[
+Z=\{f\in V_{\mathrm B}: f_1\le4,\ f_5=0\},\qquad Z^*=\{f\in V_{\mathrm B}: f_1=5,\ f_5\ge1\},
+\]
+\[
+\mathrm{Lo}=\{f\in V_{\mathrm R}: f_1\le4\},\qquad F=V_{\mathrm R}\setminus\mathrm{Lo}=\{f\in V_{\mathrm R}: f_1\ge5\}.
+\]
+A profile in~$Z$ is determined by a nonincreasing $(f_1,\dots,f_4)$ with values in $\{0,\dots,4\}$, a profile
+in~$Z^*$ by a nonincreasing $(f_2,\dots,f_5)$ with values in $\{1,\dots,5\}$, and a profile in~$\mathrm{Lo}$ by a
+nonincreasing $(f_1,\dots,f_4)$ with values in $\{0,\dots,4\}$ (the side condition holds, as $f_1<6$). Each of these
+sets of sequences has $\binom{5+4-1}{4}=\binom{8}{4}=70$ elements. Hence $|Z|=|Z^*|=|\mathrm{Lo}|=70$,
+$|F|=154-70=84$, and $Z\cap Z^*=\varnothing$. Lean checks the four sizes on the literal lists
+(Table~\ref{tab:I-B.lean}).
+
+\subsection{Balanced rows}\label{sec:I-B.balanced}
+
+\begin{table}[htbp]
+\centering\small
+\caption{The 3,131 balanced rows, over the 252 states of the balanced catalog. Origin: archive = Schroeder's
+version-1 archive; project = added in this project.}\label{tab:I-B.balanced}
+\begin{tabular}{@{}l r >{\raggedright\arraybackslash}p{5.4cm} l l@{}}
+\toprule
+rows & count & kind & demand & origin\\
+\midrule
+$0$--$2{,}684$ & $2{,}685$ & cycle rows & $|S|-7$ & archive\\
+$2{,}685$--$3{,}130$ & $446$ & rounded cover cuts & derived & project\\
+\midrule
+$0$--$3{,}130$ & $3{,}131$ & all balanced rows & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A \emph{cycle row} comes from a list of $|S|$ distinct states whose owners, taken in list order, have positive
+orientation on every triple; at most $7$ of these states are occupied in a configuration without a convex octagon, so
+the demand is $|S|-7$ (Section~\ref{sec:I-4}). A \emph{rounded cover cut} is an arithmetic consequence of earlier
+rows, valid for every $0/1$ vector that satisfies them (Section~\ref{sec:I-5}); it needs no geometric hypothesis.%
+\footnote{These are the second version of the project's cuts. An earlier version, $220$ balanced and $402$ residual cuts
+derived from the archive rows \cite[\dirn{experiments/omission-cover-certificates-2026-10-10/README.md}, lines
+11--13]{Repo}, is used by neither bound of this paper.}
+In Lean the $2{,}685$ cycle rows form one literal catalog with its own validity theorem, the $446$ cuts are derived
+from them for every $0/1$ vector, and the catalog that the compact checker reads is the concatenation in the order of
+Table~\ref{tab:I-B.balanced} (Table~\ref{tab:I-B.lean}).
+
+The bound $\ES(8)\le310$ uses the $3{,}131$ rows: no $0/1$ vector with at most $64$ holes satisfies all of them
+(Section~\ref{sec:I-5}), which gives the balanced bound $251-64=187$. The bound $\ES(8)\le302$ uses the same
+$3{,}131$ rows together with the two rows and the two fixed states of Table~\ref{tab:I-B.302} and at most $69$ holes,
+which gives the balanced bound $251-69=182$ (Section~\ref{sec:I-7}).
+
+\subsection{Residual rows}\label{sec:I-B.residual}
+
+\begin{table}[htbp]
+\centering\small
+\caption{The 2,650 residual rows, over the 154 states of the residual catalog. Origin as in
+Table~\ref{tab:I-B.balanced}. Subtotal lines give the prefixes that were catalogs of their own.}\label{tab:I-B.residual}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm} r >{\raggedright\arraybackslash}p{6.1cm}
+  >{\raggedright\arraybackslash}p{1.9cm} l@{}}
+\toprule
+rows & count & kind & demand & origin\\
+\midrule
+$0$--$1{,}186$ except $973$ and $1{,}165$--$1{,}186$ & $1{,}164$ & cycle rows & $|S|-7$ & archive\\
+$973$, $1{,}165$--$1{,}186$ & $23$ & block rows & $|S|-22$ & archive\\
+\emph{$0$--$1{,}186$} & \emph{$1{,}187$} & \emph{the rows of the archive} & & \\
+$1{,}187$--$2{,}294$ & $1{,}108$ & rounded cover cuts & derived & project\\
+\emph{$0$--$2{,}294$} & \emph{$2{,}295$} & \emph{the catalog of the superseded bound $314$} & & \\
+$2{,}295$--$2{,}315$ & $21$ & $20$ cycle rows and $1$ block row, found by a finite search & $|S|-7$; $|S|-22$ &
+project\\
+$2{,}316$--$2{,}339$ & $24$ & block rows on supports of $24$--$26$ states, found by a finite search & $|S|-22$ &
+project\\
+$2{,}340$--$2{,}456$ & $117$ & coupled rows: five families of variants of coupled cores and five single rows & $1$;
+one row $2$ & project\\
+$2{,}457$--$2{,}468$ & $12$ & rounded cover cuts & derived & project\\
+\emph{$0$--$2{,}468$} & \emph{$2{,}469$} & \emph{the frozen catalog of the residual research} & & \\
+$2{,}469$--$2{,}597$ & $129$ & coupled rows: the Sixth row and $128$ images of the Fourth template & $1$ & project\\
+$2{,}598$--$2{,}645$ & $48$ & coupled rows: images of the relaxed Sixth template & $1$ & project\\
+$2{,}646$--$2{,}649$ & $4$ & coupled rows $W_1,\dots,W_4$ & $1$ & project\\
+\midrule
+$0$--$2{,}649$ & $2{,}650$ & all residual rows & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A \emph{block row} has a support on which the admissible pair labels have a checked compression into $\{1,2\}$ that
+increases along every cap triple; by Baek's theorem~\cite{Bae25} at most $22$ of its states are occupied, so its
+demand is $|S|-22$ (Section~\ref{sec:I-4}). A \emph{coupled row} says that the states of its support are not all
+occupied (the demand-two row: that at least two of them are missing). Its proof refutes a propositional formula about
+the owners of these states, all of whose clauses hold in an actual configuration, and Lean checks the refutation
+(Section~\ref{sec:I-4}). The \emph{images} of a template are its transports along injective compatible maps of states;
+the proofs of the rows $W_2$ and $W_4$ also use the bound of a cup label by the source height
+(Section~\ref{sec:I-4}). The index
+ranges and the families are those of the binding tables of the residual bundles
+\cite[\dirn{experiments/omission-residual32-transfer-2026-10-10/README.md}, lines 46--53]{Repo},
+\cite[\dirn{experiments/omission-residual32-bridge2650-2026-10-11/README.md}, lines 123--130]{Repo}, which also
+record that every row from $2{,}469$ on has demand~$1$; that the archive rows consist of $1{,}164$ cycle rows and $23$
+block rows, the latter being rows $973$ and $1{,}165$--$1{,}186$, is stated in
+\cite[\dirn{experiments/omission-residual-geometry-2026-10-09/README.md}, lines 12--23]{Repo}. The other demands
+follow from the kinds of the rows; the demand-two row is a coupled row on fourteen states
+\cite[\dirn{docs/THIRD_PARTY.md}, lines 253--256]{Repo}.
+
+The prefix of $2{,}295$ rows is the residual catalog of the superseded bound $\ES(8)\le314$ (Appendix~\ref{sec:I-A}),
+and the prefix of $2{,}469$ rows is the frozen catalog of the residual research that preceded the $2{,}650$-row
+catalog \cite[\dirn{math.md}, \S\S5.1 and~7]{Repo},
+\cite[\dirn{experiments/omission-residual32-bridge2650-2026-10-11/README.md}, line 44]{Repo}. The bound $\ES(8)\le310$ uses all $2{,}650$ rows: no $0/1$ vector
+with state~$0$ occupied and at most $32$ holes satisfies them (Section~\ref{sec:I-5}), which gives the residual bound
+$153-32=121$. The bound $\ES(8)\le302$ uses the same $2{,}650$ rows together with the families of
+Table~\ref{tab:I-B.302}.
+
+\subsection{Families used only for the bound \texorpdfstring{$\ES(8)\le302$}{ES(8) <= 302}}\label{sec:I-B.302}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Rows and fixed values used only by the bound $\ES(8)\le302$ (Section~\ref{sec:I-7}); $B$ is a bound on
+$N(8,6,6)$. Validity is proved in Lean in every line, under the hypothesis named there.}\label{tab:I-B.302}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.7cm} >{\raggedright\arraybackslash}p{4.6cm}
+  >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+family & support & demand & hypothesis of the validity proof\\
+\midrule
+$Z$-row & $Z\subseteq V_{\mathrm B}$, $70$ states & $70-B$; $16$ with $B=54$ & $N(8,6,6)\le B$\\
+$Z^*$-row & $Z^*\subseteq V_{\mathrm B}$, $70$ states & $70-B$; $16$ with $B=54$ & $N(8,6,6)\le B$\\
+fixed states & states $0$ and $1$ of $V_{\mathrm B}$ occupied, that is $h_0=h_1=0$ & -- & at least two points\\
+bound on $F$ & $F\subseteq V_{\mathrm R}$, $84$ states & $h(F)\ge18$ & none: rows $973$, $1{,}165$, $1{,}167$,
+$1{,}171$, $1{,}175$, $1{,}179$, $1{,}183$, $1{,}186$ and $2{,}315$ of Table~\ref{tab:I-B.residual} have demand $6$
+each and cover every state of~$F$ exactly three times and no state of~$\mathrm{Lo}$, so $3h(F)\ge54$\\
+$\mathrm{Lo}$-row & $\mathrm{Lo}\subseteq V_{\mathrm R}$, $70$ states & $70-B$; $15$ with $B=55$ & $N(8,6,6)\le B$\\
+unit rows & $2{,}025$ rows over $V_{\mathrm R}$ in four blocks $P,Q,U,A$ of $812$, $208$, $35$ and $970$ rows;
+$2{,}021$ distinct supports & $1$ each & the $2{,}025$ CNF texts of the rows are unsatisfiable (hypothesis H-ROWS)\\
+rows of the $N(8,6,6)$ model & $10{,}859$ rows over the $70$ states of that model & $1$ each & the $629$
+row-certificate CNFs are unsatisfiable (hypothesis H-N66R)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here $N(8,6,6)$ is the largest number of points of an $x$-ordered configuration with no $6$-cap, no $6$-cup and no
+convex octagon, called N66 in the records (Section~\ref{sec:I-7}). The balanced bound $182$ uses the $Z$- and
+$Z^*$-rows with $B=54$. The residual bound $118$ uses the bound on~$F$ and the $\mathrm{Lo}$-row with $B=55$ (a
+consequence of $B=54$), that is $h(\mathrm{Lo})\ge15$ (Section~\ref{sec:I-7}). The unit rows are valid for every
+actual configuration if their CNF texts are unsatisfiable; the bound uses them through slice exclusions, in the
+combinations stated in Section~\ref{sec:I-7}. The block sizes and the number of distinct supports are those of
+\cite[\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md}, line 100]{Supp}.
+
+The model of $N(8,6,6)$ has its own catalog of $70$ states: the profiles $(f_1,\dots,f_4)$ with
+$4\ge f_1\ge\cdots\ge f_4\ge0$, of which there are $\binom{8}{4}=70$
+\cite[\dirn{archive/es7-2026-10-19/results/N66N20261113/README.md}, \S2.3]{Supp}. Each of its $10{,}859$ rows says
+that some state of its support is unoccupied; their validity is proved in Lean from the $629$ row-certificate
+verdicts, of which $421$ belong to templates and $208$ to cores. Equivalently, the certified files are $628$ full CNFs
+and, for the template numbered~$208$, a trimmed sub-CNF
+\cite[\dirn{archive/es7-2026-10-19/results/FORMAL20261122/n66-l15-rows/README.md}, lines 15--33]{Supp}. The
+relaxation that contains these rows and allows at most $15$ holes among the $70$ states is refuted on each of the
+$105$ cubes of a cover by the $105$ verdicts of hypothesis H-N66C. So every configuration of that class has at least
+$16$ holes, and $N(8,6,6)\le70-16=54$
+\cite[\dirn{archive/es7-2026-10-19/results/N66N20261113/cubes20261120/README.md}, line 19]{Supp}; in Lean this bound
+holds modulo the $105$ cube verdicts and the $629$ row-certificate verdicts, under trust items E1--E6
+(Section~\ref{sec:I-7}). Two numbers recur with different meanings: $70$ is the size of $Z$, of $Z^*$, of
+$\mathrm{Lo}$ and of the state set of this model, and $208$ is the number of cores, the size of block~$Q$ and the
+number of one template.
+
+\subsection{Attribution and licences}\label{sec:I-B.attribution}
+
+The two state catalogs and the rows of origin ``archive'' in Tables~\ref{tab:I-B.balanced}
+and~\ref{tab:I-B.residual} (the $2{,}685$ balanced cycle lists, the $1{,}164$ residual cycle lists and the $23$
+residual compression records, which give the block rows) are adapted from the following work.
+\begin{quote}
+Michael Schroeder, \emph{Erd\H{o}s--Szekeres: Upper Bounds for Convex Heptagons and Octagons}, version-1 archive of
+19~September 2026, DOI \nolinkurl{10.5281/zenodo.22842891} \cite{Sch26}.\footnote{The repository's licence documents
+say that the archive's README described this identifier as reserved for a Zenodo draft, and they do not assert that
+it resolves \cite[\dirn{docs/LICENSING.md}, lines 38--42]{Repo}. A literature record of November 2026 reads it as a
+public Zenodo record with a single version, version~1 of 19~September 2026
+\cite[\dirn{archive/es7-2026-10-19/results/NOVELTY20261115/WATCH_1116.md}, lines 77--78]{Supp}.} Copyright
+(c) 2026 Michael Schroeder. The profile catalogs, the cycle and block lists, the original certificate data and their
+adaptations are licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0),
+\url{https://creativecommons.org/licenses/by/4.0/}; the original archive code is licensed under the MIT licence.
+\end{quote}
+These terms are those of the repository's notice and licence scope \cite[\dirn{NOTICE}, lines 14--20]{Repo},
+\cite[\dirn{docs/LICENSING.md}, lines 16--17]{Repo}. The notice adds that derived state catalogs and certificate data
+``retain that attribution and license, including when embedded in Lean sources'', and the licence scope places under
+these terms the two catalog files and ``catalog-derived literal data in generated Lean files, JSON files, CNF inputs
+and compressed experiment source bundles'' \cite[\dirn{docs/LICENSING.md}, lines 21--24]{Repo}.
+
+\emph{Changes made in this project.} The catalogs keep the archive's order of profiles, the residual one with its
+trailing zero; the rows of the archive keep their indices, supports, demands and orders; packed integer encodings of
+the rows were added; and the validity of each row of the archive for actual configurations, in the definitions of
+this paper, is proved in Lean (Table~\ref{tab:I-B.lean}) \cite[\dirn{docs/THIRD_PARTY.md}, lines 69--74, 103--109
+and 183--187]{Repo}, \cite[\dirn{experiments/omission-residual-geometry-2026-10-09/README.md}, lines
+101--111]{Repo}. The rows of origin ``project'' were added in the archive's numbering of states. The licence
+ledger says of two of these families, the $21$ rows found by a finite search and the coupled rows, that their derived
+state data keep the CC BY~4.0 attribution \cite[\dirn{docs/THIRD_PARTY.md}, lines 207--210 and 232--234]{Repo}. The
+dated sections of the ledger end on 10~October 2026, and it does not name the images of the relaxed Sixth template,
+the rows $W_1,\dots,W_4$ or the families of Table~\ref{tab:I-B.302}. This paper gives the attribution above for all
+of them and does not decide which of them are derived data in the sense of the licence documents. The ledger also says that the project's tree searches use the catalogs and extend the
+archive's published branch trees with integer certificates found by the project \cite[\dirn{docs/THIRD_PARTY.md},
+lines 59--63]{Repo}; certificate data of Section~\ref{sec:I-C} that derive from those trees carry the same
+attribution.
+
+This appendix prints no catalog listing and no row support; it names only the profiles of states~$0$ and~$1$.
+Catalog-derived data printed in other sections, such as the support of a single row, carry the attribution above. The Lean code adapted from the archive keeps the MIT licence
+and Schroeder's copyright notice; Baek's Lean development of his theorem \cite{BaeLean}, which the block rows use in
+the port distributed with the archive, is under the Apache License~2.0; the project's own code and texts are under
+the Apache License~2.0
+\cite[\dirn{docs/LICENSING.md}, lines 13--19]{Repo}. The repository does not contain the legal code of CC BY~4.0; it
+links to it, \url{https://creativecommons.org/licenses/by/4.0/legalcode} \cite[\dirn{docs/LICENSING.md}, lines
+44--46]{Repo}. No endorsement by the original authors is implied \cite[\dirn{NOTICE}, line 25]{Repo}. The credit for
+the method, namely the omission method, the original state catalogs, the projective reduction, the minimum-slope
+partition and substantial parts of the geometric formalization, is given in Section~\ref{sec:I-1}.
+
+\subsection{Lean declarations behind the main counts}\label{sec:I-B.lean}
+
+Table~\ref{tab:I-B.lean} names, for the main counts of this appendix, the Lean declarations that establish them, with
+their files (from the repository root) and lines; the other counts (the splits $1{,}164+23$ and $2{,}025=812+208+35+970$,
+the $2{,}021$ distinct supports, the $117$ coupled rows and $12$ cuts inside rows $0$--$2{,}468$, the cut counts of
+the earlier version, and the counts $10{,}859$, $629=421+208$ and $105$ of the $N(8,6,6)$ model) are cited from the
+records where they appear. Its last column names an end theorem whose import closure contains the
+declaration: A1 is \lean{ErdosSzekeres.Omission.Compact310.forces_convex_octagon_310}, whose label (row~A1 of
+\dirn{RESULTS.md}) is ``Lean-checked, standard axioms only, no hypotheses: on 10 November 2026 by a compact reflective
+checker, in real mode, with all six gates passed. Not refereed''; 302 is \lean{Combined.es302_verdicts}, whose label
+is ``Lean-checked modulo 2,759 SAT verdicts certified by cake\_lpr'' and ``Not reviewed by any person''
+(\dirn{RESULTS.md}, the bound $\ES(8)\le302$), under trust items E1--E6, of which E3 is tested, not proved
+(Section~\ref{sec:I-7}); ``library'' marks the default library build, whose label (row~B5) is ``Lean-checked (library,
+CI). The larger row bundles in \texttt{experiments/} were checked locally, as their records state''. The hypotheses
+of the declarations that state rows or fixed states for the bound $\ES(8)\le302$ are those of
+Table~\ref{tab:I-B.302}. Two declarations are cited from the mirror
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/closure-src}, which holds byte-for-byte copies of
+generated sources of the compact chain that both end theorems import.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{10.0cm}
+  >{\raggedright\arraybackslash}p{1.5cm}@{}}
+\caption{Lean declarations behind the main counts of this appendix.}\label{tab:I-B.lean}\\
+\toprule
+count & declaration; file and line & closure\\
+\midrule
+\endfirsthead
+\toprule
+count & declaration; file and line & closure\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$252$ balanced profiles generated; every balanced profile among them &
+\lean{ErdosSzekeres.Omission.Ferrers.profile_count}, \lean{ErdosSzekeres.Omission.Ferrers.profiles_cover};
+\dirn{ErdosSzekeres/Omission/Ferrers.lean}: 43, 20 & A1; library\\
+balanced catalog: $252$ entries, every profile present &
+\lean{ErdosSzekeres.Omission.BalancedCatalog.catalog_length},
+\lean{ErdosSzekeres.Omission.BalancedCatalog.catalog_covers}; \dirn{ErdosSzekeres/Omission/BalancedCatalog.lean}:
+19, 23 & A1; library\\
+$154$ residual profiles generated &
+\lean{ErdosSzekeres.Omission.ResidualStates.profile_count}; \dirn{ErdosSzekeres/Omission/ResidualStates.lean}: 119 &
+A1; library\\
+residual catalog: $154$ entries, every profile (with appended zero) present &
+\lean{ErdosSzekeres.Omission.ResidualCatalog.catalog_length},
+\lean{ErdosSzekeres.Omission.ResidualCatalog.catalog_covers}; \dirn{ErdosSzekeres/Omission/ResidualCatalog.lean}:
+17, 21 & A1; library\\
+residual state $0$ occupied &
+\lean{OmissionResidualZeroState.zero_mem_residualOccupied};
+\dirn{experiments/omission-residual32-context-certificates-2026-10-10/ZeroState.lean}: 33 & A1\\
+$2{,}685$ balanced cycle rows &
+\lean{OmissionBalanced.all_geometric_rows};
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/closure-src/BalancedRows.lean}: 89 & A1\\
+$446$ balanced cuts &
+\lean{BalancedCoverCutsV2.all_rows};
+\dirn{experiments/omission-cover-certificates-2026-10-10/BalancedCoverCutsV2.lean}: 3598 & A1\\
+$3{,}131$ balanced rows as the checker reads them &
+\lean{CompactChecker.Bridge311Bal.fcat62_rows}, catalog \lean{CompactChecker.fcat62};
+\dirn{experiments/omission-compact-checker-2026-11-05/CompactChecker/Bridge311Bal.lean}: 193;
+\dirn{experiments/omission-compact-checker-2026-11-05/CompactChecker/Fcat62.lean}: 6267 & A1\\
+$1{,}187$ residual rows of the archive &
+\lean{OmissionResidual.all_geometric_rows};
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/closure-src/ResidualAllGeometry.lean}: 29 & A1\\
+$1{,}108$ residual cuts &
+\lean{ResidualCoverCutsV2.all_rows};
+\dirn{experiments/omission-cover-certificates-2026-10-10/ResidualCoverCutsV2.lean}: 8921 & A1\\
+$21$ residual rows found by search &
+\lean{ErdosSzekeres.Omission.AdditionalResidualRows.all_rows};
+\dirn{ErdosSzekeres/Omission/AdditionalResidualRows.lean}: 79 & A1; library\\
+$24$ residual block rows found by search &
+\lean{ErdosSzekeres.Omission.GeneralResidualBlocks.all_rows};
+\dirn{ErdosSzekeres/Omission/GeneralResidualBlocks.lean}: 124 & A1; library\\
+residual rows $0$--$2{,}468$ (with the $117$ coupled rows and the $12$ cuts) &
+\lean{OmissionResidual32Transfer.all_rows};
+\dirn{experiments/omission-residual32-transfer-2026-10-10/Transfer.lean}: 70 & A1\\
+$129$ coupled rows &
+\lean{ErdosSzekeres.Omission.Residual32AddedRows.all_rows};
+\dirn{experiments/omission-residual32-added-rows-2026-10-10/AddedRows.lean}: 152 & A1\\
+$48$ coupled rows &
+\lean{ErdosSzekeres.Omission.CoupledSixthRelaxedVariants.all_rows};
+\dirn{experiments/omission-residual32-sixth-relaxed-2026-10-10/SixthRelaxedProof/Root.lean}: 63 & A1\\
+rows $W_1,\dots,W_4$ &
+\lean{ErdosSzekeres.Omission.CoupledCoreRankSearchOne.hole_bound} and the same name with \texttt{Two},
+\texttt{Three}, \texttt{Four} in place of \texttt{One}; line 38 of each of the four files
+\dirn{experiments/omission-residual32-rank-certificates-2026-10-10/RankGeometryOne.lean},
+\dirn{experiments/omission-residual32-rank-certificates-2026-10-10/RankGeometryTwo.lean},
+\dirn{experiments/omission-residual32-rank-certificates-2026-10-10/RankGeometryThree.lean},
+\dirn{experiments/omission-residual32-rank-certificates-2026-10-10/RankGeometryFour.lean} & A1\\
+$2{,}650$ residual rows &
+\lean{OmissionResidual32Bridge2650.all_rows_2650};
+\dirn{experiments/omission-residual32-bridge2650-2026-10-11/Residual32Bridge2650/Rows.lean}: 38 & A1\\
+$|Z|=70$ &
+\lean{OmissionZRow.Z_card}; \dirn{archive/es7-2026-10-19/results/ES305N20261119/LemmaZ.lean}: 37 & 302\\
+$|Z^*|=70$ &
+\lean{OmissionZStarRow.Zs_card}; \dirn{archive/es7-2026-10-19/results/ES303N20261120/LemmaZStar.lean}: 30 & 302\\
+$|\mathrm{Lo}|=70$, $|F|=84$ &
+\lean{Res118.Lo_card}, \lean{Res118.F_card};
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/res118/lean/Res118/LemmaA.lean}: 57, 59 & 302\\
+balanced states $0$ and $1$ &
+\lean{OmissionBalancedZF.catalog_zero}, \lean{OmissionBalancedZF.catalog_one},
+\lean{OmissionBalancedZF.zero_mem_occupied}, \lean{OmissionBalancedZF.one_mem_occupied};
+\dirn{archive/es7-2026-10-19/results/ES305N20261119/FixedStatesZ.lean}: 35, 38, 55, 59 & 302\\
+$Z$-row and $Z^*$-row &
+\lean{OmissionBalancedZZsN.z_row_of}, \lean{OmissionBalancedZZsN.zs_row_of};
+\dirn{archive/es7-2026-10-19/results/ES303N20261120/BalancedBudgetsZZsN.lean}: 19, 31 & 302\\
+$h(F)\ge18$ &
+\lean{Res118.hF18}; \dirn{archive/es7-2026-10-19/results/FORMAL20261122/res118/lean/Res118/Glue.lean}: 111 & 302\\
+$\mathrm{Lo}$-row &
+\lean{Res118.lo_row}; \dirn{archive/es7-2026-10-19/results/FORMAL20261122/res118/lean/Res118/LemmaA.lean}: 157 &
+302\\
+$2{,}025$ unit rows &
+\lean{RowGeo.missing_of_unsat}, per block \lean{RowGeo.blockValid_P} (likewise \texttt{Q}, \texttt{U}, \texttt{A}),
+from the printed texts \lean{RowGeo.rowsUnsat_of_texts};
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/res118-rowblocks/lean/RowGeo/Sound.lean}: 274;
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/res118-rowblocks/lean/RowGeo/Blocks.lean}: 52--55, 80 & 302\\
+$10{,}859$ rows of the $N(8,6,6)$ model &
+\lean{N66R15Geo.rowsValid_R15}, from \lean{N66R15Geo.RowCertsUnsat};
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/n66-l15-rows/lean/N66R15Geo/Assembly.lean}: 286, 144 & 302\\
+\end{longtable}
+}

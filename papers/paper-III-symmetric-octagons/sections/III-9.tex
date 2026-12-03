@@ -1,0 +1,1222 @@
+% Unit III-9 of Paper III (papers/paper-III-symmetric-octagons/sections/III-9.tex). Writer draft of 4 December 2026.
+% Content: symmetric sets of 2^(k-2) points: the size rule, the sets for k <= 8, one orbit of rotated clusters, the
+%   Catalan family, and 49 fivefold order types (k = 6). Rows D6, D7, D8 of RESULTS.md (branch main @ 997b1f3c9,
+%   lines 159-161). Statements and labels from RESULTS.md; every Lean declaration named below was read at its line.
+% Sources (repository, branch main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md:144-196 (section D, open problems);
+%   R/SIZERULELEAN20261201 (README.md; src/SizeRule/Main.lean:15-216);
+%   R/THMA20261201/src/SymAll/ReductionThreeClasses.lean:149 (orbit counting; SIZERULELEAN links to this file);
+%   R/PRIMEFOLD (README.md sections 1-9 and the two addenda; compat/lean/L0Check.lean:144; PCompatCore.lean:253, 277;
+%     cluster/PROOFS.md header);
+%   R/SYMSETSLEAN20261201 (README.md; src/SymSets/Basic.lean, Main.lean, Small.lean, Data/D0.lean; tools/gen.py);
+%   R/LEANLB20261111 (README.md sections 1-2; LeanLB/Checker.lean, CheckerSound.lean, Bridge.lean, Geometry.lean,
+%     Statement.lean, Main.lean:116; LeanLB/G/Checker.lean, Sound.lean, Bridge.lean, Approx.lean, Five.lean, Cyclo.lean);
+%   R/CLUSTER8LEAN20261201 (README.md; src/Cluster8/Blow.lean, Polygon.lean, Encode.lean, Rup.lean, Chain.lean, Main.lean);
+%   R/CATALANLEAN20261201 (README.md; src/CatalanSets/Cluster.lean, Count.lean, Blowup.lean, Main.lean, Theorem.lean);
+%   R/CATALAN20261110/README.md; R/SYM16FIVE20261110/README.md;
+%   ErdosSzekeres/LowerBound/{Defs,Stacking,StackUnion,Placement,Triangle}.lean; ErdosSzekeres/ConvexCycleCuts.lean;
+%   inv/PLAN.md 5.6-5.8 and register items R-D2, R-D3, R-P2, R-L3, R-L4, R-L8, R-N3; inv/CRITIC.md 6 (#20-#22),
+%   8.2 (credits for D6) and 9.2 (N2: D8's record is SYMSETSLEAN20261201, not the "same" of main STATUS20261201).
+% refs out (other units): sec:III-6, sec:III-8, sec:III-10, sec:III-11, sec:III-B.
+% refs out (shared blocks of this paper, input by other units): lem:S-DEF.es, def:S-DEF.convex, lem:S-DEF.orient,
+%   def:S-DEF.cap, lem:S-DEF.consecutive, def:S-DEF.invariant, def:S-DEF.rotation, lem:S-DEF.order, rem:S-DEF.centre,
+%   def:S-LAYER.orbit, lem:S-LAYER.orbits, lem:S-LAYER.rotations, lem:S-MIRROR.cycle.
+% Labels defined here: sec:III-9, sec:III-9.setting, sec:III-9.size, sec:III-9.sets, sec:III-9.cluster,
+%   sec:III-9.catalan, sec:III-9.fortynine, sec:III-9.map; eq:III-9.slope; thm:III-9.1 (size rule, D6),
+%   thm:III-9.2 (sets for k <= 8, D6), thm:III-9.3 (one orbit of clusters, D6), thm:III-9.4 (Catalan family, D7),
+%   thm:III-9.5 (49 order types, D8); def:III-9.1 ... def:III-9.10; lem:III-9.1 ... lem:III-9.21;
+%   rem:III-9.1 ... rem:III-9.6; tab:III-9.clauses, tab:III-9.map.
+% Open item for the author (not in the text): D8 corrects a published list; contacting its authors is the owner's
+%   decision (inv/PLAN.md 5.12 item 5).
+
+\section{Symmetric sets of \texorpdfstring{$2^{k-2}$}{2\textasciicircum(k-2)} points: sizes, small cases, clusters,
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, possibly unfinished, not reviewed. The writing of this section was stopped on 4 December 2026 before its writer reported back, so the text may be unfinished; it has not been reviewed. Its statements, status labels, numbers and proofs may contain errors.}
+the Catalan family and fivefold order types}\label{sec:III-9}
+
+By the construction of Erd\H{o}s and Szekeres~\cite{ES61} there are $2^{k-2}$ points in general position without a
+convex $k$-gon (Lemma~\ref{lem:S-DEF.es}(d)), and if $\ES(k)=2^{k-2}+1$, no larger set has this property. This section
+collects the results of rows D6, D7 and D8 of the index \dirn{RESULTS.md} on rotationally symmetric sets of this size
+and close to it.
+\begin{itemize}
+\item \emph{The size rule} (Theorem~\ref{thm:III-9.1}): for $m\ge2$ a set of $2^{m-1}$ points can be invariant under
+  the rotation by $2\pi/m$ about some point exactly when $m$ is a power of~$2$, an odd prime or an odd base-$2$ Fermat
+  pseudoprime. General position is not asked for.
+\item \emph{Sets for $k=3,4,5,6,8$} (Theorem~\ref{thm:III-9.2}): $(k-1)$-fold symmetric sets of $2^{k-2}$ points in
+  general position without a convex $k$-gon.
+\item \emph{Rotated clusters} (Theorem~\ref{thm:III-9.3}): tiny copies of a generic cluster of at least $15$ points,
+  placed at the vertices of a regular octagon and turned with them, contain $9$ points in convex position. So one
+  orbit of such clusters of $16$ points does not give $128$ points without a convex $9$-gon.
+\item \emph{The Catalan family} (Theorem~\ref{thm:III-9.4}): for $h\ge1$ and $m=2h+1$ there is an $m$-fold symmetric
+  set of $m\bigl(\operatorname{Cat}(h+1)-\operatorname{Cat}(h)\bigr)+1$ points in general position with no $m+1$ points
+  in convex position.
+\item \emph{Fivefold order types} (Theorem~\ref{thm:III-9.5}): $49$ fivefold symmetric $16$-point sets in general
+  position without a convex hexagon, with pairwise different order types, also up to reflection.
+\end{itemize}
+All five are Lean-checked without hypotheses; the proof of Theorem~\ref{thm:III-9.3} contains a SAT refutation whose
+every step the Lean kernel checks. Each theorem is stated in the form of its Lean declaration, and its status line
+quotes the index. The proofs below follow the Lean proofs lemma by lemma; they are expositions, written and not
+refereed, and where a statement is Lean-checked, the Lean check, as recorded, is the evidence. Table~\ref{tab:III-9.map}
+at the end of the section lists the Lean declarations with their files and lines. Where a step is checked by the Lean
+kernel through evaluation of a finite computation, we say which finite statement is evaluated and why it implies the
+claim; the data are in the records named in the status lines, and the point sets are described in
+Section~\ref{sec:III-B}.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Conventions and two tools}\label{sec:III-9.setting}
+
+Throughout, $O=(0,0)$, a point is written $p=(p_x,p_y)$, and $\rho_{c,\theta}$ is the rotation by $\theta$ about $c$
+(Definition~\ref{def:S-DEF.rotation}); invariance is that of Definition~\ref{def:S-DEF.invariant}, and caps and cups
+are those of Definition~\ref{def:S-DEF.cap}. The Lean statements of this section use the rotation by $2\pi/m$ about one
+centre: about some point in the size rule, and about $O$ elsewhere. By Lemma~\ref{lem:S-DEF.order}(b), a set is
+invariant under a rotation of order $m$ about $c$ if and only if it is invariant under $\rho_{c,2\pi/m}$, and by
+Remark~\ref{rem:S-DEF.centre} statements about the centre $O$ hold for every centre. These two translations are written
+proofs of the shared definitions, not parts of the Lean statements; where we use them, we say so.
+
+\begin{definition}[slopes]\label{def:III-9.1}
+For points $p,q$ with $p_x<q_x$, the \emph{slope} of the pair is $\sigma(p,q)=(q_y-p_y)/(q_x-p_x)$. Let
+$s\in\mathbb{R}$. The pair has \emph{slope below $s$} if $q_y-p_y<s\,(q_x-p_x)$, that is, $\sigma(p,q)<s$, and
+\emph{slope above $s$} if $q_y-p_y>s\,(q_x-p_x)$. A finite set $T$ has \emph{slopes below~$s$} (\emph{above~$s$}) if
+every pair $p,q\in T$ with $p_x<q_x$ has slope below (above)~$s$, and $T$ has \emph{distinct abscissae} if its points
+have pairwise distinct $x$-coordinates.
+\end{definition}
+
+For points $a,b,d$ with $a_x<b_x<d_x$, write $b-a=(b_x-a_x)\,(1,\sigma(a,b))$ and $d-b=(d_x-b_x)\,(1,\sigma(b,d))$. Then
+$\orient(a,b,d)=\det(b-a,\,(b-a)+(d-b))=\det(b-a,d-b)$, and $\sigma(a,d)$ is the average of $\sigma(a,b)$ and
+$\sigma(b,d)$ with the positive weights $(b_x-a_x)/(d_x-a_x)$ and $(d_x-b_x)/(d_x-a_x)$. This gives
+\begin{equation}\label{eq:III-9.slope}
+\begin{aligned}
+  \orient(a,b,d)&=(b_x-a_x)(d_x-b_x)\bigl(\sigma(b,d)-\sigma(a,b)\bigr)
+  =(b_x-a_x)(d_x-a_x)\bigl(\sigma(a,d)-\sigma(a,b)\bigr)\\
+  &=(d_x-a_x)(d_x-b_x)\bigl(\sigma(b,d)-\sigma(a,d)\bigr).
+\end{aligned}
+\end{equation}
+In particular $(a,b,d)$ is counterclockwise if and only if $\sigma(a,b)<\sigma(b,d)$, and then
+$\sigma(a,b)<\sigma(a,d)<\sigma(b,d)$; along a cup, listed by increasing $x$-coordinate, the slopes of consecutive pairs
+increase, and along a cap they decrease. The Lean proofs use these identities in cross-multiplied form.
+
+\begin{lemma}[triangle test]\label{lem:III-9.1}
+Let $a,b,c,d$ be points and $\varepsilon\in\{1,-1\}$ with
+\[
+  \varepsilon\orient(a,b,c)>0,\quad\varepsilon\orient(a,b,d)>0,\quad\varepsilon\orient(b,c,d)>0,\quad
+  \varepsilon\orient(c,a,d)>0.
+\]
+Then $d\in\conv\{a,b,c\}$. Consequently, if a finite set $P$ is in convex position and $a,b,c,d\in P$ with
+$d\notin\{a,b,c\}$, the four inequalities do not all hold.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{CatalanSets.catalan_rule}, row~D7)}{\lean{ErdosSzekeres.LowerBound.mem_convexHull_of_orient},
+\lean{ErdosSzekeres.ConvexPosition.not_mem_convexHull_triple}}{\dirn{ErdosSzekeres/LowerBound/Triangle.lean}}
+
+\begin{proof}
+Expanding both sides gives the identities
+\begin{gather*}
+  \orient(a,b,c)\,d=\orient(b,c,d)\,a+\orient(c,a,d)\,b+\orient(a,b,d)\,c,\\
+  \orient(b,c,d)+\orient(c,a,d)+\orient(a,b,d)=\orient(a,b,c)
+\end{gather*}
+(Cramer's rule; the second holds because its left side is an affine function of $d$ with linear part
+$\det(c-b,\cdot)+\det(a-c,\cdot)+\det(b-a,\cdot)=0$, and it equals $\orient(b,c,a)=\orient(a,b,c)$ at $d=a$). Dividing
+by $\orient(a,b,c)$ writes $d$ as a combination of $a,b,c$ whose three weights have the sign of $\varepsilon$ in
+numerator and denominator, hence are positive, and sum to~$1$. So $d\in\conv\{a,b,c\}\subseteq\conv(P\setminus\{d\})$,
+which convex position (Definition~\ref{def:S-DEF.convex}) excludes when $a,b,c,d\in P$ and $d\notin\{a,b,c\}$.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The size rule}\label{sec:III-9.size}
+
+An \emph{odd base-$2$ Fermat pseudoprime} is an odd integer $m>1$ that is not prime and divides $2^{m-1}-1$. In Lean
+this is Mathlib's \nolinkurl{Nat.FermatPsp}~$m$~$2$, whose definition asks for $m\mid2^{m-1}-1$, $m$ not prime and
+$m>1$, together with the condition that $m$ is odd. The smallest one is $341=11\cdot31$. For a map $f$ of a set into
+itself, the \emph{minimal period} of $y$ is the least $n\ge1$ with $f^n(y)=y$, as in the shared block on the layer
+lemma.
+
+\begin{lemma}[orbit counting]\label{lem:III-9.2}
+Let $m\ge2$, let $c$ be a point and let $S$ be a finite set invariant under $\rho=\rho_{c,2\pi/m}$. Then $m$ divides
+$|S\setminus\{c\}|$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{SizeRule.size_rule}, row~D6)}{\lean{SizeRule.dvd_erase}, with
+\lean{ErdosSzekeres.SymReduction.orbit_select_minimalPeriod}}{\dirn{archive/es7-2026-10-19/results/SIZERULELEAN20261201};
+\dirn{archive/es7-2026-10-19/results/THMA20261201/src/SymAll}}
+
+\begin{proof}
+We follow the Lean proof. It uses the complex form $\rho(z)=c+w(z-c)$ with $w=e^{2\pi i/m}$, a primitive $m$-th root
+of unity (Definition~\ref{def:S-DEF.rotation} and Lemma~\ref{lem:S-DEF.order}(c)). As $w\ne0$, $\rho$ is injective; as
+$w\ne1$, $\rho(z)=z$ only for $z=c$; and $\rho^n(z)=c+w^n(z-c)$ for $n\in\mathbb{N}$. Hence $S'=S\setminus\{c\}$ is
+$\rho$-invariant (if $y\in S'$ and $\rho(y)=c=\rho(c)$, then $y=c$), and for $y\in S'$ we have $\rho^n(y)=y$ if and only
+if $w^n=1$, that is, if and only if $m\mid n$; so every $y\in S'$ has minimal period $m$. These are also
+Lemma~\ref{lem:S-LAYER.rotations}(d) and~(e).
+
+It remains to show: if a finite set $X$ is invariant under a map $f$ that is injective on $X$, and every point of $X$
+has minimal period $p\ge1$, then $p$ divides $|X|$. We use strong induction on $|X|$; for $X=\emptyset$ there is
+nothing to show. Otherwise take $y\in X$ and its orbit segment $Y=\{f^i(y):0\le i<p\}$
+(Definition~\ref{def:S-LAYER.orbit}). By Lemma~\ref{lem:S-LAYER.orbits}(a), (c) and~(d), $Y\subseteq X$, $Y$ is
+$f$-invariant and $|Y|=p$. The set $X\setminus Y$ is $f$-invariant: if $z\in X\setminus Y$ and $f(z)=f^i(y)$ with
+$0\le i<p$, then injectivity gives $z=f^{i-1}(y)$ if $i\ge1$, and $z=f^{p-1}(y)$ if $i=0$ (as $f(f^{p-1}(y))=y$); both
+contradict $z\notin Y$. Its points still have minimal period $p$, and $|X\setminus Y|<|X|$, so $p$ divides
+$|X\setminus Y|=|X|-p$, hence $|X|$. Applied to $X=S'$, $f=\rho$ and $p=m$, this proves the lemma.
+\end{proof}
+
+\begin{lemma}[concentric regular polygons]\label{lem:III-9.3}
+Let $m\ge2$ and $t\in\mathbb{N}$. The set
+$A=\{\operatorname{polar}(O,r,2\pi k/m):\ r\in\{1,\dots,t\},\ 0\le k<m\}$ has $mt$ points and does not contain $O$, and
+both $A$ and $A\cup\{O\}$ are invariant under $\rho_{O,2\pi/m}$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{SizeRule.size_rule}, row~D6)}{\lean{SizeRule.exists_set}, with
+\lean{SizeRule.rot_pt} and \lean{SizeRule.pt_inj}}{\dirn{archive/es7-2026-10-19/results/SIZERULELEAN20261201}}
+
+\begin{proof}
+By the addition theorems, $\rho_{O,2\pi/m}(\operatorname{polar}(O,r,\theta))=\operatorname{polar}(O,r,\theta+2\pi/m)$;
+for $k=m-1$ the angle $2\pi$ gives the point with $k=0$. So $A$ is invariant, and so is $A\cup\{O\}$, since $O$ is
+fixed. If $\operatorname{polar}(O,r,2\pi k/m)=\operatorname{polar}(O,r',2\pi k'/m)$ with $r,r'\ge1$ and $0\le k,k'<m$,
+the sums of the squares of the coordinates give $r^2=r'^2$, so $r=r'$; dividing by $r$, the cosines and the sines
+agree, so $e^{2\pi ik/m}=e^{2\pi ik'/m}$, and $k=k'$ because $e^{2\pi i/m}$ has order exactly $m$. So the $mt$ pairs
+$(r,k)$ give distinct points. Finally $O\notin A$, because $r\ge1$ and $\cos^2\theta+\sin^2\theta=1$.
+\end{proof}
+
+\begin{theorem}[the size rule]\label{thm:III-9.1}
+Let $m\ge2$. There are a point $c$ and a set $S$ of $2^{m-1}$ points that is invariant under the rotation
+$\rho_{c,2\pi/m}$ if and only if $m$ is a power of~$2$, or $m$ is odd and $m$ is a prime or a base-$2$ Fermat
+pseudoprime.
+\end{theorem}
+\statusline{row~D6: Size rule: Lean-checked since 1 Dec (SIZERULELEAN20261201, no hypotheses; its core since 2
+Nov)}{\lean{SizeRule.size_rule}; the earlier core, over $\mathbb{C}$ with centre $0$: \lean{L0Check.L0_rot},
+\lean{PCompat.classification}}{\dirn{archive/es7-2026-10-19/results/SIZERULELEAN20261201};
+\dirn{archive/es7-2026-10-19/results/PRIMEFOLD}}
+
+\begin{proof}
+We follow the Lean proof. Write $\rho=\rho_{c,2\pi/m}$.
+
+($\Rightarrow$) Let $S$ be $\rho$-invariant with $|S|=2^{m-1}$. By Lemma~\ref{lem:III-9.2}, $m$ divides
+$|S\setminus\{c\}|$. If $c\in S$, then $|S\setminus\{c\}|=2^{m-1}-1$, so $m\mid2^{m-1}-1$. Then $m$ is odd: otherwise
+$2\mid m\mid2^{m-1}-1$, while $2\mid2^{m-1}$ as $m\ge2$, so $2\mid1$. If $m$ is not prime, then $m>1$ is not prime and
+divides $2^{m-1}-1$, so it is a base-$2$ Fermat pseudoprime. If $c\notin S$, then $m\mid2^{m-1}$, and every divisor of
+the power $2^{m-1}$ of the prime $2$ is a power of~$2$.
+
+($\Leftarrow$) Let $m=2^j$. Since $j<2^j$, we have $j\le2^j-1=m-1$, so $m$ divides $2^{m-1}$; write $2^{m-1}=mt$.
+Lemma~\ref{lem:III-9.3} gives the set $A$ of $mt=2^{m-1}$ points, invariant under $\rho_{O,2\pi/m}$; take $c=O$.
+
+Let $m$ be odd. If $m$ is prime, then $m\ne2$, so $m$ does not divide $2$, and Fermat's little theorem gives
+$2^{m-1}\equiv1\pmod m$; if $m$ is a base-$2$ Fermat pseudoprime, $m\mid2^{m-1}-1$ by definition. In both cases write
+$2^{m-1}-1=mt$; the set $A\cup\{O\}$ of Lemma~\ref{lem:III-9.3} has $mt+1=2^{m-1}$ points and is invariant under
+$\rho_{O,2\pi/m}$; take $c=O$.
+\end{proof}
+
+\begin{remark}[readings, values and antecedents]\label{rem:III-9.1}
+(a) \emph{Order $m$.} By Lemma~\ref{lem:S-DEF.order}(b), the theorem holds with ``invariant under a rotation of order
+$m$ about $c$'' in place of ``invariant under $\rho_{c,2\pi/m}$'', which is the form of row D6 (written proof, not
+refereed; it rests on the shared lemma, whose direction from $\rho_{c,2\pi j/m}$ to $\rho_{c,2\pi/m}$ is Lean-checked only
+for the orders named there).
+
+(b) \emph{No general position.} Neither the theorem nor row D6 asks for general position. That generic radii and
+phases give such sets in general position is a ``paper argument'' of PRIMEFOLD, \S1, and is not covered by the Lean
+check (SIZERULELEAN20261201, \S3); we do not use it. The proof shows more: an invariant set of $2^{m-1}$ points contains
+its centre if $m$ is odd and does not contain it if $m$ is even.
+
+(c) \emph{Values.} With $m=k-1$, the size $2^{k-2}$ is possible for $k=3,4,5,6,8,9,12,14,17,18,20,\dots$, and for
+$k=342,562,646$ from the pseudoprimes $m=341,561,645$ (PRIMEFOLD, \S1); it is not possible for $k=7$, since $6$ is
+neither odd nor a power of~$2$ ($32\equiv2\pmod6$). The records check in Lean that $341=11\cdot31$ is a base-$2$
+Fermat pseudoprime (\dirn{archive/es7-2026-10-19/results/PRIMEFOLD/compat/lean/PCompatCore.lean}, and a control file of
+SIZERULELEAN20261201); an exact computation of PRIMEFOLD, \S1, lists the $m<3000$ for which the size is possible.
+
+(d) \emph{Antecedents.} ``The rule is elementary: orbit counting plus Fermat's little theorem.'' (PRIMEFOLD, \S1.)
+Subercaseaux, Mackey, Qian and Heule~\cite[\S6.2]{SMQH25} apply the same orbit count to $32$ points, and Mackey's
+$16$-point layer formations~\cite{Mac25} are the same count for $16$ points (PRIMEFOLD, \S1). For the rule stated for
+all $k$, the record PRIMEFOLD found no matching prior result in the sources it inspected (\S8 there); this is a dated
+search, not a priority claim. An earlier Lean development of the core (\dirn{archive/es7-2026-10-19/results/PRIMEFOLD/compat/lean}),
+over $\mathbb{C}$ with centre $0$, proves the orbit count, the classification of the $m$ with $2^{m-1}\equiv0$ or
+$1\pmod m$, and the forward direction; Fermat's little theorem enters only in SIZERULELEAN20261201.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The sets for \texorpdfstring{$k\le8$}{k <= 8}}\label{sec:III-9.sets}
+
+The sets of Theorem~\ref{thm:III-9.2} below, and those of Theorem~\ref{thm:III-9.5} and of row D4
+(Section~\ref{sec:III-8}), are checked in Lean by one programme: the kernel evaluates a Boolean programme on explicit
+data, and a soundness lemma turns the value \emph{true} into the geometric statement. We describe the programme and its
+soundness here.
+
+\begin{definition}[the anchor check]\label{def:III-9.2}
+Let $L=(\ell_1,\dots,\ell_n)$ be a finite list of \emph{items}, let $\operatorname{op}$ be a Boolean function of three
+items and $\operatorname{ab}$ a Boolean function of two items, and let $B\in\mathbb{N}$.
+\begin{enumerate}[label=(\alph*)]
+\item $L$ passes the \emph{general-position check} if $\operatorname{ab}(a,b)$ or $\operatorname{ab}(b,a)$ holds
+  whenever $a$ comes before $b$ in $L$, and $\operatorname{op}(a,b,c)$ or $\operatorname{op}(a,c,b)$ holds whenever
+  $a,b,c$ come in this order in $L$.
+\item For an item $p$ of $L$, let $q_1,\dots,q_r$ be the items $q$ of $L$ with $\operatorname{ab}(p,q)$, sorted by
+  insertion with the comparison ``$a$ before $b$ if $\operatorname{op}(p,a,b)$''. For $1\le i<l\le r$ put
+  \[
+    V(i,l)=1+\max\bigl(\{1\}\cup\{V(i',i):\ 1\le i'<i,\ \operatorname{op}(q_{i'},q_i,q_l)\}\bigr).
+  \]
+  The item $p$ \emph{passes as an anchor with bound $B$} if $\operatorname{op}(p,q_i,q_l)$ and $V(i,l)\le B$ hold for
+  all $1\le i<l\le r$.
+\item $L$ passes the \emph{anchor check with bound $B$} if every item of $L$ passes as an anchor with bound $B$.
+\end{enumerate}
+In the \emph{integer form}, the items are points of $\mathbb{N}^2$, $\operatorname{op}(a,b,c)$ means $\orient(a,b,c)>0$,
+computed in integers, $\operatorname{ab}(p,q)$ means that $q$ comes after $p$ in the lexicographic order of
+($y$-coordinate, $x$-coordinate), and the general-position check asks instead that the items be pairwise distinct and
+that $\orient(a,b,c)\ne0$ for any three of them in list order; for these exact tests the two forms of the check say the
+same.
+\end{definition}
+
+The number $V(i,l)$ is the length of a longest list $\dots,q_i,q_l$, taken from $q_1,\dots,q_r$ in this order, whose
+consecutive triples satisfy $\operatorname{op}$; the programme computes the values $V(\cdot,l)$ for $l=2,\dots,r$ in turn
+and stops as soon as one exceeds~$B$. Only the inequality proved in the last step of the next proof is used.
+
+\begin{lemma}[the anchor check is sound]\label{lem:III-9.4}
+Let $L$, $\operatorname{op}$, $\operatorname{ab}$ and $B$ be as in Definition~\ref{def:III-9.2}, with $B\ge1$ and
+$n\ge3$, and let $\varphi$ map items to points. Assume:
+\begin{enumerate}[label=(\roman*)]
+\item $\operatorname{op}(a,b,c)$ implies $\orient(\varphi(a),\varphi(b),\varphi(c))>0$, for all items $a,b,c$ of $L$;
+\item $\operatorname{op}(b,c,a)=\operatorname{op}(a,b,c)$ for all items $a,b,c$;
+\item there is a map $\eta$ from the items to a linearly ordered set with $\eta(p)<\eta(q)$ whenever
+  $\operatorname{ab}(p,q)$ holds for items $p,q$ of $L$.
+\end{enumerate}
+If $L$ passes the general-position check and the anchor check with bound $B$, then the set
+$\varphi(L)=\{\varphi(\ell_1),\dots,\varphi(\ell_n)\}$ has $n$ points, is in general position and has no $B+2$ points in
+convex position.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{SymSets.fortyNine}, row~D8, of \lean{SymSets.primeFoldSets}, row~D6, and of
+the seven theorems of row~D4)}{\lean{LeanLB.G.lowerBound}, \lean{LeanLB.G.card_le_of_check},
+\lean{LeanLB.G.convexSigns_of_convexPosition}; integer form \lean{LeanLB.lowerBound_of_check},
+\lean{LeanLB.card_le_of_check}, \lean{LeanLB.convexSigns_of_convexPosition}}{\dirn{archive/es7-2026-10-19/results/LEANLB20261111}}
+
+\begin{proof}
+We follow the Lean proof, in four steps.
+
+\emph{Points.} By (iii), $\operatorname{ab}(a,a)$ never holds, so by the general-position check the items of $L$ are
+pairwise distinct. For pairwise distinct items $a,b,c$, the check gives $\operatorname{op}$ for one of the two cyclic
+classes of orderings of $\{a,b,c\}$, so by (ii) $\operatorname{op}(a,b,c)$ or $\operatorname{op}(a,c,b)$, and by (i) and
+Lemma~\ref{lem:S-DEF.orient}(a), $\orient(\varphi(a),\varphi(b),\varphi(c))\ne0$. If $\varphi(a)=\varphi(b)$ for distinct
+items $a,b$, a third item $c$ (there is one, as $n\ge3$) would give a vanishing orientation. So $\varphi$ is injective
+on $L$, $\varphi(L)$ has $n$ points, and it is in general position by Lemma~\ref{lem:S-DEF.orient}(b).
+
+\emph{The four-point condition.} Let $T\subseteq\varphi(L)$ be in convex position and let $U$ be the set of items $a$
+with $\varphi(a)\in T$. We claim: if $p,a,b,c\in U$ satisfy $\operatorname{op}(p,a,b)$, $\operatorname{op}(p,a,c)$ and
+$\operatorname{op}(p,b,c)$, then $\operatorname{op}(a,b,c)$. By (i) the three hypotheses give positive orientations, so
+$p,a,b,c$ are pairwise distinct. If $\operatorname{op}(a,b,c)$ failed, then $\operatorname{op}(a,c,b)$ and
+$\orient(\varphi(a),\varphi(b),\varphi(c))<0$. With $\orient(\varphi(p),\varphi(a),\varphi(c))>0$,
+$\orient(\varphi(p),\varphi(a),\varphi(b))>0$, $\orient(\varphi(a),\varphi(c),\varphi(b))>0$ and
+$\orient(\varphi(c),\varphi(p),\varphi(b))=\orient(\varphi(p),\varphi(b),\varphi(c))>0$, Lemma~\ref{lem:III-9.1} (with
+$\varepsilon=1$ and the triangle $\varphi(p),\varphi(a),\varphi(c)$) excludes that $T$ is in convex position.
+
+\emph{A chain.} Suppose that $T$ has $B+2\ge3$ points. By (iii), let $p\in U$ have least $\eta(p)$. For
+$u\in U\setminus\{p\}$, the general-position check gives $\operatorname{ab}(p,u)$ or $\operatorname{ab}(u,p)$, and the
+latter would give $\eta(u)<\eta(p)$. So $U\setminus\{p\}$ lies in the list $q_1,\dots,q_r$ of the anchor $p$, where its
+$B+1$ items occur, in the order of that list, as $u_1,\dots,u_{B+1}$. As $p$ passes as an anchor,
+$\operatorname{op}(p,u_i,u_l)$ for all $i<l$, and the four-point condition gives $\operatorname{op}(u_i,u_{i+1},u_{i+2})$
+for all $i\le B-1$.
+
+\emph{The programme.} By induction on $s\ge2$: if $x_1,\dots,x_s$ are items of $q_1,\dots,q_r$ in the order of that
+list with $\operatorname{op}(x_j,x_{j+1},x_{j+2})$ for all $j\le s-2$, and $x_{s-1}=q_i$, $x_s=q_l$, then $V(i,l)\ge s$.
+For $s=2$ this holds by definition. For $s\ge3$ let $x_{s-2}=q_{i'}$; then $i'<i$ and $\operatorname{op}(q_{i'},q_i,q_l)$,
+and by induction $V(i',i)\ge s-1$, so $V(i,l)\ge1+(s-1)$. Applied to $u_1,\dots,u_{B+1}$ (with $B+1\ge2$), this gives a
+value $V(i,l)\ge B+1$, which contradicts the anchor check. So $\varphi(L)$ has no $B+2$ points in convex position.
+\end{proof}
+
+For the integer form, (i) holds when $\varphi$ is an affine map that multiplies every orientation by one positive
+constant, (ii) holds because orientation is invariant under cyclic permutation, and (iii) holds with the lexicographic
+order itself. For the fivefold sets the items carry exact coordinates and certified integer approximations, as
+follows. Write $\zeta=e^{2\pi i/5}$, $t=2\cos(2\pi/5)$ and $s=\sin(2\pi/5)$, and identify $x+iy$ with the point $(x,y)$.
+
+\begin{lemma}[fivefold coordinates and certified tests]\label{lem:III-9.5}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item $t=(\sqrt5-1)/2$, $t^2=1-t$ and $s>0$. For $w\in\mathbb{Z}^5$, the point $\sum_{j<5}w_j\zeta^j$ is $(X/2,\,sY)$ with
+  $X=(2w_0-w_2-w_3)+(w_1+w_4-w_2-w_3)\,t$ and $Y=(w_1-w_4)+(w_2-w_3)\,t$.
+\item For every $m\ge1$ and $w\in\mathbb{Z}^m$, $\rho_{O,2\pi/m}\bigl(\sum_{j<m}w_j\zeta_m^j\bigr)=\sum_{j<m}w'_j\zeta_m^j$,
+  where $\zeta_m=e^{2\pi i/m}$ and $w'=(w_{m-1},w_0,\dots,w_{m-2})$ is the cyclic shift of $w$.
+\item Let $D=2^{80}$ and let $\mathrm{lo}$ be the integer recorded in Lean with $\mathrm{lo}/D<t<(\mathrm{lo}+1)/D$.
+  An \emph{item} is a pair of an exact point, given by $(X,Y)$ with $X,Y\in\mathbb{Z}+\mathbb{Z}t+\mathbb{Z}t^2$, and a
+  pair $(\tilde U,\tilde V)\in\mathbb{N}^2$; its point is $\varphi=(X/2,sY)$. For integers $\mathrm{sc}>0$ (the scale),
+  $s_0,s_1$ (the shifts) and $M\ge0$, the item is \emph{certified} if integer inequalities, derived from the bounds on
+  $t$, give $|\tilde U-s_0-\mathrm{sc}\,X|\le1$ and $|\tilde V-s_1-\mathrm{sc}\,Y|\le1$, and if $\tilde U,\tilde V\le M$.
+  For certified items $a,b,c,p,q$:
+  \begin{enumerate}[label=(\roman*)]
+  \item if $(\tilde U_b-\tilde U_a)(\tilde V_c-\tilde V_a)-(\tilde V_b-\tilde V_a)(\tilde U_c-\tilde U_a)>8M+8$, then
+    $\orient(\varphi_a,\varphi_b,\varphi_c)>0$;
+  \item if $\tilde V_p+\tilde U_p+4<\tilde V_q+\tilde U_q$, then $Y_p+X_p<Y_q+X_q$.
+  \end{enumerate}
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{SymSets.fortyNine}, row~D8, and of the five- and sevenfold theorems of
+row~D4)}{\lean{LeanLB.G.t5_eq}, \lean{LeanLB.G.t5_bounds}, \lean{LeanLB.G.cycPoint_five}, \lean{LeanLB.rot_cycPoint},
+\lean{LeanLB.G.certOK_sound}, \lean{LeanLB.G.opA_sound}, \lean{LeanLB.G.abA_sound}}{\dirn{archive/es7-2026-10-19/results/LEANLB20261111}}
+
+\begin{proof}
+(a) Lean derives $t=(\sqrt5-1)/2$ from $\cos(\pi/5)=(1+\sqrt5)/4$ and $\cos2x=2\cos^2x-1$; then $t^2=1-t$. Further
+$\cos(2\pi/5)=\cos(8\pi/5)=t/2$, $\cos(4\pi/5)=\cos(6\pi/5)=(-1-t)/2$ (as $2(t/2)^2-1=(-1-t)/2$),
+$\sin(8\pi/5)=-s$, $\sin(4\pi/5)=st$ and $\sin(6\pi/5)=-st$; summing $w_j(\cos(2\pi j/5),\sin(2\pi j/5))$ gives the
+formula, and $s>0$ as $0<2\pi/5<\pi$.
+
+(b) The rotation multiplies by $\zeta_m$, and $\zeta_m\cdot\zeta_m^{j}=\zeta_m^{j+1}$ with $\zeta_m^m=1$.
+
+(c) For $r=r_0+r_1t+r_2t^2$ with integers $r_i$, the bounds $\mathrm{lo}<tD<\mathrm{lo}+1$ give
+$D^2r_0+\min(r_1\mathrm{lo}D,\,r_1(\mathrm{lo}+1)D)+\min(r_2\mathrm{lo}^2,\,r_2(\mathrm{lo}+1)^2)\le D^2r$ and the same
+with $\max$ as an upper bound. The certificate compares $(\tilde U-s_0\mp1)D^2$ with $\mathrm{sc}$ times these integer
+bounds, which gives $|\tilde U-s_0-\mathrm{sc}\,X|\le1$, and likewise for $\tilde V$.
+
+(i) Put $u_a=\mathrm{sc}\,X_a$, $v_a=\mathrm{sc}\,Y_a$, and so on. Each difference such as $\tilde U_b-\tilde U_a$ is within
+$2$ of $u_b-u_a$ and has absolute value at most $M$, since both approximations lie in $[0,M]$. For reals with
+$|x'|,|y'|\le M$ and $|x'-x|,|y'-y|\le2$ we have
+$|x'y'-xy|\le|x'|\,|y'-y|+|y|\,|x'-x|\le2M+2(M+2)=4M+4$. So the exact determinant
+$(u_b-u_a)(v_c-v_a)-(v_b-v_a)(u_c-u_a)$ exceeds $8M+8-2(4M+4)=0$. It is $\mathrm{sc}^2$ times
+$\Delta=(X_b-X_a)(Y_c-Y_a)-(Y_b-Y_a)(X_c-X_a)$, and $\orient(\varphi_a,\varphi_b,\varphi_c)=(s/2)\,\Delta>0$.
+
+(ii) $\mathrm{sc}(Y_p+X_p)\le(\tilde V_p-s_1+1)+(\tilde U_p-s_0+1)<(\tilde V_q-s_1-1)+(\tilde U_q-s_0-1)
+\le\mathrm{sc}(Y_q+X_q)$, and $\mathrm{sc}>0$.
+\end{proof}
+
+\begin{lemma}[the fivefold check]\label{lem:III-9.6}
+Let $n\ge3$ and $B\ge1$. Let the data consist of a list $R$ of $n$ rows $w\in\mathbb{Z}^5$, a list $L$ of $n$ items, a
+scale $\mathrm{sc}$, shifts $s_0,s_1$ and a bound $M$, and suppose that the following finite statement holds: $L$ has
+$n$ items; $\mathrm{sc}>0$; every item of $L$ is certified with bound $M$ (Lemma~\ref{lem:III-9.5}(c)); $L$ passes the
+general-position check and the anchor check with bound $B$ (Definition~\ref{def:III-9.2}) for
+$\operatorname{op}=$ test~(i) and $\operatorname{ab}=$ test~(ii) of Lemma~\ref{lem:III-9.5}(c); the exact points of $L$
+are, in order, the pairs $(X,Y)$ of Lemma~\ref{lem:III-9.5}(a) of the rows of $R$; and the cyclic shift of every row of
+$R$ is a row of $R$. Then the set $S=\{\sum_{j<5}w_j\zeta^j:\ w\in R\}$ has $n$ points, is in general position, is
+invariant under $\rho_{O,2\pi/5}$ and has no $B+2$ points in convex position.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{SymSets.fortyNine}, row~D8)}{\lean{SymSets.Dat.sound},
+\lean{SymSets.Dat.ok}}{\dirn{archive/es7-2026-10-19/results/SYMSETSLEAN20261201}}
+
+\begin{proof}
+By Lemma~\ref{lem:III-9.5}(c) the tests satisfy hypotheses (i) and (iii) of Lemma~\ref{lem:III-9.4}, with
+$\eta=Y+X$ and $\varphi$ the point of an item; test~(i) is invariant under cyclic permutation of its arguments, because
+the determinant is. By Lemma~\ref{lem:III-9.5}(a) and the link between $L$ and $R$, $\varphi(L)=S$, so
+Lemma~\ref{lem:III-9.4} gives the number of points, general position and the absence of $B+2$ points in convex
+position. By Lemma~\ref{lem:III-9.5}(b) the rotation maps the point of a row $w$ to the point of its cyclic shift, which
+lies in $S$.
+\end{proof}
+
+\begin{theorem}[sets for $k\le8$]\label{thm:III-9.2}
+For each $k\in\{3,4,5,6,8\}$ there is a set of $2^{k-2}$ points in general position, invariant under the rotation by
+$2\pi/(k-1)$ about $O$, without $k$ points in convex position.
+\end{theorem}
+\statusline{row~D6: Sets: Lean-checked since 1 Dec (SYMSETSLEAN20261201, no hypotheses; those for $k=5$ and $6$ were
+already in print)}{\lean{SymSets.primeFoldSets}, with \lean{SymSets.set3}, \lean{SymSets.set4}, \lean{SymSets.set5},
+\lean{SymSets.fortyNine} ($k=6$) and \lean{LeanLB.sevenfold64} ($k=8$)}{\dirn{archive/es7-2026-10-19/results/SYMSETSLEAN20261201};
+\dirn{archive/es7-2026-10-19/results/LEANLB20261111}; \dirn{archive/es7-2026-10-19/results/PRIMEFOLD}}
+
+\begin{proof}
+We take the sets of the Lean proof; the sizes are $2,4,8,16,64$, that is, $2^{k-2}$.
+
+$k=3$. $S=\{(1,0),(-1,0)\}$. It has no three distinct points, so it is in general position and has no $3$ points in
+convex position, and the rotation by $\pi$ about $O$ exchanges its two points.
+
+$k=4$. $S=\{1,\omega,\omega^2,0\}$ with $\omega=e^{2\pi i/3}$, an equilateral triangle with its centre. A point
+$a+b\omega$ ($a,b\in\mathbb{Z}$) has the lattice coordinates $(a,b)$, and the map $(a,b)\mapsto a(1,0)+b(-\frac12,
+\frac{\sqrt3}2)$ multiplies every orientation by $\frac{\sqrt3}2>0$. The rows $(1,0,0)$, $(0,1,0)$, $(0,0,1)$, $(0,0,0)$ of
+coefficients of $1,\omega,\omega^2$ have the lattice coordinates $(1,0)$, $(0,1)$, $(-1,-1)$, $(0,0)$ (as
+$\omega^2=-1-\omega$), and after the translation by $(1,1)$ the items $(2,1)$, $(1,2)$, $(0,0)$, $(1,1)$. The kernel
+evaluates: these items are the translated lattice coordinates of the rows; they pass the general-position check and the
+anchor check with bound $B=2$ in the integer form; and multiplication by $\omega$, which acts on lattice coordinates as
+$(a,b)\mapsto(-b,a-b)$, maps the lattice points of the rows into themselves. Lemma~\ref{lem:III-9.4} gives $4$ points in
+general position without $4$ points in convex position, and the rotation by $2\pi/3$ about $O$ is multiplication
+by~$\omega$.
+
+$k=5$. $S$ is the set of vertices of the squares $\{(\pm1,0),(0,\pm1)\}$ and $\{(3,1),(-1,3),(-3,-1),(1,-3)\}$, the
+orbits of $i$ and $-3-i$ under multiplication by~$i$. Here the lattice coordinates are the coordinates, the translation
+is by $(3,3)$, and the kernel evaluates the link, the general-position check, the anchor check with bound $B=3$ in the
+integer form, and that the rows of coefficients of $1,i,i^2,i^3$ are closed under the cyclic shift. Lemma~\ref{lem:III-9.4}
+and Lemma~\ref{lem:III-9.5}(b) give the four properties.
+
+$k=6$. $S$ is the set $F_0$ of Theorem~\ref{thm:III-9.5} below: $16$ points, invariant under $\rho_{O,2\pi/5}$, in general
+position, without $6$ points in convex position. It is the set of the file
+\dirn{archive/es7-2026-10-19/results/SYM16FIVE20261110/sets/model239.pts}: the centre and the orbits of $16384$,
+$2022+2892\zeta$ and $6+9394\zeta$.
+
+$k=8$. $S$ is the sevenfold set of $64$ points of the file
+\dirn{archive/es7-2026-10-19/results/ES8SYM/sets/c7_64pts_small.pts}, the centre and nine orbits: the lower-bound set of
+row D2 (Section~\ref{sec:III-6}), one of the seven sets of row D4 (Section~\ref{sec:III-8}). Its Lean proof is the
+analogue of Lemma~\ref{lem:III-9.6} for $m=7$ (LEANLB20261111, \S2): exact coordinates $(X/2,\,sY)$ with
+$s=\sin(2\pi/7)$ and $X,Y$ polynomials of degree at most $2$ in $t=2\cos(2\pi/7)$, a root of $t^3+t^2-2t-1$; bounds on
+$t$ with $D=2^{64}$; approximations at the scale $2^{24}$; the tests (i) and (ii) of Lemma~\ref{lem:III-9.5}(c) with
+their margins; the anchor check with bound $B=6$; and closure of the rows under the cyclic shift for $m=7$. It gives
+$64$ points in general position, invariant under $\rho_{O,2\pi/7}$, without $8$ points in convex position.
+\end{proof}
+
+\begin{remark}[credits; maximality; what the records add]\label{rem:III-9.2}
+Sets with these parameters for $k=5$ and $6$ were in print. For $k=5$, Eppstein's $8$-point figure~\cite[Fig.~1.2]{Epp18}
+consists of two nested squares; with $342.002$ replaced by $342$ in its 2007 file it is exactly fourfold symmetric and in
+general position (exact computation, PRIMEFOLD, \S2), and the texts inspected there do not call it symmetric. For
+$k=6$, the fivefold $16$-point set of Subercaseaux, Mackey, Qian and Heule~\cite[App.~C, Table~2]{SMQH25} is also in
+Mackey's thesis~\cite[Fig.~3.33]{Mac25}. The sets used in Lean for $k=5,6$ are not these printed sets, whose
+coordinates we do not reprint. By $\ES(5)=9$ (Makai and Tur\'an, credited in~\cite{ES61}; Kalbfleisch, Kalbfleisch and
+Stanton~\cite{KKS70}) and $\ES(6)=17$ (Szekeres and Peters~\cite{SP06}), the sets for $k=5$ and $6$ have the largest
+possible size (PRIMEFOLD, \S8); for $k=8$ this would follow from $\ES(8)=65$, which is open. Georgiev,
+G\'omez-Serrano, Tao and Wagner~\cite{GGTW25} give sets of $2^{k-2}$ points without a convex $k$-gon for $k\le8$, with no
+symmetry stated (PRIMEFOLD, \S8; the records cite their item under different numbers, see the bibliography). For
+rotationally symmetric sets for $k\ge8$, PRIMEFOLD found no matching prior result in the sources it inspected (\S8
+there); this is a dated search, not a priority claim. The Catalan family of Section~\ref{sec:III-9.catalan} gives other
+sets of these sizes for $k=4,6,8$ ($m=3,5,7$).
+\end{remark}
+
+\begin{remark}[the conjecture]\label{rem:III-9.3}
+The record PRIMEFOLD (\S7) states the conjecture: ``For every size-compatible $k\ge3$ there is a $(k-1)$-fold
+rotationally symmetric set of $2^{k-2}$ points in general position with no $k$ points in convex position.'' Row D6 says:
+``The general statement is a conjecture''. By Theorems~\ref{thm:III-9.1} and~\ref{thm:III-9.2} it holds for $k=3,4,5,6,8$;
+it is open for $k=9,12,14,17,\dots$, where the best sets found have $120$ of $128$ points ($8$-fold) and $991$ of $1024$
+points ($11$-fold) (row D11 and the open problems of the index; Sections~\ref{sec:III-10} and~\ref{sec:III-11}). It is a
+specific form of a suspicion of Subercaseaux, Mackey, Qian and Heule~\cite[\S7]{SMQH25}, who name no symmetry type or
+order.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{One orbit of rotated clusters cannot give \texorpdfstring{$k=9$}{k = 9}}\label{sec:III-9.cluster}
+
+A natural way to build an $m$-fold symmetric set is to replace each vertex of a regular $m$-gon by a tiny copy of one
+cluster, turned with the vertex. This is the tiny-cluster form, with rotated directions, of the blow-up method of
+Erd\H{o}s and Szekeres~\cite{ES61}, Valtr, and Baek and Balko~\cite{BB25} (credit as in PRIMEFOLD, \S8). The sets of
+Theorem~\ref{thm:III-9.4} are of this kind, with the centre added. For $m=8$ and $k=9$, Theorem~\ref{thm:III-9.3} shows
+that generic clusters of $16$ points, which would give $128$ points, cannot work.
+
+\begin{definition}[tiny rotated copies]\label{def:III-9.3}
+Let $m\ge1$ and $\alpha=\pi/m$. For $j\in\mathbb{N}$ let $v_j=\rho_{O,2j\alpha}(-1,0)=(-\cos2j\alpha,-\sin2j\alpha)$;
+the points $v_0,\dots,v_{m-1}$ are the vertices of a regular $m$-gon centred at $O$, and $v_{j+m}=v_j$. For $1\le i\le
+m-1$ put $\operatorname{ct}_m(i)=-\cot(i\alpha)$. For $\kappa\in\mathbb{R}$, $j\in\mathbb{N}$ and a point $c$ put
+\[
+  b^\kappa_j(c)=\rho_{O,2j\alpha}\bigl((-1,0)+\kappa c\bigr)=v_j+\kappa\,\rho_{O,2j\alpha}(c).
+\]
+For a finite set $C$, the points $b^\kappa_j(c)$, $c\in C$, form the copy of $\kappa C$ placed at $v_0$ and turned with
+the vertex to $v_j$.
+\end{definition}
+
+Since $v_i-v_0=2\sin(i\alpha)\,(\sin i\alpha,\,-\cos i\alpha)$ with $\sin i\alpha>0$, the pair $(v_0,v_i)$ has slope
+$\operatorname{ct}_m(i)$ for $1\le i\le m-1$. For $1\le i<l\le m-1$,
+$\operatorname{ct}_m(l)-\operatorname{ct}_m(i)=\sin((l-i)\alpha)/(\sin(i\alpha)\sin(l\alpha))>0$, so
+$\operatorname{ct}_m(1)<\operatorname{ct}_m(2)<\dots<\operatorname{ct}_m(m-1)$.
+
+\begin{lemma}[signs of tiny copies]\label{lem:III-9.7}
+Let $m\ge1$, let $C$ be a finite set, and write $b_j=b^\kappa_j$. There is $\kappa_0>0$ such that for every
+$\kappa\in(0,\kappa_0)$ the following hold for all $j\in\mathbb{N}$:
+\begin{enumerate}[label=(\alph*)]
+\item $b_{j+m}(c)=b_j(c)$ and $\orient(b_j(c),b_j(c'),b_j(c''))=\kappa^2\orient(c,c',c'')$ for all points
+  $c,c',c''$;
+\item for $1\le i\le m-1$ and $c,c',d\in C$ with $c_x<c'_x$: if the pair $(c,c')$ has slope below
+  $\operatorname{ct}_m(i)$, then $\orient(b_j(c),b_j(c'),b_{j+i}(d))>0$, and if it has slope above
+  $\operatorname{ct}_m(i)$, then $\orient(b_j(c),b_j(c'),b_{j+i}(d))<0$;
+\item for $1\le i<l\le m-1$ and $c,d,e\in C$: $\orient(b_j(c),b_{j+i}(d),b_{j+l}(e))>0$.
+\end{enumerate}
+If $m=2h+1$ with $h\ge1$ and $c'_y<c_y$ for all $c,c'\in C$ with $c_x<c'_x$, then $\kappa_0$ can be chosen so that
+moreover:
+\begin{enumerate}[label=(\alph*),resume]
+\item $\orient(b_j(c),b_j(c'),O)>0$ for $c,c'\in C$ with $c_x<c'_x$;
+\item $\orient(O,b_j(c),b_{j+i}(d))>0$ for $1\le i\le h$ and $c,d\in C$;
+\item $b_j$ is an injective affine map, and a set $T$ with $b_j(T)$ in convex position is in convex position.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Cluster8.cluster8}, row~D6, for (a)--(c) and every $m\ge1$, and of
+\lean{CatalanSets.catalan_rule}, row~D7, for (a)--(f) and $m=2h+1$)}{\lean{Cluster8.ev_blow} (the fields of
+\lean{Cluster8.Blow}); \lean{CatalanSets.exists_blow} (the fields of \lean{CatalanSets.Blow}, for one
+$\kappa>0$)}{\dirn{archive/es7-2026-10-19/results/CLUSTER8LEAN20261201};
+\dirn{archive/es7-2026-10-19/results/CATALANLEAN20261201}}
+
+\begin{proof}
+We follow the Lean proofs. Rotations about $O$ preserve orientations (their determinant is $\cos^2+\sin^2=1$), and
+$b_j(c)=\rho_{O,2j\alpha}(b_0(c))$, $b_{j+i}(d)=\rho_{O,2j\alpha}(b_i(d))$ and $O=\rho_{O,2j\alpha}(O)$; so it suffices
+to prove (b)--(e) for $j=0$.
+
+(a) $\rho_{O,2(j+m)\alpha}=\rho_{O,2j\alpha+2\pi}=\rho_{O,2j\alpha}$. The points $b_0(c)=(-1,0)+\kappa c$ differ from
+$\kappa c$ by a translation, and orientation is translation invariant and quadratic under scaling.
+
+(b) A direct computation gives $\orient(b_0(c),b_0(c'),b_i(d))=\kappa\,F(\kappa)$, where
+$F(\kappa)=(c'_x-c_x)\bigl(b_i(d)_y-\kappa c_y\bigr)-(c'_y-c_y)\bigl(b_i(d)_x+1-\kappa c_x\bigr)$ is a polynomial in
+$\kappa$, $\cos2i\alpha$ and $\sin2i\alpha$. At $\kappa=0$, $b_i(d)=v_i$, and with $\sin2i\alpha=2\sin i\alpha\cos
+i\alpha$ and $1-\cos2i\alpha=2\sin^2i\alpha$,
+\[
+  F(0)=2\sin^2(i\alpha)\bigl(\operatorname{ct}_m(i)\,(c'_x-c_x)-(c'_y-c_y)\bigr).
+\]
+If the slope of $(c,c')$ is below $\operatorname{ct}_m(i)$, then $F(0)>0$, so by continuity $F(\kappa)>0$ for all small
+$\kappa>0$; if it is above, $F(0)<0$ and $F(\kappa)<0$ for small $\kappa>0$.
+
+(c) At $\kappa=0$ the three points are $v_0,v_i,v_l$, and
+$\orient(v_0,v_i,v_l)=4\sin(i\alpha)\sin(l\alpha)\sin((l-i)\alpha)>0$, since $i\alpha$, $l\alpha$ and $(l-i)\alpha$ lie
+in $(0,\pi)$. The orientation is continuous in $\kappa$, so it stays positive for small $\kappa>0$.
+
+(d) $\orient(b_0(c),b_0(c'),O)=\kappa\,G(\kappa)$ with $G(\kappa)=(c'_x-c_x)(-\kappa c_y)-(c'_y-c_y)(1-\kappa c_x)$, and
+$G(0)=c_y-c'_y>0$.
+
+(e) At $\kappa=0$, $\orient(O,v_0,v_i)=\sin(2i\alpha)>0$, since $0<2i\alpha\le2h\pi/(2h+1)<\pi$; continuity again.
+
+(f) $b_j$ is the composition of the scaling by $\kappa\ne0$, a rotation and a translation, hence an injective affine map.
+An affine map preserves convex combinations; so if $x\in\conv(T\setminus\{x\})$, then
+$b_j(x)\in\conv(b_j(T\setminus\{x\}))=\conv(b_j(T)\setminus\{b_j(x)\})$, by injectivity.
+
+Each of (b)--(e) is a finite family of strict inequalities, since $C$ is finite and $i,l$ range over finite sets, and
+each holds for all $\kappa$ in some interval $(0,\kappa_1)$ with $\kappa_1>0$; the least of these numbers is a
+$\kappa_0$ for all of them. (In Lean, (a)--(c) are stated for every $m\ge1$ as an eventual statement for $\kappa\to0^+$,
+and (a)--(f) for $m=2h+1$ for one $\kappa>0$; both proofs are the continuity arguments above.)
+\end{proof}
+
+\begin{lemma}[convex polygons from one orbit]\label{lem:III-9.8}
+Let $m\ge3$, let $C$ be a finite set with distinct abscissae, and let $\kappa$ be such that (a)--(c) of
+Lemma~\ref{lem:III-9.7} hold. Let $1\le x\le m-1$, let $Z\subseteq C$ be a cup with slopes below
+$\operatorname{ct}_m(x)$ and $W\subseteq C$ a cap with slopes above $\operatorname{ct}_m(m-x)$, with $|Z|\ge1$ and
+$|Z|+|W|\ge x+2$. Then every finite set that contains the points $b_j(c)$ for $0\le j<m$ and $c\in C$ contains $m+1$
+points in convex position.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Cluster8.cluster8}, row~D6)}{\lean{Cluster8.polygon},
+\lean{Cluster8.convex_of_order}, with \lean{ErdosSzekeres.hasConvexNGon_of_positive_cycle}}{\dirn{archive/es7-2026-10-19/results/CLUSTER8LEAN20261201}}
+
+\begin{proof}
+We follow the Lean proof. Put $s=m-x$, so $1\le s\le m-1$, and fix $c_0\in Z$. List the following points, in this
+order: the points $b_0(c)$, $c\in W$, by decreasing $x$-coordinate of $c$; the points $b_j(c_0)$ for $j=1,\dots,s-1$;
+and the points $b_s(c)$, $c\in Z$, by increasing $x$-coordinate of $c$. There are $|W|+(s-1)+|Z|\ge m+1$ of them. We
+show that every triple of them, taken in list order, is counterclockwise. Then they are pairwise distinct (a triple with
+a repeated point has orientation~$0$), and Lemma~\ref{lem:S-MIRROR.cycle}, applied to the first $m+1\ge4$ of them,
+gives $m+1$ points in convex position. Let $u,u',u''$ be three listed points in list order.
+\begin{itemize}
+\item All three at $v_0$: they are $b_0(c),b_0(c'),b_0(c'')$ with $c_x>c'_x>c''_x$ in $W$, and by
+  Lemma~\ref{lem:III-9.7}(a) the orientation is $\kappa^2\orient(c,c',c'')=-\kappa^2\orient(c'',c',c)>0$, as $W$ is a
+  cap.
+\item Two at $v_0$, namely $b_0(c),b_0(c')$ with $c'_x<c_x$, and $u''=b_j(d)$ with $1\le j\le s$: the pair $(c',c)$ has
+  slope above $\operatorname{ct}_m(s)\ge\operatorname{ct}_m(j)$, so by Lemma~\ref{lem:III-9.7}(b)
+  $\orient(b_0(c'),b_0(c),b_j(d))<0$, and exchanging the first two points gives $\orient(u,u',u'')>0$.
+\item Three points at three different vertices $v_j,v_k,v_l$ with $0\le j<k<l\le s\le m-1$: positive by
+  Lemma~\ref{lem:III-9.7}(c), with $i=k-j$ and $l-j$ in place of $l$.
+\item $u=b_j(d)$ with $0\le j<s$, and two points $b_s(c),b_s(c')$ at $v_s$ with $c_x<c'_x$: the pair $(c,c')$ has slope
+  below $\operatorname{ct}_m(x)\le\operatorname{ct}_m(x+j)$, where $x+j\le m-1$; Lemma~\ref{lem:III-9.7}(b), applied at
+  the vertex $s$ with $i=x+j$, gives $\orient(b_s(c),b_s(c'),b_{s+x+j}(d))>0$, and $b_{s+x+j}(d)=b_{m+j}(d)=b_j(d)$ by
+  (a); a cyclic permutation gives $\orient(u,u',u'')>0$.
+\item All three at $v_s$: $\kappa^2\orient(c,c',c'')>0$ for $c_x<c'_x<c''_x$ in the cup $Z$.
+\end{itemize}
+These cases cover all triples, since only the blocks at $v_0$ and at $v_s$ contain more than one point.
+\end{proof}
+
+From now on $m=8$, so $\alpha=\pi/8$.
+
+\begin{definition}[the relaxation]\label{def:III-9.4}
+Points $p_0,\dots,p_{14}$ satisfy the \emph{relaxation} if:
+\begin{enumerate}[label=(R\arabic*)]
+\item their $x$-coordinates strictly increase;
+\item $\orient(p_i,p_j,p_k)\ne0$ for all $i<j<k$;
+\item for $i<j$ and $1\le e\le7$, the pair $(p_i,p_j)$ does not have slope $\operatorname{ct}_8(e)$;
+\item every pair $(p_i,p_j)$, $i<j$, has slope above $\operatorname{ct}_8(1)$ and below $\operatorname{ct}_8(7)$;
+\item for $1\le x\le7$, every nonempty set $Z\subseteq\{0,\dots,14\}$ such that $\{p_i:i\in Z\}$ is a cup with slopes
+  below $\operatorname{ct}_8(x)$, and every set $W\subseteq\{0,\dots,14\}$ such that $\{p_i:i\in W\}$ is a cap with
+  slopes above $\operatorname{ct}_8(8-x)$, satisfy $|Z|+|W|\le x+1$.
+\end{enumerate}
+\end{definition}
+
+In Lean, cups and caps here are sets of indices on which every increasing triple has positive (negative) orientation;
+by (R1) this is the same as Definition~\ref{def:S-DEF.cap}. Condition (R5) is the necessary condition of
+Lemma~\ref{lem:III-9.8} for $m=8$, without the geometry of the copies: a cluster of $15$ points without the conclusion
+of Lemma~\ref{lem:III-9.8} satisfies it. We now show by a kernel-checked SAT refutation that the relaxation has no
+solution.
+
+\begin{definition}[the formula $F_{15}$]\label{def:III-9.5}
+The formula $F_{15}$ has $2{,}338$ Boolean variables, with indices in $\{0,\dots,14\}$:
+\begin{itemize}
+\item $L_{ijv}$ for $i<j$ and $1\le v\le5$ ($525$ variables), meaning ``the pair $(p_i,p_j)$ has slope below
+  $\operatorname{ct}_8(v+1)$'';
+\item $T_{ijk}$ for $i<j<k$ ($455$), meaning $\orient(p_i,p_j,p_k)>0$;
+\item $U_{ijl}$ and $A_{ijl}$ for $i<j$ and $3\le l\le8$ ($630$ each), meaning ``some set of at least $l$ indices whose
+  points form a cup (a cap) contains $i$ and $j$, and all its other indices are less than $i$'';
+\item $G_{xa}$ and $H_{xa}$ for $1\le x\le7$ and $2\le a\le8$ ($49$ each), meaning ``some set of at least $a$ indices
+  whose points form a cup with slopes below $\operatorname{ct}_8(x)$ (a cap with slopes above
+  $\operatorname{ct}_8(8-x)$) exists''.
+\end{itemize}
+Its clauses are the instances of the $22$ families of Table~\ref{tab:III-9.clauses}, each named by a descriptor
+$(f,i,j,k,v)$: the family $f$ and its indices, in the ranges of the table.
+\end{definition}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.04\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}
+  >{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
+\caption{The $22$ clause families of $F_{15}$ (indices in $\{0,\dots,14\}$); the last column says why the clause holds
+under the intended assignment (Lemma~\ref{lem:III-9.9}).}\label{tab:III-9.clauses}\\
+\toprule
+$f$ & clause & range & why it holds\\
+\midrule
+\endfirsthead
+\toprule
+$f$ & clause & range & why it holds\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & $\neg L_{ijv}\vee L_{ij(v+1)}$ & $i<j$, $1\le v\le4$ & $\operatorname{ct}_8$ increases\\
+2 & $\neg L_{ijv}\vee L_{jkv}\vee T_{ijk}$ & $i<j<k$, $1\le v\le5$ & \eqref{eq:III-9.slope}: $\sigma(i,j)<\sigma(j,k)$\\
+3 & $\neg L_{jkv}\vee L_{ijv}\vee\neg T_{ijk}$ & $i<j<k$, $1\le v\le5$ & \eqref{eq:III-9.slope}: $\sigma(j,k)<\sigma(i,j)$\\
+4 & $L_{ijv}\vee L_{jkv}\vee\neg L_{ikv}$ & $i<j<k$, $1\le v\le5$ & $\sigma(i,k)$ is an average\\
+5 & $\neg L_{ijv}\vee\neg L_{jkv}\vee L_{ikv}$ & $i<j<k$, $1\le v\le5$ & $\sigma(i,k)$ is an average\\
+6 & $\neg T_{ijk}\vee U_{jk3}$ & $i<j<k$ & $\{i,j,k\}$ is a cup\\
+7 & $T_{ijk}\vee A_{jk3}$ & $i<j<k$ & by (R2), $\{i,j,k\}$ is a cap\\
+8 & $\neg U_{ijl}\vee\neg T_{ijk}\vee U_{jk(l+1)}$ & $i<j<k$, $3\le l\le7$ & a cup extended by $k$\\
+9 & $\neg A_{ijl}\vee T_{ijk}\vee A_{jk(l+1)}$ & $i<j<k$, $3\le l\le7$ & a cap extended by $k$\\
+10 & $\neg L_{ijv}\vee G_{(v+1)2}$ & $i<j$, $1\le v\le5$ & $\{i,j\}$ is a cup\\
+11 & $L_{ijv}\vee H_{(7-v)2}$ & $i<j$, $1\le v\le5$ & by (R3), $\{i,j\}$ is a cap\\
+12 & $G_{72}$ & -- & (R4) for $\{0,1\}$\\
+13 & $H_{72}$ & -- & (R4) for $\{0,1\}$\\
+14 & $\neg U_{ija}\vee\neg L_{ijv}\vee G_{(v+1)a}$ & $i<j$, $3\le a\le8$, $1\le v\le5$ & last slope of a cup is largest\\
+15 & $\neg A_{ija}\vee L_{ijv}\vee H_{(7-v)a}$ & $i<j$, $3\le a\le8$, $1\le v\le5$ & last slope of a cap is least\\
+16 & $\neg U_{ija}\vee G_{7a}$ & $i<j$, $3\le a\le8$ & (R4)\\
+17 & $\neg A_{ija}\vee H_{7a}$ & $i<j$, $3\le a\le8$ & (R4)\\
+18 & $\neg G_{x(a+1)}\vee G_{xa}$ & $1\le x\le7$, $2\le a\le7$ & fewer points\\
+19 & $\neg H_{x(a+1)}\vee H_{xa}$ & $1\le x\le7$, $2\le a\le7$ & fewer points\\
+20 & $\neg G_{xa}$ & $1\le x\le7$, $2\le a\le8$, $x<a$ & (R5) with $W=\{0\}$\\
+21 & $\neg H_{xa}$ & $1\le x\le7$, $2\le a\le8$, $x<a$ & (R5) with $Z=\{0\}$\\
+22 & $\neg G_{xa}\vee\neg H_{xb}$ & $1\le x\le7$, $2\le a,b\le8$, $x+1<a+b$ & (R5)\\
+\end{longtable}}
+
+\begin{lemma}[the clauses are true]\label{lem:III-9.9}
+Let $p_0,\dots,p_{14}$ satisfy the relaxation, and let $\tau$ be the assignment that makes each variable of $F_{15}$ true
+exactly when its meaning holds for $p_0,\dots,p_{14}$. Then $\tau$ satisfies every clause of $F_{15}$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Cluster8.cluster8}, row~D6)}{\lean{Cluster8.clause_true}, for the clauses
+\lean{Cluster8.clause} with in-range descriptors (\lean{Cluster8.okD}) and the meanings
+\lean{Cluster8.sem}}{\dirn{archive/es7-2026-10-19/results/CLUSTER8LEAN20261201}}
+
+\begin{proof}
+We follow the Lean proof, family by family; $\sigma(i,j)$ is the slope of $(p_i,p_j)$, which exists by (R1). A clause
+holds if one of its literals is true, so we assume the negations of all literals but one and derive the last.
+\begin{itemize}
+\item[1.] $\sigma(i,j)<\operatorname{ct}_8(v+1)<\operatorname{ct}_8(v+2)$.
+\item[2, 3.] By \eqref{eq:III-9.slope}, $T_{ijk}$ holds if and only if $\sigma(i,j)<\sigma(j,k)$. If
+  $\sigma(i,j)<\operatorname{ct}_8(v+1)\le\sigma(j,k)$, then $T_{ijk}$; if $\sigma(j,k)<\operatorname{ct}_8(v+1)\le
+  \sigma(i,j)$, then not $T_{ijk}$.
+\item[4, 5.] $\sigma(i,k)$ is an average of $\sigma(i,j)$ and $\sigma(j,k)$ with positive weights, so it is at least
+  (below) $\operatorname{ct}_8(v+1)$ if both are.
+\item[6, 7.] If $T_{ijk}$, then $\{i,j,k\}$ is a cup with largest indices $j,k$; otherwise, by (R2),
+  $\orient(p_i,p_j,p_k)<0$ and $\{i,j,k\}$ is a cap.
+\item[8, 9.] Let $Q$ witness $U_{ijl}$ and let $\orient(p_i,p_j,p_k)>0$ with $k>j$. Then $Q\cup\{k\}$ witnesses
+  $U_{jk(l+1)}$: for $a<b$ in $Q$ we need $\orient(p_a,p_b,p_k)>0$. For $a<j$, $\orient(p_a,p_j,p_k)>0$ holds for $a=i$,
+  and for $a<i$ it follows from $\orient(p_a,p_i,p_j)>0$ and $\orient(p_i,p_j,p_k)>0$ by
+  Lemma~\ref{lem:S-DEF.consecutive}(a) (with $x$-coordinates increasing by (R1)). For $a<b<j$, it follows from
+  $\orient(p_a,p_b,p_j)>0$ and $\orient(p_b,p_j,p_k)>0$ by the same lemma. Caps are treated in the same way, with the
+  negative signs; the identities in the proof of Lemma~\ref{lem:S-DEF.consecutive}(a) have positive coefficients, so
+  they also carry strict negative signs.
+\item[10, 11.] If $\sigma(i,j)<\operatorname{ct}_8(v+1)$, then $\{i,j\}$ is a cup with slopes below
+  $\operatorname{ct}_8(v+1)$. Otherwise, by (R3), $\sigma(i,j)>\operatorname{ct}_8(v+1)=\operatorname{ct}_8(8-(7-v))$, and
+  $\{i,j\}$ is a cap with slopes above it.
+\item[12, 13.] By (R4), $\{0,1\}$ is a cup with slopes below $\operatorname{ct}_8(7)$ and a cap with slopes above
+  $\operatorname{ct}_8(1)$.
+\item[14--17.] Let $Q$ witness $U_{ija}$. By \eqref{eq:III-9.slope}, every pair of a cup has slope at most the slope of
+  the last pair $(p_i,p_j)$: for $a<i$ in $Q$, $\sigma(a,i)<\sigma(i,j)$ and $\sigma(a,j)<\sigma(i,j)$, and for $a<b<j$
+  in $Q$, $\sigma(a,b)<\sigma(b,j)\le\sigma(i,j)$, with equality only for $b=i$, by the first case. So if
+  $\sigma(i,j)<\operatorname{ct}_8(v+1)$, the cup has slopes below $\operatorname{ct}_8(v+1)$, and by (R4) it always has
+  slopes below $\operatorname{ct}_8(7)$. For caps all slopes are at least the slope of the last pair; with (R3) and (R4)
+  this gives 15 and 17.
+\item[18, 19.] A witness for $a+1$ points is a witness for $a$ points.
+\item[20--22.] A single index is a cup and a cap with any slopes. If $G_{xa}$ held with $x<a$, a witness $Z$ and
+  $W=\{0\}$ would give $|Z|+1\le x+1$ by (R5), against $|Z|\ge a>x$; likewise for $H_{xa}$ with $Z=\{0\}$. If $G_{xa}$
+  and $H_{xb}$ held with $x+1<a+b$, the two witnesses would violate (R5).\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[the relaxation has no solution]\label{lem:III-9.10}
+No points $p_0,\dots,p_{14}$ satisfy the relaxation of Definition~\ref{def:III-9.4}.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Cluster8.cluster8}, row~D6), the SAT refutation checked by the Lean
+kernel}{\lean{Cluster8.no_real15}, \lean{Cluster8.refute}, \lean{Cluster8.step_sound}, \lean{Cluster8.all_forms},
+\lean{Cluster8.all_steps}, \lean{Cluster8.last_step}}{\dirn{archive/es7-2026-10-19/results/CLUSTER8LEAN20261201}}
+
+\begin{proof}
+A \emph{literal} is a variable or its negation, a \emph{clause} a finite set of literals, and an assignment satisfies a
+clause if it makes one of its literals true. The record contains a list of $3{,}626$ clauses of $F_{15}$, each given by a
+descriptor (only these clauses of $F_{15}$ are used), followed by $7{,}626$ learned clauses, each with a list of hints:
+indices of earlier clauses in the combined list, $241{,}186$ hints in all. A learned clause $D$ with hints
+$e_1,e_2,\dots$ passes the \emph{unit-propagation check} if the following succeeds: start with the set $\alpha$ of the
+negations of the literals of $D$; for $s=1,2,\dots$ look at the clause $E$ with index $e_s$, which must come before $D$;
+if every literal of $E$ is false under $\alpha$ (its negation is in $\alpha$), the check succeeds; if all literals of
+$E$ but one, $\ell$, are false under $\alpha$, add $\ell$ to $\alpha$ and go on; otherwise, or if the hints run out, the
+check fails.
+
+The Lean kernel evaluates the following finite statement: (1)~each of the $3{,}626$ descriptors lies in the range of its
+family (Table~\ref{tab:III-9.clauses}), and the listed clause equals the clause of the descriptor; (2)~each of the
+$7{,}626$ learned clauses passes the unit-propagation check; (3)~the last learned clause is empty. The variables are
+numbered $1,\dots,2{,}338$, and the kernel checks that this numbering is a bijection, so that $\tau$ below is a
+well-defined assignment of the numbers. The learned clauses and hints come from an LRAT proof~\cite{LRAT17} found by
+CaDiCaL~2.1.3~\cite{CaDiCaL} (with seed~$6$) and trimmed by the record's tool; nothing about the solver or the tools is
+trusted, since the kernel checks every step.
+
+Suppose $p_0,\dots,p_{14}$ satisfy the relaxation, and let $\tau$ be as in Lemma~\ref{lem:III-9.9}. By (1) and that
+lemma, $\tau$ satisfies the $3{,}626$ clauses. We show by induction along the list that $\tau$ satisfies every learned
+clause $D$. Suppose $\tau$ satisfies all earlier clauses but not $D$. Then all literals of the initial $\alpha$ are true
+under $\tau$, and this persists: if a hinted clause $E$ has all literals but $\ell$ false under $\alpha$, those literals
+are false under $\tau$, and $\tau$ satisfies $E$, so $\ell$ is true under $\tau$. Hence no hinted clause has all its
+literals false under $\alpha$, since such a clause would be false under $\tau$; so the check of $D$ cannot succeed,
+against (2). Thus $\tau$ satisfies every learned clause, including the empty one of (3), which no assignment
+satisfies. This contradiction proves the lemma.
+\end{proof}
+
+\begin{theorem}[one orbit of tiny clusters for $k=9$]\label{thm:III-9.3}
+Let $C$ be a finite set of at least $15$ points in general position with distinct abscissae, such that no pair
+$c,c'\in C$ with $c_x<c'_x$ has slope $\operatorname{ct}_8(e)=-\cot(e\pi/8)$ for $e=1,\dots,7$. Then there is $\kappa_0>0$
+such that for every $\kappa\in(0,\kappa_0)$, every finite set $S$ that contains the points $b^\kappa_j(c)$ for
+$j=0,\dots,7$ and $c\in C$ contains $9$ points in convex position.
+\end{theorem}
+\statusline{row~D6: One orbit of rotated tiny generic clusters cannot give $k=9$: Lean-checked since 1 Dec, no
+hypotheses, the SAT proof checked by Lean's kernel (CLUSTER8LEAN20261201)}{\lean{Cluster8.cluster8}}{\dirn{archive/es7-2026-10-19/results/CLUSTER8LEAN20261201};
+\dirn{archive/es7-2026-10-19/results/PRIMEFOLD}}
+
+Lean states the conclusion as an eventual statement for $\kappa\to0^+$ (``for all sufficiently small $\kappa>0$''),
+which is the form above.
+
+\begin{proof}
+We follow the Lean proof. Choose $D\subseteq C$ with $|D|=15$. Lemma~\ref{lem:III-9.7} for $m=8$ and the finite set $D$
+gives $\kappa_0$; fix $\kappa\in(0,\kappa_0)$ and $S$ as in the statement, and suppose that $S$ has no $9$ points in
+convex position. List $D$ by increasing $x$-coordinate as $p_0,\dots,p_{14}$. We show that $p_0,\dots,p_{14}$ satisfy
+the relaxation, which contradicts Lemma~\ref{lem:III-9.10}.
+
+(R1) holds by the choice of the order, and (R2) by general position of $C$, as $p_i,p_j,p_k$ are pairwise distinct for
+$i<j<k$. (R3) is the hypothesis on the slopes. For (R5), let $x$, $Z$ and $W$ be as there and suppose
+$|Z|+|W|\ge x+2$. The sets $\{p_i:i\in Z\}$ and $\{p_i:i\in W\}$ are a cup and a cap in $D$ with the slopes of (R5), with
+$|Z|$ and $|W|$ points, and $S$ contains the points $b_j(c)$, $j<8$, $c\in D$; so Lemma~\ref{lem:III-9.8} (with $m=8$
+and the cluster $D$, whose abscissae are distinct) gives $9$ points of $S$ in convex position, a contradiction. For
+(R4), let $i<j$. By (R3), $\sigma(p_i,p_j)\ne\operatorname{ct}_8(1)$. If $\sigma(p_i,p_j)<\operatorname{ct}_8(1)$, then
+(R5) with $x=1$, the cup $Z=\{i,j\}$ and the cap $W=\{i\}$ gives $3\le2$, which is false; so the slope is above
+$\operatorname{ct}_8(1)$. Likewise, if $\sigma(p_i,p_j)>\operatorname{ct}_8(7)=\operatorname{ct}_8(8-1)$, then (R5) with
+$x=1$, $Z=\{i\}$ and $W=\{i,j\}$ gives $3\le2$; so the slope is below $\operatorname{ct}_8(7)$.
+\end{proof}
+
+\begin{remark}[readings and limits]\label{rem:III-9.4}
+(a) \emph{Chords.} The pair $(v_a,v_b)$ of vertices of the regular octagon has slope $\operatorname{ct}_8(e)$ if
+$a+b\equiv e\pmod8$ with $1\le e\le7$, and is vertical if $a+b\equiv0\pmod8$; this follows from
+$v_b-v_a=2\sin((b-a)\pi/8)\,\bigl(\sin((a+b)\pi/8),\,-\cos((a+b)\pi/8)\bigr)$. So the hypotheses on $C$ say that no
+segment of $C$ is parallel to a chord of the octagon, as the record puts it; the vertical direction is excluded by the
+distinct abscissae (written proof, not refereed; the Lean statement is the one above).
+
+(b) \emph{$128$ points.} Applied to the set $S$ of the points $b^\kappa_j(c)$ themselves, the theorem says that for a
+generic cluster $C$ of $16$ points and all small $\kappa>0$ the set $S$, which has at most $128$ points, contains $9$
+points in convex position. So one orbit of tiny copies of a generic $16$-point cluster does not give $128$ points
+without a convex $9$-gon (the record's reading; the count $128$ is not part of the Lean statement).
+
+(c) \emph{Not covered} (CLUSTER8LEAN20261201, \S3): ``Clusters with a segment exactly parallel to a chord (not generic),
+several orbits of clusters, clusters of 128 points with another structure, the values $N(4),\dots,N(7)$ and the lower
+bound 14 for the relaxation. Whether a set of 128 points exists is open.'' Here $N(m)$ is the largest size of a generic
+cluster that satisfies the analogue of (R5) for $m$, as in Theorem~E of the written proofs of PRIMEFOLD (see~(d)). The
+last question is that of row D11
+(Section~\ref{sec:III-10}).
+
+(d) \emph{Earlier evidence and records.} The same bound, as $N(8)\le14$ in Theorem~E of
+\dirn{archive/es7-2026-10-19/results/PRIMEFOLD/cluster/PROOFS.md}, was earlier CERTIFIED on top of written proofs, not
+refereed (PRIMEFOLD, \S4). An $8$-fold set of $112$ points in general position without $9$ points in convex position
+that is one orbit of rotated copies of a $14$-point cluster is recorded as an exact computation (PRIMEFOLD, addendum of
+2 November 2026); so the value $14$ is attained, outside Lean. The record SYMSETSLEAN20261201 still says that the
+present theorem is ``Not in Lean'' (its README, line~26); that sentence was overtaken the same day by
+CLUSTER8LEAN20261201, and the index follows the latter.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The Catalan family}\label{sec:III-9.catalan}
+
+Write $\operatorname{Cat}(n)=\frac1{n+1}\binom{2n}n$ for the Catalan numbers (Mathlib's \nolinkurl{catalan}). For odd
+$m=2h+1$ we build one orbit of tiny copies of a cluster, as in Section~\ref{sec:III-9.cluster}, with the centre added.
+The clusters are stacked as in the Erd\H{o}s--Szekeres construction; the proof follows the Lean development, which
+proves the parts of the written proofs of PRIMEFOLD that it needs (their Lemma~1 and Proposition~C) directly for this
+case (CATALANLEAN20261201, \S2).
+
+\begin{definition}[stacked pairs]\label{def:III-9.6}
+Let $A$ and $B$ be finite sets. $B$ is \emph{stacked on} $A$ if
+\begin{enumerate}[label=(\roman*)]
+\item $a_x<b_x$ for all $a\in A$ and $b\in B$;
+\item $\orient(a,a',b)<0$ for all $a,a'\in A$ with $a_x<a'_x$ and all $b\in B$;
+\item $\orient(a,b,b')>0$ for all $a\in A$ and all $b,b'\in B$ with $b_x<b'_x$.
+\end{enumerate}
+\end{definition}
+
+So $B$ lies to the right of $A$ and below every line through two points of $A$, and $A$ lies above every line through
+two points of $B$. (In the repository's library this is the stacking with sign $-1$.)
+
+\begin{lemma}[stacked unions]\label{lem:III-9.11}
+Let $A$ and $B$ be finite sets in general position with distinct abscissae, and let $B$ be stacked on $A$.
+\begin{enumerate}[label=(\alph*)]
+\item $A\cup B$ is in general position, has distinct abscissae, and $|A\cup B|=|A|+|B|$.
+\item A cup contained in $A\cup B$ that meets $B$ has at most one point in $A$; a cap contained in $A\cup B$ that meets
+  $A$ has at most one point in $B$.
+\item If $P\subseteq A\cup B$ is in convex position and meets both $A$ and $B$, then $P\cap A$ is a cap and $P\cap B$ is
+  a cup. Hence, if every cap in $A$ has at most $\mu$ points, every cup in $B$ at most $\mu'$ points, and every subset in
+  convex position of $A$ (of $B$) at most $\nu$ (at most $\nu'$) points, then every subset of $A\cup B$ in convex
+  position has at most $\max(\nu,\nu',\mu+\mu')$ points.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{CatalanSets.catalan_rule}, row~D7)}{\lean{ErdosSzekeres.LowerBound.Stacked},
+\lean{ErdosSzekeres.LowerBound.Stacked.generalPosition_union}, \lean{ErdosSzekeres.LowerBound.Stacked.distinctX_union},
+\lean{ErdosSzekeres.LowerBound.Stacked.card_union}, \lean{ErdosSzekeres.LowerBound.Stacked.card_inter_left_le_one},
+\lean{ErdosSzekeres.LowerBound.Stacked.card_inter_right_le_one}, \lean{ErdosSzekeres.LowerBound.Stacked.isChain_inter_left},
+\lean{ErdosSzekeres.LowerBound.Stacked.isChain_inter_right},
+\lean{ErdosSzekeres.LowerBound.Stacked.convexBound_union}}{\dirn{ErdosSzekeres/LowerBound}}
+
+\begin{proof}
+(a) By (i) the sets are disjoint and the abscissae of $A\cup B$ are distinct. Three distinct points of $A\cup B$, listed
+by increasing $x$-coordinate, lie by (i) in $A,A,A$ or $A,A,B$ or $A,B,B$ or $B,B,B$; their orientation is nonzero by
+general position of $A$, by (ii), by (iii) and by general position of $B$, respectively, and other orders of the same
+points only change its sign (Lemma~\ref{lem:S-DEF.orient}(a)).
+
+(b) If a cup $Q$ meets $B$ in $b$ and contains $x,y\in A$ with $x_x<y_x$, then $\orient(x,y,b)>0$, as $(x,y,b)$ is in
+$x$-order, against (ii). If a cap $Q$ meets $A$ in $a$ and contains $x,y\in B$ with $x_x<y_x$, then $\orient(a,x,y)<0$,
+against (iii).
+
+(c) Let $b\in P\cap B$ and $x,y,z\in P\cap A$ with $x_x<y_x<z_x$. If $\orient(x,y,z)>0$, Lemma~\ref{lem:III-9.1} with
+$\varepsilon=-1$, the triangle $x,z,b$ and the point $y$ applies: $\orient(x,z,b)<0$ and $\orient(x,y,b)<0$ by (ii),
+$\orient(x,z,y)=-\orient(x,y,z)<0$, and $\orient(z,b,y)=\orient(y,z,b)<0$ by (ii); this contradicts convex position.
+By general position, $\orient(x,y,z)<0$, so $P\cap A$ is a cap. Likewise, for $a\in P\cap A$ and $x,y,z\in P\cap B$ with
+$x_x<y_x<z_x$, $\orient(x,y,z)<0$ would put $y$ into the triangle $a,x,z$ (Lemma~\ref{lem:III-9.1} with $\varepsilon=1$:
+$\orient(a,x,z)>0$, $\orient(a,x,y)>0$ and $\orient(z,a,y)=\orient(a,y,z)>0$ by (iii), and $\orient(x,z,y)>0$); so
+$P\cap B$ is a cup. For the bound: if $P$ misses $A$ or $B$, it lies in the other set; otherwise
+$|P|=|P\cap A|+|P\cap B|\le\mu+\mu'$.
+\end{proof}
+
+\begin{lemma}[far translates]\label{lem:III-9.12}
+Let $\mathrm{lo}<\theta<\mathrm{hi}$, and let $A$ and $B$ be finite sets with slopes above $\theta$. There is a vector
+$v$ such that $B+v=\{b+v:b\in B\}$ is stacked on $A$ and every pair $a\in A$, $b\in B+v$ satisfies $a_x<b_x$ and has
+slope above $\mathrm{lo}$ and below $\mathrm{hi}$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{CatalanSets.catalan_rule}, row~D7)}{\lean{CatalanSets.exists_far}}{\dirn{archive/es7-2026-10-19/results/CATALANLEAN20261201}}
+
+\begin{proof}
+Take $v=(L,\theta L)$ with $L$ large. For $a,a'\in A$ with $a_x<a'_x$ and $b\in B$,
+$\orient(a,a',b+v)=\orient(a,a',b)-L\bigl((a'_y-a_y)-\theta(a'_x-a_x)\bigr)$, and the bracket is positive because the
+pair $(a,a')$ has slope above $\theta$. For $a\in A$ and $b,b'\in B$ with $b_x<b'_x$,
+$\orient(a,b+v,b'+v)=\orient(a,b,b')+L\bigl((b'_y-b_y)-\theta(b'_x-b_x)\bigr)$ with a positive bracket. For $a\in A$ and
+$b\in B$, $(b+v)_x-a_x=(b_x-a_x)+L$, $(b+v)_y-a_y-\mathrm{lo}\,((b+v)_x-a_x)=\bigl(b_y-a_y-\mathrm{lo}\,(b_x-a_x)\bigr)
++L(\theta-\mathrm{lo})$ and $\mathrm{hi}\,((b+v)_x-a_x)-((b+v)_y-a_y)=\bigl(\mathrm{hi}\,(b_x-a_x)-(b_y-a_y)\bigr)
++L(\mathrm{hi}-\theta)$. These are finitely many affine functions of $L$ whose coefficient of $L$ has the required
+sign, so one large $L$ makes all of them have that sign: (ii) and (iii) of Definition~\ref{def:III-9.6}, $a_x<b_x$
+(which is (i)), and the two slope bounds.
+\end{proof}
+
+\begin{definition}[tree clusters]\label{def:III-9.7}
+Let $s=(s_0,s_1,\dots)$ be a strictly increasing sequence of reals. For $h,a\ge1$ put $\beta(h,a)=1$ if $h=1$ or $a=1$,
+and $\beta(h,a)=\beta(h,a-1)+\beta(h-1,\min(a,h))$ otherwise. For $h,a\ge1$ and $c\in\mathbb{N}$, a finite set $C$ has
+the \emph{properties $\mathcal T(h,a;c)$} if:
+\begin{enumerate}[label=(T\arabic*)]
+\item $C$ is in general position and has distinct abscissae;
+\item $|C|=\beta(h,a)$;
+\item $C$ has slopes above $s_c$ and below $s_{c+h-1}$;
+\item no pair of $C$ has slope $s_e$, for any $e\in\mathbb{N}$;
+\item for $e\ge c+1$, every cup in $C$ with slopes below $s_e$ has at most $\min(e-c+1,h)$ points;
+\item for $t\le c$, every cap in $C$ with slopes above $s_t$ has at most $a$ points;
+\item for $c+1\le t\le c+h$, every cap in $C$ with slopes above $s_t$ has at most $h+1+c-t$ points;
+\item every subset of $C$ in convex position has at most $2h-1$ points.
+\end{enumerate}
+\end{definition}
+
+By (T3) and (T6) with $t=c$, every cap in such a set has at most $a$ points; by (T3) and (T5) with $e=c+h-1$ if
+$h\ge2$, and by (T2) if $h=1$, every cup has at most $h$ points. The number $\beta(h,a)$ is the number of leaves of
+the tree $T(h,a;c)$ of the record CATALAN20261110, and the next lemma realizes that tree.
+
+\begin{lemma}[tree clusters exist]\label{lem:III-9.13}
+Let $s$ be strictly increasing, $h\ge1$, $1\le a\le h+1$ and $c\in\mathbb{N}$. Some finite set has the properties
+$\mathcal T(h,a;c)$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{CatalanSets.catalan_rule}, row~D7)}{\lean{CatalanSets.exists_good}, with
+\lean{CatalanSets.Good} and \lean{CatalanSets.leaves}}{\dirn{archive/es7-2026-10-19/results/CATALANLEAN20261201}}
+
+\begin{proof}
+We follow the Lean proof, by induction on $h+a$. If $h=1$ or $a=1$, the set $\{O\}$ works: (T1), (T3) and (T4) are
+vacuous for one point, $\beta(h,a)=1$, and the bounds in (T5)--(T8) are at least~$1$ (in (T5) because $e\ge c+1$ and
+$h\ge1$, in (T7) because $t\le c+h$).
+
+Let $h,a\ge2$ and $a'=\min(a,h)$. By induction there are $A$ with $\mathcal T(h,a-1;c)$ and $B$ with
+$\mathcal T(h-1,a';c+1)$. Choose $\theta$ with $s_c<\theta<s_{c+1}$ such that $A$ has slopes above $\theta$; this is
+possible since $A$ is finite and has slopes above $s_c$. By (T3) for $B$, $B$ has slopes above $s_{c+1}>\theta$.
+Lemma~\ref{lem:III-9.12} with $\mathrm{lo}=s_c$ and $\mathrm{hi}=s_{c+1}$ gives $B'=B+v$, stacked on $A$, such that
+every pair $a\in A$, $b\in B'$ has slope strictly between $s_c$ and $s_{c+1}$. Translations preserve orientations and
+slopes (Lemma~\ref{lem:S-DEF.orient}(a)), so $B'$ has the properties $\mathcal T(h-1,a';c+1)$. We check
+$\mathcal T(h,a;c)$ for $C=A\cup B'$; a pair of $C$ is \emph{inside} $A$, \emph{inside} $B'$, or \emph{mixed}.
+\begin{itemize}
+\item[(T1), (T2)] Lemma~\ref{lem:III-9.11}(a), and $\beta(h,a-1)+\beta(h-1,a')=\beta(h,a)$.
+\item[(T3)] Pairs inside $A$ by (T3) for $A$; pairs inside $B'$ have slopes above $s_{c+1}\ge s_c$ and below
+  $s_{(c+1)+(h-1)-1}=s_{c+h-1}$; mixed pairs have slopes between $s_c$ and $s_{c+1}\le s_{c+h-1}$, as $h\ge2$.
+\item[(T4)] For pairs inside $A$ or $B'$ by induction; a mixed slope lies strictly between $s_c$ and $s_{c+1}$, while
+  $s_e\le s_c$ for $e\le c$ and $s_e\ge s_{c+1}$ for $e\ge c+1$.
+\item[(T5)] Let $e\ge c+1$ and let $Q\subseteq C$ be a cup with slopes below $s_e$. If $Q$ misses $B'$, (T5) for $A$
+  applies. Otherwise $Q$ has at most one point in $A$ (Lemma~\ref{lem:III-9.11}(b)). If $e=c+1$, then $Q$ has at most one
+  point in $B'$, whose slopes are above $s_{c+1}$, so $|Q|\le2=\min(2,h)$. If $e\ge c+2$, (T5) for $B'$ gives
+  $|Q\cap B'|\le\min(e-c,h-1)$, so $|Q|\le\min(e-c+1,h)$.
+\item[(T6)] Let $t\le c$ and let $Q$ be a cap with slopes above $s_t$. If $Q$ misses $A$, (T6) for $B'$ (as
+  $t\le c+1$) gives $|Q|\le a'\le a$. Otherwise $Q$ has at most one point in $B'$ (Lemma~\ref{lem:III-9.11}(b)) and at
+  most $a-1$ in $A$ by (T6) for $A$.
+\item[(T7)] Let $c+1\le t\le c+h$ and let $Q$ be a cap with slopes above $s_t$. If $Q$ contains a point $x\in A$, then
+  $Q\subseteq A$: for $y\in Q\cap B'$ the mixed pair $(x,y)$ would have slope above $s_t\ge s_{c+1}$; then (T7) for $A$
+  applies. If $Q\subseteq B'$: for $t\ge c+2$, (T7) for $B'$ gives $(h-1)+1+(c+1)-t=h+1+c-t$; for $t=c+1$, (T6) for $B'$
+  gives $a'\le h=h+1+c-t$.
+\item[(T8)] Every cap in $A$ has at most $a-1$ points and every cup in $B'$ at most $h-1$ points (the remark after
+  Definition~\ref{def:III-9.7}), so by Lemma~\ref{lem:III-9.11}(c) every subset of $C$ in convex position has at most
+  $\max(2h-1,\,2h-3,\,(a-1)+(h-1))\le2h-1$ points, as $a\le h+1$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[the number of points]\label{lem:III-9.14}
+For $h\ge1$, $\beta(h,h+1)+\operatorname{Cat}(h)=\operatorname{Cat}(h+1)$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{CatalanSets.catalan_rule}, row~D7)}{\lean{CatalanSets.leaves_catalan}, with
+\lean{CatalanSets.leaves_closed} and \lean{CatalanSets.catalan_add}}{\dirn{archive/es7-2026-10-19/results/CATALANLEAN20261201}}
+
+\begin{proof}
+We use $\binom nj=0$ for $j<0$ and $j>n$; then Pascal's rule $\binom{n+1}j=\binom nj+\binom n{j-1}$ holds for all
+integers $j$ and $n\ge0$. First, for $k\ge0$ and $0\le b\le k+1$,
+\[
+  \beta(k+1,b+1)=\tbinom{k+b}k-\tbinom{k+b}{k+3},
+\]
+by induction on $k$ and, for fixed $k$, on $b$. For $k=0$ or $b=0$ both sides are $1$ (for $k=0$, $b\le1$). Let
+$k,b\ge1$, so $\beta(k+1,b+1)=\beta(k+1,b)+\beta(k,\min(b+1,k+1))$. If $b\le k$, the induction hypotheses
+$\beta(k+1,b)=\binom{k+b-1}k-\binom{k+b-1}{k+3}$ and $\beta(k,b+1)=\binom{k+b-1}{k-1}-\binom{k+b-1}{k+2}$ add up to the
+claim by Pascal's rule. If $b=k+1$, the second term is $\beta(k,k+1)=\binom{2k-1}{k-1}-\binom{2k-1}{k+2}$, and the claim
+$\binom{2k+1}k-\binom{2k+1}{k+3}$ exceeds the sum of the two terms by
+$\bigl[\binom{2k}{k-1}-\binom{2k-1}{k-1}\bigr]-\bigl[\binom{2k}{k+2}-\binom{2k-1}{k+2}\bigr]=\binom{2k-1}{k-2}
+-\binom{2k-1}{k+1}=0$, by Pascal's rule and the symmetry $\binom nj=\binom n{n-j}$.
+
+With $k=h-1$ and $b=h$, $\beta(h,h+1)=\binom{2h-1}{h-1}-\binom{2h-1}{h+2}$. On the other side, $(n+1)\operatorname{Cat}(n)
+=\binom{2n}n$ and $\binom{2n}{n+1}=\frac n{n+1}\binom{2n}n$ give $\operatorname{Cat}(n)=\binom{2n}n-\binom{2n}{n+1}$.
+Expanding $\binom{2h+2}j=\binom{2h}j+2\binom{2h}{j-1}+\binom{2h}{j-2}$ for $j=h+1,h+2$ and using
+$\binom{2h}{h-1}=\binom{2h}{h+1}$ gives $\binom{2h+2}{h+1}-\binom{2h+2}{h+2}=\binom{2h}h-\binom{2h}{h+2}$, hence
+$\operatorname{Cat}(h+1)-\operatorname{Cat}(h)=\binom{2h}{h+1}-\binom{2h}{h+2}$, and one more Pascal step with
+$\binom{2h-1}h=\binom{2h-1}{h-1}$ turns this into $\binom{2h-1}{h-1}-\binom{2h-1}{h+2}$.
+\end{proof}
+
+For the rest of this subsection fix $h\ge1$, $m=2h+1$ and $\alpha=\pi/m$, and define $s_i$ for $i\in\mathbb{N}$ by
+$s_0=\operatorname{ct}_m(1)-1$, $s_i=\operatorname{ct}_m(i)$ for $1\le i\le2h$, and $s_i=\operatorname{ct}_m(2h)+(i-2h)$
+for $i>2h$ (Definition~\ref{def:III-9.3}). This sequence is strictly increasing, and $s_h<0$, since $0<h\alpha<\pi/2$
+gives $\cos h\alpha>0$ and $\sin h\alpha>0$. Fix a finite set $C$ with the properties $\mathcal T(h,h+1;1)$
+(Lemma~\ref{lem:III-9.13}). By (T3), $C$ has slopes below $s_h<0$, so $c'_y<c_y$ whenever $c_x<c'_x$, and
+Lemma~\ref{lem:III-9.7} applies with (d)--(f); fix such a $\kappa>0$, write $p_j=b^\kappa_j$, and let
+\[
+  S=\{O\}\cup\bigcup_{j=0}^{m-1}p_j(C).
+\]
+In Lemma~\ref{lem:III-9.7}(b) the thresholds are $\operatorname{ct}_m(i)=s_i$, $1\le i\le2h$.
+
+\begin{lemma}[one far point]\label{lem:III-9.15}
+Let $P$ be a set in convex position, $j\in\mathbb{N}$, $T\subseteq C$, $q\in P$ and $\beta\in\mathbb{R}$. Assume that
+$p_j(c)\in P$ and $p_j(c)\ne q$ for $c\in T$, that no pair of $T$ has slope $\beta$, and that for $c,c'\in T$ with
+$c_x<c'_x$, $\orient(p_j(c),p_j(c'),q)>0$ if the pair has slope below $\beta$ and $\orient(p_j(c),p_j(c'),q)<0$ if it
+has slope above $\beta$. Let $y$ be the point of $T$ with the least $x$-coordinate.
+\begin{enumerate}[label=(\alph*)]
+\item If every pair $(y,c)$, $c\in T\setminus\{y\}$, has slope below $\beta$, then $T$ is a cup with slopes below
+  $\beta$.
+\item If every pair $(y,c)$, $c\in T\setminus\{y\}$, has slope above $\beta$, then $T$ is a cap with slopes above
+  $\beta$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{CatalanSets.catalan_rule}, row~D7)}{\lean{CatalanSets.cup_lemma},
+\lean{CatalanSets.cap_lemma}}{\dirn{archive/es7-2026-10-19/results/CATALANLEAN20261201}}
+
+\begin{proof}
+Write $\pi=p_j$; it is injective and multiplies orientations by $\kappa^2>0$ (Lemma~\ref{lem:III-9.7}(a), (f)), and $T$
+is in general position with distinct abscissae by (T1).
+
+(a) \emph{Slopes.} Let $c,c'\in T$ with $c_x<c'_x$; if $c=y$ there is nothing to show, so let $y_x<c_x<c'_x$, and
+suppose the pair $(c,c')$ has slope above $\beta$. If $\orient(y,c,c')<0$, then by \eqref{eq:III-9.slope}
+$\sigma(c,c')<\sigma(y,c')<\beta$, which is false. So $\orient(y,c,c')>0$, and Lemma~\ref{lem:III-9.1} with
+$\varepsilon=1$, the triangle $\pi(y),\pi(c),q$ and the point $\pi(c')$ applies: $\orient(\pi(y),\pi(c),q)>0$ (the pair
+$(y,c)$ has slope below $\beta$), $\orient(\pi(y),\pi(c),\pi(c'))=\kappa^2\orient(y,c,c')>0$,
+$\orient(\pi(c),q,\pi(c'))=-\orient(\pi(c),\pi(c'),q)>0$, and $\orient(q,\pi(y),\pi(c'))=\orient(\pi(y),\pi(c'),q)>0$.
+The four points lie in $P$ and $\pi(c')$ is none of the other three, so this contradicts convex position. Hence $T$ has
+slopes below $\beta$. \emph{Cup.} Let $a,b,c\in T$ with $a_x<b_x<c_x$. If $\orient(a,b,c)<0$, Lemma~\ref{lem:III-9.1}
+with $\varepsilon=1$, the triangle $\pi(a),\pi(c),q$ and the point $\pi(b)$ applies, since $\orient(\pi(a),\pi(c),q)$,
+$\orient(\pi(a),\pi(c),\pi(b))=-\kappa^2\orient(a,b,c)$, $\orient(\pi(c),q,\pi(b))=\orient(\pi(b),\pi(c),q)$ and
+$\orient(q,\pi(a),\pi(b))=\orient(\pi(a),\pi(b),q)$ are positive; a contradiction. So $\orient(a,b,c)>0$ by general
+position, and $T$ is a cup.
+
+(b) The same with $\varepsilon=-1$ and the signs reversed: if $(c,c')$ had slope below $\beta$, then
+$\orient(y,c,c')>0$ would give $\sigma(c,c')>\sigma(y,c')>\beta$ by \eqref{eq:III-9.slope}, and $\orient(y,c,c')<0$
+would put $\pi(c')$ into the triangle $\pi(y),\pi(c),q$; and $\orient(a,b,c)>0$ would put $\pi(b)$ into the triangle
+$\pi(a),\pi(c),q$.
+\end{proof}
+
+\begin{lemma}[cups and caps of the cluster]\label{lem:III-9.16}
+Let $T\subseteq C$, and let $g(x)=1$ for $x\le h$ and $g(x)=x-h+1$ for $x>h$.
+\begin{enumerate}[label=(\alph*)]
+\item If $T$ is a cup with slopes below $s_b$, where $b\ge1$, then $|T|\le\min(b,h)$.
+\item If $T$ is a cap with slopes above $s_t$, where $1\le t\le2h$, then $|T|\le g(2h+1-t)$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{CatalanSets.catalan_rule}, row~D7)}{\lean{CatalanSets.cup_bound},
+\lean{CatalanSets.cap_bound}, with \lean{CatalanSets.gcap}, \lean{CatalanSets.sl} and
+\lean{CatalanSets.sl_neg}}{\dirn{archive/es7-2026-10-19/results/CATALANLEAN20261201}}
+
+\begin{proof}
+Here $C$ has the properties $\mathcal T(h,h+1;1)$. (a) For $b\ge2$, (T5) with $e=b$ gives $|T|\le\min(b,h)$. For $b=1$,
+$C$ has slopes above $s_1$ by (T3), so no pair of $T$ has slope below $s_1$, and $T$ has at most one point, as its
+abscissae are distinct. (b) If $t\ge h+1$, then $2h+1-t\le h$ and the bound is $1$: $C$ has slopes below $s_h\le s_t$,
+so no pair of $T$ has slope above $s_t$. If $2\le t\le h$, (T7) with $c=1$ gives $h+2-t=g(2h+1-t)$. If $t=1$, (T6)
+gives $h+1=g(2h)$.
+\end{proof}
+
+\begin{definition}[cells and gaps]\label{def:III-9.8}
+For a set $P$ of points and $j\in\mathbb{N}$ let $\mathrm{Cell}_j=\{c\in C:\ p_j(c)\in P\}$; by
+Lemma~\ref{lem:III-9.7}(a), $\mathrm{Cell}_j$ depends only on $j\bmod m$. Let
+$V=\{j\in\{0,\dots,m-1\}:\ \mathrm{Cell}_j\ne\emptyset\}$. For $j$ with $\mathrm{Cell}_j\ne\emptyset$, let
+$\operatorname{aft}(j)$ be the least $i\ge1$ with $\mathrm{Cell}_{j+i}\ne\emptyset$, and $\operatorname{bef}(j)$ the least
+$i\in\{1,\dots,m\}$ with $\mathrm{Cell}_{j+m-i}\ne\emptyset$; both exist and lie in $\{1,\dots,m\}$, since $i=m$ is
+admissible.
+\end{definition}
+
+\begin{lemma}[gaps]\label{lem:III-9.17}
+For every set $P$:
+\begin{enumerate}[label=(\alph*)]
+\item $\sum_{j\in V}\operatorname{aft}(j)\le m$;
+\item $\operatorname{bef}\bigl((j+\operatorname{aft}(j))\bmod m\bigr)=\operatorname{aft}(j)$ for $j\in V$;
+\item $\sum_{j\in V}f(\operatorname{bef}(j))=\sum_{j\in V}f(\operatorname{aft}(j))$ for every function
+  $f\colon\mathbb{N}\to\mathbb{N}$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{CatalanSets.catalan_rule}, row~D7)}{\lean{CatalanSets.sum_aft},
+\lean{CatalanSets.bef_next}, \lean{CatalanSets.sum_bef}}{\dirn{archive/es7-2026-10-19/results/CATALANLEAN20261201}}
+
+\begin{proof}
+(a) The pairs $(j,i)$ with $j\in V$ and $0\le i<\operatorname{aft}(j)$ number $\sum_{j\in V}\operatorname{aft}(j)$, and
+$(j,i)\mapsto(j+i)\bmod m$ maps them injectively into $\{0,\dots,m-1\}$: if $j+i\equiv k+i'\pmod m$ with, say,
+$i'\le i$, then $\mathrm{Cell}_{j+(i-i')}=\mathrm{Cell}_k\ne\emptyset$; if $i-i'\ge1$, then
+$\operatorname{aft}(j)\le i-i'\le i<\operatorname{aft}(j)$, which is false; so $i=i'$, $j\equiv k$ and $j=k$.
+
+(b) Let $k=(j+\operatorname{aft}(j))\bmod m$; then $\mathrm{Cell}_k\ne\emptyset$, and
+$\mathrm{Cell}_{k+m-\operatorname{aft}(j)}=\mathrm{Cell}_j\ne\emptyset$, so $\operatorname{bef}(k)\le\operatorname{aft}(j)$. If
+$\operatorname{bef}(k)<\operatorname{aft}(j)$, then $\mathrm{Cell}_{j+i}=\mathrm{Cell}_{k+m-\operatorname{bef}(k)}\ne\emptyset$ for
+$i=\operatorname{aft}(j)-\operatorname{bef}(k)$, with $1\le i<\operatorname{aft}(j)$, which is false.
+
+(c) The map $\nu(j)=(j+\operatorname{aft}(j))\bmod m$ sends $V$ into $V$. It is injective: if $\nu(j)=\nu(k)$, then by
+(b) $\operatorname{aft}(j)=\operatorname{bef}(\nu(j))=\operatorname{aft}(k)$, so $j\equiv k\pmod m$ and $j=k$. So $\nu$
+permutes $V$, and $\sum_jf(\operatorname{bef}(j))=\sum_jf(\operatorname{bef}(\nu(j)))=\sum_jf(\operatorname{aft}(j))$ by
+(b).
+\end{proof}
+
+\begin{lemma}[one cell]\label{lem:III-9.18}
+Let $P$ be in convex position and $j\in\mathbb{N}$ with $\mathrm{Cell}_j\ne\emptyset$, and let $g$ be as in
+Lemma~\ref{lem:III-9.16}.
+\begin{enumerate}[label=(\alph*)]
+\item If $1\le b\le t\le2h$ and $\mathrm{Cell}_{j+b}$, $\mathrm{Cell}_{j+t}$ are nonempty, then
+  $|\mathrm{Cell}_j|+1\le\min(b,h)+g(2h+1-t)$.
+\item If $O\in P$, $a\ge1$ and $\mathrm{Cell}_{j+a}\ne\emptyset$, then $|\mathrm{Cell}_j|\le\min(a,h)$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{CatalanSets.catalan_rule}, row~D7)}{\lean{CatalanSets.bound_two},
+\lean{CatalanSets.bound_centre}}{\dirn{archive/es7-2026-10-19/results/CATALANLEAN20261201}}
+
+\begin{proof}
+Let $T=\mathrm{Cell}_j$ and let $y$ be its point with the least $x$-coordinate. Points of different copies differ: for
+$1\le i\le2h$ and $c,d\in C$, $p_j(c)\ne p_{j+i}(d)$, since by Lemma~\ref{lem:III-9.7}(c) the triple
+$p_j(c),p_{j+i}(d),p_{j+i+1}(d)$ (for $i<2h$), or $p_j(c),p_{j+1}(d),p_{j+i}(d)$ (for $i=2h$), is counterclockwise.
+
+(a) Let $d\in\mathrm{Cell}_{j+b}$ and $d'\in\mathrm{Cell}_{j+t}$, and let $T_1$ consist of $y$ and the $c\in T$ for which
+$(y,c)$ has slope below $s_b$, and $T_2$ of $y$ and the $c\in T$ for which $(y,c)$ has slope above $s_t$. Then
+$T=T_1\cup T_2$: for $c\in T\setminus\{y\}$ the slope of $(y,c)$ is neither $s_b$ nor $s_t$ (T4); if it were above $s_b$
+and below $s_t$ (so $b<t$), Lemma~\ref{lem:III-9.1} with $\varepsilon=1$, the triangle
+$p_j(y),p_{j+b}(d),p_{j+t}(d')$ and the point $p_j(c)$ would apply, because $\orient(p_j(y),p_{j+b}(d),p_{j+t}(d'))>0$
+and $\orient(p_{j+b}(d),p_{j+t}(d'),p_j(c))=\orient(p_j(c),p_{j+b}(d),p_{j+t}(d'))>0$ by Lemma~\ref{lem:III-9.7}(c), and
+$\orient(p_j(y),p_{j+b}(d),p_j(c))=-\orient(p_j(y),p_j(c),p_{j+b}(d))>0$ and
+$\orient(p_{j+t}(d'),p_j(y),p_j(c))=\orient(p_j(y),p_j(c),p_{j+t}(d'))>0$ by Lemma~\ref{lem:III-9.7}(b); this contradicts
+convex position. By Lemma~\ref{lem:III-9.15}(a) with $q=p_{j+b}(d)$ and $\beta=s_b$ (its sign hypotheses are
+Lemma~\ref{lem:III-9.7}(b), and no slope equals $s_b$ by (T4)), $T_1$ is a cup with slopes below $s_b$, so
+$|T_1|\le\min(b,h)$ by Lemma~\ref{lem:III-9.16}(a). By Lemma~\ref{lem:III-9.15}(b) with $q=p_{j+t}(d')$ and
+$\beta=s_t$, $T_2$ is a cap with slopes above $s_t$, so $|T_2|\le g(2h+1-t)$ by Lemma~\ref{lem:III-9.16}(b). As $y\in
+T_1\cap T_2$, $|T|\le|T_1|+|T_2|-1$.
+
+(b) By Lemma~\ref{lem:III-9.7}(e) with $i=1$, $p_j(c)\ne O$ for $c\in C$. If $a>h$, apply Lemma~\ref{lem:III-9.15}(a)
+with $q=O$ and $\beta=s_h$: by Lemma~\ref{lem:III-9.7}(d), $\orient(p_j(c),p_j(c'),O)>0$ for $c_x<c'_x$, and by (T3)
+every pair of $T$ has slope below $s_h$; so $T$ is a cup with slopes below $s_h$ and $|T|\le h=\min(a,h)$ by
+Lemma~\ref{lem:III-9.16}(a). If $a\le h$, let $d\in\mathrm{Cell}_{j+a}$ and $q=p_{j+a}(d)$; by
+Lemma~\ref{lem:III-9.7}(e), $q\ne p_j(c)$ for $c\in C$. Every pair $(y,c)$ with $c\in T\setminus\{y\}$ has slope below
+$s_a$: by (T4) it is not $s_a$, and if it were above, Lemma~\ref{lem:III-9.1} with $\varepsilon=1$, the triangle
+$p_j(y),q,O$ and the point $p_j(c)$ would apply, because $\orient(p_j(y),q,O)=\orient(O,p_j(y),q)>0$ and
+$\orient(q,O,p_j(c))=\orient(O,p_j(c),q)>0$ by Lemma~\ref{lem:III-9.7}(e),
+$\orient(p_j(y),q,p_j(c))=-\orient(p_j(y),p_j(c),q)>0$ by Lemma~\ref{lem:III-9.7}(b), and
+$\orient(O,p_j(y),p_j(c))=\orient(p_j(y),p_j(c),O)>0$ by Lemma~\ref{lem:III-9.7}(d). So Lemma~\ref{lem:III-9.15}(a) with
+$\beta=s_a$ shows that $T$ is a cup with slopes below $s_a$, and $|T|\le\min(a,h)$ by Lemma~\ref{lem:III-9.16}(a).
+\end{proof}
+
+\begin{lemma}[at most $m$ points in convex position]\label{lem:III-9.19}
+Every subset of $S$ in convex position has at most $m$ points.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{CatalanSets.catalan_rule}, row~D7)}{\lean{CatalanSets.total}, with
+\lean{CatalanSets.card_le_cells}, \lean{CatalanSets.total_free} and
+\lean{CatalanSets.total_centre}}{\dirn{archive/es7-2026-10-19/results/CATALANLEAN20261201}}
+
+\begin{proof}
+Let $P\subseteq S$ be in convex position, with cells and gaps as in Definition~\ref{def:III-9.8}. Every point of $P$
+other than $O$ is $p_j(c)$ with $j\in V$ and $c\in\mathrm{Cell}_j$, so $|P|\le[O\in P]+\sum_{j\in V}|\mathrm{Cell}_j|$.
+
+\emph{$O\notin P$.} We show $\sum_{j\in V}|\mathrm{Cell}_j|\le m$. If $V=\emptyset$, this is clear. If $V=\{j\}$, then
+$p_j(\mathrm{Cell}_j)\subseteq P$ is in convex position, hence so is $\mathrm{Cell}_j$ (Lemma~\ref{lem:III-9.7}(f)), and
+$|\mathrm{Cell}_j|\le2h-1<m$ by (T8). Otherwise every $j\in V$ has $\operatorname{aft}(j)\le2h$ and
+$\operatorname{bef}(j)\le2h$: for another $k\in V$ and $i\in\{1,\dots,2h\}$ with $j+i\equiv k\pmod m$, the definitions give
+$\operatorname{aft}(j)\le i$ and $\operatorname{bef}(j)\le m-i$. For $j\in V$ put $b=\operatorname{aft}(j)$ and
+$t=m-\operatorname{bef}(j)$. Then $1\le b$, $t\le2h$, $\mathrm{Cell}_{j+t}=\mathrm{Cell}_{j+m-\operatorname{bef}(j)}\ne
+\emptyset$, and hence $b\le t$ by the minimality of $\operatorname{aft}(j)$. Lemma~\ref{lem:III-9.18}(a) gives
+$|\mathrm{Cell}_j|+1\le\min(\operatorname{aft}(j),h)+g(\operatorname{bef}(j))$. Summing over $V$ and using
+Lemma~\ref{lem:III-9.17}(c) and $\min(x,h)+g(x)=x+1$ for $1\le x\le2h$,
+\[
+  \sum_{j\in V}\bigl(|\mathrm{Cell}_j|+1\bigr)\le\sum_{j\in V}\bigl(\min(\operatorname{aft}(j),h)
+  +g(\operatorname{aft}(j))\bigr)=\sum_{j\in V}\bigl(\operatorname{aft}(j)+1\bigr),
+\]
+so $\sum_{j\in V}|\mathrm{Cell}_j|\le\sum_{j\in V}\operatorname{aft}(j)\le m$ by Lemma~\ref{lem:III-9.17}(a).
+
+\emph{$O\in P$.} We show $1+\sum_{j\in V}|\mathrm{Cell}_j|\le m$; for $V=\emptyset$ this is clear. By
+Lemma~\ref{lem:III-9.18}(b) with $a=\operatorname{aft}(j)$, $|\mathrm{Cell}_j|\le\min(\operatorname{aft}(j),h)$ for
+$j\in V$. We show below that some $j\in V$ has $\operatorname{aft}(j)>h$; then
+$\sum_{j\in V}\min(\operatorname{aft}(j),h)<\sum_{j\in V}\operatorname{aft}(j)\le m$ by Lemma~\ref{lem:III-9.17}(a), which
+proves the claim. Suppose, to the contrary, that $\operatorname{aft}(j)\le h$ whenever $\mathrm{Cell}_j\ne\emptyset$ (the
+value depends only on $j\bmod m$). Take $j_0\in V$, and let $i$ be the largest
+element of $I=\{i\in\{1,\dots,h\}:\ \mathrm{Cell}_{j_0+i}\ne\emptyset\}$, which contains $\operatorname{aft}(j_0)$. Let
+$a=\operatorname{aft}(j_0+i)\le h$. If $i+a\le h$, then $i+a\in I$, against the choice of $i$; so $h<i+a\le2h$. Choose
+$x\in\mathrm{Cell}_{j_0}$, $y\in\mathrm{Cell}_{j_0+i}$ and $z\in\mathrm{Cell}_{j_0+i+a}$, and put $X=p_{j_0}(x)$,
+$Y=p_{j_0+i}(y)$ and $Z=p_{j_0+i+a}(z)$, points of $P$. By Lemma~\ref{lem:III-9.7}(c), $\orient(X,Y,Z)>0$; by
+Lemma~\ref{lem:III-9.7}(e), $\orient(O,X,Y)>0$ (as $i\le h$), $\orient(O,Y,Z)>0$ (as $a\le h$) and $\orient(O,Z,X)>0$,
+since $X=p_{j_0+i+a+(m-i-a)}(x)$ with $1\le m-i-a\le h$. Lemma~\ref{lem:III-9.1} with $\varepsilon=1$, the triangle
+$X,Y,Z$ and the point $O$ (which differs from $X,Y,Z$, since the orientations with $O$ are nonzero) contradicts convex
+position.
+\end{proof}
+
+\begin{lemma}[general position and size]\label{lem:III-9.20}
+$S$ is in general position, and $|S|=m\,|C|+1$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{CatalanSets.catalan_rule}, row~D7)}{\lean{CatalanSets.gp_whole},
+\lean{CatalanSets.card_whole}, with \lean{CatalanSets.whole}}{\dirn{archive/es7-2026-10-19/results/CATALANLEAN20261201}}
+
+\begin{proof}
+\emph{Triples with $O$.} For $c\ne c'$ in $C$, say $c_x<c'_x$, $\orient(O,p_j(c),p_j(c'))=\orient(p_j(c),p_j(c'),O)>0$ by
+Lemma~\ref{lem:III-9.7}(d). For $0\le j<k<m$: if $k-j\le h$, then $\orient(O,p_j(c),p_k(d))>0$ by
+Lemma~\ref{lem:III-9.7}(e); otherwise $1\le m-(k-j)\le h$, and the same lemma at the vertex $k$ gives
+$\orient(O,p_k(d),p_j(c))>0$, as $p_{k+m-(k-j)}=p_{j+m}=p_j$.
+
+\emph{Triples without $O$.} Three points of one copy: $\kappa^2$ times a nonzero orientation, by (T1). Two points
+$p_j(c),p_j(c')$, $c_x<c'_x$, and a point $p_k(d)$ of another copy: write $k\equiv j+i\pmod m$ with $1\le i\le2h$; the
+pair $(c,c')$ does not have slope $s_i=\operatorname{ct}_m(i)$ (T4), so Lemma~\ref{lem:III-9.7}(b) gives a nonzero
+orientation. Three different copies: write them as $j$, $j+i$, $j+i'$ modulo $m$ with distinct $i,i'\in\{1,\dots,2h\}$;
+Lemma~\ref{lem:III-9.7}(c) gives a nonzero orientation. Other orders of the three points change only the sign, so
+$S$ is in general position (Lemma~\ref{lem:S-DEF.orient}).
+
+\emph{Size.} $O$ is in no copy (proof of Lemma~\ref{lem:III-9.18}); two copies $p_j(C)$, $p_k(C)$ with $0\le j<k<m$ are
+disjoint, since a common point would make the orientation with $O$ computed above vanish; and each $p_j$ is injective
+(Lemma~\ref{lem:III-9.7}(f)). So $|S|=1+m|C|$.
+\end{proof}
+
+\begin{theorem}[the Catalan family]\label{thm:III-9.4}
+For every $h\ge1$ and $m=2h+1$ there is a set of $m\bigl(\operatorname{Cat}(h+1)-\operatorname{Cat}(h)\bigr)+1$ points in
+general position, invariant under the rotation by $2\pi/m$ about $O$, without $m+1$ points in convex position.
+\end{theorem}
+\statusline{row~D7: Lean-checked since 1 Dec for every $h$, no hypotheses (CATALANLEAN20261201); not refereed. EXACT
+checks of realizations for $h=2,\dots,5$ (16, 64, 253 and 991 points). Not a novelty
+claim}{\lean{CatalanSets.catalan_rule}}{\dirn{archive/es7-2026-10-19/results/CATALANLEAN20261201};
+\dirn{archive/es7-2026-10-19/results/CATALAN20261110}}
+
+\begin{proof}
+Take $S$ as above. By Lemma~\ref{lem:III-9.20}, (T2) and Lemma~\ref{lem:III-9.14}, $S$ is in general position and
+$|S|=m\,\beta(h,h+1)+1=m\bigl(\operatorname{Cat}(h+1)-\operatorname{Cat}(h)\bigr)+1$. The rotation $\rho_{O,2\pi/m}=
+\rho_{O,2\alpha}$ fixes $O$ and maps $p_j(c)=\rho_{O,2j\alpha}((-1,0)+\kappa c)$ to $p_{j+1}(c)$, which is $p_0(c)$ for
+$j=m-1$ by Lemma~\ref{lem:III-9.7}(a); so $S$ is invariant. By Lemma~\ref{lem:III-9.19}, $S$ has no $m+1$ points in
+convex position.
+\end{proof}
+
+\begin{remark}[sizes, scope and credits]\label{rem:III-9.5}
+(a) \emph{Sizes.} The sizes are $4,16,64,253,991,3862,\dots$ for $m=3,5,7,9,11,13$ (CATALANLEAN20261201, \S1), and
+$\operatorname{Cat}(h+1)-\operatorname{Cat}(h)=\binom{2h}{h-1}-\binom{2h}{h-2}$ is the sequence A000245 of the
+OEIS~\cite{OEIS} (CATALAN20261110). For $m=3,5,7$ the size is $4,16,64=2^{m-1}$, so the theorem gives further sets
+with the properties of Theorem~\ref{thm:III-9.2} for $k=4,6,8$; for every $m\ge9$ the size is smaller than $2^{m-1}$
+(CATALAN20261110, Remark; a written proof, not refereed; the comparison with $2^{m-1}$ is not in Lean,
+CATALANLEAN20261201, \S3).
+
+(b) \emph{Not covered.} Maximality is open for $h\ge4$; the comparison with $2^{m-1}$, Theorems A, B, D, E and the
+general form of Proposition~C of the written proofs of PRIMEFOLD, and the EXACT point sets of CATALAN20261110 are not
+part of the Lean development (CATALANLEAN20261201, \S3). The EXACT sets for $h=2,\dots,5$ ($16$, $64$, $253$ and $991$
+points) were made by the project's generator, not by the construction of the proof (CATALAN20261110).
+
+(c) \emph{Credit.} Row D7 says: ``Not a novelty claim''. The construction is a rotated tiny-cluster blow-up in the sense
+of Section~\ref{sec:III-9.cluster}, after Erd\H{o}s and Szekeres~\cite{ES61}, Valtr, and Baek and Balko~\cite{BB25}, and
+the clusters are stacked as in the Erd\H{o}s--Szekeres construction~\cite{ES61}.
+\end{remark}
+
+% END OF UNIT

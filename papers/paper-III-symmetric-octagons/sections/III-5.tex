@@ -1,0 +1,675 @@
+% III-5.tex -- Paper III ("Rotationally symmetric point sets without a convex octagon"), unit III-5: the sixfold
+% case, row D1 of RESULTS.md (branch main @ 997b1f3c9). Writer draft of 4 December 2026.
+% Sources (R = archive/es7-2026-10-19/results, branch main @ 997b1f3c9): RESULTS.md:144-150 (section D preamble) and
+%   :154 (row D1); inv/PLAN.md section 5.1 and register items R-P1, R-C12, R-S8, R-N3; inv/CRITIC.md (spot-check 16,
+%   N3, N5, N6). Lean: R/ENCBLEAN/geo/ES8Geo/Main.lean (lines 49-127), Audit.lean (:17), Labelling.lean (:76),
+%   ModelOfLabelling.lean (:16); R/ENCBLEAN/EncB/Cover.lean (:98-118), Compose.lean (:72), Satisfiable.lean (:43);
+%   R/LAYERLEAN/LayerLemma.lean (:1101-1132; verbatim copy R/ENCBLEAN/geo/ES8Geo/Capstone2.lean:1110-1140);
+%   R/LEANLB20261111/LeanLB/Main.lean (:42, :193), Statement.lean, Checker.lean, CheckerSound.lean, Bridge.lean,
+%   Geometry.lean, Check/C6N60.lean, Data/C6N60.lean. Records: C6UPPER (README sections 2, 3, 3b, 6-8;
+%   replay-2026-11-06/README.md; noty12-2026-11-06/README.md; receipts/resolve-20261126/README.md), SIX60 (README;
+%   construction/REALIZE_README.md, section "cand1r"; logs/verify_c6_60pts_D.log), ENCBLEAN (README, sections
+%   "M4-M8 (geo)" and "Trust"), LAYERLEAN (README), LEANLB20261111 (README), LEANLRAT20261125/stream (README),
+%   CLEANUP20261130 (README), NOVELTY20261106, NOVELTY20261113B; WRITEUP/P1 (p1.tex sections 3, 6, 7 and the
+%   soundness section k8_soundness_p1.tex; the stale sentences of register item R-P1 are not reused).
+% refs out (other units of Paper III): sec:III-1 sec:III-4 sec:III-8 sec:III-A sec:III-B.
+% Shared-block labels used (the blocks are input by units III-2, III-3 and III-4 of this paper):
+%   S-DEF: def:S-DEF.rotation def:S-DEF.invariant def:S-DEF.symmetric lem:S-DEF.order lem:S-DEF.orient
+%     def:S-DEF.symmax; S-LAYER: lem:S-LAYER.centre lem:S-LAYER.reduction lem:S-LAYER.decomposition
+%     lem:S-LAYER.rotations lem:S-LAYER.orbits; S-ENCB: def:S-ENCB.config def:S-ENCB.formula def:S-ENCB.model
+%     def:S-ENCB.cubes lem:S-ENCB.labelling lem:S-ENCB.model thm:S-ENCB.satisfiable lem:S-ENCB.cover lem:S-ENCB.texts
+%     thm:S-ENCB.sound rem:S-ENCB.encA rem:S-ENCB.written sec:S-ENCB; S-VERDICT: sec:S-VERDICT def:S-VERDICT.forms
+%     rem:S-VERDICT.vacuous prop:S-VERDICT.links rem:S-VERDICT.reading def:S-VERDICT.certified def:S-VERDICT.trust
+%     rem:S-VERDICT.chain rem:S-VERDICT.e3 prop:S-VERDICT.second rem:S-VERDICT.secondcaveats; S-CERT: sec:S-CERT.unsat
+%     sec:S-CERT.storage.
+% Labels defined here: sec:III-5 sec:III-5.theorem sec:III-5.order sec:III-5.reduction sec:III-5.encb sec:III-5.upper
+%   sec:III-5.cert sec:III-5.lower sec:III-5.consequences sec:III-5.limits thm:III-5.1 lem:III-5.2 def:III-5.3
+%   rem:III-5.4 lem:III-5.5 prop:III-5.6 prop:III-5.7 rem:III-5.8 lem:III-5.9 lem:III-5.10 tab:III-5.map.
+% Lean names appear only in status lines and in Table tab:III-5.map.
+
+\section{The sixfold case}\label{sec:III-5}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section proves the sixfold case of $\ES(8)=65$, with attainment. It is row~D1 of the index \dirn{RESULTS.md} of
+the project repository~\cite{Repo}, whose Result cell reads: ``The 6-fold case of ES(8) = 65, with attainment: every
+set of at least 61 points invariant under a rotation of order 6 contains a convex octagon, and 6-fold octagon-free sets
+of 60 points exist''. Theorem~\ref{thm:III-5.1} states the result in the form in which it is proved, with the label of
+each part. The proof has five steps.
+\begin{enumerate}[label=(\arabic*)]
+\item A set that is invariant under a rotation of order~$6$ about a point~$c$ is invariant under the rotation
+  $\rho_{c,2\pi/6}$ (Lemma~\ref{lem:III-5.2}).
+\item A set in general position that is invariant under $\rho_{c,2\pi/6}$ and has a point other than~$c$ does not
+  contain~$c$; by the reduction that accompanies the layer lemma, it then suffices to exclude sets of exactly $66$
+  points without the centre (Lemma~\ref{lem:III-5.5}).
+\item Such a set without $8$ points in convex position would have a polar labelling of its $11$ convex layers, hence a
+  model of type $(6,8,11)$, hence a satisfying assignment of the formula $F_B(6,8,11)$ of encoder~B
+  (Proposition~\ref{prop:III-5.6}).
+\item $F_B(6,8,11)$ is unsatisfiable: it is split into $64$ cube formulas, each of which has a CERTIFIED verdict
+  (Proposition~\ref{prop:III-5.7}). The Lean theorem takes these $64$ verdicts as its hypothesis.
+\item Explicit sets of $60$ points give the lower bound; one of them is Lean-checked (Section~\ref{sec:III-5.lower}).
+\end{enumerate}
+Steps (2) and~(3), step~(1) for the two rotations by $2\pi/6$ and by $2\pi\cdot5/6$, the passage from the $64$ cube
+formulas to $F_B(6,8,11)$ and the lower bound for one set are Lean-checked. The verdicts of step~(4) enter the Lean
+theorem as a hypothesis, through the trust items of Section~\ref{sec:S-VERDICT}. Step~(1) for every rotation of
+order~$6$, and the passage from the Lean form of the statement to its natural form, are written proofs.
+
+\paragraph{Sources.} The Lean declarations are those of the records ENCBLEAN (encoder~B and the end theorems of the
+upper bound), LAYERLEAN (the reduction) and LEANLB20261111 (the lower bound); the certificates are recorded in C6UPPER,
+and the lower-bound sets in SIX60. All of them are directories under \dirn{archive/es7-2026-10-19/results} of the
+repository~\cite{Supp}. Table~\ref{tab:III-5.map} at the end of the section maps each statement to its Lean
+declarations. The exposition follows the draft preprint
+P1~\cite[\dirn{archive/es7-2026-10-19/results/WRITEUP/P1}]{Repo}, Sections~3, 6 and~7, where P1 follows the current
+route; RESULTS.md says that P1 ``is not refereed and has not been circulated''.\footnote{P1 lags RESULTS.md here. It
+says that the proofs of the cube formulas were deleted on 24~November 2026 and that a further check needs a re-solve; they
+were solved again on 26~November and kept (Section~\ref{sec:III-5.cert}). It does not mention the second check of
+30~November, and it labels all lower-bound sets as exact computation, while one of them is now Lean-checked. This
+section follows RESULTS.md.} The prose proofs of this section are expositions; they are written, not refereed. Where a
+statement is Lean-checked, the Lean check, as recorded, is the evidence.
+
+%======================================================================================================================
+\subsection{The theorem}\label{sec:III-5.theorem}
+
+We use the shared notation. $\rho_{c,\theta}$ is the rotation by $\theta$ about the point $c$, and a \emph{rotation of
+order $m$ about $c$} is a map $\rho_{c,2\pi j/m}$ with $j\in\mathbb Z$ and $\gcd(j,m)=1$
+(Definition~\ref{def:S-DEF.rotation}). A point set $S$ is invariant under a map $g$ if $g(S)\subseteq S$
+(Definition~\ref{def:S-DEF.invariant}). A point set is \emph{$6$-fold symmetric} if it is invariant under a rotation of
+order~$6$ about some point, a centre of the set (Definition~\ref{def:S-DEF.symmetric}). $N_{\mathrm{rot}}(6,8)$ is the
+largest number of points of a $6$-fold symmetric set in general position without a convex octagon
+(Definition~\ref{def:S-DEF.symmax}). Two finite point sets $P$ and $P'$ in general position have the same \emph{order
+type} if some bijection $\beta\colon P\to P'$ satisfies $\operatorname{sign}\orient(\beta(a),\beta(b),\beta(d))=
+\operatorname{sign}\orient(a,b,d)$ for all $a,b,d\in P$; they have the same order type \emph{up to reflection} if some
+bijection keeps all these signs or reverses all of them.
+
+From the section on encoder~B we use the formula $F_B=F_B(6,8,11)$ (Definition~\ref{def:S-ENCB.formula}) and its
+number $\nu=\nu_{6,8,11}$ of variables; its $64$ cubes $C_0,\dots,C_{63}$, which are the sign patterns of the six
+phase-order variables $Y(1,2)$, $Y(1,3)$, $Y(1,4)$, $Y(2,3)$, $Y(2,4)$ and $Y(3,4)$ (Definition~\ref{def:S-ENCB.cubes});
+the formulas $F_B\wedge C_i$, that is, $F_B$ followed by the unit clauses of $C_i$; and the printed texts
+$\mathrm{text}_i=\mathrm{text}(\nu,F_B\wedge C_i)$ together with the reference parser $\mathrm{parse}$
+(Lemma~\ref{lem:S-ENCB.texts} and the paragraph before it). Consider the two hypotheses
+\begin{itemize}[leftmargin=4.2em,labelwidth=3.6em,labelsep=0.6em]
+\item[$(\mathcal H_{64})$] $F_B\wedge C_i$ is unsatisfiable for every $i<64$;
+\item[$(\mathcal H_{64}^{\mathrm{text}})$] for every $i<64$ and every pair $(\nu',G)$ with
+  $\mathrm{parse}(\mathrm{text}_i)=(\nu',G)$, the clause list $G$ is unsatisfiable; that is,
+  $\operatorname{UNSAT}_{\mathrm{text}}(\mathrm{text}_i)$ holds for every $i<64$.
+\end{itemize}
+They are the clause-list form and the text form of one verdict hypothesis with $64$ members
+(Definition~\ref{def:S-VERDICT.forms}). By Lemma~\ref{lem:S-ENCB.texts}(b) they are equivalent
+(Proposition~\ref{prop:S-VERDICT.links}(d)); so the text form cannot hold merely because a text fails to parse
+(Remark~\ref{rem:S-VERDICT.vacuous}).
+
+\begin{theorem}[the sixfold case of $\ES(8)=65$, with attainment]\label{thm:III-5.1}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Upper bound, Lean form.)} Assume $(\mathcal H_{64})$ or $(\mathcal H_{64}^{\mathrm{text}})$. Let $S$ be a
+  finite set of points in general position with $|S|\ge61$, and let $c$ be a point such that $S$ is invariant under
+  $\rho_{c,2\pi/6}$ or under $\rho_{c,2\pi\cdot5/6}$. Then $S$ contains $8$ points in convex position.
+\item \emph{(Lower bound.)} For $j=0,\dots,5$ let $\zeta_j=(\cos(2\pi j/6),\sin(2\pi j/6))$, and let $D$ be the set of
+  the points $\sum_{j=0}^{5}w_j\zeta_j$, where $(w_0,\dots,w_5)$ runs over the $60$ rows of the file
+  \dirn{archive/es7-2026-10-19/results/SIX60/sets/c6_60pts_D.pts}. Then $|D|=60$, $D$ is in general position, $D$ is
+  invariant under the rotation $\rho_{O,2\pi/6}$ about the origin~$O$, and $D$ contains no $8$ points in convex
+  position. The files \dirn{c6_60pts_A.pts}, \dirn{c6_60pts_B.pts}, \dirn{c6_60pts_C.pts} and \dirn{c6_60pts_C2.pts} of
+  the same folder describe in the same way four further sets $A$, $B$, $C$ and $C'$ with these four properties, and the
+  five sets have pairwise different order types, also up to reflection.
+\item \emph{(The sixfold case of $\ES(8)=65$.)} The $64$ formulas $F_B\wedge C_i$ are unsatisfiable
+  (Proposition~\ref{prop:III-5.7}). Consequently, with the trust items (E1)--(E6) of
+  Definition~\ref{def:S-VERDICT.trust}: every set of at least $61$ points in general position that is invariant under
+  a rotation of order~$6$ contains a convex octagon; every $6$-fold symmetric set in general position has $6t$ points
+  for some $t\in\mathbb N$, or one point; and $N_{\mathrm{rot}}(6,8)=60$. So every $6$-fold symmetric set of at least
+  $65$ points in general position contains a convex octagon, and $60$, the largest size below $65$ that a $6$-fold
+  symmetric set in general position can have, is attained by sets without a convex octagon.
+\end{enumerate}
+\end{theorem}
+\statusline{(a)~RESULTS.md, row~D1: ``Via encoder B the bound is Lean-checked end to end modulo the 64 verdicts
+(\lean{CubesUnsat64}) and the trust items (E1)--(E6) of ENCBLEAN''; of these trust items, (E3) is tested, not proved
+(Remark~\ref{rem:S-VERDICT.e3}). (b)~RESULTS.md, row~D1: ``Lower bound: five EXACT 60-point sets, one of them
+Lean-checked'': the set~$D$ is Lean-checked; the sets $A$, $B$, $C$, $C'$ and the counts that separate the order types
+are EXACT, and the step from these counts to the order types is a written proof, not refereed. (c)~The $64$
+formulas: RESULTS.md, row~D1: ``Upper bound: CERTIFIED again since 26 Nov, proofs kept'' (Proposition~\ref{prop:III-5.7});
+the proofs have been kept, since 2~December 2026, only in the owner's private archive, and they are not public
+(Section~\ref{sec:S-CERT.storage}); the step from them to the hypothesis of~(a) rests on the trust items, with (E3)
+tested, not proved. The passage from the two rotations of~(a) to every rotation of order~$6$, the count of sizes and
+the combination with~(b): \WrittenProof{}. No Lean declaration on the branch \texttt{main} states~(c)}{(a)~\lean{EncB.Geo.sixfold_es8_order6},
+\lean{EncB.Geo.sixfold_es8_order6_of_texts}; for $\rho_{c,2\pi/6}$ alone, \lean{EncB.Geo.sixfold_es8} and
+\lean{EncB.Geo.sixfold_es8_of_texts}. (b)~\lean{LeanLB.sixfold60}, \lean{LeanLB.exists_sixfold60} (the set~$D$); none
+for $A$, $B$, $C$, $C'$. (c)~none}{\dirn{archive/es7-2026-10-19/results/ENCBLEAN},
+\dirn{archive/es7-2026-10-19/results/LAYERLEAN}, \dirn{archive/es7-2026-10-19/results/C6UPPER},
+\dirn{archive/es7-2026-10-19/results/LEANLB20261111}, \dirn{archive/es7-2026-10-19/results/SIX60}}
+
+\paragraph{On the form of the theorem.} Part~(a) is the Lean form. It is stated for the two rotations
+$\rho_{c,2\pi/6}$ and $\rho_{c,2\pi\cdot5/6}$. These are all the rotations of order~$6$ about~$c$
+(Lemma~\ref{lem:III-5.2}(c)), but that step is written, so part~(c), not part~(a), speaks of a rotation of order~$6$.
+The upper bound of~(a) and the lower bound of~(b) are theorems of two different Lean developments, the records ENCBLEAN
+and LEANLB20261111. They state invariance and rotations with definitions of the same text (LEANLB20261111,~\S1), and
+for the rotation the two copies are also proved equal by unfolding the definitions (the note on Lean after
+Definition~\ref{def:S-DEF.rotation}). No Lean declaration on the branch \texttt{main} states the value
+$N_{\mathrm{rot}}(6,8)=60$ of~(c). Since $60$ is the largest multiple of $6$ below $65$, the content of~(c) is the
+sixfold case of $\ES(8)=65$ together with attainment, not a value of separate interest. The section of RESULTS.md on
+octagons puts it so: ``if ES(8) = 65, every N(type) is at most 64''.
+
+%======================================================================================================================
+\subsection{Rotations of order six}\label{sec:III-5.order}
+
+\begin{lemma}[rotations of order six]\label{lem:III-5.2}
+Let $c$ be a point.
+\begin{enumerate}[label=(\alph*)]
+\item $\rho_{c,-2\pi/6}=\rho_{c,2\pi\cdot5/6}$.
+\item Every point set that is invariant under $\rho_{c,2\pi\cdot5/6}$ is invariant under $\rho_{c,2\pi/6}$.
+\item Every rotation of order~$6$ about $c$ is $\rho_{c,2\pi/6}$ or $\rho_{c,2\pi\cdot5/6}$. Hence a point set is
+  $6$-fold symmetric with centre~$c$ if and only if it is invariant under $\rho_{c,2\pi/6}$ or under
+  $\rho_{c,2\pi\cdot5/6}$, and if and only if it is invariant under $\rho_{c,2\pi/6}$.
+\end{enumerate}
+\end{lemma}
+\statusline{(a)~a separate theorem of the record ENCBLEAN, which states that it depends only on the three standard
+axioms and pins this at build time; the end theorems do not use it. (b)~Lean-checked (as part of
+\lean{EncB.Geo.sixfold_es8_order6} and \lean{EncB.Geo.sixfold_es8_order6_of_texts}, row~D1). (c)~\WrittenProof{}; the
+end theorems take the two rotations of~(c) as their hypothesis}{(a)~\lean{EncB.Geo.rotAbout_neg_sixth};
+(b)~\lean{EncB.Geo.invariant_sixth_of_five}, \lean{EncB.Geo.invariant_sixth_of_order6}; (c)~none}{\dirn{archive/es7-2026-10-19/results/ENCBLEAN}}
+
+\begin{proof}
+We follow the Lean proofs for (a) and~(b). By Definition~\ref{def:S-DEF.rotation}, $\rho_{c,\theta}$ depends on
+$\theta$ only through $\cos\theta$ and $\sin\theta$, so $\rho_{c,\theta+2\pi n}=\rho_{c,\theta}$ for every natural
+number~$n$.
+
+(a) $-2\pi/6+2\pi=2\pi\cdot5/6$.
+
+(b) Put $\sigma=\rho_{c,2\pi\cdot5/6}$ and let $S$ be $\sigma$-invariant. Then $S$ is invariant under $\sigma^5$, by
+induction on the exponent ($\sigma^{k+1}(p)=\sigma(\sigma^k(p))\in S$ for $p\in S$). By
+Lemma~\ref{lem:S-LAYER.rotations}(c), $\sigma^5=\rho_{c,5\cdot2\pi\cdot5/6}$, and
+$5\cdot2\pi\cdot5/6=2\pi/6+4\cdot2\pi$, so $\sigma^5=\rho_{c,2\pi/6}$. No finiteness of $S$ is used.
+
+(c) A rotation of order~$6$ about $c$ is $\rho_{c,2\pi j/6}$ with $j\in\mathbb Z$ and $\gcd(j,6)=1$
+(Definition~\ref{def:S-DEF.rotation}). Let $j'\in\{0,\dots,5\}$ with $j'\equiv j\pmod 6$. Then $\gcd(j',6)=1$, so
+$j'\in\{1,5\}$, and $\rho_{c,2\pi j/6}=\rho_{c,2\pi j'/6}$ by Lemma~\ref{lem:S-DEF.order}(a); this is $\rho_{c,2\pi/6}$
+or $\rho_{c,2\pi\cdot5/6}$. The first equivalence follows from Definition~\ref{def:S-DEF.symmetric}. For the second,
+invariance under $\rho_{c,2\pi/6}$ is one of the two cases, and invariance under $\rho_{c,2\pi\cdot5/6}$ implies it
+by~(b).
+\end{proof}
+
+Part~(c) is the case $m=6$ of Lemma~\ref{lem:S-DEF.order}(b), stated for the two angles that the Lean end theorems
+admit.
+
+%======================================================================================================================
+\subsection{Reduction to sixty-six points}\label{sec:III-5.reduction}
+
+\begin{definition}[the statement $\mathcal S_{66}$]\label{def:III-5.3}
+$\mathcal S_{66}$ is the statement: for every finite set $T$ of points and every point $c$, if $T$ is in general
+position, $c\notin T$, $T$ is invariant under $\rho_{c,2\pi/6}$ and $|T|=66$, then $T$ contains $8$ points in convex
+position. Equivalently: no $(6,8,11)$-configuration exists about any point (Definition~\ref{def:S-ENCB.config}).
+\end{definition}
+
+\begin{remark}[eleven hexagons]\label{rem:III-5.4}
+Let $T$ be a $(6,8,11)$-configuration about~$c$. By Lemma~\ref{lem:S-LAYER.decomposition} (with $m=6$, $K=8\le12$ and
+$j=1$; the centre is not in~$T$), $T$ is the disjoint union of its nonempty convex layers $L_0,\dots,L_{t-1}$; each of
+them is a regular hexagon centred at~$c$; they are strictly nested; and $66=|T|=6t$, so $t=11$. Conversely, the union of
+eleven pairwise disjoint regular hexagons centred at $c$ is a set of $66$ points that is invariant under
+$\rho_{c,2\pi/6}$ and does not contain~$c$. So $\mathcal S_{66}$ says that every configuration of eleven nested regular
+hexagons about a common centre, in general position, contains $8$ points in convex position; this is the statement of
+the record C6UPPER. The remark is a written proof, not refereed (it uses the written assembly of
+Lemma~\ref{lem:S-LAYER.decomposition}); nothing below uses it.
+\end{remark}
+
+\begin{lemma}[reduction to $66$ points]\label{lem:III-5.5}
+Assume $\mathcal S_{66}$. Let $S$ be a finite set of points in general position with $|S|\ge61$, and let $c$ be a
+point such that $S$ is invariant under $\rho_{c,2\pi/6}$. Then $S$ contains $8$ points in convex position.
+\end{lemma}
+\statusline{RESULTS.md, row~D1, names this reduction and speaks of ``the Lean-checked layer reduction''; record's label:
+``Lean-checked'' (LAYERLEAN). The end theorems of Theorem~\ref{thm:III-5.1}(a) use its verbatim copy in
+\dirn{archive/es7-2026-10-19/results/ENCBLEAN/geo/ES8Geo/Capstone2.lean}}{\lean{ErdosSzekeres.LayerLemma.sixfold_octagon}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+We follow the Lean proof. Since $|S|\ge61>1$, the set $S$ has a point $p\ne c$; otherwise $S\subseteq\{c\}$ and
+$|S|\le1$. By Lemma~\ref{lem:S-LAYER.centre}, applied with the even number $m=6$, the centre $c$ is not in $S$; so
+$S\setminus\{c\}=S$. Now apply Lemma~\ref{lem:S-LAYER.reduction} with $(m,K,t)=(6,8,11)$. Its conditions $m\ge1$ and
+$K=8\le12=2m$ hold, and its premise~(H), for sets of exactly $mt=66$ points, is the statement $\mathcal S_{66}$. Since
+$m\cdot(t-1)=60<61\le|S|=|S\setminus\{c\}|$, the lemma gives $8$ points of $S$ in convex position.
+\end{proof}
+
+The record LAYERLEAN reports that lowering the threshold $61$ to $60$ makes the Lean proof fail. Indeed the proof
+needs $60<|S\setminus\{c\}|$, and by Theorem~\ref{thm:III-5.1}(b) the conclusion fails for the $60$-point set~$D$,
+which is invariant under $\rho_{O,2\pi/6}$.
+
+%======================================================================================================================
+\subsection{From sixty-six points to encoder B}\label{sec:III-5.encb}
+
+\begin{proposition}[the statement $\mathcal S_{66}$ from encoder~B]\label{prop:III-5.6}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item If no model of type $(6,8,11)$ exists (Definition~\ref{def:S-ENCB.model}), then $\mathcal S_{66}$ holds.
+\item If $F_B(6,8,11)$ is unsatisfiable, then $\mathcal S_{66}$ holds.
+\item If $(\mathcal H_{64})$ holds, then $\mathcal S_{66}$ holds.
+\item If $(\mathcal H_{64}^{\mathrm{text}})$ holds, then no model of type $(6,8,11)$ exists, and $\mathcal S_{66}$
+  holds.
+\end{enumerate}
+\end{proposition}
+\statusline{Lean-checked: (a) as part of \lean{EncB.Geo.sixfold_es8} and of \lean{EncB.Geo.sixfold_es8_of_texts};
+(b) and~(c) as part of \lean{EncB.Geo.sixfold_es8}; (d) as part of \lean{EncB.Geo.sixfold_es8_of_texts} (row~D1, and
+the order-$6$ forms of both)}{(a)~\lean{EncB.Geo.sixfold66_of_no_model}; (b)~\lean{EncB.Geo.sixfold66_of_unsat};
+(c)~\lean{EncB.Geo.sixfold66_of_cubes64}; (d)~\lean{EncB.no_model_6811_of_texts} with~(a)}{\dirn{archive/es7-2026-10-19/results/ENCBLEAN}}
+
+\begin{proof}
+We follow the Lean proofs. (a) Suppose that $\mathcal S_{66}$ fails. Then there are a point $c$ and a set $T$ in
+general position with $c\notin T$, invariant under $\rho_{c,2\pi/6}$, with $|T|=66$ and without $8$ points in convex
+position, that is, a $(6,8,11)$-configuration about~$c$. Lemma~\ref{lem:S-ENCB.labelling} applies with $m=6$, which
+is even and at least $2$, with $K=8\le12$ and with $t=11$, since $|T|=66=6\cdot11$: the set $T$ has a polar labelling
+$\mathcal L$ of $11$ layers about~$c$. Lemma~\ref{lem:S-ENCB.model} applies with $m=6$, even and at least $3$, and
+$4\le K=8\le12$: the pair $(\chi_{\mathcal L},\prec_{\mathcal L})$ is a model of type $(6,8,11)$. This contradicts the
+assumption.
+
+(b) By Theorem~\ref{thm:S-ENCB.satisfiable} with the even number $m=6$, a model of type $(6,8,11)$ would make
+$F_B(6,8,11)$ satisfiable. So no model exists, and (a) applies.
+
+(c) By Lemma~\ref{lem:S-ENCB.cover}(c), $(\mathcal H_{64})$ implies that $F_B(6,8,11)$ is unsatisfiable; apply~(b).
+
+(d) The first conclusion is the last statement of Lemma~\ref{lem:S-ENCB.texts}(b); the second follows by~(a).
+\end{proof}
+
+The proposition is the composition of Theorem~\ref{thm:S-ENCB.sound} at $(m,K,t)=(6,8,11)$, which is Lean-checked
+for these parameters, as the status line of that theorem says. In the Lean proofs of~(a)--(d) the formula
+$F_B(6,8,11)$, of $2{,}387{,}083$ clauses, is never evaluated: it is only named, and the numerical side conditions
+($2\le6$, $3\le6$, $6$ even, $4\le8\le12$, $66=6\cdot11$) are proved by a separate lemma about these numbers alone
+(ENCBLEAN, section ``M4--M8 (geo)'').
+
+%======================================================================================================================
+\subsection{Proof of Theorem~\ref{thm:III-5.1}(a)}\label{sec:III-5.upper}
+
+\begin{proof}[Proof of Theorem~\ref{thm:III-5.1}(a)]
+Under $(\mathcal H_{64})$, Proposition~\ref{prop:III-5.6}(c) gives $\mathcal S_{66}$; under
+$(\mathcal H_{64}^{\mathrm{text}})$, Proposition~\ref{prop:III-5.6}(d) does. Let $S$ and $c$ be as in~(a). If $S$ is
+invariant under $\rho_{c,2\pi\cdot5/6}$, it is invariant under $\rho_{c,2\pi/6}$ by Lemma~\ref{lem:III-5.2}(b). Now
+Lemma~\ref{lem:III-5.5} gives $8$ points of $S$ in convex position.
+\end{proof}
+
+The four Lean end theorems are these compositions: for each of the two forms of the hypothesis there is one theorem
+for the rotation $\rho_{c,2\pi/6}$ and one for the two rotations of~(a). The audit file of the record fixes their
+statements and their axioms, the three standard ones, so that the build of the record fails if either changes, and
+the audit script of the record passes (ENCBLEAN, section ``M4--M8 (geo)''). RESULTS.md, row~D1, column Reproduce,
+gives the commands that rebuild the Lean development and run the audit.
+
+The Lean route uses neither the two programs that wrote the certified files nor the written soundness proof of P1 for
+these programs, with its gaps (G1)--(G4) (Remark~\ref{rem:S-ENCB.written}). Its formula is the Lean definition of
+$F_B(6,8,11)$, and its tie to the certified files is trust item~(E1) (Section~\ref{sec:III-5.cert}). It does not use the
+reflection that encoder~A needs either (Remark~\ref{rem:III-5.8}): the $64$ cubes cover both signs of $Y(1,2)$.
+
+%======================================================================================================================
+\subsection{The sixty-four verdicts}\label{sec:III-5.cert}
+
+The formula $F_B(6,8,11)$ (Definition~\ref{def:S-ENCB.formula}) has as variables the $45$ phase-order variables
+$Y(i,j)$, $1\le i<j\le10$, meant as ``the phase of layer $i$ is smaller than that of layer~$j$''; one orientation
+variable for each rotation orbit of $3$-element sets of the $66$ labels; and chain variables. Its clauses are the
+transitivity clauses of the phase order~(F1), the angular clauses~(F2), the nesting units~(F3), and the chain
+clauses~(F4), which exclude a chain of $7$ labels around a pivot. It has $78{,}059$ variables and $2{,}387{,}083$
+clauses (the sizes quoted with Definition~\ref{def:S-ENCB.formula}). Each cube formula $F_B\wedge C_i$ adds six unit
+clauses. A certified cube file consists of the header line \texttt{p cnf 78059 2387089}, the clauses of the base file
+and the six unit clauses (\dirn{archive/es7-2026-10-19/results/C6UPPER/noty12-2026-11-06/README.md}, which gives this
+layout for its files and says that it is the layout of the other $32$ with the first unit negated). In these files the
+six cube variables are the DIMACS variables $1$, $2$, $3$, $10$, $11$ and~$18$. That these are $Y(1,2)$, $Y(1,3)$,
+$Y(1,4)$, $Y(2,3)$, $Y(2,4)$ and $Y(3,4)$ follows from the numbering of Definition~\ref{def:S-ENCB.formula} and was
+checked by running the compiled printer, not by the Lean kernel; the Lean proof does not use it, because the cover of
+Lemma~\ref{lem:S-ENCB.cover} works for any six variables. It is used only in the reading of the cubes that follows.
+
+A sign pattern of $Y(1,2),\dots,Y(3,4)$ is consistent with a strict order of the phases $\psi_1,\dots,\psi_4$ of the
+layers $1$ to~$4$ for exactly $4!=24$ of the $64$ patterns. Each of the other $40$ patterns has indices $i<j<l\le4$ with
+$(Y(i,j),Y(j,l),Y(i,l))$ equal to (true, true, false) or (false, false, true), and then a clause of family~(F1) is false
+under the units of the cube. The records call these $40$ cube formulas contradictory ($20$ with $Y(1,2)$ and $20$ with
+$\neg Y(1,2)$). The other $24$ cube formulas correspond to the $24$ orders of $\psi_1,\dots,\psi_4$, twelve with
+$\psi_1<\psi_2$ and twelve with $\psi_2<\psi_1$. In the run of 6~November 2026 for the $32$ cubes with $\neg Y(1,2)$,
+each of the twelve phase-order cubes took the solver $2{,}320$ to $3{,}921$\,s and each of the twenty contradictory
+ones at most $1.0$\,s (\dirn{C6UPPER/noty12-2026-11-06}).
+
+\begin{proposition}[the $64$ verdicts]\label{prop:III-5.7}
+Each of the $64$ cube files of encoder~B's split of $F_B(6,8,11)$ is unsatisfiable. These are the CNF files that
+consist of the clauses of encoder~B's base file for $(6,8,11)$, SHA-256 \texttt{479e31a9}\dots, under an adjusted
+header line, followed by the six unit clauses of one of the $64$ sign patterns of $Y(1,2),\dots,Y(3,4)$, with the
+hashes recorded in C6UPPER. With the trust items
+(E1) and (E3)--(E6), they give the hypotheses $(\mathcal H_{64}^{\mathrm{text}})$ and $(\mathcal H_{64})$ of
+Theorem~\ref{thm:III-5.1}(a).
+\end{proposition}
+\statusline{RESULTS.md, row~D1: ``Upper bound: CERTIFIED again since 26 Nov, proofs kept'', ``encoder B's formula by 64
+cube verdicts''. Since 2~December 2026 the proofs are kept only in the owner's private archive; they are not public.
+The second check of 30~November is not the certificate. The step to the hypotheses: trust items (E1), (E3)--(E6), with
+(E3) tested, not proved, and the Lean theorems of Lemma~\ref{lem:S-ENCB.texts}(b)}{none; this is the hypothesis of
+Theorem~\ref{thm:III-5.1}(a) (in clause-list form \lean{EncB.CubesUnsat64})}{\dirn{archive/es7-2026-10-19/results/C6UPPER}
+(\dirn{replay-2026-11-06}, \dirn{noty12-2026-11-06}, \dirn{receipts/resolve-20261126});
+\dirn{archive/es7-2026-10-19/results/LEANLRAT20261125/stream}; \dirn{archive/es7-2026-10-19/results/ENCBLEAN}}
+
+\begin{proof}[The certificates]
+A certificate is an LRAT proof that the verified checker \cakelpr{}~\cite{CakeLPR} accepts with the line
+\texttt{s VERIFIED UNSAT}, with the hashes of the formula and of the proof recorded (Section~\ref{sec:S-CERT.unsat};
+Definition~\ref{def:S-VERDICT.certified}). The current certificates of the $64$ files were made as follows.
+\begin{itemize}
+\item \emph{6 November 2026.} The base file was written again by encoder~B's program, and its SHA-256 had to equal the
+  record. The $32$ cube files with $Y(1,2)$ were built from it, checked to be the base file plus the unit clauses of
+  $32$ distinct patterns, and compared with their recorded hashes before any solving. Each was solved with
+  CaDiCaL~2.1.3~\cite{CaDiCaL} (binary \texttt{4acf5860}\dots), and its LRAT proof was checked by \cakelpr{}, binary
+  \texttt{c14ff498}\dots, which a build of commit \texttt{033aad53} of the public \cakelpr{} repository reproduces
+  byte for byte. All $32$ were accepted, each verdict with the hashes of its formula and its proof; the same run did
+  encoder~A's $32$ cube files (Remark~\ref{rem:III-5.8}) (\dirn{C6UPPER/replay-2026-11-06}). The same day the $32$
+  cube files with $\neg Y(1,2)$ were written, hashed before solving, solved and checked with the same two binaries:
+  $32$ of $32$ accepted. A check from the files alone confirmed afterwards that the $64$ files are the exact base file
+  followed by six unit clauses, with $64$ distinct patterns, and that each has an accepted verdict
+  (\dirn{C6UPPER/noty12-2026-11-06}).
+\item \emph{24 November 2026.} \cakelpr{} accepted each of the $96$ kept proofs of row~D1 (these $64$ and encoder~A's
+  $32$) once more, after the formula had been rebuilt with its recorded hash and the proof had been checked against its
+  recorded hash. The proofs were then deleted, and the verdicts were recorded verdicts until 26~November (C6UPPER,~\S8).
+\item \emph{26 November 2026.} All $96$ formulas were solved again from the kept files, whose hashes equal the
+  receipts', with CaDiCaL~2.1.3, and \cakelpr{} \texttt{c14ff498}\dots{} accepted all $96$ proofs with the exact line
+  \texttt{s VERIFIED UNSAT}, in $17.1$\,h of solver time and $1.2$\,h of checker time. Every re-solved proof is byte
+  for byte the deleted one: its SHA-256 equals the recorded hash (\dirn{C6UPPER/receipts/resolve-20261126}). These are the
+  certificates of the label ``CERTIFIED again since 26 Nov, proofs kept''.
+\item \emph{30 November 2026.} A second checker, the streaming LRAT checker whose soundness is proved in Lean (binary
+  \texttt{79f0aa02}\dots), accepted all $96$ proofs, with the hashes of formula and proof equal to the recorded ones
+  (\dirn{LEANLRAT20261125/stream}). It reads each formula with the reference parser
+  (Proposition~\ref{prop:S-VERDICT.second}(b)). This is a second check, not the certificate, and the caveats of
+  Remark~\ref{rem:S-VERDICT.secondcaveats} apply; in the words of the record, ``The fixed source (one added check, see
+  \texttt{src/LratS/Stream.lean}) and its binary were not reviewed or fuzzed again''.
+\item \emph{2 December 2026.} The local copy of the proofs was deleted; the proofs, about $41$\,GB compressed and
+  $162.8$\,GB uncompressed\footnote{These are the sizes of \dirn{C6UPPER/receipts/resolve-20261126}. C6UPPER,~\S8,
+  gives $43.34$\,GB for the $96$ compressed proofs deleted on 24~November, and CLEANUP20261130 gives
+  $43{,}337{,}814{,}941$ bytes of files for the local folder, deleted on 2~December, that held the re-solved proofs
+  together with their run tables.}, are now
+  only in the owner's private archive, and they are not public (Section~\ref{sec:S-CERT.storage}).
+\end{itemize}
+The $96$ verdicts, with their hashes, are listed in Section~\ref{sec:III-A}. Earlier verdicts on these formulas, from
+the original runs of 3~November 2026 (CaDiCaL~3.0.1, with \cakelpr{} logs that name only cube labels), are earlier
+evidence, also described there; the label does not rest on them.
+
+\emph{From the files to the hypotheses.} A compiled program prints, from the Lean definitions, the text of
+$F_B(6,8,11)$ and the $64$ texts $\mathrm{text}_i$. The SHA-256 of each printed text equals the recorded hash of the
+corresponding file, $65$ of $65$: for the text of $F_B(6,8,11)$ the hash of the base file that encoder~B's program
+writes, and for $\mathrm{text}_i$ the hash of the certified cube file (ENCBLEAN, section ``Trust''). The $64$ formulas
+solved again on 26~November also equal, by cube name, the texts of the Lean printer
+(\dirn{C6UPPER/receipts/resolve-20261126}). This is trust item~(E1), a
+check by running compiled code, not a proof. By (E2), the verdicts, the clause list that \cakelpr{} read from each file
+is unsatisfiable; by (E3) it is the clause list that the reference parser reads from $\mathrm{text}_i$. (E3) is tested,
+not proved: for the base text, for the cube texts $\mathrm{text}_0$ and $\mathrm{text}_{63}$ and for $21$ smaller
+texts, the formula that \cakelpr{} prints after reading the text equals the text (ENCBLEAN, section ``Trust'';
+Remark~\ref{rem:S-VERDICT.e3}). With (E4)--(E6) this is the chain of Remark~\ref{rem:S-VERDICT.chain}, which gives
+$(\mathcal H_{64}^{\mathrm{text}})$; Lemma~\ref{lem:S-ENCB.texts}(b) gives $(\mathcal H_{64})$.
+\end{proof}
+
+\begin{remark}[encoder~A, a cross-check]\label{rem:III-5.8}
+Among the $96$ verdicts of row~D1 are $32$ for a second program, encoder~A (Remark~\ref{rem:S-ENCB.encA};
+Section~\ref{sec:III-4}). Its formula $F_A(6,8,11)$ (SHA-256 \texttt{542c8a3a}\dots) has the same sizes, $78{,}059$
+variables and $2{,}387{,}083$ clauses, in another numbering. The $32$ files are $F_A(6,8,11)$ with the unit clause
+$Y(1,2)$, its variable $7{,}635$, and one of the $32$ sign patterns of $Y(1,3)$, $Y(1,4)$, $Y(2,3)$, $Y(2,4)$, $Y(3,4)$,
+its variables $7{,}636$, $7{,}637$, $7{,}644$, $7{,}645$ and $7{,}652$ (C6UPPER,~\S3). They went through the runs of
+6, 24, 26 and 30~November described in the proof of Proposition~\ref{prop:III-5.7}. Between these verdicts and
+$\mathcal S_{66}$ lie two written steps. The first is the soundness
+of encoder~A: ``Encoder A's soundness is a written proof, not refereed, with the gaps (G1)--(G4) listed in P1''
+(RESULTS.md, row~D1). The second is the unit $Y(1,2)$, which a reflection justifies (C6UPPER,~\S2; the reflection lemma
+of P1's soundness section). Choose the reference direction so that a point of layer~$0$ has phase~$0$; the reflection
+in the line through $c$ and that point maps a $(6,8,11)$-configuration about $c$ to another one and keeps every
+layer, and it replaces the phase $\psi_i$ of layer~$i\ge1$ by $2\pi/6-\psi_i$. So it reverses the order of the phases,
+and one of the two configurations has $\psi_1<\psi_2$, that is, satisfies $Y(1,2)$. Encoder~A has no Lean counterpart,
+no Lean theorem uses its verdicts, and the bound via encoder~B does not need the reflection (C6UPPER,~\S7). Encoder~A
+is a cross-check.
+\end{remark}
+
+%======================================================================================================================
+\subsection{The lower bound}\label{sec:III-5.lower}
+
+The Lean proof of the lower bound for the set $D$ evaluates a check on integer coordinates in the Lean kernel and
+transfers its result to the plane. The same check serves the other symmetric sets of the record LEANLB20261111, for the
+fivefold and sevenfold sets in a version with the orientation test as a parameter (Section~\ref{sec:III-8}); we state
+it in the form used here. For points $p,q\in\mathbb Z^2$, say that $q$ lies
+\emph{above} $p$ if $q_2>p_2$, or $q_2=p_2$ and $q_1>p_1$.
+
+\begin{lemma}[a check for the absence of convex $(B+2)$-gons]\label{lem:III-5.9}
+Let $B\ge1$, and let $L=(n_1,\dots,n_N)$ be a list of $N\ge3$ points with nonnegative integer coordinates. For each
+entry $p$ of $L$ let $A_p$ be a list of the entries of $L$ that lie above $p$, each once. Assume:
+\begin{itemize}
+\item[(G)] the entries of $L$ are pairwise distinct, and $\orient(a,b,d)\ne0$ for any three pairwise distinct entries
+  $a,b,d$;
+\item[(P)] for every entry $p$, $\orient(p,a,b)>0$ whenever $a$ comes before $b$ in $A_p$;
+\item[(C)] for every entry $p$, every subsequence $(q_1,\dots,q_\ell)$ of $A_p$ with $\ell\ge2$ and
+  $\orient(q_s,q_{s+1},q_{s+2})>0$ for $1\le s\le\ell-2$ has $\ell\le B$.
+\end{itemize}
+Let $\varphi\colon\mathbb N^2\to\mathbb R^2$ be a map and $\delta>0$ a number such that
+$\orient(\varphi(a),\varphi(b),\varphi(d))=\delta\orient(a,b,d)$ for all $a,b,d\in\mathbb N^2$. Then the set
+$\varphi(L)=\{\varphi(n_1),\dots,\varphi(n_N)\}$ has $N$ points, is in general position, and contains no $B+2$ points
+in convex position.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{LeanLB.sixfold60}, rows D1 and~D4)}{\lean{LeanLB.lowerBound_of_check},
+\lean{LeanLB.card_le_of_check}, \lean{LeanLB.convexSigns_of_convexPosition}, \lean{LeanLB.gpOK_sound},
+\lean{LeanLB.pwOK_sound}, \lean{LeanLB.runDP_sound}}{\dirn{archive/es7-2026-10-19/results/LEANLB20261111}}
+
+\begin{proof}
+We follow the Lean proof.
+
+\emph{Size and general position.} If $\varphi(x)=\varphi(y)$ for distinct entries $x,y$, choose a third entry $z$
+(possible as $N\ge3$); then $0=\orient(\varphi(x),\varphi(y),\varphi(z))=\delta\orient(x,y,z)$, which contradicts~(G).
+So $\varphi$ is injective on the entries, and $\varphi(L)$ has $N$ points. For pairwise distinct points of $\varphi(L)$,
+their preimages are pairwise distinct, so their orientation is $\delta$ times a nonzero number by~(G); by
+Lemma~\ref{lem:S-DEF.orient}(b), $\varphi(L)$ is in general position.
+
+\emph{A four-point condition.} Let $U$ be a set of entries such that $\varphi(U)$ is in convex position, and let
+$p,a,b,d\in U$ with $\orient(p,a,b)>0$, $\orient(p,a,d)>0$ and $\orient(p,b,d)>0$. We claim $\orient(a,b,d)>0$. The
+three positive orientations make $p,a,b,d$ pairwise distinct, since an orientation with two equal arguments is~$0$. If
+the claim failed, then $\orient(a,b,d)<0$ by~(G). Write $P,A,B',D$ for the images of $p,a,b,d$; then
+$\orient(P,A,D)>0$, $\orient(P,A,B')>0$, $\orient(A,D,B')=-\orient(A,B',D)>0$ and
+$\orient(D,P,B')=\orient(P,B',D)>0$. For any points $P,A,D$ with $\Delta=\orient(P,A,D)\ne0$ and any point $X$,
+\begin{gather*}
+  \Delta\,X=\orient(A,D,X)\,P+\orient(D,P,X)\,A+\orient(P,A,X)\,D,\\
+  \orient(A,D,X)+\orient(D,P,X)+\orient(P,A,X)=\Delta,
+\end{gather*}
+as one checks by expanding the determinants (these are the barycentric coordinates of $X$, times~$\Delta$). With $X=B'$ all three coefficients are positive, so $B'$ is a convex
+combination of $P$, $A$ and $D$, which differ from $B'$. Hence $B'\in\conv(\varphi(U)\setminus\{B'\})$, which
+contradicts convex position.
+
+\emph{Counting.} Let $U$ be as before with $|U|\ge3$, and let $p$ be its lowest entry, the one that every other entry of
+$U$ lies above (the least in the order of the second coordinate and then the first). Every other entry of $U$ occurs in
+$A_p$, and the entries of $A_p$ are pairwise distinct. Let $(q_1,\dots,q_\ell)$ be the subsequence of $A_p$ formed by
+the entries of $U\setminus\{p\}$, so $\ell=|U|-1\ge2$. For $s\le\ell-2$, the entries $q_s,q_{s+1},q_{s+2}$ come in this
+order in $A_p$, so by~(P) $\orient(p,q_s,q_{s+1})$, $\orient(p,q_s,q_{s+2})$ and $\orient(p,q_{s+1},q_{s+2})$ are
+positive, and by the four-point condition $\orient(q_s,q_{s+1},q_{s+2})>0$. By~(C), $\ell\le B$, so $|U|\le B+1$.
+Finally, if $B+2$ points of $\varphi(L)$ were in convex position, their preimages would form such a set $U$ with
+$|U|=B+2$, by the injectivity of $\varphi$ on the entries.
+\end{proof}
+
+In Lean the three conditions are Boolean checks that use only natural-number arithmetic and lists, so the kernel can
+evaluate them (LEANLB20261111,~\S2). Condition~(G) is tested on all pairs and triples of~$L$. The list $A_p$ is computed
+by insertion sort with the comparison $\orient(p,a,b)>0$, and (P) is tested on all its pairs. For (C) a dynamic
+programme runs along $A_p$: it gives each pair $(x,y)$ with $x$ before $y$ the number
+$v(x,y)=1+\max\bigl(1,\max\{v(w,x): w\text{ before }x,\ \orient(w,x,y)>0\}\bigr)$ and checks $v(x,y)\le B$. By
+induction along the list, $v(x,y)$ is at least the length of every subsequence of the kind in~(C) that ends with $x,y$;
+the Lean proof of this induction is part of the lemma's proof.
+
+\begin{lemma}[hexagonal coordinates]\label{lem:III-5.10}
+For integers $a,b$ let $E(a,b)=a\,(1,0)+b\,(\tfrac12,\tfrac{\sqrt3}2)$, and for $w=(w_0,\dots,w_5)\in\mathbb Z^6$ let
+$\ell(w)=(w_0-w_2-w_3+w_5,\ w_1+w_2-w_4-w_5)$. Let $\zeta_0,\dots,\zeta_5$ be as in
+Theorem~\ref{thm:III-5.1}(b).
+\begin{enumerate}[label=(\alph*)]
+\item $\sum_{j=0}^5w_j\zeta_j=E(\ell(w))$ for every $w\in\mathbb Z^6$.
+\item For $s\in\mathbb Z^2$ let $\varphi_s(n)=E(n-s)$. Then
+  $\orient(\varphi_s(a),\varphi_s(b),\varphi_s(d))=\tfrac{\sqrt3}2\orient(a,b,d)$ for all $a,b,d\in\mathbb Z^2$.
+\item $\rho_{O,2\pi/6}(E(a,b))=E(-b,a+b)$, and for the cyclic shift $w'=(w_5,w_0,w_1,w_2,w_3,w_4)$ of $w$,
+  $\ell(w')=(-\ell(w)_2,\ \ell(w)_1+\ell(w)_2)$. Hence $\rho_{O,2\pi/6}\bigl(\sum_jw_j\zeta_j\bigr)=\sum_jw'_j\zeta_j$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{LeanLB.sixfold60}, rows D1 and~D4)}{(a)~\lean{LeanLB.cycPoint_six};
+(b)~\lean{LeanLB.embed_scaling}; (c)~\lean{LeanLB.rot_six}, \lean{LeanLB.lat6_shift6}; the assembly
+\lean{LeanLB.map_eq_of_link}, \lean{LeanLB.invariant_of_rows}}{\dirn{archive/es7-2026-10-19/results/LEANLB20261111}}
+
+\begin{proof}
+(a) By the values of cosine and sine at the multiples of $\pi/3$, which is how the Lean proof proceeds,
+$\zeta_0=E(1,0)$, $\zeta_1=E(0,1)$, $\zeta_2=(-\tfrac12,\tfrac{\sqrt3}2)=E(-1,1)$, $\zeta_3=E(-1,0)$,
+$\zeta_4=E(0,-1)$ and $\zeta_5=(\tfrac12,-\tfrac{\sqrt3}2)=E(1,-1)$. As $E$ is additive, $\sum_jw_j\zeta_j=E(w_0-w_2-w_3+w_5,\
+w_1+w_2-w_4-w_5)$.
+(b) $\varphi_s$ is the linear map with matrix $\bigl(\begin{smallmatrix}1&1/2\\0&\sqrt3/2\end{smallmatrix}\bigr)$, of
+determinant $\sqrt3/2$, after the translation by $-s$. A translation does not change orientations
+(Lemma~\ref{lem:S-DEF.orient}(a)), and a linear map multiplies the determinant $\det(b-a,d-a)$ by its own determinant.
+(c) By Definition~\ref{def:S-DEF.rotation}, $\rho_{O,\pi/3}(x,y)=(\tfrac12x-\tfrac{\sqrt3}2y,\ \tfrac{\sqrt3}2x+\tfrac12y)$.
+For $(x,y)=E(a,b)=(a+\tfrac b2,\tfrac{\sqrt3}2b)$ this is $(\tfrac a2-\tfrac b2,\ \tfrac{\sqrt3}2(a+b))=E(-b,a+b)$. The
+formula for $\ell(w')$ is a direct computation: $w_5-w_1-w_2+w_4=-\ell(w)_2$ and
+$w_0+w_1-w_3-w_4=\ell(w)_1+\ell(w)_2$. The last statement follows from (a) and these two identities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:III-5.1}(b)]
+\emph{The set $D$.} The record LEANLB20261111 copies the $60$ rows of the file named in~(b) verbatim into a Lean data
+file; its generator regenerates that data file byte for byte from the set file, whose SHA-256, \texttt{e2eaceb9}\dots,
+its audit compares with the repository's list of hashes (LEANLB20261111, its introduction and \S\S1, 3 and~5). The same data file holds a list
+$N$ of $60$ points with nonnegative integer coordinates, which is checked, not trusted. The Lean kernel evaluates the
+following five finite statements, by kernel reduction and without compiled code (LEANLB20261111,~\S3):
+\begin{itemize}
+\item[(K1)] the list $N$ has $60$ entries;
+\item[(K2)] for $k=1,\dots,60$, $\ell(w^{(k)})=n_k-s$, where $w^{(k)}$ is the $k$-th row, $n_k$ the $k$-th entry of
+  $N$, and $s=(2^{19},2^{19})$;
+\item[(K3)] the cyclic shift $w'$ of every row $w$ is a row;
+\item[(K4)] condition (G) of Lemma~\ref{lem:III-5.9} for $N$;
+\item[(K5)] the check of conditions (P) and (C) of Lemma~\ref{lem:III-5.9} for $N$ with $B=6$, described after that
+  lemma, evaluated for all $60$ anchors $p$ in $19$ ranges of anchors.
+\end{itemize}
+By Lemma~\ref{lem:III-5.10}(a) and (K2), $D=\{E(\ell(w^{(k)}))\}=\{\varphi_s(n_k)\}=\varphi_s(N)$, and by
+Lemma~\ref{lem:III-5.10}(b), $\varphi_s$ multiplies orientations by $\delta=\sqrt3/2>0$. By (K1), (K4), (K5) and
+Lemma~\ref{lem:III-5.9} with $B=6$, $D$ has $60$ points, is in general position and contains no $8=B+2$ points in convex
+position. If $x=\sum_jw_j\zeta_j$ for a row $w$, then $\rho_{O,2\pi/6}(x)=\sum_jw'_j\zeta_j$ by
+Lemma~\ref{lem:III-5.10}(c), and $w'$ is a row by (K3); so $D$ is invariant under $\rho_{O,2\pi/6}$. The check (K5)
+makes $\binom{60}4=487{,}635$ orientation tests; in the record's clean build of 11~November 2026 this module took
+$96$\,s (LEANLB20261111,~\S2).
+
+\emph{The sets $A$, $B$, $C$, $C'$, and the order types} (EXACT). Each of the five sets was checked by three separately
+written programs in exact arithmetic (SIX60, ``Verification''). (i)~The pipeline of the record ES8SYM: exact algebraic
+and interval arithmetic for the orientation signs, two dynamic programmes and a depth-first search for convex subsets,
+a decimal cross-check and an enumeration on an affine image. It was run when the sets were found; for $C$ and $C'$
+together with a further separately written checker, and for $D$ as recorded with its construction
+(\dirn{SIX60/construction/REALIZE_README.md}, section ``cand1r''). (ii)~A program written with the standard library
+only, in the integer coordinates $\ell(w)$. It checks that the $60$ points are distinct, that the origin is absent and
+that the set is closed under $(a,b)\mapsto(-b,a+b)$, which is the rotation by Lemma~\ref{lem:III-5.10}(c); it tests
+all $\binom{60}3=34{,}220$ triples for collinearity; and it computes the largest subset in convex position by two
+differently anchored dynamic programmes, which were validated against brute force on $150$ random small sets.
+(iii)~An exhaustive depth-first enumeration of all subsets in convex position, with exact $128$-bit integer
+orientations. All three find no $8$ points in convex position; program~(iii) finds these numbers of $7$-element subsets
+in convex position: $296{,}544$ for $A$, $301{,}674$ for $B$, $221{,}976$ for $C$, $223{,}416$ for $C'$ and $316{,}182$
+for $D$. The set $C'$ is a rounding of $C$, and $D$ a rounding of a locally optimized form of $A$; each has its own exact
+checks (SIX60, ``The sets'').
+
+The five numbers are pairwise different, and the number of $k$-element subsets in convex position is the same for two
+sets of the same order type, also up to reflection. Indeed, in a set in general position a subset is in convex position
+if and only if none of its points lies in the triangle of three others (in the plane a point of the convex hull of a
+finite set lies in the convex hull of three of its points, or of two, and the case of two points is excluded by general
+position); and a point $x$ lies in the triangle $abd$ if and only if $\orient(a,b,x)$, $\orient(b,d,x)$ and
+$\orient(d,a,x)$ all have the sign of $\orient(a,b,d)$, by the identity used in the proof of Lemma~\ref{lem:III-5.9}.
+This is a condition on orientation signs that a bijection keeping all signs, or reversing all, preserves. So the five
+sets have pairwise different order types, also up to reflection.
+\end{proof}
+
+The coordinates of the five sets, as seeds of their ten orbits, are listed in Section~\ref{sec:III-B}.
+
+%======================================================================================================================
+\subsection{Proof of Theorem~\ref{thm:III-5.1}(c)}\label{sec:III-5.consequences}
+
+\begin{proof}[Proof of Theorem~\ref{thm:III-5.1}(c)]
+This proof is written, not refereed; it combines (a), (b) and Proposition~\ref{prop:III-5.7}. By
+Proposition~\ref{prop:III-5.7} and the trust items, $(\mathcal H_{64}^{\mathrm{text}})$ holds, so (a) applies.
+
+\emph{Upper bound.} Let $S$ be a set of at least $61$ points in general position that is invariant under a rotation of
+order~$6$ about a point~$c$. By Lemma~\ref{lem:III-5.2}(c) this rotation is $\rho_{c,2\pi/6}$ or
+$\rho_{c,2\pi\cdot5/6}$, and (a) gives a convex octagon in~$S$.
+
+\emph{Sizes.} Let $S$ be a $6$-fold symmetric set in general position with centre~$c$. By Lemma~\ref{lem:III-5.2}(c),
+$S$ is invariant under $\rho=\rho_{c,2\pi/6}$. If $S\subseteq\{c\}$, then $|S|\le1$, and both $0=6\cdot0$ and $1$
+occur. Otherwise $S$ has a point other than $c$, and $c\notin S$ by Lemma~\ref{lem:S-LAYER.centre}. For $y\in S$ let
+$O_y=\{\rho^k(y):0\le k<6\}$. Since $y\ne c$, the minimal period of $y$ under $\rho$ is $6$
+(Lemma~\ref{lem:S-LAYER.rotations}(e)), so $O_y\subseteq S$ has exactly $6$ points (Lemma~\ref{lem:S-LAYER.orbits}(a),
+(d)). If $O_x\cap O_y\ne\emptyset$, then $y\in O_x$ (Lemma~\ref{lem:S-LAYER.orbits}(e)); since $O_x$ is
+$\rho$-invariant (Lemma~\ref{lem:S-LAYER.orbits}(c)), $O_y\subseteq O_x$ (Lemma~\ref{lem:S-LAYER.orbits}(a)), and both
+have $6$ points, so $O_y=O_x$. Hence $S$ is the disjoint union of some sets $O_y$, and $|S|=6t$ for some
+$t\in\mathbb N$.
+
+\emph{The maximum.} By the upper bound, a $6$-fold symmetric set in general position without a convex octagon has at
+most $60$ points; by (b), $D$ is such a set with $60$ points, invariant under $\rho_{O,2\pi/6}$, a rotation of order~$6$
+about~$O$. So $N_{\mathrm{rot}}(6,8)=60$. A $6$-fold symmetric set of at least $65$ points in general position has at
+least $61$ points and contains a convex octagon; and by the count of sizes the largest size below $65$ of a $6$-fold
+symmetric set in general position is $60=6\cdot10$, which $D$ attains.
+\end{proof}
+
+%======================================================================================================================
+\subsection{What is and is not claimed}\label{sec:III-5.limits}
+
+\begin{itemize}
+\item The Lean kernel checks that the $64$ verdicts imply the upper bound: the reduction, the polar labelling, the
+  model, the soundness of encoder~B's formula as it is defined in Lean, the cube cover and the parsing of the printed
+  texts are inside the Lean proof (Remark~\ref{rem:S-VERDICT.reading}). It does not check the verdicts. They rest on
+  \cakelpr{} (trust item (E2)); that the certified files are the printed Lean texts rests on a comparison of hashes by
+  compiled code (E1); and that \cakelpr{} reads the texts as the reference parser does (E3) is tested, not proved.
+\item The proofs of the $96$ verdicts are kept outside the repository, since 2~December 2026 only in the owner's private
+  archive; they are not public, and a public deposit is open.
+\item The written soundness proof of P1 for the two programs, with its gaps (G1)--(G4), is not used by the Lean route.
+  Encoder~A's $32$ verdicts rest on that written proof and on the reflection of Remark~\ref{rem:III-5.8}; they are a
+  cross-check.
+\item Of the five lower-bound sets only $D$ is Lean-checked; $A$, $B$, $C$, $C'$ and the counts that separate the
+  order types are EXACT.
+\item No Lean declaration on the branch \texttt{main} states Theorem~\ref{thm:III-5.1}(c). The passage from the two
+  rotations of Theorem~\ref{thm:III-5.1}(a) to every rotation of order~$6$, the count of sizes and the combination of
+  the two bounds are written proofs. A record on a branch that has not been merged into \texttt{main} concerns the same
+  statement by another route; it is described, with its own label, in the paragraph on results on unmerged branches in
+  Section~\ref{sec:III-1}, and nothing here uses it.
+\item Nothing in this section is refereed, and its prose proofs are expositions.
+\end{itemize}
+
+\paragraph{Credit.} Rotational symmetry in SAT encodings of Erd\H{o}s--Szekeres-type problems, and the special case of
+the layer lemma for sixteen points with fourfold symmetry and no convex hexagon, are due to Subercaseaux, Mackey, Qian
+and Heule~\cite{SMQH25} and Mackey~\cite{Mac25}; encoder~B likewise builds the rotation into its variables
+(Section~\ref{sec:S-ENCB}). A record of the project's literature checks puts the type of result so: ``The type of result and the
+method are in print for k = 6, 7.'' (\dirn{archive/es7-2026-10-19/results/NOVELTY20261113B}). For octagons, RESULTS.md
+states: ``A literature check of 6 November 2026 (NOVELTY20261106) found no prior or concurrent work on octagon-free
+rotationally symmetric sets; it is a dated search, not a priority claim.'' Section~\ref{sec:III-1} gives the credits in
+full.
+
+%======================================================================================================================
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}
+  >{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
+\caption{Statements of this section and their Lean declarations. Paths are relative to
+\dirn{archive/es7-2026-10-19/results}; the last column gives the file and the line of each declaration, in the order of
+the middle column.}\label{tab:III-5.map}\\
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endhead
+Thm.~\ref{thm:III-5.1}(a), clause-list form & \lean{EncB.Geo.sixfold_es8_order6}; for $\rho_{c,2\pi/6}$:
+  \lean{EncB.Geo.sixfold_es8} & \dirn{ENCBLEAN/geo/ES8Geo/Main.lean}: 113; 95\\
+Thm.~\ref{thm:III-5.1}(a), text form & \lean{EncB.Geo.sixfold_es8_order6_of_texts}; for $\rho_{c,2\pi/6}$:
+  \lean{EncB.Geo.sixfold_es8_of_texts} & \dirn{ENCBLEAN/geo/ES8Geo/Main.lean}: 120; 102\\
+$(\mathcal H_{64})$; the cubes & \lean{EncB.CubesUnsat64}; \lean{EncB.cubes64}, \lean{EncB.cubeVars64} &
+  \dirn{ENCBLEAN/EncB/Cover.lean}: 110; 101, 98\\
+$(\mathcal H_{64})\Leftrightarrow(\mathcal H_{64}^{\mathrm{text}})$ & \lean{EncB.Geo.texts_iff_cubesUnsat64} (separate;
+  not used by the end theorems) & \dirn{ENCBLEAN/geo/ES8Geo/Audit.lean}: 17\\
+Thm.~\ref{thm:III-5.1}(b), the set $D$ & \lean{LeanLB.sixfold60}, \lean{LeanLB.exists_sixfold60}; the set
+  \lean{LeanLB.setC6N60}, from \lean{LeanLB.cycPoint} and \lean{LeanLB.unitRoot} & \dirn{LEANLB20261111/LeanLB/Main.lean}:
+  42, 193; \dirn{LEANLB20261111/LeanLB/Statement.lean}: 60, 49, 45\\
+Lemma~\ref{lem:III-5.2} & \lean{EncB.Geo.rotAbout_neg_sixth}, \lean{EncB.Geo.invariant_sixth_of_five},
+  \lean{EncB.Geo.invariant_sixth_of_order6} & \dirn{ENCBLEAN/geo/ES8Geo/Main.lean}: 49, 59, 72\\
+Def.~\ref{def:III-5.3} & \lean{ErdosSzekeres.LayerLemma.Sixfold66} & \dirn{LAYERLEAN/LayerLemma.lean}: 1102 (copy:
+  \dirn{ENCBLEAN/geo/ES8Geo/Capstone2.lean}: 1110)\\
+Lemma~\ref{lem:III-5.5} & \lean{ErdosSzekeres.LayerLemma.sixfold_octagon}, using
+  \lean{ErdosSzekeres.LayerLemma.centre_not_mem_of_even} and \lean{ErdosSzekeres.LayerLemma.convexNGon_of_layers} &
+  \dirn{LAYERLEAN/LayerLemma.lean}: 1113, 582, 1066 (copy of the first: \dirn{ENCBLEAN/geo/ES8Geo/Capstone2.lean}:
+  1121)\\
+Prop.~\ref{prop:III-5.6} & \lean{EncB.Geo.sixfold66_of_no_model}, \lean{EncB.Geo.sixfold66_of_unsat},
+  \lean{EncB.Geo.sixfold66_of_cubes64}; \lean{EncB.no_model_6811_of_texts}; using
+  \lean{EncB.Geo.labelling_of_counterexample}, \lean{EncB.Geo.modelOfLabelling}, \lean{EncB.encB_satisfiable_6811},
+  \lean{EncB.encB_unsat_of_cubesUnsat64} & \dirn{ENCBLEAN/geo/ES8Geo/Main.lean}: 78, 87, 91;
+  \dirn{ENCBLEAN/EncB/Compose.lean}: 72; \dirn{ENCBLEAN/geo/ES8Geo/Labelling.lean}: 76;
+  \dirn{ENCBLEAN/geo/ES8Geo/ModelOfLabelling.lean}: 16; \dirn{ENCBLEAN/EncB/Satisfiable.lean}: 43;
+  \dirn{ENCBLEAN/EncB/Cover.lean}: 118\\
+Prop.~\ref{prop:III-5.7} & none (the hypothesis of Thm.~\ref{thm:III-5.1}(a)) & --\\
+Lemma~\ref{lem:III-5.9} & \lean{LeanLB.lowerBound_of_check}, \lean{LeanLB.convexSigns_of_convexPosition},
+  \lean{LeanLB.card_le_of_check}, \lean{LeanLB.gpOK_sound}, \lean{LeanLB.pwOK_sound}, \lean{LeanLB.runDP_sound};
+  the checks \lean{LeanLB.gpOK}, \lean{LeanLB.checkAll} & \dirn{LEANLB20261111/LeanLB/Bridge.lean}: 95, 29;
+  \dirn{LEANLB20261111/LeanLB/CheckerSound.lean}: 240, 318, 120, 143; \dirn{LEANLB20261111/LeanLB/Checker.lean}: 93,
+  79\\
+Lemma~\ref{lem:III-5.10} & \lean{LeanLB.cycPoint_six}, \lean{LeanLB.embed_scaling}, \lean{LeanLB.rot_six},
+  \lean{LeanLB.lat6_shift6}; \lean{LeanLB.map_eq_of_link}, \lean{LeanLB.invariant_of_rows} &
+  \dirn{LEANLB20261111/LeanLB/Geometry.lean}: 68, 31, 107, 180; 142, 152\\
+(K1)--(K5) in the proof of Thm.~\ref{thm:III-5.1}(b) & \lean{LeanLB.c6N60_len}, \lean{LeanLB.c6N60_link},
+  \lean{LeanLB.c6N60_closed}, \lean{LeanLB.c6N60_gp}, \lean{LeanLB.c6N60_dp} &
+  \dirn{LEANLB20261111/LeanLB/Check/C6N60.lean}: 12, 62, 65, 15, 38\\
+\bottomrule
+\end{longtable}}

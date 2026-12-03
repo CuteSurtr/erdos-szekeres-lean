@@ -1,0 +1,399 @@
+% Unit I-6 of Paper I (papers/paper-I-es8-upper-bound/sections/I-6.tex): the proof of Theorem 1 (ES(8) <= 310) and
+% what the Lean run of 10 November 2026 checked (step A1.9 of the plan; the six gates; the costs). Writer draft,
+% 4 December 2026.
+% Sources (repository, branch main @ 997b1f3c9; paths from the repository root):
+%   experiments/omission-compact-checker-2026-11-05/assembly/Final310Compact.lean:1-13 (the three theorems);
+%   experiments/omission-compact-checker-2026-11-05/README.md:330-347 (the chain a run checks), 942-945 (ok rule of
+%   the chain build), 1258-1393 (the recheck of ES(8) <= 311 whose residual side and geometric chain are reused;
+%   1373-1374 the trees accepted on 19 and 12 October), 1441-1483 (section of 10 November);
+%   .../logs/es310/OPERATOR.md:3-4, 150-151, 153-166 (gates); .../logs/es310/final310-compact.json (verdict, run,
+%   gates, chain, environment: 9,384 modules = 4,952 library + 4,432 others, the latter 4,096 E310B chunks, E310B.Root,
+%   E310.Final, 126 E311R chunks, E311R.Root, 196 chain, 10 CompactChecker, Final310Compact), final310-compact.log:1-2,
+%   29-31, final310-compact-imports.tsv.gz (library roots: toolchain, Mathlib and its Lake dependencies, the project
+%   library), assemble-real-20261110.txt:6-7, 13, frozen-shas.txt, coverage-complete.json (skeleton_theorems 4095,
+%   context_internal_theorems 0, imports 4096); .../drive_es310.py:20-23, 38-39, 125-159 (template of the generated
+%   module E310.Final); .../drive_es311.py:23-26, 28-32 (line shapes; ok rule); .../merge_es310.py:29-44;
+%   .../coverage_es310.py:1-60; .../assemble_final310.sh:19-90 (steps 0-7 of the assembly); the SHA-256 of
+%   assembly/Final310Compact.lean at 997b1f3c9 was computed (7a91d397...) and equals the pin;
+%   ErdosSzekeres/Omission/PopulationBounds.lean:16-32; ErdosSzekeres/Omission/Partition.lean:154-189;
+%   ErdosSzekeres/Omission/ProjectiveTransfer.lean:146-196; ErdosSzekeres/LowerBound/Number.lean:9-45;
+%   experiments/omission-global-assembly-2026-10-10/BalancedBudgets.lean:9-40;
+%   experiments/omission-residual32-bridge2650-2026-10-11/Residual32Bridge2650/Rows.lean:38, 80-121;
+%   RESULTS.md:75-81, 93, 97, 101-107, 121; REVIEW.md:10-11, 28-34, 66-67, 71-75; math.md:1156-1166, 1218-1248
+%   (1236-1237 modules not in Git); archive/es7-2026-10-19/results/ES8UPPER20261105/README.md:77-81;
+%   archive/es7-2026-10-19/results/ES8B64MAC20261110/README.md:14-50;
+%   archive/es7-2026-10-19/results/NOVELTY20261115/NOVELTY_MAP_1118.md:56, 59;
+%   inv/PLAN.md sections 3.1 (steps A1.1-A1.9) and 7.1 (R-A2, R-A3, R-A5, R-A6, R-A12, R-P6); inv/CRITIC.md section 6
+%   item 2 and section 10 (A1); inv/inv-A-es8-upper.md sections 4.1-4.5 and 11.
+% Not quoted as current (stale, written before the run of 10 November): OPERATOR.md:3 ("ES(8) <= 310 is NOT proved"),
+%   the headers of drive_es310.py and assemble_final310.sh ("NOT run for real").
+% refs out (all checked against the drafts of I-1, I-3, I-5, I-8 and I-C of 4 December; I-4 was not yet written):
+%   thm:I-1.1 (Theorem 1), cor:I-1.3 (65 <= ES(8) <= 310; at most 309 points);
+%   prop:I-3.chart, prop:I-3.partition, thm:I-3.composition (part (c)), def:I-3.junction, def:I-3.bounds,
+%   def:I-3.restrict;
+%   def:I-5.1, def:I-5.13, def:I-5.21 (Feas, masks, paths), thm:I-5.18 (soundness of the checker), lem:I-5.22
+%   (splitting along a path), lem:I-5.25, lem:I-5.26 (bridges), thm:I-5.27, thm:I-5.30 (the two exclusions),
+%   lem:I-5.28, lem:I-5.31 (from an exclusion to a bound), cor:I-5.29, cor:I-5.32 (the bounds 187 and 121),
+%   rem:I-5.33 (budgets), sec:I-5.paths;
+%   sec:I-8.310, tab:I-8.costs; tab:I-C.run310;
+%   section labels sec:I-1, sec:I-3, sec:I-4, sec:I-5, sec:I-8, sec:I-A, sec:I-C;
+%   shared block S-DEF (input by I-2): def:S-DEF.gp, def:S-DEF.convex, def:S-DEF.forces.
+% Decisions: (1) Theorem I-6.1 restates thm:I-1.1 word for word. The population bounds 187 and 121 (Lean
+%   balanced_population_187, residual_population_121, lines 6 and 8 of Final310Compact.lean) are I-5's corollaries
+%   cor:I-5.29 and cor:I-5.32, and the budget formula is rem:I-5.33; the consequences 65 <= ES(8) <= 310 and "at most
+%   309 points" are I-1's cor:I-1.3. None of these is restated here. (2) Costs: measured only (PLAN R-A6), as in I-8;
+%   the projection of about 1,500 CPU-h for the search (ES8UPPER20261105:45) is left out; the 36.7 CPU-h are given, as
+%   in I-8, for the compile of gate 4 (the 4,096 context modules, the root and the final module), the item of the
+%   record in which the figure stands. (3) The machine is called "the project's Linux workstation", as in I-8. (4) No
+%   time zone is printed; the time of the real assembly is given in UTC from its log.
+% Labels defined here: sec:I-6 sec:I-6.proof sec:I-6.run sec:I-6.gates sec:I-6.costs sec:I-6.limits thm:I-6.1
+%   tab:I-6.map tab:I-6.modules tab:I-6.gates
+
+\section{Proof of Theorem~1, and what the Lean run checked}\label{sec:I-6}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section completes the proof of Theorem~\ref{thm:I-1.1}, the bound $\ES(8)\le310$, and describes the computation
+that checked it. In \S\ref{sec:I-6.proof} the results of Sections~\ref{sec:I-3} and~\ref{sec:I-5} are put together, in
+the three steps of the short Lean file that ends the Lean proof. The other subsections treat that Lean proof as a
+computation: \S\ref{sec:I-6.run} lists the compiled modules on which the file rests and says what each of them states,
+\S\ref{sec:I-6.gates} describes the six gates of the run of 10 November 2026 that compiled the file,
+\S\ref{sec:I-6.costs} gives the recorded costs, and \S\ref{sec:I-6.limits} says what the run does not establish.
+Section~\ref{sec:I-8} says which data a repetition of the run needs and where they are.
+
+The method is Schroeder's. In the words of the repository's index~\cite{Repo}: ``The omission method, the original
+state catalogs, the projective reduction, the minimum-slope partition and substantial parts of the geometric
+formalization come from Michael Schroeder's version-1 archive''~\cite{Sch26}, and ``This project added omission
+inequalities, stronger exact certificates and their Lean checks.'' (\dirn{RESULTS.md}, lines 75--76 and 80--81.)
+Section~\ref{sec:I-1} gives the credits in full.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The proof}\label{sec:I-6.proof}
+
+\begin{theorem}[Theorem~\ref{thm:I-1.1}, restated]\label{thm:I-6.1}
+Every point set in general position in the plane with at least $310$ points contains a convex octagon; that is, $310$
+points force a convex octagon \textup{(}Definitions~\ref{def:S-DEF.gp}, \ref{def:S-DEF.convex}
+and~\ref{def:S-DEF.forces}\textup{)}.
+\end{theorem}
+\statusline{Lean-checked, standard axioms only, no hypotheses: on 10 November 2026 by a compact reflective checker, in
+real mode, with all six gates passed. Not refereed}{\lean{ErdosSzekeres.Omission.Compact310.forces_convex_octagon_310}}{\dirn{experiments/omission-compact-checker-2026-11-05/README.md}
+(section of 10 November 2026) and
+\dirn{experiments/omission-compact-checker-2026-11-05/logs/es310/final310-compact.json}; search:
+\dirn{archive/es7-2026-10-19/results/ES8UPPER20261105},
+\dirn{archive/es7-2026-10-19/results/ES8B64MAC20261110}}
+
+The label is that of row~A1 of the index (\dirn{RESULTS.md}, line~93). Its Result cell also says that ``an
+octagon-free set has at most 1 + 187 + 121 = 309 points''; Corollary~\ref{cor:I-1.3}(a) states this and
+$65\le\ES(8)\le310$ as consequences of the theorem, and the argument after the proof below gives the bound
+$1+187+121$ directly.
+
+We use the terms of Section~\ref{sec:I-3}: balanced and residual configurations (Definition~\ref{def:I-3.junction}),
+and the balanced bound $B$ and the residual bound $R$, the statements that every balanced configuration has at most
+$B$ points and that every residual configuration has at most $R$ points (Definition~\ref{def:I-3.bounds}). The proof
+combines three results.
+\begin{enumerate}[label=(F\arabic*)]
+\item (Corollary~\ref{cor:I-5.29}.) The balanced bound $187$ holds. It follows from the exclusion of the hole budget
+  $64$ on the balanced side (Theorem~\ref{thm:I-5.27}), whose certificate tree has $7{,}048{,}218$ leaves, by the hole
+  count of Section~\ref{sec:I-4} (Lemma~\ref{lem:I-5.28}; $251-64=187$).
+\item (Corollary~\ref{cor:I-5.32}.) The residual bound $121$ holds. It follows from the exclusion of the hole budget
+  $32$ on the residual side, for hole vectors with state~$0$ occupied (Theorem~\ref{thm:I-5.30}), whose certificate,
+  a branch of the residual tree of row~A5, has $437{,}579$ leaves, in the same way (Lemma~\ref{lem:I-5.31};
+  $153-32=121$).
+\item (Theorem~\ref{thm:I-3.composition}(c).) Let $B,R\in\mathbb{N}$ with $B+R\ge1$. If the balanced bound $B$ and the
+  residual bound $R$ hold, then $B+R+2$ points force a convex octagon.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:I-6.1}]
+By (F1) and (F2), the balanced bound $187$ and the residual bound $121$ hold, and $187+121=308\ge1$. By (F3) with
+$B=187$ and $R=121$, $187+121+2=310$ points force a convex octagon.
+\end{proof}
+
+The Lean proof has the same three steps, and they are the three theorems of the file
+\dirn{experiments/omission-compact-checker-2026-11-05/assembly/Final310Compact.lean} (lines 6--11). The first two are
+the Lean forms of (F1) and (F2): each applies the step from an excluded budget to a population bound
+(Lemmas~\ref{lem:I-5.28} and~\ref{lem:I-5.31}, with the budgets $64$ and $32$) to one of the two exclusions, which a
+generated module of the run states (\S\ref{sec:I-6.run}). The third applies (F3) with $B=187$ and $R=121$; its side
+condition $1\le187+121$ is discharged by a decision procedure for linear arithmetic over the natural numbers.
+
+With these values, the proof of Theorem~\ref{thm:I-3.composition} reads as follows. Let $S$ be a point set in general
+position with $|S|\ge310$, and suppose that $S$ contains no convex octagon. Root deletion
+(Proposition~\ref{prop:I-3.chart}) gives an ordered configuration $c$ of $n=|S|-1\ge309$ points without a $7$-cap whose
+point set contains no convex octagon, and the minimum-slope partition (Proposition~\ref{prop:I-3.partition}) splits its
+indices into disjoint sets $H$ and $T$ with $|H|+|T|=n$ such that the restriction $c|_H$ is balanced and $c|_T$ is
+residual (Definition~\ref{def:I-3.restrict}). By (F1) and (F2),
+\[
+  |S|=1+|H|+|T|\le1+187+121=309<310,
+\]
+a contradiction. The summand $1$ is the deleted root, and $309$ is the bound of row~A1 for octagon-free sets. The
+hypothesis $B+R\ge1$ of (F3) serves configurations with at most one point, which have no minimum-slope partition; it is
+not needed here, since $n\ge309$. The paragraph of the repository's \dirn{math.md} headed ``Proof of Theorem 1.1(3)''
+ends with the bound $313$ (\dirn{math.md}, line~1166); the step to $310$ is its \S6.8 (lines 1218--1248), and it is the
+composition above. Remark~\ref{rem:I-5.33} writes the bound as a function $406-b_{\mathrm B}-b_{\mathrm R}$ of the two
+excluded budgets; Theorem~\ref{thm:I-6.1} is the case $(b_{\mathrm B},b_{\mathrm R})=(64,32)$, and the earlier bound
+$311$ of rows A2 and~A3, now superseded (Section~\ref{sec:I-A}), was the case $(63,32)$.
+
+Table~\ref{tab:I-6.map} gives the Lean declarations of this subsection. The two exclusions are stated in a module that
+the pipeline generates and that is not in Git; its text is a fixed template in the driver script of the run, and the
+table cites the template.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}
+  >{\raggedright\arraybackslash}p{0.36\linewidth}@{}}
+\caption{Lean declarations of \S\ref{sec:I-6.proof}, on branch \texttt{main}, commit \texttt{997b1f3c9}. Paths are
+relative to the root of the repository; CC stands for \dirn{experiments/omission-compact-checker-2026-11-05}.}
+\label{tab:I-6.map}\\
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Theorem~\ref{thm:I-6.1} & \lean{ErdosSzekeres.Omission.Compact310.forces_convex_octagon_310} & CC/\dirn{assembly/Final310Compact.lean}: 10\\
+(F1) & \lean{ErdosSzekeres.Omission.Compact310.balanced_population_187}, by \lean{OmissionBalanced.balanced_bound_of_hole_budget} from \lean{E310.balanced_excludes_64} & same file: 6; \dirn{experiments/omission-global-assembly-2026-10-10/BalancedBudgets.lean}: 35; generated, template CC/\dirn{drive_es310.py}: 142\\
+(F2) & \lean{ErdosSzekeres.Omission.Compact310.residual_population_121}, by \lean{OmissionResidual32Bridge2650.residual_bound_121_of_excludes} from \lean{E310.residual_excludes_32} & same file: 8; \dirn{experiments/omission-residual32-bridge2650-2026-10-11/Residual32Bridge2650/Rows.lean}: 119; generated, template CC/\dirn{drive_es310.py}: 148\\
+(F3) & \lean{ErdosSzekeres.Omission.Partition.forces_of_population_bounds}; the bounds: \lean{ErdosSzekeres.Omission.Partition.BalancedBound}, \lean{ErdosSzekeres.Omission.Partition.ResidualBound} & \dirn{ErdosSzekeres/Omission/PopulationBounds.lean}: 29; \dirn{ErdosSzekeres/Omission/Partition.lean}: 179, 186\\
+the argument after the proof & \lean{ErdosSzekeres.Omission.exists_cap_free_chart}, \lean{ErdosSzekeres.Omission.Partition.exists_partition}, \lean{ErdosSzekeres.Omission.Partition.asymmetric_of_bounds}, \lean{ErdosSzekeres.Omission.forces_of_asymmetric_bound} & \dirn{ErdosSzekeres/Omission/ProjectiveTransfer.lean}: 146, 191; \dirn{Partition.lean}: 154; \dirn{PopulationBounds.lean}: 16\\
+\end{longtable}}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The modules that the Lean proof rests on}\label{sec:I-6.run}
+
+The file \dirn{experiments/omission-compact-checker-2026-11-05/assembly/Final310Compact.lean} declares exactly the
+three theorems of \S\ref{sec:I-6.proof} (lines 6--11), each proved in one line from imported results, and prints the
+axioms of the last one (line~12). Its correctness therefore rests on the modules it imports, directly or indirectly.
+Table~\ref{tab:I-6.modules} lists them by kind, as the record of the final check lists the environment of its audit
+compile (\dirn{experiments/omission-compact-checker-2026-11-05/logs/es310/final310-compact.json}). We use the notation
+of Section~\ref{sec:I-5}: for a packed catalog with $m$ rows over $n$ states and a budget $b$,
+$\operatorname{Feas}(b;\mu)=\emptyset$ says that no hole vector that agrees with the mask $\mu$ and has at most $b$
+holes satisfies the rows of the catalog (Definitions~\ref{def:I-5.1} and~\ref{def:I-5.13}); $0^n$ is the mask that
+fixes nothing, $\operatorname{pm}(0^n,p)$ the mask after a path $p$ of decisions (Definition~\ref{def:I-5.21}), and
+$0^{154}[0:=2]$ the mask that fixes state~$0$ as a non-hole.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}
+  >{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}@{}}
+\caption{The environment of the final check of Theorem~\ref{thm:I-6.1}: the $9{,}384$ modules of the audit compile of
+10 November 2026 (\dirn{logs/es310/final310-compact.json} and \dirn{logs/es310/final310-compact-imports.tsv.gz} in
+\dirn{experiments/omission-compact-checker-2026-11-05}). The module names are those of the import list.}
+\label{tab:I-6.modules}\\
+\toprule
+part & modules (number) & what they state & compiled\\
+\midrule
+\endfirsthead
+\toprule
+part & modules (number) & what they state & compiled\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+final file & \lean{Final310Compact} (1) & Theorem~\ref{thm:I-6.1}, (F1) and (F2) & 10 Nov., at the assembly\\
+final module & \lean{E310.Final} (1) & the exclusions of Theorems~\ref{thm:I-5.27} and~\ref{thm:I-5.30}, from the two roots below by the bridges (Lemmas~\ref{lem:I-5.25} and~\ref{lem:I-5.26}) & 10 Nov.\\
+balanced certificate & \lean{E310B.C}$\langle$context$\rangle$ (4,096), \lean{E310B.Root} (1) & one module per context $k$: $\operatorname{Feas}(64;\operatorname{pm}(0^{252},p_k))=\emptyset$ for the balanced packed catalog, $p_k$ the path of $12$ decisions of the context; the root: $\operatorname{Feas}(64;0^{252})=\emptyset$ & 5--10 Nov.\\
+residual certificate & \lean{E311R.C}$\langle\dots\rangle$ (126), \lean{E311R.Root} (1) & the root: $\operatorname{Feas}(32;0^{154}[0:=2])=\emptyset$ for the residual packed catalog & 5 Nov., for the recheck of $\ES(8)\le311$ (row A2); reused\\
+checker & \lean{CompactChecker.*} (10) & the checker and its soundness theorem, the splitting lemmas, the two packed catalogs, the two bridges (Section~\ref{sec:I-5}) & 5 Nov.; reused\\
+geometric chain & 196 modules, among them \lean{BalancedBudgets}, \lean{BalancedRows}, \lean{BalancedCoverCutsV2}, \lean{Residual32Bridge2650.Rows} & the $2{,}685$ balanced rows, the $446$ cut rows and the $2{,}650$ residual rows with their geometric proofs (Section~\ref{sec:I-4}), and the steps from the exclusions to the bounds & 5--6 Nov., for the recheck of $\ES(8)\le311$; reused\\
+libraries & 4,952 modules of Lean, of Mathlib and its dependencies, and of the project's library & among them the reduction of Section~\ref{sec:I-3}, with (F3) & files older than the library freeze of 4 Nov.; pinned by SHA-256\\
+\end{longtable}}
+
+\paragraph{The certificates.} Section~\ref{sec:I-5} describes both certificates and how they are written for Lean
+(\S\ref{sec:I-5.paths} and the proofs of Theorems~\ref{thm:I-5.27} and~\ref{thm:I-5.30}); we recall what the run
+checked. The balanced certificate consists of $4{,}096$ trees, one for each \emph{context}, a node at depth $12$ of the
+budget-$63$ tree of row~A3; they have $7{,}048{,}218$ leaves in all. Each context module holds the leaves of its tree in
+blocks of at most $64$ leaves. For each block the kernel checks one finite statement: that the compact checker,
+evaluated on the block's data (its splitting states, the capacities of its leaves and their packed weights, all
+written literally into the module) at the mask of the block's path, returns \emph{true}; the module proves it by
+evaluation in the kernel. Theorem~\ref{thm:I-5.18} turns each such equation into the exclusion at that mask, and
+Lemma~\ref{lem:I-5.22} joins the exclusions up to the context's root. The root module imports the $4{,}096$ context
+modules and applies Lemma~\ref{lem:I-5.22} $4{,}095$ times, once at each inner node of the top twelve levels
+(\dirn{experiments/omission-compact-checker-2026-11-05/logs/es310/coverage-complete.json}: $4{,}095$ skeleton
+theorems, none inside the contexts, $4{,}096$ imports). The residual certificate is the tree of row~A5, accepted on
+12 October 2026; its branch with state~$0$ occupied has $437{,}579$ leaves
+(\dirn{experiments/omission-compact-checker-2026-11-05/README.md}, lines 1373--1374). It was exported again in the
+packed form and compiled on 5 November 2026 for the recheck of $\ES(8)\le311$ (row~A2), in $126$ modules and a root
+module (same file, lines 330--338 and 1285--1293); the run of 10 November reused these $127$ compiled modules in place.
+The final module states the exclusions of Theorems~\ref{thm:I-5.27} and~\ref{thm:I-5.30}, by the two bridges from the
+two roots; it covers $7{,}485{,}797$ leaves (same file, line~1478), the sum of $7{,}048{,}218$ and $437{,}579$. The
+search programs that found the trees are not part of the proof: every leaf test is an exact statement about natural
+numbers, and the kernel checks it.
+
+\paragraph{The rest.} The checker modules, among them the packed catalogs and the bridges, were compiled on
+5 November; the run of 10 November used them with the SHA-256 values that the verified recheck of $\ES(8)\le311$ had
+recorded (\dirn{logs/es310/assemble-real-20261110.txt}, lines 6--7). The geometric chain, the $196$ modules that prove
+the rows and the steps from the exclusions to the bounds, was built on 5--6 November from sources pinned by SHA-256, in
+one directory, for the same recheck; $47$ of its compiled files are byte for byte those of the checks of October 2026
+(\dirn{experiments/omission-compact-checker-2026-11-05/README.md}, lines 1305--1315). Its sources lie in directories
+under \dirn{experiments}, and of the row bundles there row~B5 says: ``The larger row bundles in \texttt{experiments/}
+were checked locally, as their records state'' (\dirn{RESULTS.md}, line~121). The reduction (F3), the chart and the
+partition are in the project's library, which the hosted continuous-integration workflow compiles (row~B5:
+``Lean-checked (library, CI)'').
+
+\paragraph{What was compiled, and what the final compile checks.} Every module was compiled by Lean, which elaborates
+its declarations and has the kernel check every proof. A compile of a certificate module (a context module, a
+residual module, one of the two roots, or the final module) counted as successful only if Lean exited normally, wrote
+the compiled file, reported no error and no unfinished proof (\texttt{sorry}), and printed, for every theorem that the
+module was expected to prove, an axiom list within the three standard axioms
+(\dirn{experiments/omission-compact-checker-2026-11-05/README.md}, lines 1288--1291; the rule is in
+\dirn{drive_es311.py}, lines 28--32, and the driver of the run of 10 November compiles ``exactly as'' that one,
+\dirn{drive_es310.py}, lines 20--23). The build of the geometric chain applied the same conditions to the axiom lines
+that its modules print (README, lines 942--945). The final compile, of the copy of \dirn{Final310Compact.lean} whose
+SHA-256 is pinned in the assembly script (it begins \texttt{7a91d397}, and it is also the SHA-256 of the file at commit
+\texttt{997b1f3c9}), printed one axiom line, which lists exactly \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. A second compile, the audit, imported the compiled result, printed its statement, that $310$
+points force a convex octagon in the sense of Definition~\ref{def:S-DEF.forces}, and the same axiom line
+(\dirn{logs/es310/final310-compact.log}, lines 2 and 30--31). The axiom line of a theorem covers every declaration on
+which its proof depends, in whatever module. Since it lists only these three axioms, no such declaration uses
+evaluation by compiled code, which Lean records as a further axiom.
+
+The final compile checked the three theorems of the final file against the declarations of the imported modules. It
+did not check the imported modules again: ``the compiled files (oleans) that the final check imports are pinned by
+SHA-256. The kernel does not re-derive them from source during that check.'' (\dirn{REVIEW.md}, lines 66--67.) Each
+declaration of an imported module was checked by the kernel when that module was compiled: for the modules of the
+project, at the dates of Table~\ref{tab:I-6.modules}. That the compiled files imported on 10 November are those
+compiles' outputs is what gates 4 and~5 check (\S\ref{sec:I-6.gates}). Table~\ref{tab:I-C.run310} of
+Appendix~\ref{sec:I-C} lists the recorded hashes of the final check.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The run of 10 November 2026 and its six gates}\label{sec:I-6.gates}
+
+The run followed an operator's runbook, written on 6 November, before the run, and kept with the logs. It fixes the
+condition under which the result may be stated: ``The statement may be written as `Lean-checked, compact, unrefereed'
+only after every gate in section C passes and \texttt{logs/es310/final310-compact.json} says \texttt{"verified": true}
+with mode \texttt{real}.'' (\dirn{experiments/omission-compact-checker-2026-11-05/logs/es310/OPERATOR.md}, lines
+3--4.) The assembly script, which makes the final compile, also has test modes; their output line begins
+``TEST ONLY'', which ``is never a verification'' (lines 150--151). The run in \emph{real mode} is the run on the
+complete export of the campaign. The section of 10 November of the checker's record reports both conditions:
+the record of the final check says \texttt{"verified": true} and \texttt{"mode": "real"}, lists the three standard
+axioms and no problems, and all six gates passed (\dirn{experiments/omission-compact-checker-2026-11-05/README.md},
+lines 1448--1451). The real assembly finished at 14:17 UTC on 10 November
+(\dirn{logs/es310/assemble-real-20261110.txt}, line~13). Table~\ref{tab:I-6.gates} gives each gate as the runbook
+states it and what the record reports.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}
+  >{\raggedright\arraybackslash}p{0.44\linewidth}@{}}
+\caption{The six gates of the run (runbook \dirn{OPERATOR.md}, \S C, lines 153--166) and what the section of
+10 November reports (\dirn{README.md}, lines 1455--1481); both files are in
+\dirn{experiments/omission-compact-checker-2026-11-05}.}\label{tab:I-6.gates}\\
+\toprule
+gate & required & reported\\
+\midrule
+\endfirsthead
+\toprule
+gate & required & reported\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1. the search is complete & the campaign log reports all $4{,}096$ contexts closed; the campaign's service is inactive;
+no witness file (a witness would be a hole vector within the budget that satisfies all rows) & the log line
+\texttt{ALL 4096 CONTEXTS CLOSED}, no witness file. $1{,}982$ contexts were closed on the project's Linux workstation
+(5--7 November), the other $2{,}114$ on a Mac; their results came as one archive (SHA-256 \texttt{36ccce70}\dots), all
+$4{,}272$ files of which matched its checksum list; the import skipped $22$ contexts that the workstation already had\\
+\midrule
+2. the export & $4{,}096$ context manifests, all written by one pinned exporter with one set of parameters; minimum
+margin at least $1$; no corrupted module; the inputs hashed again at export, merge, coverage check and assembly &
+$4{,}096$ manifests from the pinned exporter (SHA-256 \texttt{29854a37}\dots), $16$ packed entries per word; minimum
+margin $1$; no context reported as not ready and none refused. An earlier export that day skipped the imported
+results, which were then less than 120 seconds old; a rerun 14 minutes later exported all $2{,}114$\\
+\midrule
+3. the coverage check & the coverage script, in complete mode and with the exact exporter pin, passes on the manifest
+that the assembly checks & passed: $4{,}096$ contexts checked in depth, $7{,}048{,}218$ leaves, no warnings. The merge
+gave $4{,}096$ modules and a root module with $4{,}095$ skeleton theorems (SHA-256 \texttt{e92fa460}\dots); the check
+of the line shapes passed\\
+\midrule
+4. the compile & every context module, the root module and the final module compiled successfully, with current
+dependency stamps and unchanged compiled files, every import compiled before its importer; the $127$ reused residual
+modules verified in place & all compiled successfully; a last dry run of the driver found nothing left to compile; the
+$127$ residual modules were reused in place\\
+\midrule
+5. the assembly & real mode, verified; the compiled source is the pinned copy of the final file; every non-library
+compiled file in the environment has its recorded SHA-256; the statement is exactly that of
+Theorem~\ref{thm:I-6.1}; one axiom line, with standard axioms only & verified, as above\\
+\midrule
+6. the frozen scripts & the tests of the exporter, the coverage check, the driver and the assembly passed with the
+frozen SHA-256 values of the scripts; the assembly itself checks the pins of the exporter, merge, driver, coverage and
+line-shape scripts & all nine pins of the list of frozen SHA-256 values (\dirn{logs/es310/frozen-shas.txt}) matched
+at the start of the day; the assembly checked them again\\
+\end{longtable}}
+
+The gates do different work. Gate~5 contains the final compile, the only step at which the kernel checks the theorem
+itself. Gates 4 and~5 bind the imported compiled files to the compiles that produced them: by the records of those
+compiles (source SHA-256, verdict, SHA-256 of the written file), and by the SHA-256 of every non-library compiled file
+in the environment of the audit compile, $4{,}432$ files in all, besides the $4{,}952$ library files, which are checked
+against their pinned list (\dirn{logs/es310/final310-compact.json}). This binding is needed because Lean ``does not
+check that the reused .olean files match the ones they were compiled against'' (\dirn{drive_es310.py}, lines 38--39).
+
+Gates 1 and~2 and the coverage check of gate~3 are bookkeeping in front of Lean, and the record of the pipeline says
+so: ``Only Lean decides correctness. The manifests and the coverage check are bookkeeping: a missing or wrong chunk
+makes that chunk or a Root fail to compile.'' (\dirn{README.md}, lines 346--347.) A block whose data fail the leaf
+tests does not compile, and Lemma~\ref{lem:I-5.22} needs both children with the right masks, so a missing or misplaced
+context makes the root module fail to compile (\dirn{merge_es310.py}, lines 41--43). The coverage script, which imports
+nothing from the exporter or the merge script except the grammar of the lines (\dirn{coverage_es310.py}, lines
+12--13), checks that ``what Lean is asked to check is exactly the campaign's trees, covering every leaf once, at the
+right paths'' (lines 58--60): it supports the counts $4{,}096$ and $7{,}048{,}218$, not the theorem. One check of this
+kind is not made by Lean: a path whose decisions are a permutation of the right ones gives the same mask, so the order
+of the decisions is checked by the coverage script only (\dirn{merge_es310.py}, lines 43--44). The check of line
+shapes in gate~3, which the driver repeats before every compile, has another purpose: it admits only the kinds of
+lines that the exporter writes, so that ``no axiom, \#eval, option, macro or other command could fake a log line or
+weaken the kernel'' (\dirn{drive_es311.py}, lines 24--25). Gate~6 makes sure that all this was done by the tested,
+frozen scripts.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Costs}\label{sec:I-6.costs}
+
+The costs below are measured costs, as recorded; they are not part of the proof. Table~\ref{tab:I-8.costs} collects
+them with the costs of the other checks of this paper.
+\begin{itemize}
+\item \emph{Lean, the run.} For the compile of the $4{,}096$ context modules, the root module and the final module
+  (gate~4): ``36.7 CPU-h of Lean in all, of which 3,024 modules (15.2 CPU-h) ran on 10 November'', with $8$ parallel
+  jobs on that day (\dirn{experiments/omission-compact-checker-2026-11-05/README.md}, lines 1472--1475). The root
+  module of the balanced certificate took $61$ seconds and $20.7$\,GB of resident memory (line~1478). The final compile
+  and the audit compile took $34$ seconds of wall time each (\dirn{logs/es310/final310-compact.json}). The machine was
+  the project's Linux workstation, which the repository's guide for readers describes as ``AMD Ryzen 9 9950X3D
+  (16 cores), about 60 GiB RAM, NVMe disk'' (\dirn{REVIEW.md}, line~71).
+\item \emph{Lean, the reused parts} (5--6 November, for the recheck of $\ES(8)\le311$): $7.3$ CPU-hours for the $352$
+  modules of that recheck's export, among them the $127$ modules of the residual certificate, and about $2.7$
+  CPU-hours for the $196$ modules of the geometric chain (\dirn{README.md}, lines 1292 and 1316--1317).
+\item \emph{The search} (outside the proof). The workstation closed $1{,}982$ contexts with $10{,}214{,}522$ nodes
+  before it was stopped on 7 November; the search records give no processor time for this share
+  (\dirn{archive/es7-2026-10-19/results/ES8UPPER20261105/README.md}, lines 77--81). The Mac closed $2{,}047$ contexts
+  with $3{,}675{,}083$ nodes and $1{,}838{,}565$ leaves in $1{,}182{,}893$ CPU-seconds ($328.6$ CPU-hours), with $15$
+  workers in 22 hours 53 minutes, and then $89$ further contexts with $269{,}827$ nodes and $134{,}958$ leaves in
+  $82{,}366$ CPU-seconds ($22.9$ CPU-hours) (\dirn{archive/es7-2026-10-19/results/ES8B64MAC20261110/README.md}, lines
+  16--24 and 39--50).
+\end{itemize}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{What the run does not establish}\label{sec:I-6.limits}
+
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Compiled files.} The final check rests on compiled files that it does not re-derive from their sources
+  (\S\ref{sec:I-6.run}). That each of them is the output of a successful compile of its recorded source rests on the
+  records of the compiles and on the SHA-256 checks of gates 4 and~5.
+\item \emph{One machine, no independent replay.} The Lean check of Theorem~\ref{thm:I-6.1} was made on one machine,
+  and no second Lean check of it is recorded. No replay of the environment of the final check by an independent type
+  checker is recorded either: under ``still needed before stating it publicly'', the project's novelty map of
+  18 November lists for this row an ``optional independent kernel replay (lean4checker not run per the records)''
+  (\dirn{archive/es7-2026-10-19/results/NOVELTY20261115/NOVELTY_MAP_1118.md}, lines 56 and~59; see also
+  Section~\ref{sec:I-8.310}).
+\item \emph{Shared parts.} The run reuses the residual certificate, the catalogs, the checker and the geometric chain
+  of the recheck of $\ES(8)\le311$ (row~A2), and it uses the same Lean kernel and Mathlib. The two Lean checks are
+  therefore not independent of each other; an error in a shared part would affect both. Only the balanced certificate
+  of budget $64$, the final module and the final file are particular to the check of Theorem~\ref{thm:I-6.1}.
+\item \emph{Data outside Git.} The $4{,}096$ context trees, the campaign log and the generated Lean sources are not in
+  the repository: the frozen scripts read the search data ``from a fixed absolute directory of the machine that ran
+  them'', and ``A public deposit of them is planned'' (\dirn{RESULTS.md}, lines 101--107); ``The 4,096 certificate
+  modules are generated by the recorded pipeline, not stored in Git'' (\dirn{math.md}, lines 1236--1237).
+  Section~\ref{sec:I-8} gives the details.
+\item \emph{Review.} The result is not refereed (row~A1). The prose proofs of this paper, including this section, are
+  expositions of the Lean proof: written, not refereed; the Lean check, as recorded, is the evidence for
+  Theorem~\ref{thm:I-6.1}.
+\end{enumerate}

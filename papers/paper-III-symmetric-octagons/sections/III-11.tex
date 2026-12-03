@@ -1,0 +1,316 @@
+% Unit III-11 of Paper III, "Rotationally symmetric point sets without a convex octagon": open problems.
+% File papers/paper-III-symmetric-octagons/sections/III-11.tex. Writer draft of 4 December 2026.
+% Sources (repository, branch main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md:5, 23-25, 33-58, 93, 119, 133, 139, 146-150, 154-164, 166-193;
+%   R/WRITEUP/P1/p1.tex:105-114, 1112-1167 (P1's open problems; its sentences that RESULTS.md has overtaken, register
+%   R-P1, are not carried over); R/STATUS20261201/README.md:56-67 (sections 3 and 4);
+%   R/ES8SYM/README.md:23-56, 90-118, 158-176, 280-315; R/LBK8SYM20261111/README.md:1-19, 101-192;
+%   R/ROT456/README.md:1-13, 40-100; R/ROT45CHORD20261105/README.md:1-30, 82-95; R/ROTREFINE20261104/README.md:32-45, 67-73;
+%   R/ALGAN20261112/README.md:310-344; R/MODEL56LEAN20261201/README.md:5-29; R/THREEFOLDRELAX/README.md:1-33;
+%   R/SYMK8N20261113/README.md:1-50, 236-330; R/K9SEARCH/README.md:1-23; R/PRIMEFOLD/README.md:8-20, 146-157, 172-233;
+%   R/CATALAN20261110/README.md:30-55; R/OCT9LEAN20261201/README.md:5-27, 59-115; R/LBK9OCT20261111/README.md:23-49,
+%   379-388; R/SATOPEN20261113/README.md:1-27, 370-429; R/CLUSTER8LEAN20261201/README.md:5-38;
+%   R/SIZERULELEAN20261201/README.md:5-18; R/MIRRORETV/README.md:1-60, 170-200; R/SYM16FIVE20261110/README.md:1-50;
+%   R/ROWC7LEAN20261201/src/RowC7/Main.lean:104-106.
+%   inv/PLAN.md sections 0-2, 5 (outline row III-11; 5.3, 5.10-5.12), 6 (SATOPEN20261113, SYMK8N20261113), register
+%   R-D3, R-D4, R-D6, R-P1, R-S8, R-L2, R-L3; inv/CRITIC.md sections 4.2, 6 (items 18, 24, 25), 9.2 (N1, N3, N6).
+% This unit states no theorem, lemma, proposition, corollary or definition. Remark rem:III-11.sizes is a written step
+%   whose ingredients are lemmas of the shared blocks, Lean-checked as their status lines say.
+% refs out: sec:III-3 sec:III-4 sec:III-7 sec:III-8 sec:III-9 sec:III-OPEN thm:III-5.1 thm:III-6.1 thm:III-10.1;
+%   from the shared blocks: def:S-DEF.symmax def:S-DEF.conjecture lem:S-DEF.order lem:S-DEF.es sec:S-DEF.labels
+%   lem:S-LAYER.rotations lem:S-LAYER.orbits lem:S-LAYER.centre lem:S-LAYER.reduction lem:S-LAYER.decomposition
+%   rem:S-LAYER.labels def:S-MIRROR.etv def:S-VERDICT.trust rem:S-VERDICT.e3 sec:S-VERDICT.second
+%   rem:S-VERDICT.secondcaveats sec:S-CERT.storage rem:S-ENCB.encA
+% Labels defined here: sec:III-11 sec:III-11.k8 sec:III-11.k9 sec:III-11.formal rem:III-11.sizes tab:III-11.sizes
+%   rem:III-11.needles rem:III-11.satopen prob:III-11.1 prob:III-11.2 prob:III-11.3 prob:III-11.4 prob:III-11.5
+%   prob:III-11.6 prob:III-11.7
+
+\section{Open problems}\label{sec:III-11}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section lists the questions that the results of this paper leave open, with the evidence that the records hold
+for each; it states no theorem. Records are named by their directories under \dirn{archive/es7-2026-10-19/results} of
+the repository~\cite{Repo}. Much of the evidence is \emph{computational evidence}, in the words of RESULTS.md
+``searches and solver runs without a certificate. Never a proof.'' Results that are not rows of RESULTS.md carry the
+labels of their records, quoted (Section~\ref{sec:S-DEF.labels}); ``exact computation'' below is the records' own label
+for such results, which RESULTS.md calls EXACT. Items that concern the circulation of this draft
+rather than its mathematics are listed in Appendix~\ref{sec:III-OPEN}.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Octagons: rotations of order 2 to 5}\label{sec:III-11.k8}
+
+Every set of $310$ points in general position contains a convex octagon (row A1 of RESULTS.md: ``Lean-checked,
+standard axioms only, no hypotheses''), and there are $64$ points in general position without one (row B3: ``Lean-checked
+(library, CI)''); so $65\le\ES(8)\le310$, and the bound $\ES(8)\le302$ is ``Lean-checked modulo 2,759 SAT verdicts
+certified by cake\_lpr'' (RESULTS.md, line~25). No octagon-free set of $65$ points in general position is known. If
+$\ES(8)=65$, then $N_{\mathrm{rot}}(m,8)\le64$ for every $m$ and $N_{\mathrm{refl}}(8)\le64$
+(Definition~\ref{def:S-DEF.symmax}, Lemma~\ref{lem:S-DEF.es}). This paper treats reflections and the rotations of
+order $6$, $7$ and at least $8$, with these labels:
+\begin{itemize}
+\item reflections: $N_{\mathrm{refl}}(8)=46$ (row D3, Section~\ref{sec:III-7}: ``Upper bound Lean-checked from Baek's
+  theorem without SAT input (also two CERTIFIED SAT encodings); 46 attained (EXACT, and Lean-checked)'');
+\item order $6$: the sixfold case of $\ES(8)=65$, with attainment (row D1, Theorem~\ref{thm:III-5.1}: ``Upper bound:
+  CERTIFIED again since 26 Nov, proofs kept''; ``Via encoder B the bound is Lean-checked end to end modulo the 64
+  verdicts'' \dots\ ``and the trust items (E1)--(E6) of ENCBLEAN''; ``Lower bound: five EXACT 60-point sets, one of
+  them Lean-checked'');
+\item order $7$: the sevenfold case of $\ES(8)=65$, with attainment (row D2, Theorem~\ref{thm:III-6.1}: ``Upper bound:
+  encoder B's formula CERTIFIED since 25 Nov''; ``via encoder B Lean-checked modulo this cake\_lpr verdict and
+  ENCBLEAN's trust items E1, E3--E6''; ``Lower bound: EXACT (seven order types), one set Lean-checked'');
+\item order at least $8$: for $m\ge8$, a set $S$ of complex numbers with $e^{2\pi i/m}S\subseteq S$ and no $8$ points in
+  convex position is contained in $\{0\}$ (row D3: ``Order at least 8: Lean-checked''); the planar form, for a rotation
+  about an arbitrary centre, is a written step (Section~\ref{sec:III-7}).
+\end{itemize}
+The orders $2$, $3$, $4$ and $5$ are open. RESULTS.md says: ``The 3-, 4- and 5-fold maxima are open'', and ``The
+half-turn value is at least 64, and equals 64 if ES(8) = 65.'' The only upper bounds on these maxima are those that the
+bounds on $\ES(8)$ give: $N_{\mathrm{rot}}(m,8)\le309$, by row A1 and Lemma~\ref{lem:S-DEF.es}, and
+$N_{\mathrm{rot}}(m,8)\le301$ modulo the $2{,}759$ SAT verdicts. A set invariant under a rotation of order $4$ about $c$
+is invariant under $\rho_{c,\pi/2}$, hence under $\rho_{c,\pi/2}^2=\rho_{c,\pi}$, the half-turn about $c$
+(Lemma~\ref{lem:S-DEF.order}(a),~(b)). So $N_{\mathrm{rot}}(4,8)\le N_{\mathrm{rot}}(2,8)$, and the fourfold case of
+$\ES(8)=65$ follows from the half-turn case (a written step).
+
+\begin{remark}[sizes, and the open cases as statements about sets of one size]\label{rem:III-11.sizes}
+Let $m\ge2$ and let $S$ be a finite set in general position with at least two points, invariant under a rotation of
+order $m$ about a point~$c$. By Lemma~\ref{lem:S-DEF.order}(b), $S$ is invariant under $\rho=\rho_{c,2\pi/m}$, and so is
+$S\setminus\{c\}$ (Lemma~\ref{lem:S-LAYER.rotations}(d)). Every point $y\ne c$ has minimal period $m$ under $\rho$
+(Lemma~\ref{lem:S-LAYER.rotations}(e)), so its orbit $\{y,\rho(y),\dots,\rho^{m-1}(y)\}$ has exactly $m$ points, is
+$\rho$-invariant, and lies in $S\setminus\{c\}$ if $y$ does (Lemma~\ref{lem:S-LAYER.orbits}(a), (c), (d)). Two such
+orbits are equal or disjoint: if they meet, each contains the other's base point
+(Lemma~\ref{lem:S-LAYER.orbits}(e)), hence, being invariant, the other orbit, and both have $m$ points. If $m$ is even,
+then $c\notin S$ (Lemma~\ref{lem:S-LAYER.centre}). Hence
+$S\setminus\{c\}$ is the disjoint union of some number $t$ of orbits of $m$ points, and
+\[
+  |S|=mt+\varepsilon,\qquad\text{where }\varepsilon=1\text{ if }c\in S\text{ and }\varepsilon=0\text{ otherwise; }
+  \varepsilon=0\text{ for even }m.
+\]
+For $m=2,3,4,5$ the possible sizes are $2t$; $3t$ and $3t+1$; $4t$; $5t$ and $5t+1$. (So the sets of row D4 with $61$
+points and order $3$, and with $56$ points and order $5$, contain their centres.) Now let $|S|\ge65$, and put
+$(t_m,s_m)=(33,66)$, $(22,66)$, $(17,68)$, $(13,65)$ for $m=2,3,4,5$. Since $2\cdot32$, $3\cdot21+1$, $4\cdot16$ and
+$5\cdot12+1$ are less than $65$, we have $t\ge t_m$, and the union $T$ of $t_m$ of the orbits is a $\rho$-invariant set
+in general position with $c\notin T$ and $|T|=s_m$, without $8$ points in convex position if $S$ has none. Hence the
+$m$-fold case of $\ES(8)=65$, that is, $N_{\mathrm{rot}}(m,8)\le64$, is equivalent to the statement that every set of
+exactly $s_m$ points in general position that is invariant under $\rho_{c,2\pi/m}$ for a point $c$ outside it contains $8$
+points in convex position: such a set has $s_m\ge65$ points and is invariant under a rotation of order $m$, and
+conversely a set $S$ as above without $8$ points in convex position gives such a set $T$. For $m=4$ and $m=5$ we have
+$8\le2m$: by the layer lemma (Lemma~\ref{lem:S-LAYER.decomposition}, row D5), such a set without $8$ points in convex
+position would consist of $t_m$ strictly nested regular $m$-gons centred at $c$, and the reduction from sets of at least
+$65$ points to sets of exactly $s_m$ points is the case $(m,K,t)=(4,8,17)$, respectively $(5,8,13)$, of
+Lemma~\ref{lem:S-LAYER.reduction}, whose size condition $m(t-1)<|S\setminus\{c\}|$ reads $64<|S\setminus\{c\}|$,
+respectively $60<|S\setminus\{c\}|$, and holds because $|S|\ge65$ and $c\notin S$ for $m=4$. With the sets
+of row D4 (Section~\ref{sec:III-8}: ``Lean-checked (\texttt{decide +kernel} on the explicit sets)'') this gives
+Table~\ref{tab:III-11.sizes}; in particular, if $\ES(8)=65$, then $N_{\mathrm{rot}}(2,8)=64$,
+$N_{\mathrm{rot}}(3,8)\in\{61,63,64\}$, $N_{\mathrm{rot}}(4,8)\in\{52,56,60,64\}$ and
+$N_{\mathrm{rot}}(5,8)\in\{56,60,61\}$. This remark is a written step, not refereed; its ingredients are the lemmas
+cited, with their labels.
+\end{remark}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}cllllcc@{}}
+\toprule
+$m$ & sizes & largest known (row D4) & next sizes & $N_{\mathrm{rot}}(m,8)$ if $\ES(8)=65$ & $t_m$ & $s_m$\\
+\midrule
+$2$ & $2t$ & $64$ & $66$ & $64$ & $33$ & $66$\\
+$3$ & $3t$, $3t+1$ & $61$, with the centre & $63$, $64$ & $61$, $63$ or $64$ & $22$ & $66$\\
+$4$ & $4t$ & $52$ & $56$ & $52$, $56$, $60$ or $64$ & $17$ & $68$\\
+$5$ & $5t$, $5t+1$ & $56$, with the centre & $60$, $61$ & $56$, $60$ or $61$ & $13$ & $65$\\
+\bottomrule
+\end{tabular}
+\caption{The rotation orders $2$ to $5$ at $k=8$ (Remark~\ref{rem:III-11.sizes}): the sizes of sets in general
+position with at least two points; the largest known sets without $8$ points in convex position; the next sizes above
+them; the values of $N_{\mathrm{rot}}(m,8)$ that $\ES(8)=65$ leaves; and the sets of $s_m=mt_m$ points, $t_m$ orbits
+without the centre, to which the $m$-fold case of $\ES(8)=65$ reduces.}
+\label{tab:III-11.sizes}
+\end{table}
+
+\begin{enumerate}[label=\textbf{Problem~\arabic*.},ref=\arabic*,wide=0pt,start=1]
+\item\label{prob:III-11.1} \emph{(The half-turn.) Does every set of $66$ points in general position that is invariant
+under the half-turn about some point contain $8$ points in convex position, that is, is $N_{\mathrm{rot}}(2,8)=64$?}
+\end{enumerate}
+Centrally symmetric sets of $64$ points in general position without $8$ points in convex position exist (row D4,
+Section~\ref{sec:III-8}). A positive answer
+would follow from $\ES(8)=65$, and it would give the fourfold case of $\ES(8)=65$. The layer lemma needs $K\le2m$, which
+fails here ($8>4$), so the encodings of Section~\ref{sec:III-4}, which rest on it, do not apply. The record ES8SYM (\S5) explains why the
+mirror argument of row D3 does not carry over to the half-turn (written proofs, not refereed).
+
+\begin{enumerate}[label=\textbf{Problem~\arabic*.},ref=\arabic*,wide=0pt,start=2]
+\item\label{prob:III-11.2} \emph{(Order $3$.) Is there a set of $63$ or $64$ points in general position, invariant under
+a rotation of order $3$, without $8$ points in convex position? Does every such set of $66$ points contain $8$ points in
+convex position?}
+\end{enumerate}
+The best known sets have $61$ points (row D4). The layer lemma does not apply ($8>6$); the record ES8SYM (\S3; written
+proof, not refereed) shows that every convex layer of a threefold set without $8$ points in convex position is a
+triangle (one orbit), a hexagon (two orbits) or the centre. A threefold set of $64$ points and its $63$-point subset
+without the centre each have exactly three convex octagons (ES8SYM; exact computation). Searches with $21$ orbits, with
+and without the centre, found no set without a convex octagon, and the family that came closest, one outer orbit with
+an almost radial arm of $20$ orbits, stayed undecided (LBK8SYM20261111, \S2.3; computational evidence); see also
+Remark~\ref{rem:III-11.needles}. A relaxation of the encoding without nesting clauses is too weak: for $7$ points in
+convex position it is satisfiable with $11$, $12$ and $13$ orbits (THREEFOLDRELAX; computational evidence),
+although a threefold set in general position without $7$ points in convex position has at most $31$ points, that is,
+at most $10$ orbits besides the centre (row C2 of RESULTS.md, ``Lean-checked modulo 387 CERTIFIED verdicts'').
+
+\begin{enumerate}[label=\textbf{Problem~\arabic*.},ref=\arabic*,wide=0pt,start=3]
+\item\label{prob:III-11.3} \emph{(Order $4$.) Is there a set of $56$ points in general position, invariant under a
+rotation of order $4$, without $8$ points in convex position? Does every such set of $68$ points contain $8$ points in
+convex position?}
+\end{enumerate}
+The question about $56$ points is the one that row D10 leaves open: ``The 4-fold 56-point question stays open''. A
+positive answer to Problem~\ref{prob:III-11.1} answers the question about $68$ points. The best known sets have $52$
+points (row D4). There are fourfold sets of $56$ points in general position with exactly two convex octagons
+(LBK8SYM20261111; exact computation), and in the best configurations of that record's searches every remaining convex
+octagon consisted of the eight points of two radially adjacent squares (computational evidence). Abstract fourfold
+models on $14$ layers that satisfy all $19{,}099{,}080$ three-term Grassmann--Pl\"ucker relations exist (ROT456,
+ALGAN20261112). The model of ALGAN20261112 is not realized by any $56$ points of the plane on which its label map acts as
+the counterclockwise quarter-turn about the origin (row D10, ``Non-realizability: Lean-checked since 1 Dec, no
+hypotheses''; Section~\ref{sec:III-8}); the model of ROT456 was never tested this way. For $68$ points, the formula for
+$17$ nested squares, with clauses from the chord lemma (row D9, Section~\ref{sec:III-3}) added, was split into $12$
+phase-order cubes, none of which was
+solved in about $15$ hours (one run was lost); the $20$ cubes that contradict transitivity were refuted with proofs
+accepted by \cakelpr{}. The record says: ``No phase-order cube closed.'' and ``no bound is claimed''
+(ROT45CHORD20261105).
+
+\begin{enumerate}[label=\textbf{Problem~\arabic*.},ref=\arabic*,wide=0pt,start=4]
+\item\label{prob:III-11.4} \emph{(Order $5$.) Is there a set of $60$ or $61$ points in general position, invariant
+under a rotation of order $5$, without $8$ points in convex position? Does every such set of $65$ points contain $8$
+points in convex position?}
+\end{enumerate}
+The best known set has $56$ points (row D4); it is a blow-up of tiny clusters whose region of realizable phases is very
+thin, so that phase templates are a weak test near it (LBK8SYM20261111, \S2.2). Searches with $12$ layers, with and
+without the centre, found no set without a convex octagon (LBK8SYM20261111; computational evidence). For $65$ points,
+the formula for $13$ nested regular pentagons was split by the phase order of the layers $1$ to $4$. Two of these cubes
+ran for $22{,}102$\,s each, about $5\cdot10^7$ conflicts, without an answer, against $2.0$ to $2.6\cdot10^6$ conflicts
+for the cubes of the sixfold case (ROT456). With clauses from the chord lemma added, none of the $24$ phase-order cubes
+was solved ($19$ ran for up to about $15$ hours, $5$ were never started), and the $40$ cubes that contradict
+transitivity were refuted with proofs accepted by \cakelpr{} (ROT45CHORD20261105). An abstract model on $12$ layers that
+satisfies every three-term Grassmann--Pl\"ucker relation is excluded for the prescribed fivefold rotation by an exact
+linear identity over $\mathbb{Q}(\sqrt5)$, and the strengthened formula for $13$ layers gave no answer in $600$\,s
+(ROTREFINE20261104; the identity by exact computation and a written proof, not refereed).
+
+\begin{remark}[limits of multi-scale configurations]\label{rem:III-11.needles}
+The record SYMK8N20261113 studies configurations whose points are polynomials in a parameter $\varepsilon$ that tends to
+$0$: layers at separated scales, or orbits that differ by infinitesimal displacements. Its Proposition~N says that in an
+$m$-fold configuration ($m\ge3$) without a convex octagon a \emph{strict radial needle}, an arm of orbits on one ray
+with distinct finite radii and infinitesimal angular spread, has at most $10$ orbits, and that $10$ is attained for
+$m=3$ and $m=4$. Its label is ``Proposition N (PROVED, written; exact check).'', where ``PROVED = written proof (not
+refereed)''. The record infers that the threefold family with an arm of $20$ orbits in Problem~\ref{prob:III-11.2}
+cannot be near its needle limit. Its Theorem~H says that $s\ge2$ squares centred at one point, with pairwise separated
+scales and generic orientations, have at most $s+2$ points in convex position; its label is ``Theorem H (PROVED, written
+proof, not refereed; uses Lemma 3)'', and its Lemma~3 is labelled ``PROVED, written proof sketch, not refereed''. From
+it the record concludes that such configurations of at most five squares have no convex octagon, so that no system of
+conditions on at most five layers at a time can bound the number of layers of a fourfold set without a convex
+octagon. The record also reports, as exact computation complete for generic directions (its label ``COMPUTED''), that
+none of the known extremal three-, four- and fivefold sets extends by one infinitesimally small orbit.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Other values of $k$}\label{sec:III-11.k9}
+
+\begin{enumerate}[label=\textbf{Problem~\arabic*.},ref=\arabic*,wide=0pt,start=5]
+\item\label{prob:III-11.5} \emph{(Order $8$, $k=9$.) Is there a set of $128$ points in general position, invariant
+under a rotation of order $8$, without $9$ points in convex position?}
+\end{enumerate}
+Such sets have $8t$ points (Remark~\ref{rem:III-11.sizes}), and by the layer lemma
+(Lemma~\ref{lem:S-LAYER.decomposition}; $9\le16$) a set as in the problem would consist of $16$ strictly nested regular
+octagons. The best known sets have $120$ points (row D11: ``Whether such a set exists is open; the best known has 120
+points''): $15$ nested regular octagons (PRIMEFOLD, \S5), and the $128$-point near miss of K9SEARCH without its outer
+orbit, both by exact computation. That near miss has exactly $1{,}136$ convex $9$-gons and no convex $10$-gon (K9SEARCH;
+exact computation). If $\ES(9)=129$, as the Erd\H{o}s--Szekeres conjecture asserts
+(Definition~\ref{def:S-DEF.conjecture}), a set without $9$ points in convex position has at most $128$ points
+(Lemma~\ref{lem:S-DEF.es}), and the largest eightfold one has $120$ or $128$ points. Row D11
+(Theorem~\ref{thm:III-10.1}: ``Lean-checked modulo 38 CERTIFIED verdicts'' \dots\ ``not refereed and not reviewed by
+anyone'') restricts a set as in the problem: the phases of every polar labelling of its layers are neither weakly
+increasing nor weakly decreasing on the layers $3$ to $13$, nor on the layers $a,\dots,a+11$ for $a=1,2,3,4$. The window
+of the layers $0$ to $11$ is not covered, and ``Nothing is decided for phase sequences that are non-monotone on the
+layers named in the theorems'' (LBK9OCT20261111, \S9). In particular, by row D11 the phases of a set as in the problem do
+not increase from layer to layer, whereas ``All known 120-point sets and both 128-point near misses are increasing
+spirals'' (LBK9OCT20261111, Theorem~1); the $104$- and $112$-point sets of PRIMEFOLD have phase orders that are not
+monotone (LBK9OCT20261111, \S9). Row D6
+excludes one kind of construction (Section~\ref{sec:III-9}): ``One orbit of rotated tiny generic clusters cannot give
+k = 9: Lean-checked since 1 Dec, no hypotheses, the SAT proof checked by Lean's kernel''.
+
+\begin{remark}[a further restriction for an older formula]\label{rem:III-11.satopen}
+The record SATOPEN20261113 works with the formula of LBK9OCT20261111, which is not the formula of row D11 and is used by
+no Lean theorem. It reports that the cyclic order of the $16$ layer phases of a set as in Problem~\ref{prob:III-11.5} is
+never a spiral with at most one layer displaced. The record's label: ``C, PROVED (every cube cake\_lpr-verified; on the
+written, unrefereed soundness of \texttt{LBK9OCT20261111}).'' Its cube proofs were deleted on 25 November 2026, so a
+cube can be checked again only by solving it again (the record's section on the deletion), and the next case, two
+displaced layers, is ``not finished''.
+\end{remark}
+
+\begin{enumerate}[label=\textbf{Problem~\arabic*.},ref=\arabic*,wide=0pt,start=6]
+\item\label{prob:III-11.6} \emph{(Sets of $2^{k-2}$ points.) For every $k\ge3$ such that $k-1$ is a power of $2$, an odd
+prime or an odd base-$2$ Fermat pseudoprime, is there a set of $2^{k-2}$ points in general position, invariant under a
+rotation of order $k-1$, without $k$ points in convex position?}
+\end{enumerate}
+By the size rule of row D6 (Section~\ref{sec:III-9}; ``Size rule: Lean-checked since 1 Dec''), a set of $2^{k-2}$ points
+invariant under a rotation of order $k-1$ exists exactly for these $k$ (the rule is stated for the rotation by
+$2\pi/(k-1)$, which suffices by Lemma~\ref{lem:S-DEF.order}(b), and does not ask for general position), so
+the problem covers every $k$ for which this size is possible. The record PRIMEFOLD states a positive answer as a
+conjecture, and row D6 says ``The general statement is a conjecture''. It is a specific form of a suspicion of Subercaseaux, Mackey, Qian and
+Heule~\cite[\S7]{SMQH25}: ``for the Erd\H{o}s--Szekeres problem, we suspect that there are symmetric constructions for
+all $k\ge7$, and proving this could represent progress toward the conjectured bound $g(k)=2^{k-2}+1$, since it might be
+easier to prove optimality for more structured solutions''; they name no symmetry type or order (PRIMEFOLD, \S7). If
+$\ES(k)=2^{k-2}+1$, such a set has the largest possible size (Lemma~\ref{lem:S-DEF.es}). The answer is yes for
+$k=3,4,5,6,8$ (row D6: ``Sets: Lean-checked since 1 Dec''); the question is open for $k=9,12,14,17,18,20,\dots$ and for
+$k=342,562,646,\dots$ (PRIMEFOLD,
+\S7). For $k=9$ it is Problem~\ref{prob:III-11.5}. For $k=12$ the largest set known has $991$ of the $1{,}024$ points;
+a set of this size is given by the case $h=5$ of row D7 (``Lean-checked since 1 Dec for every h, no hypotheses''), with
+$11\cdot(\mathrm{Cat}(6)-\mathrm{Cat}(5))+1=991$. For $k=10$ the size $256$ is not possible for a rotation of order $9$;
+the case $h=4$ of row D7 gives a ninefold set of $253$ points without $10$ points in convex position, and since ninefold
+sets in general position have $9t$ or $9t+1$ points, $253$ is the largest possible size if $\ES(10)=257$ (PRIMEFOLD,
+\S5). Whether the family of row D7, one orbit of rotated clusters with the centre, is the largest of its kind is open:
+``Maximality is open for every $h\ge4$.'' (CATALAN20261110).
+
+\begin{enumerate}[label=\textbf{Problem~\arabic*.},ref=\arabic*,wide=0pt,start=7]
+\item\label{prob:III-11.7} \emph{(Reflections, $k=9$ and $k=10$.) Determine $N_{\mathrm{refl}}(9)$ and
+$N_{\mathrm{refl}}(10)$.}
+\end{enumerate}
+RESULTS.md lists $128\le N_{\mathrm{refl}}(9)\le226$ and $188\le N_{\mathrm{refl}}(10)\le316$ among its open problems,
+with reference to row C8. The lower bounds come from explicit sets (MIRRORETV, \S5; exact computation). For the upper
+bounds the record MIRRORETV gives the labels ``Lean-checked'' \dots\ ``through Baek's theorem at n = 9'' and
+``written proof (not refereed), resting on Baek's theorem'' (Baek's theorem:~\cite{Bae25}). By the identities of row C8
+(``for every j $\ge$ 2 both maxima exist and satisfy the two identities''),
+$N_{\mathrm{refl}}(9)=2N(9,5,9)$ and $N_{\mathrm{refl}}(10)=2N(10,5,10)+2$, where $N(n,a,b)$ is the Erd\H{o}s--Tuza--Valtr
+function (Definition~\ref{def:S-MIRROR.etv}); so the problem asks whether $N(9,5,9)=64$ and $N(10,5,10)=93$, the values
+that the Erd\H{o}s--Tuza--Valtr conjecture gives (MIRRORETV, \S7). Since a set without $9$ points in convex position has
+fewer than $\ES(9)$ points (Lemma~\ref{lem:S-DEF.es}), $\ES(9)=129$ would give $N_{\mathrm{refl}}(9)=128$.
+
+For $k=6$, row D8 (Section~\ref{sec:III-9}) gives at least $49$ order types of fivefold symmetric $16$-point sets in
+general position without a convex hexagon, against the $46$ listed in~\cite[App.~B]{SMQH25}; the records do not
+determine the number.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Formalization and verification}\label{sec:III-11.formal}
+
+Verdict hypotheses remain for rows D1, D2 and D11 (STATUS20261201, \S3). The following items would remove a hypothesis,
+a trust item or a written step from the results of this paper; none of them changes a label.
+\begin{itemize}
+\item \emph{The verdicts.} Row D1 assumes the $64$ cube verdicts of encoder~B, row D2 one verdict and row D11 $38$
+  (Section~\ref{sec:III-4}), together with the trust items (E1)--(E6) of Definition~\ref{def:S-VERDICT.trust} (for row D2,
+  (E1) and (E3)--(E6)). Item (E3), that \cakelpr{} reads each file as the reference parser of Lean does, is tested, not
+  proved (Remark~\ref{rem:S-VERDICT.e3}); for row D11, item (E1) is tested on one text and ``Not checked by an
+  independent generator'' (OCT9LEAN20261201, \S7). The draft P1 names what would remove (E3): ``a verified DIMACS
+  parser, or a proof that \cakelpr's parser agrees with the Lean parser on these files''. A check of the refutations by
+  the Lean kernel would remove the verdicts themselves, as for the refutation of row D6 on rotated clusters, which has
+  $3{,}626$ clauses of the formula, $7{,}626$ learned clauses and $241{,}186$ hints (CLUSTER8LEAN20261201). The $38$
+  proofs of row D11 take $20.0$\,GB compressed (OCT9LEAN20261201, \S1); for a proof of about $2.3$ million hints
+  behind row C5, a kernel check was offered on 2 December 2026 and is untested (STATUS20261201, \S4). Second checks
+  (Section~\ref{sec:S-VERDICT.second}) are not certificates (Remark~\ref{rem:S-VERDICT.secondcaveats}).
+\item \emph{Encoder A} has no Lean counterpart; its soundness is a written proof with the gaps (G1)--(G4) of P1
+  (Remark~\ref{rem:S-ENCB.encA}).
+\item \emph{The layer lemma.} Its form used here (Lemma~\ref{lem:S-LAYER.decomposition}) assembles several Lean lemmas;
+  the assembly is not one Lean declaration (Remark~\ref{rem:S-LAYER.labels}).
+\item \emph{Order at least $8$.} The planar form of the statement of row D3 is a written step (Section~\ref{sec:III-7});
+  for heptagons the record of row C7 states the planar form in Lean (ROWC7LEAN20261201).
+\item \emph{Generated clauses and general position.} ``The clause families generated from it are not formalized''
+  (row D9, on the chord lemma); only the earlier evidence above uses them. That generic radii and phases give sets in
+  general position is a written argument for the size rule of row D6 (SIZERULELEAN20261201, \S3). For row D8, ``The
+  comparison with the list of 46 is not a Lean statement''.
+\item \emph{Public proofs.} The proofs behind rows D1, D2 and D11 are kept, but none of them is public
+  (Section~\ref{sec:S-CERT.storage}); those of rows D1 and D2 exist only in the owner's private archive. A public
+  deposit would let others repeat the checks behind (E2).
+\item \emph{Review.} ``Nothing here has been refereed.'' (RESULTS.md, line~5.) No result of the project ``has been
+  refereed by a journal or an outside reviewer'' (RESULTS.md, status labels), and row D11 is ``not refereed and not
+  reviewed by anyone''.
+\end{itemize}

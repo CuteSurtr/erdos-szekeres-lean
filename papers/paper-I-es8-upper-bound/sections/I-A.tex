@@ -1,0 +1,526 @@
+% refs out (labels of other units; the assembler resolves them):
+%   thm:I-1.1 (Theorem I.1 of the plan, row A1: 310 points force a convex octagon; defined in unit I-1),
+%   thm:I-1.2 (Theorem I.2 of the plan: ES(8) <= 302 modulo 2,759 SAT verdicts; defined in unit I-1),
+%   prop:I-3.3 (population composition, step A1.3: 1 <= B+R, balanced bound B and residual bound R give that B+R+2
+%     points force a convex octagon; Omission.Partition.forces_of_population_bounds),
+%   lem:I-4.1 (balanced hole vectors: the 2,685 geometric rows hold and there are 252-n holes),
+%   lem:I-4.2 (residual hole vectors: the 2,650 rows hold, there are 154-n holes, state 0 is occupied if n > 0),
+%   thm:I-5.2 (the residual exclusion: no 0/1 vector with state 0 occupied and at most 32 holes satisfies the 2,650
+%     residual rows), prop:I-6.2 (every balanced configuration has at most 187 points), prop:I-6.3 (every residual
+%     configuration has at most 121 points) -- these five labels as unit I-6 uses them;
+%   sec:I-3 sec:I-4 sec:I-5 sec:I-6 sec:I-7 sec:I-8.310 (sections of this paper);
+%   def:S-DEF.config def:S-DEF.cap def:S-DEF.forces lem:S-DEF.es sec:S-DEF.labels (block S-DEF, input by unit I-2);
+%   sec:S-CERT.exact (block S-CERT, input by unit I-7).
+% Labels defined here: sec:I-A sec:I-A.lean sec:I-A.records tab:I-A.lean tab:I-A.records tab:I-A.map
+%   prop:I-A.1 prop:I-A.2 prop:I-A.3 prop:I-A.4 prop:I-A.5 rem:I-A.1 rem:I-A.2 rem:I-A.3 rem:I-A.4 rem:I-A.5
+%   rem:I-A.6 rem:I-A.7
+%
+% Unit I-A of Paper I (appendix): the history of the project's bounds on ES(8), rows A2-A7 and the records of
+% ES(8) <= 309 ... 303, each with its label and marked superseded. Writer draft of 4 December 2026.
+% Sources (repository, branch main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md:5, 19-20, 22-27, 58, 67-69, 75-82, 91-99 (rows A1-A7, verbatim in the status lines);
+%   ErdosSzekeres/Omission/PopulationBounds.lean:29-31, 50-52; ErdosSzekeres/Omission/Partition.lean:179-189;
+%   experiments/omission-global-assembly-2026-10-10/: README.md:1-21, 144-198, 200-207, 224-249, 294-322;
+%     FinalCover317.lean:13-22, FinalCover316.lean:13-22, FinalCover315B61FusedR30.lean:13-22,
+%     FinalCover314B61FusedR31Fused.lean:13-28, BalancedBudgets.lean:9-40, ResidualBudgets.lean:10-27,
+%     BalancedCoverBridge.lean:12-13, BalancedCover60Bridge.lean:12-13, BalancedCover61FusedBridge.lean:12-13,
+%     ResidualCoverBridge.lean:12-13, 40-45, ResidualCover31FusedBridge.lean:12-13;
+%   experiments/omission-cover-certificates-2026-10-10/README.md:9-17, 37-45, 55-61;
+%   experiments/omission-final313-2026-10-11/README.md and Final313/Final.lean:16-30;
+%   experiments/omission-residual32-bridge2650-2026-10-11/Residual32Bridge2650/Rows.lean:98-121, Final.lean:20-31;
+%   experiments/omission-final312-2026-10-13/README.md and Final312/Final.lean:16-31;
+%   experiments/omission-final311-2026-10-14/README.md (lines 3-37, 56-63, 82-92) and Final311/Final.lean:16-31,
+%     Final311/Bridge63.lean:12-13, 40-45;
+%   experiments/omission-compact-checker-2026-11-05/README.md:1258-1393, assembly/Final311Compact.lean:37-44,
+%     assembly/Final310Compact.lean:6-11;
+%   math.md:359-363, 1148-1150, 1218-1248, 1268-1275; archive/DROPPED.tsv; archive/README.md:60-77;
+%   R/ES309N20261113/README.md:9-16, 18-42, 57-130, 159-172; R/LO33N20261113/budget34/README.md:1-13, 21-23;
+%   R/ES307N20261118/README.md:5-10, 24-60, 77, 166-175; R/ES306N20261119/README.md:8-13, 39-43;
+%   R/ES305N20261119/README.md:1-23, BalancedBudgetsZ.lean:25-76, LemmaZ.lean:4, 37;
+%   R/ES304N20261119/README.md:1-30; R/ES303N20261120/README.md:1-26, BalancedBudgetsZZs.lean:17-74,
+%     LemmaZStar.lean:4, 30; R/FORMAL20261122/combined/REMAINS.md:3-34, src/Combined/ES302Final.lean:14-32,
+%     closure-src/E304Z/Final.lean:7-11; R/N66N20261113/README.md:1-15, 30-38;
+%   inv/PLAN.md sections 3 (outline row I-A), 6 and 7 (R-A3, R-A4, R-A5, R-A6, R-A7, R-A10, R-S2); inv/CRITIC.md;
+%   inv/inv-A-es8-upper.md sections 5.1-5.4 and 7.1-7.3.
+% Notes. (1) Rows A2-A7 are stated with the RESULTS.md labels, verbatim. Their proofs here go through the two population
+%   bounds of Theorem I.1 (prop:I-6.2, prop:I-6.3) and the composition (prop:I-3.3), which is also the last step of
+%   each of their Lean proofs; the Lean routes of the time are described in remarks and in Table tab:I-A.lean.
+% (2) The bounds 309-303 are not rows of RESULTS.md; they are given with the records' own labels, quoted, and are not
+%   stated as results of this paper (no theorem environment): each is implied by Theorem I.2 only, whose label is
+%   conditional. PROVED / ESTABLISHED are quoted, never used as labels (register R-A10).
+% (3) 437,580 vs 437,579 (register R-A5): the whole tree vs its state-0-occupied branch, as row A5 says.
+% (4) That 309, 308 and 307 are superseded is said as "implied by ES(8) <= 302" (register R-S2).
+
+\section{History of the project's bounds}\label{sec:I-A}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This appendix records, for history only, the upper bounds on $\ES(8)$ that the project obtained before the two
+theorems of this paper, Theorem~\ref{thm:I-1.1} ($\ES(8)\le310$) and Theorem~\ref{thm:I-1.2} ($\ES(8)\le302$). Each
+bound is given with its status label, and each is marked superseded. The legend of the index \dirn{RESULTS.md} defines
+this label (Section~\ref{sec:S-DEF.labels}): ``\textbf{Superseded}: valid, but implied by a stronger result in this
+file.'' (\dirn{RESULTS.md}, line~58.) The bounds fall into two groups.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Rows A2--A7 of the index} (Section~\ref{sec:I-A.lean}). They state that $N$ points force a convex octagon
+  (Definition~\ref{def:S-DEF.forces}) for $N=311,\dots,317$. Their Lean proofs were completed between 10~October and
+  6~November 2026. Each of them is implied by Theorem~\ref{thm:I-1.1}.
+\item \emph{The bounds of the records of 13 to 22~November 2026}, from $\ES(8)\le309$ down to $\ES(8)\le303$
+  (Section~\ref{sec:I-A.records}). They are stronger than Theorem~\ref{thm:I-1.1}, and the index does not list them:
+  ``Results after 12 November (ES(8) $\le$ 309 to 302) are in the ES30xN records and the STATUS pages, not yet in this
+  index.'' (\dirn{RESULTS.md}, lines 19--20.) Each of them is implied by $\ES(8)\le302$, which is Lean-checked only
+  modulo $2{,}759$ SAT verdicts (Theorem~\ref{thm:I-1.2}); none of them follows from Theorem~\ref{thm:I-1.1}.
+\end{enumerate}
+No statement of this appendix is used in the proofs of Theorems~\ref{thm:I-1.1} and~\ref{thm:I-1.2}, with one
+exception: parts~(a) and~(b) of Proposition~\ref{prop:I-A.3} (row~A5) are the residual exclusion and the residual
+bound of the proof of Theorem~\ref{thm:I-1.1}. In the words of row~A5, ``the residual tree was checked again in A2 and
+reused in A1''.
+
+\paragraph{Credit.} Like Theorem~\ref{thm:I-1.1}, every bound below rests on the omission method, the original state
+catalogs, the projective reduction, the minimum-slope partition and substantial parts of the geometric formalization
+of Michael Schroeder's version-1 archive~\cite{Sch26}, whose preprint states $\ES(8)\le319$. Of the bounds in its
+section on $\ES(8)$, rows A1--A7, the index says: ``They are adapted foundations of every bound in this section, not
+independently discovered methods'' (\dirn{RESULTS.md}, lines 78--79). The records of Section~\ref{sec:I-A.records}
+add Lemma~A, Lemmas~Z and~Z*, bounds on $N(8,6,6)$ and residual slices. Whether these appear in~\cite{Sch26} is not
+recorded, and no novelty is claimed for them here.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Rows A2--A7: the Lean-checked bounds 317 to 311}\label{sec:I-A.lean}
+
+\paragraph{Terms.} We use the terms of Sections~\ref{sec:I-3}, \ref{sec:I-4} and~\ref{sec:I-6}. An ordered
+configuration (Definition~\ref{def:S-DEF.config}) is \emph{balanced} if it has no $7$-cap and no $7$-cup
+(Definition~\ref{def:S-DEF.cap}) and its point set contains no convex octagon; it is \emph{residual} if it has no
+$6$-cap, its point set contains no convex octagon, and no point of it is both the last point of a $6$-cup and the
+first point of a $5$-cap (a \emph{junction}). The points of a balanced configuration receive distinct \emph{states}
+among $252$ balanced states, and those of a residual configuration distinct states among $154$ residual states; a
+state that no point receives is a \emph{hole}, and the \emph{hole vector} has the entry $1$ at the holes and $0$
+elsewhere (Section~\ref{sec:I-4}). A \emph{row} over a set $V$ of states is a pair $(S,d)$ with $S\subseteq V$ and
+$d\in\mathbb{N}$, and a vector $x\in\{0,1\}^V$ satisfies it if $\sum_{i\in S}x_i\ge d$.
+
+For $n\in\mathbb{N}$ we write $\mathcal{B}(n)$ for the statement that every balanced configuration has at most $n$
+points, and $\mathcal{R}(n)$ for the statement that every residual configuration has at most $n$ points. Clearly
+$\mathcal{B}(n)$ implies $\mathcal{B}(n')$, and $\mathcal{R}(n)$ implies $\mathcal{R}(n')$, whenever $n\le n'$. We use
+three results of the proof of Theorem~\ref{thm:I-1.1}:
+\begin{enumerate}[label=(P\arabic*)]
+\item (Proposition~\ref{prop:I-3.3}, the composition.) If $B+R\ge1$, then $\mathcal{B}(B)$ and $\mathcal{R}(R)$
+  imply that $B+R+2$ points force a convex octagon.
+\item (Proposition~\ref{prop:I-6.2}.) $\mathcal{B}(187)$.
+\item (Proposition~\ref{prop:I-6.3}.) $\mathcal{R}(121)$.
+\end{enumerate}
+
+\paragraph{The Lean routes.} Every Lean proof of rows A2--A7 ends as the Lean proof of Theorem~\ref{thm:I-1.1} does:
+it applies the composition (P1) to a balanced bound $\mathcal{B}(B)$ and a residual bound $\mathcal{R}(R)$ with
+$B+R+2=N$. The rows differ in how they obtained the two bounds. As in Propositions~\ref{prop:I-6.2}
+and~\ref{prop:I-6.3}, each bound came from a finite exclusion statement: if no vector in $\{0,1\}^{252}$ with at most
+$b$ holes satisfies the $2{,}685$ geometric rows of the balanced catalog, then $\mathcal{B}(251-b)$, because the hole
+vector of a balanced configuration of $n$ points satisfies these rows and has $252-n$ holes
+(Lemma~\ref{lem:I-4.1}); and in the same way an exclusion over a catalog of residual rows, for vectors with at most $b$
+holes, gives $\mathcal{R}(153-b)$. Two residual catalogs occur. Rows A6 and~A7 use the $1{,}187$ rows of the
+original residual catalog (\dirn{math.md}, lines 361--362). Rows A2--A5, like Theorem~\ref{thm:I-1.1}, use the
+$2{,}650$ residual rows of Section~\ref{sec:I-4}, for which the exclusion is needed only for vectors in which state~$0$
+is not a hole, since a nonempty residual configuration occupies state~$0$ (Lemma~\ref{lem:I-4.2}). The exclusions were
+certified by exact branch-and-bound trees (Section~\ref{sec:S-CERT.exact}). Except for the residual tree of row~A5, the
+trees are over \emph{extended catalogs}: the rows of the original catalog followed by \emph{derived rows}, the rounded
+cover cuts of Section~\ref{sec:I-5}. Every vector in $\{0,1\}^V$ that satisfies the original rows also satisfies the
+derived rows; this is proved in Lean, so an exclusion over an extended catalog is an exclusion over the original rows.
+The Lean kernel checked each tree, in the October checks from generated modules (\emph{parts}), a catalog module and a
+root module. Table~\ref{tab:I-A.lean} lists the parameters.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{The Lean routes of rows A1--A7. Each row proves that $N=B+R+2$ points force a convex octagon from
+$\mathcal{B}(B)$, $B=251-b$ with the balanced budget $b$, and $\mathcal{R}(R)$, $R=153-b$ with the residual budget
+$b$. ``rows'': the rows of the original catalog plus the derived rows of the certificate's extended catalog; $^{*}$:
+the $2{,}650$ residual rows, for vectors in which state~$0$ is not a hole. ``leaves'': leaves of the exact tree.}
+\label{tab:I-A.lean}
+\begin{tabular}{@{}rlr rrrr rrrr@{}}
+\toprule
+ & & & \multicolumn{4}{c}{balanced side} & \multicolumn{4}{c}{residual side}\\
+\cmidrule(lr){4-7}\cmidrule(l){8-11}
+$N$ & row & date (2026) & rows & $b$ & $B$ & leaves & rows & $b$ & $R$ & leaves\\
+\midrule
+317 & A7 & 10 Oct & $2{,}685+220$ & 59 & 192 & 711 & $1{,}187+402$ & 30 & 123 & 4,686\\
+316 & A7 & 10 Oct & $2{,}685+220$ & 60 & 191 & 3,954 & $1{,}187+402$ & 30 & 123 & 4,686\\
+315 & A7 & 10 Oct & $2{,}685+446$ & 61 & 190 & 22,318 & $1{,}187+402$ & 30 & 123 & 4,686\\
+314 & A6 & 10 Oct & $2{,}685+446$ & 61 & 190 & 22,318 & $1{,}187+1{,}108$ & 31 & 122 & 50,945\\
+313 & A5 & 12 Oct & $2{,}685+446$ & 61 & 190 & 22,318 & $2{,}650^{*}$ & 32 & 121 & 437,579\\
+312 & A4 & 14 Oct & $2{,}685+446$ & 62 & 189 & 93,988 & $2{,}650^{*}$ & 32 & 121 & as A5\\
+311 & A3 & 19 Oct & $2{,}685+446$ & 63 & 188 & 782,437 & $2{,}650^{*}$ & 32 & 121 & as A5\\
+311 & A2 & 5--6 Nov & \multicolumn{4}{l}{the tree of A3, checked again} & \multicolumn{4}{l}{the tree of A5, checked
+again}\\
+\midrule
+310 & A1 & 10 Nov & $2{,}685+446$ & 64 & 187 & 7,048,218 & $2{,}650^{*}$ & 32 & 121 & as A5\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{\linewidth}{\footnotesize Sources: the budgets and bounds are those of the Lean files named in the status lines
+below; the numbers of rows are the sizes of the extended catalogs in the bridge files of the records; the leaves at the
+balanced budgets $59$, $60$, $61$ and the residual budgets $30$, $31$ are from
+\dirn{experiments/omission-cover-certificates-2026-10-10/README.md} (lines 39--45), the others from the records of
+rows A1, A3, A4 and~A5. For A5 the count is that of the tree's branch in which state~$0$ is occupied, which is the
+certificate; the whole tree has 437,580 leaves (row~A5). For A1 the leaves are those of 4,096 trees (row~A1).}
+\end{table}
+
+\begin{proposition}[row A7: $317$, $316$ and $315$ points]\label{prop:I-A.1}
+Let $N\in\{315,316,317\}$. Then $N$ points force a convex octagon: every set of at least $N$ points in general position
+in the plane contains $8$ points in convex position.
+\end{proposition}
+\statusline{Lean-checked; superseded. \texttt{Final317.lean} and \texttt{Final318.lean} are unfinished alternative
+routes: no 318 theorem is claimed}{\lean{ErdosSzekeres.Omission.forces_convex_octagon_315},
+\lean{ErdosSzekeres.Omission.forces_convex_octagon_316},
+\lean{ErdosSzekeres.Omission.forces_convex_octagon_317}}{\dirn{experiments/omission-global-assembly-2026-10-10} (its
+\dirn{README.md} and \dirn{manifest.json}); \dirn{docs/VALIDATION.md}}
+
+\begin{proof}
+As in the Lean proofs, take $(B,R)=(192,123)$ for $N=317$, $(191,123)$ for $N=316$ and $(190,123)$ for $N=315$. In each
+case $B\ge187$ and $R\ge121$, so $\mathcal{B}(B)$ and $\mathcal{R}(R)$ follow from (P2) and~(P3). Since $B+R\ge1$ and
+$B+R+2=N$, the composition (P1) shows that $N$ points force a convex octagon.
+\end{proof}
+
+\begin{remark}[the Lean proofs of row A7]\label{rem:I-A.1}
+The three Lean proofs of 10~October 2026 obtained $\mathcal{R}(123)$ from a residual tree for budget~$30$ over the
+$1{,}187$ original residual rows and $402$ derived rows, and $\mathcal{B}(192)$, $\mathcal{B}(191)$ and
+$\mathcal{B}(190)$ from balanced trees for the budgets $59$ and~$60$ over the $2{,}685$ original balanced rows and $220$
+derived rows, and for the budget~$61$ over the same rows and $446$ derived rows (Table~\ref{tab:I-A.lean}). The last of
+these, the $3{,}131$-row catalog, is the balanced catalog of Theorem~\ref{thm:I-1.1}. The Lean proof for $317$ uses
+the composition (P1) in a form stated for $B=192$ and $R=123$. As the label says, two further files of the record, for
+other arithmetic routes to $317$ and to $318$, are unfinished, and no $318$ theorem is claimed. The certificate files
+of these routes are not in the current snapshot of the repository (Remark~\ref{rem:I-A.7}).
+\end{remark}
+
+\begin{proposition}[row A6: $314$ points]\label{prop:I-A.2}
+\begin{enumerate}[label=(\alph*)]
+\item Every balanced configuration has at most $190$ points, and every residual configuration has at most $122$
+  points.
+\item $314$ points force a convex octagon.
+\end{enumerate}
+\end{proposition}
+\statusline{Lean-checked on one machine (final gate over 3,929 inputs);
+superseded}{\lean{ErdosSzekeres.Omission.forces_convex_octagon_314},
+\lean{ErdosSzekeres.Omission.convex_octagon_of_card_ge_314}; for~(a),
+\lean{ErdosSzekeres.Omission.balanced_population_190} and
+\lean{ErdosSzekeres.Omission.residual_population_122}, in
+\dirn{experiments/omission-global-assembly-2026-10-10/FinalCover314B61FusedR31Fused.lean}}{\dirn{experiments/omission-global-assembly-2026-10-10}
+(its section ``Complete 314 assembly'')}
+
+\begin{proof}
+(a) Since $187\le190$ and $121\le122$, this follows from (P2) and~(P3). (b) By~(a) and the composition (P1) with
+$B=190$ and $R=122$, since $190+122+2=314$.
+\end{proof}
+
+\begin{remark}[the Lean proof of row A6]\label{rem:I-A.2}
+The Lean proof of 10~October 2026 obtained $\mathcal{B}(190)$ from the balanced tree for budget~$61$ of
+Remark~\ref{rem:I-A.1}, and $\mathcal{R}(122)$ from a residual tree for budget~$31$ over the $1{,}187$ original residual
+rows and $1{,}108$ derived rows, with $50{,}945$ leaves. The record's final gate ``rehashed all 3,929 bound inputs
+unchanged'' (\dirn{experiments/omission-global-assembly-2026-10-10/README.md}, line~309); this is the gate of the
+label. The residual budget could not be raised to $32$ over the original residual catalog: a record of the same days
+exhibits one vector with $32$ holes that satisfies all $1{,}187$ original residual rows and the rows added up to then,
+a statement checked in Lean, and says: ``It shows that the stated arithmetic system cannot exclude 32 holes, not that
+a residual geometric configuration of that size exists.''
+(\dirn{experiments/omission-cover-certificates-2026-10-10/README.md}, lines 54--60.) The route of row~A5 uses
+instead the $2{,}650$ residual rows, with state~$0$ occupied.
+\end{remark}
+
+\begin{proposition}[row A5: $313$ points]\label{prop:I-A.3}
+\begin{enumerate}[label=(\alph*)]
+\item No vector $y\in\{0,1\}^{154}$ with $y_0=0$ and at most $32$ holes satisfies all $2{,}650$ residual rows of
+  Section~\ref{sec:I-4}.
+\item Every residual configuration has at most $121$ points.
+\item $313$ points force a convex octagon.
+\end{enumerate}
+\end{proposition}
+\statusline{Lean-checked on one machine (catalog, 10,325 parts and root). The tree is an EXACT TREE (437,580 leaves;
+its state-0-occupied branch of 437,579 leaves is the certificate). Superseded as a bound; the residual tree was checked
+again in A2 and reused in A1}{(a)~\lean{ErdosSzekeres.Omission.residual_excludes_2650_zero};
+(b)~\lean{OmissionResidual32Bridge2650.residual_bound_121_of_excludes} applied to~(a);
+(c)~\lean{ErdosSzekeres.Omission.forces_convex_octagon_313},
+\lean{ErdosSzekeres.Omission.convex_octagon_of_card_ge_313}}{\dirn{experiments/omission-final313-2026-10-11};
+\dirn{experiments/omission-residual32-bridge2650-2026-10-11}}
+
+\begin{proof}
+Part~(a) is Theorem~\ref{thm:I-5.2}, and part~(b) is Proposition~\ref{prop:I-6.3}, which is derived there from~(a) and
+Lemma~\ref{lem:I-4.2}. For~(c): $\mathcal{B}(190)$ follows from (P2), since $187\le190$, and (P1) with $B=190$ and
+$R=121$ gives the claim, since $190+121+2=313$.
+\end{proof}
+
+\begin{remark}[the Lean proof of row A5]\label{rem:I-A.3}
+Part~(a) is a statement about finitely many vectors. The record certifies it by an exact branch-and-bound tree over
+the $2{,}650$ rows (Section~\ref{sec:S-CERT.exact}) whose root branches on state~$0$. The branch in which state~$0$ is
+occupied has $437{,}579$ leaves, each excluded by a nonnegative integer combination of rows with a positive exact
+margin, and this branch alone is the certificate; the other branch consists of one unfinished leaf, outside the
+statement (\dirn{math.md}, lines 1148--1149). The Lean kernel checked the certificate on 12~October 2026 from the
+generated parts, a catalog module and a root, together with an identity, decided by the kernel, between the literal
+rows of the certificate and the $2{,}650$ rows. The tree itself is in the repository
+(\dirn{experiments/omission-final313-2026-10-11/certificate}). For~(c), the Lean proof of the row took
+$\mathcal{B}(190)$ from the balanced tree for budget~$61$ (Remark~\ref{rem:I-A.1}). The proof of
+Theorem~\ref{thm:I-1.1} proves~(a) from the same tree with the compact checker of Section~\ref{sec:I-5}: the tree was
+accepted again in the check of row~A2 (Remark~\ref{rem:I-A.6}), and the run of 10~November 2026 reused the residual
+side of that check (Section~\ref{sec:I-8.310}). So row~A5 is superseded as a bound only.
+\end{remark}
+
+\begin{proposition}[row A4: $312$ points]\label{prop:I-A.4}
+\begin{enumerate}[label=(\alph*)]
+\item Every balanced configuration has at most $189$ points.
+\item $312$ points force a convex octagon.
+\end{enumerate}
+\end{proposition}
+\statusline{Lean-checked on one machine (2,169 certificate modules; about 58 CPU-hours);
+superseded}{for~(b), \lean{ErdosSzekeres.Omission.forces_convex_octagon_312}; for~(a),
+\lean{ErdosSzekeres.Omission.balanced_population_189}}{\dirn{experiments/omission-final312-2026-10-13}}
+
+\begin{proof}
+(a) Since $187\le189$, this follows from (P2). (b) By~(a), (P3) and the composition (P1) with $B=189$ and $R=121$, since
+$189+121+2=312$.
+\end{proof}
+
+\begin{remark}[the Lean proof of row A4]\label{rem:I-A.4}
+The Lean proof of 14~October 2026 obtained $\mathcal{B}(189)$ from a balanced tree for budget~$62$ over the $3{,}131$
+rows, with $187{,}975$ nodes and $93{,}988$ leaves, and took $\mathcal{R}(121)$ from row~A5. The kernel checked the
+$2{,}169$ certificate modules of the label, the bridge to the geometric rows and the final file. The tree file is also
+the test data of gate~G2 of the compact checker of Section~\ref{sec:I-5} (\dirn{archive/DROPPED.tsv}).
+\end{remark}
+
+\begin{proposition}[rows A3 and A2: $311$ points]\label{prop:I-A.5}
+\begin{enumerate}[label=(\alph*)]
+\item Every balanced configuration has at most $188$ points.
+\item $311$ points force a convex octagon.
+\end{enumerate}
+\end{proposition}
+\statusline{Row~A3: Lean-checked on one machine (catalog, 18,066 certificate parts and root; about 175 CPU-hours);
+superseded. Row~A2, a second Lean check (5--6 November 2026): Lean-checked. A reproduction of A3 with the
+compact checker (same trees, catalogs and kernel), not an independent proof; superseded}{row~A3:
+\lean{ErdosSzekeres.Omission.forces_convex_octagon_311},
+\lean{ErdosSzekeres.Omission.convex_octagon_of_card_ge_311}, for~(a)
+\lean{ErdosSzekeres.Omission.balanced_population_188}; row~A2:
+\lean{ErdosSzekeres.Omission.Compact311.forces_convex_octagon_311}, for~(a)
+\lean{ErdosSzekeres.Omission.Compact311.balanced_population_188}}{\dirn{experiments/omission-final311-2026-10-14};
+\dirn{experiments/omission-compact-checker-2026-11-05} (its section ``6 November 2026: the compact recheck is
+complete'') and \dirn{experiments/omission-compact-checker-2026-11-05/logs/es311}}
+
+\begin{proof}
+(a) Since $187\le188$, this follows from (P2). (b) By~(a), (P3) and the composition (P1) with $B=188$ and $R=121$, since
+$188+121+2=311$.
+\end{proof}
+
+\begin{remark}[the Lean proof of row A3]\label{rem:I-A.5}
+The Lean proof of 19~October 2026 obtained $\mathcal{B}(188)$ from a balanced tree for budget~$63$ over the $3{,}131$
+rows, with $1{,}564{,}873$ nodes and $782{,}437$ leaves, and took $\mathcal{R}(121)$ from row~A5. The kernel checked
+the catalog, the $18{,}066$ parts and the root; ``The compiled parts occupy about 500 GB; they are not kept, and the
+kernel record holds the SHA-256 of every object file'' (\dirn{experiments/omission-final311-2026-10-14/README.md},
+lines 91--92). The search for Theorem~\ref{thm:I-1.1} started from this tree: the branch-and-bound ``was rerun with
+budget 64 from the 4,096 depth-12 contexts of the budget-63 tree'' (\dirn{math.md}, lines 1222--1223).
+\end{remark}
+
+\begin{remark}[the second Lean check, row A2]\label{rem:I-A.6}
+On 5--6 November 2026 the two trees of rows A3 and~A5 were exported again in a packed encoding and checked by the
+compact checker of Section~\ref{sec:I-5}, whose soundness is proved in Lean; together with the geometric chain,
+compiled in one build, they gave~(b) with the standard axioms only. This run tested the checker with which the proof of
+Theorem~\ref{thm:I-1.1} was later checked. It took about $10$ CPU-hours, against about $287$ CPU-hours for the
+certificate parts of the October checks, which were measured on another machine
+(\dirn{experiments/omission-compact-checker-2026-11-05/README.md}, line~1362). It is not an independent proof: ``Both
+checks share the certificate trees (hash-pinned), the catalogs, the Lean 4.24.0 kernel with Mathlib v4.24.0 and the
+project's statements of the geometric lemmas'' (same file, lines 1382--1383), and no replay of the final environment
+by an independent checker was made (line~1387). The header comment of the final Lean file of this check still says
+``NOT COMPILED (6 November 2026)''; the record states that the file was compiled and verified on 6~November and that
+the comment was left unchanged because the file's SHA-256 is pinned (lines 1349--1352).
+\end{remark}
+
+\begin{remark}[certificate files]\label{rem:I-A.7}
+``Twenty-two superseded certificate files are not in this snapshot.'' (\dirn{RESULTS.md}, line~67.) Among them are
+the certificate trees of the balanced sides of rows A2--A7 and of the residual sides of rows A6 and~A7, and, for the
+trees of 10~October, archives of the Lean sources generated from them. The other three are two earlier trees of
+5~October and the original $29$-hole residual tree from Schroeder's archive~\cite{Sch26}, a fallback certificate of
+the assembly of 10~October. The list \dirn{archive/DROPPED.tsv} gives each file with its size and its
+SHA-256, and
+\dirn{archive/README.md} says how to restore the files from the tag \texttt{history-2026-11-14}. The residual tree of
+row~A5 is in the snapshot. A reproduction of rows A2--A7 needs these files; the index says ``left out'' for each of
+them.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The bounds 309 to 303 of the records of 13 to 22 November 2026}\label{sec:I-A.records}
+
+After Theorem~\ref{thm:I-1.1} the two catalogs could not give smaller bounds by themselves. ``An exact 71-hole vector
+satisfies all 3,131 balanced rows'', so no balanced budget of $71$ or more can be excluded over these rows
+(\dirn{math.md}, lines 1245--1247). On the residual side, the exclusion of Theorem~\ref{thm:I-5.2} cannot be raised
+from $32$ to $33$ holes over the $2{,}650$ rows: that exclusion ``is false because abstract 33-hole vectors exist''
+(\dirn{archive/es7-2026-10-19/results/ES309N20261113/README.md}, lines 170--171). The records of 13 to 24~November 2026
+therefore used further inequalities that hold for the hole vectors of actual configurations: on the residual side
+Lemma~A and rows certified by SAT verdicts, on the balanced side Lemmas~Z and~Z*. Each step lowered one of the two
+population bounds, and the bound is again $B+R+2$ by the composition (P1). Table~\ref{tab:I-A.records} lists the steps.
+
+These bounds are statements of the records, which we report with the records' own labels; this paper does not prove
+them separately. Each of them is implied by Theorem~\ref{thm:I-1.2} and Lemma~\ref{lem:S-DEF.es}(a), and so it holds
+under the hypotheses of that theorem, whose label is ``Lean-checked modulo 2,759 SAT verdicts certified by cake\_lpr''
+(\dirn{RESULTS.md}, line~25). The proof of Theorem~\ref{thm:I-1.2} (Section~\ref{sec:I-7}) uses Lemma~A, Lemmas~Z
+and~Z*, and residual slices in the forms checked there, not the chains of these records.
+
+\paragraph{Terms of the records} (Section~\ref{sec:I-7} gives the definitions). $N(8,6,6)$ is the largest number of
+points of an ordered configuration with no $6$-cap and no $6$-cup whose point set contains no convex octagon; the
+records call it N66. The $154$ residual states form two sets, $F$ with $84$ states and $\mathrm{Lo}$ with $70$
+states, and $h(F)$, $h(\mathrm{Lo})$ are the numbers of holes in them. \emph{Lemma~A}: in a residual configuration the
+points with states in $\mathrm{Lo}$ form a configuration with no $6$-cap, no $6$-cup and no convex octagon, so
+$h(\mathrm{Lo})\ge70-N(8,6,6)$. Nine of the $2{,}650$ residual rows have demand $6$ and supports of $28$ states in $F$
+that cover each state of $F$ three times; their sum gives $3h(F)\ge54$, that is, $h(F)\ge18$. A \emph{slice tree} for
+the slice $(t,b-t)$ is an exact tree that excludes the vectors with state~$0$ occupied, at most $b$ holes,
+$h(F)\ge t$ and $h(\mathrm{Lo})\ge b-t$ that satisfy the residual rows. \emph{Lemmas~Z and~Z*} are the analogues of
+Lemma~A for two sets $Z$ and $Z^*$ of $70$ balanced states each: $h(Z)\ge70-N(8,6,6)$ and $h(Z^*)\ge70-N(8,6,6)$.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{The bounds of the records of 13 to 22 November 2026, and the bound $302$ of 24 November for comparison. $B$
+and $R$ are the balanced and residual population bounds, and the bound is $B+R+2$. Records are directories of
+\dirn{archive/es7-2026-10-19/results}. ``Lean'': Lean theorems that end in the bound.
+\lean{OmissionBalancedZ.composition_305_z}, \lean{OmissionBalancedZ.composition_304_z} and
+\lean{OmissionBalancedZZsF.composition_303_zzsf} have the record's computational inputs as hypotheses (the balanced
+tree statement, $N(8,6,6)\le55$ and $\mathcal{R}(118)$), and the records report that they compile with the standard
+axioms only; \lean{Combined.es304_verdicts} has the six verdict hypotheses of Theorem~\ref{thm:I-1.2}.}
+\label{tab:I-A.records}
+\begin{tabular}{@{}l l l r r >{\raggedright\arraybackslash}p{0.30\linewidth}
+  >{\raggedright\arraybackslash}p{0.20\linewidth}@{}}
+\toprule
+bound & date (2026) & record & $B$ & $R$ & what the record adds & Lean\\
+\midrule
+$\le309$ & 13--14 Nov & ES309N20261113 & 187 & 120 & residual: Lemma~A, $h(F)\ge18$, $N(8,6,6)\le57$, then $\le56$;
+  slice trees at $33$ holes & none\\
+$\le308$ & 14 Nov & LO33N20261113/budget34 & 187 & 119 & residual: slice trees at $34$ holes; $1{,}020$ certified
+  rows & none\\
+$\le307$ & 18 Nov & ES307N20261118 & 187 & 118 & residual: $N(8,6,6)\le55$; slice trees at $35$ holes; $970$
+  certified rows & none\\
+(306) & 19 Nov & ES306N20261119 & -- & -- & one of the four slices at $36$ holes; never a bound & none\\
+$\le305$ & 19 Nov & ES305N20261119 & 185 & 118 & balanced: Lemma~Z; tree for budget $66$ &
+  \lean{OmissionBalancedZ.composition_305_z}\\
+$\le304$ & 19 Nov & ES304N20261119 & 184 & 118 & balanced: tree for budget $67$ &
+  \lean{OmissionBalancedZ.composition_304_z}; the tree: \lean{E304Z.Final.excludes_67}; since 26 Nov
+  \lean{Combined.es304_verdicts}\\
+$\le303$ & 20--22 Nov & ES303N20261120 & 183 & 118 & balanced: Lemma~Z*; states $0$ and~$1$ occupied; tree for budget
+  $68$ (deleted) & \lean{OmissionBalancedZZsF.composition_303_zzsf}\\
+\midrule
+$\le302$ & 24 Nov & ES302N20261124 & 182 & 118 & $N(8,6,6)\le54$; both Z-rows at demand $16$; tree for budget $69$ &
+  Theorem~\ref{thm:I-1.2}: \lean{Combined.es302_verdicts}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The records, one by one.} The labels are quoted from the records; line numbers refer to the record's
+\dirn{README.md}.
+
+\begin{description}[font=\normalfont\bfseries]
+\item[$\ES(8)\le309$] (ES309N20261113, 13~November 2026; a shorter chain was confirmed on 14~November). By
+  Theorem~\ref{thm:I-5.2} and Lemma~\ref{lem:I-4.2}, the hole vector of every nonempty residual configuration has at
+  least $33$ holes. At exactly $33$ holes, $h(F)\ge18$ and Lemma~A with $N(8,6,6)\le56$, which gives
+  $h(\mathrm{Lo})\ge14$, leave the slices $(18,15)$ and $(19,14)$, and
+  slice trees over the $2{,}650$ rows exclude them; the chain of 13~November used $N(8,6,6)\le57$ and a third slice,
+  $(20,13)$, whose tree also used $578$ certified rows. Hence at least $34$ holes, $\mathcal{R}(120)$, and
+  $187+120+2=309$. Record's label: ``PROVED (computer-assisted, with written geometric arguments and CERTIFIED / EXACT
+  TREE components).'' and ``This is not a fully Lean-checked theorem and nothing here is refereed.'' (lines 9
+  and~14). Superseded: implied by $\ES(8)\le302$.
+\item[$\ES(8)\le308$] (LO33N20261113/budget34, 14~November 2026). At $34$ holes, with $h(F)\ge18$ and
+  $h(\mathrm{Lo})\ge14$, the slices $(18,16)$, $(19,15)$ and $(20,14)$ remain, and slice trees exclude them, using
+  also $1{,}020$ further residual rows (``coupled rows''), each certified by a \cakelpr{} verdict on a CNF formula with
+  a written soundness argument for the encoding. Hence $\mathcal{R}(119)$ and $187+119+2=308$. The record's title calls
+  the bound ``computer-assisted'' (line~1), and its status paragraph ends ``Not Lean-checked, unrefereed.'' (line~12).
+  Superseded: implied by $\ES(8)\le302$.
+\item[$\ES(8)\le307$] (ES307N20261118, 18~November 2026). With $N(8,6,6)\le55$, Lemma~A gives
+  $h(\mathrm{Lo})\ge15$; at $35$ holes the slices $(18,17)$, $(19,16)$ and $(20,15)$ remain, and slice trees exclude
+  them, the last one with $970$ further certified rows (``appended rows''). Hence $\mathcal{R}(118)$ and
+  $187+118+2=307$. The bound $N(8,6,6)\le55$ rests on $132$ cube formulas, each with a \cakelpr{} verdict
+  (\dirn{archive/es7-2026-10-19/results/N66N20261113}); their proofs were deleted on 24~November 2026 and not solved
+  again. Record's label: ``Label: PROVED, computer-assisted.'' and ``Not Lean-checked as a whole, unrefereed'' (lines
+  7 and~10). Superseded: implied by $\ES(8)\le302$.
+\item[($\ES(8)\le306$): never a bound] (ES306N20261119, 19~November 2026). At $36$ holes four slices remain, $(18,18)$,
+  $(19,17)$, $(20,16)$ and $(21,15)$; the record excludes $(18,18)$ only. Its status line reads ``no bound changed;
+  ES(8) $\le$ 307 stands.'' (line~13), and its head says that it was superseded for the bound by $\ES(8)\le305$ the same
+  day (line~8).
+\item[$\ES(8)\le305$] (ES305N20261119, 19~November 2026). Lemma~Z with $N(8,6,6)\le55$ adds the row $h(Z)\ge15$ to the
+  balanced side. An exact tree, checked by two programs, excludes every vector in $\{0,1\}^{252}$ with at most $66$
+  holes that satisfies the $3{,}131$ balanced rows and this row; hence $\mathcal{B}(185)$ and $185+118+2=305$, with
+  $\mathcal{R}(118)$ from the chain of $\ES(8)\le307$. The record's title says ``computer-assisted, unrefereed''
+  (line~1), and its head ``Superseded for the bound (20:55): ES(8) $\le$ 304'' (line~3).
+\item[$\ES(8)\le304$] (ES304N20261119, 19~November 2026). The same route with budget $67$ gives $\mathcal{B}(184)$ and
+  $184+118+2=304$. The tree for budget $67$ was later checked in Lean by the compact checker, and since 26~November 2026
+  the bound has a Lean end theorem whose hypotheses are the six verdict hypotheses of Theorem~\ref{thm:I-1.2}. The
+  record of the end theorems gives it the same label as $\ES(8)\le302$, namely ``Lean-checked modulo H-N66C, H-N66R,
+  H-ROWS (2,759 cake\_lpr verdicts; trust items E1-E6)''
+  (\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md}, lines 27--28). The record's title says
+  ``computer-assisted, unrefereed'' (line~1), and its head ``ES(8) $\le$ 304 is superseded by ES(8) $\le$ 302''
+  (line~10).
+\item[$\ES(8)\le303$] (ES303N20261120, 20 to 22~November 2026). Lemma~Z* with $N(8,6,6)\le55$ adds the row
+  $h(Z^*)\ge15$, and the first two points of a balanced configuration with at least two points occupy states $0$
+  and~$1$ (Section~\ref{sec:I-7}); an exact tree for budget $68$, checked by two of the project's own programs, gives
+  $\mathcal{B}(183)$ and $183+118+2=303$. The tree was deleted on 24~November 2026; the record says: ``No
+  independent re-check was made before the deletion, and none can be made now'' (line~6). The bound has no Lean end
+  theorem whose hypotheses are verdicts only
+  (\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md}, line~31). Record's label:
+  ``ES(8) $\le$ 303 ESTABLISHED. Computer-assisted and unrefereed'' (line~9), with the correction of 25~November:
+  ``ES(8) $\le$ 303 has no re-checkable evidence of its own and stands through ES(8) $\le$ 302'' (lines 6--7).
+\end{description}
+The next step, $\ES(8)\le302$, is Theorem~\ref{thm:I-1.2} (Section~\ref{sec:I-7}).
+
+\paragraph{The records' labels.} The labels above are the records' own words, from a vocabulary that the legend of
+\dirn{RESULTS.md} does not define. ``PROVED'' and ``ESTABLISHED'' are not labels of the index, and this paper does not
+use them as labels. By the legend, ``independent review'', ``internal review'', ``reviewer'' and ``refereed'' in the
+project's records mean a review by AI models, never by a person (Section~\ref{sec:S-DEF.labels}); this applies to every
+review that these records report.
+
+\paragraph{Lean declarations.} Table~\ref{tab:I-A.map} lists the Lean declarations named in this appendix, with file
+and line (branch \texttt{main} at commit \texttt{997b1f3c9}).
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}
+  >{\raggedright\arraybackslash}p{0.09\linewidth}@{}}
+\caption{Lean declarations of this appendix. Paths of the form $R/\dots$ are under
+\dirn{archive/es7-2026-10-19/results}.}\label{tab:I-A.map}\\
+\toprule
+declaration & file:line & here\\
+\midrule
+\endfirsthead
+\toprule
+declaration & file:line & here\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\lean{ErdosSzekeres.Omission.forces_convex_octagon_317} &
+  \dirn{experiments/omission-global-assembly-2026-10-10/FinalCover317.lean}:21 & Prop.~\ref{prop:I-A.1}\\
+\lean{ErdosSzekeres.Omission.forces_convex_octagon_316} &
+  \dirn{experiments/omission-global-assembly-2026-10-10/FinalCover316.lean}:21 & Prop.~\ref{prop:I-A.1}\\
+\lean{ErdosSzekeres.Omission.forces_convex_octagon_315} &
+  \dirn{experiments/omission-global-assembly-2026-10-10/FinalCover315B61FusedR30.lean}:21 & Prop.~\ref{prop:I-A.1}\\
+\lean{ErdosSzekeres.Omission.Partition.forces_317_of_population_bounds} &
+  \dirn{ErdosSzekeres/Omission/PopulationBounds.lean}:50 & Rem.~\ref{rem:I-A.1}\\
+\lean{ErdosSzekeres.Omission.forces_convex_octagon_314}, \lean{convex_octagon_of_card_ge_314},
+  \lean{balanced_population_190}, \lean{residual_population_122} &
+  \dirn{experiments/omission-global-assembly-2026-10-10/FinalCover314B61FusedR31Fused.lean}:21, 24, 13, 17 &
+  Prop.~\ref{prop:I-A.2}\\
+\lean{ErdosSzekeres.Omission.residual_excludes_2650_zero}, \lean{forces_convex_octagon_313},
+  \lean{convex_octagon_of_card_ge_313} &
+  \dirn{experiments/omission-final313-2026-10-11/Final313/Final.lean}:16, 22, 25 & Prop.~\ref{prop:I-A.3}\\
+\lean{OmissionResidual32Bridge2650.residual_bound_121_of_excludes} &
+  \dirn{experiments/omission-residual32-bridge2650-2026-10-11/Residual32Bridge2650/Rows.lean}:119 &
+  Prop.~\ref{prop:I-A.3}\\
+\lean{ErdosSzekeres.Omission.forces_convex_octagon_312}, \lean{balanced_population_189} &
+  \dirn{experiments/omission-final312-2026-10-13/Final312/Final.lean}:24, 16 & Prop.~\ref{prop:I-A.4}\\
+\lean{ErdosSzekeres.Omission.forces_convex_octagon_311}, \lean{convex_octagon_of_card_ge_311},
+  \lean{balanced_population_188} &
+  \dirn{experiments/omission-final311-2026-10-14/Final311/Final.lean}:24, 27, 16 & Prop.~\ref{prop:I-A.5}\\
+\lean{ErdosSzekeres.Omission.Compact311.forces_convex_octagon_311}, \lean{balanced_population_188} &
+  \dirn{experiments/omission-compact-checker-2026-11-05/assembly/Final311Compact.lean}:43, 37 &
+  Prop.~\ref{prop:I-A.5}\\
+\lean{OmissionBalanced.balanced_bound_of_hole_budget} &
+  \dirn{experiments/omission-global-assembly-2026-10-10/BalancedBudgets.lean}:35 & \S\ref{sec:I-A.lean}\\
+\lean{OmissionResidual.residual_bound_of_hole_budget} &
+  \dirn{experiments/omission-global-assembly-2026-10-10/ResidualBudgets.lean}:22 & \S\ref{sec:I-A.lean}\\
+\lean{OmissionBalancedZ.composition_305_z}, \lean{composition_304_z} &
+  $R$/\dirn{ES305N20261119/BalancedBudgetsZ.lean}:69, 74 & Tab.~\ref{tab:I-A.records}\\
+\lean{E304Z.Final.excludes_67} & $R$/\dirn{FORMAL20261122/combined/closure-src/E304Z/Final.lean}:7 &
+  Tab.~\ref{tab:I-A.records}\\
+\lean{Combined.es304_verdicts}, \lean{es302_verdicts} &
+  $R$/\dirn{FORMAL20261122/combined/src/Combined/ES302Final.lean}:21, 14 & Tab.~\ref{tab:I-A.records}\\
+\lean{OmissionBalancedZZsF.composition_303_zzsf} & $R$/\dirn{ES303N20261120/BalancedBudgetsZZs.lean}:71 &
+  Tab.~\ref{tab:I-A.records}\\
+\end{longtable}}

@@ -1,0 +1,1001 @@
+% Unit III-8 of Paper III (papers/paper-III-symmetric-octagons/sections/III-8.tex): explicit sets for the other
+% symmetry types (RESULTS.md row D4), the open orders 2 to 5, and the 56-point model (second part of row D10).
+% Writer draft of 4 December 2026.
+% Sources (repository, branch main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md:146-150 (section D preamble), 157 (row D4), 163 (row D10), 168-169 and 183-190 (open problems);
+%   R/LEANLB20261111: README.md (sections 1-6), LeanLB/Statement.lean, Main.lean, Checker.lean, CheckerSound.lean,
+%     Bridge.lean, Geometry.lean, G/Checker.lean, G/Sound.lean, G/Bridge.lean, G/Approx.lean, G/Cyclo.lean,
+%     G/Five.lean, G/Seven.lean, Check/*.lean, Data/*.lean (headers and constants only);
+%   R/ES8SYM/README.md (sections 1-9 and addenda); R/SIX60 (via LEANLB);
+%   R/MODEL56LEAN20261201: README.md, src/Model56/Main.lean, Theorem.lean, GPCheck.lean, Data.lean, tools/gen.py,
+%     controls/*.lean, logs/*;
+%   R/ALGAN20261112/README.md (sections 1, 7, 7.1, 7.2); R/ROT456/README.md (sections 1-4); R/C7UPPER/gen.py (header);
+%   R/LBK8SYM20261111/README.md (head); R/ROT45CHORD20261105/README.md (head and results); R/NOVELTY20261106/README.md;
+%   inv/PLAN.md sections 2, 5.4, 5.10, 5.12 and register R-D3, R-D6, R-L7, R-N1; inv/CRITIC.md (spot-check 24, D4 centres).
+% Notation: as in the definitions block (S-DEF) and the layer block (S-LAYER); rho_{c,theta} rotations, J the
+%   counterclockwise quarter-turn. To avoid collisions: the checker's list is Lambda (not L, which names layers);
+%   tau = 2cos(2pi/m) (not t, which counts layers); the scale of the approximations is beta, the dyadic denominator
+%   2^d; the bound of the dynamic programme is B (Lean's name); the second basis vectors of the lattices are f_4, f_6,
+%   f_3; the translation of the checker's coordinates is kappa (s is sin(2pi/m)); lat(w) is the lattice pair of a row;
+%   indices of the dynamic programme are g (h is reserved for holes and the Catalan index), the label rotation of the
+%   model is gamma and integer coefficient vectors are alpha (r is the radius ratio of Paper III), the table number of
+%   the model is Theta and its bit rows are W_{a,b}.
+% Lean names appear only in status lines and in the map table tab:III-8.map (WRITING_RULES section 4).
+% refs out: thm:III-5.1, thm:III-6.1, thm:III-7.1, sec:III-2, sec:III-7, sec:III-11, sec:III-B; shared blocks of this
+%   paper (included by units III-2, III-3, III-4): def:S-DEF.orient, lem:S-DEF.orient, def:S-DEF.gp, def:S-DEF.convex,
+%   def:S-DEF.invariant, def:S-DEF.rotation, def:S-DEF.reflection, def:S-DEF.symmetric, def:S-DEF.symmax,
+%   lem:S-DEF.order, sec:S-DEF.labels, sec:S-CERT.exact, rem:S-ENCB.encA, lem:S-LAYER.decomposition,
+%   lem:S-LAYER.rotations, lem:S-LAYER.orbits, lem:S-LAYER.centre.
+% Labels defined here: sec:III-8 sec:III-8.sets sec:III-8.checker sec:III-8.open sec:III-8.model sec:III-8.map
+%   prop:III-8.1 (row D4) prop:III-8.2 (row D10, the model) def:III-8.3 lem:III-8.4 cor:III-8.5 def:III-8.6
+%   def:III-8.7 lem:III-8.8 lem:III-8.9 lem:III-8.10 lem:III-8.11 lem:III-8.12 lem:III-8.13 lem:III-8.14
+%   def:III-8.15 lem:III-8.16 lem:III-8.17 rem:III-8.18 rem:III-8.19 rem:III-8.20 rem:III-8.21 rem:III-8.22
+%   tab:III-8.sets tab:III-8.kernel tab:III-8.open tab:III-8.map
+
+\section{Explicit sets for the other symmetry types, the open orders 2 to 5, and a 56-point model}\label{sec:III-8}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section treats row D4 of the index of results and the second half of row D10.
+Subsection~\ref{sec:III-8.sets} presents seven explicit point sets in general position without a convex octagon, one
+for each symmetry type of the index: rotations of orders 6, 7, 2 (the half-turn), 3, 5 and 4 about the origin, and the
+reflection in the line $x=0$. The sixfold, sevenfold and mirror sets are the lower-bound halves of
+Theorems~\ref{thm:III-5.1}, \ref{thm:III-6.1} and~\ref{thm:III-7.1}; for the half-turn and the orders 3, 4 and 5 they
+are the largest sets in the records. Subsection~\ref{sec:III-8.checker} explains how the Lean proof establishes their
+properties: a Boolean programme, the checker, is evaluated by the Lean kernel on integer data, and soundness lemmas
+transfer its verdict to the sets. Subsection~\ref{sec:III-8.open} collects what is known about the four symmetry types
+whose maxima are open. Subsection~\ref{sec:III-8.model} proves that one abstract fourfold sign table on 56 labels,
+obtained from a SAT encoding of 14 nested squares, has no realization by 56 points of the plane on which its label
+rotation acts as the counterclockwise quarter-turn about the origin. Subsection~\ref{sec:III-8.map} lists the Lean
+declarations.
+
+We use the definitions of Section~\ref{sec:III-2}: the orientation $\orient$ (Definition~\ref{def:S-DEF.orient},
+Lemma~\ref{lem:S-DEF.orient}), general position and convex position (Definitions~\ref{def:S-DEF.gp}
+and~\ref{def:S-DEF.convex}), invariance (Definition~\ref{def:S-DEF.invariant}), the rotations $\rho_{c,\theta}$ and the
+rotations of order $m$ (Definition~\ref{def:S-DEF.rotation}), reflections (Definition~\ref{def:S-DEF.reflection}),
+$m$-fold and mirror symmetric sets (Definition~\ref{def:S-DEF.symmetric}), and the symmetric maxima
+$N_{\mathrm{rot}}(m,k)$ and $N_{\mathrm{refl}}(k)$ (Definition~\ref{def:S-DEF.symmax}). $O=(0,0)$ is the origin. Status
+labels are used as in~\S\ref{sec:S-DEF.labels}.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Seven explicit sets}\label{sec:III-8.sets}
+
+The sets are given by files of the repository~\cite{Repo}, one point per line. For rotations of order $m\ge3$ a line
+lists integer coefficients with respect to the powers of a primitive $m$-th root of unity, so that the rotation by
+$2\pi/m$ permutes the lines; for the half-turn and the reflection a line lists integer coordinates.
+
+\begin{definition}[the seven sets]\label{def:III-8.3}
+For $m\ge1$ and $j\in\mathbb{Z}$ let $\zeta_m^j=\bigl(\cos(2\pi j/m),\,\sin(2\pi j/m)\bigr)$, the point with complex
+coordinate $e^{2\pi ij/m}$. For a sequence $w=(w_0,\dots,w_{m-1})$ of integers put
+\[
+  P_m(w)=\sum_{j=0}^{m-1}w_j\,\zeta_m^j ,
+\]
+where missing entries count as $0$. A \emph{row} of a file is one of its lines, read as a sequence of integers. The
+seven sets of Table~\ref{tab:III-8.sets} are
+\begin{itemize}
+\item $S_m=\{P_m(w):\ w$ a row of the file of $S_m\}$ for $m\in\{4,5,6,7\}$;
+\item $S_3=\{P_3(a,b):\ (a,b)$ a row of the file of $S_3\}$, so a row $(a,b)$ is the point $a\zeta_3^0+b\zeta_3^1$;
+\item $S_2=\{(x,y):\ (x,y)$ a row of the file of $S_2\}$ and $S_{\mathrm{mir}}=\{(x,y):\ (x,y)$ a row of the file of
+  $S_{\mathrm{mir}}\}$.
+\end{itemize}
+The record of the Lean check also checks, by kernel evaluation, that each row of the files of $S_4,\dots,S_7$ has
+exactly $m$ entries and each row of the other three files exactly two.
+\end{definition}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}
+  >{\raggedright\arraybackslash}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}
+  >{\raggedright\arraybackslash}p{0.14\linewidth}@{}}
+\caption{The seven sets of Definition~\ref{def:III-8.3}: the file (path from the repository root), the number of
+rows, the symmetry of Proposition~\ref{prop:III-8.1}, and the leading eight hexadecimal digits of the SHA-256 of the file
+as recorded in the record of the Lean check. The full hashes and the data are in Appendix~\ref{sec:III-B}.}
+\label{tab:III-8.sets}\\
+\toprule
+set & file & rows & symmetry & SHA-256\\
+\midrule
+\endfirsthead
+\toprule
+set & file & rows & symmetry & SHA-256\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$S_6$ & \dirn{archive/es7-2026-10-19/results/SIX60/sets/c6_60pts_D.pts} & 60 & $\rho_{O,2\pi/6}$ &
+\texttt{e2eaceb9}\dots\\
+$S_7$ & \dirn{archive/es7-2026-10-19/results/ES8SYM/sets/c7_64pts_small.pts} & 64 & $\rho_{O,2\pi/7}$ &
+\texttt{ebe028f6}\dots\\
+$S_2$ & \dirn{archive/es7-2026-10-19/results/ES8SYM/sets/c2_64points_k8.txt} & 64 & $\rho_{O,2\pi/2}=\rho_{O,\pi}$ &
+\texttt{25576cf2}\dots\\
+$S_3$ & \dirn{archive/es7-2026-10-19/results/ES8SYM/sets4/c3_61pts_centre.txt} & 61 & $\rho_{O,2\pi/3}$ &
+\texttt{006a0cae}\dots\\
+$S_5$ & \dirn{archive/es7-2026-10-19/results/ES8SYM/sets3/c5_56pts_11layers_centre.pts} & 56 & $\rho_{O,2\pi/5}$ &
+\texttt{4cdd24bb}\dots\\
+$S_4$ & \dirn{archive/es7-2026-10-19/results/ES8SYM/sets/c4_52pts_13layers.pts} & 52 & $\rho_{O,2\pi/4}$ &
+\texttt{dc4cf913}\dots\\
+$S_{\mathrm{mir}}$ & \dirn{archive/es7-2026-10-19/results/ES8SYM/sets/mirror_46points_k8.txt} & 46 &
+$\sigma(x,y)=(-x,y)$ & \texttt{bf3b8e95}\dots\\
+\end{longtable}}
+
+\begin{proposition}[seven sets without a convex octagon]\label{prop:III-8.1}
+The sets of Definition~\ref{def:III-8.3} have the following properties.
+\begin{enumerate}[label=(\alph*)]
+\item $|S_6|=60$; $S_6$ is in general position, invariant under $\rho_{O,2\pi/6}$, and has no $8$ points in convex
+  position.
+\item $|S_7|=64$; $S_7$ is in general position, invariant under $\rho_{O,2\pi/7}$, and has no $8$ points in convex
+  position.
+\item $|S_2|=64$; $S_2$ is in general position, invariant under $\rho_{O,2\pi/2}$, the half-turn about $O$, and has no
+  $8$ points in convex position.
+\item $|S_3|=61$; $S_3$ is in general position, invariant under $\rho_{O,2\pi/3}$, and has no $8$ points in convex
+  position.
+\item $|S_5|=56$; $S_5$ is in general position, invariant under $\rho_{O,2\pi/5}$, and has no $8$ points in convex
+  position.
+\item $|S_4|=52$; $S_4$ is in general position, invariant under $\rho_{O,2\pi/4}$, and has no $8$ points in convex
+  position.
+\item $|S_{\mathrm{mir}}|=46$; $S_{\mathrm{mir}}$ is in general position, invariant under the reflection
+  $\sigma(x,y)=(-x,y)$ in the line $x=0$, and has no $8$ points in convex position.
+\end{enumerate}
+In particular, for $(m,n)=(6,60)$, $(7,64)$, $(2,64)$, $(3,61)$, $(5,56)$ and $(4,52)$ there is a set of $n$ points in
+general position that is invariant under $\rho_{O,2\pi/m}$ and has no $8$ points in convex position, and there is such
+a set of $46$ points that is invariant under $\sigma$.
+\end{proposition}
+\statusline{RESULTS.md, row D4: ``Lean-checked (\texttt{decide +kernel} on the explicit sets)''}{(a)
+\lean{LeanLB.sixfold60}, (b) \lean{LeanLB.sevenfold64}, (c) \lean{LeanLB.halfturn64}, (d) \lean{LeanLB.threefold61},
+(e) \lean{LeanLB.fivefold56}, (f) \lean{LeanLB.fourfold52}, (g) \lean{LeanLB.mirror46}; the last sentence:
+\lean{LeanLB.exists_sixfold60} and the six other existential forms}{\dirn{archive/es7-2026-10-19/results/LEANLB20261111};
+the sets from \dirn{archive/es7-2026-10-19/results/ES8SYM} and \dirn{archive/es7-2026-10-19/results/SIX60}}
+
+The proposition is stated in the form of the Lean theorems: each set is the set defined from the rows of its file,
+the symmetry is the rotation by $2\pi/m$ about the origin (or the reflection in the line $x=0$), and ``no $8$ points in
+convex position'' is the negation of ``contains a convex octagon'' (Definition~\ref{def:S-DEF.convex}). Parts (a), (b)
+and~(g) are the lower bounds of the sixfold, sevenfold and mirror theorems (Theorems~\ref{thm:III-5.1},
+\ref{thm:III-6.1} and~\ref{thm:III-7.1}). The proof is given in Subsection~\ref{sec:III-8.checker}. Consequences that the
+Lean theorems do not state, such as the presence of the centre and the number of layers, follow from the next lemma
+and are collected in Corollary~\ref{cor:III-8.5}.
+
+\begin{lemma}[orbits and sizes]\label{lem:III-8.4}
+Let $m\ge2$, let $c$ be a point, $\rho=\rho_{c,2\pi/m}$, and let $S$ be a finite $\rho$-invariant set.
+\begin{enumerate}[label=(\alph*)]
+\item $S\setminus\{c\}$ is the disjoint union of the sets $\{x,\rho(x),\dots,\rho^{m-1}(x)\}$ with $x\in S\setminus\{c\}$,
+  and each of them has exactly $m$ points. Hence $|S|=mt+\varepsilon$, where $t$ is the number of these orbits and
+  $\varepsilon=1$ if $c\in S$, $\varepsilon=0$ otherwise.
+\item If $m$ is even, $S$ is in general position and $S$ has a point other than $c$, then $c\notin S$, so $|S|=mt$.
+\end{enumerate}
+\end{lemma}
+\statusline{\WrittenProof{}, from Lean-checked lemmas of the record LAYERLEAN (Lemmas~\ref{lem:S-LAYER.rotations},
+\ref{lem:S-LAYER.orbits} and~\ref{lem:S-LAYER.centre})}{none as one declaration}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+(a) The set $S'=S\setminus\{c\}$ is $\rho$-invariant (Lemma~\ref{lem:S-LAYER.rotations}(d)). For $x\in S'$ the minimal
+period of $x$ under $\rho$ is $m$ (Lemma~\ref{lem:S-LAYER.rotations}(e)), so the orbit segment
+$\operatorname{orb}_m(\rho,x)=\{\rho^i(x):0\le i<m\}$ has exactly $m$ points (Lemma~\ref{lem:S-LAYER.orbits}(d)) and lies
+in $S'$ (Lemma~\ref{lem:S-LAYER.orbits}(a)). If two such orbit segments, of $x$ and of $y$, meet, then
+$y\in\operatorname{orb}_m(\rho,x)$ (Lemma~\ref{lem:S-LAYER.orbits}(e), with $\rho^m(x)=x$ and $\rho^m(y)=y$ by
+Lemma~\ref{lem:S-LAYER.rotations}(e)); as $\operatorname{orb}_m(\rho,x)$ is $\rho$-invariant
+(Lemma~\ref{lem:S-LAYER.orbits}(c)), it contains every $\rho^i(y)$, so $\operatorname{orb}_m(\rho,y)\subseteq
+\operatorname{orb}_m(\rho,x)$, and by symmetry the two are equal. Every $x\in S'$ lies in its own orbit segment
+(Lemma~\ref{lem:S-LAYER.orbits}(b)). So the distinct orbit segments partition $S'$, and $|S'|=mt$.
+
+(b) This is Lemma~\ref{lem:S-LAYER.centre}.
+\end{proof}
+
+By Lemma~\ref{lem:S-DEF.order}(b), a set is invariant under a rotation of order $m$ about $c$ if and only if it is
+invariant under $\rho_{c,2\pi/m}$, so Lemma~\ref{lem:III-8.4} describes the possible sizes of every $m$-fold symmetric
+set: for the half-turn and for $m=4$ and $m=6$ they are the multiples of $m$ (for sets in general position with at
+least two points), and for $m=3,5,7$ they are $mt$ and $mt+1$, the latter exactly when the set contains its centre.
+
+\begin{corollary}[centres, layers and lower bounds]\label{cor:III-8.5}
+\begin{enumerate}[label=(\alph*)]
+\item $O\in S_3$, $O\in S_5$ and $O\in S_7$; $O\notin S_2$, $O\notin S_4$ and $O\notin S_6$. The sets
+  $S_2,S_3\setminus\{O\},S_4,S_5\setminus\{O\},S_6,S_7\setminus\{O\}$ consist of $32,20,13,11,10,9$ orbits of
+  $\rho_{O,2\pi/m}$ with $m$ points each.
+\item For $m=4,5,6,7$ the nonempty convex layers of $S_m\setminus\{O\}$ are $13$, $11$, $10$ and $9$ strictly nested
+  regular $m$-gons centred at $O$, respectively.
+\item $N_{\mathrm{rot}}(6,8)\ge60$, $N_{\mathrm{rot}}(7,8)\ge64$, $N_{\mathrm{rot}}(2,8)\ge64$,
+  $N_{\mathrm{rot}}(3,8)\ge61$, $N_{\mathrm{rot}}(5,8)\ge56$, $N_{\mathrm{rot}}(4,8)\ge52$ and
+  $N_{\mathrm{refl}}(8)\ge46$.
+\end{enumerate}
+\end{corollary}
+\statusline{\WrittenProof{}, from Proposition~\ref{prop:III-8.1}, Lemma~\ref{lem:III-8.4} and, for (b), the layer lemma
+in the form of row D5 (Lemma~\ref{lem:S-LAYER.decomposition}, whose assembly is itself a written proof)}{none}{\dirn{archive/es7-2026-10-19/results/LEANLB20261111}}
+
+\begin{proof}
+(a) Apply Lemma~\ref{lem:III-8.4} with $c=O$ and the sizes of Proposition~\ref{prop:III-8.1}: $64=2\cdot32$,
+$61=3\cdot20+1$, $52=4\cdot13$, $56=5\cdot11+1$, $60=6\cdot10$ and $64=7\cdot9+1$. For $m=3,5,7$ the remainder $1$ is
+$\varepsilon$, so $O$ belongs to the set; for $m=2,4,6$ part~(b) of the lemma excludes $O$.
+
+(b) Let $m\in\{4,5,6,7\}$. The set $S_m$ is in general position, invariant under $\rho_{O,2\pi/m}$, which is a rotation
+of order $m$ about $O$ (take $j=1$ in Definition~\ref{def:S-DEF.rotation}), and has no $K=8$ points in convex position,
+where $K\le2m$. By Lemma~\ref{lem:S-LAYER.decomposition}, the nonempty convex layers of $S_m\setminus\{O\}$ are $t$
+strictly nested regular $m$-gons centred at $O$, where $mt=|S_m\setminus\{O\}|$; by~(a), $t=13,11,10,9$.
+
+(c) For every $m$, $\rho_{O,2\pi/m}$ is a rotation of order $m$ about $O$, as noted in~(b); so $S_m$ is $m$-fold
+symmetric for $m=2,\dots,7$ (Definition~\ref{def:S-DEF.symmetric}). The map
+$\sigma$ is the reflection in the line $\{p:\ 1\cdot p_x+0\cdot p_y=0\}$ (Definition~\ref{def:S-DEF.reflection} with
+$(n_0,n_1,d)=(1,0,0)$), so $S_{\mathrm{mir}}$ is mirror symmetric. The claims follow from
+Proposition~\ref{prop:III-8.1} and Definition~\ref{def:S-DEF.symmax}.
+\end{proof}
+
+For $m=6$ and $m=7$ and for reflections the bounds of~(c) are attained values: Theorems~\ref{thm:III-5.1},
+\ref{thm:III-6.1} and~\ref{thm:III-7.1} give the matching upper bounds, each with its own label. For the half-turn and
+for $m=3,4,5$ the maxima are open (Subsection~\ref{sec:III-8.open}).
+
+\paragraph{Credits.} The sets come from the records ES8SYM (half-turn, orders 3, 4, 5 and 7, mirror) and SIX60
+(order 6)~\cite[\dirn{archive/es7-2026-10-19/results/ES8SYM}]{Supp},
+\cite[\dirn{archive/es7-2026-10-19/results/SIX60}]{Supp}. The half-turn set places clusters on the cubic
+$y=x^3$, with a centrally symmetric middle cluster much narrower than the others; the record describes it as a variant
+of a construction for every even $k$ in its companion record SYMEVEN. For the half-turn value the record also states:
+``The bound 64 also follows from published results, though no source inspected states it'': the blow-up lemma of Baek
+and Balko~\cite[Lemma~14]{BB25}, applied with a half-turn-symmetric labelling to the fourfold $16$-point hexagon-free
+set of Subercaseaux, Mackey, Qian and Heule~\cite[App.~C, Table~1]{SMQH25} or to that of Mackey's
+thesis~\cite[Fig.~3.28]{Mac25} (\dirn{archive/es7-2026-10-19/results/ES8SYM/README.md}, lines 165--169). The matching
+upper bound for reflections comes from Baek's theorem~\cite{Bae25} (Section~\ref{sec:III-7}). For the sevenfold $64$-point sets and the
+threefold, fourfold, fivefold and sixfold lower bounds, the literature check of the record ES8SYM, dated 1 November
+2026, reports that ``no matching prior result was found in the sources inspected'' and adds: ``This is not a novelty
+claim.'' (lines 235--250 of the same file). The index adds for section~D: ``A literature check of 6 November 2026
+(NOVELTY20261106) found no prior or concurrent work on octagon-free rotationally symmetric sets; it is a dated search,
+not a priority claim.'' (\dirn{RESULTS.md}, lines 148--150.)
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The kernel checker; proof of Proposition~\ref{prop:III-8.1}}\label{sec:III-8.checker}
+
+The Lean proof does not decide convex position in the real plane directly. For $S_2,S_3,S_4,S_6$ and
+$S_{\mathrm{mir}}$ it writes the set as the image of a list of lattice points under an affine map that multiplies every
+orientation by one positive constant; for $S_5$ and $S_7$ it writes the set as the image of a list of points with
+certified integer approximations, from which positive orientations are certified. A Boolean programme, the
+\emph{checker}, is then evaluated by the Lean kernel, and Lean-checked soundness lemmas transfer its verdict to the
+set. This subsection describes the checker
+(Definitions~\ref{def:III-8.6} and~\ref{def:III-8.7}), proves its soundness
+(Lemmas~\ref{lem:III-8.8}--\ref{lem:III-8.10} and~\ref{lem:III-8.13}), describes the coordinates
+(Lemmas~\ref{lem:III-8.11} and~\ref{lem:III-8.12}), and lists the finite statements that the kernel evaluates for each
+set. The proofs follow the Lean proofs of the record LEANLB20261111; they are expositions, and the Lean check, as
+recorded, is the evidence.
+
+A \emph{lattice point} is a pair $a=(a_x,a_y)$ of natural numbers. For lattice points $a,b,c$ we write
+$[a,b,c]=\orient(a,b,c)\in\mathbb{Z}$; the checker decides $[a,b,c]>0$ and $[a,b,c]\ne0$ by comparing the two sums
+$a_xb_y+b_xc_y+c_xa_y$ and $a_yb_x+b_yc_x+c_ya_x$ of products of natural numbers, whose difference is $[a,b,c]$.
+
+\begin{definition}[the checker]\label{def:III-8.6}
+Let $\Lambda=(\lambda_1,\dots,\lambda_n)$ be a list of lattice points and $B\ge1$ an integer.
+\begin{enumerate}[label=(\alph*)]
+\item $\Lambda$ passes the \emph{general-position test} if $\lambda_i\ne\lambda_j$ for $i<j$ and
+  $[\lambda_i,\lambda_j,\lambda_k]\ne0$ for $i<j<k$.
+\item For lattice points $p,q$ write $p\prec q$ if $q_y>p_y$, or $q_y=p_y$ and $q_x>p_x$. For $p$ in $\Lambda$, the
+  \emph{anchor list} $A_p$ is the list of the entries $q$ of $\Lambda$ with $p\prec q$, rearranged by insertion sort
+  with the comparison ``$a$ before $b$ if $[p,a,b]>0$''. (The proofs below use only that $A_p$ is a rearrangement of
+  those entries.)
+\item The \emph{anchor test} at $p$ passes if (c1) $[p,a,b]>0$ whenever $a$ precedes $b$ in $A_p$, and (c2) the
+  following dynamic programme produces no value larger than $B$: for $A_p=(q_1,\dots,q_\nu)$ and $k=1,2,\dots,\nu$ in turn,
+  it computes for every $i<k$ the value
+  \[
+    v(i,k)=1+\max\bigl(\{1\}\cup\{v(g,i):\ g<i,\ [q_g,q_i,q_k]>0\}\bigr).
+  \]
+\item $\Lambda$ passes the \emph{chain test with bound $B$} if the anchor test passes at every entry $p$ of $\Lambda$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[the four-point condition]\label{def:III-8.7}
+A finite set $U$ of lattice points satisfies the \emph{four-point condition} if for all $p,a,b,c\in U$ the inequalities
+$[p,a,b]>0$, $[p,a,c]>0$ and $[p,b,c]>0$ imply $[a,b,c]>0$.
+\end{definition}
+
+Geometrically, the condition says that if $b$ lies counterclockwise between $a$ and $c$ as seen from $p$, then $b$ is
+not inside the triangle $pac$; Lemma~\ref{lem:III-8.10} shows that sets in convex position satisfy it.
+
+\begin{lemma}[the dynamic programme]\label{lem:III-8.8}
+Suppose that the anchor test passes at $p$, and let $A_p=(q_1,\dots,q_\nu)$. If $i_1<i_2<\dots<i_s$ are indices with
+$s\ge2$ and $[q_{i_g},q_{i_{g+1}},q_{i_{g+2}}]>0$ for $1\le g\le s-2$, then $s\le B$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{LeanLB.sixfold60}, \lean{LeanLB.halfturn64}, \lean{LeanLB.threefold61},
+\lean{LeanLB.fourfold52} and \lean{LeanLB.mirror46})}{\lean{LeanLB.runDP_sound},
+\lean{LeanLB.runDP_sound'}}{\dirn{archive/es7-2026-10-19/results/LEANLB20261111}}
+
+\begin{proof}
+Call such a sequence of indices a \emph{left-turning chain}. We show by induction on $s$ that every left-turning chain
+satisfies $s\le v(i_{s-1},i_s)$; since the test passed, $v(i_{s-1},i_s)\le B$. For $s=2$, $v(i_1,i_2)\ge1+1=2$. Let
+$s\ge3$. Then $i_1<\dots<i_{s-1}$ is a left-turning chain with $s-1\ge2$ entries, so $s-1\le v(i_{s-2},i_{s-1})$ by
+induction. As $i_{s-2}<i_{s-1}$ and $[q_{i_{s-2}},q_{i_{s-1}},q_{i_s}]>0$, the value $v(i_{s-2},i_{s-1})$ occurs in the
+maximum that defines $v(i_{s-1},i_s)$, so $v(i_{s-1},i_s)\ge1+(s-1)=s$. (The Lean proof stores the values by points
+rather than by indices and proves the same invariant along the list.)
+\end{proof}
+
+\begin{lemma}[sets with the four-point condition]\label{lem:III-8.9}
+If $\Lambda$ passes the chain test with bound $B$ and $U$ is a set of entries of $\Lambda$ that satisfies the four-point
+condition, then $|U|\le B+1$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{LeanLB.sixfold60}, \lean{LeanLB.halfturn64}, \lean{LeanLB.threefold61},
+\lean{LeanLB.fourfold52} and \lean{LeanLB.mirror46})}{\lean{LeanLB.card_le_of_check}}{\dirn{archive/es7-2026-10-19/results/LEANLB20261111}}
+
+\begin{proof}
+If $|U|\le2$, then $|U|\le B+1$ as $B\ge1$. Let $|U|\ge3$, and let $p$ be the least element of $U$ for $\prec$ (the
+order $\prec$ is a strict total order on lattice points). Every $q\in U\setminus\{p\}$ satisfies $p\prec q$, so it is
+an entry of $A_p$. The entries of $A_p$ are pairwise distinct, since $[p,a,a]=0$ would violate (c1). Let
+$x_1,\dots,x_s$ be the entries of $A_p$ that lie in $U$, in their order in $A_p$; then $s=|U|-1\ge2$. For $g<g'<g''$,
+test~(c1) gives $[p,x_g,x_{g'}]>0$, $[p,x_g,x_{g''}]>0$ and $[p,x_{g'},x_{g''}]>0$, so the four-point condition gives
+$[x_g,x_{g'},x_{g''}]>0$; in particular the positions of $x_1,\dots,x_s$ in $A_p$ form a left-turning chain. By
+Lemma~\ref{lem:III-8.8}, $|U|-1=s\le B$.
+\end{proof}
+
+We use the following triangle criterion. For points $x,y,z$ with $\orient(x,y,z)\ne0$ and every point $q$,
+\[
+  \orient(x,y,z)\,q=\orient(y,z,q)\,x+\orient(z,x,q)\,y+\orient(x,y,q)\,z ,
+\]
+and the three coefficients add up to $\orient(x,y,z)$ (Cramer's rule). Hence $q\in\conv\{x,y,z\}$ if and only if
+$\orient(x,y,z)\orient(y,z,q)\ge0$, $\orient(x,y,z)\orient(z,x,q)\ge0$ and $\orient(x,y,z)\orient(x,y,q)\ge0$; the
+repository proves this criterion in Lean (Table~\ref{tab:III-8.map}).
+
+\begin{lemma}[the bridge]\label{lem:III-8.10}
+Let $\varphi$ map lattice points to points of the plane, and let $\Delta>0$ be such that
+$\orient(\varphi(a),\varphi(b),\varphi(c))=\Delta\,[a,b,c]$ for all lattice points $a,b,c$. Let
+$\Lambda=(\lambda_1,\dots,\lambda_n)$ with $n\ge3$ pass the general-position test and the chain test with bound $B$.
+Then the set $\varphi(\Lambda)=\{\varphi(\lambda_1),\dots,\varphi(\lambda_n)\}$ has exactly $n$ points, is in general
+position, and has no $B+2$ points in convex position.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{LeanLB.sixfold60}, \lean{LeanLB.halfturn64}, \lean{LeanLB.threefold61},
+\lean{LeanLB.fourfold52} and \lean{LeanLB.mirror46})}{\lean{LeanLB.lowerBound_of_check},
+\lean{LeanLB.convexSigns_of_convexPosition}}{\dirn{archive/es7-2026-10-19/results/LEANLB20261111}}
+
+\begin{proof}
+By the general-position test and the antisymmetry of $[\cdot,\cdot,\cdot]$ (Lemma~\ref{lem:S-DEF.orient}(a)), the
+entries of $\Lambda$ are pairwise distinct and $[a,b,c]\ne0$ for all pairwise distinct entries $a,b,c$.
+
+\emph{Cardinality.} Let $x\ne y$ be entries with $\varphi(x)=\varphi(y)$. As $n\ge3$, there is an entry $z\notin\{x,y\}$,
+and $\Delta[x,y,z]=\orient(\varphi(x),\varphi(x),\varphi(z))=0$, a contradiction. So $\varphi$ is injective on the
+entries, and $|\varphi(\Lambda)|=n$.
+
+\emph{General position.} Three distinct points of $\varphi(\Lambda)$ are $\varphi(a),\varphi(b),\varphi(c)$ with
+distinct entries $a,b,c$, and their orientation $\Delta[a,b,c]$ is not $0$ (Lemma~\ref{lem:S-DEF.orient}(b)).
+
+\emph{No $B+2$ points in convex position.} Let $T\subseteq\varphi(\Lambda)$ be in convex position, and let $U$ be the set
+of entries $x$ with $\varphi(x)\in T$, so that $\varphi(U)=T$ and $|T|\le|U|$. We show that $U$ satisfies the
+four-point condition. Let $p,a,b,c\in U$ with $[p,a,b]>0$, $[p,a,c]>0$, $[p,b,c]>0$, and suppose $[a,b,c]\le0$. The
+three inequalities give $a\ne b$, $a\ne c$ and $b\ne c$, so $[a,b,c]\ne0$ and $[a,b,c]<0$. Write $\hat x=\varphi(x)$.
+Then $\orient(\hat p,\hat a,\hat c)=\Delta[p,a,c]>0$, $\orient(\hat p,\hat a,\hat b)>0$,
+$\orient(\hat a,\hat c,\hat b)=-\Delta[a,b,c]>0$ and $\orient(\hat c,\hat p,\hat b)=\Delta[p,b,c]>0$. By the triangle
+criterion, $\hat b\in\conv\{\hat p,\hat a,\hat c\}$. The points $\hat p,\hat a,\hat c$ differ from $\hat b$, because the
+orientations $\orient(\hat p,\hat a,\hat b)$ and $\orient(\hat p,\hat b,\hat c)$ are not $0$. Hence
+$\hat b\in\conv(T\setminus\{\hat b\})$, contradicting convex position (Definition~\ref{def:S-DEF.convex}). So $U$
+satisfies the four-point condition, and $|T|\le|U|\le B+1$ by Lemma~\ref{lem:III-8.9}.
+\end{proof}
+
+\paragraph{Coordinates.} For the sets with integer data the map $\varphi$ is affine. For a vector $f=(f_x,f_y)$ put
+$E_f(a,b)=a\,(1,0)+b\,f$ for integers $a,b$, and let
+\[
+  f_4=(0,1),\qquad f_6=\bigl(\tfrac12,\tfrac{\sqrt3}2\bigr),\qquad f_3=\bigl(-\tfrac12,\tfrac{\sqrt3}2\bigr).
+\]
+
+\begin{lemma}[lattice coordinates and symmetries]\label{lem:III-8.11}
+Let $w$ be a sequence of integers.
+\begin{enumerate}[label=(\alph*)]
+\item $P_4(w)=E_{f_4}(w_0-w_2,\,w_1-w_3)$, $P_6(w)=E_{f_6}(w_0-w_2-w_3+w_5,\,w_1+w_2-w_4-w_5)$,
+  $P_3(w)=E_{f_3}(w_0-w_2,\,w_1-w_2)$, and $(x,y)=E_{f_4}(x,y)$.
+\item For $f\in\{f_4,f_6,f_3\}$ and an integer vector $\kappa$, the map $\varphi(\lambda)=E_f(\lambda-\kappa)$ on
+  lattice points satisfies $\orient(\varphi(a),\varphi(b),\varphi(c))=f_y\,[a,b,c]$, and $f_y\in\{1,\sqrt3/2\}$ is
+  positive.
+\item For all integers $a,b$: $\rho_{O,2\pi/4}(E_{f_4}(a,b))=E_{f_4}(-b,a)$, $\rho_{O,2\pi/6}(E_{f_6}(a,b))=
+  E_{f_6}(-b,a+b)$, $\rho_{O,2\pi/3}(E_{f_3}(a,b))=E_{f_3}(-b,a-b)$, $\rho_{O,2\pi/2}(x,y)=(-x,-y)$ and
+  $\sigma(x,y)=(-x,y)$.
+\item Let $F$ be a map of the plane, $P$ a map from integer sequences to points, $\mathcal R$ a finite list of integer
+  sequences and $R$ a map on integer sequences with $F(P(w))=P(R(w))$ for all $w$. If $R(w)$ is an entry of $\mathcal R$
+  for every entry $w$ of $\mathcal R$, then $\{P(w):\ w\text{ in }\mathcal R\}$ is $F$-invariant.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{LeanLB.sixfold60}, \lean{LeanLB.halfturn64}, \lean{LeanLB.threefold61},
+\lean{LeanLB.fourfold52} and \lean{LeanLB.mirror46})}{(a) \lean{LeanLB.cycPoint_four}, \lean{LeanLB.cycPoint_six},
+\lean{LeanLB.cycPoint_three}, \lean{LeanLB.intPoint_eq}; (b) \lean{LeanLB.embed_scaling}; (c) \lean{LeanLB.rot_four},
+\lean{LeanLB.rot_six}, \lean{LeanLB.rot_three}, \lean{LeanLB.rot_two}, \lean{LeanLB.refl_x}; (d)
+\lean{LeanLB.invariant_of_rows}}{\dirn{archive/es7-2026-10-19/results/LEANLB20261111}}
+
+\begin{proof}
+We use complex coordinates, $(x,y)\leftrightarrow x+iy$; then $P_m(w)=\sum_jw_j\zeta^j$ with $\zeta=e^{2\pi i/m}$, and
+$\rho_{O,2\pi/m}$ is multiplication by $\zeta$ (Definition~\ref{def:S-DEF.rotation}).
+
+(a) For $m=4$, $\zeta=i$, $i^2=-1$ and $i^3=-i$. For $m=6$, $\zeta=\tfrac12+\tfrac{\sqrt3}2i$ corresponds to $f_6$; as
+$\zeta^3=-1$ and $\zeta\ne-1$, $\zeta^2-\zeta+1=(\zeta^3+1)/(\zeta+1)=0$, so $\zeta^2=\zeta-1$, $\zeta^4=-\zeta$ and
+$\zeta^5=-\zeta^2=1-\zeta$; collecting terms gives $P_6(w)=(w_0-w_2-w_3+w_5)+(w_1+w_2-w_4-w_5)\zeta$. For $m=3$,
+$\omega=-\tfrac12+\tfrac{\sqrt3}2i$ corresponds to $f_3$ and $\omega^2=-1-\omega$, so $P_3(w)=(w_0-w_2)+(w_1-w_2)\omega$.
+(Lean computes these from the values of cosine and sine at multiples of $\pi/2$ and $\pi/3$.) The last identity is the
+definition of $E_{f_4}$.
+
+(b) The map $\varphi$ is a translation followed by the linear map $(a,b)\mapsto a(1,0)+bf$ of determinant
+$\det((1,0),f)=f_y$. Orientations are invariant under translations (Lemma~\ref{lem:S-DEF.orient}(a)) and are multiplied
+by the determinant under a linear map, since $\orient(p,q,r)=\det(q-p,r-p)$.
+
+(c) $i(a+bi)=-b+ai$; $\zeta(a+b\zeta)=a\zeta+b(\zeta-1)=-b+(a+b)\zeta$; $\omega(a+b\omega)=a\omega+b(-1-\omega)=
+-b+(a-b)\omega$. The half-turn about $O$ is $p\mapsto-p$, as $\cos\pi=-1$ and $\sin\pi=0$, and
+$\sigma(x,y)=(x-2x,y)$ is the reflection with $(n_0,n_1,d)=(1,0,0)$.
+
+(d) If $p=P(w)$ with $w$ in $\mathcal R$, then $F(p)=P(R(w))$, and $R(w)$ is in $\mathcal R$.
+\end{proof}
+
+\paragraph{The fivefold and sevenfold sets.} For $m=5$ and $m=7$ the coordinates of $P_m(w)$ are not rational. Let
+$\tau=2\cos(2\pi/m)$ and $s=\sin(2\pi/m)$. For $\alpha=(\alpha_0,\alpha_1,\alpha_2)\in\mathbb{Z}^3$ write
+$\alpha(\tau)=\alpha_0+\alpha_1\tau+\alpha_2\tau^2$. For integers $\ell>0$ and $d\ge0$ put
+\begin{align*}
+  \mathrm{lo}(\alpha)&=2^{2d}\alpha_0+\min\bigl(\alpha_1\ell2^d,\ \alpha_1(\ell+1)2^d\bigr)+\min\bigl(\alpha_2\ell^2,\
+  \alpha_2(\ell+1)^2\bigr),\\
+  \mathrm{up}(\alpha)&=2^{2d}\alpha_0+\max\bigl(\alpha_1\ell2^d,\ \alpha_1(\ell+1)2^d\bigr)+\max\bigl(\alpha_2\ell^2,\
+  \alpha_2(\ell+1)^2\bigr).
+\end{align*}
+
+\begin{lemma}[fivefold and sevenfold coordinates; certified approximations]\label{lem:III-8.12}
+Let $m\in\{5,7\}$, $\tau=2\cos(2\pi/m)$ and $s=\sin(2\pi/m)$.
+\begin{enumerate}[label=(\alph*)]
+\item $s>0$, and for every integer sequence $w$ there are $X_w,Y_w\in\mathbb{Z}^3$, whose entries are integer linear
+  combinations of the $w_j$, with $P_m(w)=\bigl(X_w(\tau)/2,\ s\,Y_w(\tau)\bigr)$. For $m=5$ one can take
+  $X_w(\tau)=(2w_0-w_2-w_3)+(w_1-w_2-w_3+w_4)\tau$ and $Y_w(\tau)=(w_1-w_4)+(w_2-w_3)\tau$.
+\item There are explicit integers $\ell=\ell_m>0$ such that $\ell/2^d<\tau<(\ell+1)/2^d$, with $d=80$ for $m=5$ and
+  $d=64$ for $m=7$.
+\item Let $\ell,d$ be as in~(b), $\alpha\in\mathbb{Z}^3$, and let $\beta>0$ and $u$ be integers with
+  $(u-1)2^{2d}\le\beta\,\mathrm{lo}(\alpha)$ and $\beta\,\mathrm{up}(\alpha)\le(u+1)2^{2d}$. Then
+  $|u-\beta\,\alpha(\tau)|\le1$.
+\item Let $\beta>0$, $M\ge0$, $\kappa_0$ and $\kappa_1$ be integers. Consider \emph{certified points}
+  $a=(X_a,Y_a,U_a,V_a)$ with $X_a,Y_a\in\mathbb{Z}^3$ and natural numbers $U_a,V_a\le M$ such that
+  $|U_a-\kappa_0-\beta X_a(\tau)|\le1$ and $|V_a-\kappa_1-\beta Y_a(\tau)|\le1$, and put $\varphi(a)=\bigl(X_a(\tau)/2,\ s\,Y_a(\tau)\bigr)$. If certified points
+  $a,b,c$ satisfy
+  \[
+    \tilde O(a,b,c)=(U_b-U_a)(V_c-V_a)-(V_b-V_a)(U_c-U_a)>8M+8 ,
+  \]
+  then $\orient(\varphi(a),\varphi(b),\varphi(c))>0$.
+\item Under the hypotheses of~(d), if $V_p+U_p+4<V_q+U_q$ for certified points $p,q$, then
+  $Y_p(\tau)+X_p(\tau)<Y_q(\tau)+X_q(\tau)$.
+\item For every $m\ge1$ and every integer sequence $w=(w_0,\dots,w_{m-1})$,
+  $\rho_{O,2\pi/m}(P_m(w))=P_m(w_{m-1},w_0,w_1,\dots,w_{m-2})$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{LeanLB.sevenfold64} and \lean{LeanLB.fivefold56})}{(a)
+\lean{LeanLB.G.cycPoint_five}, \lean{LeanLB.G.cycPoint_seven}, \lean{LeanLB.G.s5_pos}, \lean{LeanLB.G.s7_pos}; (b)
+\lean{LeanLB.G.t5_bounds}, \lean{LeanLB.G.t7_bounds}; (c) \lean{LeanLB.G.bounds_evT}, \lean{LeanLB.G.apxOK_sound}; (d)
+\lean{LeanLB.G.opA_sound}; (e) \lean{LeanLB.G.abA_sound}; (f) \lean{LeanLB.rot_cycPoint}}{\dirn{archive/es7-2026-10-19/results/LEANLB20261111}}
+
+\begin{proof}
+(a) $s>0$ because $0<2\pi/m<\pi$. Write $x=2\pi/m$ and $c=\cos x=\tau/2$; then $\zeta_m^j=(\cos jx,\sin jx)$, and
+$\cos(2\pi-y)=\cos y$, $\sin(2\pi-y)=-\sin y$ reduce $j$ to $j'=m-j$.
+
+For $m=5$: $\cos(\pi/5)=(1+\sqrt5)/4$ and $\cos x=2\cos^2(\pi/5)-1$ give $\tau=(\sqrt5-1)/2$, so $\tau^2=1-\tau$. Hence
+$\cos2x=2c^2-1=(\tau^2-2)/2=(-1-\tau)/2$ and $\sin2x=2\sin x\cos x=s\tau$; with $j=3,4$ reduced to $j'=2,1$,
+\[
+  P_5(w)=\Bigl(w_0+(w_1+w_4)\tfrac\tau2+(w_2+w_3)\tfrac{-1-\tau}2,\ \ s\bigl((w_1-w_4)+(w_2-w_3)\tau\bigr)\Bigr),
+\]
+which is the stated formula.
+
+For $m=7$: $4x=2\pi-3x$, so $\cos4x=\cos3x$, that is $8c^4-8c^2+1=4c^3-3c$, or $(c-1)(8c^3+4c^2-4c-1)=0$. As $c<1$,
+$\tau=2c$ satisfies $\tau^3+\tau^2-2\tau-1=0$. Then $\cos2x=(\tau^2-2)/2$, $\sin2x=s\tau$,
+$\cos3x=4c^3-3c=(\tau^3-3\tau)/2=(-\tau^2-\tau+1)/2$ and $\sin3x=s(3-4s^2)=s(4c^2-1)=s(\tau^2-1)$. Summing
+$w_j\zeta_7^j$ with these values and those for $j=4,5,6$ gives $X_w,Y_w$ with entries that are integer linear
+combinations of the $w_j$ (Table~\ref{tab:III-8.map} names the Lean definitions that list them).
+
+(b) For $m=5$ the claim says $2\ell/2^d+1<\sqrt5<2(\ell+1)/2^d+1$; as all terms are positive, it is equivalent to
+$(2\ell/2^d+1)^2<5<(2(\ell+1)/2^d+1)^2$, an inequality between rational numbers. For $m=7$ let
+$\Phi(y)=y^3+y^2-2y-1$. For $1\le y\le y'$, $\Phi(y')-\Phi(y)=(y'-y)(y'^2+y'y+y^2+y'+y-2)\ge0$, so $\Phi$ is
+nondecreasing on $[1,\infty)$. Moreover $\tau>1$, since $\cos(2\pi/7)>\cos(\pi/3)=1/2$, and $\Phi(\tau)=0$. The
+rational inequalities $\Phi(\ell/2^d)<0<\Phi((\ell+1)/2^d)$ and $(\ell+1)/2^d\ge1$ hold for $\ell=\ell_7$. If
+$\tau\le\ell/2^d$, then $0=\Phi(\tau)\le\Phi(\ell/2^d)<0$; if $\tau\ge(\ell+1)/2^d$, then
+$0<\Phi((\ell+1)/2^d)\le\Phi(\tau)=0$. Both are impossible.
+(Lean checks the rational inequalities by normalization.)
+
+(c) Put $T=2^d\tau$, so $\ell<T<\ell+1$ and, as $\ell>0$, $\ell^2<T^2<(\ell+1)^2$. Then
+$2^{2d}\alpha(\tau)=2^{2d}\alpha_0+\alpha_1T2^d+\alpha_2T^2$, and $\alpha_1T2^d$ lies between $\alpha_1\ell2^d$ and
+$\alpha_1(\ell+1)2^d$, and $\alpha_2T^2$ between $\alpha_2\ell^2$ and $\alpha_2(\ell+1)^2$. So
+$\mathrm{lo}(\alpha)\le2^{2d}\alpha(\tau)\le\mathrm{up}(\alpha)$. Multiplying by $\beta>0$ and using the hypotheses,
+$(u-1)2^{2d}\le\beta2^{2d}\alpha(\tau)\le(u+1)2^{2d}$; divide by $2^{2d}$.
+
+(d) Put $x'=U_b-U_a$, $x=\beta(X_b(\tau)-X_a(\tau))$, $y'=V_c-V_a$ and $y=\beta(Y_c(\tau)-Y_a(\tau))$. The shifts $\kappa_0,\kappa_1$
+cancel in the differences, so $|x'-x|\le2$ and $|y'-y|\le2$; and $|x'|\le M$, $|y'|\le M$, since all $U$ and $V$ lie in
+$[0,M]$. Hence $|y|\le M+2$ and
+\[
+  |x'y'-xy|=|x'(y'-y)+y(x'-x)|\le2M+2(M+2)=4M+4 .
+\]
+The same bound holds for the second product of $\tilde O$. So $\tilde O(a,b,c)$ differs by at most $8M+8$ from
+$\beta^2W$, where $W=(X_b-X_a)(Y_c-Y_a)-(Y_b-Y_a)(X_c-X_a)$, evaluated at $\tau$. As $\tilde O(a,b,c)>8M+8$, $W>0$. A
+direct computation gives $\orient(\varphi(a),\varphi(b),\varphi(c))=\tfrac s2W>0$.
+
+(e) Each of $U_p,V_p,U_q,V_q$ differs by at most $1$ from $\beta X_p(\tau)+\kappa_0$, $\beta Y_p(\tau)+\kappa_1$,
+$\beta X_q(\tau)+\kappa_0$, $\beta Y_q(\tau)+\kappa_1$, respectively. So
+$\beta\bigl((Y_q+X_q)(\tau)-(Y_p+X_p)(\tau)\bigr)\ge(V_q+U_q)-(V_p+U_p)-4>0$.
+
+(f) $\rho_{O,2\pi/m}$ is linear and maps $\zeta_m^j$ to $\zeta_m^{j+1}$, and $\zeta_m^m=\zeta_m^0$; so
+$\rho_{O,2\pi/m}(P_m(w))=\sum_{j<m}w_j\zeta_m^{j+1}=w_{m-1}\zeta_m^0+\sum_{j=1}^{m-1}w_{j-1}\zeta_m^j$.
+\end{proof}
+
+For the certified points the checker of Definition~\ref{def:III-8.6} is run with two tests in place of the integer
+orientation and the order $\prec$. In general form:
+
+\begin{lemma}[the checker with certified tests]\label{lem:III-8.13}
+Let $\Pi=(\pi_1,\dots,\pi_n)$ be a list of elements of a set $\mathcal P$, let $\varphi:\mathcal P\to\mathbb{R}^2$ and
+$\eta:\mathcal P\to\mathbb{R}$, and let $\mathrm{op}$ and $\mathrm{ab}$ be Boolean tests on triples and on pairs of
+elements of $\mathcal P$ such that, for entries $a,b,c,p,q$ of $\Pi$:
+(i) $\mathrm{op}(a,b,c)$ implies $\orient(\varphi(a),\varphi(b),\varphi(c))>0$;
+(ii) $\mathrm{op}(b,c,a)=\mathrm{op}(a,b,c)$ for all $a,b,c$;
+(iii) $\mathrm{ab}(p,q)$ implies $\eta(p)<\eta(q)$.
+Define the tests of Definition~\ref{def:III-8.6} with ``$\mathrm{op}(a,b,c)$'' in place of ``$[a,b,c]>0$'' and with
+$A_p$ the list of the entries $q$ with $\mathrm{ab}(p,q)$, rearranged; and let the general-position test require
+$\mathrm{ab}(\pi_i,\pi_j)$ or $\mathrm{ab}(\pi_j,\pi_i)$ for $i<j$, and $\mathrm{op}(\pi_i,\pi_j,\pi_k)$ or
+$\mathrm{op}(\pi_i,\pi_k,\pi_j)$ for $i<j<k$. If $n\ge3$ and $\Pi$ passes the general-position test and the chain test
+with bound $B\ge1$, then $\varphi(\Pi)$ has exactly $n$ points, is in general position, and has no $B+2$ points in
+convex position.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{LeanLB.sevenfold64} and \lean{LeanLB.fivefold56})}{\lean{LeanLB.G.lowerBound},
+\lean{LeanLB.G.card_le_of_check}, \lean{LeanLB.G.convexSigns_of_convexPosition}, \lean{LeanLB.G.runDP_sound'},
+\lean{LeanLB.G.gpOK_sound}}{\dirn{archive/es7-2026-10-19/results/LEANLB20261111}}
+
+\begin{proof}
+The proof is that of Lemmas~\ref{lem:III-8.8}--\ref{lem:III-8.10}, with four changes.
+
+(1) The entries of $\Pi$ are pairwise distinct: if $\pi_i=\pi_j$ with $i<j$, the general-position test gives
+$\mathrm{ab}(\pi_i,\pi_i)$, hence $\eta(\pi_i)<\eta(\pi_i)$ by (iii).
+
+(2) For pairwise distinct entries $a,b,c$, $\mathrm{op}(a,b,c)$ or $\mathrm{op}(a,c,b)$ holds: the general-position test
+gives this for the order in which they occur in $\Pi$, and by (ii) the statement ``$\mathrm{op}(x,y,z)$ or
+$\mathrm{op}(x,z,y)$'' does not change under any permutation of $x,y,z$. By (i) and
+$\orient(\varphi(a),\varphi(c),\varphi(b))=-\orient(\varphi(a),\varphi(b),\varphi(c))$, the orientation of
+$\varphi(a),\varphi(b),\varphi(c)$ is not $0$. This replaces $[a,b,c]\ne0$ in the proof of Lemma~\ref{lem:III-8.10}
+(cardinality and general position).
+
+(3) The four-point condition is read with $\mathrm{op}$: for $p,a,b,c\in U$, $\mathrm{op}(p,a,b)$, $\mathrm{op}(p,a,c)$
+and $\mathrm{op}(p,b,c)$ imply $\mathrm{op}(a,b,c)$. A set $U$ of entries with $\varphi(U)$ in convex position satisfies
+it: otherwise $a,b,c$ are pairwise distinct (by (i), as $\orient$ vanishes when two points coincide), so
+$\mathrm{op}(a,c,b)$ holds by~(2), and the four orientations used in the proof of Lemma~\ref{lem:III-8.10} are positive
+by~(i) and the cyclic symmetry of $\orient$; the rest of that argument applies.
+
+(4) In the proof of Lemma~\ref{lem:III-8.9}, $p$ is an element of $U$ with the least value of $\eta$. For
+$q\in U\setminus\{p\}$, the general-position test gives $\mathrm{ab}(p,q)$ or $\mathrm{ab}(q,p)$, and $\mathrm{ab}(q,p)$
+would give $\eta(q)<\eta(p)$; so $\mathrm{ab}(p,q)$, and $q$ is an entry of $A_p$. The entries of $A_p$ are distinct,
+as $\mathrm{op}(p,a,a)$ would give a positive orientation of $\varphi(p),\varphi(a),\varphi(a)$. The rest of the proof,
+and Lemma~\ref{lem:III-8.8} with $\mathrm{op}$ in place of $[\cdot,\cdot,\cdot]>0$, are unchanged.
+\end{proof}
+
+\paragraph{What the kernel evaluates.} For each set the record's data file holds the rows of the set's file and, in
+addition, the data of the checker; the kernel evaluates finite Boolean statements about these data, and the lemmas
+above turn them into Proposition~\ref{prop:III-8.1}. Let $\mathcal R$ be the list of rows of the set, $n$ its length,
+and $F$ the symmetry of Table~\ref{tab:III-8.sets}.
+
+\emph{The sets $S_6,S_2,S_3,S_4,S_{\mathrm{mir}}$.} The data file holds a list $\Lambda$ of $n$ lattice points and an
+integer vector $\kappa$. Let $\operatorname{lat}(w)$ be the integer pair of Lemma~\ref{lem:III-8.11}(a) for the row $w$,
+and $f$ the corresponding vector ($f_6$ for $S_6$, $f_3$ for $S_3$, $f_4$ otherwise). The kernel evaluates as true:
+\begin{enumerate}[label=(K\arabic*)]
+\item $\Lambda$ has $n$ entries;
+\item $\Lambda$ passes the general-position test;
+\item $\Lambda$ passes the chain test with bound $B=6$; it is evaluated as several statements, each for a range of
+  consecutive anchors, and a lemma on lists combines them;
+\item the list $(\operatorname{lat}(w):\ w\text{ in }\mathcal R)$ equals the list
+  $(\lambda-\kappa:\ \lambda\text{ in }\Lambda)$;
+\item the row map $R$ maps every row in $\mathcal R$ to a row in $\mathcal R$, where $R$ is the cyclic shift
+  $w\mapsto(w_{m-1},w_0,\dots,w_{m-2})$ for $S_4$ and $S_6$, $(a,b)\mapsto(-b,a-b)$ for $S_3$, $(x,y)\mapsto(-x,-y)$
+  for $S_2$ and $(x,y)\mapsto(-x,y)$ for $S_{\mathrm{mir}}$.
+\end{enumerate}
+
+\emph{The sets $S_5,S_7$.} The data file holds a list $\Pi$ of $n$ entries $(X,Y,U,V)$, with $X,Y\in\mathbb{Z}^3$ and
+natural numbers $U,V$, and integers $\beta$, $\kappa_0$, $\kappa_1$, $M$ ($\beta=2^{40}$ for $S_5$, $2^{24}$ for
+$S_7$); $\ell=\ell_m$ and $d$ are those of Lemma~\ref{lem:III-8.12}(b). Let $\mathrm{op}(a,b,c)$ be the test $\tilde O(a,b,c)>8M+8$ and $\mathrm{ab}(p,q)$ the test
+$V_p+U_p+4<V_q+U_q$. The kernel evaluates as true: (K1) for $\Pi$; (K6) for every entry, the inequalities of
+Lemma~\ref{lem:III-8.12}(c) for $(\alpha,u)=(X,U-\kappa_0)$ and $(\alpha,u)=(Y,V-\kappa_1)$, and $U,V\le M$; (K2) and (K3) for $\Pi$ in the
+form of Lemma~\ref{lem:III-8.13}; (K4) the list of the pairs $(X,Y)$ of $\Pi$ equals the list
+$((X_w,Y_w):\ w\text{ in }\mathcal R)$ of Lemma~\ref{lem:III-8.12}(a); and (K5) for the cyclic shift.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}lrlrrr@{}}
+\caption{The kernel evaluations of Proposition~\ref{prop:III-8.1}, from the record LEANLB20261111: the number of
+points, the data of the checker, the number of anchor ranges of (K3), and the number of orientation tests of the
+dynamic programme over all anchors, $\binom n4$, as the record counts them.}\label{tab:III-8.kernel}\\
+\toprule
+set & $n$ & checker data & ranges & tests\\
+\midrule
+\endfirsthead
+\toprule
+set & $n$ & checker data & ranges & tests\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$S_6$ & 60 & lattice, $f=f_6$ & 19 & 487,635\\
+$S_7$ & 64 & certified, $\beta=2^{24}$, $d=64$ & 24 & 635,376\\
+$S_2$ & 64 & lattice, $f=f_4$ & 22 & 635,376\\
+$S_3$ & 61 & lattice, $f=f_3$ & 20 & 521,855\\
+$S_5$ & 56 & certified, $\beta=2^{40}$, $d=80$ & 12 & 367,290\\
+$S_4$ & 52 & lattice, $f=f_4$ & 10 & 270,725\\
+$S_{\mathrm{mir}}$ & 46 & lattice, $f=f_4$ & 6 & 163,185\\
+\end{longtable}}
+
+\begin{proof}[Proof of Proposition~\ref{prop:III-8.1}]
+Consider one of $S_6,S_2,S_3,S_4,S_{\mathrm{mir}}$, and let $\varphi(\lambda)=E_f(\lambda-\kappa)$. By (K4) and
+Lemma~\ref{lem:III-8.11}(a), the set is $\{P(w):\ w\text{ in }\mathcal R\}=\{E_f(\operatorname{lat}(w))\}=
+\varphi(\Lambda)$, where
+$P$ is the reading of the rows of Definition~\ref{def:III-8.3}. By Lemma~\ref{lem:III-8.11}(b), $\varphi$ multiplies
+orientations by $\Delta=f_y>0$. By (K1)--(K3) and Lemma~\ref{lem:III-8.10} with $B=6$ and $n\ge3$, the set has exactly
+$n$ points, is in general position, and has no $8$ points in convex position. For the invariance, $F(P(w))=P(R(w))$ for
+every row $w$: for $S_4$ and $S_6$ by Lemma~\ref{lem:III-8.11}(a), (c) and the identities $\operatorname{lat}(R(w))=(-b,a)$ and
+$(-b,a+b)$, respectively, for $\operatorname{lat}(w)=(a,b)$, which follow from the formulas of~(a) by collecting
+terms; for $S_3$, $S_2$ and $S_{\mathrm{mir}}$
+directly from~(a) and~(c). With (K5), Lemma~\ref{lem:III-8.11}(d) gives the invariance.
+
+Consider $S_5$ or $S_7$, and let $\varphi(a)=(X_a(\tau)/2,\,s\,Y_a(\tau))$ and $\eta(a)=Y_a(\tau)+X_a(\tau)$. By (K6) and
+Lemma~\ref{lem:III-8.12}(b), (c), every entry of $\Pi$ is a certified point; by Lemma~\ref{lem:III-8.12}(d), (e),
+$\mathrm{op}$ and $\mathrm{ab}$ satisfy (i) and (iii) of Lemma~\ref{lem:III-8.13}, and (ii) holds because $\tilde O$ is
+the orientation of the lattice points $(U,V)$, which is invariant under cyclic permutations. By (K4) and
+Lemma~\ref{lem:III-8.12}(a), the set is $\varphi(\Pi)$. By (K1)--(K3) and Lemma~\ref{lem:III-8.13} with $B=6$, it has
+exactly $n$ points, is in general position and has no $8$ points in convex position. By
+Lemma~\ref{lem:III-8.12}(f), (K5) and Lemma~\ref{lem:III-8.11}(d), it is invariant under $\rho_{O,2\pi/m}$.
+
+The cardinalities $n$ are those of Table~\ref{tab:III-8.sets}. The last sentence of the proposition follows by taking
+the seven sets as witnesses.
+\end{proof}
+
+\begin{remark}[what is trusted, and the record's checks]\label{rem:III-8.18}
+The record names as the part of its statements that a reader must trust the repository's definitions of points,
+general position, convex position and convex $n$-gons, one Lean file of 77 lines that defines invariance, the rotation,
+the reflection, the reading of the rows and the seven sets, and the rows themselves; it adds: ``Everything else in the
+data files (checker coordinates, approximations, translations) and every other module is checked, not trusted.''
+(\dirn{archive/es7-2026-10-19/results/LEANLB20261111/README.md}, lines 41--59.) The definitions of invariance, of
+the rotation and of the reflection in that file are copies of those of the definitions block
+(Definitions~\ref{def:S-DEF.invariant}, \ref{def:S-DEF.rotation} and~\ref{def:S-DEF.reflection}, whose notes on Lean
+name the copies). That the rows in the Lean data
+files are the rows of the repository's files is not a Lean statement: the record's generator regenerates the data
+files from the set files byte for byte, and its audit script compares the SHA-256 of the set files with the
+repository's list of hashes; the record reports that the audit passed on 11 November 2026. The record reports an axiom
+audit, part of the default build, showing that each of the seven theorems depends only on the axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; all computation on the data is kernel evaluation,
+without compiled code. Three rejection tests fail as intended: the chain test with $B=5$ on the mirror set, which has
+seven points in convex position; the general-position test with three collinear points added; and a certificate with
+one approximation moved by $2$. For the fivefold and sevenfold sets the record notes that the margins only make
+checks pass or fail: ``if a margin were too small, a kernel check would fail (it would not give a wrong theorem)''
+(lines 243--244). Only one file per symmetry type is checked; for instance the sixfold set is the order type D of the five
+sixfold $60$-point sets of the record SIX60. Before the Lean check, each set had been checked in the records ES8SYM and
+SIX60 by at least two separate exact methods (the records' label: exact computation; compare the label EXACT,
+\S\ref{sec:S-CERT.exact}).
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The open orders 2 to 5}\label{sec:III-8.open}
+
+For the half-turn and the rotations of orders $3$, $4$ and $5$ the maxima $N_{\mathrm{rot}}(m,8)$ are not known. The index
+states: ``The 3-, 4- and 5-fold maxima are open: the known sets have 61, 52 and 56 points (D4), the next possible sizes
+are 63 or 64, 56, and 60 or 61, and the only upper bounds are ES(8)~$\le$~310 and, modulo 2,759 SAT verdicts,
+ES(8)~$\le$~302.'' and ``The half-turn value is at least 64, and equals 64 if ES(8) = 65.''
+(\dirn{RESULTS.md}, lines 183--190.) It also states, for all symmetry types of its section~D: ``if ES(8) = 65, every
+N(type) is at most 64.'' (line 146.) The two upper bounds on $\ES(8)$ are the subject of a companion paper; the index
+labels them ``Lean-checked, standard axioms only, no hypotheses'' and ``Lean-checked modulo 2,759 SAT verdicts certified
+by cake\_lpr'' (\dirn{RESULTS.md}, lines 23--25). Their Lean end theorems say that every set in general position with at
+least $310$, resp.\ $302$, points contains a convex octagon, the second under the verdicts as hypotheses. So
+$N_{\mathrm{rot}}(m,8)\le309$ for every $m$, and $N_{\mathrm{rot}}(m,8)\le301$ modulo those verdicts.
+
+The sizes in the quotation are those that Lemma~\ref{lem:III-8.4} allows. The next lemma determines the least size of a
+symmetric counterexample to $\ES(8)=65$ for each open type, and how such a counterexample would look.
+
+\begin{lemma}[least sizes of symmetric counterexamples]\label{lem:III-8.14}
+Let $m\in\{2,3,4,5\}$ and $n_2=66$, $n_3=66$, $n_4=68$, $n_5=65$. If some $m$-fold symmetric set in general position
+with at least $65$ points has no $8$ points in convex position, then some $m$-fold symmetric set $T$ in general
+position with exactly $n_m$ points has no $8$ points in convex position, and $T$ does not contain its centre. For
+$m=4$ and $m=5$ the convex layers of such a set $T$ are $17$ nested squares, resp.\ $13$ nested regular pentagons,
+centred at the centre of $T$.
+\end{lemma}
+\statusline{\WrittenProof{}}{none}{\dirn{archive/es7-2026-10-19/results/ES8SYM} (the sizes, written there)}
+
+\begin{proof}
+Let $S$ be such a set and $c$ a centre, so $S$ is invariant under a rotation of order $m$ about $c$, hence under
+$\rho=\rho_{c,2\pi/m}$ (Lemma~\ref{lem:S-DEF.order}(b)). By Lemma~\ref{lem:III-8.4}, $S\setminus\{c\}$ is the disjoint
+union of $t$ orbits of $m$ points, and $|S|=mt+\varepsilon$ with $\varepsilon\le1$, where $\varepsilon=0$ for even $m$
+(as $|S|\ge2$). From $|S|\ge65$: for $m=2$, $2t\ge65$ gives $t\ge33$; for $m=3$, $3t\ge64$ gives $t\ge22$; for $m=4$,
+$4t\ge65$ gives $t\ge17$; for $m=5$, $5t\ge64$ gives $t\ge13$. Let $T$ be the union of $n_m/m=33,22,17,13$ of these
+orbits. Each orbit is $\rho$-invariant, so $T$ is; $T$ is a subset of $S$, so it is in general position and has no $8$
+points in convex position; $c\notin T$ and $|T|=n_m$. For $m=4,5$ we have $K=8\le2m$, and the layer lemma in the form of
+row D5 (Lemma~\ref{lem:S-LAYER.decomposition}) shows that the convex layers of $T$ are $|T|/m$ nested regular $m$-gons
+centred at $c$.
+\end{proof}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}
+  >{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}
+  >{\raggedright\arraybackslash}p{0.22\linewidth}@{}}
+\caption{The open symmetry types for $k=8$. Sizes: Lemma~\ref{lem:III-8.4} (for sets in general position with at least
+two points); largest known set: Proposition~\ref{prop:III-8.1} and Corollary~\ref{cor:III-8.5}; least size of a
+counterexample to $\ES(8)=65$: Lemma~\ref{lem:III-8.14}.}\label{tab:III-8.open}\\
+\toprule
+symmetry & possible sizes & largest known set & next possible sizes & least counterexample to $\ES(8)=65$\\
+\midrule
+\endfirsthead
+\toprule
+symmetry & possible sizes & largest known set & next possible sizes & least counterexample to $\ES(8)=65$\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+half-turn & $2t$ & $64$ ($S_2$, 32 pairs) & $66$ & $66$\\
+order 3 & $3t$, $3t+1$ & $61$ ($S_3$, 20 orbits and the centre) & $63$, $64$ & $66$ (22 orbits, no centre)\\
+order 4 & $4t$ & $52$ ($S_4$, 13 squares) & $56$ & $68$ (17 squares)\\
+order 5 & $5t$, $5t+1$ & $56$ ($S_5$, 11 pentagons and the centre) & $60$, $61$ & $65$ (13 pentagons)\\
+\end{longtable}}
+
+For the half-turn and for $m=3$ the layer lemma does not apply, since $K=8>2m$. For $m=4$ and $m=5$ it does, and the
+records addressed the cases of $\ES(8)=65$ and the next sizes with the layered SAT encoding of encoder~A
+(Remark~\ref{rem:S-ENCB.encA}) and with searches. None of this is a proof, and we report it with the records' labels.
+\begin{itemize}
+\item Searches for larger sets: ``No configuration without a convex octagon was found for 4-fold with 14 layers, 5-fold
+  with 12 layers (with or without the centre), or 3-fold with 21 orbits (with or without the centre).''
+  (\dirn{archive/es7-2026-10-19/results/LBK8SYM20261111/README.md}, lines 7--8.) The index labels these searches
+  computational evidence. The same record reports fourfold $56$-point sets with exactly two convex octagons (record's
+  label: exact computation), and the record ES8SYM a threefold $64$-point set with exactly three convex octagons.
+\item The cases of $\ES(8)=65$ for $m=5$ and $m=4$: encoder~A's formulas for $13$ nested pentagons and $17$ nested squares
+  (Lemma~\ref{lem:III-8.14}) were split into cubes on the order of the phases of layers $1$--$4$; the record
+  ROT45CHORD20261105 reports ``No phase-order cube closed. The m-fold cases of ES(8) = 65 for m = 5, 4 remain open, and
+  no bound is claimed.'' The index summarizes: ``the solver runs on the 5- and 4-fold threshold formulas closed no
+  cube''.
+\item One layer beyond the known sets: the record ROT456 reports that encoder~A's formulas for $12$ nested pentagons and
+  for $14$ nested squares are satisfiable, and adds: ``A SAT answer concerns the abstraction only. It is \emph{not} a
+  claim that a point set exists.'' (\dirn{archive/es7-2026-10-19/results/ROT456/README.md}, lines 55--56.) For $14$
+  nested squares the next subsection shows that one such satisfying assignment, refined by Grassmann--Pl\"ucker
+  relations, is not realizable.
+\end{itemize}
+The open problems section (Section~\ref{sec:III-11}) lists these questions among the others of this paper.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{A fourfold 56-point model that is not realizable}\label{sec:III-8.model}
+
+\paragraph{Background.} By Corollary~\ref{cor:III-8.5}(b), $S_4$ consists of $13$ nested squares centred at $O$, and a
+fourfold set in general position without a convex octagon and with $56$ points would consist of $14$ nested squares
+(Lemmas~\ref{lem:III-8.4} and~\ref{lem:S-LAYER.decomposition}). Encoder~A (Remark~\ref{rem:S-ENCB.encA}) writes, for given
+$(m,K,t)$, a CNF formula about $t$ nested regular $m$-gons. It labels the point $s$ of layer $l$ (layer $0$ outermost,
+$0\le s<m$) by $ml+s$, so that the rotation by $2\pi/m$ maps the label $ml+s$ to $ml+((s+1)\bmod m)$, and it has one
+variable for each orbit of this label rotation on triples of labels, read as ``the triple is counterclockwise''. Its
+clauses are meant to hold for the orientations of every such configuration in general position without $K$ points in
+convex position (a written argument in the encoder's source; no result of this paper rests on it for $m=4$). A
+satisfying assignment therefore gives a sign for every triple of labels, invariant under the label rotation.
+
+For $(m,K,t)=(4,8,14)$ this formula is satisfiable. The record ROT456 added three-term Grassmann--Pl\"ucker relations
+(Lemma~\ref{lem:III-8.16} below), as sign clauses, until a satisfying assignment satisfied all of them, after
+41 rounds and 1,771,040 clauses, and reported that assignment as not realized. The record ALGAN20261112, for which ROT456's
+assignment was not available, ran the same loop again: with the same formula (SHA-256 \texttt{4ddfc22a}\dots), it converged
+after 43 rounds and 1,696,512 Grassmann--Pl\"ucker clauses to an assignment, the \emph{model} with SHA-256
+\texttt{604f8d10}\dots, which satisfies all 19,099,080 three-term Grassmann--Pl\"ucker relations. The index notes:
+``ROT456's own model was never tested this way'' (\dirn{RESULTS.md}, line 163). The proposition below concerns the sign
+table of the re-run model.
+
+\begin{definition}[labels, sign tables and symmetric realizations]\label{def:III-8.15}
+The \emph{labels} are $0,1,\dots,55$; the label $4l+s$ ($0\le l\le13$, $0\le s\le3$) stands for the point $s$ of layer
+$l$. The \emph{label rotation} is $\gamma(4l+s)=4l+((s+1)\bmod4)$.
+\begin{enumerate}[label=(\alph*)]
+\item A \emph{sign table} is a function $\chi$ on ordered triples of pairwise distinct labels with values in
+  $\{+1,-1\}$ such that $\chi(j,i,k)=\chi(i,k,j)=-\chi(i,j,k)$. It is determined by its values on the increasing
+  triples $i<j<k$.
+\item The sign table $\chi_M$ of the model takes, on an increasing triple $i<j<k$, the value $+1$ exactly when the bit
+  of index $\binom k3+\binom j2+i$ of a certain natural number $\Theta$ is $1$; $\Theta$ has one bit for each of the
+  $\binom{56}3=27{,}720$ increasing triples and is written out in the record.
+\item Let $J(x,y)=(-y,x)$, the counterclockwise quarter-turn $\rho_{O,\pi/2}$ about $O$. A \emph{symmetric realization}
+  of a sign table $\chi$ is a map $P$ from the labels to the plane such that $P(\gamma(p))=J(P(p))$ for every label $p$ and
+  $\operatorname{sign}\orient(P(i),P(j),P(k))=\chi(i,j,k)$ for all labels $i<j<k$.
+\end{enumerate}
+\end{definition}
+
+The number $\Theta$ is generated from the model file by a script of the record MODEL56LEAN20261201, which reads the true
+literals of the model as orientations of increasing triples; the script's check mode compares the generated Lean data
+with the files. This link between the model file and $\chi_M$ is outside Lean.
+
+\begin{proposition}[the model is not realizable]\label{prop:III-8.2}
+\begin{enumerate}[label=(\roman*)]
+\item $\chi_M(\gamma(i),\gamma(j),\gamma(k))=\chi_M(i,j,k)$ for all labels $i<j<k$.
+\item For every label $a$ and all labels $b<c<d<e$ different from $a$, the three numbers
+  \[
+    \chi_M(a,b,c)\chi_M(a,d,e),\qquad -\chi_M(a,b,d)\chi_M(a,c,e),\qquad \chi_M(a,b,e)\chi_M(a,c,d)
+  \]
+  are not all equal.
+\item $\chi_M$ has no symmetric realization: there is no map $P$ from the labels to the plane with $P(\gamma(p))=J(P(p))$
+  for every label $p$ and $\operatorname{sign}\orient(P(i),P(j),P(k))=\chi_M(i,j,k)$ for all labels $i<j<k$.
+\end{enumerate}
+\end{proposition}
+\statusline{RESULTS.md, row D10, the part on the model: ``Non-realizability: \textbf{Lean-checked} since 1 Dec, no
+hypotheses (MODEL56LEAN20261201: symmetric, Grassmann--Pl\"ucker consistent, not realizable as a 4-fold symmetric set);
+the 80 final polynomials on three-layer subconfigurations are EXACT. The 4-fold 56-point question stays
+open''}{\lean{Model56.model56}}{\dirn{archive/es7-2026-10-19/results/MODEL56LEAN20261201};
+\dirn{archive/es7-2026-10-19/results/ALGAN20261112}}
+
+The statement is the Lean form: one explicit sign table, and maps $P$ on which the label rotation acts as the
+counterclockwise quarter-turn about the origin. Parts~(i) and~(ii) say that $\chi_M$ passes two tests that the sign table
+of every symmetric realization passes: invariance under the label rotation (as $J$ preserves orientations), and the
+sign condition of the three-term Grassmann--Pl\"ucker relations (by Lemma~\ref{lem:III-8.16}, the three terms of such a
+relation add up to $0$ and are nonzero, so they do not all have the same sign). In the words of the record, ``items 1
+and 2 say that it is not a triviality of an inconsistent table''
+(\dirn{archive/es7-2026-10-19/results/MODEL56LEAN20261201/README.md}, line~14). Not part of the statement are the other
+properties of the model: that it satisfies the clauses of encoder~A, among them the nesting and chain clauses that
+encode ``no $8$ points in convex position'', and acyclicity.
+
+\begin{lemma}[three-term Grassmann--Pl\"ucker identity]\label{lem:III-8.16}
+For all points $a,b,c,d,e$ of the plane,
+\[
+  \orient(a,b,c)\orient(a,d,e)-\orient(a,b,d)\orient(a,c,e)+\orient(a,b,e)\orient(a,c,d)=0 .
+\]
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Model56.model56})}{\lean{Model56.T_sum}}{\dirn{archive/es7-2026-10-19/results/MODEL56LEAN20261201}}
+
+\begin{proof}
+Put $u=b-a$, $v=c-a$, $w=d-a$ and $z=e-a$, so that the left side is
+$\det(u,v)\det(w,z)-\det(u,w)\det(v,z)+\det(u,z)\det(v,w)=\det\bigl(u,\ v\det(w,z)+w\det(z,v)+z\det(v,w)\bigr)$. For
+any three vectors of the plane, $v\det(w,z)+w\det(z,v)+z\det(v,w)=0$; expanding each coordinate gives six terms that
+cancel in pairs. (Lean proves the identity by ring normalization.)
+\end{proof}
+
+\begin{lemma}[the minority term]\label{lem:III-8.17}
+Let $T_0,T_1,T_2$ be nonzero real numbers with $T_0+T_1+T_2=0$, and let $\mu\in\{0,1,2\}$ be such that the sign of
+$T_\mu$ differs from the signs of the two other numbers. Then $|T_o|<|T_\mu|$ for both $o\ne\mu$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Model56.model56})}{\lean{Model56.three_lt},
+\lean{Model56.row_lt}}{\dirn{archive/es7-2026-10-19/results/MODEL56LEAN20261201}}
+
+\begin{proof}
+The two numbers other than $T_\mu$ have the sign opposite to that of $T_\mu$. If $T_\mu<0$, they are positive and
+$|T_\mu|=-T_\mu=T_o+T_{o'}>T_o=|T_o|$, where $\{o,o'\}=\{0,1,2\}\setminus\{\mu\}$. If $T_\mu>0$, apply this to
+$-T_0,-T_1,-T_2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:III-8.2}]
+(i) The kernel evaluates a Boolean programme that compares $\chi_M(\gamma(i),\gamma(j),\gamma(k))$ with the bit of $\Theta$ for $(i,j,k)$,
+for all $27{,}720$ increasing triples, and finds every comparison true.
+
+(ii) For each label $a$ the record has, for every label $b\ne a$, a natural number $W_{a,b}$ whose bit $e$ is $1$ exactly
+when $\chi_M(a,b,e)=+1$ ($e\notin\{a,b\}$). For each $a$ the kernel evaluates a Boolean programme that checks that
+these numbers agree with $\chi_M$, and that, for all $b<c<d$ different from $a$ and all labels $e>d$ with $e\ne a$, the
+three numbers of~(ii) are neither all $+1$ nor all $-1$; for given $b,c,d$ it does this for all $e$ at once, by bitwise
+operations on $W_{a,b},W_{a,c},W_{a,d}$ that depend on the signs $\chi_M(a,b,c),\chi_M(a,b,d),\chi_M(a,c,d)$. Bit $e$ of the three combinations formed in the programme
+is $1$ exactly when the corresponding number is $+1$. A Lean-checked lemma states that if the programme returns true
+for $a$, then~(ii) holds for $a$; its proof unfolds the bitwise operations at bit $e$ and runs through the possible
+values of the six signs. The kernel evaluates the programme for all $56$ labels, which covers
+$56\binom{55}4=19{,}099{,}080$ relations.
+
+(iii) Suppose that $P$ is a symmetric realization of $\chi_M$. For a triple $(x,y,z)$ of labels write
+$[x,y,z]=\orient(P(x),P(y),P(z))$.
+
+\emph{Step 1: all triples.} Both $\operatorname{sign}[x,y,z]$ and $\chi_M(x,y,z)$ change sign under a transposition and
+are unchanged under a cyclic permutation (Lemma~\ref{lem:S-DEF.orient}(a) and Definition~\ref{def:III-8.15}(a)). So
+$\operatorname{sign}[x,y,z]=\chi_M(x,y,z)$ for all pairwise distinct $x,y,z$; in particular $[x,y,z]\ne0$.
+
+\emph{Step 2: orbit values.} As $J$ is linear of determinant $1$, $[\gamma(x),\gamma(y),\gamma(z)]=\orient(JP(x),JP(y),JP(z))=[x,y,z]$.
+The absolute value $|[x,y,z]|$ does not depend on the order of $x,y,z$. So for every orbit $\mathcal O$ of the label
+rotation on $3$-element sets of labels the number $\xi(\mathcal O)=\log|[x,y,z]|$, for any $\{x,y,z\}\in\mathcal O$, is
+well defined.
+
+\emph{Step 3: one comparison.} For five pairwise distinct labels $a,b,c,d,e$ consider the three terms
+$T_0=[a,b,c][a,d,e]$, $T_1=-[a,b,d][a,c,e]$ and $T_2=[a,b,e][a,c,d]$, and let $\sigma_0,\sigma_1,\sigma_2$ be the three
+numbers of~(ii), which are their signs by Step~1. By Lemma~\ref{lem:III-8.16}, $T_0+T_1+T_2=0$. Call
+$(a,b,c,d,e;\mu,o)$ a \emph{comparison} if $\mu\ne o$ and $\sigma_\mu$ differs from the two other signs. By
+Lemma~\ref{lem:III-8.17}, $|T_o|<|T_\mu|$; taking logarithms,
+\[
+  \xi(\mathcal O_o)+\xi(\mathcal O'_o)<\xi(\mathcal O_\mu)+\xi(\mathcal O'_\mu),
+\]
+where $\mathcal O_w,\mathcal O'_w$ are the orbits of the two triples of the term $T_w$.
+
+\emph{Step 4: the certificate.} The record holds $35$ comparisons, each with a positive integer weight, of total weight
+$206$; all their labels lie in $\{44,\dots,55\}$, the labels of the layers $11$, $12$ and $13$. The kernel evaluates as
+true: each of the $35$ entries is a comparison, the signs $\sigma_w$ being computed from $\chi_M$; and the multiset of
+the orbits $\mathcal O_\mu,\mathcal O'_\mu$ of the larger terms, each taken with the weight of its comparison, equals the
+multiset of the orbits $\mathcal O_o,\mathcal O'_o$ of the smaller terms. Adding the weighted inequalities of Step~3
+gives $\Sigma_{\mathrm{small}}<\Sigma_{\mathrm{large}}$, where both sides are sums of $\xi$ over these two multisets. As
+the multisets are equal, $\Sigma_{\mathrm{small}}=\Sigma_{\mathrm{large}}$, a contradiction.
+\end{proof}
+
+This is a biquadratic final polynomial in the sense of Bokowski and Richter~\cite{BR90}, with the determinants of one
+rotation orbit identified: after exponentiation, the weighted inequalities say that a product of absolute values of
+determinants exceeds the same product. The record ALGAN20261112 describes its certificates in these words: ``method:
+Bokowski--Richter 1990, here with rotation-orbit identification''
+(\dirn{archive/es7-2026-10-19/results/ALGAN20261112/README.md}, line 335). The record MODEL56LEAN20261201 says that its
+proof uses the method of the Lean proof of row~C11 (the record MIN12LEAN20261201). No novelty statement of the records
+covers this result, and we make none.
+
+\begin{remark}[other centres and the clockwise quarter-turn]\label{rem:III-8.19}
+The Lean statement fixes the centre at $O$ and lets the label rotation act as the counterclockwise quarter-turn. Two
+extensions follow from the proof; this is a written proof, not refereed. (1) If $Q$ maps the labels to the plane with
+$Q(\gamma(p))=\rho_{c,\pi/2}(Q(p))$ for a point $c$ and has the signs $\chi_M$, then $P=Q-c$ is a symmetric realization of
+$\chi_M$, since $\rho_{c,\pi/2}(q)-c=J(q-c)$ and orientations are invariant under translations; so no such $Q$
+exists. (2) If instead $Q(\gamma(p))=\rho_{c,-\pi/2}(Q(p))$, that is, the label rotation acts as the clockwise quarter-turn,
+then the proof of~(iii) applies without change: it uses the action of $\gamma$ only in Step~2, through
+$|[\gamma(x),\gamma(y),\gamma(z)]|=|[x,y,z]|$, which holds for every rotation.
+\end{remark}
+
+\begin{remark}[the twelve labels of the certificate]\label{rem:III-8.20}
+The proof of~(iii) uses $P$ only on the labels $44,\dots,55$, which the label rotation maps onto themselves. So already
+the restriction of $\chi_M$ to these twelve labels, the three layers $11$, $12$ and $13$, has no symmetric realization by
+twelve points (a reading of the proof, written, not refereed). The record ALGAN20261112 found that $80$ of the $364$
+three-layer subconfigurations of the model admit no solution of the comparison linear programme, and gives exact
+certificates for the layers $(9,10,13)$ (37 comparisons, total weight 402) and $(11,12,13)$ (35 comparisons, total
+weight 206); the index labels the $80$ final polynomials EXACT (\S\ref{sec:S-CERT.exact}). Only the second is in Lean.
+\end{remark}
+
+\begin{remark}[what remains open]\label{rem:III-8.21}
+Proposition~\ref{prop:III-8.2} concerns one sign table. It does not exclude other satisfying assignments of encoder~A's
+formula for $14$ nested squares, nor ROT456's own model, which ``was never tested this way''. The record
+ALGAN20261112 also ran a loop that forbids each refuted pattern on three, four or five layers and asks the solver for
+further models. It reports: ``Every abstract model found so far is refuted by symmetric final polynomials, at increasing
+size.'' Its last stage ended at its time limit with ``no verdict'', and the record concludes, for the fourfold
+$56$-point problem: ``Recommendation: stop this line for Problem A.'' (lines 395, 407 and 430 of its README.) Whether a fourfold set of
+$56$ points in general position without a convex octagon exists is open: ``The 4-fold 56-point question stays open''
+(\dirn{RESULTS.md}, line 163).
+\end{remark}
+
+\begin{remark}[sources]\label{rem:III-8.22}
+The record MODEL56LEAN20261201 reports that the package was compiled from source, that an audit file prints the
+statement and its axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and that three control files
+fail as intended: the certificate with its initial comparison removed, a comparison with exchanged terms, and a table with one
+flipped sign, which breaks a Grassmann--Pl\"ucker relation
+(\dirn{archive/es7-2026-10-19/results/MODEL56LEAN20261201/README.md}, section~4).
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Lean declarations}\label{sec:III-8.map}
+
+Table~\ref{tab:III-8.map} lists the Lean declarations named in this section, with the lines of their declarations on
+branch \texttt{main}, commit \texttt{997b1f3c9}.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}
+  >{\raggedright\arraybackslash}p{0.30\linewidth}@{}}
+\caption{Lean declarations of this section. LB stands for
+\dirn{archive/es7-2026-10-19/results/LEANLB20261111/LeanLB} and M56 for
+\dirn{archive/es7-2026-10-19/results/MODEL56LEAN20261201/src/Model56}; the namespaces are \lean{LeanLB},
+\lean{LeanLB.G}, \lean{Model56} and \lean{ErdosSzekeres.Suk}.}\label{tab:III-8.map}\\
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Def.~\ref{def:III-8.3} & \lean{LeanLB.unitRoot}, \lean{LeanLB.cycPoint}, \lean{LeanLB.intPoint};
+\lean{LeanLB.setC6N60}, \lean{LeanLB.setC7N64}, \lean{LeanLB.setC2N64}, \lean{LeanLB.setC3N61}, \lean{LeanLB.setC5N56},
+\lean{LeanLB.setC4N52}, \lean{LeanLB.setMirN46}; \lean{LeanLB.Invariant}, \lean{LeanLB.rotAbout}, \lean{LeanLB.lineRefl}
+& LB/Statement.lean: 45, 49, 53; 60, 75, 63, 69, 72, 57, 66; 32, 35, 41\\
+Prop.~\ref{prop:III-8.1} & (a) \lean{LeanLB.sixfold60}, (b) \lean{LeanLB.sevenfold64}, (c) \lean{LeanLB.halfturn64},
+(d) \lean{LeanLB.threefold61}, (e) \lean{LeanLB.fivefold56}, (f) \lean{LeanLB.fourfold52}, (g) \lean{LeanLB.mirror46};
+existential forms \lean{LeanLB.exists_sixfold60}, \dots, \lean{LeanLB.exists_fivefold56} & LB/Main.lean: 42, 116, 61,
+96, 154, 24, 79; 193--212\\
+Def.~\ref{def:III-8.6} & \lean{LeanLB.opos}, \lean{LeanLB.above}, \lean{LeanLB.isort}, \lean{LeanLB.pwOK},
+\lean{LeanLB.runDP}, \lean{LeanLB.anchorOK}, \lean{LeanLB.checkAll}, \lean{LeanLB.checkFrom}, \lean{LeanLB.gpOK};
+\lean{LeanLB.oz} & LB/Checker.lean: 27, 31, 43, 48, 70, 75, 79, 84, 93; LB/CheckerSound.lean: 27\\
+Def.~\ref{def:III-8.7} & \lean{LeanLB.ConvexSigns} & LB/CheckerSound.lean: 219\\
+Lemma~\ref{lem:III-8.8} & \lean{LeanLB.runDP_sound}, \lean{LeanLB.runDP_sound'} & LB/CheckerSound.lean: 143, 204\\
+Lemma~\ref{lem:III-8.9} & \lean{LeanLB.card_le_of_check}; \lean{LeanLB.checkFrom_trans},
+\lean{LeanLB.checkAll_of_checkFrom} (the ranges of (K3)) & LB/CheckerSound.lean: 240; 288, 296\\
+triangle criterion & \lean{ErdosSzekeres.Suk.mem_triangle_iff_orient_products} &
+\dirn{ErdosSzekeres/Suk/TriangleMembership.lean}: 39\\
+Lemma~\ref{lem:III-8.10} & \lean{LeanLB.lowerBound_of_check}, \lean{LeanLB.convexSigns_of_convexPosition},
+\lean{LeanLB.gpOK_sound}, \lean{LeanLB.OrientScaling} & LB/Bridge.lean: 95, 29; LB/CheckerSound.lean: 318;
+LB/Bridge.lean: 21\\
+Lemma~\ref{lem:III-8.11} & \lean{LeanLB.cycPoint_four}, \lean{LeanLB.cycPoint_six}, \lean{LeanLB.cycPoint_three},
+\lean{LeanLB.intPoint_eq}; \lean{LeanLB.embed_scaling}; \lean{LeanLB.rot_four}, \lean{LeanLB.rot_six},
+\lean{LeanLB.rot_three}, \lean{LeanLB.rot_two}, \lean{LeanLB.refl_x}; \lean{LeanLB.invariant_of_rows};
+\lean{LeanLB.lat6_shift6}, \lean{LeanLB.lat4_shift4}, \lean{LeanLB.lat3_mulOmega}, \lean{LeanLB.latXY_negXY},
+\lean{LeanLB.latXY_reflXY} & LB/Geometry.lean: 57, 68, 83, 94; 31; 100, 107, 117, 128, 135; 152; 180, 183, 186, 190,
+193\\
+Lemma~\ref{lem:III-8.12}(a), $m=5$ & \lean{LeanLB.G.lat5}, \lean{LeanLB.G.cycPoint_five}, \lean{LeanLB.G.s5_pos} &
+LB/G/Five.lean: 65, 93, 33\\
+Lemma~\ref{lem:III-8.12}(a), $m=7$ & \lean{LeanLB.G.lat7}, \lean{LeanLB.G.cycPoint_seven}, \lean{LeanLB.G.s7_pos},
+\lean{LeanLB.G.t7_cubic} & LB/G/Seven.lean: 86, 128, 77, 33\\
+Lemma~\ref{lem:III-8.12}(b) & \lean{LeanLB.G.t5_bounds}; \lean{LeanLB.G.t7_bounds}, \lean{LeanLB.G.t7_mono} &
+LB/G/Five.lean: 49; LB/G/Seven.lean: 58, 46\\
+Lemma~\ref{lem:III-8.12}(c) & \lean{LeanLB.G.bounds_evT}, \lean{LeanLB.G.apxOK_sound}, \lean{LeanLB.G.certOK_sound} &
+LB/G/Approx.lean: 31, 79, 148\\
+Lemma~\ref{lem:III-8.12}(d), (e) & \lean{LeanLB.G.opA_sound}, \lean{LeanLB.G.prod_err}; \lean{LeanLB.G.abA_sound} &
+LB/G/Approx.lean: 161, 128; 209\\
+Lemma~\ref{lem:III-8.12}(f) & \lean{LeanLB.rot_cycPoint}, \lean{LeanLB.cycShift} & LB/G/Cyclo.lean: 46, 16\\
+Lemma~\ref{lem:III-8.13} & \lean{LeanLB.G.lowerBound}, \lean{LeanLB.G.convexSigns_of_convexPosition} &
+LB/G/Bridge.lean: 74, 23\\
+& \lean{LeanLB.G.card_le_of_check}, \lean{LeanLB.G.runDP_sound'}, \lean{LeanLB.G.gpOK_sound} & LB/G/Sound.lean: 186,
+153, 254\\
+& \lean{LeanLB.G.checkAll}, \lean{LeanLB.G.gpOK} & LB/G/Checker.lean: 55, 65\\
+& \lean{LeanLB.G.opA}, \lean{LeanLB.G.abA}, \lean{LeanLB.G.opA_cyc} & LB/G/Approx.lean: 116, 121, 124\\
+Def.~\ref{def:III-8.15} & \lean{Model56.rotLab}, \lean{Model56.bit}, \lean{Model56.chi}, \lean{Model56.det};
+\lean{Model56.table} & M56/Main.lean: 35, 24, 28, 21; M56/Data.lean: 10\\
+Prop.~\ref{prop:III-8.2} & \lean{Model56.model56} & M56/Theorem.lean: 73\\
+Prop.~\ref{prop:III-8.2}(i) & \lean{Model56.rot_ok} & M56/Main.lean: 59\\
+Prop.~\ref{prop:III-8.2}(ii) & \lean{Model56.gp_sound}, \lean{Model56.gpOk}; \lean{Model56.gp_all} &
+M56/GPCheck.lean: 136, 43; M56/Theorem.lean: 12\\
+Prop.~\ref{prop:III-8.2}(iii) & \lean{Model56.not_realizable}, \lean{Model56.sign_all}, \lean{Model56.abs_rot},
+\lean{Model56.G_okey}, \lean{Model56.rows_ok}, \lean{Model56.rows_cancel}, \lean{Model56.rows_len} & M56/Main.lean:
+343, 321, 161, 168, 106, 117, 119\\
+Lemma~\ref{lem:III-8.16} & \lean{Model56.T_sum} & M56/Main.lean: 205\\
+Lemma~\ref{lem:III-8.17} & \lean{Model56.three_lt}, \lean{Model56.row_lt} & M56/Main.lean: 210, 275\\
+\end{longtable}}

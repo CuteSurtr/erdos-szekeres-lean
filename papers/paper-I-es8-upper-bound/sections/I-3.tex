@@ -1,0 +1,943 @@
+% Unit I-3 of Paper I (papers/paper-I-es8-upper-bound/sections/I-3.tex): the reduction behind ES(8) <= 310, i.e. the
+% projective chart, the minimum-slope partition and the population composition (steps A1.1-A1.3 of inv/PLAN.md 3.1).
+% Writer draft of 4 December 2026.
+% Sources (repository, branch main @ 997b1f3c9; every declaration was read at the line given in tab:I-3.map):
+%   ErdosSzekeres/Omission/{ProjectiveTransfer,Realization,ListGeometry,PlanarChains,Subsets,MinimumSlope,SlopePartition,
+%   CupExtension,ThreeChain,Partition,PopulationBounds}.lean; ErdosSzekeres/HMPT/{Projective,ProjectedCaps}.lean;
+%   ErdosSzekeres/Suk/{FourPoint,TriangleMembership,SupportingLines,OrientationClique,CoordinateNormalization,
+%   Reflection}.lean; ErdosSzekeres/ConvexCycleCuts.lean; ErdosSzekeres/Vendor/ErdosSzekeresConvex/Sorting.lean:1-5, 129;
+%   ErdosSzekeres.lean:37-43 (default library imports); scripts/AxiomAudit.lean (audit list); math.md:242-245, 497-567;
+%   RESULTS.md:73-89, 93, 108-112, 121; docs/THIRD_PARTY.md:7-16, 126-163; inv/PLAN.md 2.1-2.3, 3.1 (A1.1-A1.3), 7.1
+%   (R-A3: the docstring of ResidualBound and the stale proof-map sentence of THIRD_PARTY.md:138-139 are not quoted;
+%   R-P6: math.md's composition with 190 and 122 is not quoted); inv/CRITIC.md 4.2 and 6 (item 2), 10 (A1);
+%   inv/inv-A-es8-upper.md 3.1, 4.3.
+% Labels of row B5 (RESULTS.md:121): the propositions and the theorem quote the status cell in full, the lemmas its first
+%   sentence; library lemmas outside ErdosSzekeres.Omission are "Lean-checked (as part of <theorem>, row B5)", as in
+%   S-DEF (sec:S-DEF.labels). Every theorem named in a label is in the CI audit list; tab:I-3.map marks with a dagger
+%   the named theorems that are not in that list.
+% refs out: sec:I-4 sec:I-6 sec:S-DEF.points sec:S-DEF.caps sec:S-DEF.labels def:S-DEF.orient
+%   lem:S-DEF.orient def:S-DEF.gp def:S-DEF.convex def:S-DEF.forces def:S-DEF.config def:S-DEF.cap
+%   lem:S-DEF.consecutive lem:S-DEF.es
+% Labels defined here: sec:I-3 sec:I-3.convex sec:I-3.chart sec:I-3.partition sec:I-3.composition sec:I-3.map
+%   lem:I-3.fourpoint lem:I-3.triangle lem:I-3.positive cor:I-3.eightcup def:I-3.chart lem:I-3.chartids
+%   lem:I-3.pullback lem:I-3.rootcap lem:I-3.rotation prop:I-3.chart def:I-3.chartbound cor:I-3.chartbound
+%   lem:I-3.consecutive def:I-3.junction def:I-3.restrict lem:I-3.restrict def:I-3.minslope lem:I-3.minslope
+%   lem:I-3.parts lem:I-3.chord lem:I-3.replace lem:I-3.threechain lem:I-3.sevencup prop:I-3.partition def:I-3.bounds
+%   thm:I-3.composition tab:I-3.map
+
+\section{The reduction to balanced and residual configurations}\label{sec:I-3}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section proves the reduction on which the bound $\ES(8)\le310$ rests (Theorem~\ref{thm:I-3.composition}). Call
+an ordered configuration \emph{balanced} if it has no $7$-cap and no $7$-cup and its point set contains no convex
+octagon, and \emph{residual} if it has no $6$-cap, its point set contains no convex octagon and it has no junction
+(Definition~\ref{def:I-3.junction}). If every balanced configuration has at most $B$ points and every residual
+configuration has at most $R$ points, where $B+R\ge1$, then every point set in general position without a convex
+octagon has at most $B+R+1$ points, and $B+R+2$ points force a convex octagon. The index of the
+repository~\cite{Repo} summarises the method in these words: ``A projective map removes one point of an octagon-free
+set, and the rest splits into a balanced and a residual configuration. If these have at most B and R points, every
+octagon-free set has at most B + R + 1 points'' (\dirn{RESULTS.md}, lines 84--85). The proof has three steps.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{The projective chart} (\S\ref{sec:I-3.chart}). After a linear change of coordinates, the leftmost point
+  $a$ of an octagon-free set $S$ is deleted, and the other points are mapped by a projective map $\Phi_a$. The image is
+  an ordered configuration of $|S|-1$ points without a $7$-cap whose point set contains no convex octagon
+  (Proposition~\ref{prop:I-3.chart}).
+\item \emph{The minimum-slope partition} (\S\ref{sec:I-3.partition}). Such a configuration, if it has at least two
+  points, splits into a balanced part and a residual part (Proposition~\ref{prop:I-3.partition}).
+\item \emph{The composition} (\S\ref{sec:I-3.composition}). The two population bounds add up; the deleted point adds
+  one, and the step from a bound on octagon-free sets to a forcing statement adds one more
+  (Theorem~\ref{thm:I-3.composition}).
+\end{enumerate}
+Section~\ref{sec:I-3.convex} collects the facts on convex position that these steps use, and \S\ref{sec:I-3.map} lists
+the Lean declarations with their files and lines. The bounds $B=187$ and $R=121$ that the proof of $\ES(8)\le310$ uses
+are the subject of \S\S\ref{sec:I-4}--\ref{sec:I-6}.
+
+\paragraph{Credit.} The index of the repository credits the method as follows: ``The omission method, the original
+state catalogs, the projective reduction, the minimum-slope partition and substantial parts of the geometric
+formalization come from Michael Schroeder's version-1 archive'' for his preprint~\cite{Sch26}, and ``They are adapted
+foundations of every bound in this section, not independently discovered methods'' (\dirn{RESULTS.md}, lines 75--76
+and 78--79). Most Lean modules behind this section adapt code of that archive under the MIT licence: the module of the
+root-and-chart argument, and eight modules on planar chains, list geometry, minimum slopes, subsets and junctions, the
+extension of a cup by one point, the slope partition, the three-chain lemma and the complete partition. The file
+\dirn{docs/THIRD_PARTY.md} lists them with their changes (lines 126--163) and ends that list with: ``The source method
+is credited; these ports are not claimed as independently discovered geometric arguments.'' (lines 162--163). The
+adapted root-and-chart argument uses the library's projective lemmas from its formalization of the theorem of Holmsen,
+Nassajian Mojarrad, Pach and Tardos~\cite{HMPT20} (row~B2 of the index) and the normalisation of coordinates from the
+library's formalization of Suk's theorem~\cite{Suk17} (row~B1; \dirn{docs/THIRD_PARTY.md}, lines 133--134); that
+normalisation uses a lemma from the Lean prerequisites that the library adapts from~\cite{SneedFeedRepo}
+(\dirn{docs/THIRD_PARTY.md}, lines 7--16). The repository's written account
+of the two lemmas is \dirn{math.md}, \S3.3 (lines 497--546). Our proofs follow the Lean proofs.
+
+\paragraph{Status.} Every Lean declaration named in this section is in the default library build of the repository,
+which the hosted continuous-integration (CI) workflow compiles. The declarations of the omission development (those in
+the directory \dirn{ErdosSzekeres/Omission}) belong to row~B5 of the index, ``The geometric omission rows behind
+A1--A7: balanced and residual geometry, projective transfer, minimum-slope partition, Baek's block bound, additional
+and coupled residual rows, the residual32 rows and the population composition'', whose status is ``Lean-checked
+(library, CI). The larger row bundles in \texttt{experiments/} were checked locally, as their records state''
+(\dirn{RESULTS.md}, line~121). No declaration named in this section lies in such a bundle. The two propositions and
+the theorem below carry this status in full; the lemmas and corollaries whose Lean declarations belong to row~B5 carry
+its first sentence. A lemma from another part of the library that the Lean proofs of row~B5 use is labelled
+``Lean-checked (as part of \dots, row~B5)'', with the theorem of row~B5 whose Lean proof uses it
+(\S\ref{sec:S-DEF.labels}). Every theorem that a status label of this section names is in the list of the CI axiom audit
+(\dirn{scripts/AxiomAudit.lean}); Table~\ref{tab:I-3.map} marks the theorems named in the Lean fields that are not in
+that list. Our proofs are expositions of the Lean proofs: written, not refereed.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Convex position from orientations}\label{sec:I-3.convex}
+
+We use the definitions of \S\S\ref{sec:S-DEF.points}--\ref{sec:S-DEF.caps}: orientation
+(Definition~\ref{def:S-DEF.orient}), general position (Definition~\ref{def:S-DEF.gp}), convex position and convex
+$k$-gons (Definition~\ref{def:S-DEF.convex}), forcing (Definition~\ref{def:S-DEF.forces}), ordered configurations
+(Definition~\ref{def:S-DEF.config}), caps and cups (Definition~\ref{def:S-DEF.cap}). We write $\conv(A)$ for the convex
+hull of $A$. Recall that a subset of a set in convex position is in convex position, and that $\orient(p,q,r)$ is
+unchanged under cyclic permutations of $p,q,r$, changes its sign when two of them are exchanged, and vanishes when two
+of them coincide (Lemma~\ref{lem:S-DEF.orient}). For fixed $p,q$ the map $r\mapsto\orient(p,q,r)$ is affine:
+$\orient(p,q,\sum_i\lambda_ir_i)=\sum_i\lambda_i\orient(p,q,r_i)$ whenever $\sum_i\lambda_i=1$.
+
+\begin{lemma}[four-point reduction]\label{lem:I-3.fourpoint}
+Let $T$ be a finite point set.
+\begin{enumerate}[label=(\alph*)]
+\item If every subset of $T$ with at most four points is in convex position, then $T$ is in convex position.
+\item If $|T|\ge4$ and every four-element subset of $T$ is in convex position, then $T$ is in convex position.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{ErdosSzekeres.Omission.Partition.forces_of_population_bounds},
+row~B5)}{(a) \lean{ErdosSzekeres.Suk.convexPosition_of_subsets_card_le_four}; (b)
+\lean{ErdosSzekeres.Suk.convexPosition_of_four_subsets}}{\dirn{ErdosSzekeres/Suk/FourPoint.lean}}
+
+\begin{proof}
+(a) Suppose that some $t\in T$ lies in $\conv(T\setminus\{t\})$. By Carath\'eodory's theorem in the plane, $t$ lies in
+the convex hull of a set $A\subseteq T\setminus\{t\}$ with at most three points. (The Lean proof takes for $A$ a set of
+least size with $t\in\conv(A)$; such a set is affinely independent, so it has at most $2+1$ points.) The set
+$A\cup\{t\}\subseteq T$ has at most four points, and its point $t$ lies in the convex hull of its other points. So
+$A\cup\{t\}$ is not in convex position, contrary to the hypothesis.
+
+(b) A subset $X\subseteq T$ with $|X|\le4$ is contained in a four-element subset $Y$ of $T$, because $|T|\ge4$. The set
+$Y$ is in convex position by hypothesis, hence so is $X$. Now apply~(a).
+\end{proof}
+
+\begin{lemma}[points in a triangle]\label{lem:I-3.triangle}
+Let $x,y,z$ be points with $D=\orient(x,y,z)\ne0$, and let $w$ be a point. Then $w\in\conv\{x,y,z\}$ if and only if
+\[
+  D\,\orient(x,y,w)\ge0,\qquad D\,\orient(y,z,w)\ge0\qquad\text{and}\qquad D\,\orient(z,x,w)\ge0.
+\]
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{ErdosSzekeres.Omission.Partition.forces_of_population_bounds},
+row~B5)}{\lean{ErdosSzekeres.Suk.mem_triangle_iff_orient_products}}{\dirn{ErdosSzekeres/Suk/TriangleMembership.lean}}
+
+\begin{proof}
+Expanding the definition of orientation gives the two identities
+\begin{gather*}
+  D\,w=\orient(y,z,w)\,x+\orient(z,x,w)\,y+\orient(x,y,w)\,z,\\
+  \orient(y,z,w)+\orient(z,x,w)+\orient(x,y,w)=D.
+\end{gather*}
+If the three products are nonnegative, then the numbers $\orient(y,z,w)/D$, $\orient(z,x,w)/D$ and $\orient(x,y,w)/D$
+are nonnegative, they sum to $1$, and $w$ is the corresponding convex combination of $x,y,z$; so
+$w\in\conv\{x,y,z\}$. Conversely, let $w=\lambda_xx+\lambda_yy+\lambda_zz$ with nonnegative $\lambda_x,\lambda_y,\lambda_z$
+that sum to $1$. Since $r\mapsto\orient(x,y,r)$ is affine and $\orient(x,y,x)=\orient(x,y,y)=0$, we get
+$\orient(x,y,w)=\lambda_zD$, hence $D\,\orient(x,y,w)=\lambda_zD^2\ge0$. In the same way $\orient(y,z,w)=\lambda_xD$ and
+$\orient(z,x,w)=\lambda_yD$, by the cyclic symmetry of the orientation.
+\end{proof}
+
+\begin{lemma}[positive orientations give convex position]\label{lem:I-3.positive}
+\begin{enumerate}[label=(\alph*)]
+\item Let $a,b,c,d$ be points such that $\orient(a,b,c)$, $\orient(a,b,d)$, $\orient(a,c,d)$ and $\orient(b,c,d)$ are
+  positive. Then $\{a,b,c,d\}$ is in convex position.
+\item Let $k\ge4$, and let $q_1,\dots,q_k$ be pairwise distinct points with $\orient(q_i,q_j,q_l)>0$ for all
+  $1\le i<j<l\le k$. Then $\{q_1,\dots,q_k\}$ is a convex $k$-gon. Hence every point set that contains
+  $q_1,\dots,q_k$ contains a convex $k$-gon.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{ErdosSzekeres.Omission.Partition.forces_of_population_bounds},
+row~B5)}{(a) \lean{ErdosSzekeres.Suk.convexPosition_four_of_positive},
+\lean{ErdosSzekeres.Suk.convexPosition_of_strict_supports}; (b)
+\lean{ErdosSzekeres.Suk.convexPosition_of_positive_triples}, \lean{ErdosSzekeres.hasConvexNGon_of_positive_cycle},
+\lean{ErdosSzekeres.Suk.convexPosition_insert_of_positive_triples}}{\dirn{ErdosSzekeres/Suk/SupportingLines.lean},
+\dirn{ErdosSzekeres/Suk/OrientationClique.lean}, \dirn{ErdosSzekeres/ConvexCycleCuts.lean}}
+
+\begin{proof}
+(a) We follow the Lean proof, which gives each of the four points a strict supporting line. The four points are
+pairwise distinct, since two equal points would make one of the four orientations zero. For points $x,u,v$ and every
+point $r$, expanding gives $\orient(x,x+u-v,r)=\orient(x,u,r)+\orient(v,x,r)$. Put
+\begin{align*}
+  f_a(r)&=\orient(a,b,r)+\orient(d,a,r)=\orient(a,a+b-d,r),\\
+  f_b(r)&=\orient(b,c,r)+\orient(a,b,r)=\orient(b,b+c-a,r),\\
+  f_c(r)&=\orient(c,d,r)+\orient(b,c,r)=\orient(c,c+d-b,r),\\
+  f_d(r)&=\orient(d,a,r)+\orient(c,d,r)=\orient(d,d+a-c,r).
+\end{align*}
+Since an orientation is invariant under cyclic permutations and vanishes when two of its points coincide,
+\begin{align*}
+&f_a(b)=\orient(a,b,d),\quad f_a(c)=\orient(a,b,c)+\orient(a,c,d),\quad f_a(d)=\orient(a,b,d),\\
+&f_b(a)=\orient(a,b,c),\quad f_b(c)=\orient(a,b,c),\quad f_b(d)=\orient(b,c,d)+\orient(a,b,d),\\
+&f_c(a)=\orient(a,c,d)+\orient(a,b,c),\quad f_c(b)=\orient(b,c,d),\quad f_c(d)=\orient(b,c,d),\\
+&f_d(a)=\orient(a,c,d),\quad f_d(b)=\orient(a,b,d)+\orient(b,c,d),\quad f_d(c)=\orient(a,c,d),
+\end{align*}
+and all twelve values are positive, while $f_x(x)=0$ for each $x\in\{a,b,c,d\}$. Each $f_x$ is affine, so it is
+positive on the convex hull of the three points of $\{a,b,c,d\}$ other than $x$. Hence $x$ does not lie in that convex
+hull, and $\{a,b,c,d\}$ is in convex position.
+
+(b) Let $1\le i<j<l<m\le k$. The four orientations $\orient(q_i,q_j,q_l)$, $\orient(q_i,q_j,q_m)$,
+$\orient(q_i,q_l,q_m)$ and $\orient(q_j,q_l,q_m)$ are positive, so $\{q_i,q_j,q_l,q_m\}$ is in convex position by~(a).
+Every four-element subset of $Q=\{q_1,\dots,q_k\}$ has this form, and $|Q|=k\ge4$ because the points are pairwise
+distinct. By Lemma~\ref{lem:I-3.fourpoint}(b), $Q$ is in convex position, so it is a convex $k$-gon of every point set
+that contains it.
+\end{proof}
+
+In Lean, (b) is stated for points indexed by an arbitrary linearly ordered set; one of its forms adds a point that
+comes after all the others. After renumbering, both are the statement~(b).
+
+\begin{corollary}[eight-cups]\label{cor:I-3.eightcup}
+If an ordered configuration has an $8$-cup, then its point set contains a convex octagon.
+\end{corollary}
+\statusline{Lean-checked (library, CI) (row~B5)}{\lean{ErdosSzekeres.Omission.ListGeometry.hasNCup_octagon}}{%
+\dirn{ErdosSzekeres/Omission/ListGeometry.lean}}
+
+\begin{proof}
+The eight points of an $8$-cup have strictly increasing $x$-coordinates, so they are pairwise distinct, and every
+increasing triple of them has positive orientation (Definition~\ref{def:S-DEF.cap}). Apply
+Lemma~\ref{lem:I-3.positive}(b) with $k=8$.
+\end{proof}
+
+The Lean statement takes the $8$-cup in the form of Lemma~\ref{lem:I-3.consecutive} below (consecutive triples), and
+its proof first passes to all triples, as that lemma does.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The projective chart}\label{sec:I-3.chart}
+
+\begin{definition}[the chart]\label{def:I-3.chart}
+For a point $a$ let $D_a=\{p\in\mathbb{R}^2:\ p_x>a_x\}$ be the open half-plane to the right of~$a$, and define
+$\Phi_a\colon D_a\to\mathbb{R}^2$ by
+\[
+  \Phi_a(p)=\Bigl(\frac{p_y-a_y}{p_x-a_x},\ -\frac1{p_x-a_x}\Bigr).
+\]
+The $x$-coordinate of $\Phi_a(p)$ is the slope of the line through $a$ and $p$.
+\end{definition}
+
+\begin{lemma}[chart identities]\label{lem:I-3.chartids}
+Let $a$ be a point.
+\begin{enumerate}[label=(\alph*)]
+\item For $p,q\in D_a$,
+  \[
+    \Phi_a(q)_x-\Phi_a(p)_x=\frac{\orient(a,p,q)}{(p_x-a_x)(q_x-a_x)}.
+  \]
+  In particular, $\Phi_a(p)_x<\Phi_a(q)_x$ if and only if $\orient(a,p,q)>0$.
+\item For $p,q,r\in D_a$,
+  \[
+    \orient\bigl(\Phi_a(p),\Phi_a(q),\Phi_a(r)\bigr)=-\frac{\orient(p,q,r)}{(p_x-a_x)(q_x-a_x)(r_x-a_x)}.
+  \]
+  In particular, the orientation of $\Phi_a(p),\Phi_a(q),\Phi_a(r)$ is negative if and only if $\orient(p,q,r)>0$,
+  and it is nonzero if and only if $\orient(p,q,r)\ne0$.
+\item The map $\Psi_a(u,v)=(a_x-1/v,\ a_y-u/v)$, defined for $v\ne0$, satisfies $\Psi_a(\Phi_a(p))=p$ for every
+  $p\in D_a$. In particular, $\Phi_a$ is injective.
+\item Let $R\subseteq D_a$ be a point set. If $R$ is in general position, then so is $\Phi_a(R)$, and
+  $|\Phi_a(R)|=|R|$. If $R\cup\{a\}$ is in general position, then the points of $\Phi_a(R)$ have pairwise distinct
+  $x$-coordinates.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{ErdosSzekeres.Omission.Partition.forces_of_population_bounds},
+row~B5)}{(a) \lean{ErdosSzekeres.HMPT.projectFrom_x_diff}, \lean{ErdosSzekeres.HMPT.projectFrom_x_lt_iff}; (b)
+\lean{ErdosSzekeres.HMPT.orient_projectFrom}, \lean{ErdosSzekeres.HMPT.orient_projectFrom_neg_iff},
+\lean{ErdosSzekeres.HMPT.orient_projectFrom_ne_zero_iff}; (c) \lean{ErdosSzekeres.HMPT.unproject_projectFrom},
+\lean{ErdosSzekeres.HMPT.projectFrom_injOn}; (d) \lean{ErdosSzekeres.HMPT.generalPosition_projectFrom},
+\lean{ErdosSzekeres.HMPT.projectFrom_distinct_x}}{\dirn{ErdosSzekeres/HMPT/Projective.lean},
+\dirn{ErdosSzekeres/HMPT/ProjectedCaps.lean}}
+
+\begin{proof}
+Write $p-a=(\alpha,\alpha')$, $q-a=(\beta,\beta')$ and $r-a=(\gamma,\gamma')$, so that $\alpha,\beta,\gamma>0$,
+$\Phi_a(p)=(\alpha'/\alpha,-1/\alpha)$, and similarly for $q$ and~$r$. We have $\orient(a,p,q)=\alpha\beta'-\alpha'\beta$.
+
+(a) $\Phi_a(q)_x-\Phi_a(p)_x=\beta'/\beta-\alpha'/\alpha=(\alpha\beta'-\alpha'\beta)/(\alpha\beta)$, and
+$\alpha\beta>0$.
+
+(b) By~(a) and the analogous computation of the second coordinates,
+\[
+  \Phi_a(q)-\Phi_a(p)=\Bigl(\frac{\orient(a,p,q)}{\alpha\beta},\ \frac{\beta-\alpha}{\alpha\beta}\Bigr),\qquad
+  \Phi_a(r)-\Phi_a(p)=\Bigl(\frac{\orient(a,p,r)}{\alpha\gamma},\ \frac{\gamma-\alpha}{\alpha\gamma}\Bigr),
+\]
+so $\orient(\Phi_a(p),\Phi_a(q),\Phi_a(r))=\bigl[\orient(a,p,q)(\gamma-\alpha)-\orient(a,p,r)(\beta-\alpha)\bigr]
+/(\alpha^2\beta\gamma)$. Substituting $\orient(a,p,q)=\alpha\beta'-\alpha'\beta$,
+$\orient(a,p,r)=\alpha\gamma'-\alpha'\gamma$ and $\orient(p,q,r)=(\beta-\alpha)(\gamma'-\alpha')-(\beta'-\alpha')(\gamma-\alpha)$
+and expanding shows that the bracket equals $-\alpha\,\orient(p,q,r)$. This gives the formula, and the two consequences
+follow because the denominator $\alpha\beta\gamma$ is positive.
+
+(c) $\Psi_a(\alpha'/\alpha,-1/\alpha)=(a_x+\alpha,\ a_y+\alpha')=p$.
+
+(d) Three distinct points of $\Phi_a(R)$ are the images of three distinct points $p,q,r$ of $R$. If $R$ is in general
+position, then $\orient(p,q,r)\ne0$ (Lemma~\ref{lem:S-DEF.orient}(b)), so the orientation of the three images is nonzero
+by~(b), and the images do not lie on one line. By~(c), $|\Phi_a(R)|=|R|$. Now let $R\cup\{a\}$ be in general position,
+and let $p\ne q$ be points of $R$ with $\Phi_a(p)_x=\Phi_a(q)_x$. Then $\orient(a,p,q)=0$ by~(a). But $a,p,q$ are
+pairwise distinct points of $R\cup\{a\}$ (since $a\notin D_a$), so their orientation is not zero, a contradiction.
+\end{proof}
+
+\begin{lemma}[convex polygons pull back through the chart]\label{lem:I-3.pullback}
+Let $a$ be a point, let $R\subseteq D_a$ be a point set in general position, and let $n\ge4$. If $\Phi_a(R)$ contains a
+convex $n$-gon, then $R$ contains a convex $n$-gon.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{ErdosSzekeres.Omission.Partition.forces_of_population_bounds},
+row~B5)}{\lean{ErdosSzekeres.HMPT.hasConvexNGon_of_projectFrom}, \lean{ErdosSzekeres.HMPT.convexPosition_of_projectFrom},
+\lean{ErdosSzekeres.HMPT.convexPosition_four_projectFrom_iff}}{\dirn{ErdosSzekeres/HMPT/Projective.lean}}
+
+\begin{proof}
+We first show:
+\begin{itemize}
+\item[$(\ast)$] \emph{If $p,q,r,s\in D_a$ and $\orient(p,q,r)$, $\orient(p,q,s)$, $\orient(p,r,s)$, $\orient(q,r,s)$
+  are nonzero, then $\{p,q,r,s\}$ is in convex position if and only if
+  $\{\Phi_a(p),\Phi_a(q),\Phi_a(r),\Phi_a(s)\}$ is.}
+\end{itemize}
+The four points $p,q,r,s$ are pairwise distinct, since each pair of them lies in one of the four triples, and a triple
+with two equal points has orientation zero. So $X=\{p,q,r,s\}$ is in convex position if and only if none of its points
+lies in the convex hull of the other three. By Lemma~\ref{lem:I-3.triangle}, applied to the three other points, whose
+orientation is nonzero, the statement ``$s\in\conv\{p,q,r\}$'' is equivalent to
+$\orient(p,q,r)\orient(p,q,s)\ge0$, $\orient(p,q,r)\orient(q,r,s)\ge0$ and $\orient(p,q,r)\orient(r,p,s)\ge0$, and
+similarly for $p$, $q$ and~$r$. Thus whether $X$ is in convex position depends only on the signs of products of two
+orientations of triples of points of~$X$. By Lemma~\ref{lem:I-3.chartids}(b), each orientation of three image points is
+the orientation of the three original points times a negative number, so each product of two image orientations is the
+corresponding product of original orientations times a positive number, and has the same sign. The images are four
+pairwise distinct points (Lemma~\ref{lem:I-3.chartids}(c)) whose four orientations are nonzero
+(Lemma~\ref{lem:I-3.chartids}(b)), so the same description applies to them, with the same signs. This proves $(\ast)$.
+The Lean proof writes the condition out as three alternatives on such products (the library's characterization of
+convex quadrilaterals, whose proof uses Lemma~\ref{lem:I-3.triangle}) and compares the two quadruples.
+
+Now let $T'\subseteq\Phi_a(R)$ be a convex $n$-gon, and let $U=\{p\in R:\ \Phi_a(p)\in T'\}$. Then $\Phi_a(U)=T'$ and
+$|U|=n$, since $\Phi_a$ is injective. Let $\{p,q,r,s\}\subseteq U$ have four elements. Its image is a four-element
+subset of $T'$, hence in convex position, and its four orientations are nonzero because $R$ is in general position.
+By $(\ast)$, $\{p,q,r,s\}$ is in convex position. Since $|U|=n\ge4$, Lemma~\ref{lem:I-3.fourpoint}(b) shows that $U$ is
+in convex position, so $U\subseteq R$ is a convex $n$-gon.
+\end{proof}
+
+\begin{lemma}[the root and a cap of the chart]\label{lem:I-3.rootcap}
+Let $a$ be a point and $k\ge3$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $p_1,\dots,p_k\in D_a$ satisfy $\Phi_a(p_1)_x<\Phi_a(p_2)_x<\dots<\Phi_a(p_k)_x$ and
+  $\orient(\Phi_a(p_i),\Phi_a(p_j),\Phi_a(p_l))<0$ for all $1\le i<j<l\le k$. Then every point set that contains
+  $a,p_1,\dots,p_k$ contains a convex $(k+1)$-gon.
+\item Let $S$ be a point set with $a\in S$ that contains no convex $(k+1)$-gon, let $R\subseteq S\cap D_a$, and let
+  $z_0,\dots,z_{m-1}$ be an ordered configuration all of whose points lie in $\Phi_a(R)$. Then this configuration has
+  no $k$-cap.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (library, CI) (row~B5)}{(a) \lean{ErdosSzekeres.Omission.root_cap_polygon}; (b)
+\lean{ErdosSzekeres.Omission.Configuration.no_cap_of_projected_image}}{%
+\dirn{ErdosSzekeres/Omission/ProjectiveTransfer.lean}}
+
+\begin{proof}
+(a) Put $q_0=a$ and $q_i=p_i$ for $1\le i\le k$. The points $p_1,\dots,p_k$ are pairwise distinct, because their images
+have pairwise distinct $x$-coordinates, and $a\ne p_i$ because $a\notin D_a$. For $1\le j<l\le k$ we have
+$\Phi_a(p_j)_x<\Phi_a(p_l)_x$, so $\orient(a,p_j,p_l)>0$ by Lemma~\ref{lem:I-3.chartids}(a). For $1\le i<j<l\le k$ we
+have $\orient(p_i,p_j,p_l)>0$ by Lemma~\ref{lem:I-3.chartids}(b). So every increasing triple of $q_0,\dots,q_k$ has
+positive orientation, and Lemma~\ref{lem:I-3.positive}(b), applied to these $k+1\ge4$ points, shows that
+$\{a,p_1,\dots,p_k\}$ is a convex $(k+1)$-gon of every point set that contains it.
+
+(b) Suppose that indices $f(1)<\dots<f(k)$ give a $k$-cap $z_{f(1)},\dots,z_{f(k)}$. Each $z_{f(i)}$ lies in
+$\Phi_a(R)$; choose $p_i\in R$ with $\Phi_a(p_i)=z_{f(i)}$. The $x$-coordinates of the points of an ordered
+configuration increase strictly, and every increasing triple of a cap is clockwise. By~(a), the set $S$, which contains
+$a$ and $p_1,\dots,p_k$, contains a convex $(k+1)$-gon, a contradiction.
+\end{proof}
+
+The library states~(a) for every cap size $k\ge3$; the root-deletion step below uses $k=7$.
+
+\begin{lemma}[normalising the coordinates]\label{lem:I-3.rotation}
+\begin{enumerate}[label=(\alph*)]
+\item For every point set $S$ in general position there is an invertible linear map $e$ of $\mathbb{R}^2$ such that
+  $e(S)$ is in general position and its points have pairwise distinct $x$-coordinates.
+\item If $e$ is an invertible linear map of $\mathbb{R}^2$ and a point set $S$ contains a convex $k$-gon, then $e(S)$
+  contains a convex $k$-gon.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{ErdosSzekeres.Omission.Partition.forces_of_population_bounds},
+row~B5)}{(a) \lean{ErdosSzekeres.Suk.exists_horizontal_image}, \lean{exists_rotation_hasDistinctX}; (b)
+\lean{ErdosSzekeres.HasConvexNGon.linearEquiv}}{\dirn{ErdosSzekeres/Suk/CoordinateNormalization.lean},
+\dirn{ErdosSzekeres/Vendor/ErdosSzekeresConvex/Sorting.lean}, \dirn{ErdosSzekeres/Suk/Reflection.lean}}
+
+\begin{proof}
+(a) The map is a rotation about the origin. For $t\in\mathbb{R}$ put $\gamma=1/\sqrt{1+t^2}$ and
+$\sigma=t/\sqrt{1+t^2}$, so that $\gamma^2+\sigma^2=1$, and let $e_t(x,y)=(\gamma x-\sigma y,\ \sigma x+\gamma y)$. For
+points $p\ne q$,
+\[
+  e_t(p)_x-e_t(q)_x=\frac{(p_x-q_x)-t\,(p_y-q_y)}{\sqrt{1+t^2}}.
+\]
+If this vanishes, then $p_y\ne q_y$ (otherwise also $p_x=q_x$, and $p=q$), and $t=(p_x-q_x)/(p_y-q_y)$. There are
+finitely many such quotients for $p,q\in S$; choose $t$ outside this finite set and put $e=e_t$. Then the points of
+$e(S)$ have pairwise distinct $x$-coordinates. The linear map $e$ has determinant $\gamma^2+\sigma^2=1$, so
+$\orient(e(p),e(q),e(r))=\det\bigl(e(q-p),e(r-p)\bigr)=\orient(p,q,r)$ for all points $p,q,r$; since $e$ is injective,
+$e(S)$ is in general position by Lemma~\ref{lem:S-DEF.orient}(b).
+
+(b) Let $T\subseteq S$ be a convex $k$-gon. Then $e(T)\subseteq e(S)$ has $k$ points, since $e$ is injective. If some
+$e(t)$, $t\in T$, lay in $\conv(e(T)\setminus\{e(t)\})$, then applying the linear map $e^{-1}$, which maps convex
+combinations to convex combinations and $e(T)\setminus\{e(t)\}$ onto $T\setminus\{t\}$, would give
+$t\in\conv(T\setminus\{t\})$. So $e(T)$ is in convex position.
+\end{proof}
+
+\begin{proposition}[root deletion]\label{prop:I-3.chart}
+Let $S$ be a nonempty point set in general position that contains no convex octagon, and let $n=|S|-1$. Then there are
+an invertible linear map $e$ of $\mathbb{R}^2$, a point $a\in e(S)$ such that $p_x>a_x$ for every
+$p\in e(S)\setminus\{a\}$, and an ordered configuration of $n$ points whose point set is
+$\Phi_a\bigl(e(S)\setminus\{a\}\bigr)$, which has no $7$-cap and whose point set contains no convex octagon.
+\end{proposition}
+\statusline{Lean-checked (library, CI). The larger row bundles in \texttt{experiments/} were checked locally, as their
+records state (row~B5)}{\lean{ErdosSzekeres.Omission.exists_cap_free_chart} (with
+\lean{ErdosSzekeres.Omission.IsRootDeletionChart}), \lean{ErdosSzekeres.Omission.exists_projective_chart},
+\lean{ErdosSzekeres.Omission.exists_configuration}}{\dirn{ErdosSzekeres/Omission/ProjectiveTransfer.lean},
+\dirn{docs/THIRD_PARTY.md}}
+
+\begin{proof}
+We follow the Lean proof, which first normalises the coordinates and then builds the chart.
+
+\emph{Normalisation.} Lemma~\ref{lem:I-3.rotation}(a) gives an invertible linear map $e$ such that $S'=e(S)$ is in
+general position and its points have pairwise distinct $x$-coordinates. We have $|S'|=|S|$, since $e$ is injective, and
+$S'$ contains no convex octagon: otherwise $S=e^{-1}(S')$ would contain one, by Lemma~\ref{lem:I-3.rotation}(b) applied
+to $e^{-1}$.
+
+\emph{The root.} Let $a$ be the point of $S'$ with the least $x$-coordinate; it is unique because the $x$-coordinates
+are pairwise distinct. Put $R=S'\setminus\{a\}$. Then $p_x>a_x$ for every $p\in R$, that is, $R\subseteq D_a$, and
+$|R|=|S|-1=n$.
+
+\emph{The chart.} The set $R\cup\{a\}=S'$ is in general position. By Lemma~\ref{lem:I-3.chartids}(d), the points of
+$\Phi_a(R)$ have pairwise distinct $x$-coordinates, $\Phi_a(R)$ is in general position, and $|\Phi_a(R)|=|R|=n$.
+Listing the points of $\Phi_a(R)$ by increasing $x$-coordinate gives an ordered configuration of $n$ points whose point
+set is $\Phi_a(R)$ (see the remark after Definition~\ref{def:S-DEF.config}).
+
+\emph{No $7$-cap.} Apply Lemma~\ref{lem:I-3.rootcap}(b) with $k=7$ to the set $S'$, which contains $a$ and no convex
+octagon, to $R\subseteq S'\cap D_a$, and to this configuration.
+
+\emph{No convex octagon.} If $\Phi_a(R)$ contained a convex octagon, then $R$ would contain one by
+Lemma~\ref{lem:I-3.pullback} (with $n=8\ge4$; $R\subseteq D_a$ is in general position), and so would $S'\supseteq R$.
+\end{proof}
+
+\begin{definition}[chart bound]\label{def:I-3.chartbound}
+Let $B\in\mathbb{N}$. The \emph{chart bound $B$} is the statement that every ordered configuration without a $7$-cap
+whose point set contains no convex octagon has at most $B$ points.
+\end{definition}
+
+\begin{corollary}[from the chart bound to forcing]\label{cor:I-3.chartbound}
+Let $B\in\mathbb{N}$ and suppose that the chart bound $B$ holds. Then every point set in general position that contains
+no convex octagon has at most $B+1$ points, and $B+2$ points force a convex octagon.
+\end{corollary}
+\statusline{Lean-checked (library, CI) (row~B5)}{\lean{ErdosSzekeres.Omission.avoiding_card_le_of_asymmetric_bound},
+\lean{ErdosSzekeres.Omission.forces_of_asymmetric_bound}}{\dirn{ErdosSzekeres/Omission/ProjectiveTransfer.lean}}
+
+\begin{proof}
+Let $S$ be a point set in general position without a convex octagon. If $S$ is empty, then $|S|=0\le B+1$. Otherwise
+Proposition~\ref{prop:I-3.chart} gives an ordered configuration of $|S|-1$ points without a $7$-cap whose point set
+contains no convex octagon; by the chart bound, $|S|-1\le B$. For the second statement, let $S$ be a point set in
+general position with $|S|\ge B+2$. If $S$ contained no convex octagon, then $|S|\le B+1$ by the first statement; so $S$
+contains a convex octagon.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The minimum-slope partition}\label{sec:I-3.partition}
+
+Throughout this subsection, $c=(p_0,\dots,p_{n-1})$ is an ordered configuration (Definition~\ref{def:S-DEF.config}),
+$P(c)=\{p_0,\dots,p_{n-1}\}$ is its point set, and $O(i,j,l)=\orient(p_i,p_j,p_l)$ for indices $i,j,l$. Since $c$ is an
+ordered configuration, $O(i,j,l)\ne0$ for $i<j<l$: every increasing triple of indices is either counterclockwise
+($O>0$) or clockwise ($O<0$). Indices $i_1<\dots<i_k$ \emph{form a $k$-cap} (a \emph{$k$-cup}) of $c$ if
+$p_{i_1},\dots,p_{i_k}$ is a $k$-cap (a $k$-cup) in the sense of Definition~\ref{def:S-DEF.cap}, that is, if
+$O(i_r,i_s,i_t)<0$ (respectively ${}>0$) for all $1\le r<s<t\le k$. For a set $X\subseteq\{0,\dots,n-1\}$, a cap or a
+cup \emph{in $X$} is one whose indices all lie in~$X$.
+
+\begin{lemma}[consecutive-triple criterion]\label{lem:I-3.consecutive}
+Let $k\ge3$ and let $i_1<\dots<i_k$ be indices of~$c$. They form a $k$-cup of $c$ if and only if
+$O(i_r,i_{r+1},i_{r+2})>0$ for $1\le r\le k-2$, and a $k$-cap if and only if $O(i_r,i_{r+1},i_{r+2})<0$ for
+$1\le r\le k-2$.
+\end{lemma}
+\statusline{Lean-checked (library, CI) (row~B5)}{\lean{ErdosSzekeres.Omission.ListGeometry.cup_list_all},
+\lean{ErdosSzekeres.Omission.ListGeometry.cap_list_all}, \lean{ErdosSzekeres.Omission.ListGeometry.hasCup_of_list},
+\lean{ErdosSzekeres.Omission.ListGeometry.hasCap_of_list}, \lean{ErdosSzekeres.Omission.ListGeometry.listCup_of_hasCup},
+\lean{ErdosSzekeres.Omission.ListGeometry.listCap_of_hasCap}}{\dirn{ErdosSzekeres/Omission/ListGeometry.lean},
+\dirn{ErdosSzekeres/Omission/PlanarChains.lean}}
+
+\begin{proof}
+The conditions are necessary by definition. For sufficiency we follow the Lean proof, which applies
+Lemma~\ref{lem:S-DEF.consecutive}(b) to the points $p_{i_1},\dots,p_{i_k}$, which have strictly increasing
+$x$-coordinates, and to the property ``positive orientation'' (for cups), respectively ``negative orientation'' (for
+caps), of their increasing triples. Each property satisfies the hypothesis of Lemma~\ref{lem:S-DEF.consecutive}(b):
+for positive orientations this is Lemma~\ref{lem:S-DEF.consecutive}(a); for negative orientations, the form of
+Lemma~\ref{lem:S-DEF.consecutive}(a) with $\le0$ gives $\le0$ for the two triples of its conclusion, whose orientations are
+nonzero because $c$ is an ordered configuration. Lemma~\ref{lem:S-DEF.consecutive}(b) then gives the sign on every
+increasing triple.
+\end{proof}
+
+The Lean proofs of this subsection work with lists of indices whose consecutive triples have the required orientation
+(the lists of Lemma~\ref{lem:I-3.consecutive}), while the statements of Proposition~\ref{prop:I-3.partition} and of the
+population bounds use all triples; Lemma~\ref{lem:I-3.consecutive} is the link in both directions. We use it to lengthen
+caps and cups: indices with counterclockwise consecutive triples form a cup, and indices with clockwise consecutive
+triples form a cap. We also use it in this form: $c$ has no $7$-cap if and only if there are no indices
+$i_1<\dots<i_7$ whose five consecutive triples are clockwise, and an $8$-cup, which by
+Corollary~\ref{cor:I-3.eightcup} gives a convex octagon in $P(c)$, is the same as eight indices whose six consecutive
+triples are counterclockwise.
+
+\begin{definition}[junctions; balanced and residual configurations]\label{def:I-3.junction}
+Let $X\subseteq\{0,\dots,n-1\}$ and let $u$ be an index of $c$. A \emph{junction of $c$ at $u$ within $X$} is a pair
+consisting of a $6$-cup of $c$ in $X$ whose last index is $u$ and a $5$-cap of $c$ in $X$ whose first index is $u$. The
+configuration $c$ \emph{has no junction} if there is no junction of $c$ at any index within $\{0,\dots,n-1\}$. The
+configuration $c$ is \emph{balanced} if it has no $7$-cap and no $7$-cup and $P(c)$ contains no convex octagon; it is
+\emph{residual} if it has no $6$-cap, $P(c)$ contains no convex octagon and $c$ has no junction.
+\end{definition}
+
+These are the notions of \dirn{math.md}, lines 242--245. The two chains of a junction share only the index $u$, since
+the indices of the cup are at most $u$ and those of the cap at least~$u$. In Lean the two chains are lists of indices
+with the required orientation on consecutive triples, which is the same by Lemma~\ref{lem:I-3.consecutive}, and the
+two classes of configurations appear as the hypotheses of the population bounds (Definition~\ref{def:I-3.bounds}).
+
+\begin{definition}[restriction]\label{def:I-3.restrict}
+Let $X\subseteq\{0,\dots,n-1\}$ have the elements $x_0<x_1<\dots<x_{m-1}$. The \emph{restriction} of $c$ to $X$ is the
+ordered configuration $c|_X=(p_{x_0},p_{x_1},\dots,p_{x_{m-1}})$ of $m=|X|$ points.
+\end{definition}
+
+It is an ordered configuration because its points are some of the points of $c$, taken in the same order.
+
+\begin{lemma}[restrictions]\label{lem:I-3.restrict}
+Let $X\subseteq\{0,\dots,n-1\}$ and $k\in\mathbb{N}$.
+\begin{enumerate}[label=(\alph*)]
+\item $P(c|_X)=\{p_x:\ x\in X\}$. If $P(c)$ contains no convex octagon, then $P(c|_X)$ contains none.
+\item If $c$ has no $k$-cup in $X$, then $c|_X$ has no $k$-cup. If $c$ has no $k$-cap in $X$, then $c|_X$ has no
+  $k$-cap.
+\item If $c$ has no junction at any index within $X$, then $c|_X$ has no junction.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (library, CI) (row~B5)}{(a) \lean{ErdosSzekeres.Omission.Subsets.restrict_image},
+\lean{ErdosSzekeres.Omission.Subsets.restrict_no_octagon}; (b) \lean{ErdosSzekeres.Omission.Subsets.restrict_no_cup},
+\lean{ErdosSzekeres.Omission.Subsets.restrict_no_cap}; (c)
+\lean{ErdosSzekeres.Omission.Subsets.no_junction_restrict}}{\dirn{ErdosSzekeres/Omission/Subsets.lean}}
+
+\begin{proof}
+The map $r\mapsto x_r$ is strictly increasing, and the point with index $r$ of $c|_X$ is $p_{x_r}$. (a) The first
+statement is the definition, and $P(c|_X)\subseteq P(c)$. (b) If indices $r_1<\dots<r_k$ form a $k$-cup of $c|_X$, then
+$x_{r_1}<\dots<x_{r_k}$ form a $k$-cup of $c$ in $X$, since both consist of the same points; the same holds for caps.
+(c) In the same way, a junction of $c|_X$ at $r$ gives a junction of $c$ at $x_r$ within $X$, with the same points.
+\end{proof}
+
+\begin{definition}[minimum-slope partition]\label{def:I-3.minslope}
+For points $p,q$ with $p_x\ne q_x$ let $\operatorname{slope}(p,q)=(q_y-p_y)/(q_x-p_x)$; thus
+$\operatorname{slope}(p,q)=\operatorname{slope}(q,p)$. Let $n\ge2$. A \emph{minimum-slope choice} for $c$ is a map $m$
+from $\{0,\dots,n-1\}$ to itself such that, for every index $u$, $m(u)\ne u$ and
+$\operatorname{slope}(p_u,p_{m(u)})\le\operatorname{slope}(p_u,p_v)$ for every index $v\ne u$. Given $m$, put
+\begin{align*}
+  U&=\{u:\ u<m(u)\}, & L&=\{u:\ m(u)<u\}, & G&=\{u\in U:\ \text{$c$ has a junction at $u$ within $U$}\},\\
+  H&=L\cup G, & T&=U\setminus G.
+\end{align*}
+We call $H$ the \emph{balanced part} and $T$ the \emph{residual part}.
+\end{definition}
+
+So $m(u)$ is an index at which the slope from $p_u$ to the other points of $c$ is least; ties are allowed. The set $U$
+consists of the indices whose chosen neighbour lies to the right, and $L$ of those whose chosen neighbour lies to the
+left.
+
+\begin{lemma}[minimum slopes]\label{lem:I-3.minslope}
+\begin{enumerate}[label=(\alph*)]
+\item If $n\ge2$, then $c$ has a minimum-slope choice.
+\item For points $p,q,r$ with $p_x<q_x<r_x$,
+  $\orient(p,q,r)=(q_x-p_x)(r_x-q_x)\bigl(\operatorname{slope}(q,r)-\operatorname{slope}(p,q)\bigr)$.
+\end{enumerate}
+Let $m$ be a minimum-slope choice for $c$, and let $u<v$ be indices.
+\begin{enumerate}[label=(\alph*),resume]
+\item If $v<m(v)$, then $O(u,v,m(v))<0$.
+\item If $m(u)<u$, then $O(m(u),u,v)>0$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (library, CI) (row~B5)}{(a) \lean{ErdosSzekeres.Omission.MinimumSlope.exists_min_neighbors};
+(b) \lean{ErdosSzekeres.Omission.MinimumSlope.orientation_middle}; (c)
+\lean{ErdosSzekeres.Omission.MinimumSlope.cap_to_right}; (d)
+\lean{ErdosSzekeres.Omission.MinimumSlope.cup_from_left}}{\dirn{ErdosSzekeres/Omission/MinimumSlope.lean}}
+
+\begin{proof}
+(a) For each index $u$ the set of indices $v\ne u$ is finite and, as $n\ge2$, nonempty; the slopes
+$\operatorname{slope}(p_u,p_v)$ are defined because the $x$-coordinates are pairwise distinct. Let $m(u)$ be an index
+$v\ne u$ at which the least slope is attained.
+
+(b) $\orient(p,q,r)=\det(q-p,r-p)=\det(q-p,r-q)=(q_x-p_x)(r_y-q_y)-(q_y-p_y)(r_x-q_x)$, which is the right-hand side.
+
+(c) Since $u\ne v$, the choice of $m(v)$ gives
+$\operatorname{slope}(p_v,p_{m(v)})\le\operatorname{slope}(p_v,p_u)=\operatorname{slope}(p_u,p_v)$. The indices
+$u<v<m(v)$ have increasing $x$-coordinates, so by~(b)
+\[
+  O(u,v,m(v))=\bigl((p_v)_x-(p_u)_x\bigr)\bigl((p_{m(v)})_x-(p_v)_x\bigr)
+  \bigl(\operatorname{slope}(p_v,p_{m(v)})-\operatorname{slope}(p_u,p_v)\bigr)\le0,
+\]
+and $O(u,v,m(v))\ne0$ because $c$ is an ordered configuration. Hence $O(u,v,m(v))<0$.
+
+(d) Since $v\ne u$, $\operatorname{slope}(p_u,p_{m(u)})\le\operatorname{slope}(p_u,p_v)$. The indices $m(u)<u<v$ have
+increasing $x$-coordinates, so by~(b)
+$O(m(u),u,v)=\bigl((p_u)_x-(p_{m(u)})_x\bigr)\bigl((p_v)_x-(p_u)_x\bigr)
+\bigl(\operatorname{slope}(p_u,p_v)-\operatorname{slope}(p_{m(u)},p_u)\bigr)\ge0$, using
+$\operatorname{slope}(p_{m(u)},p_u)=\operatorname{slope}(p_u,p_{m(u)})$; it is nonzero, hence positive.
+\end{proof}
+
+\begin{lemma}[the two parts]\label{lem:I-3.parts}
+Let $n\ge2$, suppose that $c$ has no $7$-cap, and let $m$ be a minimum-slope choice for $c$, with $U,L,G,H,T$ as in
+Definition~\ref{def:I-3.minslope}.
+\begin{enumerate}[label=(\alph*)]
+\item $U\cap L=\emptyset$ and $U\cup L=\{0,\dots,n-1\}$; $H\cap T=\emptyset$ and $H\cup T=\{0,\dots,n-1\}$. Hence
+  $n=|H|+|T|$.
+\item $c$ has no $6$-cap in $U$, and none in~$T$.
+\item $c$ has no junction at any index within $T$.
+\item $c$ has no $7$-cap in $H$.
+\item For every $s\in G$ there are indices $x_1<x_2<x_3<x_4<x_5<s<q<r_3<r_4<r_5<r_6$ such that $x_1,\dots,x_5,s$ form a
+  $6$-cup of $c$, $s,q,r_3,r_4,r_5,r_6$ form a $6$-cap of $c$, and $q\in U$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (library, CI) (row~B5)}{(a) \lean{ErdosSzekeres.Omission.SlopePartition.partition_cover},
+\lean{ErdosSzekeres.Omission.SlopePartition.partition_disjoint}, \lean{ErdosSzekeres.Omission.SlopePartition.parts_cover},
+\lean{ErdosSzekeres.Omission.Partition.parts_disjoint}; (b)
+\lean{ErdosSzekeres.Omission.SlopePartition.upper_no_six_cap},
+\lean{ErdosSzekeres.Omission.SlopePartition.residual_no_six_cap}; (c)
+\lean{ErdosSzekeres.Omission.SlopePartition.residual_no_junction}; (d)
+\lean{ErdosSzekeres.Omission.SlopePartition.balanced_no_seven_cap}; (e)
+\lean{ErdosSzekeres.Omission.Partition.junction_chains}}{\dirn{ErdosSzekeres/Omission/SlopePartition.lean},
+\dirn{ErdosSzekeres/Omission/Partition.lean}}
+
+\begin{proof}
+(a) Since $m(u)\ne u$, every index lies in exactly one of $U$ and $L$. As $G\subseteq U$, an index in $L$ lies in $H$,
+and an index in $U$ lies in $G\subseteq H$ or in $U\setminus G=T$. Moreover $L\cap T\subseteq L\cap U=\emptyset$ and
+$G\cap T=\emptyset$. So $H$ and $T$ partition the indices, and $n=|H|+|T|$.
+
+(b) Let $i_1<\dots<i_6$ form a $6$-cap of $c$ with $i_6\in U$; the Lean proof uses only this property of the cap.
+Then $i_6<m(i_6)$, and Lemma~\ref{lem:I-3.minslope}(c), with $u=i_5$ and $v=i_6$, gives $O(i_5,i_6,m(i_6))<0$. The
+consecutive triples of the cap $i_1,\dots,i_6$ are clockwise, so by Lemma~\ref{lem:I-3.consecutive} the indices
+$i_1<\dots<i_6<m(i_6)$ form a $7$-cap, which $c$ does not have. So there is no $6$-cap in $U$, nor in $T\subseteq U$.
+
+(c) Suppose that $c$ has a junction at $u$ within $T$. The index $u$ belongs to both of its chains, so $u\in T\subseteq U$,
+and both chains lie in $T\subseteq U$. So $c$ has a junction at $u$ within $U$, that is, $u\in G$, which contradicts
+$u\in T=U\setminus G$.
+
+(d) $c$ has no $7$-cap at all.
+
+(e) Since $s\in G$, there is a junction of $c$ at $s$ within $U$: a $6$-cup $x_1<\dots<x_5<s$ in $U$ and a $5$-cap
+$s<q<r_3<r_4<r_5$ in $U$; in particular $q\in U$. As $r_5\in U$, the index $r_6=m(r_5)$ satisfies $r_5<r_6$, and
+Lemma~\ref{lem:I-3.minslope}(c) gives $O(r_4,r_5,r_6)<0$. By Lemma~\ref{lem:I-3.consecutive}, $s,q,r_3,r_4,r_5,r_6$
+form a $6$-cap. (The index $r_6$ need not lie in $U$.)
+\end{proof}
+
+\begin{lemma}[a cup and a point above its chord]\label{lem:I-3.chord}
+\begin{enumerate}[label=(\alph*)]
+\item Let $k\ge1$, let $P_0,\dots,P_{k+1}$ be a $(k+2)$-cup, and let $w$ be a point with
+  $(P_0)_x\le w_x\le(P_{k+1})_x$ and $\orient(P_0,P_{k+1},w)>0$. Then every point set that contains
+  $P_0,\dots,P_{k+1}$ and $w$ contains a convex $(k+3)$-gon.
+\item Let $s<a<b<d<v<u<t$ form a $7$-cup of $c$, and let $q$ be an index with $s<q<t$ and $O(s,q,t)<0$. Then $P(c)$
+  contains a convex octagon.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (library, CI) (row~B5)}{(a) \lean{ErdosSzekeres.Omission.CupExtension.cup_above_chord}; (b)
+\lean{ErdosSzekeres.Omission.CupExtension.cup7_cap3}}{\dirn{ErdosSzekeres/Omission/CupExtension.lean}}
+
+\begin{proof}
+(a) Let $0\le i<j\le k+1$. Expanding the definition of orientation gives the identity
+\begin{multline*}
+  \bigl((P_{k+1})_x-(P_0)_x\bigr)\orient(P_i,P_j,w)=\bigl((P_{k+1})_x-w_x\bigr)\orient(P_i,P_j,P_0)\\
+  +\bigl(w_x-(P_0)_x\bigr)\orient(P_i,P_j,P_{k+1})+\bigl((P_j)_x-(P_i)_x\bigr)\orient(P_0,P_{k+1},w).
+\end{multline*}
+Here $\orient(P_i,P_j,P_0)=\orient(P_0,P_i,P_j)$ is positive if $i\ge1$ and zero if $i=0$, and
+$\orient(P_i,P_j,P_{k+1})$ is positive if $j\le k$ and zero if $j=k+1$, because $P_0,\dots,P_{k+1}$ is a cup. The two
+coefficients in front of these terms are nonnegative by the hypothesis on $w_x$, and the last term is positive. As
+$(P_{k+1})_x>(P_0)_x$, we get $\orient(P_i,P_j,w)>0$. If $w=P_0$, this fails for $(i,j)=(0,1)$, since
+$\orient(P_0,P_1,P_0)=0$; if $w=P_i$ with $i\ge1$, it fails for $(0,i)$. So $w$ differs from all $P_i$, which are
+pairwise distinct as their $x$-coordinates increase. The sequence $P_0,\dots,P_{k+1},w$ of $k+3\ge4$ points therefore
+has positive orientation on every increasing triple, and by Lemma~\ref{lem:I-3.positive}(b) the set
+$\{P_0,\dots,P_{k+1},w\}$ is a convex $(k+3)$-gon of every point set that contains it.
+
+(b) Apply~(a) with $k=5$ to the cup $p_s,p_a,p_b,p_d,p_v,p_u,p_t$ and the point $w=p_q$. Its $x$-coordinate lies
+between those of $p_s$ and $p_t$, as $s<q<t$, and $\orient(p_s,p_t,p_q)=-O(s,q,t)>0$.
+\end{proof}
+
+\begin{lemma}[replacement rules]\label{lem:I-3.replace}
+Let $a<b<d<e$ be indices of $c$.
+\begin{enumerate}[label=(\alph*)]
+\item If $O(a,b,d)$ and $O(b,d,e)$ are both positive, then so are $O(a,b,e)$ and $O(a,d,e)$; if both are negative,
+  then so are $O(a,b,e)$ and $O(a,d,e)$.
+\item If $O(a,b,e)>0$ and $O(b,d,e)<0$, then $O(a,b,d)>0$.
+\item If $O(a,b,d)>0$ and $O(a,d,e)<0$, then $O(b,d,e)<0$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (library, CI) (row~B5)}{(a) \lean{ErdosSzekeres.Omission.ThreeChain.four}; (b)
+\lean{ErdosSzekeres.Omission.ThreeChain.left_replace}; (c)
+\lean{ErdosSzekeres.Omission.ThreeChain.right_replace}}{\dirn{ErdosSzekeres/Omission/ThreeChain.lean},
+\dirn{ErdosSzekeres/Omission/PlanarChains.lean}}
+
+\begin{proof}
+(a) This is Lemma~\ref{lem:S-DEF.consecutive}(a), applied to $p_a,p_b,p_d,p_e$; in the negative case we use its form
+with $\le0$ and the fact that the orientations of increasing triples of $c$ are nonzero. (b) If $O(a,b,d)$ were
+negative, then together with $O(b,d,e)<0$ part~(a) would give $O(a,b,e)<0$. (c) If $O(b,d,e)$ were positive, then
+together with $O(a,b,d)>0$ part~(a) would give $O(a,d,e)>0$.
+\end{proof}
+
+The next lemma is the core of the partition argument; \dirn{math.md} calls it the three-chain lemma (lines 542--545). We
+keep the letters of the Lean statement for the indices.
+
+\begin{lemma}[three chains]\label{lem:I-3.threechain}
+Suppose that $c$ has no $7$-cap and that $P(c)$ contains no convex octagon. Then there are no indices
+\[
+  x_1<x_2<x_3<x_4<x_5<s,\qquad s<q<r_3<r_4<r_5<r_6,\qquad s<a<b<d<v<u<t
+\]
+of $c$ with $q\ne t$ such that $x_1,\dots,x_5,s$ form a $6$-cup, $s,q,r_3,r_4,r_5,r_6$ form a $6$-cap, and
+$s,a,b,d,v,u,t$ form a $7$-cup of~$c$.
+\end{lemma}
+\statusline{Lean-checked (library, CI) (row~B5)}{\lean{ErdosSzekeres.Omission.ThreeChain.three_chain}}{%
+\dirn{ErdosSzekeres/Omission/ThreeChain.lean}}
+
+The two chains that start at $s$ may share indices; only $q=t$ is excluded. For example, in Case~1 below $q$ may be one
+of $a,b,d,v,u$.
+
+\begin{proof}
+Suppose that such indices exist. All orientations below are of increasing triples of indices, so each is either
+positive or negative. Two patterns are excluded throughout. Seven indices whose five consecutive triples are clockwise
+form a $7$-cap (Lemma~\ref{lem:I-3.consecutive}), which $c$ does not have. Eight indices whose six consecutive triples are
+counterclockwise form an $8$-cup, which gives a convex octagon in $P(c)$ (Lemma~\ref{lem:I-3.consecutive} and
+Corollary~\ref{cor:I-3.eightcup}). We write ``the $6$-cup'', ``the $6$-cap'' and ``the $7$-cup'' for the three chains of
+the hypothesis.
+
+\emph{Step 1: $O(x_5,s,q)>0$.} Otherwise $O(x_5,s,q)<0$, and the indices $x_5<s<q<r_3<r_4<r_5<r_6$ have clockwise
+consecutive triples: $(x_5,s,q)$, and four consecutive triples of the $6$-cap. This is an excluded $7$-cap.
+
+\emph{Step 2: $O(s,u,t)>0$,} because $s<u<t$ are indices of the $7$-cup.
+
+\emph{Case 1: $q<t$.} If $O(s,q,t)<0$, Lemma~\ref{lem:I-3.chord}(b), applied to the $7$-cup and the index $q$, gives a
+convex octagon in $P(c)$. If $O(s,q,t)>0$, the indices $x_1<\dots<x_5<s<q<t$ have counterclockwise consecutive triples:
+the four of the $6$-cup, $(x_5,s,q)$ by Step~1, and $(s,q,t)$. This is an excluded $8$-cup.
+
+\emph{Case 2: $t<q$.} If $O(u,t,q)>0$, the indices $s<a<b<d<v<u<t<q$ have counterclockwise consecutive triples (the five
+of the $7$-cup and $(u,t,q)$), an excluded $8$-cup. So $O(u,t,q)<0$.
+\begin{itemize}
+\item If $O(s,t,q)>0$: Lemma~\ref{lem:I-3.replace}(c), applied to $s<t<q<r_3$ with $O(s,t,q)>0$ and $O(s,q,r_3)<0$ (the
+  latter because the $6$-cap is a cap), gives $O(t,q,r_3)<0$. Then $u<t<q<r_3<r_4<r_5<r_6$ have clockwise consecutive
+  triples: $(u,t,q)$, $(t,q,r_3)$ and three of the $6$-cap. This is an excluded $7$-cap.
+\item If $O(s,t,q)<0$ and $O(s,u,q)<0$: Lemma~\ref{lem:I-3.replace}(b), applied to $x_5<s<u<q$ with $O(x_5,s,q)>0$
+  (Step~1) and $O(s,u,q)<0$, gives $O(x_5,s,u)>0$. Then $x_1<\dots<x_5<s<u<t$ have counterclockwise consecutive
+  triples: the four of the $6$-cup, $(x_5,s,u)$, and $(s,u,t)$ by Step~2. This is an excluded $8$-cup.
+\item If $O(s,t,q)<0$, $O(s,u,q)>0$ and $O(v,u,q)>0$: the indices $s<a<b<d<v<u<q$ have counterclockwise consecutive
+  triples (four of the $7$-cup and $(v,u,q)$), so they form a $7$-cup by Lemma~\ref{lem:I-3.consecutive}. Since $s<t<q$
+  and $O(s,t,q)<0$, Lemma~\ref{lem:I-3.chord}(b), applied to this $7$-cup and the index $t$, gives a convex octagon in
+  $P(c)$.
+\item If $O(s,t,q)<0$, $O(s,u,q)>0$ and $O(v,u,q)<0$: Lemma~\ref{lem:I-3.replace}(c), applied to $s<u<q<r_3$ with
+  $O(s,u,q)>0$ and $O(s,q,r_3)<0$, gives $O(u,q,r_3)<0$. Then $v<u<q<r_3<r_4<r_5<r_6$ have clockwise consecutive
+  triples: $(v,u,q)$, $(u,q,r_3)$ and three of the $6$-cap. This is an excluded $7$-cap.
+\end{itemize}
+Every case leads to a contradiction.
+\end{proof}
+
+\begin{lemma}[no $7$-cup in the balanced part]\label{lem:I-3.sevencup}
+Let $n\ge2$, suppose that $c$ has no $7$-cap and that $P(c)$ contains no convex octagon, and let $m$ be a minimum-slope
+choice for $c$, with $U,L,G,H$ as in Definition~\ref{def:I-3.minslope}. Let $s<a<b<d<v<u<t$ form a $7$-cup of $c$.
+Then:
+\begin{enumerate}[label=(\alph*)]
+\item $s\notin L$;
+\item $t\notin G$.
+\end{enumerate}
+Moreover:
+\begin{enumerate}[label=(\alph*),resume]
+\item $c$ has no $7$-cup in $H$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (library, CI) (row~B5)}{(a)
+\lean{ErdosSzekeres.Omission.Partition.seven_cup_start_not_lower}; (b)
+\lean{ErdosSzekeres.Omission.Partition.seven_cup_end_not_junction}; (c)
+\lean{ErdosSzekeres.Omission.Partition.balanced_no_seven_cup}}{\dirn{ErdosSzekeres/Omission/Partition.lean}}
+
+\begin{proof}
+(a) If $s\in L$, then $m(s)<s$, and Lemma~\ref{lem:I-3.minslope}(d), with $u=s$ and $v=a$, gives $O(m(s),s,a)>0$. The
+indices $m(s)<s<a<b<d<v<u<t$ then have counterclockwise consecutive triples, so they form an $8$-cup
+(Lemma~\ref{lem:I-3.consecutive}), and $P(c)$ contains a convex octagon by Corollary~\ref{cor:I-3.eightcup}, a
+contradiction. (This part uses only the absence of convex octagons.)
+
+(b) If $t\in G$, Lemma~\ref{lem:I-3.parts}(e) gives a $6$-cap $t<q<r_3<r_4<r_5<r_6$ of $c$. If $O(u,t,q)>0$, the indices
+$s<a<b<d<v<u<t<q$ have counterclockwise consecutive triples and form an $8$-cup, which gives a convex octagon. If
+$O(u,t,q)<0$, the indices $u<t<q<r_3<r_4<r_5<r_6$ have clockwise consecutive triples and form a $7$-cap. Both are
+excluded.
+
+(c) Suppose that $s<a<b<d<v<u<t$ form a $7$-cup of $c$ in $H$. The proof uses only that its first and last indices
+lie in $H=L\cup G$. By~(a), $s\in G$, and by~(b), $t\in L$. Lemma~\ref{lem:I-3.parts}(e), applied at $s$, gives indices
+$x_1<\dots<x_5<s<q<r_3<\dots<r_6$ such that $x_1,\dots,x_5,s$ form a $6$-cup, $s,q,r_3,\dots,r_6$ form a $6$-cap, and
+$q\in U$. Since $t\in L$ and $U\cap L=\emptyset$ (Lemma~\ref{lem:I-3.parts}(a)), $q\ne t$. Now
+Lemma~\ref{lem:I-3.threechain} gives a contradiction.
+\end{proof}
+
+\begin{proposition}[minimum-slope partition]\label{prop:I-3.partition}
+Let $c$ be an ordered configuration of $n\ge2$ points without a $7$-cap whose point set contains no convex octagon.
+Then there are disjoint sets $H,T\subseteq\{0,\dots,n-1\}$ with $H\cup T=\{0,\dots,n-1\}$, so that $n=|H|+|T|$, such
+that
+\begin{enumerate}[label=(\alph*)]
+\item $c|_H$ has no $7$-cap and no $7$-cup, and its point set contains no convex octagon;
+\item $c|_T$ has no $6$-cap, its point set contains no convex octagon, and it has no junction.
+\end{enumerate}
+That is, $c|_H$ is balanced and $c|_T$ is residual (Definition~\ref{def:I-3.junction}).
+\end{proposition}
+\statusline{Lean-checked (library, CI). The larger row bundles in \texttt{experiments/} were checked locally, as their
+records state (row~B5)}{\lean{ErdosSzekeres.Omission.Partition.exists_partition}}{%
+\dirn{ErdosSzekeres/Omission/Partition.lean}, \dirn{docs/THIRD_PARTY.md}}
+
+\begin{proof}
+Lemma~\ref{lem:I-3.minslope}(a) gives a minimum-slope choice $m$; let $H$ and $T$ be the balanced and the residual part
+(Definition~\ref{def:I-3.minslope}). By Lemma~\ref{lem:I-3.parts}(a), $H$ and $T$ are disjoint, their union is
+$\{0,\dots,n-1\}$, and $n=|H|+|T|$.
+
+(a) $c$ has no $7$-cap in $H$ (Lemma~\ref{lem:I-3.parts}(d)) and no $7$-cup in $H$ (Lemma~\ref{lem:I-3.sevencup}), so
+$c|_H$ has neither, by Lemma~\ref{lem:I-3.restrict}(b); its point set contains no convex octagon by
+Lemma~\ref{lem:I-3.restrict}(a).
+
+(b) $c$ has no $6$-cap in $T$ (Lemma~\ref{lem:I-3.parts}(b)) and no junction within $T$
+(Lemma~\ref{lem:I-3.parts}(c)). By Lemma~\ref{lem:I-3.restrict}(b) and~(c), $c|_T$ has no $6$-cap and no junction, and
+its point set contains no convex octagon by Lemma~\ref{lem:I-3.restrict}(a).
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The composition}\label{sec:I-3.composition}
+
+\begin{definition}[population bounds]\label{def:I-3.bounds}
+Let $B,R\in\mathbb{N}$. The \emph{balanced bound $B$} is the statement that every balanced ordered configuration
+(Definition~\ref{def:I-3.junction}) has at most $B$ points. The \emph{residual bound $R$} is the statement that every
+residual ordered configuration has at most $R$ points.
+\end{definition}
+
+\begin{theorem}[composition]\label{thm:I-3.composition}
+Let $B,R\in\mathbb{N}$ with $B+R\ge1$, and suppose that the balanced bound $B$ and the residual bound $R$ hold. Then:
+\begin{enumerate}[label=(\alph*)]
+\item the chart bound $B+R$ holds (Definition~\ref{def:I-3.chartbound});
+\item every point set in general position that contains no convex octagon has at most $B+R+1$ points;
+\item $B+R+2$ points force a convex octagon.
+\end{enumerate}
+\end{theorem}
+\statusline{Lean-checked (library, CI). The larger row bundles in \texttt{experiments/} were checked locally, as their
+records state (row~B5)}{(a) \lean{ErdosSzekeres.Omission.Partition.asymmetric_of_bounds}; (b)
+\lean{ErdosSzekeres.Omission.Partition.avoiding_card_le_of_population_bounds}; (c)
+\lean{ErdosSzekeres.Omission.Partition.forces_of_population_bounds}}{%
+\dirn{ErdosSzekeres/Omission/PopulationBounds.lean}}
+
+\begin{proof}
+(a) Let $c$ be an ordered configuration of $n$ points without a $7$-cap whose point set contains no convex octagon. If
+$n\le1$, then $n\le1\le B+R$. If $n\ge2$, Proposition~\ref{prop:I-3.partition} gives sets $H$ and $T$ with $n=|H|+|T|$
+such that $c|_H$ is balanced and $c|_T$ is residual; by the two bounds, $|H|\le B$ and $|T|\le R$, so $n\le B+R$.
+
+(b) and (c) follow from~(a) by Corollary~\ref{cor:I-3.chartbound}, with $B+R$ in place of $B$.
+\end{proof}
+
+By Lemma~\ref{lem:S-DEF.es}(c), statement~(c) says $\ES(8)\le B+R+2$. The hypothesis $B+R\ge1$ is used only for
+configurations with at most one point, for which the partition is not defined (a minimum-slope choice needs two
+points). Of the two points that (c) adds to $B+R$, one is the point deleted in Proposition~\ref{prop:I-3.chart}, and the
+other is the step from ``at most $B+R+1$ points without a convex octagon'' to ``$B+R+2$ points force a convex octagon''.
+The end theorem of row~A1 applies~(c) with $B=187$ and $R=121$, which \S\S\ref{sec:I-4}--\ref{sec:I-6} establish:
+$187+121+2=310$. In the words of the index, ``every set of 310 points contains a convex octagon; an octagon-free set has
+at most 1 + 187 + 121 = 309 points'' (\dirn{RESULTS.md}, line~93).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Lean declarations of this section}\label{sec:I-3.map}
+
+Table~\ref{tab:I-3.map} lists, for each definition and statement of this section, the Lean declarations that state it,
+on branch \texttt{main}, commit \texttt{997b1f3c9}, with file and line. All are in the default library build. A
+dagger~$^\dagger$ marks a theorem that is not in the list of the CI axiom audit (\dirn{scripts/AxiomAudit.lean}); every
+other theorem of the table is in that list, and declarations marked ``definition'' are definitions. Each theorem marked
+with a dagger is used, directly or through other lemmas, in the Lean proof of the composition theorem
+(Theorem~\ref{thm:I-3.composition}(c)), which is in the list; the audit of a theorem reports the axioms of everything
+its proof uses. Three Lean forms differ in presentation from the text: the chart map of Definition~\ref{def:I-3.chart}
+is a function on the whole plane in Lean (division by zero gives zero in Lean), and this section uses it only on $D_a$;
+Lemma~\ref{lem:I-3.positive}(b) is stated in Lean for points indexed by any linearly ordered set; and inside the
+partition argument caps and cups are lists of indices with the required sign on consecutive triples
+(Lemma~\ref{lem:I-3.consecutive}).
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.55\linewidth}
+  >{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\caption{Lean declarations of \S\ref{sec:I-3}. Paths are relative to the root of the repository; OM stands for
+\dirn{ErdosSzekeres/Omission}, Suk for \dirn{ErdosSzekeres/Suk} and HMPT for \dirn{ErdosSzekeres/HMPT}.}%
+\label{tab:I-3.map}\\
+\toprule
+statement & Lean declaration(s) & file: line\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declaration(s) & file: line\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Lemma~\ref{lem:I-3.fourpoint} & (a) \lean{ErdosSzekeres.Suk.convexPosition_of_subsets_card_le_four}$^\dagger$; (b)
+\lean{ErdosSzekeres.Suk.convexPosition_of_four_subsets} & Suk/\dirn{FourPoint.lean}: 10, 40\\
+Lemma~\ref{lem:I-3.triangle} & \lean{ErdosSzekeres.Suk.mem_triangle_iff_orient_products} &
+Suk/\dirn{TriangleMembership.lean}: 39\\
+Lemma~\ref{lem:I-3.positive} & (a) \lean{ErdosSzekeres.Suk.convexPosition_four_of_positive},
+\lean{ErdosSzekeres.Suk.convexPosition_of_strict_supports}; (b)
+\lean{ErdosSzekeres.Suk.convexPosition_of_positive_triples}, \lean{ErdosSzekeres.hasConvexNGon_of_positive_cycle},
+\lean{ErdosSzekeres.Suk.convexPosition_insert_of_positive_triples} & Suk/\dirn{SupportingLines.lean}: 47, 28;
+Suk/\dirn{OrientationClique.lean}: 9, 48; \dirn{ErdosSzekeres/ConvexCycleCuts.lean}: 11\\
+Corollary~\ref{cor:I-3.eightcup} & \lean{ErdosSzekeres.Omission.ListGeometry.hasNCup_octagon} &
+OM/\dirn{ListGeometry.lean}: 101\\
+Definition~\ref{def:I-3.chart} & \lean{ErdosSzekeres.HMPT.projectFrom} (definition) & HMPT/\dirn{Projective.lean}: 11\\
+Lemma~\ref{lem:I-3.chartids} & (a) \lean{ErdosSzekeres.HMPT.projectFrom_x_diff}$^\dagger$,
+\lean{ErdosSzekeres.HMPT.projectFrom_x_lt_iff}$^\dagger$; (b) \lean{ErdosSzekeres.HMPT.orient_projectFrom},
+\lean{ErdosSzekeres.HMPT.orient_projectFrom_neg_iff}$^\dagger$,
+\lean{ErdosSzekeres.HMPT.orient_projectFrom_ne_zero_iff}$^\dagger$; (c) \lean{ErdosSzekeres.HMPT.unproject_projectFrom},
+\lean{ErdosSzekeres.HMPT.projectFrom_injOn}$^\dagger$; (d) \lean{ErdosSzekeres.HMPT.generalPosition_projectFrom},
+\lean{ErdosSzekeres.HMPT.projectFrom_distinct_x}$^\dagger$ & HMPT/\dirn{ProjectedCaps.lean}: 10, 17;
+HMPT/\dirn{Projective.lean}: 31, 47, 55, 17, 24, 62; HMPT/\dirn{ProjectedCaps.lean}: 23\\
+Lemma~\ref{lem:I-3.pullback} & \lean{ErdosSzekeres.HMPT.hasConvexNGon_of_projectFrom},
+\lean{ErdosSzekeres.HMPT.convexPosition_of_projectFrom}, \lean{ErdosSzekeres.HMPT.convexPosition_four_projectFrom_iff};
+the quadrilateral characterization \lean{ErdosSzekeres.Suk.convexPosition_four_iff_pair_separation} &
+HMPT/\dirn{Projective.lean}: 120, 99, 79; Suk/\dirn{Quadrilateral.lean}: 20\\
+Lemma~\ref{lem:I-3.rootcap} & (a) \lean{ErdosSzekeres.Omission.root_cap_polygon}; (b)
+\lean{ErdosSzekeres.Omission.Configuration.no_cap_of_projected_image} & OM/\dirn{ProjectiveTransfer.lean}: 22, 81\\
+Lemma~\ref{lem:I-3.rotation} & (a) \lean{ErdosSzekeres.Suk.exists_horizontal_image}, \lean{exists_rotation_hasDistinctX}$^\dagger$
+(top level, adapted from~\cite{SneedFeedRepo}); (b) \lean{ErdosSzekeres.HasConvexNGon.linearEquiv} &
+Suk/\dirn{CoordinateNormalization.lean}: 29; \dirn{ErdosSzekeres/Vendor/ErdosSzekeresConvex/Sorting.lean}: 129;
+Suk/\dirn{Reflection.lean}: 6\\
+Proposition~\ref{prop:I-3.chart} & \lean{ErdosSzekeres.Omission.exists_cap_free_chart};
+\lean{ErdosSzekeres.Omission.IsRootDeletionChart} (definition); \lean{ErdosSzekeres.Omission.exists_projective_chart},
+\lean{ErdosSzekeres.Omission.exists_configuration} & OM/\dirn{ProjectiveTransfer.lean}: 146, 137, 105, 54\\
+Definition~\ref{def:I-3.chartbound} & \lean{ErdosSzekeres.Omission.AsymmetricBound} (definition) &
+OM/\dirn{ProjectiveTransfer.lean}: 176\\
+Corollary~\ref{cor:I-3.chartbound} & \lean{ErdosSzekeres.Omission.avoiding_card_le_of_asymmetric_bound},
+\lean{ErdosSzekeres.Omission.forces_of_asymmetric_bound} & OM/\dirn{ProjectiveTransfer.lean}: 180, 191\\
+Lemma~\ref{lem:I-3.consecutive} & \lean{ErdosSzekeres.Omission.ListGeometry.cup_list_all},
+\lean{ErdosSzekeres.Omission.ListGeometry.cap_list_all}, \lean{ErdosSzekeres.Omission.ListGeometry.hasCup_of_list},
+\lean{ErdosSzekeres.Omission.ListGeometry.hasCap_of_list}, \lean{ErdosSzekeres.Omission.ListGeometry.listCup_of_hasCup},
+\lean{ErdosSzekeres.Omission.ListGeometry.listCap_of_hasCap}; via
+\lean{ErdosSzekeres.Omission.PlanarChains.chain3_all}, \lean{ErdosSzekeres.Omission.PlanarChains.positive_four},
+\lean{ErdosSzekeres.Omission.PlanarChains.negative_four} & OM/\dirn{ListGeometry.lean}: 39, 53, 69, 85, 128, 145;
+OM/\dirn{PlanarChains.lean}: 58, 23, 35\\
+Definition~\ref{def:I-3.junction} & \lean{ErdosSzekeres.Omission.Subsets.JunctionOn},
+\lean{ErdosSzekeres.Omission.Subsets.NoJunctionOn} (definitions); balanced and residual configurations: the hypotheses
+of \lean{ErdosSzekeres.Omission.Partition.BalancedBound} and \lean{ErdosSzekeres.Omission.Partition.ResidualBound}
+(definitions) &
+OM/\dirn{Subsets.lean}: 95, 100; OM/\dirn{Partition.lean}: 179, 186\\
+Definition~\ref{def:I-3.restrict} & \lean{ErdosSzekeres.Omission.Subsets.restrict} (definition) &
+OM/\dirn{Subsets.lean}: 12\\
+Lemma~\ref{lem:I-3.restrict} & (a) \lean{ErdosSzekeres.Omission.Subsets.restrict_image},
+\lean{ErdosSzekeres.Omission.Subsets.restrict_no_octagon}; (b) \lean{ErdosSzekeres.Omission.Subsets.restrict_no_cup},
+\lean{ErdosSzekeres.Omission.Subsets.restrict_no_cap}; (c) \lean{ErdosSzekeres.Omission.Subsets.no_junction_restrict} &
+OM/\dirn{Subsets.lean}: 103, 108, 114, 119, 125\\
+Definition~\ref{def:I-3.minslope} & \lean{ErdosSzekeres.Omission.MinimumSlope.slope},
+\lean{ErdosSzekeres.Omission.MinimumSlope.MinNeighbors}, \lean{ErdosSzekeres.Omission.SlopePartition.upper},
+\lean{ErdosSzekeres.Omission.SlopePartition.lower}, \lean{ErdosSzekeres.Omission.SlopePartition.junctions},
+\lean{ErdosSzekeres.Omission.SlopePartition.balancedPart}, \lean{ErdosSzekeres.Omission.SlopePartition.residualPart}
+(definitions); \lean{ErdosSzekeres.Omission.MinimumSlope.slope_symm} & OM/\dirn{MinimumSlope.lean}: 12, 39, 14;
+OM/\dirn{SlopePartition.lean}: 13, 15, 122, 127, 126\\
+Lemma~\ref{lem:I-3.minslope} & (a) \lean{ErdosSzekeres.Omission.MinimumSlope.exists_min_neighbors}; (b)
+\lean{ErdosSzekeres.Omission.MinimumSlope.orientation_middle}; (c)
+\lean{ErdosSzekeres.Omission.MinimumSlope.cap_to_right}; (d) \lean{ErdosSzekeres.Omission.MinimumSlope.cup_from_left} &
+OM/\dirn{MinimumSlope.lean}: 44, 25, 59, 69\\
+Lemma~\ref{lem:I-3.parts} & (a) \lean{ErdosSzekeres.Omission.SlopePartition.partition_cover},
+\lean{ErdosSzekeres.Omission.SlopePartition.partition_disjoint}, \lean{ErdosSzekeres.Omission.SlopePartition.parts_cover},
+\lean{ErdosSzekeres.Omission.Partition.parts_disjoint}; (b) \lean{ErdosSzekeres.Omission.SlopePartition.upper_no_six_cap},
+\lean{ErdosSzekeres.Omission.SlopePartition.residual_no_six_cap}; (c)
+\lean{ErdosSzekeres.Omission.SlopePartition.residual_no_junction}; (d)
+\lean{ErdosSzekeres.Omission.SlopePartition.balanced_no_seven_cap}; (e)
+\lean{ErdosSzekeres.Omission.Partition.junction_chains} & OM/\dirn{SlopePartition.lean}: 23, 28, 167, 66, 161, 148,
+178; OM/\dirn{Partition.lean}: 141, 15\\
+Lemma~\ref{lem:I-3.chord} & (a) \lean{ErdosSzekeres.Omission.CupExtension.cup_above_chord}; (b)
+\lean{ErdosSzekeres.Omission.CupExtension.cup7_cap3} & OM/\dirn{CupExtension.lean}: 15, 73\\
+Lemma~\ref{lem:I-3.replace} & (a) \lean{ErdosSzekeres.Omission.ThreeChain.four}; (b)
+\lean{ErdosSzekeres.Omission.ThreeChain.left_replace}; (c) \lean{ErdosSzekeres.Omission.ThreeChain.right_replace} &
+OM/\dirn{ThreeChain.lean}: 14, 38, 45\\
+Lemma~\ref{lem:I-3.threechain} & \lean{ErdosSzekeres.Omission.ThreeChain.three_chain} &
+OM/\dirn{ThreeChain.lean}: 54\\
+Lemma~\ref{lem:I-3.sevencup} & (a) \lean{ErdosSzekeres.Omission.Partition.seven_cup_start_not_lower}; (b)
+\lean{ErdosSzekeres.Omission.Partition.seven_cup_end_not_junction}; (c)
+\lean{ErdosSzekeres.Omission.Partition.balanced_no_seven_cup} & OM/\dirn{Partition.lean}: 48, 68, 95\\
+Proposition~\ref{prop:I-3.partition} & \lean{ErdosSzekeres.Omission.Partition.exists_partition} &
+OM/\dirn{Partition.lean}: 154\\
+Definition~\ref{def:I-3.bounds} & \lean{ErdosSzekeres.Omission.Partition.BalancedBound},
+\lean{ErdosSzekeres.Omission.Partition.ResidualBound} (definitions) & OM/\dirn{Partition.lean}: 179, 186\\
+Theorem~\ref{thm:I-3.composition} & (a) \lean{ErdosSzekeres.Omission.Partition.asymmetric_of_bounds}; (b)
+\lean{ErdosSzekeres.Omission.Partition.avoiding_card_le_of_population_bounds}; (c)
+\lean{ErdosSzekeres.Omission.Partition.forces_of_population_bounds} & OM/\dirn{PopulationBounds.lean}: 16, 35, 29\\
+\end{longtable}}

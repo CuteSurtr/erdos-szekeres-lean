@@ -1,0 +1,912 @@
+% Unit II-9 of Paper II ("Symmetric point sets and convex heptagons"): splits of heptagon-free sets and N(7,5,7),
+% RESULTS.md row C9. Writer draft of 4 December 2026.
+% Sources (repository, branch main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md:122-126, 140 (row C9), 181-182; R/SPLITLEAN20261201/README.md (all), src/Split/Main.lean,
+%   src/Split/Frame.lean, src/Split/Std.lean, src/Split/Theorems.lean (all lines), controls/*.lean, logs/controls.out;
+%   R/ES7SPLIT/README.md (head box, sections 1-4, 6, 7, 9) and proofs/split_theorem.md (all);
+%   R/SYMLEAN/mirror/ReductionThreeClasses.lean:3071-3098, 3117-3143 (MirrorOdd.capacity16, sortPt, cfg);
+%   ErdosSzekeres/OrientationConvexity.lean:31-41; ErdosSzekeres/Suk/FourPoint.lean:40; Suk/OrientationClique.lean:9;
+%   Suk/Reflection.lean:34-67; ErdosSzekeres/Basic.lean:58; R/MIRRORGEN20261201/src/MirrorGen/Main.lean:1-17, 370-560
+%   (uses of Lemma 2) and Theorem.lean:157-234; R/NOVELTY20261115/WATCH_1118.md:228-239 (section 2e);
+%   R/ETV7SAT20261113/README.md:20-40; inv/PLAN.md sections 2, 4 (outline row II-9, 4.8, 4.9), 6 (row "N5 <= 65, M(5;7)
+%   <= 36": "II-9 may mention N(7, 5, 7) <= 36 with the record's label"), 7 (R-C8, R-P3, R-L3, R-L10, R-N1, R-N2);
+%   inv/CRITIC.md (section 6 item 13, 8.2: add Javurek, 10 row C9); inv/inv-C-heptagons.md section C9;
+%   inv/inv-LIT-credits.md (C9); blocks S-DEF and S-MIRROR (referred to by label; S-MIRROR's hand-off: the bound
+%   N(7,4,7) <= 16 as written mathematics is cited from Baek's published theorem).
+% Lean names appear only in status lines and in Table tab:II-9.map (WRITING_RULES section 4).
+% refs out: sec:II-4, def:S-DEF.orient, def:S-DEF.gp, def:S-DEF.convex, def:S-DEF.config, def:S-DEF.cap,
+%   lem:S-DEF.orient, sec:S-DEF.labels, tab:S-DEF.notation, def:S-MIRROR.cap, def:S-MIRROR.etv, thm:S-MIRROR.baek,
+%   rem:S-MIRROR.baek-credit, thm:S-MIRROR.baek-lean, cor:S-MIRROR.baek23, rem:S-MIRROR.bridge, lem:S-MIRROR.orient,
+%   lem:S-MIRROR.cycle
+% Labels defined here: sec:II-9, sec:II-9.defs, sec:II-9.thms, sec:II-9.frame, sec:II-9.std, sec:II-9.proofs,
+%   sec:II-9.lean; def:II-9.far, def:II-9.split, def:II-9.zcap, def:II-9.deep, def:II-9.etv; lem:II-9.etvfun;
+%   thm:II-9.1 (Theorem 5), cor:II-9.1 (its last sentence), thm:II-9.2 (Theorem 6); rem:II-9.capz, rem:II-9.sharp,
+%   rem:II-9.bounds, rem:II-9.notlean, rem:II-9.credit, rem:II-9.checks; lem:II-9.image, lem:II-9.frame,
+%   rem:II-9.frame, lem:II-9.inframe, lem:II-9.transfer, lem:II-9.chains, lem:II-9.capcup, lem:II-9.baek,
+%   lem:II-9.convex, lem:II-9.union, prop:II-9.std, lem:II-9.etv, lem:II-9.low; tab:II-9.map.
+
+\section{Splits of heptagon-free sets and \texorpdfstring{$N(7,5,7)$}{N(7,5,7)}}\label{sec:II-9}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section treats row~C9 of the index \dirn{RESULTS.md}, the one row of this paper whose statement is not about
+symmetric sets. A \emph{split} of a point set $S$, seen from a far point $z$ (a point outside the convex hull of $S$, or
+a direction), is a partition $S=A\cup B$ such that every point of $B$ lies strictly on $z$'s side of every line through
+two points of $A$, and every point of $A$ lies strictly on the other side of every line through two points of $B$
+(Definition~\ref{def:II-9.split}). The row reads:
+\begin{quote}
+``Splits of heptagon-free sets: in a heptagon-free set of at least 33 points every nontrivial z-split is unbalanced
+(one part a convex chain of at most 6 points, the other at least 27 points with no z-5-cap or no z-5-cup); such a split
+exists for some 33-point set if and only if N(7, 5, 7) $\ge$ 27'' (\dirn{RESULTS.md}, line~140).
+\end{quote}
+Here $N(n,a,b)$ is the Erd\H{o}s--Tuza--Valtr function (Table~\ref{tab:S-DEF.notation} and
+Definition~\ref{def:S-MIRROR.etv}): the largest number of points of a set in general position with pairwise distinct
+$x$-coordinates that contains no $n$ points in convex position, no $a$-cap and no $b$-cup. The two statements are
+Theorems~5 and~6 of the record \dirn{archive/es7-2026-10-19/results/ES7SPLIT}; below they are
+Theorem~\ref{thm:II-9.1}, with its last sentence as Corollary~\ref{cor:II-9.1}, and Theorem~\ref{thm:II-9.2}. The index
+lists the case $(7,5,7)$ among its open problems: ``Whether N(7, 5, 7) = 26, the Erd\H{o}s--Tuza--Valtr case (7, 5,
+7), is open; C9 connects it with splits of heptagon-free sets.'' (\dirn{RESULTS.md}, lines 181--182.) The row belongs
+to this paper because the Lean proofs of the lower bounds of row~C8 (Section~\ref{sec:II-4}) use its Lemma~2
+(Lemma~\ref{lem:II-9.convex} below).
+
+\paragraph{Status and sources.} Row~C9 is labelled ``Lean-checked since 1 Dec, no hypotheses, no SAT input
+(SPLITLEAN20261201): Theorems 5 and 6, which this row states. The 27-point witness and the split counts are EXACT. Not
+refereed''. Both theorems are proved in the Lean development of the record
+\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201} (1~December 2026). Our proofs follow that development lemma by
+lemma. They are expositions, written and not refereed; the evidence for the statements is the Lean check as the record
+reports it. The written proof \dirn{archive/es7-2026-10-19/results/ES7SPLIT/proofs/split_theorem.md} (1~November 2026)
+is older. The Lean proof keeps its plan and its numbering, which we give in parentheses (the record's Lemma~0,
+Lemma~2, Lemma~3, Corollary~4 and Theorems~5 and~6), but it does without the written proof's Lemma~0$'$
+(Remark~\ref{rem:II-9.frame}) and proves only the part of Corollary~4 that the proofs use (Lemma~\ref{lem:II-9.union}).
+Sentences of \dirn{archive/es7-2026-10-19/results/ES7SPLIT/README.md} that call Theorems~5 and~6 not Lean-checked
+describe 1~November, as the update box at its head says. Lean names appear only in status lines and in
+Table~\ref{tab:II-9.map}, which gives the file and the line of every declaration named.
+
+\paragraph{Plan.} A map that keeps all orientation signs turns the order seen from the far point $z$ into the order of
+$x$-coordinates (the record's Lemma~0, Lemma~\ref{lem:II-9.frame}). In this \emph{standard frame} a split becomes a pair
+of sets in which $B$ lies below every line through two points of $A$ and $A$ above every line through two points of $B$
+(Lemma~\ref{lem:II-9.inframe}), and $z$-caps and $z$-cups become caps and cups (Lemma~\ref{lem:II-9.transfer}). A cap
+of the upper part together with a cup of the lower part is in convex position (the record's Lemma~3,
+Lemma~\ref{lem:II-9.capcup}). With Baek's bound $N(7,4,7)\le16$ (Lemma~\ref{lem:II-9.baek}) this leaves only the
+unbalanced cases of Theorem~5 (Proposition~\ref{prop:II-9.std}). For Theorem~6, the large part of a split gives $27$
+points as in $N(7,5,7)\ge27$; conversely, a cap of six points placed far below such $27$ points gives a split of a
+heptagon-free $33$-point set (the record's Lemma~2 and the bound of its Corollary~4, Lemmas~\ref{lem:II-9.convex}
+and~\ref{lem:II-9.union}).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Far points, splits, caps and cups}\label{sec:II-9.defs}
+
+General position, convex position and convex $k$-gons are as in Definitions~\ref{def:S-DEF.gp}
+and~\ref{def:S-DEF.convex}; a \emph{heptagon-free} set is a point set without a convex $7$-gon. For vectors $v,w$ we
+write $\det(v,w)=v_xw_y-v_yw_x$, so that $\orient(p,q,r)=\det(q-p,r-p)$ (Definition~\ref{def:S-DEF.orient}).
+
+\begin{definition}[far points]\label{def:II-9.far}
+A \emph{far point} is either a point $z\in\mathbb{R}^2$ or a \emph{direction}, a vector $d\in\mathbb{R}^2$ read as a
+point at infinity. For a far point $z$ and points $a,b$ put
+\[
+  \sigma_z(a,b)=\begin{cases}\orient(a,b,z)&\text{if $z$ is a point},\\
+    \det(b-a,d)=(b_x-a_x)d_y-(b_y-a_y)d_x&\text{if $z$ is a direction $d$}.\end{cases}
+\]
+A far point is \emph{outside} a finite point set $S$ if it is a point that does not lie in $\conv(S)$, or a direction
+$d\ne0$. For a far point $z$ and points $p,q$ we write $p\prec_z q$ if $\sigma_z(p,q)<0$.
+\end{definition}
+
+For every far point $z$ we have $\sigma_z(b,a)=-\sigma_z(a,b)$ and $\sigma_z(a,a)=0$ (Lemma~\ref{lem:S-DEF.orient}(a)
+for a point, the antisymmetry of $\det$ for a direction); so $p\prec_z q$ implies $p\ne q$ and excludes $q\prec_z p$. If
+$z$ is a point, then $\sigma_z(p,q)=\orient(z,p,q)$ by Lemma~\ref{lem:S-DEF.orient}(a), and $p\prec_z q$ means that, seen
+from $z$, the point $q$ lies clockwise from $p$. A direction $d$ behaves like a point far away in the direction $d$: for
+all points $a,b,c$ and every $t\in\mathbb{R}$,
+\[
+  \orient(a,b,c+td)=\det(b-a,\,c-a+td)=\orient(a,b,c)+t\,\sigma_d(a,b),
+\]
+so if $\sigma_d(a,b)\ne0$, the sign of $\orient(a,b,c+td)$ is that of $\sigma_d(a,b)$ for all large $t$. For the
+\emph{downward direction} $d=(0,-1)$ we have $\sigma_d(a,b)=a_x-b_x$, so $p\prec_d q$ if and only if $p_x<q_x$.
+
+\begin{definition}[$z$-splits]\label{def:II-9.split}
+Let $z$ be a far point and $S,A,B$ finite point sets. The pair $(A,B)$ is a \emph{$z$-split} of $S$, with \emph{upper
+part} $A$ and \emph{lower part} $B$, if $A\cup B=S$, $A\cap B=\emptyset$, and
+\begin{enumerate}[label=(S\arabic*)]
+\item $\orient(a,a',b)\,\sigma_z(a,a')>0$ for all $a,a'\in A$ with $a\ne a'$ and all $b\in B$;
+\item $\orient(b,b',a)\,\sigma_z(b,b')<0$ for all $b,b'\in B$ with $b\ne b'$ and all $a\in A$.
+\end{enumerate}
+The $z$-split is \emph{nontrivial} if $|A|\ge2$ and $|B|\ge2$.
+\end{definition}
+
+For a point $z$, (S1) says that $b$ and $z$ lie strictly on the same side of the line through $a$ and $a'$, and (S2)
+that $a$ and $z$ lie strictly on opposite sides of the line through $b$ and $b'$; for a direction, the side of $z$ is
+the side into which $d$ points, by the formula above. If $B\ne\emptyset$, (S1) gives $\sigma_z(a,a')\ne0$ for distinct
+$a,a'\in A$: the far point lies on no line through two points of $A$; likewise (S2) for $B$ if $A\ne\emptyset$. The
+definition does not ask for nonempty parts; the theorems below assume that both parts have at least two points. The
+record \dirn{archive/es7-2026-10-19/results/ES7SPLIT} (\S1) defines $z$-splits, $z$-caps and $z$-cups in words; the Lean
+definitions write those words with orientation determinants, as here
+(\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201/README.md}, \S1).
+
+\begin{definition}[$z$-caps and $z$-cups]\label{def:II-9.zcap}
+Let $z$ be a far point and $X$ a finite point set. $X$ is a \emph{$z$-cap} if
+$\orient(p,r,q)\,\sigma_z(p,r)<0$ for all $p,q,r\in X$ with $p\prec_z q$ and $q\prec_z r$, and a \emph{$z$-cup} if
+$\orient(p,r,q)\,\sigma_z(p,r)>0$ for all such $p,q,r$. For $k\in\mathbb{N}$, $X$ \emph{contains a $z$-$k$-cap}
+(a \emph{$z$-$k$-cup}) if some $k$-element subset of $X$ is a $z$-cap (a $z$-cup).
+\end{definition}
+
+For a point $z$: in every triple $p\prec_z q\prec_z r$ of a $z$-cap, the middle point $q$ lies strictly on the side of
+the chord through $p$ and $r$ that does not contain $z$; in a $z$-cup it lies strictly on the side of $z$. The three
+points of such a triple are pairwise distinct ($p\ne q$, $q\ne r$, and $p=r$ would give $p\prec_z q$ and $q\prec_z p$).
+So a set of at most two points is both a $z$-cap and a $z$-cup, and a subset of a $z$-cap (a $z$-cup) is again one.
+The record writes $\operatorname{cap}_z(X)$ and $\operatorname{cup}_z(X)$ for the largest numbers of points of a $z$-cap
+and of a $z$-cup contained in $X$.
+
+\begin{definition}[caps, cups, and deep below]\label{def:II-9.deep}
+\begin{enumerate}[label=(\alph*)]
+\item A finite point set $X$ is a \emph{cap} if $\orient(p,q,r)<0$ for all $p,q,r\in X$ with $p_x<q_x<r_x$, and a
+  \emph{cup} if $\orient(p,q,r)>0$ for all such $p,q,r$. $X$ \emph{contains a $k$-cap} (a \emph{$k$-cup}) if some
+  $k$-element subset of $X$ is a cap (a cup).
+\item Let $A$ and $B$ be finite point sets. $B$ lies \emph{deep below} $A$ if $\orient(a,a',b)<0$ for all $a,a'\in A$
+  with $a_x<a'_x$ and all $b\in B$, and $\orient(b,b',a)>0$ for all $b,b'\in B$ with $b_x<b'_x$ and all $a\in A$.
+\end{enumerate}
+\end{definition}
+
+For sets with pairwise distinct $x$-coordinates, (a) is Definition~\ref{def:S-DEF.cap}; points with equal
+$x$-coordinates are not constrained by~(a). Subsets of caps are caps and subsets of cups are cups. Part~(b) says that
+$B$ lies strictly below every non-vertical line through two points of $A$, and $A$ strictly above every non-vertical line
+through two points of $B$. Baek and Balko~\cite{BB25} say that $B$ is ``deep below'' $A$ when in addition every point of
+$B$ is lower than every point of $A$; that condition is not used here (ES7SPLIT, \S1). For the downward direction
+$d=(0,-1)$, the $d$-caps and $d$-cups are the caps and cups of~(a): if $p\prec_d q\prec_d r$, that is
+$p_x<q_x<r_x$, then $\sigma_d(p,r)=p_x-r_x<0$, so the $d$-cap condition $\orient(p,r,q)\,\sigma_d(p,r)<0$ reads
+$\orient(p,r,q)>0$, which is $\orient(p,q,r)<0$ by Lemma~\ref{lem:S-DEF.orient}(a); the cup case is the same with the
+signs reversed. A control file of the record checks this equivalence in Lean
+(\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201/controls/Ctl.lean}).
+
+\begin{definition}[the two sides of Theorem~6]\label{def:II-9.etv}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{$N(7,5,7)\ge27$} denotes the statement: there is a set of $27$ points in general position, with pairwise
+  distinct $x$-coordinates, that contains no $5$-cap and no convex $7$-gon.
+\item \emph{A heptagon-free $33$-point set with a nontrivial split exists} denotes the statement: there are a set $S$ of
+  $33$ points in general position without a convex $7$-gon, a far point $z$ outside $S$, and a $z$-split $(A,B)$ of $S$
+  with $|A|\ge2$ and $|B|\ge2$.
+\end{enumerate}
+\end{definition}
+
+The Lean statements use (a) as the definition. That (a) is the inequality $N(7,5,7)\ge27$ for the function of
+Definition~\ref{def:S-MIRROR.etv} is a written step:
+
+\begin{lemma}[the statement and the function]\label{lem:II-9.etvfun}
+Statement~(a) of Definition~\ref{def:II-9.etv} holds if and only if $N(7,5,7)\ge27$ for the Erd\H{o}s--Tuza--Valtr
+function of Definition~\ref{def:S-MIRROR.etv}. Hence its negation is $N(7,5,7)\le26$.
+\end{lemma}
+\statusline{written proof, not refereed}{none (the Lean statements use Definition~\ref{def:II-9.etv}(a)
+directly)}{\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201}}
+
+\begin{proof}
+By Definition~\ref{def:S-MIRROR.etv}, $N(7,5,7)$ is the largest number of points of a set in general position with
+pairwise distinct $x$-coordinates that contains no $7$ points in convex position, no $5$-cap and no $7$-cup; call such
+sets \emph{admissible}. The maximum exists by the theorem of Erd\H{o}s and Szekeres~\cite{ES35}, as recalled after that
+definition. A $7$-cup is in convex position: listed by increasing $x$-coordinate, all its increasing triples are
+counterclockwise, so Lemma~\ref{lem:S-MIRROR.cycle} (with $k=7$) shows that its seven points are in convex position.
+Hence a set as in~(a) contains no $7$-cup, so it is admissible, and $N(7,5,7)\ge27$. Conversely, if $N(7,5,7)\ge27$,
+some admissible set has at least $27$ points, and any $27$ of them form a set as in~(a): general position, pairwise
+distinct $x$-coordinates and the absence of $5$-caps and of convex $7$-gons pass to subsets.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The two theorems}\label{sec:II-9.thms}
+
+\begin{theorem}[splits of heptagon-free sets; the record's Theorem~5]\label{thm:II-9.1}
+Let $S$ be a point set in general position without a convex $7$-gon, with $|S|\ge33$. Let $z$ be a far point outside
+$S$, and let $(A,B)$ be a $z$-split of $S$ with $|A|\ge2$ and $|B|\ge2$. Then one of the following holds.
+\begin{enumerate}[label=(\alph*)]
+\item $B$ is a $z$-cap, $|B|\le6$, $B$ is in convex position and contains no $z$-$3$-cup; $|A|\ge|S|-6$, and $A$
+  contains a $z$-$4$-cap and no $z$-$5$-cap.
+\item $A$ is a $z$-cup, $|A|\le6$, $A$ is in convex position and contains no $z$-$3$-cap; $|B|\ge|S|-6$, and $B$
+  contains a $z$-$4$-cup and no $z$-$5$-cup.
+\end{enumerate}
+In particular one part is in convex position and has at most $6$ points, and the other has at least $|S|-6\ge27$ points.
+\end{theorem}
+\statusline{row~C9: ``Lean-checked since 1 Dec, no hypotheses, no SAT input (SPLITLEAN20261201): Theorems 5 and 6,
+which this row states. The 27-point witness and the split counts are EXACT. Not
+refereed''}{\lean{Split.split_theorem}}{\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201},
+\dirn{archive/es7-2026-10-19/results/ES7SPLIT}}
+
+The proof is in \S\ref{sec:II-9.proofs}.
+
+\begin{remark}[the record's form]\label{rem:II-9.capz}
+In the notation $\operatorname{cap}_z$, $\operatorname{cup}_z$ of the record, case~(a) says
+$(\operatorname{cap}_z(A),\operatorname{cup}_z(B))=(4,2)$ and case~(b) says $(2,4)$: in case~(a), $A$ contains a
+$z$-$4$-cap but no $z$-$5$-cap, hence no larger one, since subsets of $z$-caps are $z$-caps; $B$ contains no $z$-$3$-cup
+and, having at least two points, a $z$-cup of two points. This is the form in which the record states the theorem
+(ES7SPLIT, \S2); it is a one-line written consequence of Theorem~\ref{thm:II-9.1}. ``Unbalanced'' in row~C9 refers to the
+sizes $|B|\le6$ and $|A|\ge|S|-6$, or the reverse.
+\end{remark}
+
+\begin{corollary}[the last sentence of the record's Theorem~5]\label{cor:II-9.1}
+Assume that statement~(a) of Definition~\ref{def:II-9.etv} fails, that is, $N(7,5,7)\le26$
+(Lemma~\ref{lem:II-9.etvfun}). Let $S$ be a point set in general position without a convex $7$-gon, with $|S|\ge33$, let
+$z$ be a far point outside $S$, and let $(A,B)$ be a $z$-split of $S$. Then $|A|<2$ or $|B|<2$.
+\end{corollary}
+\statusline{record's label (\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201/README.md}, \S1, which lists this
+statement as the last sentence of Theorem~5): ``Lean-checked (Lean 4.24.0, Mathlib f897ebcf, axioms [propext,
+Classical.choice, Quot.sound], no hypotheses, no SAT input)''; the assumption that statement~(a) fails is part of the
+statement}{\lean{Split.no_split}}{\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201}}
+
+\begin{theorem}[splits and the case $(7,5,7)$; the record's Theorem~6]\label{thm:II-9.2}
+The following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item There are a set $S$ of $33$ points in general position without a convex $7$-gon, a far point $z$ outside $S$, and a
+  $z$-split $(A,B)$ of $S$ with $|A|\ge2$ and $|B|\ge2$.
+\item There is a set of $27$ points in general position, with pairwise distinct $x$-coordinates, that contains no
+  $5$-cap and no convex $7$-gon.
+\end{enumerate}
+By Lemma~\ref{lem:II-9.etvfun}, (ii) is the inequality $N(7,5,7)\ge27$ (a written step).
+\end{theorem}
+\statusline{row~C9: ``Lean-checked since 1 Dec, no hypotheses, no SAT input (SPLITLEAN20261201): Theorems 5 and 6,
+which this row states. The 27-point witness and the split counts are EXACT. Not
+refereed''}{\lean{Split.split_iff_etv}}{\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201},
+\dirn{archive/es7-2026-10-19/results/ES7SPLIT}}
+
+The proofs of Corollary~\ref{cor:II-9.1} and Theorem~\ref{thm:II-9.2} are in \S\ref{sec:II-9.proofs}.
+
+\begin{remark}[$32$ points; the split counts]\label{rem:II-9.sharp}
+The statement of Theorem~\ref{thm:II-9.1} with $|S|\ge32$ in place of $|S|\ge33$ is false, by the exact computations
+of the record. The record lists the nontrivial $z$-splits of its example sets (EXACT, as row~C9 says; ES7SPLIT, \S6). The classical $32$-point set of Erd\H{o}s and Szekeres~\cite{ES61} has six:
+the three partitions into its first $6$ and last $26$, its first $16$ and last $16$, and its first $26$ and last $6$
+points in $x$-order, each with both choices of the upper part. Their types
+$(|A|,|B|,\operatorname{cap}_z(A),\operatorname{cup}_z(B))$ are $(6,26,2,4)$ and $(26,6,4,2)$, twice each, and
+$(16,16,3,3)$, twice. The splits into two parts of $16$ points violate the conclusion of Theorem~\ref{thm:II-9.1}. The
+other example sets of the record have no nontrivial split: the mirror and the half-turn set of $32$ points, the
+threefold sets of $31$, $30$ and $27$ points, the sixfold set of $30$ points and the fourfold set of $28$ points. One of
+the record's Lean control files applies the Lean theorem to sets of $32$ points and must fail; it does
+(Remark~\ref{rem:II-9.checks}).
+\end{remark}
+
+\begin{remark}[what is known about $N(7,5,7)$]\label{rem:II-9.bounds}
+The lower bound $N(7,5,7)\ge E(7,5,7)=\binom50+\binom51+\binom52+\binom53=26$ comes from the block construction of
+Erd\H{o}s and Szekeres as extended by Erd\H{o}s, Tuza and Valtr (Remark~\ref{rem:S-MIRROR.baek-credit}(2); written
+proof, not refereed, in the record \dirn{archive/es7-2026-10-19/results/MIRRORETV}); it is not in Lean. With it,
+Theorem~\ref{thm:II-9.2} says that a heptagon-free $33$-point set with a nontrivial split exists if and only if the
+Erd\H{o}s--Tuza--Valtr conjecture fails in the case $(7,5,7)$, which is how the record ES7SPLIT states it. The
+cups--caps theorem of Erd\H{o}s and Szekeres~\cite{ES35} (every $\binom85+1$ points with pairwise distinct
+$x$-coordinates contain a $7$-cup or a $5$-cap) gives $N(7,5,7)\le\binom85=56$. The record
+\dirn{archive/es7-2026-10-19/results/ETV7SAT20261113}, which is not a row of the index, reports $N(7,5,7)\le36$ in its
+notation $M(5;7)$, defined there as ``largest set (general position, distinct x) with no 5-cap and no convex
+heptagon'' (by the proof of Lemma~\ref{lem:II-9.etvfun} this is $N(7,5,7)$). Record's label: ``The owner-model CNFs
+`exactly N points' are CERTIFIED unsatisfiable for N = 41 (two different clause sets), 40, 38 and 37 (\S6.2). The
+geometric statement follows by the written arguments of \S2 (PROVED there, not machine-checked)''; and ``36 is the
+final bound of this record; M(5; 7) $\le$ 35 is NOT established.'' It also records: ``Neither a proof nor a
+counterexample candidate (signotope or point set) was found at 27 points.'' Nothing in this section uses that record.
+\end{remark}
+
+\begin{remark}[what is not in Lean]\label{rem:II-9.notlean}
+The record ES7SPLIT also contains written proofs of a version of Theorem~\ref{thm:II-9.1} for convex $k$-gons (its
+Corollary~7), of a statement on hull vertices and convex hexagons (its Proposition~8), of a ``hexagon chord lemma'', and
+of the full formula of its Corollary~4, $\operatorname{gon}(S)=\max\{\operatorname{gon}(A),\operatorname{gon}(B),
+\operatorname{cap}_z(A)+\operatorname{cup}_z(B)\}$ for a $z$-split, where $\operatorname{gon}$ is the largest number of
+points in convex position. None of these is in Lean or in row~C9, and nothing here uses them; the Lean development has
+the two directions of that formula only in the forms of Lemmas~\ref{lem:II-9.capcup}, \ref{lem:II-9.convex}
+and~\ref{lem:II-9.union}. The record's $27$-point witness (\dirn{archive/es7-2026-10-19/results/ES7SPLIT/data/prop8b_witness27.txt}; EXACT, as
+row~C9 says) is a set of $27$ points in general position without a convex $7$-gon that has a vertex of its convex hull
+lying on no convex hexagon of the set; it belongs to Proposition~8. It is not a set as in Theorem~\ref{thm:II-9.2}(ii).
+\end{remark}
+
+\begin{remark}[credit and literature]\label{rem:II-9.credit}
+Splits extend Baek and Balko's notion ``deep below''~\cite{BB25} to an arbitrary far point and drop their condition on
+the $y$-coordinates (Definition~\ref{def:II-9.deep}). Lemmas~\ref{lem:II-9.convex} and~\ref{lem:II-9.capcup} (the
+record's Lemmas~2 and~3) are the cap--cup mechanism behind the construction of Erd\H{o}s and Szekeres~\cite{ES61};
+the record states them for an arbitrary far point (\dirn{archive/es7-2026-10-19/results/ES7SPLIT/proofs/split_theorem.md}, \S5). The bound $N(7,4,7)\le16$
+used for Theorem~\ref{thm:II-9.1} is Baek's theorem~\cite{Bae25} (Lemma~\ref{lem:II-9.baek}); Balko and Valtr had
+reported $N(7,4,7)=16$ from SAT computations (Remark~\ref{rem:S-MIRROR.baek-credit}(3)). The records call the direction
+from~(ii) to~(i) of Theorem~\ref{thm:II-9.2} ``the classical Erd\H{o}s--Tuza--Valtr gluing''~\cite{ETV96}; the project
+read the technical report~\cite{ETV93}, not the journal version.
+
+Two works are related. Baek and Balko's decomposable sets~\cite{BB25} are the nearest notion of a split; according to
+the records, their Theorem~8 is recursive and gives no statement about one split. The literature watch of
+18~November 2026 quotes Lemma~2 of Jav\r{u}rek's draft~\cite{Jav26}, which concerns the largest point sets without a
+convex $(n+1)$-gon that have a hull vertex on no convex $n$-gon, and says: ``This ties the same ETV case (7; 5, 7) to
+ES(7) by a projective map, through a different structure (an uncovered hull vertex, not a split).'' Its verdict is:
+``related (cite both); the z-split statement not found in this search'' (\dirn{archive/es7-2026-10-19/results/NOVELTY20261115/WATCH_1118.md},
+\S2e). The record ES7SPLIT (\S9, 1~November 2026) reports that for Theorem~5 and the direction from~(i) to~(ii) of
+Theorem~6 ``no matching prior result was found in the sources inspected''; the sources it did not inspect include the
+journal paper~\cite{ETV96} and the journal version~\cite{BB26} of Baek and Balko's paper. It adds: ``The argument for
+1 $\Rightarrow$ 2 is a short combination of the classical cap--cup mechanism with Baek's theorem, so it may well be known.
+Priority is not claimed.''
+\end{remark}
+
+\begin{remark}[checks reported by the record]\label{rem:II-9.checks}
+The record reports that the Lean files were compiled from source (66 modules, with the SHA-256 of every compiled source
+in its build log) and that its four control files behave as expected
+(\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201/README.md}, \S4, and its log
+\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201/logs/controls.out}). An axiom audit
+prints, for the two theorems and the corollary, only the three standard axioms that the label ``Lean-checked'' allows
+(\S\ref{sec:S-DEF.labels}). A file of definition controls compiles: it shows that splits exist (two points above two
+others, seen from below and from a point far below) and that, seen from below, $z$-caps are the caps of
+Definition~\ref{def:II-9.deep}. Two files must fail to compile, and do: one applies Theorem~\ref{thm:II-9.1} to sets of
+$32$ points, the other asks for the $27$ points of Theorem~\ref{thm:II-9.2}(ii) without its hypothesis.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The standard frame}\label{sec:II-9.frame}
+
+\begin{lemma}[maps that keep orientation signs]\label{lem:II-9.image}
+Let $S$ be a point set in general position, let $n\ge4$, and let $f\colon\mathbb{R}^2\to\mathbb{R}^2$ be a map that is
+injective on $S$ and satisfies
+\[
+  \operatorname{sign}\orient(f(a),f(b),f(c))=\operatorname{sign}\orient(a,b,c)\qquad\text{for all }a,b,c\in S.
+\]
+If $f(S)$ contains a convex $n$-gon, then so does $S$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Split.split_theorem} and \lean{Split.split_iff_etv},
+row~C9)}{\lean{Split.hasConvexNGon_of_image}, with the library's four-point criterion
+\lean{ErdosSzekeres.convexPosition_four_iff_signs} and reduction to four points
+\lean{ErdosSzekeres.Suk.convexPosition_of_four_subsets}}{\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201}}
+
+\begin{proof}
+We follow the Lean proof. Let $T\subseteq f(S)$ be a set of $n$ points in convex position and $U=\{p\in S:\ f(p)\in
+T\}$. Every point of $T$ is $f(p)$ for some $p\in S$, so $f$ maps $U$ onto $T$; since $f$ is injective on $S$,
+$|U|=|T|=n$. It suffices to show that $U$ is in convex position.
+
+\emph{Four points suffice.} A finite set $X$ with $|X|\ge4$ whose $4$-element subsets are all in convex position is in
+convex position. Indeed, if some $x\in X$ lay in $\conv(X\setminus\{x\})$, then by Carath\'eodory's theorem in the
+plane~\cite{Roc70} it would lie in $\conv(Y)$ for some $Y\subseteq X\setminus\{x\}$ with $|Y|\le3$; a $4$-element set
+$W$ with $Y\cup\{x\}\subseteq W\subseteq X$ exists because $|X|\ge4$, and $x\in\conv(W\setminus\{x\})$, so $W$ would not
+be in convex position. Since $|U|=n\ge4$, it remains to show that every $4$-element subset of $U$ is in convex position.
+
+\emph{A four-point criterion.} Let $a,b,c,d$ be four points with
+\[
+  o_1=\orient(a,b,c),\quad o_2=\orient(a,b,d),\quad o_3=\orient(a,c,d),\quad o_4=\orient(b,c,d)
+\]
+all nonzero. We claim that whether $\{a,b,c,d\}$ is in convex position depends only on the signs of $o_1,\dots,o_4$.
+Every two of the four points occur together in one of these four triples, and an orientation with a repeated point is
+$0$ (Lemma~\ref{lem:S-DEF.orient}(b)), so the points are pairwise distinct; by Lemma~\ref{lem:S-DEF.orient}(a) the
+orientation of any three of them, in any order, is $\pm o_i$ for some $i$, with a
+sign that depends only on the order. The set is in convex position unless one of its points, say $q$, lies in the
+convex hull of the other three, $p$, $r$ and $s$. Since $\orient(p,r,s)\ne0$, the vectors $r-p$ and $s-p$ are linearly
+independent, so $q$ has exactly one representation $q=\lambda_pp+\lambda_rr+\lambda_ss$ with
+$\lambda_p+\lambda_r+\lambda_s=1$, and $q\in\conv\{p,r,s\}$ holds if and only if $\lambda_p,\lambda_r,\lambda_s\ge0$.
+By Cramer's rule,
+\begin{equation}\label{eq:II-9.bary}
+  \lambda_p=\frac{\orient(q,r,s)}{\orient(p,r,s)},\qquad
+  \lambda_r=\frac{\orient(p,q,s)}{\orient(p,r,s)},\qquad
+  \lambda_s=\frac{\orient(p,r,q)}{\orient(p,r,s)};
+\end{equation}
+the values of $\lambda_r$ and $\lambda_s$ come from writing $q-p=\lambda_r(r-p)+\lambda_s(s-p)$ and taking determinants
+with $s-p$ and with $r-p$, and the value of $\lambda_p=1-\lambda_r-\lambda_s$ from the identity
+$\orient(q,r,s)+\orient(p,q,s)+\orient(p,r,q)=\orient(p,r,s)$, which holds for all points: with
+$[u,v]=\det(u,v)$ we have $\orient(u,v,w)=[u,v]+[v,w]+[w,u]$ (proof of Lemma~\ref{lem:S-DEF.orient}(a)), and the six
+terms that do not occur in $\orient(p,r,s)$ cancel in pairs. Each orientation in~\eqref{eq:II-9.bary} is $\pm o_i$ with a
+sign fixed by the positions of $p,q,r,s$ in the list $a,b,c,d$. So, for each choice of $q$, whether $q$ lies in the
+convex hull of the other three points depends only on the signs of $o_1,\dots,o_4$, and so does convex position.
+
+\emph{Conclusion.} Let $W=\{a,b,c,d\}\subseteq U$ have four elements. Since $S$ is in general position, the four
+orientations of $a,b,c,d$ are nonzero; by hypothesis, the four orientations of $f(a),f(b),f(c),f(d)$ have the same
+signs, so they are nonzero too. The set $f(W)\subseteq T$ is in convex position, as a subset of a set in convex position.
+By the criterion, applied to $a,b,c,d$ and to $f(a),f(b),f(c),f(d)$, the set $W$ is in convex position.
+\end{proof}
+
+In Lean the criterion is an explicit condition: with $x_1,\dots,x_4$ the truth values of $o_1>0,\dots,o_4>0$, the set
+is in convex position if and only if $x_1=x_2$ and $x_3=x_4$, or $x_1\ne x_3$ and $x_2\ne x_4$, or $x_2=x_3$ and
+$x_1=x_4$. The proof above shows only that some condition on the signs decides convex position, which is all that the
+lemma needs.
+
+\begin{lemma}[the standard frame; the record's Lemma~0]\label{lem:II-9.frame}
+Let $S$ be a finite point set and $z$ a far point outside $S$. There is a map $f\colon\mathbb{R}^2\to\mathbb{R}^2$ that
+is injective on $S$ and satisfies, for all $a,b,c,p,q\in S$,
+\[
+  \operatorname{sign}\orient(f(a),f(b),f(c))=\operatorname{sign}\orient(a,b,c)\qquad\text{and}\qquad
+  \operatorname{sign}\bigl(f(q)_x-f(p)_x\bigr)=-\operatorname{sign}\sigma_z(p,q).
+\]
+In particular $f(p)_x<f(q)_x$ if and only if $p\prec_z q$, for $p,q\in S$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Split.split_theorem} and \lean{Split.split_iff_etv},
+row~C9)}{\lean{Split.exists_frame}, with the two orientation identities of the proof, \lean{Split.frame_orient} and
+\lean{Split.frame_x}}{\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201}}
+
+\begin{proof}
+We follow the Lean proof. If $S=\emptyset$, the identity map will do; let $S\ne\emptyset$. The last sentence follows
+from the second identity: $f(q)_x-f(p)_x>0$ if and only if $\sigma_z(p,q)<0$.
+
+\emph{A direction $d\ne0$.} Put $f(p)=(d_xp_y-d_yp_x,\,-(d_xp_x+d_yp_y))$. This map is linear, with matrix
+$\left(\begin{smallmatrix}-d_y&d_x\\-d_x&-d_y\end{smallmatrix}\right)$ of determinant $d_x^2+d_y^2>0$; it is $|d|$ times
+the rotation that takes $d$ to a positive multiple of $(0,-1)$. So $f$ is injective, and
+$\orient(f(a),f(b),f(c))=\det\bigl(f(b-a),f(c-a)\bigr)=(d_x^2+d_y^2)\orient(a,b,c)$ has the sign of $\orient(a,b,c)$.
+Moreover $f(q)_x-f(p)_x=d_x(q_y-p_y)-d_y(q_x-p_x)=-\sigma_d(p,q)$.
+
+\emph{A point $z\notin\conv(S)$.} First we separate $z$ from $S$. The set $\conv(S)$ is compact and convex; let $x^*$ be
+a point of it nearest to $z$, and $n=x^*-z\ne0$. For $x\in\conv(S)$ and $0<t\le1$ the point $x^*+t(x-x^*)$ lies in
+$\conv(S)$, so $|n+t(x-x^*)|^2\ge|n|^2$, that is, $2t\,n\cdot(x-x^*)+t^2|x-x^*|^2\ge0$; dividing by $t$ and letting
+$t\to0$ gives $n\cdot(x-x^*)\ge0$, hence $n\cdot(x-z)=n\cdot(x-x^*)+|n|^2>0$. (In Lean, $n$ comes from Mathlib's
+separation theorem for a point and a closed convex set.) So $w(p)=n\cdot(p-z)$ is positive for every $p\in S$. On the
+open half-plane $H=\{p:\ w(p)>0\}$, which contains $S$, put
+\[
+  f(p)=\Bigl(\frac{n_y(p_x-z_x)-n_x(p_y-z_y)}{w(p)},\ -\frac1{w(p)}\Bigr),
+\]
+and put $f(p)=p$ outside $H$ (these values play no role). Let $m=(n_y,-n_x)$, so that the first coordinate is
+$m\cdot(p-z)/w(p)$, and note $\det(m,n)=n_x^2+n_y^2=|n|^2>0$; in particular $m$ and $n$ are linearly independent.
+
+\emph{Injectivity.} If $f(p)=f(q)$ for $p,q\in S$, the second coordinates give $w(p)=w(q)$, and then the first give
+$m\cdot(p-z)=m\cdot(q-z)$. So $n\cdot(p-q)=0$ and $m\cdot(p-q)=0$, and $p=q$.
+
+\emph{Orientations.} For points $u,v,w$ of the plane, $\orient(u,v,w)$ is the determinant of the $3\times3$ matrix with
+rows $(u_x,u_y,1)$, $(v_x,v_y,1)$, $(w_x,w_y,1)$ (subtract the first row from the others and expand along the last
+column). For $p\in H$ put $P=p-z$; then
+\[
+  w(p)\,\bigl(f(p)_x,\,f(p)_y,\,1\bigr)=\bigl(m\cdot P,\,-1,\,n\cdot P\bigr)=\bigl(M\,(P_x,P_y,1)^{\mathsf T}\bigr)^{\mathsf T},
+  \qquad M=\begin{pmatrix}n_y&-n_x&0\\0&0&-1\\n_x&n_y&0\end{pmatrix},
+\]
+and $\det M=|n|^2$ (expand along the last column). For $a,b,c\in S$ let $V$ be the matrix with rows $(a-z,1)$,
+$(b-z,1)$, $(c-z,1)$. The matrix with rows $w(a)(f(a),1)$, $w(b)(f(b),1)$, $w(c)(f(c),1)$ is $VM^{\mathsf T}$, so
+\[
+  w(a)\,w(b)\,w(c)\,\orient(f(a),f(b),f(c))=\det V\,\det M=|n|^2\orient(a-z,b-z,c-z)=|n|^2\orient(a,b,c),
+\]
+by translation invariance (Lemma~\ref{lem:S-DEF.orient}(a)). Since $w(a),w(b),w(c)>0$, the two orientations have the same
+sign.
+
+\emph{The $x$-order.} For $p,q\in S$ with $P=p-z$ and $Q=q-z$,
+\[
+  f(q)_x-f(p)_x=\frac{(m\cdot Q)(n\cdot P)-(m\cdot P)(n\cdot Q)}{w(p)\,w(q)}=\frac{\det(m,n)\det(Q,P)}{w(p)\,w(q)}
+  =-\frac{|n|^2\det(P,Q)}{w(p)\,w(q)},
+\]
+by the identity $(m\cdot Q)(n\cdot P)-(m\cdot P)(n\cdot Q)=\det(m,n)\det(Q,P)$ for vectors of the plane (expand both
+sides). Finally $\det(P,Q)=\det(p-z,q-z)=\orient(z,p,q)=\orient(p,q,z)=\sigma_z(p,q)$, by
+Lemma~\ref{lem:S-DEF.orient}(a). Hence $\operatorname{sign}(f(q)_x-f(p)_x)=-\operatorname{sign}\sigma_z(p,q)$.
+\end{proof}
+
+\begin{remark}[comparison with the written proof]\label{rem:II-9.frame}
+For the downward direction $d=(0,-1)$ the map of the proof is the identity, as it should be. In the point case $f$ is a
+projective map. The written proof (the record's Lemma~0 in
+\dirn{archive/es7-2026-10-19/results/ES7SPLIT/proofs/split_theorem.md}) shows more: $f$ maps segments onto segments
+and so keeps convex position directly. The Lean proof uses only the two sign properties, with
+Lemma~\ref{lem:II-9.image} for convex position. The written proof begins by moving $z$ off every line through two points of
+$S$ (its Lemma~0$'$), so that all $x$-coordinates in the frame are distinct. The Lean proof does not need this: by~(S1)
+and~(S2), $\sigma_z$ does not vanish on two distinct points of the same part, so each part has pairwise distinct
+$x$-coordinates in the frame (Lemma~\ref{lem:II-9.inframe}(c)); a point of $A$ and a point of $B$ may have the same
+$x$-coordinate there, and no step of the proofs compares them.
+\end{remark}
+
+\begin{lemma}[a split in the standard frame]\label{lem:II-9.inframe}
+Let $S$ be a point set in general position without a convex $7$-gon, $z$ a far point outside $S$, and $(A,B)$ a
+$z$-split of $S$ with $A\ne\emptyset$ and $B\ne\emptyset$. Then there is a map $f\colon\mathbb{R}^2\to\mathbb{R}^2$, injective
+on $S$, with $\operatorname{sign}\orient(f(a),f(b),f(c))=\operatorname{sign}\orient(a,b,c)$ for all $a,b,c\in S$, such
+that, with $A'=f(A)$ and $B'=f(B)$:
+\begin{enumerate}[label=(\alph*)]
+\item for all $p,q\in S$, $f(p)_x<f(q)_x$ if and only if $p\prec_z q$;
+\item $A'\cap B'=\emptyset$;
+\item $A'$ and $B'$ each have pairwise distinct $x$-coordinates, and both are in general position;
+\item $B'$ lies deep below $A'$;
+\item $A'\cup B'$ contains no convex $7$-gon.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Split.split_theorem} and \lean{Split.split_iff_etv},
+row~C9)}{\lean{Split.split_frame}}{\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201}}
+
+\begin{proof}
+Let $f$ be the map of Lemma~\ref{lem:II-9.frame}; it has the two sign properties, and~(a) is its last sentence.
+
+(b) If $f(a)=f(b)$ with $a\in A$ and $b\in B$, then $a=b$ by injectivity on $S$, against $A\cap B=\emptyset$.
+
+(c) Let $a,a'\in A$ with $f(a)\ne f(a')$ and $f(a)_x=f(a')_x$. Then $a\ne a'$, and $\sigma_z(a,a')=0$ by
+Lemma~\ref{lem:II-9.frame}; with any $b\in B$, the product in~(S1) is $0$, a contradiction. So $A'$ has pairwise distinct
+$x$-coordinates; for $B'$ use~(S2) and a point of $A$. Three distinct points of $f(X)$, $X\subseteq S$, are images of
+three distinct points of $S$, whose orientation is nonzero (Lemma~\ref{lem:S-DEF.orient}(b)); by the sign property the
+orientation of the images is nonzero. So $A'$ and $B'$ are in general position.
+
+(d) Let $a,a'\in A$ with $f(a)_x<f(a')_x$, and $b\in B$. By~(a), $\sigma_z(a,a')<0$, so $a\ne a'$, and~(S1) gives
+$\orient(a,a',b)<0$; by the sign property, $\orient(f(a),f(a'),f(b))<0$. Let $b,b'\in B$ with $f(b)_x<f(b')_x$, and
+$a\in A$. By~(a), $\sigma_z(b,b')<0$, and~(S2) gives $\orient(b,b',a)>0$, hence $\orient(f(b),f(b'),f(a))>0$.
+
+(e) $A'\cup B'=f(A\cup B)=f(S)$. If it contained a convex $7$-gon, so would $S$, by Lemma~\ref{lem:II-9.image} with
+$n=7$.
+\end{proof}
+
+\begin{lemma}[$z$-caps in the standard frame]\label{lem:II-9.transfer}
+Let $z$ be a far point, $S$ a finite point set and $f\colon\mathbb{R}^2\to\mathbb{R}^2$ a map such that
+$\operatorname{sign}\orient(f(a),f(b),f(c))=\operatorname{sign}\orient(a,b,c)$ for all $a,b,c\in S$, and $f(p)_x<f(q)_x$
+if and only if $p\prec_z q$, for all $p,q\in S$. Then for every $X\subseteq S$: $f(X)$ is a cap if and only if $X$ is a
+$z$-cap, and $f(X)$ is a cup if and only if $X$ is a $z$-cup.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Split.split_theorem},
+row~C9)}{\lean{Split.zcap_of_cap}, \lean{Split.zcup_of_cup}}{\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201}}
+
+\begin{proof}
+We prove the statement for caps; for cups, reverse the signs of the orientations. Recall
+$\orient(p,r,q)=-\orient(p,q,r)$ (Lemma~\ref{lem:S-DEF.orient}(a)).
+
+Let $f(X)$ be a cap, and let $p,q,r\in X$ with $p\prec_z q$ and $q\prec_z r$. Then $f(p)_x<f(q)_x<f(r)_x$, so
+$\orient(f(p),f(q),f(r))<0$ and, by the sign property, $\orient(p,q,r)<0$, that is, $\orient(p,r,q)>0$. Also
+$f(p)_x<f(r)_x$, so $p\prec_z r$, that is, $\sigma_z(p,r)<0$. Hence $\orient(p,r,q)\,\sigma_z(p,r)<0$, and $X$ is a
+$z$-cap.
+
+Let $X$ be a $z$-cap, and let $f(p),f(q),f(r)\in f(X)$, with $p,q,r\in X$, satisfy $f(p)_x<f(q)_x<f(r)_x$. Then
+$p\prec_z q$, $q\prec_z r$ and $p\prec_z r$, so $\orient(p,r,q)\,\sigma_z(p,r)<0$ with $\sigma_z(p,r)<0$; hence
+$\orient(p,r,q)>0$, $\orient(p,q,r)<0$, and $\orient(f(p),f(q),f(r))<0$. So $f(X)$ is a cap.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Convex subsets of a split in the standard frame}\label{sec:II-9.std}
+
+We write $\mu(p)=(p_x,-p_y)$ for the reflection in the $x$-axis (Definition~\ref{def:S-MIRROR.cap}(b)).
+
+\begin{lemma}[caps and cups]\label{lem:II-9.chains}
+Let $X$ be a finite point set.
+\begin{enumerate}[label=(\alph*)]
+\item If $X$ has pairwise distinct $x$-coordinates, is a cap or a cup, and $|X|\ge4$, then $X$ is in convex position; in
+  particular $X$ contains a convex $n$-gon for every $n$ with $4\le n\le|X|$.
+\item If $X$ is in general position and no $3$-element subset of $X$ is a cup, then $X$ is a cap. If $X$ is in general
+  position and no $3$-element subset of $X$ is a cap, then $X$ is a cup.
+\item If $X$ has pairwise distinct $x$-coordinates and is both a cap and a cup, then $|X|\le2$.
+\item Every set of at most two points is a cap and a cup.
+\item $\mu$ keeps $x$-coordinates, and $\orient(\mu(a),\mu(b),\mu(c))=-\orient(a,b,c)$. Hence $|\mu(X)|=|X|$; $\mu(X)$ is a
+  cap if and only if $X$ is a cup, and a cup if and only if $X$ is a cap; $\mu(X)$ is in general position, or has
+  pairwise distinct $x$-coordinates, if and only if $X$ has the same property; and $\mu(X)$ contains a convex $n$-gon
+  if and only if $X$ does.
+\end{enumerate}
+\end{lemma}
+\statusline{(a), (b), (d), (e): Lean-checked (as part of \lean{Split.split_theorem} and \lean{Split.split_iff_etv},
+row~C9); (c): Lean-checked (as part of \lean{Split.split_theorem}, row~C9)}{(a) \lean{Split.positive_cup}, \lean{Split.cap_convex}, \lean{Split.cup_convex}; (b)
+\lean{Split.cap_of_no_cup}, \lean{Split.cup_of_no_cap}; (c) \lean{Split.card_le_two_of_cap_cup}; (d)
+\lean{Split.cap_pair}, \lean{Split.cup_pair}, \lean{Split.exists_cap_two}, \lean{Split.exists_cup_two}; (e)
+\lean{Split.reflect_orient}, \lean{Split.reflect_x}, \lean{Split.reflect_injOn}, \lean{Split.reflect_cup},
+\lean{Split.reflect_cap}, \lean{Split.reflect_gp},
+\lean{ErdosSzekeres.Suk.hasConvexNGon_of_reflectY}}{\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201}}
+
+\begin{proof}
+(e) The first two facts are the definition of $\mu$ and Lemma~\ref{lem:S-MIRROR.orient}(b). Since $\mu$ is a bijection
+with $\mu\circ\mu=\mathrm{id}$ that keeps $x$-coordinates, three points of $\mu(X)$ with increasing $x$-coordinates are
+the images of three points of $X$ with increasing $x$-coordinates, and the sign of their orientation is reversed; this
+gives the statements on caps, cups, general position and $x$-coordinates. Since $\mu$ is linear and bijective,
+$\mu(\conv Y)=\conv\mu(Y)$ for every finite $Y$, so $Y$ is in convex position if and only if $\mu(Y)$ is; applied to the
+subsets of $X$ and of $\mu(X)$, this gives the last statement.
+
+(a) Let $X$ be a cup, and list it by increasing $x$-coordinate: $q_0,\dots,q_{k-1}$ with $k=|X|\ge4$. For $i<j<l$,
+$(q_i)_x<(q_j)_x<(q_l)_x$, so $\orient(q_i,q_j,q_l)>0$. By Lemma~\ref{lem:S-MIRROR.cycle} (with $M=k$, the injective map
+$i\mapsto q_i$, $e$ the identity and $P=X$), $X$ contains $k$ points in convex position, that is, $X$ is in convex
+position. If $X$ is a cap, then $\mu(X)$ is a cup with pairwise distinct $x$-coordinates by~(e), hence in convex
+position, and so is $X$ by~(e). Subsets of a set in convex position are in convex position, which gives the convex
+$n$-gons.
+
+(b) Let $p,q,r\in X$ with $p_x<q_x<r_x$. They are distinct, so $\orient(p,q,r)\ne0$
+(Lemma~\ref{lem:S-DEF.orient}(b)). If it were positive, $\{p,q,r\}$ would be a cup, since $(p,q,r)$ is the only triple of
+its points with increasing $x$-coordinates. So $\orient(p,q,r)<0$, and $X$ is a cap. For the second statement apply the
+first to $\mu(X)$ and use~(e).
+
+(c) If $|X|\ge3$, let $p,q,r$ be three points of $X$ with $p_x<q_x<r_x$. The cap condition gives
+$\orient(p,q,r)<0$ and the cup condition $\orient(p,q,r)>0$, which is impossible.
+
+(d) A set of at most two points has no three points with increasing $x$-coordinates, so both conditions are vacuous.
+\end{proof}
+
+\begin{lemma}[a cap above and a cup below; the record's Lemma~3]\label{lem:II-9.capcup}
+Let $A$ and $B$ be disjoint finite point sets, each with pairwise distinct $x$-coordinates, such that $B$ lies deep
+below $A$. Let $C\subseteq A$ be a cap and $D\subseteq B$ a cup with $|C|+|D|\ge4$. Then $A\cup B$ contains a convex
+$(|C|+|D|)$-gon, namely $C\cup D$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Split.split_theorem} and \lean{Split.split_iff_etv},
+row~C9)}{\lean{Split.convex_of_cap_cup}}{\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201}}
+
+\begin{proof}
+We follow the Lean proof. Since $A\cap B=\emptyset$, the sets $C$ and $D$ are disjoint and $k=|C\cup D|=|C|+|D|\ge4$.
+List the points of $D$ by increasing $x$-coordinate and then the points of $C$ by decreasing $x$-coordinate (both are
+possible, since $D\subseteq B$ and $C\subseteq A$ have pairwise distinct $x$-coordinates); call the list
+$q_0,\dots,q_{k-1}$. Its points are pairwise distinct. We show $\orient(q_i,q_j,q_l)>0$ for all $0\le i<j<l\le k-1$.
+Write $p=q_i$, $q=q_j$, $r=q_l$; the points of $D$ come first.
+\begin{itemize}
+\item $r\in D$. Then $p,q\in D$ and $p_x<q_x<r_x$; $D$ is a cup, so $\orient(p,q,r)>0$.
+\item $r\in C$ and $q\in D$. Then $p\in D$, $p_x<q_x$, and $r\in A$; since $B$ lies deep below $A$,
+  $\orient(p,q,r)>0$.
+\item $r,q\in C$ and $p\in D$. In the $C$-part of the list the $x$-coordinates decrease, so $r_x<q_x$. Since $B$ lies
+  deep below $A$, $\orient(r,q,p)<0$, and $\orient(p,q,r)=-\orient(r,q,p)>0$ by Lemma~\ref{lem:S-DEF.orient}(a).
+\item $p,q,r\in C$. Then $r_x<q_x<p_x$; $C$ is a cap, so $\orient(r,q,p)<0$ and $\orient(p,q,r)>0$.
+\end{itemize}
+By Lemma~\ref{lem:S-MIRROR.cycle} (with $M=k$, the injective map $i\mapsto q_i$, $e$ the identity and $P=C\cup D$),
+$C\cup D$ contains $k$ points in convex position; as it has $k$ points, it is itself in convex position. It is a
+$k$-element subset of $A\cup B$.
+\end{proof}
+
+In words: the cup from left to right, followed by the cap from right to left, is a counterclockwise convex polygon.
+
+\begin{lemma}[Baek's bound at $n=7$]\label{lem:II-9.baek}
+Let $X$ be a point set in general position, with pairwise distinct $x$-coordinates, that contains no convex $7$-gon. If
+$X$ contains no $4$-cap, then $|X|\le16$. If $X$ contains no $4$-cup, then $|X|\le16$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Split.split_theorem} and \lean{Split.split_iff_etv},
+row~C9)}{\lean{Split.card_le_16}, \lean{Split.card_le_16_cup}, through \lean{MirrorOdd.capacity16}, the geometric form at
+$n=7$ of the repository's adaptation of Baek's Lean theorem}{\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201},
+\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror}}
+
+\begin{proof}
+Let $X$ contain no $4$-cap, and suppose $|X|\ge17$. Any $17$ points of $X$ are in general position and have pairwise
+distinct $x$-coordinates. By Baek's theorem (Theorem~\ref{thm:S-MIRROR.baek} with $n=7$; $\binom62+2=17$) they contain
+a $4$-cap or $7$ points in convex position, and so does $X$, a contradiction. Hence $|X|\le16$. If $X$ contains no
+$4$-cup, then $\mu(X)$ contains no $4$-cap and no convex $7$-gon, is in general position and has pairwise distinct
+$x$-coordinates (Lemma~\ref{lem:II-9.chains}(e)); so $|X|=|\mu(X)|\le16$.
+\end{proof}
+
+In Lean the cap case lists $X$ by increasing $x$-coordinate as an ordered configuration (Definition~\ref{def:S-DEF.config})
+and applies the bound $16$ of Remark~\ref{rem:S-MIRROR.bridge}: the vendored Lean form of Baek's theorem
+(Theorem~\ref{thm:S-MIRROR.baek-lean} and Corollary~\ref{cor:S-MIRROR.baek23}(a)) together with the bridge from Baek's
+configurations to points described there. A $4$-cap of the configuration gives a $4$-element subset of $X$ that is a cap
+in the sense of Definition~\ref{def:II-9.deep}, and a convex $7$-gon of the configuration's points is one of $X$. The cup
+case is reduced to the cap case by $\mu$, as above. Written proofs of the bridge are not given in this paper; the record
+\dirn{archive/es7-2026-10-19/results/PROOFS20261108} contains them (written proofs, not refereed). The written proof
+above uses the published theorem instead.
+
+\begin{lemma}[convex subsets of a split; the record's Lemma~2]\label{lem:II-9.convex}
+Let $A$ and $B$ be finite point sets such that $B$ lies deep below $A$, and let $P$ be a finite set in convex position.
+\begin{enumerate}[label=(\alph*)]
+\item If $A$ is in general position and $P$ contains a point of $B$, then $P\cap A$ is a cap.
+\item If $B$ is in general position and $P$ contains a point of $A$, then $P\cap B$ is a cup.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Split.split_iff_etv}, row~C9, and of \lean{MirrorGen.mirror_even} and
+\lean{MirrorGen.mirror_odd}, row~C8)}{(a) \lean{Split.cap_of_convex}; (b)
+\lean{Split.cup_of_convex}}{\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201},
+\dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201}}
+
+\begin{proof}
+We follow the Lean proof.
+
+(a) Let $b\in P\cap B$, and let $p,q,r\in P\cap A$ with $p_x<q_x<r_x$; we show $\orient(p,q,r)<0$. The points $p,q,r$
+are distinct points of $A$, so $\orient(p,q,r)\ne0$. Suppose $\orient(p,q,r)>0$. Since $B$ lies deep below $A$,
+\[
+  \orient(p,q,b)<0,\qquad\orient(q,r,b)<0,\qquad\orient(p,r,b)<0.
+\]
+In particular $q\ne b$, and $\orient(p,r,b)\ne0$. By~\eqref{eq:II-9.bary} (with $s=b$), $q=\lambda_pp+\lambda_rr+\lambda_bb$
+with $\lambda_p+\lambda_r+\lambda_b=1$ and
+\[
+  \lambda_p=\frac{\orient(q,r,b)}{\orient(p,r,b)},\qquad\lambda_r=\frac{\orient(p,q,b)}{\orient(p,r,b)},\qquad
+  \lambda_b=\frac{\orient(p,r,q)}{\orient(p,r,b)}=\frac{-\orient(p,q,r)}{\orient(p,r,b)}.
+\]
+All numerators and the denominator are negative, so $\lambda_p,\lambda_r,\lambda_b>0$. The points $p$ and $r$ differ
+from $q$ by their $x$-coordinates, and $b\ne q$; so $p$, $r$ and $b$ lie in $P\setminus\{q\}$, and
+$q\in\conv(P\setminus\{q\})$, against the convex position of $P$. Hence $\orient(p,q,r)<0$.
+
+(b) Let $a\in P\cap A$, and let $p,q,r\in P\cap B$ with $p_x<q_x<r_x$; suppose $\orient(p,q,r)<0$ (it is nonzero, as $B$
+is in general position). Since $B$ lies deep below $A$, $\orient(p,q,a)>0$, $\orient(q,r,a)>0$ and $\orient(p,r,a)>0$,
+and $\orient(p,r,q)=-\orient(p,q,r)>0$. As in~(a), the coefficients of $q$ with respect to $p$, $r$ and $a$ are positive,
+and $q\in\conv(P\setminus\{q\})$, a contradiction.
+\end{proof}
+
+\begin{lemma}[the bound of the record's Corollary~4]\label{lem:II-9.union}
+Let $A$ and $B$ be finite point sets such that $B$ lies deep below $A$, $B$ has pairwise distinct $x$-coordinates, $A$
+and $B$ are in general position, $A$ contains no convex $7$-gon and no $5$-cap, and $B$ is a cap with $|B|\le6$. Then
+$A\cup B$ contains no convex $7$-gon.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Split.split_iff_etv},
+row~C9)}{\lean{Split.no_seven_union}}{\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201}}
+
+\begin{proof}
+Let $P\subseteq A\cup B$ be a set of $7$ points in convex position. If $P\cap B=\emptyset$, then $P\subseteq A$, which
+is excluded. If $P\cap A=\emptyset$, then $P\subseteq B$ and $|P|\le|B|\le6$, which is impossible. Otherwise $P$ meets
+both sets. By Lemma~\ref{lem:II-9.convex}(a), $P\cap A$ is a cap; it has at most $4$ points, because $5$ of its points
+would form a $5$-element subset of $A$ that is a cap. By Lemma~\ref{lem:II-9.convex}(b), $P\cap B$ is a cup; as a subset
+of the cap $B$ it is also a cap, with pairwise distinct $x$-coordinates, so $|P\cap B|\le2$ by
+Lemma~\ref{lem:II-9.chains}(c). Hence $7=|P|\le|P\cap A|+|P\cap B|\le6$, a contradiction.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Proofs of the theorems}\label{sec:II-9.proofs}
+
+\begin{proposition}[Theorem~5 in the standard frame]\label{prop:II-9.std}
+Let $A$ and $B$ be disjoint finite point sets, each in general position and with pairwise distinct $x$-coordinates,
+such that $B$ lies deep below $A$, $A\cup B$ contains no convex $7$-gon, $|A|+|B|\ge33$, $|A|\ge2$ and $|B|\ge2$. Then
+one of the following holds.
+\begin{enumerate}[label=(\alph*)]
+\item $B$ is a cap, $|B|\le6$, $|A|\ge|A|+|B|-6$, and $A$ contains no $5$-cap.
+\item $A$ is a cup, $|A|\le6$, $|B|\ge|A|+|B|-6$, and $B$ contains no $5$-cup.
+\end{enumerate}
+\end{proposition}
+\statusline{Lean-checked (as part of \lean{Split.split_theorem} and \lean{Split.split_iff_etv},
+row~C9)}{\lean{Split.split_std}}{\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201}}
+
+\begin{proof}
+We follow the Lean proof. Neither $A$ nor $B$ contains a convex $7$-gon, as both are subsets of $A\cup B$.
+
+\emph{Step~1.} There are no cap $C\subseteq A$ and cup $D\subseteq B$ with $|C|+|D|=7$: by
+Lemma~\ref{lem:II-9.capcup} they would give a convex $7$-gon in $A\cup B$.
+
+\emph{Step~2.} $A$ contains no $5$-cap: together with any two points of $B$, a cup by Lemma~\ref{lem:II-9.chains}(d), a
+$5$-cap of $A$ would contradict Step~1. Likewise $B$ contains no $5$-cup, by any two points of $A$.
+
+\emph{Step~3.} Suppose that $A$ contains a $4$-cap $C$. Then no $3$-element subset of $B$ is a cup, by Step~1, so $B$ is
+a cap (Lemma~\ref{lem:II-9.chains}(b)). If $|B|\ge7$, then $B$ would contain a convex $7$-gon
+(Lemma~\ref{lem:II-9.chains}(a)); so $|B|\le6$, which is the same as $|A|\ge|A|+|B|-6$. With Step~2, (a) holds.
+
+\emph{Step~4.} Suppose that $A$ contains no $4$-cap, but $B$ contains a $4$-cup $D$. Then no $3$-element subset of $A$
+is a cap, so $A$ is a cup, and as in Step~3, $|A|\le6$. With Step~2, (b) holds.
+
+\emph{Step~5.} Otherwise $A$ contains no $4$-cap and $B$ no $4$-cup. By Lemma~\ref{lem:II-9.baek}, $|A|\le16$ and
+$|B|\le16$, so $|A|+|B|\le32$, against $|A|+|B|\ge33$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:II-9.1}]
+We follow the Lean proof. Since $|A|,|B|\ge2$, Lemma~\ref{lem:II-9.inframe} applies; let $f$ be its map, $A'=f(A)$ and
+$B'=f(B)$. As $f$ is injective on $S$, $|f(X)|=|X|$ for every $X\subseteq S$; and $|A|+|B|=|S|\ge33$, since $(A,B)$ is a
+partition of $S$. By Lemma~\ref{lem:II-9.inframe}, $A'$ and $B'$ satisfy the hypotheses of
+Proposition~\ref{prop:II-9.std}, and $f$ satisfies those of Lemma~\ref{lem:II-9.transfer}. Suppose that case~(a) of the
+proposition holds: $B'$ is a cap, $|B'|\le6$, and $A'$ contains no $5$-cap. We prove~(a) of the theorem.
+\begin{enumerate}[label=(\arabic*)]
+\item $B$ is a $z$-cap, by Lemma~\ref{lem:II-9.transfer}.
+\item $|B|=|B'|\le6$, so $|A|=|S|-|B|\ge|S|-6$.
+\item $B$ is in convex position. If $|B|=2$, two distinct points are in convex position. If $|B|=3$, the three points
+  are in general position, so none of them lies on the segment through the other two. If $|B|\ge4$, the cap $B'$ is in
+  convex position by Lemma~\ref{lem:II-9.chains}(a), so $B'=f(B)$ contains a convex $|B|$-gon. Lemma~\ref{lem:II-9.image},
+  applied with $B$ in place of $S$ and $n=|B|$ ($B$ is in general position, and $f$ is injective and keeps orientation
+  signs on $B$), gives a convex $|B|$-gon contained in $B$, which is $B$ itself.
+\item $B$ contains no $z$-$3$-cup. If $D\subseteq B$ had three points and were a $z$-cup, then $f(D)$ would be a cup
+  (Lemma~\ref{lem:II-9.transfer}) and a cap (as a subset of $B'$), with pairwise distinct $x$-coordinates; so
+  $|f(D)|\le2$ by Lemma~\ref{lem:II-9.chains}(c), against $|f(D)|=3$.
+\item $A$ contains no $z$-$5$-cap. If $C\subseteq A$ had five points and were a $z$-cap, $f(C)\subseteq A'$ would be a
+  $5$-element cap (Lemma~\ref{lem:II-9.transfer}).
+\item $A$ contains a $z$-$4$-cap. Otherwise $A'$ contains no $4$-cap: a $4$-element subset of $A'$ that is a cap is
+  $f(C)$ for a $4$-element $C\subseteq A$, and $C$ would be a $z$-cap by Lemma~\ref{lem:II-9.transfer}. Also $A'$ is in
+  general position, has pairwise distinct $x$-coordinates and contains no convex $7$-gon
+  (Lemma~\ref{lem:II-9.inframe}(c), (e)). By Lemma~\ref{lem:II-9.baek}, $|A|=|A'|\le16$, against $|A|\ge|S|-6\ge27$.
+\end{enumerate}
+If case~(b) of the proposition holds, the same steps with caps and cups exchanged, and with the cup case of
+Lemma~\ref{lem:II-9.baek}, prove~(b) of the theorem. The last sentence of the theorem follows from~(a) and~(b).
+\end{proof}
+
+\begin{lemma}[a split gives the $27$ points]\label{lem:II-9.etv}
+Let $S$ be a point set in general position without a convex $7$-gon, with $|S|\ge33$, let $z$ be a far point outside
+$S$, and let $(A,B)$ be a $z$-split of $S$ with $|A|\ge2$ and $|B|\ge2$. Then statement~(a) of
+Definition~\ref{def:II-9.etv} holds.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Split.split_iff_etv} and \lean{Split.no_split},
+row~C9)}{\lean{Split.etv_of_split_ge}, \lean{Split.etv_of_split}}{\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201}}
+
+\begin{proof}
+Let $f$, $A'$ and $B'$ be as in the proof of Theorem~\ref{thm:II-9.1}; Proposition~\ref{prop:II-9.std} applies. In
+case~(a) of the proposition, $|A'|=|A|\ge|S|-6\ge27$; let $X\subseteq A'$ have $27$ points. Then $X$ is in general
+position and has pairwise distinct $x$-coordinates (Lemma~\ref{lem:II-9.inframe}(c)), contains no $5$-cap (since $A'$
+contains none) and no convex $7$-gon (Lemma~\ref{lem:II-9.inframe}(e)). In case~(b), $|A|\le6$, so
+$|B'|=|B|=|S|-|A|\ge27$; let $Y\subseteq B'$
+have $27$ points and put $X=\mu(Y)$. By Lemma~\ref{lem:II-9.chains}(e), $X$ has $27$ points, is in general position,
+has pairwise distinct $x$-coordinates, and contains no convex $7$-gon; it contains no $5$-cap, since a $5$-cap of $X$ is
+$\mu(D)$ for a $5$-element cup $D\subseteq Y\subseteq B'$, and $B'$ contains no $5$-cup.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:II-9.1}]
+If $|A|\ge2$ and $|B|\ge2$, Lemma~\ref{lem:II-9.etv} gives statement~(a) of Definition~\ref{def:II-9.etv}, which is
+assumed to fail. Hence $|A|<2$ or $|B|<2$.
+\end{proof}
+
+For the converse direction of Theorem~\ref{thm:II-9.2} we place six points of a cap far below the given set. For
+$M\in\mathbb{R}$ and $i\in\{0,1,\dots,5\}$ put
+\[
+  \ell_i=\ell_i(M)=(i,\,-i^2-M).
+\]
+
+\begin{lemma}[a low cap]\label{lem:II-9.low}
+\begin{enumerate}[label=(\alph*)]
+\item For every $M$ and all $0\le i<j<l\le5$, $\orient(\ell_i,\ell_j,\ell_l)=-(j-i)(l-i)(l-j)<0$.
+\item For every finite point set $X$ there is $M\in\mathbb{R}$ such that $\orient(a,a',\ell_i)<0$ for all $a,a'\in X$
+  with $a_x<a'_x$ and all $i$, and $\orient(\ell_i,\ell_j,a)>0$ for all $0\le i<j\le5$ and all $a\in X$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Split.split_iff_etv}, row~C9)}{(a) \lean{Split.low_orient}; (b)
+\lean{Split.exists_low}}{\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201}}
+
+\begin{proof}
+(a) By the definition of $\orient$,
+\[
+  \orient(\ell_i,\ell_j,\ell_l)=(j-i)(i^2-l^2)-(i^2-j^2)(l-i)=(j-i)(l-i)\bigl((i+j)-(i+l)\bigr)=-(j-i)(l-i)(l-j).
+\]
+
+(b) For $a,a'\in X$ with $a_x<a'_x$ and every $i$,
+\[
+  \orient(a,a',\ell_i)=(a'_x-a_x)(-i^2-M-a_y)-(a'_y-a_y)(i-a_x)=-(a'_x-a_x)M-\beta,
+\]
+where $\beta=(a'_x-a_x)(i^2+a_y)+(a'_y-a_y)(i-a_x)$ does not depend on $M$; since $a'_x-a_x>0$, this is negative for
+every $M>-\beta/(a'_x-a_x)$. For $0\le i<j\le5$ and $a\in X$,
+\[
+  \orient(\ell_i,\ell_j,a)=(j-i)(a_y+i^2+M)-(i^2-j^2)(a_x-i)=(j-i)M+\gamma,
+\]
+where $\gamma=(j-i)(a_y+i^2)-(i^2-j^2)(a_x-i)$ does not depend on $M$; this is positive for every $M>-\gamma/(j-i)$.
+These are finitely many conditions, each of the form ``$M$ is larger than a bound''; any $M$ larger than all the bounds
+satisfies all of them.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:II-9.2}]
+We follow the Lean proof.
+
+\emph{(i) implies (ii).} This is Lemma~\ref{lem:II-9.etv} with $|S|=33$.
+
+\emph{(ii) implies (i).} Let $A$ be a set of $27$ points in general position, with pairwise distinct $x$-coordinates,
+that contains no $5$-cap and no convex $7$-gon. Choose $M$ by Lemma~\ref{lem:II-9.low}(b) for $X=A$, and put
+$B=\{\ell_0,\dots,\ell_5\}$ with $\ell_i=\ell_i(M)$. The points $\ell_i$ have the $x$-coordinates $0,1,\dots,5$, so
+$|B|=6$ and $B$ has pairwise distinct $x$-coordinates. By Lemma~\ref{lem:II-9.low}(b), $B$ lies deep below $A$ (for
+$\ell_i,\ell_j$ with $i<j$ the second condition of Definition~\ref{def:II-9.deep}(b) is the second inequality of the
+lemma), and by Lemma~\ref{lem:II-9.low}(a), $B$ is a cap.
+
+\emph{Mixed triples.} (\(\alpha\)) For distinct $a,a'\in A$ and $b\in B$: $\orient(a,a',b)\ne0$ and
+$\orient(a,a',b)\,(a_x-a'_x)>0$. Indeed $a_x\ne a'_x$; if $a_x<a'_x$, then $\orient(a,a',b)<0$ and $a_x-a'_x<0$; if
+$a_x>a'_x$, then $\orient(a',a,b)<0$, so $\orient(a,a',b)=-\orient(a',a,b)>0$ and $a_x-a'_x>0$.
+(\(\beta\)) In the same way, for distinct $b,b'\in B$ and $a\in A$: $\orient(b,b',a)\ne0$ and
+$\orient(b,b',a)\,(b_x-b'_x)<0$. (\(\gamma\)) Three distinct points of $B$ have nonzero orientation, by
+Lemma~\ref{lem:II-9.low}(a) and Lemma~\ref{lem:S-DEF.orient}(a).
+
+\emph{The set $S=A\cup B$.} $A\cap B=\emptyset$: if $x\in A\cap B$, choose $a'\in A$ with $a'\ne x$; by~(\(\alpha\)) with
+$a=x$ and $b=x$, $\orient(x,a',x)\ne0$, but an orientation with a repeated point is $0$. So $|S|=27+6=33$. $S$ is in
+general position: three distinct points of $S$ lie all in $A$ (general position of $A$), all in $B$ (by~(\(\gamma\))), or
+two in one part and one in the other (by~(\(\alpha\)) or~(\(\beta\)), after reordering the three points with
+Lemma~\ref{lem:S-DEF.orient}(a)); in each case their orientation is nonzero. $S$ contains no convex $7$-gon, by
+Lemma~\ref{lem:II-9.union}: $B$ lies deep below $A$, has pairwise distinct $x$-coordinates and is a cap with $|B|=6$, $A$
+and $B$ are in general position, and $A$ contains no convex $7$-gon and no $5$-cap.
+
+\emph{The split.} Let $d=(0,-1)$, the downward direction; it is a far point outside $S$, since $d\ne0$, and
+$\sigma_d(p,q)=p_x-q_x$. So~(S1) for $(A,B)$ is the second part of~(\(\alpha\)), and~(S2) is the second part
+of~(\(\beta\)). Hence $(A,B)$ is a $d$-split of $S$ with $|A|=27\ge2$ and $|B|=6\ge2$, and~(i) holds.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Lean declarations}\label{sec:II-9.lean}
+
+Table~\ref{tab:II-9.map} lists the Lean declarations named in this section, with the lines of the declarations on
+branch \texttt{main}, commit \texttt{997b1f3c9}. The declarations whose names begin with \texttt{Split.} are in the
+source directory of the record SPLITLEAN20261201, abbreviated SPL; the library declarations, whose names begin with
+\texttt{ErdosSzekeres.}, are in the directory \dirn{ErdosSzekeres} of the repository. For the two theorems and the
+corollary the record reports only the three standard axioms (Remark~\ref{rem:II-9.checks}).
+
+{\small
+\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}@{}}
+\caption{Lean declarations of this section. SPL is
+\dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201/src/Split}; RTC is
+\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror/ReductionThreeClasses.lean} (the record SPLITLEAN20261201 reaches a
+copy with the same SHA-256 through a symbolic link); other paths are relative to the root of the
+repository.}\label{tab:II-9.map}\\
+\toprule
+Statement & Lean declaration(s) & File: line\\
+\midrule
+\endfirsthead
+\toprule
+Statement & Lean declaration(s) & File: line\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Def.~\ref{def:II-9.far} & \lean{Split.Far}, \lean{Split.Far.orientH}, \lean{Split.Far.Outside} & \dirn{SPL/Main.lean}: 18, 23, 28\\
+Def.~\ref{def:II-9.split} & \lean{Split.ZSplit} & \dirn{SPL/Main.lean}: 34\\
+Def.~\ref{def:II-9.zcap} & \lean{Split.ZCap}, \lean{Split.ZCup} & \dirn{SPL/Main.lean}: 42, 46\\
+Def.~\ref{def:II-9.deep} & \lean{Split.Cap}, \lean{Split.Cup}, \lean{Split.Deep} & \dirn{SPL/Frame.lean}: 80, 83, 92\\
+Def.~\ref{def:II-9.etv} & (a) \lean{Split.Etv757}; (b) \lean{Split.SplitExists} & \dirn{SPL/Theorems.lean}: 279, 275\\
+Lemma~\ref{lem:II-9.etvfun} & none (written step) & --\\
+Thm.~\ref{thm:II-9.1} & \lean{Split.split_theorem} & \dirn{SPL/Theorems.lean}: 221\\
+Cor.~\ref{cor:II-9.1} & \lean{Split.no_split} & \dirn{SPL/Theorems.lean}: 311\\
+Thm.~\ref{thm:II-9.2} & \lean{Split.split_iff_etv}; the direction from~(ii) to~(i): \lean{Split.split_of_etv} &
+  \dirn{SPL/Theorems.lean}: 508, 380\\
+Lemma~\ref{lem:II-9.image} & \lean{Split.hasConvexNGon_of_image}; library: \lean{ErdosSzekeres.convexPosition_four_iff_signs},
+  \lean{ErdosSzekeres.Suk.convexPosition_of_four_subsets} & \dirn{SPL/Frame.lean}: 24;
+  \dirn{ErdosSzekeres/OrientationConvexity.lean}: 31; \dirn{ErdosSzekeres/Suk/FourPoint.lean}: 40\\
+Lemma~\ref{lem:II-9.frame} & \lean{Split.exists_frame}, \lean{Split.frame_orient}, \lean{Split.frame_x} &
+  \dirn{SPL/Main.lean}: 77, 51, 68\\
+Lemma~\ref{lem:II-9.inframe} & \lean{Split.split_frame} & \dirn{SPL/Theorems.lean}: 22\\
+Lemma~\ref{lem:II-9.transfer} & \lean{Split.zcap_of_cap}, \lean{Split.zcup_of_cup} & \dirn{SPL/Theorems.lean}: 109, 135\\
+Lemma~\ref{lem:II-9.chains}(a) & \lean{Split.positive_cup}, \lean{Split.cap_convex}, \lean{Split.cup_convex}; library:
+  \lean{ErdosSzekeres.Suk.convexPosition_of_positive_triples} & \dirn{SPL/Frame.lean}: 176, 242, 249;
+  \dirn{ErdosSzekeres/Suk/OrientationClique.lean}: 9\\
+Lemma~\ref{lem:II-9.chains}(b) & \lean{Split.cap_of_no_cup}, \lean{Split.cup_of_no_cap} & \dirn{SPL/Frame.lean}: 253;
+  \dirn{SPL/Std.lean}: 40\\
+Lemma~\ref{lem:II-9.chains}(c) & \lean{Split.card_le_two_of_cap_cup} & \dirn{SPL/Theorems.lean}: 209\\
+Lemma~\ref{lem:II-9.chains}(d) & \lean{Split.cap_pair}, \lean{Split.cup_pair}, \lean{Split.exists_cap_two},
+  \lean{Split.exists_cup_two} & \dirn{SPL/Std.lean}: 15, 21, 27, 33\\
+Lemma~\ref{lem:II-9.chains}(e) & \lean{Split.reflect_orient}, \lean{Split.reflect_x}, \lean{Split.reflect_injOn},
+  \lean{Split.reflect_cup}, \lean{Split.reflect_cap}, \lean{Split.reflect_gp}; library:
+  \lean{ErdosSzekeres.Suk.reflectY}, \lean{ErdosSzekeres.Suk.hasConvexNGon_of_reflectY} & \dirn{SPL/Frame.lean}: 189,
+  194, 196, 205, 219, 233; \dirn{ErdosSzekeres/Suk/Reflection.lean}: 34, 64\\
+Lemma~\ref{lem:II-9.capcup} & \lean{Split.convex_of_cap_cup} (the order of the list: \lean{Split.key}) &
+  \dirn{SPL/Frame.lean}: 104, 100\\
+Lemma~\ref{lem:II-9.baek} & \lean{Split.card_le_16}, \lean{Split.card_le_16_cup}; \lean{MirrorOdd.capacity16},
+  \lean{MirrorOdd.cfg}, \lean{MirrorOdd.sortPt} & \dirn{SPL/Frame.lean}: 273; \dirn{SPL/Std.lean}: 49; RTC: 3088, 3143,
+  3117\\
+Lemma~\ref{lem:II-9.convex} & \lean{Split.cap_of_convex}, \lean{Split.cup_of_convex}, with \lean{Split.bary},
+  \lean{Split.not_convex_of_signs}, \lean{Split.not_convex_of_comb}; used in row~C8 by
+  \lean{MirrorGen.mirror_even}, \lean{MirrorGen.mirror_odd} & \dirn{SPL/Std.lean}: 147, 169, 121, 126, 103;
+  \dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201/src/MirrorGen/Theorem.lean}: 217, 228\\
+Lemma~\ref{lem:II-9.union} & \lean{Split.no_seven_union} & \dirn{SPL/Std.lean}: 189\\
+Prop.~\ref{prop:II-9.std} & \lean{Split.split_std} & \dirn{SPL/Std.lean}: 59\\
+Proof of Thm.~\ref{thm:II-9.1}, step~(3) & \lean{Split.convex_pair}, \lean{Split.convex_of_frame}; library:
+  \lean{ErdosSzekeres.convexPosition_of_card_three} & \dirn{SPL/Theorems.lean}: 165, 190;
+  \dirn{ErdosSzekeres/Basic.lean}: 58\\
+Lemma~\ref{lem:II-9.etv} & \lean{Split.etv_of_split_ge}, \lean{Split.etv_of_split} & \dirn{SPL/Theorems.lean}: 283, 306\\
+Lemma~\ref{lem:II-9.low} & \lean{Split.low}, \lean{Split.low_orient}, \lean{Split.exists_low} &
+  \dirn{SPL/Theorems.lean}: 320, 366, 327\\
+\end{longtable}}

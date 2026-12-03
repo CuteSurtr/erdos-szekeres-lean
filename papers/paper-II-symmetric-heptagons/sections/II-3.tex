@@ -1,0 +1,898 @@
+% Unit II-3 of Paper II (paper-II-symmetric-heptagons/sections/II-3.tex): the reduction of Theorem A to five case
+% classes; affine symmetries. RESULTS row C1. Writer draft of 4 December 2026.
+% refs out: sec:II-4, thm:II-4.1 (the mirror bound of row C6), sec:II-5, sec:II-6, sec:II-8, thm:II-8.1 (Theorem A)
+% refs to shared blocks (input by other units of this paper, not here): sec:S-DEF.points, def:S-DEF.point,
+%   def:S-DEF.orient, def:S-DEF.gp, def:S-DEF.convex, lem:S-DEF.orient, def:S-DEF.invariant, def:S-DEF.isometry,
+%   def:S-DEF.rotation, def:S-DEF.reflection, lem:S-DEF.order, thm:S-MIRROR.baek
+% Sources (branch main @ 997b1f3c9; R = archive/es7-2026-10-19/results): R/SYMLEAN/mirror/ReductionThreeClasses.lean
+%   (RTC), lines 80-1559 and 4249-4310 (every declaration below was read at its line); R/SYMLEAN/mirror/README.md and
+%   axioms.out; R/SYMLEAN/README.md sections 1-4; ErdosSzekeres/Suk/SupportingLines.lean:11, 28;
+%   R/FIVELEAN20261201/src/Five/ThmA.lean:14-29, README.md:3-13, logs/build.tsv:222; R/THMA20261201/README.md:41-55,
+%   logs/build.tsv:142; RESULTS.md:13-14, 132, 137; R/PROOFS20261108/README.md:3 and sections sr.tex, ar.tex,
+%   mb.tex:990-1146 (written proofs that follow the same Lean files); inv/PLAN.md 4.1, R-C1, R-P2; inv/CRITIC.md N1;
+%   build/requests/S-DEF.txt item 3.
+% Label numbering is per environment type (thm:II-3.1 is the first theorem of this unit, lem:II-3.1 the first lemma).
+% Labels defined here: sec:II-3, sec:II-3.classes, sec:II-3.maps, sec:II-3.orbits, sec:II-3.iso, sec:II-3.roots,
+%   sec:II-3.cases, sec:II-3.five, sec:II-3.affine, sec:II-3.mirror, sec:II-3.scope; def:II-3.1, def:II-3.2;
+%   thm:II-3.1 to thm:II-3.5; lem:II-3.1 to lem:II-3.17; cor:II-3.1, cor:II-3.2; rem:II-3.1 to rem:II-3.3;
+%   tab:II-3.map.
+
+\section{The reduction of Theorem~A to five classes; affine symmetries}\label{sec:II-3}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+Theorem~A (row~C1 of the index; Theorem~\ref{thm:II-8.1} in Section~\ref{sec:II-8}, where it is stated with its
+status) says that a set of at least $33$ points in general position that is mapped into itself by an isometry or by an
+affine bijection of the plane, other than the identity, contains a convex $7$-gon. This section reduces it to three
+statements about point sets of an exact size with one prescribed rotation. Together with two statements about
+reflections they are the \emph{case classes} of Definition~\ref{def:II-3.1}: $\mathcal H_{34}$ for the half-turn,
+$\mathcal T_{33}$ and $\mathcal F_{35}$ for the rotations by $2\pi/3$ and by $2\pi/5$, and $\mathcal M_{33}$,
+$\mathcal M_{34}$ for reflections. The reduction is Theorem~\ref{thm:II-3.1}. It uses no SAT verdict; in the words of
+row~C1, ``The reduction and the two mirror classes (C6) need no SAT input.'' (\dirn{RESULTS.md}, line~132.) The
+argument has three parts.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Isometries} (\S\S\ref{sec:II-3.maps}--\ref{sec:II-3.five}). An isometry other than the identity that maps a
+  finite set with at least two points into itself is a rotation $z\mapsto c+a(z-c)$ about some point $c$, with $a\ne1$
+  a root of unity, or the reflection in a line; translations and glide reflections are excluded because the set is
+  finite (Theorem~\ref{thm:II-3.2}). A power of such a rotation is the half-turn or a rotation of odd prime order $p$.
+  Whole orbits are selected to reach the exact sizes of the classes, and for $p\ge7$ one orbit is a regular $p$-gon,
+  hence in convex position. A reflection fixes at most two points of a set in general position, and the other points
+  come in pairs. This gives the reduction to the five classes, Theorem~\ref{thm:II-3.3}.
+\item \emph{Affine symmetries} (\S\ref{sec:II-3.affine}). The linear part of an affine symmetry of a finite set in
+  general position with at least three points has finite order. Summing the squared Euclidean norm over its powers gives
+  an invariant positive definite quadratic form, and the change of coordinates by a Cholesky factor of that form turns
+  the symmetry into an isometry (Theorem~\ref{thm:II-3.4}).
+\item \emph{The mirror classes} (\S\ref{sec:II-3.mirror}). Both follow from the mirror bound of row~C6
+  (Theorem~\ref{thm:II-4.1}, Section~\ref{sec:II-4}): a set in general position that is invariant under a reflection
+  and has no convex $7$-gon has at most $32$ points. That bound rests on Baek's theorem~\cite{Bae25}
+  (Theorem~\ref{thm:S-MIRROR.baek}).
+\end{enumerate}
+The classes $\mathcal H_{34}$ and $\mathcal T_{33}$ are proved in Section~\ref{sec:II-5} (rows C3 and~C2), and
+$\mathcal F_{35}$ in Section~\ref{sec:II-6} (row~C4); Section~\ref{sec:II-8} combines them with
+Theorem~\ref{thm:II-3.1} into Theorem~A (Remark~\ref{rem:II-3.1}).
+
+\paragraph{Sources and status.} The Lean declarations of this section are in the file
+\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror/ReductionThreeClasses.lean} of the repository~\cite{Repo} (branch
+\texttt{main}, commit \texttt{997b1f3c9}), written RTC below, apart from two lemmas of the library
+(Lemma~\ref{lem:II-3.5}) and the Lean statements of Theorem~A that the status lines name; Table~\ref{tab:II-3.map}
+gives the line of each. RTC has $4{,}322$ lines and the SHA-256 \texttt{0cc83994fe8c\dots}.
+By its record, its lines 38--1559 are lines 12--1533 of
+\dirn{archive/es7-2026-10-19/results/SYMLEAN/AffineReduction.lean}, unchanged, whose lines 1--1058 are those of
+\dirn{archive/es7-2026-10-19/results/SYMLEAN/SymmetricReduction.lean}; its lines 1562--4236 are the mirror development
+on which Section~\ref{sec:II-4} draws, and its lines 4237--4322 connect the two
+(\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror/README.md}, \S2). The Lean build of row~C1 compiles a
+byte-identical copy, \dirn{archive/es7-2026-10-19/results/THMA20261201/src/SymAll/ReductionThreeClasses.lean}: the
+build logs of the records THMA20261201 (line~142) and FIVELEAN20261201 (line~222) list it with the same SHA-256. The
+two reduction theorems of Theorem~\ref{thm:II-3.1} depend only on the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} (\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror/axioms.out}).
+Every lemma and theorem below is a step of the Lean proof of Theorem~A, and its status line says so; the case classes
+are hypotheses of the Lean statements, never axioms. The proofs written here are expositions, written and not
+refereed; where a statement is Lean-checked, the Lean check, as recorded, is the evidence. Unless a proof says
+otherwise, it follows the Lean proof step by step.
+
+The record \dirn{archive/es7-2026-10-19/results/PROOFS20261108} gives ``Written proofs (not refereed)'' (its README,
+line~3) of the same Lean files, in its sections \texttt{sr} (the reduction for isometries), \texttt{ar} (affine
+symmetries) and \texttt{mb} (mirror bounds and the three-class reduction). We follow them and shorten some arguments.
+Their remark that the unconditional statement is ``not Lean-checked as a whole''
+(\dirn{archive/es7-2026-10-19/results/PROOFS20261108/sections/sr.tex}, lines 976--982) was written before 1 December
+2026, when rows C1, C2 and~C3 became Lean-checked modulo CERTIFIED verdicts and row~C4 Lean-checked
+(\dirn{RESULTS.md}, lines 13--14); the current status of Theorem~A is that of row~C1.
+
+\paragraph{Conventions.} We identify the point $(x,y)$ with the complex number $x+iy$, as in
+Definition~\ref{def:S-DEF.rotation}. For complex numbers $z$ and $w$, $\bar z$ is the complex conjugate, $|z|$ the
+modulus, and $\langle z,w\rangle=\operatorname{Re}(\bar zw)=z_xw_x+z_yw_y$ the Euclidean inner product; so
+$|z|^2=\langle z,z\rangle$, and $|p-q|$ is the Euclidean distance of the points $p$ and $q$
+(Definition~\ref{def:S-DEF.point}). We write $\det(v,w)=v_xw_y-v_yw_x=\operatorname{Im}(\bar vw)$, so that
+$\orient(p,q,r)=\det(q-p,r-p)$ (Definition~\ref{def:S-DEF.orient}). For a map $f$ of a set into itself, $f^k$ is the
+$k$-fold iterate: $f^0=\mathrm{id}$ and $f^{k+1}=f\circ f^k$. Invariance, isometries and affine bijections are as in
+Definitions~\ref{def:S-DEF.invariant} and~\ref{def:S-DEF.isometry}: $S$ is invariant under $g$ if $g(S)\subseteq S$, and
+an isometry is any map $g$ of the plane with $|g(p)-g(q)|=|p-q|$ for all points $p,q$. Nothing else is assumed of an
+isometry; the Lean definition asks for the equality of the squared distances, which is the same condition. A
+\emph{unit vector} is a vector $u$ with $u_x^2+u_y^2=1$. A subset of a set in general position is in general position,
+and a convex $7$-gon of a subset of $S$ is a convex $7$-gon of $S$ (\S\ref{sec:S-DEF.points}); we use both facts
+without comment.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The case classes and the reduction theorem}\label{sec:II-3.classes}
+
+\begin{definition}[reflections in a line through a point; the case classes]\label{def:II-3.1}
+\begin{enumerate}[label=(\alph*)]
+\item For a point $a$ and a unit vector $u$ let
+  \[
+    \sigma_{a,u}(p)=a+2\langle p-a,u\rangle\,u-(p-a).
+  \]
+\item The \emph{case classes} are the following five propositions. In each of them $S$ ranges over all point sets,
+  $c$ and $a$ over all points, and $u$ over all unit vectors.
+  \begin{itemize}
+  \item[$\mathcal H_{34}$:] if $S$ is in general position, $|S|=34$, $c\notin S$, and $S$ is invariant under the
+    half-turn $\rho_{c,\pi}$, then $S$ contains a convex $7$-gon.
+  \item[$\mathcal T_{33}$:] if $S$ is in general position, $|S|=33$, $c\notin S$, and $S$ is invariant under
+    $\rho_{c,2\pi/3}$, then $S$ contains a convex $7$-gon.
+  \item[$\mathcal F_{35}$:] if $S$ is in general position, $|S|=35$, $c\notin S$, and $S$ is invariant under
+    $\rho_{c,2\pi/5}$, then $S$ contains a convex $7$-gon.
+  \item[$\mathcal M_{33}$:] if $S$ is in general position, $|S|=33$, $S$ is invariant under $\sigma_{a,u}$, and exactly
+    one point of $S$ is fixed by $\sigma_{a,u}$, then $S$ contains a convex $7$-gon.
+  \item[$\mathcal M_{34}$:] if $S$ is in general position, $|S|=34$, $S$ is invariant under $\sigma_{a,u}$, and no point
+    of $S$ is fixed by $\sigma_{a,u}$, then $S$ contains a convex $7$-gon.
+  \end{itemize}
+\end{enumerate}
+\end{definition}
+
+The rotations $\rho_{c,\theta}$ and the half-turn $\rho_{c,\pi}$, the map $p\mapsto2c-p$, are those of
+Definition~\ref{def:S-DEF.rotation}; the Lean form of $\mathcal H_{34}$ uses the formula $2c-p$. The map
+$\sigma_{a,u}$ is the reflection in the line $a+\mathbb{R}u$ in the sense of Definition~\ref{def:S-DEF.reflection}
+(Lemma~\ref{lem:II-3.17}(a)). Its fixed points are exactly the points of that line: if $\sigma_{a,u}(p)=p$, then
+$p$ lies on it by Lemma~\ref{lem:II-3.1}(f) (with $\det(p-a,u)=0$ and $u\ne0$, the vector $p-a$ is a real multiple of
+$u$); conversely, for $p=a+tu$ we have $\langle p-a,u\rangle=t$ and $\sigma_{a,u}(p)=a+2tu-tu=p$. So the last
+hypothesis of $\mathcal M_{33}$ says that exactly one point of $S$ lies on the mirror, and that of $\mathcal M_{34}$
+that none does. The classes are statements, not assumptions of this paper. Theorems~\ref{thm:II-3.1},
+\ref{thm:II-3.3} and~\ref{thm:II-3.5} take some of them as hypotheses, Corollary~\ref{cor:II-3.2} proves the two
+mirror classes, and the Lean definitions are definitions of propositions, not axioms (Table~\ref{tab:II-3.map}).
+
+\begin{theorem}[the reduction with three classes]\label{thm:II-3.1}
+Assume $\mathcal H_{34}$, $\mathcal T_{33}$ and $\mathcal F_{35}$. Let $S$ be a point set in general position with
+$|S|\ge33$, and let $g$ be a map of the plane with $g\ne\mathrm{id}$ and $g(S)\subseteq S$.
+\begin{enumerate}[label=(\alph*)]
+\item If $g$ is an isometry, then $S$ contains a convex $7$-gon.
+\item If $g$ is an affine bijection, then $S$ contains a convex $7$-gon.
+\end{enumerate}
+\end{theorem}
+\statusline{Lean-checked (as part of \lean{Five.theoremA} and \lean{Five.theoremA_affine}, row~C1); the classes
+$\mathcal H_{34}$, $\mathcal T_{33}$ and $\mathcal F_{35}$ are hypotheses of both statements, and row~C1 says: ``The
+reduction and the two mirror classes (C6) need no SAT input''}{(a)
+\lean{ErdosSzekeres.SymReduction.heptagon_of_nontrivial_isometry_3}; (b)
+\lean{ErdosSzekeres.SymReduction.heptagon_of_nontrivial_affineEquiv_3}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror},
+\dirn{archive/es7-2026-10-19/results/SYMLEAN}, \dirn{archive/es7-2026-10-19/results/FIVELEAN20261201}}
+
+The proof is given at the end of \S\ref{sec:II-3.mirror}. In the Lean statement of~(b), $g$ is an affine equivalence
+of the plane and the hypothesis $g\ne\mathrm{id}$ reads ``$g$ differs from the identity affine equivalence''; the two
+conditions agree (Corollary~\ref{cor:II-3.1}).
+
+\begin{remark}[how Theorem~A follows]\label{rem:II-3.1}
+Row~C1 names the verdicts on which Theorem~A rests: ``2,345 half-turn texts (C3) and 387 threefold texts (C2); the
+fivefold case (C4) needs no verdict'' (\dirn{RESULTS.md}, line~132). Accordingly, $\mathcal H_{34}$ is proved in
+Section~\ref{sec:II-5} from the half-turn verdicts (row~C3), $\mathcal T_{33}$ in Section~\ref{sec:II-5} from the
+threefold verdicts (row~C2), and $\mathcal F_{35}$ in Section~\ref{sec:II-6} without a verdict (row~C4); the fivefold
+bound was reported earlier by Dumitru~\cite{Dum25}. The Lean developments of those rows state the classes again,
+for their own copies of the definitions of rotations and invariance, and the Lean proof of Theorem~A passes their
+theorems to the declarations of Theorem~\ref{thm:II-3.1}, where Lean's kernel accepts them as the classes of
+Definition~\ref{def:II-3.1}. With these three theorems, Theorem~\ref{thm:II-3.1} gives Theorem~A
+(Theorem~\ref{thm:II-8.1}), whose status is that of row~C1 and is stated in Section~\ref{sec:II-8}. The bound $33$ is
+sharp: row~C1 records ``32-point sets with a half-turn and with a reflection exist (C7)'' (\dirn{RESULTS.md},
+line~132).
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Rotations and reflections in complex form}\label{sec:II-3.maps}
+
+\begin{definition}[rotations in complex form]\label{def:II-3.2}
+For complex numbers $c$ and $w$, $R_{c,w}$ is the map $z\mapsto c+w(z-c)$ of the plane.
+\end{definition}
+
+For $|w|=1$, say $w=e^{i\theta}$, the map $R_{c,w}$ is the rotation $\rho_{c,\theta}$ (Lemma~\ref{lem:II-3.1}(d)).
+
+\begin{lemma}[rotations and reflections in complex form]\label{lem:II-3.1}
+Let $c,v,w\in\mathbb{C}$, $\theta\in\mathbb{R}$ and $k\in\mathbb{N}$, let $a$ be a point and $u$ a unit vector.
+\begin{enumerate}[label=(\alph*)]
+\item $R_{c,1}=\mathrm{id}$, $R_{c,w}\circ R_{c,v}=R_{c,wv}$, and $(R_{c,w})^k=R_{c,w^k}$.
+\item If $w\ne1$, then $R_{c,w}(z)=z$ holds if and only if $z=c$. If $w\ne0$, then $R_{c,w}$ is injective.
+\item If $|w|=1$, then $|R_{c,w}(z)-c|=|z-c|$ for every $z$.
+\item $\rho_{c,\theta}=R_{c,e^{i\theta}}$; in particular the half-turn is $\rho_{c,\pi}=R_{c,-1}$, the map
+  $z\mapsto2c-z$.
+\item $\sigma_{a,u}(z)=a+u^2\,\overline{(z-a)}$ for every $z$, and $\sigma_{a,u}\circ\sigma_{a,u}=\mathrm{id}$.
+\item If $\sigma_{a,u}(p)=p$, then $\det(p-a,u)=0$. If $p,q,r$ are points with $\det(p-a,u)=\det(q-a,u)=\det(r-a,u)=0$,
+  then $\orient(p,q,r)=0$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.theoremA}, row~C1)}{(a)
+\lean{ErdosSzekeres.SymReduction.crot_one}, \lean{ErdosSzekeres.SymReduction.crot_comp},
+\lean{ErdosSzekeres.SymReduction.crot_iterate}; (b) \lean{ErdosSzekeres.SymReduction.crot_eq_self_iff},
+\lean{ErdosSzekeres.SymReduction.crot_injective}; (c) \lean{ErdosSzekeres.SymReduction.eDist2_crot_center}; (d)
+\lean{ErdosSzekeres.SymReduction.rotAbout_eq_crot}, \lean{ErdosSzekeres.SymReduction.halfTurn_eq_crot}; (e)
+\lean{ErdosSzekeres.SymReduction.toC_reflLine}, \lean{ErdosSzekeres.SymReduction.reflLine_involutive}; (f)
+\lean{ErdosSzekeres.SymReduction.cross_of_reflLine_fixed},
+\lean{ErdosSzekeres.SymReduction.orient_eq_zero_of_cross}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+\begin{proof}
+(a) $R_{c,1}(z)=c+(z-c)=z$, and $R_{c,w}(R_{c,v}(z))=c+w\bigl(c+v(z-c)-c\bigr)=c+wv(z-c)$. By induction on $k$,
+$(R_{c,w})^0=\mathrm{id}=R_{c,w^0}$ and $(R_{c,w})^{k+1}=R_{c,w}\circ R_{c,w^k}=R_{c,w^{k+1}}$.
+
+(b) $R_{c,w}(z)-z=(w-1)(z-c)$, which vanishes for $w\ne1$ exactly when $z=c$; and $R_{c,w}(z)-R_{c,w}(z')=w(z-z')$,
+which vanishes for $w\ne0$ only when $z=z'$.
+
+(c) $R_{c,w}(z)-c=w(z-c)$ and $|w|=1$.
+
+(d) Definition~\ref{def:S-DEF.rotation} gives $\rho_{c,\theta}(z)=c+e^{i\theta}(z-c)$; written in coordinates,
+$e^{i\theta}\bigl((p_x-c_x)+i(p_y-c_y)\bigr)$ has the real part $\cos\theta\,(p_x-c_x)-\sin\theta\,(p_y-c_y)$ and the
+imaginary part $\sin\theta\,(p_x-c_x)+\cos\theta\,(p_y-c_y)$, which is the formula of that definition. For $\theta=\pi$,
+$e^{i\pi}=-1$ and $c-(z-c)=2c-z$.
+
+(e) Put $v=z-a$ and $d=\langle v,u\rangle=\operatorname{Re}(v\bar u)=\tfrac12(v\bar u+\bar vu)$. Since $u\bar u=|u|^2=1$,
+we get $2du=vu\bar u+\bar vu^2=v+u^2\bar v$, hence $\sigma_{a,u}(z)=a+2du-v=a+u^2\bar v$. Applying this twice gives
+$\sigma_{a,u}(\sigma_{a,u}(z))=a+u^2\,\overline{u^2\bar v}=a+(u\bar u)^2v=a+v=z$.
+
+(f) Let $\sigma_{a,u}(p)=p$ and $v=p-a$. By Definition~\ref{def:II-3.1}(a) this says $2\langle v,u\rangle u-v=v$, that
+is, $v=\langle v,u\rangle u$; hence $\det(v,u)=\langle v,u\rangle\det(u,u)=0$. (This part does not use $|u|=1$, and
+neither does its Lean form.) For the second claim we use the identity
+\[
+  \det(v,w)\,(u_x^2+u_y^2)=\langle w,u\rangle\det(v,u)-\langle v,u\rangle\det(w,u),
+\]
+valid for all vectors $v,w,u$ (expand both sides). Take $v=q-p$ and $w=r-p$. Then
+$\det(v,u)=\det(q-a,u)-\det(p-a,u)=0$ and likewise $\det(w,u)=0$, so $\orient(p,q,r)=\det(v,w)=0$.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Orbits}\label{sec:II-3.orbits}
+
+\begin{lemma}[orbits and orbit selection]\label{lem:II-3.2}
+Let $X$ be a set, $f\colon X\to X$ a map, and $S\subseteq X$ a finite set with $f(S)\subseteq S$.
+\begin{enumerate}[label=(\alph*)]
+\item $f^k(S)\subseteq S$ for every $k\in\mathbb{N}$.
+\item Let $p$ be a prime and $x\in S$ with $f^p(x)=x$ and $f(x)\ne x$. Then the set
+  $O_x=\{f^i(x):0\le i<p\}$ has exactly $p$ elements, $O_x\subseteq S$, and $f(O_x)\subseteq O_x$.
+\item \textup{(Orbit selection.)} Let $p$ be a prime, and assume that $f$ is injective on $S$ and that $f^p(y)=y$ and
+  $f(y)\ne y$ for every $y\in S$. Then $p$ divides $|S|$, and for every $k\in\mathbb{N}$ with $kp\le|S|$ there is a
+  set $T\subseteq S$ with $f(T)\subseteq T$ and $|T|=kp$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.theoremA}, row~C1)}{(a)
+\lean{ErdosSzekeres.SymReduction.iterate_mem}, \lean{ErdosSzekeres.SymReduction.Invariant.iterate}; (b)
+\lean{ErdosSzekeres.SymReduction.orbitFS}, \lean{ErdosSzekeres.SymReduction.card_orbitFS},
+\lean{ErdosSzekeres.SymReduction.orbitFS_subset}, \lean{ErdosSzekeres.SymReduction.orbitFS_invariant}; (c)
+\lean{ErdosSzekeres.SymReduction.orbit_select}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+\begin{proof}
+(a) For $y\in S$, $f^0(y)=y\in S$, and if $f^k(y)\in S$, then $f^{k+1}(y)=f(f^k(y))\in S$.
+
+(b) Let $d$ be the least integer $d\ge1$ with $f^d(x)=x$; it exists because $f^p(x)=x$. By induction on $q$,
+$f^{qd}(x)=x$ for all $q\in\mathbb{N}$. Write $p=qd+r$ with $0\le r<d$; then $x=f^p(x)=f^r(f^{qd}(x))=f^r(x)$, so
+$r=0$ by the minimality of $d$, and $d$ divides $p$. Since $f(x)\ne x$, $d\ne1$, and as $p$ is prime, $d=p$. If
+$f^i(x)=f^j(x)$ with $0\le i<j<p$, then applying $f^{p-j}$ gives $f^{p-j+i}(x)=f^p(x)=x$ with $0<p-j+i<p$, which
+contradicts $d=p$. So the $p$ points $f^i(x)$, $0\le i<p$, are pairwise distinct. They lie in $S$ by~(a). Finally
+$f(f^i(x))=f^{i+1}(x)\in O_x$ for $i+1<p$, and $f(f^{p-1}(x))=f^p(x)=x\in O_x$.
+
+(c) Induction on $|S|$. The hypotheses on the points of $S$ hold for every subset of $S$, and so does injectivity. If
+$S=\varnothing$, then $p$ divides $0$, and $kp\le0$ forces $k=0$, so that $T=\varnothing$ will do. Otherwise pick $x\in
+S$ and put $O=O_x$ and $S'=S\setminus O$. By~(b), $O\subseteq S$, $|O|=p$ and $f(O)\subseteq O$, so $|S'|=|S|-p<|S|$.
+\emph{The set $S'$ is mapped into itself.} Let $y\in S'$; then $f(y)\in S$. Suppose that $f(y)\in O$, say
+$f(y)=f^i(x)$ with $0\le i<p$. If $i=0$, then $f(y)=x=f^p(x)=f(f^{p-1}(x))$; both $y$ and $f^{p-1}(x)$ lie in $S$, so
+injectivity on $S$ gives $y=f^{p-1}(x)\in O$. If $i\ge1$, then $f(y)=f(f^{i-1}(x))$ and injectivity gives
+$y=f^{i-1}(x)\in O$. Both contradict $y\notin O$, so $f(y)\in S'$. By the induction hypothesis, $p$ divides $|S'|$,
+and $S'$ has, for every $k'$ with $k'p\le|S'|$, a subset $T'$ with $f(T')\subseteq T'$ and $|T'|=k'p$. Since
+$|S|=|S'|+p$, $p$ divides $|S|$. Let $kp\le|S|$. If $k=0$, take $T=\varnothing$. Otherwise $k=k'+1$ with
+$k'p\le|S|-p=|S'|$; take $T'$ as above and $T=T'\cup O\subseteq S$. Then $f(T)\subseteq T$, and $T'\cap O=\varnothing$
+because $T'\subseteq S'$, so $|T|=k'p+p=kp$.
+\end{proof}
+
+In~(c) the injectivity hypothesis follows from the others: if $f(y)=f(y')$ with $y,y'\in S$, then applying $f^{p-1}$
+gives $y=f^p(y)=f^p(y')=y'$. It is part of the Lean statement and holds in every application below.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Isometries of finite sets}\label{sec:II-3.iso}
+
+\begin{lemma}[isometries of the complex plane]\label{lem:II-3.3}
+Let $G\colon\mathbb{C}\to\mathbb{C}$ be a map with $|G(z)-G(z')|=|z-z'|$ for all $z,z'\in\mathbb{C}$. Then there are
+$a,b\in\mathbb{C}$ with $|a|=1$ such that either $G(z)=az+b$ for every $z$, or $G(z)=a\bar z+b$ for every $z$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.theoremA}, row~C1)}{\lean{ErdosSzekeres.SymReduction.isometry_complex_cases};
+an isometry of the plane, read in complex coordinates, is one of $\mathbb{C}$:
+\lean{ErdosSzekeres.SymReduction.isometry_toC_conj}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+\begin{proof}
+This proof differs from the Lean proof, which takes two results from Mathlib~\cite{Mathlib}: an isometry from a real
+normed space into a strictly convex one is affine, and the classification of the real-linear isometries of
+$\mathbb{C}$. We give the standard direct argument. Let $b=G(0)$ and $H(z)=G(z)-b$. Then $H(0)=0$,
+$|H(z)-H(z')|=|z-z'|$, and $|H(z)|=|H(z)-H(0)|=|z|$. Since $|x-y|^2=|x|^2-2\langle x,y\rangle+|y|^2$ for all
+$x,y\in\mathbb{C}$, it follows that $\langle H(z),H(z')\rangle=\langle z,z'\rangle$ for all $z,z'$. Put $a=H(1)$ and
+$e=H(i)$. Then $|a|=|e|=1$ and $\langle e,a\rangle=\langle i,1\rangle=0$, so $a,e$ is an orthonormal basis of
+$\mathbb{C}=\mathbb{R}^2$, and every $\xi\in\mathbb{C}$ satisfies $\xi=\langle\xi,a\rangle a+\langle\xi,e\rangle e$.
+For $z=x+iy$ with $x,y\in\mathbb{R}$ we have $\langle H(z),a\rangle=\langle z,1\rangle=x$ and
+$\langle H(z),e\rangle=\langle z,i\rangle=y$, hence $H(z)=xa+ye$. The number $e\bar a$ has modulus $1$ and real part
+$\langle e,a\rangle=0$, so $e\bar a=\pm i$, that is, $e=ia$ or $e=-ia$ (multiply by $a$ and use $a\bar a=1$). If
+$e=ia$, then $H(z)=a(x+iy)=az$ for every $z$; if $e=-ia$, then $H(z)=a(x-iy)=a\bar z$ for every $z$. With $G=H+b$ this
+is the claim.
+\end{proof}
+
+\begin{theorem}[the symmetries of a finite set]\label{thm:II-3.2}
+Let $S$ be a point set with $|S|\ge2$, and let $g$ be an isometry with $g\ne\mathrm{id}$ and $g(S)\subseteq S$. Then
+one of the following holds:
+\begin{enumerate}[label=(\roman*)]
+\item there are $c,a\in\mathbb{C}$ with $g=R_{c,a}$, $a\ne1$, and $a^m=1$ for some integer $m\ge1$;
+\item there are a point $A$ and a unit vector $u$ with $g=\sigma_{A,u}$.
+\end{enumerate}
+\end{theorem}
+\statusline{Lean-checked (as part of \lean{Five.theoremA}, row~C1)}{\lean{ErdosSzekeres.SymReduction.isometry_structure}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+\begin{proof}
+By Lemma~\ref{lem:II-3.3}, applied to $g$ in complex coordinates, there are $a,b\in\mathbb{C}$ with $|a|=1$ such that
+either (R) $g(z)=az+b$ for every $z$, or (C) $g(z)=a\bar z+b$ for every $z$. We use the following pigeonhole step
+several times: if $f$ is a map with $f(S)\subseteq S$ and $q\in S$, then the $|S|+1$ points $f^k(q)$, $0\le k\le|S|$,
+lie in $S$ (Lemma~\ref{lem:II-3.2}(a)), so $f^i(q)=f^j(q)$ for some $i<j$. The set $S$ is nonempty.
+
+\emph{Case (R) with $a=1$.} Then $g^k(q)=q+kb$ for every $k$ and every $q$. For $q\in S$ the pigeonhole step gives
+$i<j$ with $q+ib=q+jb$, so $(j-i)b=0$ and $b=0$. Then $g=\mathrm{id}$, which is excluded; so this case does not occur.
+
+\emph{Case (R) with $a\ne1$.} Put $c=b/(1-a)$. Then $c+a(z-c)=az+(1-a)c=az+b$, so $g=R_{c,a}$; and $a\ne0$ because
+$|a|=1$. Since $|S|\ge2$, some $q\in S$ differs from $c$. The pigeonhole step and Lemma~\ref{lem:II-3.1}(a) give $i<j$
+with $c+a^i(q-c)=c+a^j(q-c)$. As $q-c\ne0$, $a^i=a^j=a^ia^{j-i}$, and as $a^i\ne0$, $a^{j-i}=1$. So~(i) holds with
+$m=j-i\ge1$.
+
+\emph{Case (C).} (Here $g\ne\mathrm{id}$ is not used.) Since $a\bar a=1$,
+\[
+  g(g(z))=a\,\overline{(a\bar z+b)}+b=a\bar az+a\bar b+b=z+t,\qquad t=a\bar b+b,
+\]
+so $(g\circ g)^k(z)=z+kt$ for every $k$. The map $g\circ g$ maps $S$ into itself, and the pigeonhole step, applied to it
+and to some $q\in S$, gives $(j-i)t=0$ with $i<j$; hence $t=0$, that is, $a\bar b=-b$. Choose $u\in\mathbb{C}$ with
+$u^2=a$ (the Lean proof takes the principal square root); then $|u|^2=|a|=1$, so $u$ is a unit vector. Put $A=b/2$. By
+Lemma~\ref{lem:II-3.1}(e),
+\[
+  \sigma_{A,u}(z)=\tfrac b2+a\,\overline{\bigl(z-\tfrac b2\bigr)}=a\bar z+\tfrac b2-\tfrac{a\bar b}2
+  =a\bar z+\tfrac b2+\tfrac b2=g(z)
+\]
+for every $z$. So~(ii) holds.
+\end{proof}
+
+The pigeonhole steps are where the finiteness of $S$ enters: they exclude translations and glide reflections, and they
+make $a$ a root of unity.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Roots of unity and concyclic points}\label{sec:II-3.roots}
+
+For an integer $n\ge1$, a complex number $w$ is a \emph{primitive $n$-th root of unity} if $w^n=1$ and $w^t\ne1$ for
+$1\le t<n$, as in Lemma~\ref{lem:S-DEF.order}; the Lean statements use Mathlib's form of this notion, ``$w^n=1$, and
+$w^l=1$ only for multiples $l$ of $n$'', which is equivalent by~(R1) below. We use four elementary facts.
+\begin{enumerate}[label=(R\arabic*)]
+\item If $w$ is a primitive $n$-th root of unity, then $w^l=1$ holds exactly for the multiples $l$ of $n$: write
+  $l=qn+r$ with $0\le r<n$; then $w^l=w^r$, which is $1$ only for $r=0$.
+\item If $p$ is a prime, $w^p=1$ and $w\ne1$, then $w$ is a primitive $p$-th root of unity: the least $t\ge1$ with
+  $w^t=1$ divides $p$ (as in~(R1)) and is not $1$, so it is $p$.
+\item If $w$ is a primitive $p$-th root of unity and $\zeta^p=1$, then $\zeta=w^e$ for some $e$ with $0\le e<p$: the
+  numbers $w^0,\dots,w^{p-1}$ are pairwise distinct, since $w^i=w^j$ with $i<j<p$ would give $w^{j-i}=1$ with $0<j-i<p$;
+  so they are all the $p$ roots of the polynomial $X^p-1$, and $\zeta$ is one of them.
+\item $\zeta_n=e^{2\pi i/n}$ satisfies $\zeta_n^n=e^{2\pi i}=1$, and $\rho_{c,2\pi/n}=R_{c,\zeta_n}$ by
+  Lemma~\ref{lem:II-3.1}(d).
+\end{enumerate}
+
+\begin{lemma}[a power of finite order two or of odd prime order]\label{lem:II-3.4}
+Let $a\in\mathbb{C}$ and let $m\ge1$ be an integer with $a^m=1$ and $a\ne1$. Then $a^k=-1$ for some $k\in\mathbb{N}$,
+or there are an odd prime $p$ and some $k\in\mathbb{N}$ such that $a^k$ is a primitive $p$-th root of unity.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.theoremA}, row~C1)}{\lean{ErdosSzekeres.SymReduction.root_cases}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+\begin{proof}
+Let $n$ be the least integer $n\ge1$ with $a^n=1$; then $n\le m$, and $n\ge2$ because $a\ne1$. If $n$ is even, put
+$k=n/2$. Then $(a^k)^2=1$, so $a^k=\pm1$, and $a^k\ne1$ because $1\le k<n$; hence $a^k=-1$. If $n$ is odd, let $p$ be
+its least prime factor, which is odd, and put $k=n/p$. Then $(a^k)^p=a^n=1$, and $a^k\ne1$ because $1\le k<n$; so
+$a^k$ is a primitive $p$-th root of unity by~(R2).
+\end{proof}
+
+The alternative $a^k=-1$ is taken for every even order, so a rotation of order $4$, $6$ or $10$ is reduced to the
+half-turn; in the other alternative, $p$ is the least prime factor of the order.
+
+\begin{lemma}[strict supporting lines]\label{lem:II-3.5}
+Let $T$ be a finite set of points. Assume that for every $p\in T$ there is a point $q$ with $\orient(p,q,r)>0$ for every
+$r\in T\setminus\{p\}$. Then $T$ is in convex position.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.theoremA}, row~C1)}{\lean{ErdosSzekeres.Suk.convexPosition_of_strict_supports},
+with \lean{ErdosSzekeres.Suk.convex_orient_positive}}{\dirn{ErdosSzekeres/Suk/SupportingLines.lean}}
+
+\begin{proof}
+Fix $p\in T$ and $q$ as in the hypothesis. The function $x\mapsto\orient(p,q,x)=\det(q-p,x-p)$ is affine, so
+$\orient\bigl(p,q,(1-\lambda)x+\lambda y\bigr)=(1-\lambda)\orient(p,q,x)+\lambda\orient(p,q,y)$ for $0\le\lambda\le1$,
+and the open half-plane $H=\{x:\orient(p,q,x)>0\}$ is convex. It contains $T\setminus\{p\}$, hence
+$\conv(T\setminus\{p\})$. But $\orient(p,q,p)=0$, so $p\notin H$ and $p\notin\conv(T\setminus\{p\})$. As $p$ was
+arbitrary, $T$ is in convex position (Definition~\ref{def:S-DEF.convex}).
+\end{proof}
+
+\begin{lemma}[concyclic points]\label{lem:II-3.6}
+Let $T$ be a finite set of points, $c$ a point and $r\in\mathbb{R}$ with $|p-c|^2=r$ for every $p\in T$. Then $T$ is
+in convex position. Consequently, if $T\subseteq S$ and $n\le|T|$, then $S$ contains a convex $n$-gon.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.theoremA}, row~C1)}{\lean{ErdosSzekeres.SymReduction.convexPosition_of_concyclic},
+\lean{ErdosSzekeres.SymReduction.hasConvexNGon_of_concyclic}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+No general position is assumed.
+
+\begin{proof}
+For $p\in T$ let $q=p+i(p-c)$, the point $p$ moved by the vector $p-c$ turned by $+90^\circ$. For every point $x$,
+\[
+  \orient(p,q,x)=\det\bigl(i(p-c),x-p\bigr)=\operatorname{Im}\bigl(-i\,\overline{(p-c)}\,(x-p)\bigr)=-\langle p-c,x-p\rangle
+  =\tfrac12\bigl(|x-p|^2+|p-c|^2-|x-c|^2\bigr),
+\]
+where the last step expands $|x-c|^2=|(x-p)+(p-c)|^2$. For $x\in T\setminus\{p\}$ we have $|x-c|^2=r=|p-c|^2$, so
+$\orient(p,q,x)=\frac12|x-p|^2>0$. Lemma~\ref{lem:II-3.5} shows that $T$ is in convex position. Then every $n$-element
+subset of $T$ is in convex position, and it is a subset of $S$.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The cases}\label{sec:II-3.cases}
+
+\begin{lemma}[half-turn invariant sets]\label{lem:II-3.7}
+Let $S$ be a point set in general position with $|S|\ge2$, and let $c$ be a point with $\rho_{c,\pi}(S)\subseteq S$.
+Then $c\notin S$, $|S|$ is even, and for every $k\in\mathbb{N}$ with $2k\le|S|$ there is a set $T\subseteq S$ with
+$\rho_{c,\pi}(T)\subseteq T$ and $|T|=2k$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.theoremA}, row~C1)}{\lean{ErdosSzekeres.SymReduction.center_not_mem_of_halfTurn},
+\lean{ErdosSzekeres.SymReduction.halfTurn_facts}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+\begin{proof}
+Suppose $c\in S$. As $|S|\ge2$, some $q\in S$ differs from $c$, and $q'=2c-q\in S$. Then $q'\ne q$ and $q'\ne c$, since
+either equality would give $q=c$. So $q,c,q'$ are pairwise distinct points of $S$, and
+$\orient(q,c,q')=\det(c-q,2(c-q))=0$, which contradicts general position (Lemma~\ref{lem:S-DEF.orient}(b)). Hence
+$c\notin S$. Let $f=\rho_{c,\pi}=R_{c,-1}$ (Lemma~\ref{lem:II-3.1}(d)). By Lemma~\ref{lem:II-3.1}(a) and~(b),
+$f^2=R_{c,1}=\mathrm{id}$, $f$ is injective, and its only fixed point is $c\notin S$. Lemma~\ref{lem:II-3.2}(c) with
+the prime $2$ gives the other two claims.
+\end{proof}
+
+\begin{lemma}[the half-turn case]\label{lem:II-3.8}
+Assume $\mathcal H_{34}$. Let $S$ be a point set in general position with $|S|\ge33$, and let $c$ be a point with
+$\rho_{c,\pi}(S)\subseteq S$. Then $S$ contains a convex $7$-gon.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.theoremA}, row~C1); $\mathcal H_{34}$ is a hypothesis of the
+statement}{\lean{ErdosSzekeres.SymReduction.case_halfTurn}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+\begin{proof}
+By Lemma~\ref{lem:II-3.7}, $c\notin S$ and $|S|$ is even; with $|S|\ge33$ this gives $|S|\ge34=17\cdot2$. So there is
+$T\subseteq S$ with $\rho_{c,\pi}(T)\subseteq T$ and $|T|=34$. The set $T$ is in general position and $c\notin T$, so
+$\mathcal H_{34}$ gives a convex $7$-gon in $T$, hence in $S$.
+\end{proof}
+
+\begin{lemma}[rotations of prime order, without the centre]\label{lem:II-3.9}
+Let $S$ be a point set, $c,w\in\mathbb{C}$, and $p$ a prime with $w^p=1$ and $w\ne1$, and assume
+$R_{c,w}(S)\subseteq S$. Then $p$ divides $|S\setminus\{c\}|$, and for every $k\in\mathbb{N}$ with
+$kp\le|S\setminus\{c\}|$ there is a set $T\subseteq S$ with $c\notin T$, $R_{c,w}(T)\subseteq T$ and $|T|=kp$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.theoremA}, row~C1)}{\lean{ErdosSzekeres.SymReduction.rot_erase_facts}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+\begin{proof}
+Let $f=R_{c,w}$ and $S'=S\setminus\{c\}$. Since $w^p=1$, $w\ne0$, so $f$ is injective, and $c$ is its only fixed point
+(Lemma~\ref{lem:II-3.1}(b)). The set $S'$ is mapped into itself: for $y\in S'$, $f(y)\in S$, and $f(y)=c=f(c)$ would
+give $y=c$. Further $f^p=R_{c,w^p}=R_{c,1}=\mathrm{id}$ (Lemma~\ref{lem:II-3.1}(a)), and $f(y)\ne y$ for $y\in S'$.
+Lemma~\ref{lem:II-3.2}(c), applied to $S'$, gives the claims, with $T\subseteq S'$.
+\end{proof}
+
+\begin{lemma}[rotations of prime order at least $7$]\label{lem:II-3.10}
+Let $S$ be a point set with $|S|\ge2$, $c,w\in\mathbb{C}$, and $p\ge7$ a prime with $w^p=1$ and $w\ne1$, and assume
+$R_{c,w}(S)\subseteq S$. Then $S$ contains a convex $7$-gon.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.theoremA}, row~C1)}{\lean{ErdosSzekeres.SymReduction.case_rot_big}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+No general position is assumed.
+
+\begin{proof}
+From $|w|^p=|w^p|=1$ and $|w|\ge0$ we get $|w|=1$. As $|S|\ge2$, some $q\in S$ differs from $c$. Let $f=R_{c,w}$. Then
+$f^p(q)=R_{c,w^p}(q)=q$, and $f(q)\ne q$ by Lemma~\ref{lem:II-3.1}(b). By Lemma~\ref{lem:II-3.2}(b), the orbit
+$O=\{f^i(q):0\le i<p\}$ has $p\ge7$ points and lies in $S$. Each of them is $f^i(q)=R_{c,w^i}(q)$ with $|w^i|=1$, so
+$|f^i(q)-c|=|q-c|$ by Lemma~\ref{lem:II-3.1}(c). Lemma~\ref{lem:II-3.6} with $T=O$, $r=|q-c|^2$ and $n=7$ gives the
+claim.
+\end{proof}
+
+\begin{lemma}[rotations of odd prime order]\label{lem:II-3.11}
+Assume $\mathcal T_{33}$ and $\mathcal F_{35}$. Let $S$ be a point set in general position with $|S|\ge33$, let
+$c,w\in\mathbb{C}$, let $p$ be an odd prime and $w$ a primitive $p$-th root of unity, and assume
+$R_{c,w}(S)\subseteq S$. Then $S$ contains a convex $7$-gon.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.theoremA}, row~C1); $\mathcal T_{33}$ and $\mathcal F_{35}$ are
+hypotheses of the statement}{\lean{ErdosSzekeres.SymReduction.case_odd_prime}, with
+\lean{ErdosSzekeres.SymReduction.prime_cases}, \lean{ErdosSzekeres.SymReduction.isPrimitiveRoot_rot3} and
+\lean{ErdosSzekeres.SymReduction.isPrimitiveRoot_rot5}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+\begin{proof}
+We have $w^p=1$ and $w\ne1$ since $p>1$. Let $S'=S\setminus\{c\}$; then $|S'|\ge|S|-1\ge32$. Since $p$ is an odd
+prime and $4$ and $6$ are not prime, $p=3$, $p=5$ or $p\ge7$.
+
+\emph{$p=3$.} By Lemma~\ref{lem:II-3.9}, $3$ divides $|S'|$; with $|S'|\ge32$ this gives $|S'|\ge33=11\cdot3$. So there
+is $T\subseteq S$ with $c\notin T$, $R_{c,w}(T)\subseteq T$ and $|T|=33$. By~(R4) and~(R3), $\zeta_3=w^e$ for some
+$e$, and by Lemma~\ref{lem:II-3.1}(a),
+\[
+  \rho_{c,2\pi/3}=R_{c,\zeta_3}=R_{c,w^e}=(R_{c,w})^e,
+\]
+so $T$ is invariant under $\rho_{c,2\pi/3}$ (Lemma~\ref{lem:II-3.2}(a)). The set $T$ is in general position, $|T|=33$
+and $c\notin T$, so $\mathcal T_{33}$ gives a convex $7$-gon in $T$, hence in $S$.
+
+\emph{$p=5$.} In the same way $5$ divides $|S'|\ge32$, so $|S'|\ge35=7\cdot5$; there is $T\subseteq S$ with $c\notin T$,
+$|T|=35$ and $R_{c,w}(T)\subseteq T$; with $\zeta_5=w^e$, $T$ is invariant under $\rho_{c,2\pi/5}$; and
+$\mathcal F_{35}$ gives a convex $7$-gon in $T$, hence in $S$.
+
+\emph{$p\ge7$.} Lemma~\ref{lem:II-3.10} applies, since $|S|\ge2$.
+\end{proof}
+
+\begin{lemma}[the reflection case]\label{lem:II-3.12}
+Assume $\mathcal M_{33}$ and $\mathcal M_{34}$. Let $a$ be a point and $u$ a unit vector, and let $S$ be a point set
+in general position with $|S|\ge33$ and $\sigma_{a,u}(S)\subseteq S$. Then $S$ contains a convex $7$-gon.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.theoremA}, row~C1); $\mathcal M_{33}$ and $\mathcal M_{34}$ are
+hypotheses of the statement}{\lean{ErdosSzekeres.SymReduction.case_mirror}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+\begin{proof}
+Let $\sigma=\sigma_{a,u}$, $F=\{p\in S:\sigma(p)=p\}$ and $M=S\setminus F$, so that $|F|+|M|=|S|$.
+
+\emph{$|F|\le2$.} Otherwise $F$ contains three pairwise distinct points; by Lemma~\ref{lem:II-3.1}(f) their orientation
+is $0$, which contradicts general position.
+
+\emph{Pairs.} By Lemma~\ref{lem:II-3.1}(e), $\sigma\circ\sigma=\mathrm{id}$, so $\sigma$ is injective. If $y\in M$, then
+$\sigma(y)\in S$, and $\sigma(y)\in F$ would give $y=\sigma(\sigma(y))=\sigma(y)$; so $\sigma(M)\subseteq M$. Moreover
+$\sigma^2(y)=y\ne\sigma(y)$ for $y\in M$. Lemma~\ref{lem:II-3.2}(c) with the prime $2$ shows that $|M|$ is even and
+that $M$ has a $\sigma$-invariant subset of every even size up to $|M|$.
+
+\emph{Case $F=\varnothing$.} Then $|M|=|S|\ge33$ is even, so $|M|\ge34$. Take $T\subseteq M$ with $\sigma(T)\subseteq T$
+and $|T|=34$. It is in general position, and no point of $T$ is fixed by $\sigma$. So $\mathcal M_{34}$ gives a convex
+$7$-gon in $T$, hence in $S$.
+
+\emph{Case $F\ne\varnothing$.} Pick $x\in F$. Since $|F|\le2$, $|M|\ge31$, and as $|M|$ is even, $|M|\ge32$. Take
+$T\subseteq M$ with $\sigma(T)\subseteq T$ and $|T|=32$, and put $T'=T\cup\{x\}$. Then $x\notin T$, so $|T'|=33$;
+$\sigma(T')\subseteq T'$ because $\sigma(x)=x$; and $x$ is the only point of $T'$ fixed by $\sigma$, because no point of
+$T\subseteq M$ is fixed. As $T'\subseteq S$ is in general position, $\mathcal M_{33}$ gives a convex $7$-gon in $T'$,
+hence in $S$.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The reduction to five classes}\label{sec:II-3.five}
+
+\begin{theorem}[the reduction with five classes, isometries]\label{thm:II-3.3}
+Assume $\mathcal H_{34}$, $\mathcal T_{33}$, $\mathcal F_{35}$, $\mathcal M_{33}$ and $\mathcal M_{34}$. Let $S$ be a
+point set in general position with $|S|\ge33$, and let $g$ be an isometry with $g\ne\mathrm{id}$ and
+$g(S)\subseteq S$. Then $S$ contains a convex $7$-gon.
+\end{theorem}
+\statusline{Lean-checked (as part of \lean{Five.theoremA}, row~C1); the five classes are hypotheses of the
+statement}{\lean{ErdosSzekeres.SymReduction.heptagon_of_nontrivial_isometry}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+\begin{proof}
+Since $|S|\ge33>1$, Theorem~\ref{thm:II-3.2} applies.
+
+\emph{Rotation: $g=R_{c,a}$ with $a\ne1$ and $a^m=1$ for some $m\ge1$.} For every $k\in\mathbb{N}$, $S$ is invariant
+under $(R_{c,a})^k=R_{c,a^k}$ (Lemmas~\ref{lem:II-3.2}(a) and~\ref{lem:II-3.1}(a)). By Lemma~\ref{lem:II-3.4} there
+are two cases. If $a^k=-1$ for some $k$, then $S$ is invariant under $R_{c,-1}=\rho_{c,\pi}$
+(Lemma~\ref{lem:II-3.1}(d)), and Lemma~\ref{lem:II-3.8} applies. If $a^k$ is a primitive $p$-th root of unity for an
+odd prime $p$, then Lemma~\ref{lem:II-3.11} applies with $w=a^k$.
+
+\emph{Reflection: $g=\sigma_{A,u}$ with $u$ a unit vector.} Lemma~\ref{lem:II-3.12} applies.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Affine symmetries}\label{sec:II-3.affine}
+
+In this subsection a \emph{matrix} is a real $2\times2$ matrix; $Lz$ is the product of the matrix $L$ with the vector
+$z$, $I$ is the identity matrix, $L^0=I$ and $L^{k+1}=LL^k$, and $e_1=(1,0)$, $e_2=(0,1)$. For a vector $v$,
+$|v|^2=v_x^2+v_y^2$.
+
+\begin{lemma}[the averaged form]\label{lem:II-3.13}
+Let $L$ be a matrix and $m\in\mathbb{N}$. Put
+\[
+  Q(z)=\sum_{k=0}^{m-1}|L^kz|^2,\qquad
+  \alpha=\sum_{k=0}^{m-1}|L^ke_1|^2,\quad \beta=\sum_{k=0}^{m-1}\langle L^ke_1,L^ke_2\rangle,\quad
+  \gamma=\sum_{k=0}^{m-1}|L^ke_2|^2 .
+\]
+\begin{enumerate}[label=(\alph*)]
+\item $Q(z)=\alpha z_x^2+2\beta z_xz_y+\gamma z_y^2$ for every vector $z$.
+\item If $m\ge1$, then $|z|^2\le Q(z)$ for every $z$, $\alpha>0$ and $\alpha\gamma-\beta^2>0$.
+\item If $L^m=I$, then $Q(Lz)=Q(z)$ for every $z$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.theoremA_affine}, row~C1)}{\lean{ErdosSzekeres.SymReduction.avgQ},
+\lean{ErdosSzekeres.SymReduction.qA}, \lean{ErdosSzekeres.SymReduction.qB}, \lean{ErdosSzekeres.SymReduction.qC};
+(a) \lean{ErdosSzekeres.SymReduction.avgQ_eq}, with \lean{ErdosSzekeres.SymReduction.nsq_mulVec}; (b)
+\lean{ErdosSzekeres.SymReduction.avgQ_ge}, \lean{ErdosSzekeres.SymReduction.qA_pos},
+\lean{ErdosSzekeres.SymReduction.qdisc_pos}; (c)
+\lean{ErdosSzekeres.SymReduction.avgQ_mulVec}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+\begin{proof}
+(a) $L^kz=z_xL^ke_1+z_yL^ke_2$, so
+$|L^kz|^2=|L^ke_1|^2z_x^2+2\langle L^ke_1,L^ke_2\rangle z_xz_y+|L^ke_2|^2z_y^2$; sum over $k<m$.
+
+(b) The term $k=0$ of $Q(z)$ is $|z|^2$, and the other terms are nonnegative. For $z=e_1$, (a) gives
+$1\le Q(e_1)=\alpha$. For $z=(-\beta,\alpha)$, (a) gives
+\[
+  \alpha^2+\beta^2\le Q(-\beta,\alpha)=\alpha\beta^2-2\alpha\beta^2+\gamma\alpha^2=\alpha(\alpha\gamma-\beta^2),
+\]
+so $\alpha(\alpha\gamma-\beta^2)\ge\alpha^2>0$, and $\alpha\gamma-\beta^2>0$ since $\alpha>0$.
+
+(c) $Q(Lz)=\sum_{k=0}^{m-1}|L^{k+1}z|^2=\sum_{k=1}^{m}|L^kz|^2=Q(z)-|z|^2+|L^mz|^2=Q(z)$, because $L^mz=z$.
+\end{proof}
+
+\begin{lemma}[a Cholesky factor]\label{lem:II-3.14}
+Let $\alpha,\beta,\gamma\in\mathbb{R}$ with $\alpha>0$ and $\alpha\gamma-\beta^2>0$, and put $s=\sqrt\alpha$,
+$t=\sqrt{(\alpha\gamma-\beta^2)/\alpha}$,
+\[
+  T(z)=\Bigl(sz_x+\frac\beta sz_y,\;tz_y\Bigr),\qquad
+  T'(z)=\Bigl(\frac{z_x}s-\frac{\beta z_y}{s^2t},\;\frac{z_y}t\Bigr).
+\]
+Then $s>0$ and $t>0$; $T$ and $T'$ are linear maps with $T'\circ T=T\circ T'=\mathrm{id}$;
+$|T(z)|^2=\alpha z_x^2+2\beta z_xz_y+\gamma z_y^2$ for every $z$; and
+$\orient(T(x),T(y),T(z))=st\,\orient(x,y,z)$ for all points $x,y,z$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.theoremA_affine}, row~C1)}{\lean{ErdosSzekeres.SymReduction.lin2},
+\lean{ErdosSzekeres.SymReduction.orient_lin2}, \lean{ErdosSzekeres.SymReduction.nsq_lin2_chol},
+\lean{ErdosSzekeres.SymReduction.lin2_chol_inv_left},
+\lean{ErdosSzekeres.SymReduction.lin2_chol_inv_right}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+The lemma specialises its Lean counterparts, which hold for all real $s\ne0$, $t\ne0$ and $\beta$, with the
+coefficient $\beta^2/s^2+t^2$ in place of $\gamma$; the choice of $s$ and $t$ above, and the resulting coefficient
+$\gamma$, are steps inside the Lean proof of Theorem~\ref{thm:II-3.4}.
+
+\begin{proof}
+$s>0$ and $t>0$ because $\alpha>0$ and $(\alpha\gamma-\beta^2)/\alpha>0$; so $s^2=\alpha$ and
+$t^2=(\alpha\gamma-\beta^2)/\alpha$. Both maps are given by matrices. The $x$-coordinate of $T'(T(z))$ is
+$\frac1s\bigl(sz_x+\frac\beta sz_y\bigr)-\frac{\beta}{s^2t}\,tz_y=z_x$, and its $y$-coordinate is $z_y$; the
+$x$-coordinate of $T(T'(z))$ is $s\bigl(\frac{z_x}s-\frac{\beta z_y}{s^2t}\bigr)+\frac\beta s\cdot\frac{z_y}t=z_x$, and
+its $y$-coordinate is $z_y$. Next,
+$|T(z)|^2=s^2z_x^2+2\beta z_xz_y+\bigl(\frac{\beta^2}{s^2}+t^2\bigr)z_y^2$, with $s^2=\alpha$ and
+$\frac{\beta^2}{s^2}+t^2=\frac{\beta^2}\alpha+\frac{\alpha\gamma-\beta^2}\alpha=\gamma$. Finally, a linear map with
+matrix $\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix}$ multiplies every $\det(v,w)$ by
+$a_{11}a_{22}-a_{12}a_{21}$, hence every $\orient(x,y,z)=\det(y-x,z-x)$ as well; for $T$ this factor is
+$s\cdot t-\frac\beta s\cdot0=st$.
+\end{proof}
+
+\begin{lemma}[periods and the linear part]\label{lem:II-3.15}
+\begin{enumerate}[label=(\alph*)]
+\item Let $g$ be an injective map of the plane, $S$ a finite set with $g(S)\subseteq S$, and $q\in S$. Then
+  $g^m(q)=q$ for some integer $m\ge1$.
+\item If $g(p)=Lp+b$ for every point $p$, with a matrix $L$ and a vector $b$, then $g^k(p)-g^k(q)=L^k(p-q)$ for all
+  $k\in\mathbb{N}$ and all points $p,q$.
+\item If $M$ is a matrix and $u,w$ are vectors with $\det(u,w)\ne0$, $Mu=u$ and $Mw=w$, then $M=I$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.theoremA_affine}, row~C1)}{(a)
+\lean{ErdosSzekeres.SymReduction.exists_periodic_of_injective}; (b)
+\lean{ErdosSzekeres.SymReduction.iterate_sub_of_affine}; (c)
+\lean{ErdosSzekeres.SymReduction.matrix_eq_one_of_fix}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+\begin{proof}
+(a) The points $g^k(q)$, $0\le k\le|S|$, lie in $S$ (Lemma~\ref{lem:II-3.2}(a)), so $g^i(q)=g^j(q)$ for some $i<j$.
+Then $g^i(g^{j-i}(q))=g^i(q)$, and since $g^i$ is injective, $g^{j-i}(q)=q$; take $m=j-i$.
+
+(b) Induction on $k$: for $k=0$ both sides are $p-q$, and
+$g^{k+1}(p)-g^{k+1}(q)=\bigl(Lg^k(p)+b\bigr)-\bigl(Lg^k(q)+b\bigr)=L\bigl(g^k(p)-g^k(q)\bigr)=L^{k+1}(p-q)$.
+
+(c) The matrix $M-I$ maps $u$ and $w$ to $0$, and $u,w$ span $\mathbb{R}^2$ because $\det(u,w)\ne0$; so $M-I=0$.
+\end{proof}
+
+\begin{lemma}[transport of general position and of convex position]\label{lem:II-3.16}
+\begin{enumerate}[label=(\alph*)]
+\item Let $f$ be a map of the plane and $D\ne0$ a real number with $\orient(f(x),f(y),f(z))=D\,\orient(x,y,z)$ for all
+  points $x,y,z$. If $S$ is a point set in general position, then so is $f(S)$.
+\item Let $f$ be an injective affine map of the plane, $f(p)=Mp+v$. If $T$ is a finite set in convex position, then so
+  is $f(T)$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.theoremA_affine}, row~C1)}{(a)
+\lean{ErdosSzekeres.SymReduction.generalPosition_image_of_orient}; (b)
+\lean{ErdosSzekeres.SymReduction.convexPosition_image_affine}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+\begin{proof}
+(a) Three pairwise distinct points of $f(S)$ are $f(x),f(y),f(z)$ with $x,y,z\in S$ pairwise distinct, and
+$\orient(f(x),f(y),f(z))=D\orient(x,y,z)\ne0$ by Lemma~\ref{lem:S-DEF.orient}(b). Injectivity of $f$ is not needed.
+
+(b) Since $f(\sum_i\lambda_ix_i)=\sum_i\lambda_if(x_i)$ whenever $\sum_i\lambda_i=1$, $f$ maps the convex combinations
+of a finite set $A$ onto the convex combinations of $f(A)$; so $f(\conv A)=\conv f(A)$ (Definition~\ref{def:S-DEF.point}).
+Let $t\in T$. As $f$ is injective, $f(T)\setminus\{f(t)\}=f(T\setminus\{t\})$. If
+$f(t)\in\conv\bigl(f(T\setminus\{t\})\bigr)=f\bigl(\conv(T\setminus\{t\})\bigr)$, then $f(t)=f(r)$ for some
+$r\in\conv(T\setminus\{t\})$, and $t=r$ by injectivity, which contradicts the convex position of $T$. So $f(T)$ is in
+convex position.
+\end{proof}
+
+\begin{theorem}[affine-to-Euclidean transfer]\label{thm:II-3.4}
+Let $N\ge3$ and $n$ be natural numbers, and assume:
+\begin{itemize}
+\item[\textup{(E)}] every point set in general position with at least $N$ points that is invariant under an isometry
+  other than the identity contains a convex $n$-gon.
+\end{itemize}
+Let $S$ be a point set in general position with $|S|\ge N$, let $L$ be a matrix and $b$ a vector, and let $g$ be the map
+$g(p)=Lp+b$. If $g$ is injective, $g\ne\mathrm{id}$ and $g(S)\subseteq S$, then $S$ contains a convex $n$-gon.
+\end{theorem}
+\statusline{Lean-checked (as part of \lean{Five.theoremA_affine}, row~C1); (E) is a hypothesis of the
+statement}{\lean{ErdosSzekeres.SymReduction.hasConvexNGon_of_affine_symmetry}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+\begin{proof}
+\emph{The linear part has finite order.} Since $|S|\ge N\ge3$, $S$ contains pairwise distinct points $p_0,p_1,p_2$, and
+$\orient(p_0,p_1,p_2)\ne0$ by general position. By Lemma~\ref{lem:II-3.15}(a) there are integers $m_0,m_1,m_2\ge1$
+with $g^{m_j}(p_j)=p_j$. Put $m=m_0m_1m_2\ge1$; since $m$ is a multiple of each $m_j$, $g^m(p_j)=p_j$ for $j=0,1,2$.
+By Lemma~\ref{lem:II-3.15}(b), $L^m(p_1-p_0)=g^m(p_1)-g^m(p_0)=p_1-p_0$, and likewise $L^m(p_2-p_0)=p_2-p_0$. Since
+$\det(p_1-p_0,p_2-p_0)=\orient(p_0,p_1,p_2)\ne0$, Lemma~\ref{lem:II-3.15}(c) gives $L^m=I$.
+
+\emph{An isometry conjugate to $g$.} Let $Q$, $\alpha$, $\beta$, $\gamma$ be as in Lemma~\ref{lem:II-3.13} for $L$ and
+this $m$. By Lemma~\ref{lem:II-3.13}(b), $\alpha>0$ and $\alpha\gamma-\beta^2>0$; let $s,t,T,T'$ be as in
+Lemma~\ref{lem:II-3.14}, so that $|T(z)|^2=Q(z)$ for every $z$ (Lemmas~\ref{lem:II-3.13}(a) and~\ref{lem:II-3.14}).
+Put $h=T\circ g\circ T'$. For points $x,y$ let $w=T'(x)-T'(y)$; then $g(T'(x))-g(T'(y))=Lw$, and by the linearity of
+$T$ and $T'$ and Lemma~\ref{lem:II-3.13}(c),
+\[
+  |h(x)-h(y)|^2=|T(Lw)|^2=Q(Lw)=Q(w)=|T(w)|^2=|T(T'(x))-T(T'(y))|^2=|x-y|^2 .
+\]
+So $h$ is an isometry. It is not the identity: if $h=\mathrm{id}$, then $T(g(p))=h(T(p))=T(p)$ for every $p$, so
+$g(p)=p$ because $T$ is injective, and $g=\mathrm{id}$, which is excluded.
+
+\emph{Applying (E).} The set $T(S)$ is in general position by Lemma~\ref{lem:II-3.16}(a) with $D=st\ne0$
+(Lemma~\ref{lem:II-3.14}); it has $|S|\ge N$ points because $T$ is injective; and $h(T(p))=T(g(p))\in T(S)$ for $p\in
+S$, so $h(T(S))\subseteq T(S)$. By~(E), some $U\subseteq T(S)$ with $|U|=n$ is in convex position. Let $V=T'(U)$. Every
+point of $U$ is $T(p)$ with $p\in S$, and $T'(T(p))=p$; so $V\subseteq S$. Further $|V|=n$ because $T'$ is injective,
+and $V$ is in convex position by Lemma~\ref{lem:II-3.16}(b), applied to the injective linear map $T'$. So $S$ contains
+a convex $n$-gon.
+\end{proof}
+
+\begin{corollary}[affine bijections]\label{cor:II-3.1}
+Let $N\ge3$ and $n$ be natural numbers and assume~\textup{(E)} of Theorem~\ref{thm:II-3.4}. Let $S$ be a point set in
+general position with $|S|\ge N$, and let $g$ be an affine bijection with $g\ne\mathrm{id}$ and $g(S)\subseteq S$. Then
+$S$ contains a convex $n$-gon.
+\end{corollary}
+\statusline{Lean-checked (as part of \lean{Five.theoremA_affine}, row~C1); (E) is a hypothesis of the
+statement}{\lean{ErdosSzekeres.SymReduction.hasConvexNGon_of_affineEquiv_symmetry}, through
+\lean{ErdosSzekeres.SymReduction.hasConvexNGon_of_affineMap_symmetry} and
+\lean{ErdosSzekeres.SymReduction.affineMap_eq_mulVec}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+\begin{proof}
+By Definition~\ref{def:S-DEF.isometry}, $g(p)=Ap+b$ with an invertible matrix $A$, and $g$ is injective; so
+Theorem~\ref{thm:II-3.4} applies with $L=A$. In Lean, $g$ is an affine equivalence of the plane, the matrix form
+$g(p)=Mp+g(0)$, with $M$ the matrix of the linear part of $g$, is a lemma, and the hypothesis $g\ne\mathrm{id}$ reads
+``$g$ differs from the identity affine equivalence''. These agree, because two affine equivalences with the same
+underlying map are equal (their linear parts are $v\mapsto g(v)-g(0)$).
+\end{proof}
+
+\begin{theorem}[the reduction with five classes, affine bijections]\label{thm:II-3.5}
+Assume $\mathcal H_{34}$, $\mathcal T_{33}$, $\mathcal F_{35}$, $\mathcal M_{33}$ and $\mathcal M_{34}$. Let $S$ be a
+point set in general position with $|S|\ge33$, and let $g$ be an affine bijection with $g\ne\mathrm{id}$ and
+$g(S)\subseteq S$. Then $S$ contains a convex $7$-gon.
+\end{theorem}
+\statusline{Lean-checked (as part of \lean{Five.theoremA_affine}, row~C1); the five classes are hypotheses of the
+statement}{\lean{ErdosSzekeres.SymReduction.heptagon_of_nontrivial_affineEquiv}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN}}
+
+\begin{proof}
+Under the five classes, Theorem~\ref{thm:II-3.3} is statement~(E) of Theorem~\ref{thm:II-3.4} with $N=33$ and $n=7$,
+and $3\le33$. Corollary~\ref{cor:II-3.1} gives the claim.
+\end{proof}
+
+\begin{remark}[what the transfer does not record]\label{rem:II-3.2}
+Statement~(E) concerns all isometries other than the identity, and Theorem~\ref{thm:II-3.4} does not say which
+isometry $h$ is used. In fact $h^k=T\circ g^k\circ T'$ for every $k$, so $h$ and $g$ have the same order; this is a
+written observation of the record PROOFS20261108 (section \texttt{ar}), not part of any Lean statement, and the same
+record notes that a form of the transfer whose hypothesis concerns only isometries of the order of $g$ is not
+formalized. The hypothesis $N\ge3$ is used only to find three points of $S$ that are not collinear.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The mirror classes; proof of Theorem~\ref{thm:II-3.1}}\label{sec:II-3.mirror}
+
+\begin{lemma}[the mirror bound for $\sigma_{a,u}$]\label{lem:II-3.17}
+Let $a$ be a point and $u$ a unit vector.
+\begin{enumerate}[label=(\alph*)]
+\item $\sigma_{a,u}$ is the reflection $\sigma_\ell$ of Definition~\ref{def:S-DEF.reflection} in the line
+  $\ell=\{p:n_0p_x+n_1p_y=d\}$ with $n_0=-u_y$, $n_1=u_x$ and $d=-u_ya_x+u_xa_y$; here $n_0^2+n_1^2=1$, and $\ell$ is
+  the line $a+\mathbb{R}u$.
+\item If $S$ is a point set in general position with $\sigma_{a,u}(S)\subseteq S$ that contains no convex $7$-gon,
+  then $|S|\le32$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.theoremA}, row~C1); (b) rests on row~C6, whose status is
+``Lean-checked without SAT input: it follows from Baek's theorem (Eur. J. Combin. 124 (2025) 104085; the repository's
+adapted formalization) through the mirror reduction''}{(a)
+\lean{ErdosSzekeres.SymReduction.reflLine_eq_lineRefl}; (b)
+\lean{ErdosSzekeres.SymReduction.card_le_32_of_reflLine}, from
+\lean{MirrorOdd.mirror_seven_line}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror}}
+
+\begin{proof}
+(a) Let $p$ be a point, $v=p-a$, $u^\perp=(-u_y,u_x)$ and $e=\det(u,v)=u_xv_y-u_yv_x$. Then
+$n_0p_x+n_1p_y-d=-u_yv_x+u_xv_y=e$, so $\sigma_\ell(p)=p-2e\,u^\perp$. Since $u_x^2+u_y^2=1$, the vectors $u,u^\perp$
+form an orthonormal basis, and $v=\langle v,u\rangle u+e\,u^\perp$ (compare coordinates). Hence
+\[
+  \sigma_{a,u}(p)=a+2\langle v,u\rangle u-v=a+\langle v,u\rangle u-e\,u^\perp=a+v-2e\,u^\perp=p-2e\,u^\perp=\sigma_\ell(p).
+\]
+Also $n_0^2+n_1^2=u_y^2+u_x^2=1$, and $\ell$ is the line $a+\mathbb{R}u$, because $a\in\ell$ and $n_0u_x+n_1u_y=0$.
+
+(b) By~(a), $S$ is invariant under the reflection $\sigma_\ell$ in a line, with $n_0^2+n_1^2=1$. The mirror bound of
+row~C6, Theorem~\ref{thm:II-4.1}, says that such a set in general position without a convex $7$-gon has at most $32$
+points.
+\end{proof}
+
+\begin{corollary}[the mirror classes hold]\label{cor:II-3.2}
+The propositions $\mathcal M_{33}$ and $\mathcal M_{34}$ of Definition~\ref{def:II-3.1} hold.
+\end{corollary}
+\statusline{Lean-checked (as part of \lean{Five.theoremA}, row~C1); it rests on row~C6, as Lemma~\ref{lem:II-3.17}(b)
+does}{\lean{ErdosSzekeres.SymReduction.mirrorOneAxis33_proved},
+\lean{ErdosSzekeres.SymReduction.mirrorNoAxis34_proved}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror}}
+
+\begin{proof}
+Let $S$, $a$ and $u$ satisfy the hypotheses of $\mathcal M_{33}$ (or of $\mathcal M_{34}$). If $S$ contained no convex
+$7$-gon, Lemma~\ref{lem:II-3.17}(b) would give $|S|\le32$, contradicting $|S|=33$ (or $|S|=34$). The hypotheses about
+the points of $S$ on the mirror are not used.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:II-3.1}]
+By Corollary~\ref{cor:II-3.2}, $\mathcal M_{33}$ and $\mathcal M_{34}$ hold. Together with the assumed classes
+$\mathcal H_{34}$, $\mathcal T_{33}$ and $\mathcal F_{35}$, Theorem~\ref{thm:II-3.3} gives~(a) and
+Theorem~\ref{thm:II-3.5} gives~(b).
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Scope, other forms, and the Lean declarations}\label{sec:II-3.scope}
+
+\begin{remark}[scope and other forms]\label{rem:II-3.3}
+\begin{enumerate}[label=(\arabic*)]
+\item Theorem~\ref{thm:II-3.1} concerns one symmetry at a time, and the symmetry is a map of the whole plane: a
+  permutation of $S$ that is not the restriction of an isometry or of an affine bijection is not covered. No continuity
+  or surjectivity of an isometry is assumed; Lemma~\ref{lem:II-3.3} derives its form.
+\item The record SYMLEAN states the affine reduction of Theorem~\ref{thm:II-3.5} also for injective affine maps, for
+  maps given in coordinates $(x,y)\mapsto(ax+by+e,\,cx+dy+f)$ with $ad-bc\ne0$, and with the invariance written as
+  $g(S)\subseteq S$ for sets. These forms take all five classes as hypotheses, the record reports them as
+  Lean-checked implications (\dirn{archive/es7-2026-10-19/results/SYMLEAN/README.md}, \S4; Table~\ref{tab:II-3.map}),
+  and Theorem~A does not use them.
+\item The same record also states, for isometries, a variant in which a fourfold class (sets of $32$ points in general
+  position invariant under $\rho_{c,2\pi/4}$ with $c\notin S$) replaces $\mathcal H_{34}$: then every isometry other
+  than the identity that maps a $7$-gon-free set of at least $33$ points in general position into itself is the
+  half-turn about a point outside the set, and the set has an even number of points, at least~$34$
+  (\dirn{archive/es7-2026-10-19/results/SYMLEAN/README.md}, \S3). The record reports it as a Lean-checked implication
+  whose hypotheses are $\mathcal T_{33}$, $\mathcal F_{35}$, $\mathcal M_{33}$, $\mathcal M_{34}$ and the fourfold
+  class; Theorem~A does not use it.
+\end{enumerate}
+\end{remark}
+
+Table~\ref{tab:II-3.map} lists the Lean declarations of this section with their lines. RTC is the file named at the
+beginning of the section; its copy in the build of row~C1 has the same lines.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.55\linewidth}
+  >{\raggedright\arraybackslash}p{0.28\linewidth}@{}}
+\caption{Lean declarations of Section~\ref{sec:II-3}, branch \texttt{main}, commit \texttt{997b1f3c9}. RTC is
+\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror/ReductionThreeClasses.lean}; other paths are relative to the root
+of the repository. Names without a namespace are in the namespace \lean{ErdosSzekeres.SymReduction}.}\label{tab:II-3.map}\\
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Def.~\ref{def:II-3.1} & (a) \lean{reflLine}; (b) \lean{HalfTurn34}, \lean{Threefold33}, \lean{Fivefold35},
+  \lean{MirrorOneAxis33}, \lean{MirrorNoAxis34}; the maps and invariance in them: \lean{halfTurn}, \lean{rotAbout},
+  \lean{Invariant} & RTC: 449; 493, 498, 503, 508, 514; 439, 426, 297\\
+Thm.~\ref{thm:II-3.1} & (a) \lean{heptagon_of_nontrivial_isometry_3}; (b) \lean{heptagon_of_nontrivial_affineEquiv_3};
+  used by \lean{Five.theoremA} and \lean{Five.theoremA_affine} & RTC: 4292, 4303;
+  \dirn{archive/es7-2026-10-19/results/FIVELEAN20261201/src/Five/ThmA.lean}: 20, 26\\
+Def.~\ref{def:II-3.2} & \lean{crot}, with \lean{toC}, \lean{ofC} & RTC: 375; 300, 303\\
+Lemma~\ref{lem:II-3.1} & (a) \lean{crot_one}, \lean{crot_comp}, \lean{crot_iterate}; (b) \lean{crot_eq_self_iff},
+  \lean{crot_injective}; (c) \lean{eDist2_crot_center}; (d) \lean{rotAbout_eq_crot}, \lean{halfTurn_eq_crot}; (e)
+  \lean{toC_reflLine}, \lean{reflLine_involutive}; (f) \lean{cross_of_reflLine_fixed}, \lean{orient_eq_zero_of_cross}
+  & RTC: 380, 385, 390; 396, 410; 420; 430, 441; 453, 461; 473, 481\\
+Lemma~\ref{lem:II-3.2} & (a) \lean{iterate_mem}, \lean{Invariant.iterate}; (b) \lean{orbitFS}, \lean{card_orbitFS},
+  \lean{orbitFS_subset}, \lean{orbitFS_invariant}, \lean{mem_orbitFS_self}; (c) \lean{orbit_select} & RTC: 95, 335;
+  91, 102, 119, 125, 116; 220\\
+Lemma~\ref{lem:II-3.3} & \lean{isometry_complex_cases}; \lean{isometry_toC_conj} & RTC: 347; 339\\
+Thm.~\ref{thm:II-3.2} & \lean{isometry_structure} & RTC: 895\\
+(R1)--(R4), \S\ref{sec:II-3.roots} & Mathlib's \nolinkurl{IsPrimitiveRoot} and its lemmas, used inside the proofs; for
+  (R4) with $n=3,5$: \lean{isPrimitiveRoot_rot3}, \lean{isPrimitiveRoot_rot5} & RTC: 610, 617\\
+Lemma~\ref{lem:II-3.4} & \lean{root_cases} & RTC: 578\\
+Lemma~\ref{lem:II-3.5} & \lean{ErdosSzekeres.Suk.convexPosition_of_strict_supports},
+  \lean{ErdosSzekeres.Suk.convex_orient_positive} & \dirn{ErdosSzekeres/Suk/SupportingLines.lean}: 28, 11\\
+Lemma~\ref{lem:II-3.6} & \lean{convexPosition_of_concyclic}, \lean{hasConvexNGon_of_concyclic} & RTC: 535, 548\\
+Lemma~\ref{lem:II-3.7} & \lean{center_not_mem_of_halfTurn}, \lean{halfTurn_facts} & RTC: 554, 673\\
+Lemma~\ref{lem:II-3.8} & \lean{case_halfTurn} & RTC: 696\\
+Lemma~\ref{lem:II-3.9} & \lean{rot_erase_facts} & RTC: 702\\
+Lemma~\ref{lem:II-3.10} & \lean{case_rot_big} & RTC: 737\\
+Lemma~\ref{lem:II-3.11} & \lean{case_odd_prime}; \lean{prime_cases} & RTC: 762; 598\\
+Lemma~\ref{lem:II-3.12} & \lean{case_mirror} & RTC: 837\\
+Thm.~\ref{thm:II-3.3} & \lean{heptagon_of_nontrivial_isometry} & RTC: 1023\\
+Lemma~\ref{lem:II-3.13} & \lean{avgQ}, \lean{qA}, \lean{qB}, \lean{qC}; (a) \lean{avgQ_eq}, with \lean{nsq_mulVec},
+  \lean{gA}, \lean{gB}, \lean{gC}; (b) \lean{avgQ_ge}, \lean{qA_pos}, \lean{qdisc_pos}; (c) \lean{avgQ_mulVec} & RTC:
+  1142, 1146--1148; 1150, 1136, 1132--1134; 1159, 1178, 1184; 1165\\
+Lemma~\ref{lem:II-3.14} & \lean{lin2}, \lean{nsq_lin2_chol}, \lean{lin2_chol_inv_left}, \lean{lin2_chol_inv_right},
+  \lean{orient_lin2} & RTC: 1193, 1210, 1217, 1221, 1203\\
+Lemma~\ref{lem:II-3.15} & (a) \lean{exists_periodic_of_injective}; (b) \lean{iterate_sub_of_affine}; (c)
+  \lean{matrix_eq_one_of_fix} & RTC: 1234; 1225; 1243\\
+Lemma~\ref{lem:II-3.16} & (a) \lean{generalPosition_image_of_orient}; (b) \lean{convexPosition_image_affine} & RTC:
+  1275; 1289\\
+Thm.~\ref{thm:II-3.4} & \lean{hasConvexNGon_of_affine_symmetry} & RTC: 1356\\
+Cor.~\ref{cor:II-3.1} & \lean{hasConvexNGon_of_affineEquiv_symmetry}, \lean{hasConvexNGon_of_affineMap_symmetry},
+  \lean{affineMap_eq_mulVec} & RTC: 1459, 1449, 1310\\
+Thm.~\ref{thm:II-3.5} & \lean{heptagon_of_nontrivial_affineEquiv} & RTC: 1527\\
+Lemma~\ref{lem:II-3.17} & (a) \lean{reflLine_eq_lineRefl}, with \lean{MirrorOdd.lineRefl}; (b)
+  \lean{card_le_32_of_reflLine}, from \lean{MirrorOdd.mirror_seven_line} (row~C6) & RTC: 4253, 3438; 4264, 3528\\
+Cor.~\ref{cor:II-3.2} & \lean{mirrorOneAxis33_proved}, \lean{mirrorNoAxis34_proved} & RTC: 4274, 4282\\
+Rem.~\ref{rem:II-3.3}(2) & \lean{heptagon_of_nontrivial_affineMap}, \lean{heptagon_of_nontrivial_affine_coords},
+  \lean{heptagon_of_nontrivial_affineEquiv_image}; also \lean{heptagon_of_nontrivial_affine} (the form of
+  Theorem~\ref{thm:II-3.4}) & RTC: 1515, 1547, 1536; 1503\\
+Rem.~\ref{rem:II-3.3}(3) & \lean{halfTurn_of_symmetric_counterexample}, with the class \lean{Fourfold32} & RTC: 1050,
+  522\\
+\end{longtable}}

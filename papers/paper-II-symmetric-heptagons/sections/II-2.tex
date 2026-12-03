@@ -1,0 +1,225 @@
+% refs out: sec:II-3 sec:II-4 sec:II-5 sec:II-6 sec:II-7 sec:II-8 sec:II-9 sec:II-10 sec:II-11 sec:II-A sec:II-C
+% Paper II, unit II-2 (papers/paper-II-symmetric-heptagons/sections/II-2.tex): definitions, status labels and verdict
+% hypotheses. Writer draft of 4 December 2026.
+% Includes the shared blocks S-DEF, S-VERDICT and S-CERT with \blockinput (no other unit of this paper includes them) and
+% adds what the blocks leave to each paper: a lead-in for Paper II and one subsection (sec:II-2.verdicts) that names the
+% four families of printed texts behind the labels of rows C1, C2, C3, C5 and C7 and says which Lean end theorem takes
+% which (PLAN 4.12 open item 1; register R-C1, R-C2, R-C3, R-C4, R-C12; CRITIC 9.1). S-VERDICT's table tab:S-VERDICT.rows
+% leaves the counts "with each result"; the table tab:II-2.verdicts gives them for this paper in one place.
+% No theorem-like environment is defined here, so no status line is needed; Lean names appear only in the two tables.
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md:123-142 (section C: rows C1-C11, Status cells quoted verbatim in tab:II-2.verdicts);
+%   R/THMA20261201/README.md:1-55 (sections 1-2: counts 2,345 and 387, "a top cover and the 386 jobs"), 57-84
+%   (section 3), 86-101 (section 4: executables ht34, tri33, five35), 103-110 (section 5);
+%   R/THMA20261201/src/Ang/Compose.lean:178-183 (HalfVerdicts), src/Ang/Half.lean:10-44, ENCBLEAN/EncB/Gen.lean:45 (rng);
+%   src/Tri/Texts.lean:45-54 (triJobs, TextsOk), src/Tri/Inst.lean:10-46, src/Tri/Five.lean:10-24, src/Tri/Enc.lean:195-201;
+%   src/HT/Text.lean:95-156; src/ThmA/Main.lean:20-43; src/ThmA/RowC1.lean:78, 107; src/ThmA/RowC2.lean:7, 22;
+%   src/ThmA/RowC4.lean:7; src/GeoAng/HalfSym.lean:14, 18; src/GeoTri/SymLink.lean:18;
+%   controls/CtlEnc.lean:17, controls/CtlTri.lean:21, logs/controls.out (CtlEnc, CtlTri rc=0 as expected);
+%   data/halfturn/list.txt (2,345 lines: top 1, cover 8, piece 2,296, hex 40), data/threefold/list1.txt (387 lines: top 1,
+%   job 386);
+%   R/FIVELEAN20261201/README.md:1-31; src/Five/ThmA.lean:14-29; src/Five/RowC4.lean:13-15; src/Five/RowC7.lean:13-18;
+%   R/ROWC7LEAN20261201/README.md:1-23 (record's label: modulo 2,734); src/RowC7/Main.lean:143-149;
+%   R/FORMAL20261122/fourfold/README.md:8-75; src/Geo4/Main4.lean:100-106, 136-141; src/EncB4/CutCompose.lean:111;
+%   inv/PLAN.md sections 2 and 4 (outline, 4.1-4.7, 4.12); inv/CRITIC.md 4.2, 9.1, 9.2 (N1); inv/inv-C-heptagons.md 1.5-1.6.
+% A search of the records' Lean files for rowC1 and EuclideanSpace finds Mathlib-plane forms of row C1 only in
+%   R/THMA20261201/src/ThmA/RowC1.lean (and its audit control), both taking ThmA.Verdicts (2,733 verdicts).
+% Labels used from the blocks: sec:S-DEF.points, sec:S-DEF.caps, sec:S-DEF.sym, sec:S-DEF.notation, def:S-DEF.convex,
+%   def:S-DEF.symmax, tab:S-DEF.notation; sec:S-VERDICT, def:S-VERDICT.forms, def:S-VERDICT.normal,
+%   def:S-VERDICT.certified, lem:S-VERDICT.normal, rem:S-VERDICT.reading, tab:S-VERDICT.rows, tab:S-VERDICT.trust;
+%   sec:S-CERT, sec:S-CERT.storage.
+% Labels defined here: sec:II-2, sec:II-2.verdicts, tab:II-2.families, tab:II-2.verdicts.
+
+\section{Definitions, status labels and verdict hypotheses}\label{sec:II-2}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section fixes the language of the paper. Sections~\ref{sec:S-DEF.points} to~\ref{sec:S-DEF.notation} give the
+definitions that all statements use: points, orientation, general position, convex position and convex $k$-gons,
+forcing and the Erd\H{o}s--Szekeres number, ordered configurations, caps and cups, symmetries and symmetric point sets,
+the symmetric maxima $N_{\mathrm{rot}}(m,k)$ and $N_{\mathrm{refl}}(k)$, and convex layers. They also quote the status
+labels of the repository's index \dirn{RESULTS.md}, say how we use them, and fix the notation.
+Section~\ref{sec:S-VERDICT} explains how a SAT verdict enters a Lean theorem as a hypothesis and how we read the label
+``Lean-checked modulo $N$ CERTIFIED verdicts''. It also lists the facts behind such a label that are trusted and not
+proved, the trust items (E1)--(E6), and describes the second checkers. Section~\ref{sec:II-2.verdicts} says which
+theorems of this paper take which verdicts. Section~\ref{sec:S-CERT} says how certificates are described; the
+certificates of this paper are listed in Appendix~\ref{sec:II-A}.
+
+Most results of this paper concern the case $k=7$. We call a point set \emph{heptagon-free} if it contains no convex
+heptagon, that is, if it is $7$-free (Definition~\ref{def:S-DEF.convex}). For $k=7$ the symmetric maxima of
+Definition~\ref{def:S-DEF.symmax} are the numbers that section~C of \dirn{RESULTS.md} calls N(type), as explained after
+that definition.
+
+The later sections use these notions as follows. Sections~\ref{sec:II-3} and~\ref{sec:II-8}, on Theorem~A, use the
+symmetries of Section~\ref{sec:S-DEF.sym}, among them isometries and affine bijections. Section~\ref{sec:II-4} treats
+mirror symmetric sets and contains the description of Baek's theorem and of the mirror lemma; it and
+Section~\ref{sec:II-9} use the caps and cups of Section~\ref{sec:S-DEF.caps} and the Erd\H{o}s--Tuza--Valtr function
+$N(n,a,b)$ of Table~\ref{tab:S-DEF.notation}. The theorems of Sections~\ref{sec:II-5}, \ref{sec:II-7}
+and~\ref{sec:II-8} take verdict hypotheses (Sections~\ref{sec:S-VERDICT} and~\ref{sec:II-2.verdicts}), and
+Section~\ref{sec:II-7} contains the description of encoder~B. The theorem of Section~\ref{sec:II-6} takes no verdict: a
+refutation is checked there by the Lean kernel itself (Remark~\ref{rem:S-VERDICT.reading}, item~(5)). The reduction of
+Section~\ref{sec:II-3} and the results of Sections~\ref{sec:II-4}, \ref{sec:II-9}, \ref{sec:II-10}
+and~\ref{sec:II-11} need no SAT input. Appendix~\ref{sec:II-C} describes earlier routes to some of the results, with
+their own labels; no proof in this paper uses them.
+
+\blockinput{S-DEF}
+
+\blockinput{S-VERDICT}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The verdict hypotheses of the theorems of this paper}\label{sec:II-2.verdicts}
+
+The labels of five rows of this paper rest on verdict hypotheses: rows C1, C2, C3, C5 and C7
+(Table~\ref{tab:S-VERDICT.rows}). All these hypotheses are in the text form of Definition~\ref{def:S-VERDICT.forms}(a),
+on normalized renumberings of clause lists defined in Lean (Definition~\ref{def:S-VERDICT.normal}), one verdict for each
+printed text. The texts form four families, printed by two records, and the labels of the five rows count verdicts
+from different combinations of the families. We describe the families here; Table~\ref{tab:II-2.families} gives their
+Lean forms, and Table~\ref{tab:II-2.verdicts} says which theorem takes which.
+
+\paragraph{The four families.}
+\begin{enumerate}[label=(\roman*)]
+\item The \emph{half-turn texts} are printed by the record THMA20261201 from its angular encoder for half-turn
+  symmetric sets of $34$ points without a convex heptagon (Section~\ref{sec:II-5}). The record reduces the proof ``to
+  2,345 cases: the outer layer (top cover), the second layer (8 covers, $8\times287$ canonical pieces) and 40 hexagonal
+  hulls'' (THMA20261201, \S2). There is one text for each case: $1+8+2{,}296+40=2{,}345$ texts.
+\item The \emph{threefold texts} are printed by the same record from the angular encoder for threefold symmetric sets
+  of $33$ points, with the constant removed as in the paragraph after Lemma~\ref{lem:S-VERDICT.normal}. They are a text
+  for the top cover and one text for each member of a list of jobs defined in Lean. This list depends on a natural
+  number $d$, the number of further layers up to which nested triangles are split
+  (Definition~\ref{def:S-VERDICT.forms}). The record certified the texts for $d=1$: ``a top cover and the 386 jobs'',
+  where ``nested triangles are split one layer further'' (THMA20261201, \S2), $387$ texts in all.
+\item The \emph{fivefold text} is one text, printed by the same record from the same encoder for fivefold symmetric sets
+  of $35$ points, with the constant removed.
+\item The \emph{fourfold text} is one text, printed by the record FORMAL20261122\slash fourfold from ``encoder B at
+  (4,7,8) plus 1,479 kernel-checked cuts'' (\dirn{RESULTS.md}, row C5; Section~\ref{sec:II-7}).
+\end{enumerate}
+
+\paragraph{How the texts are counted.} The end theorems quantify over the members of lists that are defined in Lean;
+they do not state how many members these lists have. The numbers $2{,}345$ and $387$ are the numbers of entries of the
+lists of texts that the record's executables print (the files
+\dirn{archive/es7-2026-10-19/results/THMA20261201/data/halfturn/list.txt} and
+\dirn{archive/es7-2026-10-19/results/THMA20261201/data/threefold/list1.txt}); they count members of lists, as in
+Definition~\ref{def:S-VERDICT.forms}. Some of the lengths are also checked by kernel evaluation in control files of the
+record, which are not part of any end theorem: $287$ canonical second layers for one of the eight parallelogram hulls,
+$40$ canonical hexagonal hulls, and $386$ jobs for $d=1$ (and $161$ for $d=0$). Both control files compile as expected
+(\dirn{archive/es7-2026-10-19/results/THMA20261201/controls}, with the log
+\dirn{archive/es7-2026-10-19/results/THMA20261201/logs/controls.out}). The Lean theorems that take the threefold texts
+are stated for every $d$, with the threefold texts at depth~$d$ as hypotheses; the labels count these texts at $d=1$,
+the depth at which they were certified.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}
+  >{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.21\linewidth}@{}}
+\caption{The four families of printed texts of this paper: the Lean form of their verdict hypotheses, the program that
+prints them, and their number. The programs and the counts are those of the records named (THMA20261201, \S\S2 and~4;
+FORMAL20261122\slash fourfold, \S3).}\label{tab:II-2.families}\\
+\toprule
+family & Lean form of the hypothesis & printed by & texts\\
+\midrule
+\endfirsthead
+\toprule
+family & Lean form of the hypothesis & printed by & texts\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+half-turn & \lean{Ang.HalfVerdicts}, with the fields \texttt{top}, \texttt{cover}, \texttt{piece} and \texttt{hex}:
+statements \lean{HT.TextUnsat} on one text (\texttt{top}) and on the texts of three lists & \texttt{ht34}
+(THMA20261201) & $1+8+8\cdot287+40=2{,}345$\\
+\midrule
+threefold, depth $d$ & \lean{Tri.TextsOk}~$d$, with the fields \texttt{top} and \texttt{jobs}, the latter over the jobs
+of the list \lean{Tri.triJobs}~$d$ & \texttt{tri33} (THMA20261201) & $1+386=387$ for $d=1$\\
+\midrule
+fivefold & the field \texttt{five} of \lean{ThmA.Verdicts}~$d$, a statement \lean{HT.TextUnsat} on one text &
+\texttt{five35} (THMA20261201) & $1$\\
+\midrule
+fourfold & the hypothesis on the text \lean{EncB.Cut4.cutText} of the theorems of rows C5 and C7, written out in the
+form of \lean{HT.TextUnsat} & \texttt{cut478}
+(FORMAL20261122\slash fourfold) & $1$\\
+\end{longtable}}
+
+\paragraph{Which theorem takes which families.} Table~\ref{tab:II-2.verdicts} lists the Lean end theorems of the rows
+of this paper and the families of texts that they take. Three points need care.
+\begin{enumerate}[label=(\alph*)]
+\item The label of row C1, ``Lean-checked modulo 2,732 CERTIFIED verdicts'', is carried by the two theorems of the
+  record FIVELEAN20261201, for isometries and for affine bijections; they take the half-turn and the threefold texts.
+  The four other forms of Theorem~A that row C1 names, two stated with the repository's definitions and two in
+  Mathlib's Euclidean plane, take the fivefold text as well: $2{,}733$ verdicts, ``with a fivefold verdict as well,
+  2,733, in THMA20261201'' (\dirn{RESULTS.md}, row C1). The records state the form in Mathlib's Euclidean plane only
+  with these $2{,}733$ verdicts. The reduction theorems that row C1 also names take no verdict; their hypotheses are
+  the case classes of Section~\ref{sec:II-3}.
+\item There are two different sets of $2{,}733$ verdicts: the half-turn, threefold and fivefold texts of the forms of
+  row C1 just named, and the half-turn, threefold and fourfold texts of the theorem that carries the label of row C7.
+  The form of row C7 in the record ROWC7LEAN20261201 takes all four families, $2{,}734$ verdicts.
+\item The theorems that carry the labels of rows C1, C4 and C7 do not take the fivefold text. Since 1 December 2026 the
+  record FIVELEAN20261201 checks a refutation of the clause list of the fivefold encoder in the Lean kernel
+  (Section~\ref{sec:II-6}), and these theorems use this refutation instead of the verdict. Among the theorems of
+  Table~\ref{tab:II-2.verdicts}, the fivefold text remains a hypothesis only of the forms of rows C1 and C7 that take
+  $2{,}733$ and $2{,}734$ verdicts, respectively.
+\end{enumerate}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}
+  >{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}
+  >{\raggedright\arraybackslash}p{0.26\linewidth}@{}}
+\caption{The Lean end theorems of the rows of this paper and the families of texts (Table~\ref{tab:II-2.families})
+that they take as verdict hypotheses. All theorems in one line take the same verdict hypotheses; the threefold texts
+are counted for $d=1$. The last column quotes the label from the Status cell of the row in \dirn{RESULTS.md}, word for
+word (an excerpt), or from the record named. The record THMA20261201 also has a theorem \lean{rowC4} in the root
+namespace, with the statement of \lean{Five.rowC4} and the fivefold text as its hypothesis (one verdict); it is not
+the declaration of row C4.}\label{tab:II-2.verdicts}\\
+\toprule
+row & Lean end theorems & texts taken & verdicts & label (excerpt)\\
+\midrule
+\endfirsthead
+\toprule
+row & Lean end theorems & texts taken & verdicts & label (excerpt)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+C1 & \lean{Five.theoremA}, \lean{Five.theoremA_affine} (hypothesis \lean{Five.Verdicts}~$d$) & half-turn, threefold &
+$2{,}345+387=2{,}732$ & ``Lean-checked modulo 2,732 CERTIFIED verdicts'' (row C1)\\
+\midrule
+C1 & \lean{ThmA.theoremA}, \lean{ThmA.theoremA_affine}; in Mathlib's Euclidean plane \lean{rowC1_isometry},
+\lean{rowC1_affine} (hypothesis \lean{ThmA.Verdicts}~$d$) & half-turn, threefold, fivefold & $2{,}345+387+1=2{,}733$ &
+record's label: ``modulo 2,733 CERTIFIED verdicts'' (THMA20261201, \S1); row C1: ``with a fivefold verdict as well,
+2,733, in THMA20261201''\\
+\midrule
+C2 & \lean{rowC2}, \lean{rowC2_iso}, \lean{Tri.Geo.symThreefold33_of_texts} & threefold & $387$ & ``Lean-checked modulo
+387 CERTIFIED verdicts'' (row C2)\\
+\midrule
+C3 & \lean{Ang.Geo.halfTurn_heptagon_of_verdicts}, \lean{Ang.Geo.symHalfTurn34_of_verdicts} & half-turn & $2{,}345$ &
+``Lean-checked modulo 2,345 CERTIFIED verdicts'' (row C3)\\
+\midrule
+C4 & \lean{Five.rowC4} & none & $0$ & ``Lean-checked since 1 Dec, no hypotheses and no SAT verdict'' (row C4)\\
+\midrule
+C5 & \lean{EncB.Cut4.fourfold_heptagon_of_text}, \lean{EncB.Cut4.fourfold_heptagon_order4_of_text} & fourfold & $1$ &
+``Lean-checked modulo one CERTIFIED verdict'' (row C5)\\
+\midrule
+C7 & \lean{Five.rowC7} (hypotheses \lean{Five.Verdicts}~$d$ and the fourfold text) & half-turn, threefold, fourfold &
+$2{,}345+387+1=2{,}733$ & ``Lean-checked modulo 2,733 CERTIFIED verdicts'' (row C7)\\
+\midrule
+C7 & \lean{RowC7.rowC7} (hypotheses \lean{ThmA.Verdicts}~$d$ and the fourfold text) & all four families &
+$2{,}345+387+1+1=2{,}734$ & record's label: ``modulo 2,734 CERTIFIED verdicts'' (ROWC7LEAN20261201, \S1)\\
+\midrule
+C6, C8--C11 & the theorems of Sections~\ref{sec:II-4}, \ref{sec:II-9}, \ref{sec:II-10} and~\ref{sec:II-11} & none & $0$
+& ``Lean-checked without SAT input'' (row C6); ``no SAT input'' (rows C8--C11)\\
+\end{longtable}}
+
+\paragraph{Certificates, trust items and earlier evidence.} Each verdict of the four families is CERTIFIED
+(Definition~\ref{def:S-VERDICT.certified}): an LRAT proof by CaDiCaL 2.1.3 that \cakelpr{} accepted, with the hashes
+recorded and the proof kept (THMA20261201, \S1; FORMAL20261122\slash fourfold, \S1). Table~\ref{tab:S-VERDICT.trust}
+says how these two records check trust item (E1), how they test (E3), and which second checker accepted the proofs.
+Item (E3) is tested, not proved, and a second check is not the certificate. The proofs are kept on the owner's
+storage, outside Git (Section~\ref{sec:S-CERT.storage}); of the proof of the fivefold text a renumbered form is also in
+Git, as the Lean data of the record FIVELEAN20261201. Appendix~\ref{sec:II-A} lists the certificates of the four
+families. No label of this paper rests on recorded verdicts. The Status cells of rows C1--C6 also name other encoders,
+formulas and earlier SAT evidence, with the labels that the cells give them; the proofs of this paper use none of it.
+Appendix~\ref{sec:II-C} describes this material with those labels, and its numbers are not mixed with those of this
+section.
+
+\blockinput{S-CERT}

@@ -1,0 +1,202 @@
+% Unit I-0 of Paper I (papers/paper-I-es8-upper-bound/sections/I-0.tex): abstract, the table of results with their
+% status labels, and the paragraph "What is and is not claimed". Writer draft of 4 December 2026.
+% Layout (unit instruction): the file starts with the abstract (the only exception to the \section rule), followed by an
+% unnumbered section labelled sec:I-0. main.tex already sets the title, [author], the date line ("Draft, 3 December
+% 2026. Not refereed.") and the acknowledgements placeholder; none of these is repeated here.
+% No theorem environments: the results are stated and proved in the units named in the table, with their status lines.
+% Sources (repository, branch main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md:5, 22-27 (the two ES(8) bounds), 29-31, 33-58 (legend), 75-82 (credit), 84-89 (method), 93 (A1), 97 (A5:
+%   437,579 / 437,580), 101-107 (search data of A1), 119 (B3), 121 (B5), 168 (open problem ES(8));
+%   REVIEW.md:5-8, 30-48, 55-67, 89-99; R/FORMAL20261122/combined/REMAINS.md:3-17 (record's label and limits of
+%   ES(8) <= 302; quoted up to "part 3 has had no review of any kind": the parenthesis after it uses review words that
+%   need the legend's gloss);
+%   experiments/omission-compact-checker-2026-11-05/README.md:1441-1481 (10 November section: real mode, six gates);
+%   R/LEANLRAT20261125/stream/README.md:55-57 (the fixed streaming checker, via S-VERDICT rem:S-VERDICT.secondcaveats);
+%   R/NOVELTY20261106/README.md:62, 66, 101-103 (no priority; earlier Lean-checked bounds; B3 not the first
+%   formalization); R/LIT/RELATED.md:153-157, 229-245 (literature bounds; Schroeder's eight native_decide axioms;
+%   the public Lean repository with C(2n-5,n-2)+2 = 464 at n = 8); R/LIT/searches.tsv:46-48 (searches of 24-25 Nov);
+%   README.md:94-102 (attribution, Baek's formal development); ErdosSzekeres/Omission/Baek.lean:1-14;
+%   inv/PLAN.md sections 2.6, 3 (abstract draft, rows A1, 302, B1-B5), 6 and register R-A1, R-A2, R-A5, R-A7, R-A12,
+%   R-A13, R-L2, R-L2b, R-S2, R-S8; inv/CRITIC.md sections 4.2 (abstract corrections), 6 item 3, 8, 9.2 N4, N6, N7;
+%   inv/inv-LIT-credits.md section 2.A; papers/README.md section (a) (wording model; build/README/REMAINING-after-r4.md
+%   leaves no finding on these rows).
+% Lean declarations translated in the table (named only in the statement map, not in the text):
+%   ErdosSzekeres.Omission.Compact310.forces_convex_octagon_310 (experiments/omission-compact-checker-2026-11-05/
+%   assembly/Final310Compact.lean:10), balanced_population_187 (:6), residual_population_121 (:8);
+%   ErdosSzekeres.esNumber_le_of_forces (ErdosSzekeres/LowerBound/Number.lean:15);
+%   Combined.es302_verdicts (R/FORMAL20261122/combined/src/Combined/ES302Final.lean:14); N66R15.n66_bound_54
+%   (R/FORMAL20261122/n66-l15-rows/lean/N66R15Geo/Final.lean:24); OmissionZRow.N66Bound (R/ES305N20261119/LemmaZ.lean:20);
+%   OmissionBalancedZZsN.composition_302_n54 (R/ES303N20261120/BalancedBudgetsZZsN.lean:104);
+%   Combined.residual_bound_118_verdicts (ES302Final.lean:28);
+%   ErdosSzekeres.Omission.Partition.forces_of_population_bounds (ErdosSzekeres/Omission/PopulationBounds.lean:29),
+%   Partition.BalancedBound and Partition.ResidualBound (ErdosSzekeres/Omission/Partition.lean:179, 186),
+%   NoJunctionOn / JunctionOn (ErdosSzekeres/Omission/Subsets.lean:95, 100);
+%   ErdosSzekeres.sixtyFive_le_esNumber_eight (ErdosSzekeres/LowerBound/Number.lean:44);
+%   CompactChecker.checkF2_sound (experiments/omission-compact-checker-2026-11-05/CompactChecker/Fast2.lean:591).
+% Notes: the section is unnumbered; refer to it in words or with \nameref, not with \ref. The theorem labels
+%   thm:I-1.1, thm:I-1.2 and cor:I-1.3 are those of the draft of unit I-1 present on 4 December 2026 (05:36); PLAN
+%   itself fixes no unit for the statements of the two main theorems.
+% refs out: thm:I-1.1 thm:I-1.2 cor:I-1.3 sec:I-1 sec:I-2 sec:I-3 sec:I-4 sec:I-6 sec:I-7 sec:I-8 sec:I-A sec:I-OPEN
+%   sec:S-DEF.labels sec:S-DEF.caps sec:S-VERDICT.forms sec:S-VERDICT.trust sec:S-VERDICT.second
+%   rem:S-VERDICT.secondcaveats rem:S-VERDICT.limits sec:S-CERT.storage
+% Labels defined here: sec:I-0, tab:I-0.results.
+
+\begin{abstract}
+Let $\ES(8)$ be the least $N$ such that every set of $N$ points in general position in the plane contains $8$ points
+in convex position. Erd\H{o}s and Szekeres showed that $\ES(8)\ge65$ and conjectured that equality holds. The best
+peer-reviewed upper bound we found is $\ES(8)\le408$ (Nassajian Mojarrad and Vlachos, 2016), and Schroeder's preprint
+of 2026, which is not peer-reviewed, states $\ES(8)\le319$. We present a proof that every set of at least $310$ points
+in general position contains a convex octagon, so that $\ES(8)\le310$. After a projective map has removed one point, an
+octagon-free set splits into a balanced and a residual part. Linear inequalities on the states that a part leaves empty
+(omission rows), together with exact branch-and-bound certificates (on the balanced side, $4{,}096$ trees with
+$7{,}048{,}218$ leaves), show that the two parts have at most $187$ and $121$ points, so an octagon-free set has at most
+$1+187+121=309$ points. The omission method, the original state catalogs, the projective reduction, the minimum-slope
+partition and substantial parts of the geometric formalization come from Schroeder's version-1 archive; this project
+added omission inequalities, stronger exact certificates and their Lean checks. The bound $\ES(8)\le310$ is recorded
+as Lean-checked, with the standard axioms only and no hypotheses (10 November 2026): the whole argument, the
+certificates included, is a Lean~4 proof, in which a checker whose soundness is proved in Lean evaluates the
+certificates. Further omission rows and certificates give $\ES(8)\le302$, which is Lean-checked modulo $2{,}759$ SAT
+verdicts certified by \cakelpr{}: its Lean theorem takes as hypotheses that $2{,}759$ explicit CNF formulas defined in
+Lean are unsatisfiable. Of these formulas, $734$ give the bound $54$ for point sets in general position with distinct
+$x$-coordinates that have no $6$-cap, no $6$-cup and no convex octagon, on which some of the further rows rest, and
+$2{,}025$ give further residual rows. Each of these formulas has an LRAT proof that the verified checker
+\cakelpr{} accepted, which is the certificate, and that a second checker also accepted. The label rests on six stated
+trust items, one of which, that \cakelpr{} reads each file as Lean's parser does, is tested, not proved. Neither bound
+has been refereed, and $\ES(8)\le302$ has not been reviewed by any person. The prose proofs of this paper are
+expositions of the Lean proofs, written and not refereed.
+\end{abstract}
+
+\section*{Results and what is and is not claimed}\label{sec:I-0}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+Table~\ref{tab:I-0.results} lists the results of this paper. Each is stated in words; the statement follows the Lean
+theorem, with all its hypotheses, and the sections named in the last column give the precise statements and the
+proofs. The status of each result is the label that the index \dirn{RESULTS.md} of the project's
+repository~\cite{Repo} gives it, copied word for word. The bound $\ES(8)\le302$ is not a numbered row of the index; its
+status is its entry in the list of the two upper bounds on $\ES(8)$ at the head of the index, followed by the label of
+its record, marked as such. The labels are defined in the legend of the index, which Section~\ref{sec:S-DEF.labels}
+quotes; ordered configurations, caps and cups are defined in Section~\ref{sec:S-DEF.caps}. ``Row'' refers to a row of
+the index.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}
+  >{\raggedright\arraybackslash}p{0.15\linewidth}@{}}
+\caption{The results of this paper and their status labels.}\label{tab:I-0.results}\\
+\toprule
+result & status (verbatim) & proof; record\\
+\midrule
+\endfirsthead
+\toprule
+result & status (verbatim) & proof; record\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{\boldmath$\ES(8)\le310$} (row A1; Theorem~\ref{thm:I-1.1}). Every set of at least $310$ points in general
+position in the plane contains $8$ points in convex position; hence $\ES(8)\le310$ (Corollary~\ref{cor:I-1.3}, by a
+one-line written step). The
+proof combines two population bounds: every ordered configuration
+with no $7$-cap, no $7$-cup and no convex octagon has at most $187$ points, and every ordered configuration with no
+$6$-cap, no convex octagon and no junction (no point is the last point of a $6$-cup and the first point of a $5$-cap)
+has at most $121$ points. With the point removed at the start, an octagon-free set in general position has at most
+$1+187+121=309$ points. The finite certificates are $4{,}096$ trees with $7{,}048{,}218$ leaves on the balanced side
+and, on the residual side, the branch of a tree in which state~$0$ is occupied, with $437{,}579$ leaves (the whole tree
+has $437{,}580$; RESULTS.md, row~A5; states are defined in Section~\ref{sec:I-4}).
+&
+``\textbf{Lean-checked}, standard axioms only, no hypotheses: on 10 November 2026 by a compact reflective checker, in
+real mode, with all six gates passed. Not refereed'' (\dirn{RESULTS.md}, line~93). The run and its six gates are
+described in Section~\ref{sec:I-6}.
+&
+\S\S\ref{sec:I-3}--\ref{sec:I-6}; \dirn{experiments/omission-compact-checker-2026-11-05} (section of 10 November
+2026)\\
+\midrule
+\textbf{\boldmath$\ES(8)\le302$} (head of the index; not a numbered row; Theorem~\ref{thm:I-1.2}). Every set of at
+least $302$ points in general position
+contains a convex octagon, provided that $2{,}759$ explicit CNF formulas are unsatisfiable: $105$ cube formulas
+(H-N66C) and $629$ row-certificate formulas, $421$ for templates and $208$ for cores (H-N66R), both stated on clause
+lists defined in Lean, and $2{,}025$ residual-row formulas (H-ROWS), stated on the bytes of the texts that a Lean
+program prints. Through H-N66C and H-N66R the proof uses $N(8,6,6)\le54$: every ordered configuration with no
+$6$-cap, no $6$-cup and no convex octagon has at most $54$ points ($N(8,6,6)$, the largest size of such a
+configuration, is called N66 in the records). The balanced and the
+residual parts then have at most $182$ and $118$ points, so that, under these hypotheses, an octagon-free set in
+general position has at most $1+182+118=301$ points.
+&
+``Lean-checked modulo 2,759 SAT verdicts certified by cake\_lpr. Each proof was also accepted by a second checker:
+2,654 by Lean core's LRAT checker, and the 105 N66 cubes (since 30 November) by a streaming checker proved sound in
+Lean'' \dots{} ``Not reviewed by any person.'' (\dirn{RESULTS.md}, lines 24--27.) Record's label: ``Lean-checked modulo
+2,759 cake\_lpr verdicts (H-N66C 105, H-N66R 629, H-ROWS 2,025) and trust items E1-E6 (E3 tested, not proved).'' Its
+limits begin: ``Unrefereed; part 3 has had no review of any kind'' (part~3 is the last stage, of 26 November 2026,
+which discharged the remaining finite certificates in Lean, so that the six verdict hypotheses are the only hypotheses
+of the end theorem).
+&
+\S\ref{sec:I-7}; \dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md}\\
+\midrule
+\textbf{Omission rows and their composition} (row B5). The geometric omission rows behind rows A1--A7: balanced and
+residual geometry, projective transfer, minimum-slope partition, Baek's block bound, additional and coupled residual
+rows, the residual32 rows and the population composition, partly adapted from Schroeder's
+archive~\cite{Sch26}. The composition: if every ordered configuration with no $7$-cap, no $7$-cup and no convex
+octagon has at most $B$ points, and every ordered configuration with no $6$-cap, no convex octagon and no junction has
+at most $R$ points, where $B+R\ge1$, then every set of at least $B+R+2$ points in general position contains a convex
+octagon.
+&
+``Lean-checked (library, CI). The larger row bundles in \texttt{experiments/} were checked locally, as their records
+state'' (\dirn{RESULTS.md}, line~121).
+&
+\S\S\ref{sec:I-3}, \ref{sec:I-4}; \dirn{ErdosSzekeres/Omission}\\
+\end{longtable}}
+
+The lower bound is row~B3 of the index: for $n\ge3$ there are $2^{n-2}$ points in general position with no convex
+$n$-gon, so $\ES(8)\ge65$. This is the theorem of Erd\H{o}s and Szekeres~\cite{ES61}, formalized in the repository's
+library, not for the first time; its label is ``Lean-checked (library, CI)'' (\dirn{RESULTS.md}, line~119). The
+project's earlier bounds $\ES(8)\le317$ down to $\ES(8)\le311$ (rows A2--A7, each labelled superseded) are weaker than
+$\ES(8)\le310$, and the bounds $\ES(8)\le309$, $308$, $307$, $305$, $304$ and $303$ of its records of 13 to 20 November
+2026 are weaker than $\ES(8)\le302$; Appendix~\ref{sec:I-A} lists them with their labels.
+
+\paragraph{What is and is not claimed.}
+Both bounds are computer-assisted, and neither has been refereed. The proofs in this paper are expositions of the
+Lean proofs: they are written, not refereed, and they follow the structure of the Lean proofs. Where a statement is
+Lean-checked, the evidence is the Lean check as its record reports it; a statement whose Lean form differs from its
+natural form is given in the Lean form, and the step to the natural form is labelled a written proof. The Lean end
+theorems are forcing statements, that every set of at least $310$ (or $302$) points in general position contains a
+convex octagon; the inequality for $\ES(8)$ follows from the definition of $\ES(8)$ in one line, a written step, since
+no Lean declaration states it (Corollary~\ref{cor:I-1.3}). A Lean check rests on
+the Lean kernel, on Mathlib and on the Lean definitions of general position, convex position and convex polygons.
+That these definitions say what the definitions of Section~\ref{sec:I-2} say is part of what a reader has to accept,
+and that section relates the two.
+
+For $\ES(8)\le310$ the Lean theorem has no hypotheses, so the record's check covers the whole argument: the reduction
+and the partition, the omission rows, the two finite certificates, which a checker whose soundness is a Lean theorem
+evaluates inside Lean, and the composition. For both bounds the final check imports compiled files that are pinned by
+SHA-256 and does not derive them again from source (Remark~\ref{rem:S-VERDICT.limits}). The search data from which the
+balanced certificate of $\ES(8)\le310$ is exported are not in the repository; a public deposit is planned, and without
+these data the search would have to be run again (Section~\ref{sec:I-8}).
+
+For $\ES(8)\le302$ the six hypotheses are verdict hypotheses in the sense of Section~\ref{sec:S-VERDICT.forms}: those
+for $734$ formulas are stated on clause lists defined in Lean, which separate Lean theorems link to the printed texts,
+and those for $2{,}025$ formulas on the bytes of printed texts. The Lean kernel does not check these $2{,}759$ facts. Each rests on an LRAT proof~\cite{LRAT17} that the
+verified checker \cakelpr{}~\cite{CakeLPR} accepted; that verdict is the certificate. The link from a certified file
+to a hypothesis rests on the trust items (E1)--(E6) of Section~\ref{sec:S-VERDICT.trust}, and (E3), that \cakelpr{}
+reads each file as the parser defined in Lean does, is tested, not proved. The second checks, by Lean core's LRAT
+checker and by a streaming checker whose soundness is proved in Lean, ran as compiled code, not in the kernel; they are
+not certificates, and the source and binary of the streaming checker as last fixed ``were not reviewed or fuzzed
+again'' (Section~\ref{sec:S-VERDICT.second} and Remark~\ref{rem:S-VERDICT.secondcaveats}). No person has reviewed
+$\ES(8)\le302$. Its LRAT proofs are kept outside the repository, on the owner's storage, and are not public; the $105$
+cube proofs exist in one copy, in the owner's private archive (Section~\ref{sec:S-CERT.storage}).
+
+The omission method, the original state catalogs, the projective reduction, the minimum-slope partition and
+substantial parts of the geometric formalization come from Schroeder's version-1 archive~\cite{Sch26}; they are adapted
+foundations of both bounds, not independently discovered methods. The Lean proofs also use Baek's formal development of
+his Erd\H{o}s--Tuza--Valtr theorem~\cite{Bae25,BaeLean}, for its $23$-point case (a $4$-cap or a convex octagon),
+through modules adapted in the repository. This project added omission inequalities, stronger exact certificates and
+their Lean checks. Whether the compact checker of $\ES(8)\le310$ and the further ingredients of $\ES(8)\le302$
+(Section~\ref{sec:I-7}) appear in Schroeder's preprint has not been checked, and none of them is claimed here as new.
+No statement of this paper is a priority claim. Bounds on $\ES(8)$ had been checked in Lean before: Schroeder's
+$\ES(8)\le319$, with eight axioms that trust Lean's compiled evaluation, listed in his Appendix~C~\cite{Sch26}; and, in
+a public Lean repository with a self-reported audit that lists no non-standard axioms, the T\'oth--Valtr bound
+$\ES(n)\le\binom{2n-5}{n-2}+2$~\cite{TV98}, which gives $\ES(8)\le464$~\cite{GLitRepo}. The comparison with the
+literature in Section~\ref{sec:I-1} rests on dated searches,
+the latest of 24--25 November 2026, and a bounded search can miss work. Both results are upper bounds; whether
+$\ES(8)=65$ is open. Appendix~\ref{sec:I-OPEN} lists the items that remain open before circulation.

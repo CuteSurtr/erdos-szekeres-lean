@@ -1,0 +1,1317 @@
+% II-5.tex -- Paper II, unit II-5: the angular encoders and the half-turn (row C3) and threefold (row C2) classes.
+% Writer draft of 4 December 2026.
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results): RESULTS.md rows C2, C3 (lines 133-134);
+%   R/THMA20261201: README.md sections 1-10; src/Ang (Enc, Enc2, Half, Sound, Compose, Checks), src/HT/Text.lean,
+%   src/GeoAng (Conf, Convex, Polygons, SemOf, SemOf2, Edges, EdgeSem, Exists, Sym, Main, HalfSym), src/GeoHT/HullEdge.lean,
+%   src/Tri (Enc, Inst, Sound, Sound2, Compose, Texts), src/GeoTri (Perturb, SymTri, SemTri, EdgeTri, Main, SymLink),
+%   src/ThmA/RowC2.lean; data/halfturn/list.txt and PLAN.md; data/threefold/list1.txt and PLAN.md; logs/join.out;
+%   R/SYMLEAN/SymmetricReduction.lean (byte-identical to THMA20261201/src/SymRed/SymmetricReduction.lean);
+%   R/WRITEUP/SYMMETRIC.md lines 16-18, 74-79, 144-146; R/NOVELTY20261106/README.md lines 64, 89-92.
+%   inv/PLAN.md sections 4.2, 4.3 and register R-C1 to R-C13, R-N3; inv/CRITIC.md sections 4.2, 5.1, 7, 9.2 (N1, N5, N6)
+%   and 10 (C2, C3); inv/inv-C-heptagons.md sections 1.5, 1.6, C2, C3; inv/inv-LIT-credits.md section 2.C.
+% Decisions taken here:
+%   - Old-route numbers (R-C4) are not printed in this section; the status lines quote the label sentence of rows C2 and C3
+%     verbatim and point to appendix II-C for the rest of the cells (earlier evidence).
+%   - 2,345 and 387 are counts of the printed list files, not Lean lemmas (R-C3); 387 is for d = 1.
+%   - The step "a cap and a cup with common ends are in convex position" is proved here by a direct argument; the Lean
+%     proof uses the library lemma named in rem:S-MIRROR.bridge(ii). This is said in the text.
+%   - ThmA/RowC2.lean (rowC2, rowC2_iso) was not written by the record's author (its line 1; register R-C6). Whether the
+%     paper discloses this is left to the author; the body says nothing about it.
+%   - Nothing is said about review beyond the quoted RESULTS.md cells (S-DEF, "How the labels are used", item (iii)).
+% refs out: sec:II-3 sec:II-6 sec:II-8 sec:II-A sec:II-C (section labels of other units of Paper II);
+%   shared blocks, included in Paper II by other units: sec:S-DEF.labels def:S-DEF.cap def:S-DEF.rotation lem:S-DEF.orient
+%   lem:S-DEF.consecutive lem:S-DEF.order rem:S-DEF.centre def:S-VERDICT.clauses def:S-VERDICT.forms lem:S-VERDICT.normal
+%   rem:S-VERDICT.reading def:S-VERDICT.trust tab:S-VERDICT.trust prop:S-VERDICT.second rem:S-VERDICT.secondcaveats
+%   sec:S-CERT lem:S-MIRROR.orient lem:S-MIRROR.cycle rem:S-MIRROR.bridge lem:S-ENCB.polarrules
+% Labels defined here: sec:II-5; sec:II-5.statements sec:II-5.orbits sec:II-5.conf sec:II-5.polygons sec:II-5.enc
+%   sec:II-5.model sec:II-5.relabel sec:II-5.half sec:II-5.three sec:II-5.cert sec:II-5.map;
+%   thm:II-5.1 (half-turn, row C3; (a) the class HalfTurn34, (b) the row form); thm:II-5.2 (rotation of order 3, row C2;
+%   (a) the class Threefold33, (b) rowC2, (c) rowC2_iso); rem:II-5.sizes; lem:II-5.orbits; def:II-5.conf; lem:II-5.basic;
+%   lem:II-5.signs; lem:II-5.labelling; lem:II-5.hulledge; lem:II-5.perturb; lem:II-5.cycle; cor:II-5.closed;
+%   lem:II-5.window; def:II-5.data; def:II-5.literals; def:II-5.clauses; def:II-5.edges; def:II-5.model;
+%   lem:II-5.literals; lem:II-5.comb; def:II-5.fits; lem:II-5.geom; lem:II-5.edgesgeo; lem:II-5.relabel;
+%   def:II-5.halftexts; lem:II-5.halfchecks; prop:II-5.half; def:II-5.tritexts; lem:II-5.trineed; lem:II-5.trichecks;
+%   prop:II-5.three; tab:II-5.map. The threefold encoder (def:II-5.data to lem:II-5.edgesgeo) is also that of the fivefold
+%   class (unit II-6, FIVELEAN20261201 uses THMA20261201's Tri and GeoTri).
+
+\section{The half-turn and threefold classes: two angular encoders}\label{sec:II-5}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, possibly unfinished, not reviewed. The writing of this section was stopped on 4 December 2026 before its writer reported back, so the text may be unfinished; it has not been reviewed. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section treats rows C3 and C2 of the index \dirn{RESULTS.md}: sets invariant under a half-turn
+(Theorem~\ref{thm:II-5.1}) and sets invariant under a rotation of order~$3$ (Theorem~\ref{thm:II-5.2}). Their case
+classes, $34$ points with a half-turn and $33$ points with the rotation by $2\pi/3$, the centre not in the set, are two
+of the five classes to which the reduction of Section~\ref{sec:II-3} brings Theorem~A; Section~\ref{sec:II-8}
+assembles Theorem~A. Both theorems are proved in Lean modulo SAT verdicts in the record THMA20261201 of
+1~December 2026~\cite{Repo}. The proof has three parts. A configuration without a convex heptagon is moved so that the
+centre is the origin, and its points are numbered by increasing angle about the centre
+(Section~\ref{sec:II-5.conf}). The orientations of its triples, together with chains of points that would yield convex
+heptagons, satisfy the clauses of a CNF formula, the \emph{angular encoder}; this soundness of the encoder is part of the
+Lean proof (Sections~\ref{sec:II-5.enc} and~\ref{sec:II-5.model}). A case split on the outer convex layers reduces the
+statement to finitely many formulas, and each formula enters the Lean theorem as a verdict hypothesis in text form
+(Definition~\ref{def:S-VERDICT.forms}(a)): $2{,}345$ formulas for the half-turn and $387$ for the rotation of order~$3$
+(Sections~\ref{sec:II-5.half} and~\ref{sec:II-5.three}). Section~\ref{sec:II-5.cert} describes the certificates of these
+verdicts. RESULTS.md lists in the same two rows earlier evidence from other encoders, which this proof does not use;
+it is described in Appendix~\ref{sec:II-C}, and its numbers are kept out of this section.
+
+The two encoders differ in one respect. For the half-turn the sign of every bracket $\det(P_a,P_b)$ of two points,
+seen from the centre, is determined by the numbering, so these signs are constants of the formula. For the rotation of
+order~$3$ some of these signs are not determined; they become variables, and a symmetric perturbation
+(Lemma~\ref{lem:II-5.perturb}) makes all of them nonzero beforehand. The same threefold encoder, with $35$ points, is the one of
+the fivefold class of Section~\ref{sec:II-6}.
+
+We follow the Lean proofs lemma by lemma. The prose proofs are expositions, written and not refereed; where a statement
+is Lean-checked, the Lean check, as recorded, is the evidence (Section~\ref{sec:S-DEF.labels}). Table~\ref{tab:II-5.map}
+at the end of the section lists the Lean declarations with their files and lines. Throughout, $O$ is the origin, points
+are identified with complex numbers where convenient (Definition~\ref{def:S-DEF.rotation}),
+$\operatorname{polar}(O,r,\theta)=r(\cos\theta,\sin\theta)$, and for vectors $u,v$ we write
+$[u\,v]=\det(u,v)=u_xv_y-u_yv_x$ for their \emph{bracket}.
+
+%======================================================================================================================
+\subsection{Statements}\label{sec:II-5.statements}
+
+The verdict hypotheses are lists of printed texts, defined in Definitions~\ref{def:II-5.halftexts}
+and~\ref{def:II-5.tritexts}. ``A text is unsatisfiable'' means $\operatorname{UNSAT}_{\mathrm{text}}$ of
+Definition~\ref{def:S-VERDICT.forms}: every clause list that the reference parser reads from it is unsatisfiable.
+
+\begin{theorem}[half-turn; row C3]\label{thm:II-5.1}
+Assume that each of the $2{,}345$ half-turn texts of Definition~\ref{def:II-5.halftexts} is unsatisfiable.
+\begin{enumerate}[label=(\alph*)]
+\item Let $S$ be a set of $34$ points in general position, and $c\notin S$ a point such that $S$ is invariant under
+  the half-turn about $c$. Then $S$ contains a convex $7$-gon.
+\item Let $S$ be a set of at least $33$ points in general position that is invariant under the half-turn about some
+  point $c$; the centre $c$ may belong to $S$. Then $S$ contains a convex $7$-gon.
+\end{enumerate}
+\end{theorem}
+\statusline{row~C3: ``Lean-checked modulo 2,345 CERTIFIED verdicts since 1 Dec (THMA20261201): every set of at least
+33 points in general position invariant under a half-turn contains a convex 7-gon; new encoder, proofs kept, each also
+accepted by Lean core's LRAT checker'' (RESULTS.md, row C3; the rest of the cell concerns earlier evidence from another
+encoder, not used here, Appendix~\ref{sec:II-C}). Part~(a) is the case class of Section~\ref{sec:II-3}, which the row's
+Lean column also names. Trust items (E1)--(E6) of THMA20261201, \S5 (E3 tested, not
+proved)}{(a) \lean{Ang.Geo.halfTurn34_of_verdicts}, \lean{Ang.Geo.symHalfTurn34_of_verdicts}; (b)
+\lean{Ang.Geo.halfTurn_heptagon_of_verdicts}; the hypothesis is \lean{Ang.HalfVerdicts}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{theorem}[rotation of order~$3$; row C2]\label{thm:II-5.2}
+Let $d\in\mathbb{N}$, and assume that each text of the list $\mathcal{T}_d$ of Definition~\ref{def:II-5.tritexts} is
+unsatisfiable. (For $d=1$ the list has $387$ texts; these are the texts that were certified.)
+\begin{enumerate}[label=(\alph*)]
+\item Let $S$ be a set of $33$ points in general position, and $c\notin S$ a point such that $S$ is invariant under
+  the rotation $\rho_{c,2\pi/3}$. Then $S$ contains a convex $7$-gon.
+\item Let $S$ be a set of at least $32$ points in general position, and let $c,w\in\mathbb{C}$, $w$ a primitive cube
+  root of unity, such that $S$ is invariant under the map $z\mapsto c+w(z-c)$ (a rotation of order~$3$ about $c$, by
+  $2\pi/3$ or $4\pi/3$; Lemma~\ref{lem:S-DEF.order}(c)); $c$ may belong to $S$. Then $S$ contains a convex $7$-gon.
+\item Let $S$ be a set of at least $32$ points in general position and $g$ an isometry of the plane with $g\ne\mathrm{id}$
+  and $g\circ g\circ g=\mathrm{id}$ such that $S$ is $g$-invariant. Then $S$ contains a convex $7$-gon.
+\end{enumerate}
+\end{theorem}
+\statusline{row~C2: ``Lean-checked modulo 387 CERTIFIED verdicts since 1 Dec (THMA20261201): every set of at least 32
+points in general position invariant under a rotation of order 3 (any centre) contains a convex 7-gon; new encoder,
+proofs kept, each also accepted by Lean core's LRAT checker'' (RESULTS.md, row C2; the rest of the cell concerns earlier
+evidence from another encoder, not used here, Appendix~\ref{sec:II-C}). The Lean theorems hold for every $d$; the count
+$387$ is that of the list of the record for $d=1$. Part~(a) is the case class of Section~\ref{sec:II-3}. Trust items
+(E1)--(E6) of THMA20261201, \S5 (E3 tested, not proved)}{(a) \lean{Tri.Geo.symThreefold33_of_texts} (and
+\lean{Tri.Geo.threefold33_of_texts}); (b) \lean{rowC2}; (c) \lean{rowC2_iso}; the hypothesis is
+\lean{Tri.TextsOk}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{remark}[sizes]\label{rem:II-5.sizes}
+The Result cells of rows C3 and C2 state the theorems for $34$ and $33$ points; the Lean theorems say ``at least $33$''
+and ``at least $32$'' (register item R-C5 of the paper plan). The forms agree on the sizes that occur. A set in
+general position with at least two points that is invariant under a half-turn does not contain the centre and has even
+size (Lemma~\ref{lem:II-5.orbits}(b)). If a set is invariant under a rotation of order~$3$ about $c$, the points other
+than $c$ fall into orbits of three points (Lemma~\ref{lem:II-5.orbits}(c)), so the set has $3j$ or $3j+1$ points. In
+(b) of Theorem~\ref{thm:II-5.2} the hypothesis is invariance under a rotation of order~$3$ in the sense of
+Definition~\ref{def:S-DEF.rotation}, not only under the rotation by $2\pi/3$ (register item R-N3); (c) assumes only an
+isometry $g\ne\mathrm{id}$ with $g\circ g\circ g=\mathrm{id}$; and in~(a) it is the rotation by $2\pi/3$, as in the case
+class.
+\end{remark}
+
+\paragraph{Credit.} The project's write-up of these results, \dirn{archive/es7-2026-10-19/results/WRITEUP/SYMMETRIC.md},
+revised on 1~November 2026, describes the earlier route; an update of 1~December 2026 at its head points to
+THMA20261201 and supersedes its statements that these theorems are not Lean-checked. Its literature search, listed in
+its \S5, records for the threefold statement: ``No matching prior result was found in the sources inspected. The closest results
+concern other parameters: for 16 points without a convex hexagon the threefold formula is unsatisfiable
+(arXiv:2506.00224, \S6.1; Mackey's thesis, \S3.2.4), and a 7-gon-free set of 32 points can only have 1-, 2- or 4-fold
+rotational symmetry (arXiv:2506.00224, \S6.2). Dumitru (arXiv:2512.24061, Table 1) reports UNSAT runs for two
+convex-layer templates compatible with threefold symmetry (3\textasciicircum 11 and 6,6,6,3,6,6). A threefold 33-point
+counterexample may have any of 144 layer profiles, so these runs do not imply Theorem 1.'' (lines 74--79;
+\cite{SMQH25,Mac25,Dum25}), and for the half-turn: ``No matching prior result was found in the sources inspected.
+Subercaseaux et al. examined only fourfold symmetry at 32 points (\S6.2) and listed a twofold 32-point realization as
+open (\S7). Krapivin, Przybocki and Heule found no realization among 200,000 abstract 32-point solutions, with no
+symmetry imposed (arXiv:2607.02958, \S6).'' (lines 144--146; \cite{SMQH25,KPH26}). The same write-up fixes the scope of
+these sentences: ``"No matching prior result was found" means only that none was found in the sources listed in \S5;
+it is not a claim of priority.'' (lines 17--18). The record THMA20261201 adds that ``The geometric statements are
+older: Theorem A, the threefold and the half-turn case are the project's (WRITEUP/SYMMETRIC.md)'' (\S6); its Lean
+route is the one described here. Rotational symmetry in SAT encodings of Erd\H{o}s--Szekeres-type problems goes back to
+Subercaseaux, Mackey, Qian and Heule~\cite{SMQH25} and Mackey~\cite{Mac25}; the encoders below, too, use one
+variable per rotation orbit of triples. The sharpness examples, $32$ points with a half-turn and $31$ with a
+rotation of order~$3$, and their credits are in Section~\ref{sec:II-8}.
+
+%======================================================================================================================
+\subsection{From the rows to the case classes}\label{sec:II-5.orbits}
+
+\begin{lemma}[orbits]\label{lem:II-5.orbits}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let $p$ be a prime, $S$ a finite set and $f$ a map with $f(S)\subseteq S$ that is injective on $S$, such that
+  $f^p(y)=y$ and $f(y)\ne y$ for every $y\in S$. Then $p$ divides $|S|$, and for every $k$ with $kp\le|S|$ there is an
+  $f$-invariant set $T\subseteq S$ with $|T|=kp$.
+\item Let $S$ be a set in general position with $|S|\ge2$ that is invariant under the half-turn $h_c(q)=2c-q$ about a
+  point $c$. Then $c\notin S$, $|S|$ is even, and for every $k$ with $2k\le|S|$ there is an $h_c$-invariant set
+  $T\subseteq S$ with $|T|=2k$.
+\item Let $p$ be a prime, $c,w\in\mathbb{C}$ with $w^p=1\ne w$, and let $S$ be a finite set that is invariant under
+  $g(z)=c+w(z-c)$. Then $S'=S\setminus\{c\}$ is $g$-invariant, $p$ divides $|S'|$, and for every $k$ with
+  $kp\le|S'|$ there is a $g$-invariant set $T\subseteq S'$ with $|T|=kp$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Ang.Geo.halfTurn_heptagon_of_verdicts}, row~C3, for (a) and~(b), and of
+\lean{rowC2}, row~C2, for (a) and~(c)); the declarations belong to the reduction of
+Section~\ref{sec:II-3}}{\lean{ErdosSzekeres.SymReduction.orbit_select},
+\lean{ErdosSzekeres.SymReduction.center_not_mem_of_halfTurn}, \lean{ErdosSzekeres.SymReduction.halfTurn_facts},
+\lean{ErdosSzekeres.SymReduction.rot_erase_facts}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/SymmetricReduction.lean},
+copied byte for byte into \dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+(a) For $y\in S$ the points $y,f(y),\dots,f^{p-1}(y)$ lie in $S$. The least $j\ge1$ with $f^j(y)=y$ divides $p$ and
+is not $1$, so it is $p$, and these $p$ points are distinct; their set $O_y$, the orbit of~$y$, is $f$-invariant. Two
+orbits that meet coincide, because $f$ is injective on~$S$ and every point of $O_y$ generates $O_y$. So $S$ is the
+disjoint union of orbits of $p$ points each; $p$ divides $|S|$, and the union of any $k$ orbits is a set~$T$ as
+required. (The Lean proof removes one orbit at a time, by strong induction on $|S|$.)
+
+(b) Suppose $c\in S$, and take $q\in S$ with $q\ne c$. The points $q$, $c$ and $h_c(q)=2c-q$ lie in $S$, are pairwise
+distinct (each equality forces $q=c$), and lie on one line, since $c$ is the midpoint of $q$ and $2c-q$. This
+contradicts general position. Now $h_c$ is injective, $h_c\circ h_c=\mathrm{id}$, and its only fixed point is $c\notin
+S$; apply (a) with $p=2$.
+
+(c) As $w\ne0$, $g$ is injective, and $g(c)=c$, so $g$ maps $S'$ into $S'$. Since $w^p=1$, $g^p=\mathrm{id}$, and
+$g(z)=z$ means $(w-1)(z-c)=0$, that is $z=c$. Apply (a) to $S'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:II-5.1}(b) from (a)]
+Let $S$ be as in (b). By Lemma~\ref{lem:II-5.orbits}(b), $c\notin S$ and $|S|$ is even, so $|S|\ge34$, and there is an
+$h_c$-invariant $T\subseteq S$ with $|T|=34$. Then $T$ is in general position and $c\notin T$, so $T$, and hence $S$,
+contains a convex $7$-gon by~(a).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:II-5.2}(b) and (c) from (a)]
+(b) Let $g(z)=c+w(z-c)$. By Lemma~\ref{lem:II-5.orbits}(c) with $p=3$, $S'=S\setminus\{c\}$ has at least $31$ points
+and a number of points divisible by~$3$, hence at least $33$, and there is a $g$-invariant $T\subseteq S'$ with
+$|T|=33$. Since $w$ is a primitive cube root of unity, $e^{2\pi i/3}=w^{e}$ for some $e\in\{1,2\}$; and $g^{e}$ is the
+map $z\mapsto c+w^{e}(z-c)$, which is $\rho_{c,2\pi/3}$ (Lemma~\ref{lem:S-DEF.order}(a)). As $T$ is $g$-invariant, it is
+$g^{e}$-invariant. So (a) applies to $T$ and the centre $c\notin T$, and $T\subseteq S$ contains a convex $7$-gon.
+
+(c) By the structure lemma of the reduction (Section~\ref{sec:II-3}), an isometry $g\ne\mathrm{id}$ that maps a finite set with at least two points into itself is either a map
+$z\mapsto c+a(z-c)$ with $a\ne1$ a root of unity, or a reflection in a line. A reflection satisfies $g\circ g=\mathrm{id}$,
+and then $g=g\circ g\circ g=\mathrm{id}$, which is excluded. In the other case, evaluating $g\circ g\circ g=\mathrm{id}$ at
+$c+1$ gives $a^3=1$; and $a^2\ne1$, since otherwise $a=a^3/a^2=1$. So $a$ is a primitive cube root of unity, and~(b)
+applies.
+\end{proof}
+
+%======================================================================================================================
+\subsection{Angular configurations}\label{sec:II-5.conf}
+
+\begin{definition}[angular configuration]\label{def:II-5.conf}
+Let $n,t,m\ge1$ be integers with $n=mt$. An \emph{angular configuration of type $(n,t,m)$} consists of real numbers
+$\theta_q$ and $r_q$, $q\in\mathbb{Z}$, such that
+\begin{enumerate}[label=(A\arabic*)]
+\item $r_q>0$, and $q\mapsto\theta_q$ is strictly increasing;
+\item $\theta_{q+t}=\theta_q+2\pi/m$ and $r_{q+t}=r_q$ for all $q$;
+\item $\orient(P_a,P_b,P_d)\ne0$ for all pairwise distinct $a,b,d\in\{0,\dots,n-1\}$, where
+  $P_q=\operatorname{polar}(O,r_q,\theta_q)$.
+\end{enumerate}
+The integers $q$ are the \emph{labels}, $P_q$ the \emph{point} of label $q$, and the configuration is
+\emph{counterclockwise} on a triple of labels if $\mathsf{T}(a,b,d)$, that is, $\orient(P_a,P_b,P_d)>0$.
+\end{definition}
+
+\begin{lemma}[basic facts]\label{lem:II-5.basic}
+Let an angular configuration of type $(n,t,m)$ be given.
+\begin{enumerate}[label=(\alph*)]
+\item $\theta_{q+jt}=\theta_q+2\pi j/m$ and $r_{q+jt}=r_q$ for $j\in\mathbb{N}$; $\theta_{q+n}=\theta_q+2\pi$ and
+  $P_{q+n}=P_q$; and $P_{q+t}=\rho_{O,2\pi/m}(P_q)$.
+\item For all real $r,s,\theta,\varphi$ and all points $a,b,d,e,u,v,w$:
+  $[\operatorname{polar}(O,r,\theta)\ \operatorname{polar}(O,s,\varphi)]=rs\sin(\varphi-\theta)$;
+  $\orient(u,v,w)=[u\,v]+[v\,w]+[w\,u]$; the \emph{three-term identity}
+  $[a\,b]\orient(a,d,e)-[a\,d]\orient(a,b,e)+[a\,e]\orient(a,b,d)=0$; and the \emph{four-term identity}
+  $\orient(a,b,d)-\orient(a,b,e)+\orient(a,d,e)-\orient(b,d,e)=0$.
+\item Let $p<q$ be labels. If $\theta_q-\theta_p<\pi$, then $[P_p\,P_q]>0$. If $q<p+n$ and $[P_p\,P_q]>0$, then
+  $\theta_q-\theta_p<\pi$.
+\item $\mathsf{T}(a+t,b+t,d+t)\iff\mathsf{T}(a,b,d)$, and $\mathsf{T}$ depends only on the labels modulo $n$. For
+  labels, $\mathsf{T}(a,b,d)$ implies $\mathsf{T}(b,d,a)$; for pairwise distinct labels below $n$,
+  $\mathsf{T}(b,a,d)\iff\neg\mathsf{T}(a,b,d)$.
+\item If $n\ge3$, the points $P_0,\dots,P_{n-1}$ are pairwise distinct.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Ang.Geo.halfTurn34_of_verdicts}, row~C3, and of
+\lean{Tri.Geo.threefold33_of_verdicts}, row~C2)}{\lean{Ang.Geo.Conf.P_add_n}, \lean{Ang.Geo.br_pol},
+\lean{Ang.Geo.orient_eq}, \lean{Ang.Geo.gp_identity}, \lean{Ang.Geo.acyc_identity}, \lean{Ang.Geo.Conf.br_pos_of},
+\lean{Ang.Geo.Conf.gap_lt_pi}, \lean{Ang.Geo.Conf.orient_add_t}, \lean{Ang.Geo.Conf.T_shift},
+\lean{Ang.Geo.Conf.T_swap}, \lean{Ang.Geo.Conf.P_inj}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+(a) Induction on $j$ from (A2); for $j=m$, $jt=n$ and $2\pi j/m=2\pi$, so $P_{q+n}=P_q$. The point
+$\operatorname{polar}(O,r_q,\theta_q+2\pi/m)$ is $\rho_{O,2\pi/m}(P_q)$.
+
+(b) The bracket formula is $rs(\cos\theta\sin\varphi-\sin\theta\cos\varphi)$. By bilinearity of $\det$,
+$\orient(u,v,w)=\det(v-u,w-u)=[v\,w]-[v\,u]-[u\,w]=[u\,v]+[v\,w]+[w\,u]$. The two identities are polynomial
+identities in the coordinates and are checked by expanding both sides.
+
+(c) By (b), $[P_p\,P_q]=r_pr_q\sin(\theta_q-\theta_p)$, and $\theta_q-\theta_p>0$ by (A1). If the difference is below
+$\pi$, the sine is positive. If $q<p+n$, then $\theta_q-\theta_p<\theta_{p+n}-\theta_p=2\pi$, and the sine is
+$\le0$ on $[\pi,2\pi)$; so a positive bracket forces $\theta_q-\theta_p<\pi$.
+
+(d) By (b), $\orient$ is a sum of brackets, and by the bracket formula and (A2) each bracket is unchanged when $t$ is
+added to both labels; by (a) labels count modulo $n$. The other statements follow from
+Lemma~\ref{lem:S-DEF.orient}(a) and from (A3), which excludes the value $0$.
+
+(e) If $P_a=P_b$ with $a\ne b$, choose a label $d<n$ different from both; then $\orient(P_a,P_b,P_d)=0$, contrary to
+(A3).
+\end{proof}
+
+\begin{lemma}[bracket signs]\label{lem:II-5.signs}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Let an angular configuration of type $(34,17,2)$ be given. For labels $a,b\in\{0,\dots,33\}$,
+  $[P_a\,P_b]>0$ if and only if $(b-a)\bmod 34\in\{1,\dots,16\}$.
+\item Let an angular configuration of type $(33,11,3)$ be given, and $a,b\in\{0,\dots,32\}$ with
+  $\delta=(b-a)\bmod 33$. If $\delta=0$, then $[P_a\,P_b]=0$; if $1\le\delta\le11$, then $[P_a\,P_b]>0$; if
+  $\delta\ge22$, then $[P_a\,P_b]\le0$.
+\end{enumerate}
+\end{lemma}
+\statusline{(a): Lean-checked (as part of \lean{Ang.Geo.halfTurn34_of_verdicts}, row~C3); (b): Lean-checked (as part
+of \lean{Tri.Geo.threefold33_of_verdicts}, row~C2), in the form ``the known signs of Definition~\ref{def:II-5.data}
+are right''}{(a) \lean{Ang.Geo.fits_half}; (b) \lean{Tri.Geo.fits_tri}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+(a) Here $\theta_{q+17}=\theta_q+\pi$ and $r_{q+17}=r_q$, so $P_{q+17}=-P_q$. Let $\delta=(b-a)\bmod 34$ and
+$b'=a+\delta$, so that $P_{b'}=P_b$ by Lemma~\ref{lem:II-5.basic}(a). If $1\le\delta\le16$, then
+$0<\theta_{b'}-\theta_a<\theta_{a+17}-\theta_a=\pi$, and $[P_a\,P_b]>0$ by Lemma~\ref{lem:II-5.basic}(c). If
+$\delta\in\{0,17\}$, then $P_b=\pm P_a$ and the bracket is $0$. If $18\le\delta\le33$, then $(a-b)\bmod34=34-\delta$
+lies in $\{1,\dots,16\}$, so $[P_b\,P_a]>0$ and $[P_a\,P_b]=-[P_b\,P_a]<0$.
+
+(b) Here $\theta_{q+11}=\theta_q+2\pi/3$ and $\theta_{q+22}=\theta_q+4\pi/3$. With $b'=a+\delta$ as before: if
+$\delta=0$, the bracket of a point with itself is $0$. If $1\le\delta\le11$, then
+$0<\theta_{b'}-\theta_a\le2\pi/3<\pi$, so the bracket is positive. If $\delta\ge22$, then $b'<a+33$ and
+$\theta_{b'}-\theta_a\ge4\pi/3>\pi$, so by Lemma~\ref{lem:II-5.basic}(c) the bracket is not positive.
+\end{proof}
+
+For type $(33,11,3)$ the brackets with $12\le\delta\le21$ can have either sign; for type $(34,17,2)$ every bracket is
+determined. This is the difference between the two encoders.
+
+\begin{lemma}[angular labelling]\label{lem:II-5.labelling}
+Let $m\ge2$, $t\ge1$, and let $S$ be a set of $mt$ points in general position with $O\notin S$ that is invariant under
+$\rho_{O,2\pi/m}$ and in which no two points lie on a common ray from $O$. Then for every $v\in S$ there is an angular
+configuration of type $(mt,t,m)$ with $P_0=v$, such that $P_q\in S$ for every label $q$ and every point of $S$ is
+$P_q$ for some $q\in\{0,\dots,mt-1\}$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Ang.Geo.halfTurn34_of_verdicts}, row~C3, and of
+\lean{Tri.Geo.threefold33_of_verdicts}, row~C2)}{\lean{Ang.Geo.exists_conf}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+We follow the Lean proof. For $p\ne O$ let $\arg p\in(-\pi,\pi]$ be its argument, and let
+$\tau(p)\in[0,1)$ be the fractional part of $(\arg p-\arg v)/(2\pi)$: the part of a counterclockwise turn from the ray
+of $v$ to the ray of $p$. Distinct points of $S$ have distinct values of $\tau$, because they have distinct arguments.
+The rotation $\rho=\rho_{O,2\pi/m}$ adds $1/m$ to $\tau$ modulo~$1$. Let $\sigma(p)=\lfloor m\tau(p)\rfloor\in\{0,\dots,
+m-1\}$ be the \emph{sector} of $p$. For each $j$, $\rho^j$ maps the points of sector $0$ bijectively onto those of
+sector~$j$; so the $m$ sectors have the same number of points, and sector $0$ has $t$ points
+$b_0,\dots,b_{t-1}$, numbered by increasing $\tau$, with $b_0=v$. For $q=i+jt$ with $0\le i<t$ and $j\in\mathbb{Z}$ put
+$\theta_q=\arg v+2\pi(\tau(b_i)+j/m)$ and $r_q=|b_i|$. Then (A2) holds by construction, and $\theta$ is strictly
+increasing, because $\tau(b_0)<\dots<\tau(b_{t-1})<1/m$. Since $\arg b_i\equiv\arg v+2\pi\tau(b_i)$ modulo $2\pi$, the
+point $P_q$ is $\rho^j(b_i)\in S$. Every $p\in S$ equals $\rho^{\sigma(p)}(b_i)$ for the point $b_i=\rho^{-\sigma(p)}(p)$
+of sector~$0$, so $p=P_{i+\sigma(p)t}$ with $i+\sigma(p)t<mt$. Hence $q\mapsto P_q$ maps $\{0,\dots,mt-1\}$ onto $S$,
+which has $mt$ points; it is a bijection, and (A3) follows from the general position of $S$.
+\end{proof}
+
+\begin{lemma}[hull edge]\label{lem:II-5.hulledge}
+Let $S$ be a finite set in general position with $|S|\ge2$. There are points $u\ne v$ of $S$ with $\orient(u,v,q)<0$ for
+every $q\in S\setminus\{u,v\}$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Ang.Geo.halfTurn34_of_verdicts}, row~C3, and of
+\lean{Tri.Geo.threefold33_of_verdicts}, row~C2)}{\lean{HT.Geo.exists_hull_edge}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+Let $u$ be the lexicographically least point of $S$ (least $x$-coordinate, and among those the least $y$-coordinate).
+Every $q\in S\setminus\{u\}$ has $q_x>u_x$, or $q_x=u_x$ and $q_y>u_y$, so the direction of $q-u$ has an angle in
+$(-\pi/2,\pi/2]$. Let $v$ be the point of $S\setminus\{u\}$ for which this angle is largest; by general position no
+other point has the same angle. For every other $q$ the angle of $q-u$ is smaller than that of $v-u$, and both lie in
+an interval of length $\pi$, so $q$ lies strictly to the right of the directed line from $u$ to $v$:
+$\orient(u,v,q)<0$.
+\end{proof}
+
+\begin{lemma}[symmetric perturbation]\label{lem:II-5.perturb}
+Let $k\ge4$, and let $S$ be a finite set in general position with $O\notin S$ that is invariant under
+$\rho=\rho_{O,2\pi/3}$ and contains no convex $k$-gon. Then there is a finite set $S'$ with $|S'|=|S|$, in general
+position, with $O\notin S'$, invariant under $\rho$, with $[p\,q]\ne0$ for all distinct $p,q\in S'$, and without a
+convex $k$-gon.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Tri.Geo.threefold33_of_verdicts}, row~C2)}{\lean{Ang.Geo.exists_generic},
+\lean{Ang.Geo.hasConvexNGon_of_same_orient}, \lean{Ang.Geo.orb_eq}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+We follow the Lean proof. Choose an injective map $e\colon S\to\mathbb{R}$ and put
+$o(p)=\min\{e(p),e(\rho p),e(\rho^2p)\}$. Then $o$ is constant on the orbits $\{p,\rho p,\rho^2p\}$, and $o(p)=o(q)$
+only if $q$ lies in the orbit of $p$, by injectivity of~$e$. For $\varepsilon\in\mathbb{R}$ let
+$f_\varepsilon(p)=\rho_{O,\varepsilon o(p)}(p)$: each orbit is turned by its own angle. Then $f_0$ is the identity and
+$f_\varepsilon(\rho p)=\rho(f_\varepsilon(p))$.
+
+For each of the finitely many triples $(a,b,d)$ of points of $S$ with $\orient(a,b,d)\ne0$, the function
+$\varepsilon\mapsto\orient(f_\varepsilon a,f_\varepsilon b,f_\varepsilon d)$ is continuous, so it keeps its sign for all
+small $\varepsilon>0$. For distinct $p,q\in S$, Lemma~\ref{lem:II-5.basic}(b) gives
+$[f_\varepsilon p\ f_\varepsilon q]=|p||q|\sin\bigl(\arg q-\arg p+\varepsilon(o(q)-o(p))\bigr)$. If $q$ lies in the orbit
+of $p$, this does not depend on $\varepsilon$ and equals $|p|^2\sin(2\pi/3)$ or $|p|^2\sin(4\pi/3)$, which is not $0$.
+Otherwise $o(q)\ne o(p)$. If $\sin(\arg q-\arg p)\ne0$, the bracket stays nonzero for small $\varepsilon$ by continuity;
+if $\sin(\arg q-\arg p)=0$, the bracket is $\pm|p||q|\sin(\varepsilon(o(q)-o(p)))$, which is nonzero as soon as
+$0<\varepsilon|o(q)-o(p)|<\pi$. Fix $\varepsilon>0$ for which all these finitely many conditions hold, and let
+$S'=f_\varepsilon(S)$.
+
+Distinct points of $S$ have images with a nonzero bracket, hence distinct images, so $|S'|=|S|$. The orientation of
+every triple of distinct points keeps its nonzero sign, so $S'$ is in general position; $O\notin S'$, since rotations
+about $O$ fix only $O$; $S'$ is $\rho$-invariant, since $f_\varepsilon$ commutes with $\rho$ on $S$; and all brackets
+of distinct points of $S'$ are nonzero. Finally, suppose that $S'$ contains a convex $k$-gon $f_\varepsilon(U)$,
+$U\subseteq S$, $|U|=k\ge4$. A set of at least four points is in convex position if and only if each of its
+four-element subsets is (Carath\'eodory's theorem~\cite{Roc70}). For four points in general position, convex position
+is determined by the signs of the orientations of their four triples: a point lies in the triangle of the other three
+exactly when, for each side of that triangle, it lies on the same side as the opposite vertex, and each of these
+conditions compares the signs of two of the four orientations. As $f_\varepsilon$ preserves all these signs, every
+four-element subset of $U$ is in convex position, so $U$ is a convex $k$-gon of $S$, a contradiction.
+\end{proof}
+
+%======================================================================================================================
+\subsection{Convex polygons in angular configurations}\label{sec:II-5.polygons}
+
+Two kinds of convex polygons occur: closed chains that go once around the centre, and polygons inside a window of less
+than a half-turn. The following lemma treats closed chains.
+
+\begin{lemma}[closed chains around the centre]\label{lem:II-5.cycle}
+Let an angular configuration of type $(n,t,m)$ be given, let $k\ge3$, and let $x_0<x_1<x_2<\cdots$ be labels with
+$x_{i+k}=x_i+n$ such that for all $i$
+\[
+  [P_{x_i}\,P_{x_{i+1}}]>0\quad\text{and}\quad\orient(P_{x_i},P_{x_{i+1}},P_{x_{i+2}})>0,
+\]
+and $\orient(P_{x_i},P_{x_{i+1}},P_{x_j})\ne0$ whenever $i+1<j<i+k$. Then $P_{x_0},\dots,P_{x_{k-1}}$ are $k$ distinct
+points in convex position.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Ang.Geo.halfTurn34_of_verdicts}, row~C3, and of
+\lean{Tri.Geo.threefold33_of_verdicts}, row~C2)}{\lean{Ang.Geo.Conf.Cycle.hasConvexNGon},
+\lean{Ang.Geo.Conf.Cycle.edge_support}, \lean{Ang.Geo.Conf.Cycle.local_min}, \lean{Ang.Geo.Conf.no_alternation},
+\lean{Ang.Geo.sin_pattern}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+We follow the Lean proof; write $Q_i=P_{x_i}$, so that $Q_{i+k}=Q_i$.
+
+\emph{Step 1: no alternation.} Let $d$ be a vector and $a<b<e<f<a+n$ labels. The signs $[d\,P_a]>0$, $[d\,P_b]\le0$,
+$[d\,P_e]>0$, $[d\,P_f]\le0$ cannot occur together. Indeed, write $d=\operatorname{polar}(O,\varrho,\varphi)$; then
+$\varrho>0$ and $[d\,P_q]=\varrho r_q\sin(\theta_q-\varphi)$, and the angles $u_0<u_1<u_2<u_3<u_0+2\pi$,
+$u_i=\theta-\varphi$ at $a,b,e,f$, would have sines with the signs $+,\le0,+,\le0$. After subtracting a multiple of
+$2\pi$ we may assume $0\le u_0<2\pi$; then $0<u_0<\pi$, so $u_1\ge\pi$, so $u_2>2\pi$, so $u_3\ge3\pi>u_0+2\pi$, a
+contradiction.
+
+\emph{Step 2: local minima.} For a vector $d$ put $g(j)=[d\,Q_j]$. If $g(j+1)\le g(j)$ and $g(j+1)\le g(j+2)$, then
+$g(j+1)\le0$. Indeed, for vectors $u,v,w$ we have $[u\,w][d\,v]=[v\,w][d\,u]+[u\,v][d\,w]$. With $u=Q_j$, $v=Q_{j+1}$,
+$w=Q_{j+2}$ the brackets $[u\,v]$ and $[v\,w]$ are positive, so the right-hand side is at least
+$([v\,w]+[u\,v])\,g(j+1)$. If $g(j+1)>0$, it follows that $[u\,w]\ge[u\,v]+[v\,w]$, while
+$\orient(u,v,w)=[u\,v]+[v\,w]-[u\,w]>0$ by Lemma~\ref{lem:II-5.basic}(b).
+
+\emph{Step 3: every other vertex lies to the left of every edge.} Let $i$ and $i+1<j<i+k$; we show
+$\orient(Q_i,Q_{i+1},Q_j)>0$. Put $a=Q_i$, $b=Q_{i+1}$, $d=a-b$ and $g(q)=[d\,Q_q]$. For every point $v$,
+$\orient(a,b,v)=[a\,b]-[d\,v]$, and $g(i+1)=g(i+k)=[a\,b]>0$. Suppose $\orient(a,b,Q_j)\le0$, that is,
+$g(j)\ge[a\,b]$. The turn at $i$ gives $g(i+2)<[a\,b]$, and the turn at $i+k-1$, the triple
+$(Q_{i+k-1},a,b)$, gives $g(i+k-1)<[a\,b]$; so $i+2<j<i+k-1$. A minimum of $g$ on $\{i+1,\dots,j\}$ is taken at some
+$p$ with $g(p)\le g(i+2)<[a\,b]$, so $p\ne i+1,j$; it is a local minimum, and $g(p)\le0$ by Step~2. Likewise a minimum
+of $g$ on $\{j,\dots,i+k\}$ is taken at some $q\ne j,i+k$ with $g(q)\le0$. The labels
+$x_{i+1}<x_p<x_j<x_q<x_{i+1}+n$ and the vector $d$ then contradict Step~1.
+
+\emph{Step 4: convex position.} Consecutive points differ, as their bracket is not $0$, and $Q_i\ne Q_j$ for
+$i+1<j<i+k$ by the hypothesis $\orient(Q_i,Q_{i+1},Q_j)\ne0$; so the $k$ points are distinct. Let $v=Q_i$, with
+predecessor $u=Q_{i-1}$ (indices modulo $k$) and successor $w=Q_{i+1}$. For every other point $r$ of the chain,
+$\orient(v,v+w-u,r)=\orient(u,v,r)+\orient(v,w,r)$ (Lemma~\ref{lem:S-MIRROR.orient}(f)); by Step~3 both terms are
+$\ge0$, and at least one is positive ($\orient(u,v,r)$ vanishes only for $r=u$, and $\orient(v,w,r)$ only for $r=w$). So the open
+half-plane $\{r:\orient(v,v+w-u,r)>0\}$, which is convex, contains all other points of the chain and hence their
+convex hull, but not $v$. So no point of the chain lies in the convex hull of the others.
+\end{proof}
+
+\begin{corollary}[closed lists and symmetric polygons]\label{cor:II-5.closed}
+Let an angular configuration of type $(n,t,m)$ be given, and $S$ a set that contains all its points.
+\begin{enumerate}[label=(\alph*)]
+\item Let $l_0<l_1<\dots<l_{k-1}<n$ be labels, $k\ge3$, with $[P_{l_i}\,P_{l_{i+1}}]>0$ for $i<k-1$ and
+  $[P_{l_{k-1}}\,P_{l_0}]>0$, and with $\mathsf{T}(l_i,l_{i+1},l_{i+2})$ for $i\le k-3$, $\mathsf{T}(l_{k-2},l_{k-1},l_0)$
+  and $\mathsf{T}(l_{k-1},l_0,l_1)$. Then $S$ contains a convex $k$-gon.
+\item Let $m\ge2$, let $r_0<\dots<r_{s-1}<t$ be labels, $s\ge2$, $ms\ge3$, and let $(x_i)$ be the sequence
+  $r_0,\dots,r_{s-1},r_0+t,\dots,r_{s-1}+t,r_0+2t,\dots$, that is, $x_{i}=r_{i\bmod s}+t\lfloor i/s\rfloor$. If
+  $\mathsf{T}(x_i,x_{i+1},x_{i+2})$ for $0\le i<s$, then $S$ contains a convex $ms$-gon.
+\end{enumerate}
+\end{corollary}
+\statusline{Lean-checked (as part of \lean{Ang.Geo.halfTurn34_of_verdicts}, row~C3, and of
+\lean{Tri.Geo.threefold33_of_verdicts}, row~C2)}{(a) \lean{Ang.Geo.Conf.polygon_of_closed},
+\lean{Ang.Geo.Conf.polygon_of_list}; (b) \lean{Ang.Geo.Conf.polygon_of_sym}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+(a) Apply Lemma~\ref{lem:II-5.cycle} to $x_i=l_{i\bmod k}+n\lfloor i/k\rfloor$; by Lemma~\ref{lem:II-5.basic}(a) the
+hypotheses for all $i$ reduce to those listed. For $i+1<j<i+k$ the labels $x_i<x_{i+1}<x_j<x_i+n$ are distinct modulo
+$n$, so the orientation is nonzero by (A3).
+
+(b) Here $x_{i+s}=x_i+t$, so $x_{i+ms}=x_i+n$. Consecutive labels satisfy $x_i<x_{i+1}<x_i+t$, so
+$0<\theta_{x_{i+1}}-\theta_{x_i}<2\pi/m\le\pi$, and the brackets are positive by Lemma~\ref{lem:II-5.basic}(c). The turns
+for $i\ge s$ are those for $i\bmod s$ with $t\lfloor i/s\rfloor$ added to all labels, and are counterclockwise by
+Lemma~\ref{lem:II-5.basic}(d). Nonzero orientations follow from (A3) as in (a). Lemma~\ref{lem:II-5.cycle} with $ms$ in
+place of $k$ gives the claim.
+\end{proof}
+
+The second kind of polygon lies in a \emph{window}: the labels $a,a+1,\dots,a+z$ with $\theta_{a+z}-\theta_a<\pi$. A
+\emph{far chain} in this window is a list of offsets $0=u_0<u_1<\dots<u_{k-1}=z$ whose consecutive triples of points
+are counterclockwise, $\mathsf{T}(a+u_i,a+u_{i+1},a+u_{i+2})$; a \emph{near chain} is a list $0=v_0<\dots<v_{l-1}=z$
+whose consecutive triples are clockwise, $\neg\mathsf{T}(a+v_i,a+v_{i+1},a+v_{i+2})$. Seen from the centre, a far chain
+bulges away from it and a near chain towards it.
+
+\begin{lemma}[window polygon]\label{lem:II-5.window}
+Let an angular configuration of type $(n,t,m)$ be given, $S$ a set that contains all its points, $a$ a label and
+$1\le z<n$ with $\theta_{a+z}-\theta_a<\pi$. Let $k,l\ge2$ with $k+l\ge6$. If the window of $a$ and $z$ contains a far
+chain of $k$ offsets and a near chain of $l$ offsets, both from $0$ to $z$, then $S$ contains a convex $(k+l-2)$-gon.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Ang.Geo.halfTurn34_of_verdicts}, row~C3, and of
+\lean{Tri.Geo.threefold33_of_verdicts}, row~C2). Our proof of the cap--cup step differs from the Lean proof, which uses
+the library lemma of Remark~\ref{rem:S-MIRROR.bridge}(ii)}{\lean{Ang.Geo.Conf.window_polygon},
+\lean{Ang.Geo.polygon_of_chains}, \lean{Tri.Geo.polygon_of_chains}, \lean{Ang.Geo.Conf.winCfg_tri},
+\lean{Ang.Geo.Conf.orient_win_ne}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+\emph{Projection.} For $0\le i\le z$ we have $\theta_a\le\theta_{a+i}\le\theta_{a+z}<\theta_a+\pi$. Let
+$\beta=(\theta_a+\theta_{a+z})/2$ and $\alpha_i=\theta_{a+i}-\beta\in(-\pi/2,\pi/2)$, strictly increasing in $i$, and let
+$Q_i=\operatorname{polar}(O,r_{a+i},\alpha_i)=\rho_{O,-\beta}(P_{a+i})$. Rotations preserve orientations, and
+$(Q_i)_x>0$. For points $p$ with $p_x>0$ put $\phi(p)=(p_y/p_x,\,-1/p_x)$. A direct computation gives
+\[
+  \orient(\phi(p),\phi(q),\phi(r))=-\frac{\orient(p,q,r)}{p_x\,q_x\,r_x}.
+\]
+The points $R_i=\phi(Q_i)$ have the strictly increasing $x$-coordinates $\tan\alpha_i$, and the orientation of any three
+of them has the sign opposite to that of the corresponding points $P_{a+i}$. That sign is never $0$: the labels $a+i$,
+$0\le i\le z<n$, are distinct modulo $n$, so (A3) applies.
+
+\emph{Cap and cup.} By the sign reversal, the far chain gives points $c_j=R_{u_j}$, $0\le j\le k-1$, with strictly
+increasing $x$-coordinates whose consecutive triples are clockwise, and the near chain gives points $d_j=R_{v_j}$,
+$0\le j\le l-1$, whose consecutive triples are counterclockwise. By Lemma~\ref{lem:S-DEF.consecutive}(c),
+$c_0,\dots,c_{k-1}$ is a cap and $d_0,\dots,d_{l-1}$ is a cup (Definition~\ref{def:S-DEF.cap}), with $c_0=d_0=R_0$ and
+$c_{k-1}=d_{l-1}=R_z$. We show that every increasing triple of the list
+\[
+  \Lambda=(d_0,d_1,\dots,d_{l-1},c_{k-2},c_{k-3},\dots,c_1)
+\]
+of $N=k+l-2\ge4$ points is counterclockwise. Two facts are used. For points $p,p'$ with $p_x<p'_x$ the map
+$h(r)=\orient(p,p',r)$ is affine, and $h(r+(0,\eta))=h(r)+\eta(p'_x-p_x)$. And for three points $e<f<g$ (by
+$x$-coordinate) of a cap, $f=(1-\lambda)e+\lambda g+(0,\eta)$ with $0<\lambda<1$ and $\eta>0$ (the middle point lies
+above the chord, as $\orient(e,g,f)=\eta(g_x-e_x)=-\orient(e,f,g)>0$); for a cup the same holds with $\eta<0$. Now let
+three points of $\Lambda$ be given in the order of $\Lambda$.
+\begin{itemize}
+\item Three points of the cup: counterclockwise by definition of a cup.
+\item Three of $c_{k-2},\dots,c_1$, that is $c_\alpha,c_\beta,c_\gamma$ with $\alpha>\beta>\gamma$:
+  $\orient(c_\alpha,c_\beta,c_\gamma)=-\orient(c_\gamma,c_\beta,c_\alpha)>0$, as the cap is clockwise on increasing
+  triples.
+\item $d_a,d_b$ with $a<b$, and $c_\gamma$ with $0<\gamma<k-1$. Let $h(r)=\orient(d_a,d_b,r)$. By the cup property
+  $h(d_0)\ge0$ (it is $0$ if $a=0$, and $\orient(d_0,d_a,d_b)>0$ otherwise) and likewise $h(d_{l-1})\ge0$. Writing
+  $c_\gamma=(1-\lambda)c_0+\lambda c_{k-1}+(0,\eta)$ with $\eta>0$ gives
+  $h(c_\gamma)\ge\eta\,((d_b)_x-(d_a)_x)>0$.
+\item $d_a$, and $c_\beta,c_\gamma$ with $\beta>\gamma\ge1$: we need $\orient(d_a,c_\beta,c_\gamma)>0$, that is,
+  $h(d_a)<0$ for $h(r)=\orient(c_\gamma,c_\beta,r)$. By the cap property $h(c_0)<0$ and $h(c_{k-1})<0$. This settles
+  $a\in\{0,l-1\}$; otherwise $d_a=(1-\lambda)d_0+\lambda d_{l-1}+(0,\eta)$ with $\eta<0$, and
+  $h(d_a)<\eta\,((c_\beta)_x-(c_\gamma)_x)<0$.
+\end{itemize}
+In particular the $N$ points of $\Lambda$ are distinct, since a repeated point would give a triple of orientation $0$.
+By the sign reversal, every increasing triple of the corresponding list of points $P_{a+i}$ is clockwise, and every
+increasing triple of the reversed list is counterclockwise. By Lemma~\ref{lem:S-MIRROR.cycle}, these $N$ points of $S$
+are in convex position.
+\end{proof}
+
+%======================================================================================================================
+\subsection{The two angular encoders}\label{sec:II-5.enc}
+
+An encoder turns the statement ``an angular configuration of a given type has no convex $7$-gon in a set that contains
+its points'' into the satisfiability of a clause list. Both encoders are defined in Lean with Lean's core library only.
+A clause list is a list of lists of nonzero integers; the absolute value of a literal is its \emph{code}, and code~$1$
+stands for the constant ``true'' (Definition~\ref{def:S-VERDICT.clauses}). We describe the data of the encoders, the
+statements about a configuration that they record (their \emph{atoms}) and how these are coded, the clause families,
+and what a model of the clauses is.
+
+\begin{definition}[encoder data]\label{def:II-5.data}
+An \emph{encoder datum} consists of natural numbers $n,t,m,K$ with $t\ge1$ and $n=mt$, and of bracket data. The two data
+used here are:
+\begin{itemize}
+\item the \emph{half-turn datum} $(n,t,m,K)=(34,17,2,7)$, with the \emph{sign function} $\mathrm{pos}(a,b)$, which is
+  true if and only if $(b-a)\bmod 34\in\{1,\dots,16\}$;
+\item the \emph{threefold datum} $(n,t,m,K)=(33,11,3,7)$, with the \emph{known signs} $\kappa(a,b)\in\{+,-,?\}$: for
+  $\delta=(b-a)\bmod 33$, $\kappa(a,b)$ is $+$ if $1\le\delta\le11$, $-$ if $\delta=0$ or $\delta\ge22$, and $?$
+  (unknown) if $12\le\delta\le21$.
+\end{itemize}
+The \emph{labels} are $0,\dots,n-1$; for a label $a$ and $d\in\mathbb{N}$ let $a\oplus d=(a+d)\bmod n$. The
+\emph{orbit} of a label $z$ is $\{z\oplus jt:\ j<m\}$; it contains exactly one label below $t$, namely $z\bmod t$. For a
+list $U$ of numbers below $t$, the \emph{free labels} of $U$ are $Q(U)=\{z<n:\ z\bmod t\notin U\}$, the labels outside
+the orbits listed in~$U$. The \emph{window} of a label $a$ is the set $\mathcal{W}(a)$ of the offsets $d$ with
+$1\le d<n$ and $\mathrm{pos}(a,a\oplus d)$ for the half-turn datum, and with $\kappa(a,a\oplus d)\ne-$ for the threefold
+datum.
+\end{definition}
+
+For a configuration of type $(34,17,2)$, $\mathrm{pos}(a,b)$ says that $[P_a\,P_b]>0$, by
+Lemma~\ref{lem:II-5.signs}(a); for type $(33,11,3)$ the known signs are right by Lemma~\ref{lem:II-5.signs}(b), where
+$-$ means ``not positive''. So the window of $a$ consists of labels in the open half-turn after $a$ (half-turn datum),
+or of the labels that may lie there (threefold datum).
+
+\begin{definition}[atoms and their literals]\label{def:II-5.literals}
+The \emph{atoms} are formal symbols: $\mathsf{T}(a,b,d)$ (``the labels $a,b,d$ are counterclockwise''); for the
+threefold datum $\mathsf{O}(a,b)$ (``the bracket of $a$ and $b$ is positive''); $\mathsf{C}_f(k,a,y,z)$ and
+$\mathsf{G}_f(k,a,z)$ for $f\in\{\mathrm{far},\mathrm{near}\}$ (``there is a far, respectively near, chain of $k$
+offsets in the window of $a$ that ends with the offsets $y,z$'', respectively ``ends at $z$''); $\mathsf{W}(k,a,b,y,z)$
+(``there is a chain of $k$ labels around the centre that begins with $a,b$ and ends with $y,z$''); and
+$\mathsf{E}(x,y)$ (``$x,y$ span an edge of the convex hull of the free points''). Each atom $A$ has a literal
+$\ell(A)$:
+\begin{enumerate}[label=(\roman*)]
+\item Let $a,b,d$ be distinct labels, $a'<b'<d'$ their increasing rearrangement, and $\varepsilon=\pm1$ the sign of the
+  rearranging permutation. The triple is \emph{constant} if its closed triangle contains the centre by the bracket data:
+  none of $\mathrm{pos}(b',a')$, $\mathrm{pos}(d',b')$, $\mathrm{pos}(a',d')$ holds (half-turn datum), respectively
+  $\kappa(a',b')=\kappa(b',d')=\kappa(d',a')=+$ (threefold datum). Then $\ell(\mathsf{T}(a,b,d))=\varepsilon$, the
+  constant true or false. Otherwise, adding $jt$ to the three labels modulo $n$ ($j<m$) and rearranging increasingly
+  gives the $m$ triples of the \emph{rotation orbit}; the one with the least code is its \emph{representative}, whose
+  code is the variable of the orbit. Then $\ell(\mathsf{T}(a,b,d))=\pm$ this code, with the sign $\varepsilon\varepsilon'$,
+  where $\varepsilon'$ is the sign of the permutation that rearranges the rotated triple giving the representative.
+\item (threefold datum) $\ell(\mathsf{O}(a,b))$ is $+1$ or $-1$ if $\kappa(a,b)$ is $+$ or $-$. If $\kappa(a,b)=?$,
+  the pairs $(a\oplus jt,b\oplus jt)$ share one variable, and $\ell(\mathsf{O}(a,b))$ is the code of the variable of the
+  pair $(a,b)$ if $2((b-a)\bmod n)<n$, and minus the code of the variable of the pair $(b,a)$ otherwise. As $n$ is odd,
+  $\ell(\mathsf{O}(b,a))=-\ell(\mathsf{O}(a,b))$.
+\item $\ell(\mathsf{C}_{\mathrm{far}}(3,a,y,z))=\ell(\mathsf{T}(a,a\oplus y,a\oplus z))$ and
+  $\ell(\mathsf{C}_{\mathrm{near}}(3,a,y,z))=-\ell(\mathsf{T}(a,a\oplus y,a\oplus z))$; the atoms $\mathsf{C}_f(k,\dots)$
+  with $k\ge4$, $\mathsf{G}_f$ and $\mathsf{W}$ have variables of their own.
+\item $\mathsf{E}(x,y)$ has the variable of the pair $(x\bmod t,\ (y-(x-x\bmod t))\bmod n)$, the pair turned so that its
+  initial label lies below~$t$; so $\mathsf{E}(x,y)$ and $\mathsf{E}(x\oplus t,y\oplus t)$ have the same literal.
+\end{enumerate}
+A code records the kind of the atom and its arguments as digits in base $n$, plus~$2$; distinct variables have distinct
+codes, all at least~$2$.
+\end{definition}
+
+In the clauses below, an atom stands for its literal, $\neg A$ for $-\ell(A)$, and an implication
+$A_1\wedge\dots\wedge A_r\to B$ for the clause $\neg A_1\vee\dots\vee\neg A_r\vee B$. For a triple $x$ of labels write
+$[x]_{\mathrm{far}}=\mathsf{T}(x)$ and $[x]_{\mathrm{near}}=\neg\mathsf{T}(x)$. For labels $a,b$ let $\mathsf{B}(a,b)$ be
+the constant $\mathrm{pos}(a,b)$ for the half-turn datum and the atom $\mathsf{O}(a,b)$ for the threefold datum.
+
+\begin{definition}[clause families and base formulas]\label{def:II-5.clauses}
+Let an encoder datum and $s\ge2$ be given. The labels $a$ below are below $t$ (one label per orbit); all other labels
+are below $n$.
+\begin{enumerate}[label=(F\arabic*),start=0]
+\item The unit clause $1$.
+\item (threefold datum only) For $2\le d<n$: $\mathsf{O}(a,a\oplus d)\to\mathsf{O}(a,a\oplus(d-1))$ and
+  $\mathsf{O}(a,a\oplus d)\to\mathsf{O}(a\oplus1,a\oplus d)$.
+\item (threefold datum only) For $a<y<z$: $\mathsf{O}(a,y)\wedge\mathsf{O}(y,z)\wedge\mathsf{O}(z,a)\to\mathsf{T}(a,y,z)$.
+\item \emph{Three-term relations.} For labels $b<d<e$ different from $a$ (for the half-turn datum only those $x$ with
+  $\mathrm{pos}(a,x)$ or $\mathrm{pos}(x,a)$), let
+  $X_1=(\mathsf{B}(a,b)\leftrightarrow\mathsf{T}(a,d,e))$, $X_2=\neg(\mathsf{B}(a,d)\leftrightarrow\mathsf{T}(a,b,e))$
+  and $X_3=(\mathsf{B}(a,e)\leftrightarrow\mathsf{T}(a,b,d))$. The clauses say that $X_1,X_2,X_3$ are not all false and
+  not all true. For the half-turn datum each $X_i$ is a literal or its negation, and these are two clauses of three
+  literals. For the threefold datum they are sixteen clauses of six literals: for each truth value $g$ and each choice
+  of values of $\mathsf{B}(a,b)$, $\neg\mathsf{B}(a,d)$, $\mathsf{B}(a,e)$, the clause that excludes these values
+  together with $X_1=X_2=X_3=g$.
+\item \emph{Four-term relations.} For $a<b<d<e$: the literals $\mathsf{T}(a,b,d)$, $\neg\mathsf{T}(a,b,e)$,
+  $\mathsf{T}(a,d,e)$, $\neg\mathsf{T}(b,d,e)$ are not all false and not all true (two clauses).
+\item \emph{Chains in windows.} For $f\in\{\mathrm{far},\mathrm{near}\}$, $3\le k<K$ and offsets $y<z<w$ in
+  $\mathcal{W}(a)$:
+  if $k+1<K$, $\mathsf{C}_f(k,a,y,z)\wedge[a\oplus y,a\oplus z,a\oplus w]_f\to\mathsf{C}_f(k+1,a,z,w)$;
+  if $k+1=K$, $\neg\bigl(\mathsf{C}_f(k,a,y,z)\wedge[a\oplus y,a\oplus z,a\oplus w]_f\bigr)$, for the threefold
+  datum $\neg\bigl(\mathsf{C}_f(k,a,y,z)\wedge[a\oplus y,a\oplus z,a\oplus w]_f\wedge\mathsf{O}(a,a\oplus w)\bigr)$;
+  and $\mathsf{C}_f(k,a,y,z)\to\mathsf{G}_f(k,a,z)$. For $3\le k<K$ and $z\in\mathcal{W}(a)$:
+  $\neg\bigl(\mathsf{G}_{\mathrm{far}}(k,a,z)\wedge\mathsf{G}_{\mathrm{near}}(K+2-k,a,z)\bigr)$, for the threefold
+  datum with the additional conjunct $\mathsf{O}(a,a\oplus z)$.
+\item \emph{Symmetric polygons of order $s$.} For every increasing list $r_0<\dots<r_{s-1}<t$, with $(x_i)$ as in
+  Corollary~\ref{cor:II-5.closed}(b): $\neg\mathsf{T}(x_0,x_1,x_2)\vee\dots\vee\neg\mathsf{T}(x_{s-1},x_s,x_{s+1})$.
+\item \emph{Chains around the centre.} Let $a<b$ be labels with $\mathsf{B}(a,b)$ possible. For $b<y<z$ with
+  $\mathsf{B}(b,y)$ and $\mathsf{B}(y,z)$ possible:
+  $\mathsf{B}(a,b)\wedge\mathsf{B}(b,y)\wedge\mathsf{B}(y,z)\wedge\mathsf{T}(a,b,y)\wedge\mathsf{T}(b,y,z)
+  \to\mathsf{W}(4,a,b,y,z)$. For $4\le k\le K-2$ and $b+k-3\le x<y<z$ with $\mathsf{B}(x,y)$ and $\mathsf{B}(y,z)$
+  possible: $\mathsf{W}(k,a,b,x,y)\wedge\mathsf{B}(y,z)\wedge\mathsf{T}(x,y,z)\to\mathsf{W}(k+1,a,b,y,z)$. For
+  $b+K-4\le x<y<z$ with $\mathsf{B}(x,y)$, $\mathsf{B}(y,z)$ and $\mathsf{B}(z,a)$ possible:
+  $\neg\bigl(\mathsf{W}(K-1,a,b,x,y)\wedge\mathsf{B}(y,z)\wedge\mathsf{B}(z,a)\wedge\mathsf{T}(x,y,z)\wedge\mathsf{T}(y,z,a)
+  \wedge\mathsf{T}(z,a,b)\bigr)$. Here ``$\mathsf{B}(u,v)$ possible'' means $\mathrm{pos}(u,v)$ for the half-turn datum,
+  and then the conjuncts $\mathsf{B}$, which are the constant true, are omitted; for the threefold datum it means
+  $\kappa(u,v)\ne-$.
+\end{enumerate}
+The \emph{threefold base formula} consists of (F0)--(F7) with $s=3$. The \emph{half-turn base formula} consists of (F0)
+and (F3)--(F6) with $s=4$, and of those clauses of (F7) in which the labels of the chain in the positions one to four
+(that is, $a$, $b$ and the next two) lie below $t=17$; every one of these clauses is a clause of (F7).
+\end{definition}
+
+The restriction of (F7) in the half-turn base formula only removes clauses, so everything proved below for the full
+family holds for it; the record chose it because a closed chain of $K=7>2\cdot3$ points has a rotated image with the
+vertices in positions one to four below $t$, and the smaller formula was solved faster (THMA20261201, \dirn{data/halfturn/PLAN.md},
+Amendment~1). That remark is not used in the proof.
+
+\begin{definition}[edge clauses, layers]\label{def:II-5.edges}
+Let $U$ be a list of numbers below $t$, $Q=Q(U)$ and $R=Q\cap\{0,\dots,t-1\}$. The \emph{edge clauses} of $U$ are:
+\begin{enumerate}[label=(E\arabic*)]
+\item for $x\in R$, $y\in Q\setminus\{x\}$ with $\mathsf{B}(x,y)$ possible, and $z\in Q\setminus\{x,y\}$:
+  $\mathsf{E}(x,y)\to\mathsf{T}(x,y,z)$; for the threefold datum also $\mathsf{E}(x,y)\to\mathsf{O}(x,y)$;
+\item the clause $\bigvee\mathsf{E}(x,y)$ over all $x,y$ as in (E1);
+\item for $x\in R$ and $w\in Q\setminus\{x\}$ with $\mathsf{B}(w,x)$ possible: $\mathsf{E}(w,x)\to\bigvee_y\mathsf{E}(x,y)$,
+  over all $y$ as in (E1).
+\end{enumerate}
+The \emph{start clause} is $\bigvee_w\mathsf{E}(0,w)$ over the labels $w\ne0$ with $\mathsf{B}(0,w)$ possible. A
+\emph{layer} is an increasing list $L=(L_0,\dots,L_{h-1})$ of numbers below $t$; its \emph{edges} are $(L_i,L_{i+1})$
+for $i<h-1$ and $(L_{h-1},L_0+t)$. The clause $\mathrm{notLayer}(L)$ is $\bigvee_e\neg\mathsf{E}(e)$ over the edges of
+$L$, and the \emph{layer units} of $U$ and $L$ are the unit clauses $\mathsf{T}(x,y,z)$ for the edges $(x,y)$ of $L$
+and $z\in Q(U)\setminus\{x,y\}$.
+\end{definition}
+
+A layer lists, in angular order, one label of each orbit of a convex layer of the free points; its edges and their
+rotations are the edges of that layer. The case splits below use layers with one, two or three entries.
+
+\begin{definition}[model]\label{def:II-5.model}
+Let an encoder datum with $m\ge2$ and $K\ge5$, and $s\ge2$, be given. A \emph{model of order $s$} consists of relations
+$\mathsf{T}$ (on triples of labels), $\mathsf{C}_f$, $\mathsf{G}_f$, $\mathsf{W}$, and for the threefold datum
+$\mathsf{O}$ (on pairs), such that the following hold for all labels and offsets below $n$, with $a<t$ wherever $a$ is
+the anchor of a chain, and with $\mathsf{B}(u,v)$ read as $\mathrm{pos}(u,v)$ or $\mathsf{O}(u,v)$:
+\begin{enumerate}[label=(M\arabic*)]
+\item $\mathsf{T}(a,b,d)\Rightarrow\mathsf{T}(b,d,a)$; $\mathsf{T}(b,a,d)\iff\neg\mathsf{T}(a,b,d)$ for pairwise
+  distinct $a,b,d$; $\mathsf{T}(a\oplus t,b\oplus t,d\oplus t)\iff\mathsf{T}(a,b,d)$.
+\item (threefold datum) $\mathsf{O}(a\oplus t,b\oplus t)\iff\mathsf{O}(a,b)$; $\mathsf{O}(b,a)\iff\neg\mathsf{O}(a,b)$ for
+  $a\ne b$; $\mathsf{O}(a,b)\iff\kappa(a,b)=+$ whenever $\kappa(a,b)\ne?$; and for $2\le d<n$,
+  $\mathsf{O}(a,a\oplus d)$ implies $\mathsf{O}(a,a\oplus(d-1))$ and $\mathsf{O}(a\oplus1,a\oplus d)$.
+\item For pairwise distinct $a,b,d$: if none of $\mathrm{pos}(b,a),\mathrm{pos}(d,b),\mathrm{pos}(a,d)$ holds (half-turn
+  datum), respectively if $\mathsf{O}(a,b)$, $\mathsf{O}(b,d)$ and $\mathsf{O}(d,a)$ (threefold datum), then
+  $\mathsf{T}(a,b,d)$.
+\item For pairwise distinct $a,b,d,e$ (half-turn datum: with $\mathrm{pos}(a,x)$ or $\mathrm{pos}(x,a)$ for
+  $x\in\{b,d,e\}$), the statements $X_1,X_2,X_3$ of (F3) are not all true and not all false.
+\item For pairwise distinct $a,b,d,e$, the four statements of (F4) are not all true and not all false.
+\item For $f\in\{\mathrm{far},\mathrm{near}\}$, $k\ge3$ and offsets $y<z<w$ (half-turn datum: in $\mathcal{W}(a)$;
+  threefold datum: $1\le y$): $[a,a\oplus y,a\oplus z]_f\Rightarrow\mathsf{C}_f(3,a,y,z)$; if $k+1<K$,
+  $\mathsf{C}_f(k,a,y,z)\wedge[a\oplus y,a\oplus z,a\oplus w]_f\Rightarrow\mathsf{C}_f(k+1,a,z,w)$; if $k+1=K$,
+  $\mathsf{C}_f(k,a,y,z)$ (threefold datum: and $\mathsf{O}(a,a\oplus w)$) excludes $[a\oplus y,a\oplus z,a\oplus w]_f$;
+  $\mathsf{C}_f(k,a,y,z)\Rightarrow\mathsf{G}_f(k,a,z)$; and for $k,l\ge3$ with $k+l=K+2$ and $z\in\mathcal{W}(a)$
+  (threefold datum: $1\le z$ and $\mathsf{O}(a,a\oplus z)$), not both $\mathsf{G}_{\mathrm{far}}(k,a,z)$ and
+  $\mathsf{G}_{\mathrm{near}}(l,a,z)$.
+\item For $a<b<y<z$ with $\mathsf{B}(a,b),\mathsf{B}(b,y),\mathsf{B}(y,z)$, $\mathsf{T}(a,b,y)$, $\mathsf{T}(b,y,z)$:
+  $\mathsf{W}(4,a,b,y,z)$. For $4\le k$, $k+1<K$ and $a<b<x<y<z$ with $\mathsf{W}(k,a,b,x,y)$, $\mathsf{B}(y,z)$ and
+  $\mathsf{T}(x,y,z)$: $\mathsf{W}(k+1,a,b,y,z)$. For $k+1=K$ and $a<b<x<y<z$ with $\mathsf{B}(y,z)$ and
+  $\mathsf{B}(z,a)$: not all of $\mathsf{W}(k,a,b,x,y)$, $\mathsf{T}(x,y,z)$, $\mathsf{T}(y,z,a)$, $\mathsf{T}(z,a,b)$.
+  For the half-turn datum the last two statements are required only when also $\mathrm{pos}(a,b)$ and $\mathrm{pos}(x,y)$.
+\item For every increasing list $r_0<\dots<r_{s-1}<t$, not all of $\mathsf{T}(x_i,x_{i+1},x_{i+2})$, $0\le i<s$, with
+  $(x_i)$ as in Corollary~\ref{cor:II-5.closed}(b).
+\end{enumerate}
+For a list $U$ the \emph{edges of $U$} in the model are the pairs with $\mathsf{E}_U(x,y)$: $x,y\in Q(U)$,
+$\mathrm{pos}(x,y)$ (half-turn datum), respectively $x\ne y$ and $\mathsf{O}(x,y)$ (threefold datum), and
+$\mathsf{T}(x,y,z)$ for every $z\in Q(U)\setminus\{x,y\}$. A layer $L$ is a \emph{layer of $U$} in the model if all its
+edges are edges of $U$. The \emph{assignment} $\tau_U$ of the model is the predicate on codes that is true on code~$1$
+and, on the code of a variable, is the value of its atom (for a triple or pair variable, at the representative; for an
+edge variable, $\mathsf{E}_U$ at the turned pair).
+\end{definition}
+
+\begin{lemma}[literals]\label{lem:II-5.literals}
+Let a model and a list $U$ be given. For pairwise distinct labels $a,b,d$, the literal $\ell(\mathsf{T}(a,b,d))$ is true
+under $\tau_U$ if and only if $\mathsf{T}(a,b,d)$; for labels $x,y$, $\ell(\mathsf{E}(x,y))$ is true if and only if
+$\mathsf{E}_U(x,y)$; for the threefold datum and labels $a\ne b$, $\ell(\mathsf{O}(a,b))$ is true if and only if
+$\mathsf{O}(a,b)$. The literals of $\mathsf{C}_f(k,\dots)$ for $k\ge4$, of $\mathsf{G}_f$ and of $\mathsf{W}$ are true if
+and only if their atoms hold.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Ang.Geo.halfTurn34_of_verdicts}, row~C3, and of
+\lean{Tri.Geo.threefold33_of_verdicts}, row~C2)}{\lean{Ang.holds_tri}, \lean{Ang.holds_e}, \lean{Tri.holds_tri},
+\lean{Tri.holds_o}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+Codes are decoded uniquely, so $\tau_U$ is well defined. \emph{Triples.} By (M1), $\mathsf{T}$ of a triple of distinct
+labels equals $\mathsf{T}$ of its increasing rearrangement if the rearranging permutation is even, and its negation
+otherwise. If the rearranged triple is constant, (M3) gives $\mathsf{T}(a',b',d')$ (for the threefold datum after
+(M2) turns the three known signs $+$ into $\mathsf{O}$), so $\mathsf{T}(a,b,d)$ holds exactly when $\varepsilon=+1$, as
+the literal says. Otherwise, by the rotation invariance in (M1), $\mathsf{T}(a',b',d')$ equals $\mathsf{T}$ of every
+rotated triple, which in turn equals $\mathsf{T}$ or $\neg\mathsf{T}$ of the representative according to $\varepsilon'$;
+the sign $\varepsilon\varepsilon'$ of the literal accounts for both permutations. \emph{Brackets.} Known signs are
+right by (M2). For unknown signs the variable is shared by rotated pairs, which is sound by the rotation invariance in
+(M2), and the literal of the reversed pair is the negation, which is sound by antisymmetry. \emph{Edges.} The set
+$Q(U)$ is a union of orbits, so by (M1) (and (M2)) $\mathsf{E}_U(x,y)\iff\mathsf{E}_U(x\oplus t,y\oplus t)$; the literal
+names the turned pair. The remaining atoms have their own variables.
+\end{proof}
+
+\begin{lemma}[combinatorial soundness]\label{lem:II-5.comb}
+Let a model of order $s$ be given (for the data above: $m\ge2$, $s\ge2$, $K=7$), and let $U$ be a list of numbers
+below~$t$.
+\begin{enumerate}[label=(\alph*)]
+\item Every clause of the base formula has a literal that is true under $\tau_U$.
+\item If $\mathsf{E}_U(x,y)$ for some $x,y$, and for every edge $(w,x)$ of $U$ there is $y$ with $\mathsf{E}_U(x,y)$,
+  then every edge clause of $U$ has a true literal under $\tau_U$.
+\item If $\mathsf{E}_\emptyset(0,w)$ for some $w$, the start clause has a true literal under $\tau_\emptyset$.
+\item If $L$ is a layer of $U$ in the model, every layer unit of $U$ and $L$ is true under $\tau_{U'}$, for every list $U'$.
+\item If a layer $L$ is not a layer of $U$ in the model, $\mathrm{notLayer}(L)$ has a true literal under $\tau_U$.
+\item \emph{(Covers.)} Let $\Pi$ be a clause list each of whose clauses has a true literal under $\tau_U$, and $\Lambda$
+  a list of layers. If the text of $\Pi$ followed by the clauses $\mathrm{notLayer}(L)$, $L\in\Lambda$, is
+  unsatisfiable (for the threefold datum: the text with the constant removed), then some $L\in\Lambda$ is a layer of $U$
+  in the model.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Ang.Geo.halfTurn34_of_verdicts}, row~C3, and of
+\lean{Tri.Geo.threefold33_of_verdicts}, row~C2)}{(a) \lean{Ang.base_holds}, \lean{Ang.base2_holds},
+\lean{Ang.base2_sub}, \lean{Tri.base_holds}; (b) \lean{Ang.edge_holds}, \lean{Tri.edge_holds}; (c)
+\lean{Ang.start_holds}, \lean{Tri.start_holds}; (d) \lean{Ang.layerUnits_hold}, \lean{Tri.layerUnits_hold}; (e)
+\lean{Ang.notLayer_holds}, \lean{Tri.notLayer_holds}; (f) \lean{Ang.layer_of_cover}, \lean{Tri.layer_of_cover},
+\lean{HT.no_model_of_text}, \lean{Tri.no_model_of_textT}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+By Lemma~\ref{lem:II-5.literals}, each literal of an atom may be replaced by the atom; the labels of the triples in the
+families are pairwise distinct, by their ranges. (a) (F0) holds since $\tau_U(1)$ is true. (F1) and (F2) are (M2) and
+(M3); (F3) and (F4) are the clause forms of (M4) and (M5); (F6) is (M8). For (F5): if a clause of extension or closing
+type has no true literal, then its $\mathsf{C}_f(k,a,y,z)$ holds (for $k=3$ the literal of the triple is true, and (M6)
+gives $\mathsf{C}_f(3,a,y,z)$), its triple has the value $[\,\cdot\,]_f$, and then (M6) makes the last literal true,
+respectively excludes the configuration; the end and combination clauses are (M6) directly. (F7) is (M7) in the same
+way. The half-turn base formula is a sub-list of (F0)--(F7). (b) For (E1): if $\mathsf{E}_U(x,y)$, then
+$\mathsf{T}(x,y,z)$ for the free $z$ (and $\mathsf{O}(x,y)$), by definition; otherwise $\neg\mathsf{E}(x,y)$ is true.
+For (E2): an edge $(x,y)$ of $U$ exists, and by Lemma~\ref{lem:II-5.literals} so does its rotation whose initial
+label lies below $t$; its bracket is positive, so it occurs in the clause (for the threefold datum,
+$\mathsf{O}(x,y)$ excludes $\kappa(x,y)=-$ by (M2)). For (E3): if $\mathsf{E}_U(w,x)$, a successor edge $(x,y)$ exists by
+hypothesis and occurs in the clause. (c) is the same argument for the start clause. (d) holds by the definition of
+$\mathsf{E}_U$; the two labels of an edge differ (for the half-turn datum because $\mathrm{pos}(x,x)$ is false, for the
+threefold datum by definition). (e) The labels of the edges of $L$ are below $2t\le n$; some edge of $L$ is not an edge
+of $U$, and its negated literal is true. (f) If no $L\in\Lambda$ were a layer of $U$, then by (e) the predicate $\tau_U$
+would make a literal true in every clause of the list. By Lemma~\ref{lem:S-VERDICT.normal}, and for the threefold datum
+by the paragraph after it (texts with the constant removed; $\tau_U(1)$ is true), the text would then not be
+unsatisfiable.
+\end{proof}
+
+%======================================================================================================================
+\subsection{The model of a configuration}\label{sec:II-5.model}
+
+\begin{definition}[fitting configurations]\label{def:II-5.fits}
+An angular configuration \emph{fits} the half-turn datum if its type is $(34,17,2)$ and $\mathrm{pos}(a,b)\iff
+[P_a\,P_b]>0$ for all labels $a,b<34$. It fits the threefold datum if its type is $(33,11,3)$, $[P_a\,P_b]>0\iff
+\kappa(a,b)=+$ whenever $\kappa(a,b)\ne?$, and $[P_a\,P_b]\ne0$ for all distinct labels $a,b<33$.
+\end{definition}
+
+By Lemma~\ref{lem:II-5.signs}, every configuration of type $(34,17,2)$ fits the half-turn datum, and a configuration of
+type $(33,11,3)$ fits the threefold datum as soon as its brackets of distinct labels are nonzero.
+
+\begin{lemma}[the model of a configuration]\label{lem:II-5.geom}
+Let a configuration fit the half-turn datum ($s=4$) or the threefold datum ($s=3$), and let $S$ be a set that contains
+all its points and no convex $7$-gon. Define: $\mathsf{T}(a,b,d)$ if $\orient(P_a,P_b,P_d)>0$; $\mathsf{O}(a,b)$ if
+$[P_a\,P_b]>0$; $\mathsf{C}_f(k,a,y,z)$ if there are offsets $0=u_0<\dots<u_{k-2}=y<u_{k-1}=z$ with
+$[a+u_i,a+u_{i+1},a+u_{i+2}]_f$ for $i\le k-3$ (a far or near chain of $k$ offsets ending with $y,z$);
+$\mathsf{G}_f(k,a,z)$ if there is such a chain of $k$ offsets ending at $z$; and $\mathsf{W}(k,a,b,y,z)$ if there are
+labels $a=l_0<l_1=b<\dots<l_{k-2}=y<l_{k-1}=z$ with $\mathsf{B}(l_i,l_{i+1})$ and $\mathsf{T}(l_i,l_{i+1},l_{i+2})$ for all
+admissible $i$. These relations form a model of order~$s$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Ang.Geo.halfTurn34_of_verdicts}, row~C3, and of
+\lean{Tri.Geo.threefold33_of_verdicts}, row~C2)}{\lean{Ang.Geo.semOf}, \lean{Tri.Geo.semOf}, \lean{Ang.Geo.Fits},
+\lean{Tri.Geo.Fits}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+(M1) is Lemma~\ref{lem:II-5.basic}(d). (M2): rotation invariance of brackets follows from the bracket formula and
+(A2), antisymmetry from $[u\,v]=-[v\,u]$ and the nonvanishing in Definition~\ref{def:II-5.fits}, the known signs from
+the fit; for monotonicity, $[P_a\,P_{a+d}]>0$ with $d<n$ gives $\theta_{a+d}-\theta_a<\pi$
+(Lemma~\ref{lem:II-5.basic}(c)), so the smaller positive differences $\theta_{a+d-1}-\theta_a$ and
+$\theta_{a+d}-\theta_{a+1}$ are below $\pi$ as well, and the brackets are positive. (M3):
+$\orient(P_a,P_b,P_d)=[P_a\,P_b]+[P_b\,P_d]+[P_d\,P_a]$; under the half-turn hypothesis the three brackets are $\ge0$,
+under the threefold hypothesis they are positive, and the orientation is not $0$ by (A3). This is the configuration
+form of rule~A of Lemma~\ref{lem:S-ENCB.polarrules}. (M4): by the three-term identity of
+Lemma~\ref{lem:II-5.basic}(b) the products $[P_a\,P_b]\orient(P_a,P_d,P_e)$, $-[P_a\,P_d]\orient(P_a,P_b,P_e)$ and
+$[P_a\,P_e]\orient(P_a,P_b,P_d)$ sum to $0$; they are not $0$, because the brackets are nonzero (by the hypothesis on
+$a$ in the half-turn case, by the fit in the threefold case) and the orientations are nonzero by (A3); and $X_i$ is true
+exactly when the $i$-th product is positive. So they are neither all positive nor all negative. (M5) follows in the
+same way from the four-term identity.
+
+(M6): the three closure conditions hold by construction (append an offset; a chain of three offsets is a single
+triple). For the exclusion, suppose $\mathsf{C}_f(K-1,a,y,z)$ and $[a\oplus y,a\oplus z,a\oplus w]_f$; then there is a
+chain of the kind $f$ of $K$ offsets from $0$ to $w$. The window condition gives $[P_a\,P_{a+w}]>0$, hence
+$\theta_{a+w}-\theta_a<\pi$ (Lemma~\ref{lem:II-5.basic}(c)). The two offsets $0,w$ form a chain of the other kind,
+which has no triple. Lemma~\ref{lem:II-5.window} with $K$ and $2$ offsets gives a convex $K$-gon in $S$, a contradiction.
+The combination condition is Lemma~\ref{lem:II-5.window} with $k+l-2=K$. (M7): the two closure conditions hold by
+construction; for the exclusion, the $K$ labels $a=l_0<\dots<l_{K-1}=z<n$ have positive brackets on consecutive pairs
+and on $(z,a)$, and counterclockwise consecutive triples, including $(y,z,a)$ and $(z,a,b)$, so
+Corollary~\ref{cor:II-5.closed}(a) gives a convex $K$-gon. (M8): Corollary~\ref{cor:II-5.closed}(b) gives a convex
+$ms$-gon, and $ms\ge K$ ($2\cdot4\ge7$, $3\cdot3\ge7$); a subset of a set in convex position is in convex position.
+\end{proof}
+
+\begin{lemma}[edges in the model]\label{lem:II-5.edgesgeo}
+Let the configuration, $S$ and the model be as in Lemma~\ref{lem:II-5.geom}, and $U$ a list with $|Q(U)|\ge3$.
+\begin{enumerate}[label=(\alph*)]
+\item If $x\ne y$ are free labels and $\mathsf{T}(x,y,z)$ for every free $z\notin\{x,y\}$, then $\mathsf{E}_U(x,y)$.
+\item $\mathsf{E}_U(x,y)$ holds for some $x,y$.
+\item If $\mathsf{E}_U(w,x)$, then $\mathsf{E}_U(x,y)$ for some $y$.
+\item If $1\le w<n$ and $\mathsf{T}(0,w,z)$ for every label $z<n$ other than $0$ and $w$, then $\mathsf{E}_\emptyset(0,w)$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Ang.Geo.halfTurn34_of_verdicts}, row~C3, and of
+\lean{Tri.Geo.threefold33_of_verdicts}, row~C2)}{\lean{Ang.Geo.edge_of_support}, \lean{Ang.Geo.edge_exists},
+\lean{Ang.Geo.edge_next}, \lean{Ang.Geo.edge_start}, \lean{Tri.Geo.edge_of_support}, \lean{Tri.Geo.edge_exists},
+\lean{Tri.Geo.edge_next}, \lean{Tri.Geo.edge_start}, \lean{Ang.Geo.Conf.pos_of_support},
+\lean{Ang.Geo.Conf.sum_eq_zero}, \lean{Ang.Geo.exists_direction},
+\lean{Ang.Geo.exists_next}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+(a) Only the bracket condition needs proof. The set $Q=Q(U)$ is invariant under $z\mapsto z\oplus t$, so the rotation
+$\rho_{O,2\pi/m}$ permutes the points $P_z$, $z\in Q$ (Lemma~\ref{lem:II-5.basic}(a)), and their sum is fixed by a
+rotation other than the identity; hence $\sum_{z\in Q}P_z=0$. As $\orient(P_x,P_y,v)=[P_x\,P_y]+\det(P_y-P_x,v)$ is
+affine in $v$, summing over $z\in Q$ gives $\sum_{z\in Q}\orient(P_x,P_y,P_z)=|Q|\,[P_x\,P_y]$. The terms are $\ge0$
+(they vanish for $z\in\{x,y\}$), and one is positive, as $|Q|\ge3$. So $[P_x\,P_y]>0$, which is $\mathrm{pos}(x,y)$,
+respectively $\mathsf{O}(x,y)$.
+
+(b) The free points are distinct (Lemma~\ref{lem:II-5.basic}(e)) and in general position, and there are at least
+three. Lemma~\ref{lem:II-5.hulledge} gives free labels $u\ne v$ with $\orient(P_u,P_v,P_z)<0$ for the other free $z$,
+so $\mathsf{T}(v,u,z)$ for all of them, and (a) gives $\mathsf{E}_U(v,u)$.
+
+(c) All free points other than $P_w,P_x$ lie strictly to the left of the directed line from $P_w$ to $P_x$. Let $A$ be
+the set of free points other than $P_x$; it contains $P_w$. For the vector $d_0=(-(P_x-P_w)_y,(P_x-P_w)_x)$ we have
+$\langle d_0,v-P_x\rangle=\orient(P_w,P_x,v)$, which is positive for $v\in A\setminus\{P_w\}$ and $0$ for $v=P_w$; for
+small $\varepsilon>0$ the vector $d=d_0+\varepsilon(P_w-P_x)$ satisfies $\langle d,v-P_x\rangle>0$ for every $v\in A$.
+Let $P_y\in A$ minimize $\det(d,v-P_x)/\langle d,v-P_x\rangle$ over $v\in A$. The identity
+$\det(d,v-P_x)\langle d,P_y-P_x\rangle-\det(d,P_y-P_x)\langle d,v-P_x\rangle=|d|^2\orient(P_x,P_y,v)$ and the minimality
+give $\orient(P_x,P_y,v)\ge0$ for $v\in A$, and general position gives $>0$ for $v\ne P_y$. By (a),
+$\mathsf{E}_U(x,y)$.
+
+(d) This is (a) with $U$ empty, all labels being free.
+\end{proof}
+
+%======================================================================================================================
+\subsection{Relabelling and reflecting a configuration}\label{sec:II-5.relabel}
+
+Both case splits replace a configuration by a relabelled or a reflected one, to bring a layer into a canonical form.
+For a list $U$ of numbers below $t$, labels $x,y$ form a \emph{supporting pair of $U$} if $x\bmod n$ and $y\bmod n$ are
+distinct free labels of $U$ and $\mathsf{T}(x,y,z)$ holds for every free label $z$ of $U$ other than these two; a layer
+is \emph{supported for $U$} if all its edges are supporting pairs of $U$.
+
+\begin{lemma}[relabelling and reflection]\label{lem:II-5.relabel}
+Let an angular configuration $C$ of type $(n,t,m)$ be given, with $n\ge3$, and let $U,U'$ be lists of numbers below $t$.
+\begin{enumerate}[label=(\alph*)]
+\item For $s\in\mathbb{N}$, $\theta'_q=\theta_{q+s}$ and $r'_q=r_{q+s}$ define an angular configuration $C^{+s}$ of the
+  same type, with $P'_q=P_{q+s}$ and $\mathsf{T}'(x,y,z)\iff\mathsf{T}(x+s,y+s,z+s)$.
+\item For $a\in\mathbb{N}$, $\theta'_q=-\theta_{a-q}$ and $r'_q=r_{a-q}$ define an angular configuration $C^{a-}$ of
+  the same type, with $P'_q=\mu(P_{a-q})$ for the reflection $\mu(x,y)=(x,-y)$, and with
+  $\mathsf{T}'(x,y,z)\iff\mathsf{T}(a+n-y,a+n-x,a+n-z)$ for labels $x,y,z\le n$.
+\item If $(x,y)$ is a supporting pair of $U$, so is $(x+t,y+t)$; and whether $(x,y)$ is a supporting pair depends only on
+  $x\bmod n$ and $y\bmod n$.
+\item If $z\in Q(U')\iff(z+s)\bmod n\in Q(U)$ for all $z<n$, and $(x+s,y+s)$ is a supporting pair of $U$ in $C$, then
+  $(x,y)$ is a supporting pair of $U'$ in $C^{+s}$.
+\item If $z\in Q(U')\iff(a+n-z)\bmod n\in Q(U)$ for all $z<n$, $x,y\le n$, and $(a+n-y,a+n-x)$ is a supporting pair of $U$
+  in $C$, then $(x,y)$ is a supporting pair of $U'$ in $C^{a-}$.
+\item If $C$ fits one of the two data and $S$ and the model are as in Lemma~\ref{lem:II-5.geom}, and $|Q(U)|\ge3$, then a
+  layer is a layer of $U$ in the model if and only if it is supported for $U$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Ang.Geo.halfTurn34_of_verdicts}, row~C3, and of
+\lean{Tri.Geo.threefold33_of_verdicts}, row~C2)}{\lean{Ang.Geo.Conf.shift}, \lean{Ang.Geo.Conf.shift_T},
+\lean{Ang.Geo.Conf.reflect}, \lean{Ang.Geo.Conf.reflect_T}, \lean{Ang.Geo.Conf.reflect_P}, \lean{Ang.Geo.Sup},
+\lean{Ang.Geo.Sup.rot}, \lean{Ang.Geo.Sup.shift}, \lean{Ang.Geo.Sup.reflect}, \lean{Ang.Geo.lay_of_layer},
+\lean{Ang.Geo.layer_of_lay}, \lean{Tri.Geo.Sup}, \lean{Tri.Geo.Sup.rot}, \lean{Tri.Geo.Sup.shift},
+\lean{Tri.Geo.Sup.reflect}, \lean{Tri.Geo.lay_of_layer}, \lean{Tri.Geo.layer_of_lay}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+(a) The conditions (A1)--(A3) carry over, since adding $s$ to distinct labels below $n$ gives labels that are distinct
+modulo~$n$, and points depend on labels modulo $n$ only. (b) The map $q\mapsto a-q$ is decreasing, so $\theta'$ is
+increasing; (A2) at the label $a-q-t$ gives $\theta'_{q+t}=-\theta_{a-q-t}=-\theta_{a-q}+2\pi/m=\theta'_q+2\pi/m$, and
+$r'_{q+t}=r'_q$ in the same way. The point $\operatorname{polar}(O,r_{a-q},-\theta_{a-q})$ is $\mu(P_{a-q})$, and $\mu$
+reverses orientations (Lemma~\ref{lem:S-MIRROR.orient}(b)); so $\mathsf{T}'(x,y,z)$ says
+$\orient(P_{a-x},P_{a-y},P_{a-z})<0$, that is, $\orient(P_{a-y},P_{a-x},P_{a-z})>0$, and $a-x\equiv a+n-x$ modulo $n$.
+(A3) for $C^{a-}$ follows from (A3) for $C$. (c) By Lemma~\ref{lem:II-5.basic}(d), $\mathsf{T}$ is invariant under
+adding $t$ to all labels and depends on labels modulo $n$ only, and $Q(U)$ is a union of orbits. (d) and~(e) restate the
+definition through (a) and~(b). (f) The edges of a layer have labels below $2t\le n$. An edge of $U$ in the model is a
+supporting pair by the definition of $\mathsf{E}_U$, and a supporting pair with labels below $n$ is an edge of $U$ by
+Lemma~\ref{lem:II-5.edgesgeo}(a).
+\end{proof}
+
+%======================================================================================================================
+\subsection{The half-turn class}\label{sec:II-5.half}
+
+\begin{definition}[the half-turn texts]\label{def:II-5.halftexts}
+Use the half-turn datum and its base formula $B_{\mathrm H}$ (Definition~\ref{def:II-5.clauses}); write
+$\mathrm{edge}(U)$ for the edge clauses of $U$, $\mathrm{start}$ for the start clause and $\mathrm{units}(U,L)$ for
+the layer units of $U$ and $L$ (Definition~\ref{def:II-5.edges}).
+\begin{itemize}
+\item The \emph{hull shapes} are the layers $(0,a)$, $1\le a\le16$, and $(0,a,b)$, $1\le a<b\le16$. The \emph{top
+  cover} is the list $B_{\mathrm H}$, $\mathrm{edge}(\emptyset)$, $\mathrm{start}$, followed by $\mathrm{notLayer}(L)$
+  for all hull shapes $L$.
+\item For $1\le a\le16$, the \emph{second layers in $(0,a)$} are the layers of two or three entries from
+  $\{1,\dots,16\}\setminus\{a\}$. The \emph{second cover} of $a$ is the list $B_{\mathrm H}$,
+  $\mathrm{units}(\emptyset,(0,a))$, $\mathrm{edge}((0,a))$, followed by $\mathrm{notLayer}(L)$ for the second layers
+  $L$ in $(0,a)$. The \emph{second piece} of $a$ and $L$ is $B_{\mathrm H}$, $\mathrm{units}(\emptyset,(0,a))$,
+  $\mathrm{units}((0,a),L)$. The \emph{hexagonal piece} of a hull shape $L$ with three entries is $B_{\mathrm H}$,
+  $\mathrm{units}(\emptyset,L)$.
+\item A hull shape $(0,a,b)$ is \emph{canonical} if $a\le b-a$ and $a<17-b$: of its three gaps $a$, $b-a$, $17-b$ the
+  one after $0$ is at most the next and smaller than the last. The \emph{canonical hull shapes} are these and the
+  $(0,a)$ with $1\le a\le8$. For a layer $L$ let $\mathrm{refl}_a(L)$ be the increasing rearrangement of the numbers
+  $(a-x)\bmod17$, $x\in L$; a second layer $L$ in $(0,a)$ is \emph{canonical} if $L\le\mathrm{refl}_a(L)$ in the
+  lexicographic order.
+\end{itemize}
+The \emph{half-turn texts} are the printed texts of the normalized renumberings (Lemma~\ref{lem:S-VERDICT.normal}, the
+codes numbered in the order of their appearance) of: the top cover; the second covers of $a=1,\dots,8$; the second
+pieces of $a=1,\dots,8$ and the canonical second layers in $(0,a)$; and the hexagonal pieces of the canonical hull shapes
+with three entries. The list printed by the record's program has $1+8+2{,}296+40=2{,}345$ texts, with $287$ canonical
+second layers for each $a$ (THMA20261201, \dirn{data/halfturn/list.txt}). The Lean hypothesis quantifies over the lists
+defined in Lean; their lengths are not stated in Lean, and the count is that of the printed list.
+\end{definition}
+
+\begin{lemma}[finite checks, half-turn]\label{lem:II-5.halfchecks}
+The following hold.
+\begin{enumerate}[label=(\alph*)]
+\item $\mathrm{pos}(a\oplus17,b\oplus17)=\mathrm{pos}(a,b)$ and $\mathrm{pos}(a,a)$ is false, for $a,b<34$.
+\item For every hull shape $L$ there are $s<17$ and a canonical hull shape $L'$ such that, for every edge $e$ of $L'$,
+  the pair $e+(s,s)$ is congruent modulo $34$ to an edge of $L$ or to an edge of $L$ plus $(17,17)$.
+\item For $1\le a\le8$ and every second layer $L$ in $(0,a)$: $L$ is canonical, or $\mathrm{refl}_a(L)$ is a canonical
+  second layer in $(0,a)$ and for every edge $(x,y)$ of $\mathrm{refl}_a(L)$ we have $x,y\le34$ and the pair
+  $(a-y,a-x)$ is congruent modulo $34$ to an edge of $L$ or to an edge of $L$ plus $(17,17)$.
+\item For $1\le a\le8$ and every edge $(x,y)$ of $(0,a)$, the pair $(a-y,a-x)$ is congruent modulo $34$ to an edge of
+  $(0,a)$ or to one plus $(17,17)$.
+\item For $1\le a\le8$ and $z<34$: $z\in Q(\emptyset)\iff(a-z)\bmod34\in Q(\emptyset)$, and
+  $z\in Q((0,a))\iff(a-z)\bmod34\in Q((0,a))$.
+\item $|Q(\emptyset)|\ge3$, and $|Q((0,a))|\ge3$ for $1\le a\le8$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Ang.Geo.halfTurn34_of_verdicts}, row~C3), by kernel
+evaluation}{\lean{Ang.half_ok}, \lean{Ang.shift_all}, \lean{Ang.canon_shift}, \lean{Ang.refl_all},
+\lean{Ang.canon_refl}, \lean{Ang.hull_refl}, \lean{Ang.free_refl}, \lean{Ang.free_refl_nil}, \lean{Ang.Geo.free_card_nil},
+\lean{Ang.Geo.free_card}; the edge comparisons are \lean{Ang.matchShift} and
+\lean{Ang.matchRefl}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+These are statements about finitely many lists of numbers below $34$. The record states each as a Boolean program (for
+(b), with the shift $s$ chosen among the entries of $L$ and $L'$ the increasing rearrangement of $(x-s)\bmod17$,
+$x\in L$), and the Lean kernel evaluates the program to \emph{true} (\texttt{decide +kernel}); the statements above are
+derived from these values in Lean. We do not reproduce the lists.
+\end{proof}
+
+\begin{proposition}[no half-turn configuration]\label{prop:II-5.half}
+Assume that the half-turn texts are unsatisfiable. There is no angular configuration of type $(34,17,2)$ together with a
+set $S$ that contains all its points and no convex $7$-gon, and a label $w$ with $1\le w<34$ such that
+$\mathsf{T}(0,w,z)$ for every label $z<34$ other than $0$ and $w$.
+\end{proposition}
+\statusline{Lean-checked with these verdict hypotheses (as part of \lean{Ang.Geo.halfTurn34_of_verdicts},
+row~C3)}{\lean{Ang.Geo.no_conf}, \lean{Ang.Geo.no_canon}, \lean{Ang.Geo.mdl}, \lean{Ang.hull_shape},
+\lean{Ang.second_shape}, \lean{Ang.no_second}, \lean{Ang.no_hex}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+We follow the Lean proof. Every configuration of type $(34,17,2)$ fits the half-turn datum
+(Lemma~\ref{lem:II-5.signs}(a)); for a configuration $C$ and a set $S$ as in the statement, let $M_C$ be the model of
+Lemma~\ref{lem:II-5.geom}.
+
+\emph{Claim: there is no configuration $C$ of type $(34,17,2)$ with a set $S$ as above and a canonical hull shape $L$
+that is supported for $\emptyset$.} By Lemma~\ref{lem:II-5.relabel}(f) and Lemma~\ref{lem:II-5.halfchecks}(f), $L$ is a
+layer of $\emptyset$ in $M_C$. If $L$ has three entries, every clause of its hexagonal piece has a true literal under
+$\tau_\emptyset$ (Lemma~\ref{lem:II-5.comb}(a),(d)), while the text of the piece is unsatisfiable; this contradicts
+Lemma~\ref{lem:S-VERDICT.normal}. Let $L=(0,a)$ with $1\le a\le8$, and $U=(0,a)$. Every clause of $B_{\mathrm H}$,
+$\mathrm{units}(\emptyset,(0,a))$ and $\mathrm{edge}(U)$ has a true literal under $\tau_U$, by
+Lemma~\ref{lem:II-5.comb}(a), (d) and~(b), the hypotheses of~(b) holding by Lemma~\ref{lem:II-5.edgesgeo}(b),(c) since
+$|Q(U)|\ge3$. As the text of the second cover of $a$ is unsatisfiable, Lemma~\ref{lem:II-5.comb}(f) gives a second
+layer $L_2$ in $(0,a)$ that is a layer of $U$ in $M_C$. If $L_2$ is canonical, every clause of the second piece of $a$
+and $L_2$ has a true literal under $\tau_\emptyset$ (Lemma~\ref{lem:II-5.comb}(a),(d)), and its text is unsatisfiable:
+a contradiction. Otherwise, by Lemma~\ref{lem:II-5.halfchecks}(c), $L_2'=\mathrm{refl}_a(L_2)$ is a canonical second
+layer in $(0,a)$ whose edges correspond to edges of $L_2$ as stated there. Let $C'=C^{a-}$ and $S'=\mu(S)$
+(Lemma~\ref{lem:II-5.relabel}(b)). The set $S'$ contains the points of $C'$, and it has no convex $7$-gon, since $\mu$
+is an affine bijection and maps convex $7$-gons of $S'$ onto convex $7$-gons of $S$. The layers $(0,a)$ and $L_2$ are
+supported for $\emptyset$ and for $U$ in $C$ (Lemma~\ref{lem:II-5.relabel}(f)); by Lemma~\ref{lem:II-5.halfchecks}(d),
+(c) and~(e) and Lemma~\ref{lem:II-5.relabel}(c),~(e), the layers $(0,a)$ and $L_2'$ are supported for $\emptyset$ and for
+$U$ in $C'$; by Lemma~\ref{lem:II-5.relabel}(f) they are layers of $\emptyset$ and of $U$ in $M_{C'}$. The second piece
+of $a$ and $L_2'$ now gives a contradiction as before. This proves the claim.
+
+Now let $C$, $S$ and $w$ be as in the statement, and $M=M_C$. By Lemma~\ref{lem:II-5.edgesgeo}(b)--(d) the hypotheses of
+Lemma~\ref{lem:II-5.comb}(b),(c) hold for $U=\emptyset$, so every clause of $B_{\mathrm H}$, $\mathrm{edge}(\emptyset)$
+and $\mathrm{start}$ has a true literal under $\tau_\emptyset$. The text of the top cover is unsatisfiable, so by
+Lemma~\ref{lem:II-5.comb}(f) some hull shape $L$ is a layer of $\emptyset$ in $M$, hence supported for $\emptyset$
+(Lemma~\ref{lem:II-5.relabel}(f)). By Lemma~\ref{lem:II-5.halfchecks}(b) there are $s<17$ and a canonical hull shape $L'$
+as stated there, and by Lemma~\ref{lem:II-5.relabel}(c),(d), all labels being free for $U=\emptyset$, the layer $L'$ is
+supported for $\emptyset$ in $C^{+s}$, whose points $P_{q+s}$ lie in $S$. This contradicts the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:II-5.1}(a)]
+We follow the Lean proof. Let $S$ and $c$ be as in (a), and suppose that $S$ has no convex $7$-gon. Translate by $-c$:
+the set $S_1=\{p-c:\ p\in S\}$ has $34$ points, is in general position, has no convex $7$-gon, does not contain $O$, and
+$-p\in S_1$ for every $p\in S_1$ (Remark~\ref{rem:S-DEF.centre}). No two points of $S_1$ lie on a common ray from $O$:
+if $p\ne q$ had the same direction, then $p$, $q$ and $-p$ would be three distinct points of $S_1$ on one line through
+$O$ ($q\ne-p$, as $q$ and $-p$ point in opposite directions). Lemma~\ref{lem:II-5.hulledge} gives $u\ne v$ in $S_1$ with
+$\orient(u,v,q)<0$ for all other $q\in S_1$, and Lemma~\ref{lem:II-5.labelling} with $m=2$, $t=17$ (here
+$\rho_{O,\pi}(p)=-p$) gives a configuration of type $(34,17,2)$ with $P_0=v$ whose points are those of $S_1$. Let $w<34$
+with $P_w=u$; then $w\ne0$. For a label $z<34$ other than $0,w$, the point $P_z$ is neither $u$ nor $v$
+(Lemma~\ref{lem:II-5.basic}(e)), so $\orient(P_0,P_w,P_z)=-\orient(u,v,P_z)>0$, that is, $\mathsf{T}(0,w,z)$. This
+contradicts Proposition~\ref{prop:II-5.half} for the set $S_1$.
+\end{proof}
+
+%======================================================================================================================
+\subsection{The threefold class}\label{sec:II-5.three}
+
+\begin{definition}[the threefold texts]\label{def:II-5.tritexts}
+Use the threefold datum, its base formula $B_3$ and the notation of Definition~\ref{def:II-5.halftexts}. All texts are
+printed with the constant removed (the paragraph after Lemma~\ref{lem:S-VERDICT.normal}).
+\begin{itemize}
+\item The \emph{hull shapes} are the layers $(0)$ and $(0,b)$, $1\le b\le10$; the \emph{top cover} is the list $B_3$,
+  $\mathrm{edge}(\emptyset)$, $\mathrm{start}$, followed by $\mathrm{notLayer}(L)$ for the hull shapes $L$. The
+  \emph{canonical hull shapes} are $(0),(0,1),\dots,(0,5)$; the \emph{axis} of $(0)$ is $0$, that of $(0,b)$ is $b$.
+\item For a list $V$ of numbers below $11$, the \emph{layers outside $V$} are the layers $(x)$ and $(x,y)$, $x<y<11$,
+  with no entry in $V$. For a list $\Lambda=(L_1,\dots,L_j)$ of layers, $V(\Lambda)$ is the concatenation of its layers,
+  $\mathrm{units}(\Lambda)$ the union of $\mathrm{units}(\emptyset,L_1)$, $\mathrm{units}(L_1,L_2)$,
+  $\mathrm{units}(L_1L_2,L_3)$, \dots, the \emph{node} of $\Lambda$ the list $B_3$, $\mathrm{units}(\Lambda)$, and the
+  \emph{cover} of $\Lambda$ the list $B_3$, $\mathrm{units}(\Lambda)$, $\mathrm{edge}(V(\Lambda))$, followed by
+  $\mathrm{notLayer}(L)$ for the layers $L$ outside $V(\Lambda)$. The list $\Lambda$ is \emph{nested} if all its layers
+  have one entry, that is, are triangles.
+\item For a canonical hull shape $L$ with axis $a$, a layer $L_2$ outside $L$ is \emph{canonical} if
+  $L_2\le\mathrm{refl}_a(L_2)$ lexicographically, where $\mathrm{refl}_a(L_2)$ is the increasing rearrangement of the
+  numbers $(a-x)\bmod11$, $x\in L_2$.
+\item For $d\in\mathbb{N}$ the \emph{jobs} $J_d(\Lambda)$ are: $J_0(\Lambda)$ is the node of $\Lambda$; $J_{d+1}(\Lambda)$
+  is the node of $\Lambda$ if $\Lambda$ is not nested or $|Q(V(\Lambda))|<3$, and otherwise the cover of $\Lambda$ together
+  with the jobs $J_d(\Lambda L)$ for all layers $L$ outside $V(\Lambda)$.
+\end{itemize}
+The list $\mathcal{T}_d$ consists of the texts of the top cover, of the covers of $(L)$ for the six canonical hull shapes
+$L$, and of the jobs $J_d((L,L_2))$ for the canonical hull shapes $L$ and the canonical layers $L_2$ outside $L$. For
+$d=1$ the record's program prints $387$ texts: the top cover and $386$ jobs, namely $6$ covers of second layers, $150$
+nodes of two layers, $5$ covers of third layers inside two nested triangles and $225$ nodes of three layers
+(THMA20261201, \dirn{data/threefold/PLAN.md} and \dirn{data/threefold/list1.txt}). These counts are not stated in Lean;
+the Lean theorems hold for every~$d$.
+\end{definition}
+
+\begin{lemma}[the verdicts needed]\label{lem:II-5.trineed}
+For a list $\Lambda$ of layers let $\mathrm{Need}_0(\Lambda)$ say that the node of $\Lambda$ has an unsatisfiable text, and
+$\mathrm{Need}_{d+1}(\Lambda)$ say: if $\Lambda$ is nested and $|Q(V(\Lambda))|\ge3$, the cover of $\Lambda$ has an
+unsatisfiable text and $\mathrm{Need}_d(\Lambda L)$ holds for every layer $L$ outside $V(\Lambda)$; otherwise the node of
+$\Lambda$ has an unsatisfiable text. If all texts of $\mathcal{T}_d$ are unsatisfiable, then the texts of the top cover
+and of the covers of $(L)$, $L$ a canonical hull shape, are unsatisfiable, and $\mathrm{Need}_d((L,L_2))$ holds for every
+canonical hull shape $L$ and canonical layer $L_2$ outside $L$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Tri.Geo.symThreefold33_of_texts}, row~C2)}{\lean{Tri.verdicts_of_texts},
+\lean{Tri.need_of_jobs}, \lean{Tri.Need}, \lean{Tri.TriVerdicts}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+By induction on $d$, the texts that $\mathrm{Need}_d(\Lambda)$ requires to be unsatisfiable are exactly those of the jobs
+$J_d(\Lambda)$; and $\mathcal{T}_d$ contains the top cover, the six covers and all jobs $J_d((L,L_2))$.
+\end{proof}
+
+\begin{lemma}[finite checks, threefold]\label{lem:II-5.trichecks}
+The following hold.
+\begin{enumerate}[label=(\alph*)]
+\item For $a,b<33$: $\kappa(a\oplus11,b\oplus11)=\kappa(a,b)$; $\kappa(b,a)$ is the opposite of $\kappa(a,b)$ if $a\ne b$
+  (and $?$ if $\kappa(a,b)=?$); $\kappa(a,a)=-$; and $2((b-a)\bmod33)\ne33$.
+\item For every hull shape $L$ there are $s<11$ and a canonical hull shape $L'$ such that, for every edge $e$ of $L'$,
+  the pair $e+(s,s)$ is congruent modulo $33$ to an edge of $L$ plus $(11j,11j)$ for some $j<3$.
+\item For every canonical hull shape $L$ with axis $a$ and every layer $L_2$ outside $L$: $L_2$ is canonical, or
+  $\mathrm{refl}_a(L_2)$ is canonical and for every edge $(x,y)$ of $\mathrm{refl}_a(L_2)$ we have $x,y\le33$ and the
+  pair $(a-y,a-x)$ is congruent modulo $33$ to an edge of $L_2$ plus $(11j,11j)$ for some $j<3$.
+\item For every canonical hull shape $L$ with axis $a$, the same reflection property holds for $L$ and $L$ itself.
+\item For every canonical hull shape $L$ with axis $a$ and $z<33$: $z\in Q(\emptyset)\iff(a-z)\bmod33\in Q(\emptyset)$,
+  and $z\in Q(L)\iff(a-z)\bmod33\in Q(L)$.
+\item $|Q(\emptyset)|\ge3$, and $|Q(L)|\ge3$ for every canonical hull shape $L$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Tri.Geo.threefold33_of_verdicts}, row~C2), by kernel
+evaluation}{\lean{Tri.tri_ok}, \lean{Tri.canon_shift}, \lean{Tri.canon_refl}, \lean{Tri.hull_refl}, \lean{Tri.free_refl},
+\lean{Tri.free_refl_nil}, \lean{Tri.Geo.free_len_nil}, \lean{Tri.Geo.free_len_hull}; the edge comparisons are
+\lean{Tri.matchShift} and \lean{Tri.matchRefl}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+As for Lemma~\ref{lem:II-5.halfchecks}: finite statements, evaluated by the Lean kernel (\texttt{decide +kernel}).
+\end{proof}
+
+\begin{proposition}[no threefold configuration]\label{prop:II-5.three}
+Let $d\in\mathbb{N}$ and assume the conclusion of Lemma~\ref{lem:II-5.trineed}. There is no angular configuration of type
+$(33,11,3)$ whose brackets $[P_a\,P_b]$, $a\ne b<33$, are all nonzero, together with a set $S$ that contains all its
+points and no convex $7$-gon, and a label $w$ with $1\le w<33$ such that $\mathsf{T}(0,w,z)$ for every label $z<33$ other
+than $0$ and $w$.
+\end{proposition}
+\statusline{Lean-checked with these verdict hypotheses (as part of \lean{Tri.Geo.threefold33_of_verdicts},
+row~C2)}{\lean{Tri.Geo.no_conf}, \lean{Tri.Geo.no_canon}, \lean{Tri.Geo.no_need}, \lean{Tri.Geo.mdl}, \lean{Tri.hull_shape},
+\lean{Tri.next_shape}, \lean{Tri.no_node}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+We follow the Lean proof. Such a configuration fits the threefold datum (Lemma~\ref{lem:II-5.signs}(b)); let $M_C$ be its
+model (Lemma~\ref{lem:II-5.geom}). Call a list $\Lambda=(L_1,\dots,L_j)$ of layers \emph{layered} in $M_C$ if $L_1$ is a
+layer of $\emptyset$, $L_2$ a layer of $L_1$, $L_3$ a layer of $L_1L_2$, and so on.
+
+\emph{Step 1: if $\mathrm{Need}_{d'}(\Lambda)$ holds and $\Lambda$ is layered in $M_C$, we have a contradiction.} By
+induction on $d'$. If the node of $\Lambda$ has an unsatisfiable text, every clause of $B_3$ and of $\mathrm{units}(\Lambda)$
+has a true literal under $\tau_\emptyset$ (Lemma~\ref{lem:II-5.comb}(a),(d)), and $\tau_\emptyset(1)$ is true; this
+contradicts Lemma~\ref{lem:S-VERDICT.normal} and the paragraph after it. Otherwise $d'=d''+1$, $\Lambda$ is nested,
+$|Q(V(\Lambda))|\ge3$, and the cover of $\Lambda$ has an unsatisfiable text. Every clause of $B_3$, $\mathrm{units}(\Lambda)$
+and $\mathrm{edge}(V(\Lambda))$ has a true literal under $\tau_{V(\Lambda)}$ (Lemma~\ref{lem:II-5.comb}(a), (d), (b), with
+Lemma~\ref{lem:II-5.edgesgeo}(b),(c)), so by Lemma~\ref{lem:II-5.comb}(f) some layer $L$ outside $V(\Lambda)$ is a layer of
+$V(\Lambda)$. Then $\Lambda L$ is layered and $\mathrm{Need}_{d''}(\Lambda L)$ holds, and the induction hypothesis applies.
+
+\emph{Step 2: there is no such configuration with a canonical hull shape $L$ supported for $\emptyset$.} Let $a$ be the
+axis of $L$. By Lemma~\ref{lem:II-5.relabel}(f) and Lemma~\ref{lem:II-5.trichecks}(f), $L$ is a layer of $\emptyset$. As in
+Step~1, the unsatisfiable cover of $(L)$ gives a layer $L_2$ outside $L$ that is a layer of $L$, so $(L,L_2)$ is layered.
+If $L_2$ is canonical, Step~1 with $\mathrm{Need}_d((L,L_2))$ gives a contradiction. Otherwise
+$L_2'=\mathrm{refl}_a(L_2)$ is canonical (Lemma~\ref{lem:II-5.trichecks}(c)). The configuration $C^{a-}$ has its points in
+$\mu(S)$, which has no convex $7$-gon, and its brackets are nonzero, since $[\mu(u)\,\mu(v)]=-[u\,v]$. By
+Lemma~\ref{lem:II-5.trichecks}(c)--(e) and Lemma~\ref{lem:II-5.relabel}(c),~(e),~(f), the list $(L,L_2')$ is layered in the
+model of $C^{a-}$, and Step~1 with $\mathrm{Need}_d((L,L_2'))$ gives a contradiction.
+
+\emph{Step 3.} Let $C$, $S$, $w$ be as in the statement. As in the proof of Proposition~\ref{prop:II-5.half}, the
+unsatisfiable top cover gives a hull shape that is a layer of $\emptyset$, hence supported for $\emptyset$, and by
+Lemma~\ref{lem:II-5.trichecks}(b) and Lemma~\ref{lem:II-5.relabel}(c),(d) a canonical hull shape supported for
+$\emptyset$ in some $C^{+s}$. The configuration $C^{+s}$ again has nonzero brackets and its points in $S$; this
+contradicts Step~2.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:II-5.2}(a)]
+We follow the Lean proof. Let $S$ and $c$ be as in (a), and suppose that $S$ has no convex $7$-gon. The translate
+$S_1=\{p-c:\ p\in S\}$ has $33$ points, is in general position, has no convex $7$-gon, does not contain $O$, and is
+invariant under $\rho_{O,2\pi/3}$ (Remark~\ref{rem:S-DEF.centre}). Lemma~\ref{lem:II-5.perturb} with $k=7$ gives a set
+$S_2$ with the same properties in which, moreover, the bracket of any two distinct points is nonzero; in particular no
+two points of $S_2$ lie on a common ray from $O$. Lemma~\ref{lem:II-5.hulledge} gives $u\ne v$ in $S_2$ with
+$\orient(u,v,q)<0$ for all other $q$, and Lemma~\ref{lem:II-5.labelling} with $m=3$, $t=11$ gives a configuration of type
+$(33,11,3)$ with $P_0=v$ whose points are those of $S_2$; its brackets of distinct labels below $33$ are brackets of
+distinct points (Lemma~\ref{lem:II-5.basic}(e)), hence nonzero. With $w<33$ such that $P_w=u$, as in the proof of
+Theorem~\ref{thm:II-5.1}(a), $w\ne0$ and $\mathsf{T}(0,w,z)$ for every label $z<33$ other than $0,w$. By
+Lemma~\ref{lem:II-5.trineed}, Proposition~\ref{prop:II-5.three} applies to $S_2$ and gives a contradiction.
+\end{proof}
+
+%======================================================================================================================
+\subsection{The certificates}\label{sec:II-5.cert}
+
+The verdict hypotheses of Theorems~\ref{thm:II-5.1} and~\ref{thm:II-5.2} are supported outside Lean as the record
+THMA20261201 describes (\S\S3--5); Appendix~\ref{sec:II-A} lists the verdicts with their hashes and where the proofs are
+kept, and Section~\ref{sec:S-CERT} explains how certificates are recorded. We summarize.
+\begin{itemize}
+\item \emph{Texts.} Two programs compiled from the record's Lean sources print the half-turn texts and the threefold
+  texts of $d=1$. On 1~December 2026 all texts were printed again by the rebuilt programs; separately written generators
+  gave the same SHA-256 hash, size and header for all $2{,}345$ half-turn and $387$ threefold texts, and seven texts
+  were also evaluated in Lean's interpreter (trust item (E1); Table~\ref{tab:S-VERDICT.trust}). The $2{,}345$, and
+  likewise the $387$, texts are pairwise distinct (\dirn{logs/join.out} of the record).
+\item \emph{Proofs and verdicts.} For each text CaDiCaL~2.1.3~\cite{CaDiCaL} wrote an LRAT proof~\cite{LRAT17}; a
+  program that is not trusted trimmed it, and \cakelpr{}~\cite{CakeLPR} accepted the trimmed proof with the output line
+  \texttt{s VERIFIED UNSAT}; the hashes of the texts and proofs are recorded, and what is kept is what \cakelpr{}
+  accepted. All $2{,}733$ stored outputs of the record (these texts and one fivefold text, which belongs to the form of
+  Theorem~A treated in Section~\ref{sec:II-8}) are exactly that line. The half-turn campaign took $94.1$ hours of
+  CaDiCaL time, the threefold campaign $5.2$ hours.
+\item \emph{Rows that are not acceptances.} In the half-turn campaign $14$ rows are REJECTED, because the temporary texts
+  of running jobs had been deleted, and $12$ rows are UNKNOWN, because the pieces reached the time limit of
+  $3{,}600$~seconds; each of these rows is followed by an accepted row for the same text, the UNKNOWN pieces having been
+  run with a limit of $14{,}400$~seconds, and the $14$ were checked once more by \cakelpr{} on 1~December with their
+  outputs kept. The threefold campaign has no such row (THMA20261201, \S3).
+\item \emph{Second check.} Each kept proof, renumbered by a program that is not trusted, was also accepted by Lean core's
+  LRAT checker, run as compiled code (Proposition~\ref{prop:S-VERDICT.second}(a) and
+  Remark~\ref{rem:S-VERDICT.secondcaveats}(1)--(2)). This is a second check, not the certificate.
+\item \emph{Proofs kept.} The kept proofs take $32.14$~GB compressed ($122.0$~GB uncompressed) for the half-turn and
+  $0.97$~GB for the threefold texts. They are not in the Git repository and not public: THMA20261201 names the
+  campaign work directories and the archive described in the record CLEANUP20261130 (\S8).
+\item \emph{Plans.} The campaign plans were written after the earliest runs had started. An earlier half-turn pass of $86$
+  verdicts, made with the unrestricted family (F7), was stopped and does not count; every half-turn text was solved
+  again with the restricted family (\dirn{data/halfturn/PLAN.md}, Amendment~1).
+\item \emph{Trust items.} The record's trust items (E1)--(E6) are those of Definition~\ref{def:S-VERDICT.trust}, read as
+  in Table~\ref{tab:S-VERDICT.trust}: in particular ``E3 cake\_lpr reads a file as \texttt{EncB.parseDimacs} does:
+  tested on all 2,733 texts, not proved.'' (THMA20261201, \S5.)
+\end{itemize}
+\emph{What is not claimed.} The Lean kernel does not check the verdicts; they rest on \cakelpr{}
+(Remark~\ref{rem:S-VERDICT.reading}(1)). In contrast to the fivefold class of Section~\ref{sec:II-6}, whose refutation the
+kernel checks, the half-turn and threefold verdicts stay hypotheses, as their proofs are too large for the kernel
+(\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201}, \S3). Item (E3) is tested, not proved, and the second checker
+runs outside the kernel. The counts $2{,}345$ and $387$ count members of the lists of verdicts
+(Remark~\ref{rem:S-VERDICT.reading}(2)); $387$ is the count for $d=1$.
+
+%======================================================================================================================
+\subsection{Statements and Lean declarations}\label{sec:II-5.map}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.55\linewidth}
+  >{\raggedright\arraybackslash}p{0.26\linewidth}@{}}
+\caption{The statements of this section and their Lean declarations, with files and lines on branch \texttt{main},
+commit \texttt{997b1f3c9}. TH stands for \dirn{archive/es7-2026-10-19/results/THMA20261201/src}, SR for
+\dirn{archive/es7-2026-10-19/results/SYMLEAN/SymmetricReduction.lean}, of which \dirn{TH/SymRed/SymmetricReduction.lean} is
+a byte-identical copy.}\label{tab:II-5.map}\\
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Thm.~\ref{thm:II-5.1}(a) & \lean{Ang.Geo.halfTurn34_of_verdicts}, \lean{Ang.Geo.HalfTurn34};
+\lean{Ang.Geo.symHalfTurn34_of_verdicts}; \lean{ErdosSzekeres.SymReduction.HalfTurn34} & TH/GeoAng/Main.lean: 192, 187;
+TH/GeoAng/HalfSym.lean: 14; SR: 467\\
+Thm.~\ref{thm:II-5.1}(b) & \lean{Ang.Geo.halfTurn_heptagon_of_verdicts}; \lean{ErdosSzekeres.SymReduction.case_halfTurn} &
+TH/GeoAng/HalfSym.lean: 18; SR: 670\\
+hypothesis & \lean{Ang.HalfVerdicts}; \lean{HT.TextUnsat}, \lean{HT.textOf} & TH/Ang/Compose.lean: 179; TH/HT/Text.lean:
+150, 96\\
+Thm.~\ref{thm:II-5.2}(a) & \lean{Tri.Geo.threefold33_of_verdicts}, \lean{Tri.Geo.Threefold33};
+\lean{Tri.Geo.threefold33_of_texts}, \lean{Tri.Geo.symThreefold33_of_texts}; \lean{ErdosSzekeres.SymReduction.Threefold33}
+& TH/GeoTri/Main.lean: 168, 163; TH/GeoTri/SymLink.lean: 15, 18; SR: 472\\
+Thm.~\ref{thm:II-5.2}(b), (c) & \lean{rowC2}; \lean{rowC2_iso} & TH/ThmA/RowC2.lean: 7; 22\\
+hypothesis & \lean{Tri.TextsOk}, \lean{Tri.triJobs}; \lean{Tri.textT}, \lean{Tri.simpC} & TH/Tri/Texts.lean: 52, 47;
+TH/Tri/Enc.lean: 199, 195\\
+Lemma~\ref{lem:II-5.orbits} & \lean{ErdosSzekeres.SymReduction.orbit_select},
+\lean{ErdosSzekeres.SymReduction.center_not_mem_of_halfTurn}, \lean{ErdosSzekeres.SymReduction.halfTurn_facts},
+\lean{ErdosSzekeres.SymReduction.rot_erase_facts}; in the proof of Thm.~\ref{thm:II-5.2}(c):
+\lean{ErdosSzekeres.SymReduction.isometry_structure} & SR: 194, 528, 647, 676; 869\\
+Def.~\ref{def:II-5.conf} & \lean{Ang.Geo.Conf}, \lean{Ang.Geo.pol}, \lean{Ang.Geo.Conf.T}; bracket \lean{Ang.Geo.br} &
+TH/GeoAng/Conf.lean: 43, 16, 157; 22\\
+Lemma~\ref{lem:II-5.basic} & \lean{Ang.Geo.Conf.P_add_n}, \lean{Ang.Geo.br_pol}, \lean{Ang.Geo.orient_eq},
+\lean{Ang.Geo.gp_identity}, \lean{Ang.Geo.acyc_identity}, \lean{Ang.Geo.Conf.br_pos_of}, \lean{Ang.Geo.Conf.gap_lt_pi},
+\lean{Ang.Geo.Conf.orient_add_t}, \lean{Ang.Geo.Conf.T_swap}, \lean{Ang.Geo.Conf.T_shift}; \lean{Ang.Geo.Conf.P_inj} &
+TH/GeoAng/Conf.lean: 95, 24, 29, 33, 38, 120, 126, 142, 174, 181; TH/GeoAng/Edges.lean: 88\\
+Lemma~\ref{lem:II-5.signs} & \lean{Ang.Geo.fits_half}; \lean{Tri.Geo.fits_tri} & TH/GeoAng/Sym.lean: 147;
+TH/GeoTri/SymTri.lean: 13\\
+Lemma~\ref{lem:II-5.labelling} & \lean{Ang.Geo.exists_conf} & TH/GeoAng/Exists.lean: 155\\
+Lemma~\ref{lem:II-5.hulledge} & \lean{HT.Geo.exists_hull_edge} & TH/GeoHT/HullEdge.lean: 120\\
+Lemma~\ref{lem:II-5.perturb} & \lean{Ang.Geo.exists_generic}, \lean{Ang.Geo.hasConvexNGon_of_same_orient},
+\lean{Ang.Geo.orb_eq} & TH/GeoTri/Perturb.lean: 129, 16, 80\\
+Lemma~\ref{lem:II-5.cycle} & \lean{Ang.Geo.Conf.Cycle}, \lean{Ang.Geo.Conf.Cycle.hasConvexNGon},
+\lean{Ang.Geo.Conf.Cycle.edge_support}, \lean{Ang.Geo.Conf.Cycle.local_min}, \lean{Ang.Geo.Conf.no_alternation},
+\lean{Ang.Geo.sin_pattern}, \lean{Ang.Geo.br_identity} & TH/GeoAng/Convex.lean: 113; TH/GeoAng/Polygons.lean: 18;
+TH/GeoAng/Convex.lean: 139, 121, 87, 20, 16\\
+Cor.~\ref{cor:II-5.closed} & \lean{Ang.Geo.Conf.polygon_of_closed}, \lean{Ang.Geo.Conf.polygon_of_list};
+\lean{Ang.Geo.Conf.polygon_of_sym} & TH/GeoAng/SemOf2.lean: 71; TH/GeoAng/SemOf.lean: 62; TH/GeoAng/SemOf2.lean: 129\\
+Lemma~\ref{lem:II-5.window} & \lean{Ang.Geo.Conf.window_polygon}, \lean{Ang.Geo.Conf.winCfg_tri},
+\lean{Ang.Geo.Conf.orient_win_ne}; \lean{Ang.Geo.polygon_of_chains}; \lean{Tri.Geo.polygon_of_chains} &
+TH/GeoAng/Polygons.lean: 179, 167, 115; TH/GeoAng/SemOf.lean: 202; TH/GeoTri/SemTri.lean: 35\\
+Def.~\ref{def:II-5.data} & \lean{Ang.Par}, \lean{Ang.half}, \lean{Ang.Par.free}, \lean{Ang.Par.win}; \lean{Tri.Par},
+\lean{Tri.tri33}, \lean{Tri.Par.win} & TH/Ang/Enc.lean: 18; TH/Ang/Half.lean: 11; TH/Ang/Enc.lean: 157, 63;
+TH/Tri/Enc.lean: 14; TH/Tri/Inst.lean: 11; TH/Tri/Enc.lean: 57\\
+Def.~\ref{def:II-5.literals} & \lean{Ang.code}, \lean{Ang.Par.repr}, \lean{Ang.Par.triLit}, \lean{Ang.Par.eLit};
+\lean{Tri.Par.inside}, \lean{Tri.Par.triLit}, \lean{Tri.Par.oLit} & TH/Ang/Enc.lean: 28, 48, 52, 77; TH/Tri/Enc.lean:
+37, 49, 27\\
+Def.~\ref{def:II-5.clauses} & \lean{Ang.Par.gpCl}, \lean{Ang.Par.acycCl}, \lean{Ang.Par.winCl}, \lean{Ang.Par.endCl},
+\lean{Ang.Par.combCl}, \lean{Ang.Par.cycCl}, \lean{Ang.Par.symCl}, \lean{Ang.Par.baseCl}; \lean{Ang.Par.cycCl2},
+\lean{Ang.Par.baseCl2}, \lean{Ang.halfBase}; \lean{Tri.Par.monoCl}, \lean{Tri.Par.insCl}, \lean{Tri.prodPart},
+\lean{Tri.Par.gpCl}, \lean{Tri.Par.winCl}, \lean{Tri.Par.combCl}, \lean{Tri.Par.cycCl}, \lean{Tri.Par.baseCl},
+\lean{Tri.triBase} & TH/Ang/Enc.lean: 85, 95, 105, 115, 122, 127, 149, 153; TH/Ang/Enc2.lean: 20, 35; TH/Ang/Half.lean:
+22; TH/Tri/Enc.lean: 76, 81, 86, 89, 109, 127, 135, 157; TH/Tri/Inst.lean: 24\\
+Def.~\ref{def:II-5.edges} & \lean{Ang.Par.edgeCl}, \lean{Ang.Par.startCl}, \lean{Ang.Par.layerEdges},
+\lean{Ang.Par.notLayer}, \lean{Ang.Par.layerUnits}; \lean{Tri.Par.edgeCl}, \lean{Tri.Par.startCl} & TH/Ang/Enc.lean: 160,
+170, 173, 178, 181; TH/Tri/Enc.lean: 167, 177\\
+Def.~\ref{def:II-5.model} & \lean{Ang.Sem}, \lean{Ang.Sem.Edge}, \lean{Ang.Sem.tau}, \lean{Ang.Sem.Layer}; \lean{Tri.Sem},
+\lean{Tri.Sem.Edge}, \lean{Tri.Sem.tau}, \lean{Tri.Sem.Layers} & TH/Ang/Sound.lean: 23, 58, 62, 826; TH/Tri/Sound.lean:
+22, 61, 65; TH/Tri/Compose.lean: 52\\
+Lemma~\ref{lem:II-5.literals} & \lean{Ang.holds_tri}, \lean{Ang.holds_e}; \lean{Tri.holds_tri}, \lean{Tri.holds_o} &
+TH/Ang/Sound.lean: 244, 735; TH/Tri/Sound.lean: 257, 353\\
+Lemma~\ref{lem:II-5.comb} & \lean{Ang.base_holds}, \lean{Ang.base2_sub}, \lean{Ang.base2_holds}, \lean{Ang.edge_holds},
+\lean{Ang.start_holds}, \lean{Ang.layerUnits_hold}, \lean{Ang.notLayer_holds}, \lean{Ang.layer_of_cover};
+\lean{Tri.base_holds}, \lean{Tri.edge_holds}, \lean{Tri.start_holds}, \lean{Tri.layerUnits_hold},
+\lean{Tri.notLayer_holds}, \lean{Tri.layer_of_cover}; \lean{HT.no_model_of_text}, \lean{Tri.no_model_of_textT} &
+TH/Ang/Sound.lean: 656; TH/Ang/Enc2.lean: 53, 61; TH/Ang/Sound.lean: 759, 815; TH/Ang/Compose.lean: 23, 14, 38;
+TH/Tri/Sound2.lean: 50, 142, 199, 222, 214, 233; TH/HT/Text.lean: 154; TH/Tri/Enc.lean: 201\\
+Def.~\ref{def:II-5.fits} & \lean{Ang.Geo.Fits}; \lean{Tri.Geo.Fits} & TH/GeoAng/SemOf.lean: 147; TH/GeoTri/SemTri.lean:
+13\\
+Lemma~\ref{lem:II-5.geom} & \lean{Ang.Geo.semOf}, \lean{Ang.Geo.ChainC}, \lean{Ang.Geo.ChainG}, \lean{Ang.Geo.ChainW};
+\lean{Tri.Geo.semOf} & TH/GeoAng/SemOf2.lean: 197; TH/GeoAng/SemOf.lean: 169, 174, 226; TH/GeoTri/SemTri.lean: 80\\
+Lemma~\ref{lem:II-5.edgesgeo} & \lean{Ang.Geo.edge_of_support}, \lean{Ang.Geo.edge_exists}, \lean{Ang.Geo.edge_next},
+\lean{Ang.Geo.edge_start}; \lean{Tri.Geo.edge_of_support}, \lean{Tri.Geo.edge_exists}, \lean{Tri.Geo.edge_next},
+\lean{Tri.Geo.edge_start}; \lean{Ang.Geo.Conf.pos_of_support}, \lean{Ang.Geo.Conf.sum_eq_zero},
+\lean{Ang.Geo.exists_direction}, \lean{Ang.Geo.exists_next} & TH/GeoAng/EdgeSem.lean: 17, 36, 73, 109;
+TH/GeoTri/EdgeTri.lean: 18, 36, 73, 105; TH/GeoAng/Edges.lean: 184, 113, 45, 16\\
+Lemma~\ref{lem:II-5.relabel} & \lean{Ang.Geo.Conf.shift}, \lean{Ang.Geo.Conf.shift_T}, \lean{Ang.Geo.Conf.reflect},
+\lean{Ang.Geo.Conf.reflect_T}, \lean{Ang.Geo.Conf.reflect_P}, \lean{Ang.Geo.Sup}, \lean{Ang.Geo.Sup.rot},
+\lean{Ang.Geo.Sup.shift}, \lean{Ang.Geo.Sup.reflect}; \lean{Ang.Geo.Lay}, \lean{Ang.Geo.Lay.shift},
+\lean{Ang.Geo.Lay.reflect}, \lean{Ang.Geo.lay_of_layer}, \lean{Ang.Geo.layer_of_lay}; \lean{Tri.Geo.Sup},
+\lean{Tri.Geo.Sup.rot}, \lean{Tri.Geo.Sup.shift}, \lean{Tri.Geo.Sup.reflect}, \lean{Tri.Geo.Lay}, \lean{Tri.Geo.Lay.shift},
+\lean{Tri.Geo.Lay.reflect}; \lean{Tri.Geo.lay_of_layer}, \lean{Tri.Geo.layer_of_lay} & TH/GeoAng/Sym.lean: 37, 57, 90,
+122, 133, 222, 239, 257, 271; TH/GeoAng/Main.lean: 16, 22, 32, 56, 71; TH/GeoTri/SymTri.lean: 85, 102, 129, 143, 160,
+166, 174; TH/GeoTri/Main.lean: 43, 56\\
+Def.~\ref{def:II-5.halftexts} & \lean{Ang.hullShapes}, \lean{Ang.topCover}, \lean{Ang.secondLayers},
+\lean{Ang.secondCover}, \lean{Ang.secondPiece}, \lean{Ang.hexPiece}, \lean{Ang.halfBound}; \lean{Ang.canonHex},
+\lean{Ang.canonSecond}, \lean{Ang.reflL}; \lean{Ang.canonHull} & TH/Ang/Half.lean: 25, 28, 32, 36, 40, 44, 19;
+TH/Ang/Compose.lean: 172, 169, 160; TH/Ang/Checks.lean: 23\\
+Lemma~\ref{lem:II-5.halfchecks} & \lean{Ang.half_ok}; \lean{Ang.shift_all}, \lean{Ang.canon_shift}, \lean{Ang.refl_all},
+\lean{Ang.canon_refl}, \lean{Ang.hull_refl}, \lean{Ang.free_refl}, \lean{Ang.free_refl_nil}, \lean{Ang.matchShift},
+\lean{Ang.matchRefl}; \lean{Ang.Geo.free_card_nil}, \lean{Ang.Geo.free_card} & TH/Ang/Compose.lean: 52;
+TH/Ang/Checks.lean: 73, 76, 87, 89, 98, 100, 103, 11, 17; TH/GeoAng/Main.lean: 43, 45\\
+Prop.~\ref{prop:II-5.half} & \lean{Ang.Geo.no_conf}, \lean{Ang.Geo.no_canon}, \lean{Ang.Geo.mdl}; \lean{Ang.hull_shape},
+\lean{Ang.second_shape}, \lean{Ang.no_second}, \lean{Ang.no_hex} & TH/GeoAng/Main.lean: 126, 83, 53; TH/Ang/Compose.lean:
+105, 118, 131, 142\\
+proofs of Thm.~\ref{thm:II-5.1}(a), \ref{thm:II-5.2}(a) & \lean{Ang.Geo.trans}, \lean{Ang.Geo.hasConvexNGon_trans};
+\lean{Ang.Geo.R3} & TH/GeoAng/Main.lean: 145, 150; TH/GeoTri/Perturb.lean: 65\\
+Def.~\ref{def:II-5.tritexts} & \lean{Tri.hullShapes}, \lean{Tri.topCover}, \lean{Tri.layersOf}, \lean{Tri.unitsOf},
+\lean{Tri.nextCover}, \lean{Tri.node}, \lean{Tri.triBound}; \lean{Tri.canonHull}, \lean{Tri.axis}, \lean{Tri.reflL},
+\lean{Tri.canonSecond}; \lean{Tri.deepTri}, \lean{Tri.jobCl}, \lean{Tri.needJobs}, \lean{Tri.triJobs} &
+TH/Tri/Inst.lean: 27, 30, 33, 36, 41, 46, 21; TH/Tri/Compose.lean: 37, 31, 34, 40; TH/Tri/Texts.lean: 43, 14, 17, 47\\
+Lemma~\ref{lem:II-5.trineed} & \lean{Tri.verdicts_of_texts}, \lean{Tri.need_of_jobs}, \lean{Tri.Need}, \lean{Tri.TriVerdicts}
+& TH/Tri/Texts.lean: 56, 24; TH/Tri/Compose.lean: 140, 147\\
+Lemma~\ref{lem:II-5.trichecks} & \lean{Tri.tri_ok}, \lean{Tri.canon_shift}, \lean{Tri.canon_refl}, \lean{Tri.hull_refl},
+\lean{Tri.free_refl}, \lean{Tri.free_refl_nil}, \lean{Tri.matchShift}, \lean{Tri.matchRefl}; \lean{Tri.Geo.free_len_nil},
+\lean{Tri.Geo.free_len_hull} & TH/Tri/Compose.lean: 12, 121, 124, 128, 130, 133, 109, 114; TH/GeoTri/Main.lean: 23, 25\\
+Prop.~\ref{prop:II-5.three} & \lean{Tri.Geo.no_conf}, \lean{Tri.Geo.no_canon}, \lean{Tri.Geo.no_need}, \lean{Tri.Geo.mdl};
+\lean{Tri.hull_shape}, \lean{Tri.next_shape}, \lean{Tri.no_node} & TH/GeoTri/Main.lean: 132, 92, 75, 32;
+TH/Tri/Compose.lean: 72, 85, 98\\
+\end{longtable}}

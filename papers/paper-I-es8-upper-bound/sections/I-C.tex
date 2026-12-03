@@ -1,0 +1,439 @@
+% I-C.tex -- Paper I, appendix: certificate inventory (hashes, sizes, checker runs).
+% Writer draft of 4 December 2026. Unit I-C of PLAN section 3 (primary sources: final310-compact.json, REMAINS.md,
+% LEANLRAT20261125). The unit has no theorem-like environment; Lean names occur only in its tables.
+% refs out: sec:I-5, sec:I-6, sec:I-7, sec:I-8, sec:I-B (units of this paper);
+%   sec:S-CERT.second, sec:S-CERT.storage, sec:S-CERT.exact, sec:S-CERT.tables (block S-CERT);
+%   def:S-VERDICT.trust, prop:S-VERDICT.links, prop:S-VERDICT.second, rem:S-VERDICT.secondcaveats,
+%   rem:S-VERDICT.limits, tab:S-VERDICT.rows, tab:S-VERDICT.trust (block S-VERDICT). Unit I-7 inputs both blocks.
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md:22-27 (ES(8) <= 302), :93 (A1), :97 (A5), :101-107 (re-running A1); REVIEW.md sections 3-5;
+%   experiments/omission-compact-checker-2026-11-05: logs/es310/final310-compact.json (all fields used below),
+%     final310-compact.log, assemble-real-20261110.txt, coverage-complete.json, frozen-shas.txt, shapes-full.json,
+%     README.md:1258-1483 (6 Nov recheck, 10 Nov run), README.md:999-1014 (catalogs), lean_make.sh:40-43 (catalog pins);
+%   experiments/omission-final313-2026-10-11/README.md:25-46 (residual tree); math.md:1218-1237;
+%   R/ES8UPPER20261105/README.md:30-45, 75-81; R/ES8B64MAC20261110/README.md:14-37, 38-56;
+%   R/STATUS20261127/README.md:62-73; R/CLEANUP20261130/README.md:14-24, 59-72, 91-99 and data/RESTORE.md:36, 49-60,
+%     data/folders.tsv (lines 5, 31, 37, 55, 92, 93, 103, 105, 108, 109);
+%   R/FORMAL20261122/combined/REMAINS.md (all), README.md:6-48 (part 3), closure-src/README.md:1-14,
+%     src/Combined/ES302Final.lean (950be932...);
+%   R/LEANLRAT20261125/README.md (all), data/summary.json, data/special_t208.json, data/results.jsonl (the sizes and
+%     times of the H-N66R and H-ROWS rows of the family table are computed from this file: fields cnf_bytes,
+%     lrat_bytes, seconds; written by tools/second_check.py:89, the printed text and the proof as checked,
+%     uncompressed);
+%   R/LEANLRAT20261125/stream/README.md (all), data/join.out, data/second.jsonl;
+%   R/N66N20261113/README.md:24-26, cubes20261120/README.md:1-10, receipts/resolve-20261126/README.md, run.log:1,
+%     tally.json, certify_all.jsonl (sizes, as in S-CERT), m9_join.txt;
+%   R/FORMAL20261122/n66-rowsvalid/README.md:84-95, logs/cake_summary.txt; R/FORMAL20261122/n66-l15-rows/README.md:132-134;
+%   R/FORMAL20261122/res118-rowblocks/README.md:155-165, 188, 201-208, logs/m9_binding.summary.json;
+%   R/FORMAL20261122/evidence/res118-rowblocks-e2/README.txt; R/ES307N20261118/data/lrat_recheck_v169_summary.json;
+%   R/LO33N20261113/budget34/VERIFY307/data/lrat-b35s19-v16/lrat-summary.json, tools/lrat_recheck_b35.py:146-147;
+%   R/ES307N20261118/README.md:56-58, 96 (pending branch "state 0 missing", the state-0 convention);
+%   R/ES302N20261124/README.md:1-20, 50-115; R/FORMAL20261122/fv302/README.md, PLAN.md (log of 25 Nov);
+%   R/FORMAL20261122/res-slices-fv/README.md:1-8, data/audit-33xx...3520.json (leaves, modules), data/inputs.json;
+%   R/CLEANUP20261126/README.md:45-53.
+% Count conventions (PLAN R-A5): one number per quantity, with its source; the other conventions are in footnotes.
+% Not used as sources: the 13-21 Nov STATUS pages (PLAN R-S3); stale headers (PLAN R-A3, CRITIC N8).
+
+\section{Certificate inventory}\label{sec:I-C}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This appendix lists the finite certificates behind the two theorems of this paper and the runs that checked them:
+for each object, what it asserts, its size, the hashes that identify it, the programs that checked it with their
+results, and where it is kept. It follows the form fixed in Section~\ref{sec:S-CERT.tables}. Hashes are SHA-256
+digests, printed as an initial segment followed by an ellipsis; the full digests are in the record files named in
+the tables. Records are directories under \dirn{archive/es7-2026-10-19/results} of the repository~\cite{Supp} and are
+named by their directory names; other files are given by their paths from the repository root. Dates are those of
+the records, and times are in UTC where they are given. Times and memory show what a check costs; they are not part
+of any certificate. The appendix reports what the records report; no check was run again for it. The method and the
+meaning of the certificates are explained in Sections~\ref{sec:I-5}, \ref{sec:I-6} and~\ref{sec:I-7}; what lies
+outside Git, and how a check can be repeated, in Section~\ref{sec:I-8}.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The bound \texorpdfstring{$\ES(8)\le310$}{ES(8) <= 310}}\label{sec:I-C.310}
+
+The proof of $\ES(8)\le310$ (Section~\ref{sec:I-6}) uses no SAT verdict. Its finite certificates are two
+branch-and-bound trees of the kind described in Section~\ref{sec:S-CERT.exact}, one over the balanced rows and one
+over the residual rows, and both were checked inside Lean by the compact checker of Section~\ref{sec:I-5}. The
+evidence is the Lean check, as recorded: RESULTS.md labels row A1 ``Lean-checked, standard axioms only, no
+hypotheses: on 10 November 2026 by a compact reflective checker, in real mode, with all six gates passed. Not
+refereed''. Table~\ref{tab:I-C.trees310} lists the two trees and the catalogs of rows they were checked against;
+Table~\ref{tab:I-C.run310} lists the Lean run that accepted the theorem, from its record
+\dirn{experiments/omission-compact-checker-2026-11-05/logs/es310/final310-compact.json}.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}@{}}
+\caption{The finite certificates of $\ES(8)\le310$. Sources: final310-compact.json and coverage-complete.json in
+\dirn{experiments/omission-compact-checker-2026-11-05/logs/es310}; the sections of 6 and 10 November 2026 of
+\dirn{experiments/omission-compact-checker-2026-11-05/README.md}; \dirn{experiments/omission-final313-2026-10-11/README.md};
+RESULTS.md, rows A1 and A5 and ``Re-running A1''; math.md, \S6.8; STATUS20261127; CLEANUP20261130.}
+\label{tab:I-C.trees310}\\
+\toprule
+certificate & what it asserts; size & identification & checks & where kept\\
+\midrule
+\endfirsthead
+\toprule
+certificate & what it asserts; size & identification & checks & where kept\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+balanced tree, budget $64$ & No $0/1$ vector of holes on the $252$ balanced states with at most $64$ holes satisfies
+the $3{,}131$ balanced rows ($2{,}685$ geometric rows and $446$ cuts). $4{,}096$ context trees, the depth-$12$ contexts
+of the budget-$63$ tree of $\ES(8)\le311$, with $7{,}048{,}218$ leaves in all. Export parameters: $12{,}000$ leaves
+per chunk, $64$ leaves per block, word parameter $16$, catalog base $2^{22}$. &
+list of contexts \texttt{c16cc3da\dots}; merged manifest of the $4{,}096$ modules \texttt{7e42b008\dots}; exporter
+\texttt{29854a37\dots} (pinned) &
+Search: all $4{,}096$ contexts closed (campaign log; see below). Export by the pinned exporter: minimum margin $1$,
+nothing refused. Coverage program (\texttt{fff949b9\dots}, mode ``complete''): PASS, $4{,}096$ contexts deep-checked,
+$7{,}048{,}218$ leaves, no warning. Lean: $4{,}096$ chunk modules and a root module with $4{,}095$ skeleton theorems,
+checked by the compact checker (soundness \lean{CompactChecker.checkF2_sound}); the exclusion enters as
+\lean{OmissionBalanced.ExcludesHoleBudget} at budget $64$, which names the $2{,}685$ geometric rows only (the cuts
+follow from them for $0/1$ vectors), in \lean{ErdosSzekeres.Omission.Compact310.balanced_population_187}. &
+The $4{,}096$ context trees and the campaign log (``the search data'') are kept on the workstation that ran the
+check; they are not in Git and not in the owner's Drive archive, and a public deposit is planned. The
+$4{,}096$ generated modules are not stored in Git.\\
+\midrule
+residual tree, budget $32$ & No $0/1$ vector of holes on the $154$ residual states with state $0$ occupied and at
+most $32$ holes satisfies the $2{,}650$ residual rows. The stored tree has $875{,}159$ nodes and $437{,}580$ leaves; its
+root branches on state $0$, and the branch with state $0$ occupied, with $437{,}579$ leaves, is the
+certificate. &
+tree (JSON) \texttt{6b61f0ff\dots}; source catalog \texttt{e800d5f8\dots}; stored parts, concatenated,
+\texttt{0e171397\dots} &
+Every leaf recomputed in exact integers before export (EXACT TREE, minimum margin $1$). Lean: checked on 12 October
+2026 (row A5) and again on 6 November 2026 by the compact checker ($126$ chunk modules and a root); the run of
+10 November reused these $127$ compiled modules unchanged. The exclusion enters as
+\lean{OmissionResidual32Bridge2650.Excludes2650Zero} at budget $32$ in
+\lean{ErdosSzekeres.Omission.Compact310.residual_population_121}. &
+In Git: \dirn{experiments/omission-final313-2026-10-11/certificate} (the tree as two parts of one xz stream, the
+exporter manifest and the kernel record).\\
+\midrule
+catalogs & The rows: \lean{BalancedProof.Catalog} (the $2{,}685$ geometric balanced rows),
+\lean{BalancedCoverCutsV2} (the $446$ cuts) and \lean{Residual32Bridge2650.Catalog} (the $2{,}650$ residual rows). They
+derive from Schroeder's catalogs; attribution and licence are in Appendix~\ref{sec:I-B}. &
+compiled files \texttt{d650caa8\dots}, \texttt{6f7f0ba1\dots}, \texttt{4fe35a09\dots}; sources \texttt{17080b3c\dots},
+\texttt{a79cf100\dots}, \texttt{5b97f861\dots} (pinned in the checker's build script) &
+The compiled files are byte-identical in the three builds that the run compares (the records of October 2026, the
+build of the geometric chain and the build that the bridges were compiled against), so the assembly took the route
+``same'': the bridges and the generated modules are used as the run compiled them. &
+Sources in Git: \dirn{experiments/omission-balanced-lean-2026-10-09/sources.tar.gz},
+\dirn{experiments/omission-cover-certificates-2026-10-10/BalancedCoverCutsV2.lean},
+\dirn{experiments/omission-residual32-bridge2650-2026-10-11/Residual32Bridge2650/Catalog.lean}.\\
+\end{longtable}
+}
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.76\linewidth}@{}}
+\caption{The Lean run that accepted $\ES(8)\le310$ (10 November 2026). Source: final310-compact.json, with
+final310-compact.log, assemble-real-20261110.txt and frozen-shas.txt (all in
+\dirn{experiments/omission-compact-checker-2026-11-05/logs/es310}); the costs marked $^{\ast}$ are from the
+section of 10 November 2026 of \dirn{experiments/omission-compact-checker-2026-11-05/README.md}.}
+\label{tab:I-C.run310}\\
+\toprule
+item & as recorded\\
+\midrule
+\endfirsthead
+\toprule
+item & as recorded\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+theorem & \lean{ErdosSzekeres.Omission.Compact310.forces_convex_octagon_310}; the audit compile printed its type,
+\lean{ErdosSzekeres.ForcesConvexNGon}~\texttt{310 8}.\\
+verdict & ``verified'': true, ``mode'': ``real'', route ``same'', no problems; written on 10 November 2026 at
+14:17:31 UTC.\\
+axioms & \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}, printed by the compile of the final file and
+again by an audit compile that imports it.\\
+final file & \dirn{experiments/omission-compact-checker-2026-11-05/assembly/Final310Compact.lean}, compiled from a
+pinned copy with SHA-256 \texttt{7a91d397\dots}, equal to its frozen pin; compiled file \texttt{957a04e6\dots}. Compile:
+$34.14$\,s wall, maximum resident set $20{,}914{,}580$\,kB, control-group memory peak $643{,}395{,}584$ bytes, under a
+hard cap of 24G; audit compile $34.36$\,s.\\
+generated modules & The $4{,}096$ balanced chunk modules, their root and the final module, compiled from 5 November
+2026, 22:30:20 UTC, to 10 November 2026, 14:11:35 UTC. $4{,}225$ module rows ok, among them the $127$ residual modules
+of 6 November, reused. Run table \texttt{d011e3e8\dots}. Compiled files: balanced root \texttt{71be3596\dots}, residual
+root \texttt{89107ee8\dots}, final module \texttt{fe77ba4d\dots}. The final module covers $7{,}485{,}797$
+leaves$^{\ast}$ ($=7{,}048{,}218+437{,}579$).\\
+cost$^{\ast}$ & $36.7$ CPU-hours of Lean in all, of which $3{,}024$ modules ($15.2$ CPU-hours) ran on 10 November;
+the balanced root module took $61$\,s and $20.7$\,GB resident memory.\\
+environment of the final check & $9{,}384$ imported modules: $4{,}952$ library modules, each with the SHA-256 of a list
+pinned on 6 November 2026 (digest \texttt{39bc4023\dots}), and $4{,}432$ other compiled files, each with its recorded
+SHA-256 (listed in the record). Import list \texttt{final310-compact-imports.tsv.gz} (\texttt{0b77703f\dots}). Lean
+toolchain file \texttt{42779d67\dots}; lake manifest \texttt{bc218020\dots}. The geometric chain: $196$ modules,
+complete (closure \texttt{9822c21f\dots}).\\
+gates & The six gates of the run's operator file passed (Section~\ref{sec:I-6}). The nine pins of
+\texttt{frozen-shas.txt} (scripts of the pipeline and the final file) matched at the start of the day, and the assembly
+re-checks pins itself. Line-shape check: PASS on $4{,}097$ files. Coverage: PASS (Table~\ref{tab:I-C.trees310}).\\
+\end{longtable}
+}
+
+\paragraph{Where the $4{,}096$ context trees come from.} A branch-and-bound search found the trees. The search is
+not trusted; only the checks of Table~\ref{tab:I-C.trees310} count. The search records report the following
+(ES8UPPER20261105, ES8B64MAC20261110, and the section of 10 November 2026 of the checker's README). The project's
+Linux workstation closed $1{,}982$ contexts between 5 and 7 November 2026, with $10{,}214{,}522$ budget-$64$ nodes at
+its stop. A second machine, running macOS, closed the $2{,}047$ contexts of its share ($3{,}675{,}083$ nodes,
+$1{,}838{,}565$ leaves, $328.6$ CPU-hours) and then $89$ further contexts ($22.9$ CPU-hours); every result records
+an exact replay with minimum margin~$1$. Its results reached the workstation as a tar archive with SHA-256
+\texttt{36ccce70\dots}, whose $4{,}272$ files all matched its list of hashes. The import took $2{,}114$ contexts and
+skipped $22$ that the workstation had closed itself, so that all $4{,}096$ were closed. The records cited here do not
+give the CPU time of the workstation's share; the figure of about $1{,}500$ CPU-hours for the whole search is a
+projection made before it (ES8UPPER20261105), not a measurement.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The bound \texorpdfstring{$\ES(8)\le302$}{ES(8) <= 302}}\label{sec:I-C.302}
+
+The end theorem of $\ES(8)\le302$ (Section~\ref{sec:I-7}) takes six verdict hypotheses, in three families: H-N66C and
+H-N66R, from the proof of the bound $N(8,6,6)\le54$ (called N66 in the records), and H-ROWS, four hypotheses on the
+residual row inequalities. Their Lean forms and the Lean theorems that link them to printed texts are in
+Table~\ref{tab:S-VERDICT.rows} and Proposition~\ref{prop:S-VERDICT.links}; the facts trusted between a certified file
+and a hypothesis are the trust items (E1)--(E6) of Definition~\ref{def:S-VERDICT.trust}, and the way the records check
+(E1) and test (E3) is in Table~\ref{tab:S-VERDICT.trust}. The label is RESULTS.md's: ``Lean-checked modulo 2,759 SAT
+verdicts certified by cake\_lpr. Each proof was also accepted by a second checker: 2,654 by Lean core's LRAT checker,
+and the 105 N66 cubes (since 30 November) by a streaming checker proved sound in Lean'', and ``Not reviewed by any
+person''. Table~\ref{tab:I-C.verdicts302} lists the three families of verdicts, Table~\ref{tab:I-C.trees302} the finite
+certificates of the chain that were checked inside Lean, and Table~\ref{tab:I-C.build302} the Lean build of the end
+theorem.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
+\caption{The $2{,}759=105+629+2{,}025$ SAT verdicts of $\ES(8)\le302$, one column per family, in the form of
+Section~\ref{sec:S-CERT.tables}. Sources: FORMAL20261122\slash combined\slash REMAINS.md; N66N20261113 (README,
+cubes20261120 and receipts/resolve-20261126); FORMAL20261122\slash n66-rowsvalid, n66-l15-rows and res118-rowblocks;
+LEANLRAT20261125 and LEANLRAT20261125\slash stream; \dirn{REVIEW.md}, \S\S4--5; CLEANUP20261130. Sizes marked $^{\dagger}$
+are computed from \texttt{data/results.jsonl} of LEANLRAT20261125 (printed text and proof as checked,
+uncompressed), and sizes marked $^{\ddagger}$ from \texttt{certify\_all.jsonl} of
+N66N20261113\slash receipts\slash resolve-20261126 (field \texttt{lrat\_bytes}).}
+\label{tab:I-C.verdicts302}\\
+\toprule
+& H-N66C & H-N66R & H-ROWS\\
+\midrule
+\endfirsthead
+\toprule
+& H-N66C & H-N66R & H-ROWS\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Lean hypothesis & \lean{N66R15Enc.CubesUnsat105R} (clause lists) & \lean{N66R15Geo.RowCertsUnsat} (clause lists) &
+\lean{RowGeo.RowsTextUnsat}, for the blocks P, Q, U, A (bytes)\\
+\midrule
+the formulas & For each of the $105$ leaf cubes of the split behind $N(8,6,6)\le54$, the text of the list of clauses
+that its proof uses, a sub-list of the leaf cube's formula (Proposition~\ref{prop:S-VERDICT.links}(c)); $98$
+distinct texts. The split has $41$ split nodes. & One formula for each of the $421$ templates and $208$ cores that
+certify the row inequalities used in that proof. For template number $208$ the certified text is a sub-list of its
+formula (\texttt{349b6c6c\dots}; the full text is \texttt{243fa74c\dots}), so the certified texts are $628$ full
+formulas and one sub-list (Proposition~\ref{prop:S-VERDICT.links}(b)). & One formula for each residual row
+inequality of the blocks P, Q, U, A: $812+208+35+970=2{,}025$ rows, $2{,}021$ distinct supports
+(Proposition~\ref{prop:S-VERDICT.links}(a)).\\
+\midrule
+printer; (E1) & \texttt{n66r15print} (\texttt{65865b1e\dots}); printed texts equal to the certified files by SHA-256,
+$105/105$ & \texttt{r15rowprint} (\texttt{6b9af2c6\dots}); $629/629$ & \texttt{rowprint} (\texttt{eabe3791\dots});
+$2{,}025/2{,}025$\\
+\midrule
+solver & CaDiCaL~2.1.3~\cite{CaDiCaL} & CaDiCaL~2.1.3, by the definition of the label CERTIFIED in N66N20261113 &
+CaDiCaL; the tables of the re-check that gave the verdicts do not record the version\\
+\midrule
+\cakelpr{}~\cite{CakeLPR} verdicts & Build \texttt{c14ff498\dots}, heap $4{,}000$\,MB: $105$ exact lines
+\texttt{s VERIFIED UNSAT}, on the proofs of the re-solve of 25--26 November 2026 ($36.5$\,h of CaDiCaL, $4.9$\,h of
+\cakelpr)\footnotemark & Build \texttt{c14ff498\dots}: a fresh run of 22 November 2026 accepted all $629$ ($627$ at a
+heap of $1{,}500$\,MB, $2$ at $2{,}800$\,MB); the campaign's own lines are also recorded & The re-check runs of
+the kept pairs of formula and proof: $1{,}994+1{,}057=3{,}051$ jobs, every one with the exact line; these tables do not
+record the SHA-256 of the \cakelpr{} binary\\
+\midrule
+second check (Section~\ref{sec:S-CERT.second}) & The streaming checker \texttt{lrats} (\texttt{79f0aa02\dots}),
+30 November 2026: $105/105$, formula and proof hashes equal to the recorded ones; $9{,}215$\,s of checker time
+(largest run $236$\,s, $1.0$\,GB) & Lean core's checker, 25 November 2026: $628$ by the strict driver
+(\texttt{c92230f0\dots}), the sub-list of template $208$ by the header-tolerant driver (\texttt{43465533\dots}; proof
+\texttt{d0e97e74\dots}) & Lean core's checker, 25 November 2026: $2{,}025/2{,}025$ by the strict driver
+(\texttt{c92230f0\dots})\\
+\midrule
+sizes & Proofs$^{\ddagger}$ from $68$ to $14{,}902{,}415{,}501$ bytes, $608{,}614{,}567{,}872$ bytes in all,
+uncompressed; $121$\,GB as zstd & $628$ full texts$^{\dagger}$: $921{,}043$ to $144{,}256{,}780$ bytes, $17{,}281{,}001{,}203$ in all; their
+proofs$^{\dagger}$: $13{,}067$ to $69{,}161{,}139$ bytes, $4{,}283{,}148{,}048$ in all & Texts$^{\dagger}$: $974{,}979$ to
+$9{,}061{,}381$ bytes, $11{,}756{,}649{,}601$ in all; proofs$^{\dagger}$: $248{,}289$ to $6{,}139{,}140$ bytes,
+$4{,}334{,}214{,}512$ in all\\
+\midrule
+where the proofs are kept (Section~\ref{sec:S-CERT.storage}) & Only in the owner's Drive archive since 2 December 2026
+(folder \texttt{n66-resolve-20261125}); the formulas on the workstation and in the archive
+(\texttt{n66-20261113}) & On the workstation and in the owner's Drive archive (\texttt{n66-20261113}) & On the
+workstation and in the owner's Drive archive (\texttt{fastbb-20261113}: $705+107$; \texttt{es308-20261114}:
+$1{,}213$). The $3{,}051$ output files of
+\cakelpr{} are in Git (FORMAL20261122\slash evidence\slash res118-rowblocks-e2)\\
+\midrule
+record files, formula by formula & N66N20261113\slash receipts\slash resolve-20261126: \texttt{certify\_all.jsonl},
+\texttt{leaves.tsv}, \texttt{m9\_join.txt}; LEANLRAT20261125\slash stream: \texttt{data/second.jsonl} & FORMAL20261122\slash n66-rowsvalid:
+\texttt{logs/cake.tsv}; FORMAL20261122\slash n66-l15-rows: \texttt{logs/m9rows.tsv}; LEANLRAT20261125: \texttt{data/results.jsonl},
+\texttt{data/special\_t208.json} & FORMAL20261122\slash res118-rowblocks: \texttt{logs/m9\_binding.tsv}; the re-check summaries
+(\texttt{f80a720e\dots}, \texttt{7b8d9eca\dots}) in ES307N20261118 and LO33N20261113\slash budget34\slash VERIFY307;
+LEANLRAT20261125: \texttt{data/results.jsonl}\\
+\end{longtable}
+}
+\footnotetext{The $105$ formulas had been certified earlier, in the cube campaign of 20--22 November 2026, and a
+separate verification step accepted them again with a fresh run of \cakelpr; in the words of the record, ``the second
+acceptance (vfy15) ran copies of the same tools'' (N66N20261113\slash cubes20261120). Those proofs were deleted on
+24 November 2026; their hashes are kept
+(\dirn{archive/es7-2026-10-19/results/N66N20261113/receipts/n66_cube_proofs_20261124.tsv}). The formulas were solved
+again on 25--26 November 2026 with the proofs kept: $8$ of the $105$ re-solved proofs are byte-identical to the deleted
+ones, and the other $97$ differ. The second checks of the table are of the re-solved proofs.}
+
+Two remarks on the second checks. Lean core's checker accepted $2{,}654$ proofs in $4{,}016$\,s of checker time in all,
+with a peak of $4.7$\,GB (LEANLRAT20261125); for each text, the driver printed it again with the frozen printer and
+required its SHA-256 to be the bound one, and required the proof's SHA-256 to be the recorded one. The streaming
+checker's runs of the table are those of its corrected binary; what both checks rest on, and that the corrected binary
+was not reviewed or fuzzed again, is in Remark~\ref{rem:S-VERDICT.secondcaveats}. A second check is never the
+certificate (Proposition~\ref{prop:S-VERDICT.second}, Section~\ref{sec:S-CERT.second}).
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.8\linewidth}@{}}
+\caption{The finite certificates of the chain of $\ES(8)\le302$ that were checked inside Lean: the budget-$69$
+tree and the six residual slices. Sources: ES302N20261124, \S\S3--6; FORMAL20261122\slash fv302 (README and the log of
+PLAN.md); FORMAL20261122\slash combined\slash REMAINS.md; FORMAL20261122\slash res-slices-fv (README, \texttt{data/audit-*.json},
+\texttt{data/inputs.json}); CLEANUP20261126; CLEANUP20261130.}
+\label{tab:I-C.trees302}\\
+\toprule
+item & as recorded\\
+\midrule
+\endfirsthead
+\toprule
+item & as recorded\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{2}{@{}l}{\emph{The budget-$69$ tree}}\\*
+what it asserts & No $0/1$ vector of holes on the $252$ balanced states with states $0$ and $1$ occupied and at most
+$69$ holes satisfies the $2{,}685$ geometric rows, the $446$ cuts, the Z-row and the Z$^\ast$-row, the last two at
+demand $16$ ($3{,}133$ rows; Section~\ref{sec:I-7}). Lean: \lean{E302ZZ.Final.excludes_69}, of type
+\lean{OmissionBalancedZZsN.ExcludesHoleBudgetZZsN}~\texttt{16 69}.\\
+size & $32{,}618$ files, about $32$\,GB; $87{,}902{,}270$ nodes, $43{,}967{,}444$ leaves; minimum margin $1$.\\
+identification & certificate digest (SHA-256 of the sorted per-file hashes) \texttt{b20cf244\dots}; master file
+\texttt{b156be6e\dots}; rows file of the search \texttt{9e2dc29a\dots}; list of contexts of the Lean export
+\texttt{5ac946fe\dots}.\\
+checks before Lean & Two checks of the project, each recomputing every leaf in exact integers, on 24 November 2026: an
+assembler with the tree checker (check A) and a checker that reads every file whole (check B, binary
+\texttt{951b90dc\dots}); both gave the result EXACT TREE with equal counts. Check A cannot be run again: it validated
+trees built from the raw output of the search, which was deleted on 24 November 2026, and never read the kept files;
+check B reads the kept files.\\
+Lean check & Exporter \texttt{6ae42d7a\dots}; $32{,}953$ chunk modules for the $32{,}618$ files, $32$ sub-roots, a
+root ($57$\,min $48$\,s) and the final module ($1$\,h $9$\,min $6$\,s), standard axioms. Accepted on 25 November 2026 by
+criteria registered before the run, by the project's own acceptance script; the record adds that the acceptance ``has
+had no independent review'' (ES302N20261124).\\
+where kept & The $32{,}618$ files: on the workstation and in the owner's Drive archive (\texttt{bal186-20261119}), and
+in the release \texttt{trees-302-20261126} of the owner's private archive repository ($46$ parts,
+$85{,}899{,}868{,}160$ bytes in all for its four archives; GitHub's SHA-256 of every part equals the local one). The
+$32{,}953$ generated chunk sources ($78.06$\,GiB) were deleted on 25 November 2026 after acceptance; the exporter
+regenerated $137$ modules of $83$ contexts byte for byte.\\
+\midrule
+\multicolumn{2}{@{}l}{\emph{The six residual slices}}\\*
+what they assert & For a budget $B$ and a number $T$: no $0/1$ vector of holes on the $154$ residual states with state
+$0$ occupied and at most $B$ holes satisfies the $2{,}650$ residual rows, the two rows $h(F)\ge T$ and
+$h(\mathrm{Lo})\ge B-T$, and the unit rows of the listed blocks, each of which asks for at least one hole in its
+support (Section~\ref{sec:I-7}). The six slices are listed in Table~\ref{tab:I-C.slices302}.\\
+\end{longtable}
+}
+
+{\footnotesize
+\begin{longtable}{@{}lllllrr@{}}
+\caption{The six residual slices of the chain of $\ES(8)\le302$, all Lean-checked with the standard axioms
+(FORMAL20261122\slash res-slices-fv, 26 November 2026). Each excludes the vectors described in
+Table~\ref{tab:I-C.trees302}, with the budget $B$, the number $T$ and the unit rows of its line. Leaves and chunk
+modules are the fields \texttt{leaves} and \texttt{modules} of the slices' audit files
+(\texttt{data/audit-*.json} of res-slices-fv).}
+\label{tab:I-C.slices302}\\
+\toprule
+Lean theorem & $B$ & $T$ & $B-T$ & unit rows & leaves & chunk modules\\
+\midrule
+\endfirsthead
+\toprule
+Lean theorem & $B$ & $T$ & $B-T$ & unit rows & leaves & chunk modules\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\lean{RS.s33_18} & $33$ & $18$ & $15$ & none & $1{,}907$ & $1$\\
+\lean{RS.s34_18} & $34$ & $18$ & $16$ & P, Q & $20{,}769$ & $4$\\
+\lean{RS.s34_19} & $34$ & $19$ & $15$ & P & $829{,}241$ & $148$\\
+\lean{RS.s35_18} & $35$ & $18$ & $17$ & P, Q & $206{,}049$ & $40$\\
+\lean{RS.s35_19} & $35$ & $19$ & $16$ & P, Q, U & $7{,}763{,}206$ & $1{,}411$\\
+\lean{RS.s35_20} & $35$ & $20$ & $15$ & P, Q, A & $119{,}054{,}033$ & $21{,}495$\\
+\end{longtable}
+}
+
+\paragraph{Notes to Table~\ref{tab:I-C.slices302}.} The trees are kept on the workstation and in the owner's Drive
+archive, in the folders \texttt{lo33-20261113} and \texttt{es308-20261114}; their master files are pinned by SHA-256 in
+\texttt{data/inputs.json} of res-slices-fv and, for the last two slices, in REMAINS.md (\texttt{249497e8\dots} and
+\texttt{71993a47\dots}). The release \texttt{trees-302-20261126} also holds the slice trees and inputs that the
+exporter of the slices reads (its archive \texttt{es308-runs-inputs}, CLEANUP20261126). Before they entered Lean, the
+trees of the last two slices were EXACT TREES, with $15{,}533{,}581$ and $238{,}116{,}145$ nodes (REMAINS.md). For these
+two slices REMAINS.md gives $7{,}763{,}207$ and $119{,}054{,}034$ leaves, one more than the audit files. For the last
+slice the record of its tree explains the difference: its count includes the pending branch ``state 0 missing'', which
+Lean discharges by a lemma (ES307N20261118, ``the state-0 convention''). The six audit files count $23{,}099$ chunk
+modules in all, while the record of the import closure counts $23{,}135$ generated modules of the slices
+(Table~\ref{tab:I-C.build302}); the records do not reconcile these two counts.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.76\linewidth}@{}}
+\caption{The Lean build of the end theorem of $\ES(8)\le302$ (26 November 2026). Sources:
+FORMAL20261122\slash combined (README, part~3; REMAINS.md; closure-src/README.md); \dirn{REVIEW.md}, \S\S3--5;
+STATUS20261127; CLEANUP20261130 and its \texttt{data/RESTORE.md}.}
+\label{tab:I-C.build302}\\
+\toprule
+item & as recorded\\
+\midrule
+\endfirsthead
+\toprule
+item & as recorded\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+end theorem & \lean{Combined.es302_verdicts} (with \lean{Combined.es304_verdicts} and
+\lean{Combined.residual_bound_118_verdicts}) in
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/src/Combined/ES302Final.lean}
+(\texttt{950be932\dots}).\\
+compile & Exit code $0$; $3$\,h $54$\,min $18$\,s wall; peak of anonymous and shared memory $5.0$\,GB. Three axiom
+guards (each theorem: \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}) and four examples that fix the types
+passed; the printed statement equals the one registered before the run.\\
+negative control & The same proof term stated for $301$ points fails with exactly one error, a type mismatch.\\
+statement audit & Six hypotheses for each of the three end theorems; none mentions the statement $N(8,6,6)\le B$,
+the budget-$69$ tree or a slice ($2$\,h $23$\,min $48$\,s).\\
+import audit & Closure of $69{,}731$ modules, one provider each; all $69{,}731$ compiled files equal their pinned
+SHA-256; the $15{,}205$ modules of the closure of the previous build are inside with the same files and hashes
+($4$\,min $20$\,s).\\
+sources of the closure & $4{,}811$ modules are public (the Lean toolchain v4.24.0, Mathlib \texttt{f897ebcf} and its
+packages); $427$ are in Git; $198$ are copied into \texttt{closure-src} of the record; $64{,}295$ are generated chunk
+modules, whose sources were deleted after acceptance: $32{,}953$ of the budget-$69$ tree, $23{,}135$ of the residual
+slices and $8{,}207$ of the budget-$67$ tree of the bound $\ES(8)\le304$, which the same module states. Their
+generators are in Git; byte-identical regeneration was tested on samples, not in full.\\
+compiled files & On the workstation ($264.0$\,GiB on 27 November 2026); the folders that hold them are also in the
+owner's Drive archive. The final check imports them pinned by SHA-256 and does not recompile them
+(Remark~\ref{rem:S-VERDICT.limits}). A restore of the chain from the archive is listed as ``Not tested''.\\
+cost of a rebuild & At least $675$ CPU-hours from the kept trees: $245$ for the budget-$69$ tree, $335$ for the slice
+$s_{35,20}$ and $72$ for the budget-$67$ tree, the other slices and the libraries not summed ($s_{35,19}$ alone took
+$22$) (\dirn{REVIEW.md}, \S4).\\
+\end{longtable}
+}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{What the inventory does not contain}\label{sec:I-C.gaps}
+
+\begin{enumerate}[label=(\arabic*)]
+\item The search data of the budget-$64$ tree (Table~\ref{tab:I-C.trees310}) are neither in Git nor in the owner's
+  Drive archive, and the frozen scripts of the run read them from a fixed directory of the machine that ran them. A
+  public deposit is planned (RESULTS.md, ``Re-running A1''; Section~\ref{sec:I-8}).
+\item None of the LRAT proofs of Table~\ref{tab:I-C.verdicts302} is public. The $105$ proofs of H-N66C exist only in
+  the owner's Drive archive, as one copy at one provider (Section~\ref{sec:S-CERT.storage}).
+\item The re-check tables behind the $2{,}025$ verdicts of H-ROWS record, for each job, the verdict line and the hashes
+  of formula and proof, but not the SHA-256 of the \cakelpr{} binary or the version of the solver.
+\item Check A of the budget-$69$ tree cannot be run again (Table~\ref{tab:I-C.trees302}); the tree's other checks and its
+  Lean check read the kept files.
+\item The records cited here report no replay of either final Lean environment by an independent kernel checker. The
+  proof of $\ES(8)\le302$ was built once, on one machine (\dirn{REVIEW.md}, \S5).
+\item Where records count the same object differently, the tables print one count and give its source: $437{,}579$
+  leaves of the residual tree of $\ES(8)\le310$ against $437{,}580$ of the stored tree; the counts of the slices in the
+  notes to Table~\ref{tab:I-C.slices302}; and $32{,}953$ generated modules for the $32{,}618$ files of the
+  budget-$69$ tree.
+\item No person has reviewed the proof of $\ES(8)\le302$ or either checker of its second checks
+  (\dirn{REVIEW.md}, \S5). Nothing in this appendix has been refereed.
+\end{enumerate}

@@ -1,0 +1,715 @@
+% III-A.tex -- Paper III, appendix: certificate inventory for RESULTS.md rows D1, D2 and D11 (unit III-A).
+% Writer draft of 4 December 2026. Main.tex has switched to \appendix before this file.
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md rows D1, D2, D11 (lines 154, 155, 164) and the status-label legend (lines 33-58);
+%   R/C6UPPER/README.md (sections 3, 3b, 5-8); R/C6UPPER/receipts/c6upper_proofs_20261124.tsv;
+%   R/C6UPPER/receipts/resolve-20261126/ (README.md, certify_all.jsonl, joins.txt, zst_roundtrip.tsv, PLAN.md);
+%   R/C6UPPER/replay-2026-11-06/ (README.md, results.tsv); R/C6UPPER/noty12-2026-11-06/ (README.md, results.tsv);
+%   R/C6UPPER/logs/cake.txt, encb_cake.txt (the solve-time logs of 3 Nov: cube labels and verdict lines only);
+%   R/ENCBLEAN/README.md (section M9), R/ENCBLEAN/logs/m9_review_fix_hash_binding.log, R/ENCBLEAN/EncB/Cover.lean:46-115,
+%   R/ENCBLEAN/EncB/Render.lean:152, R/ENCBLEAN/EncB/Coded.lean:300-333, R/ENCBLEAN/geo/ES8Geo/Main.lean:95-127,
+%   R/ENCBLEAN/geo/ES8Geo/Audit.lean:17;
+%   R/RECERT20261125/README.md and data/ (certify.jsonl, regen.log, proofs_zst.sha256, d2_lean_print_time.txt,
+%   B_m7K8t10.cake.out, run.log); R/FORMAL20261122/sevenfold/README.md, logs/hash7810.log, src/Geo7/Main7.lean:56-108,
+%   src/EncBO/Compose7.lean:51; R/C7UPPER/README.md (section 3); R/C6C7REVIEW/replay.json;
+%   R/OCT9LEAN20261201/README.md (sections 1-10), data/ (results.jsonl, recheck.jsonl, e1.out, oct9.sha256,
+%   tools.sha256), logs/cubes.out, controls/Ctl.lean, controls/Bad4.lean, src/Oct9/Main.lean, Defs.lean, Encode.lean,
+%   Sound.lean, CubeMain.lean;
+%   R/LEANLRAT20261125/stream/README.md and data/ (second.jsonl, sym.jsonl, join.out);
+%   R/LBK9OCT20261111/README.md and receipts/resolve-20261201/README.md;
+%   R/CLEANUP20261130/README.md (sections 1, 2, 4, 6, 8).
+% Generated rows: the rows of the tables tab:III-A.d1c, tab:III-A.d1n and tab:III-A.d11 were written by a script
+%   (build/III-A/gen/make_rows.py) from R/C6UPPER/receipts/resolve-20261126/certify_all.jsonl, the positions and units
+%   in R/ENCBLEAN/logs/m9_review_fix_hash_binding.log, and R/OCT9LEAN20261201/data/results.jsonl and logs/cubes.out.
+%   The script checked that every verdict line is exact, that the formula hash of each encoder-B cube equals the hash of
+%   the text printed by the Lean printer for the same cube, and that the D11 cube ids follow the Lean list.
+%   Sums and ranges stated "from the file" were computed from these files.
+% refs out: thm:III-5.1 (Theorem III.1, row D1), thm:III-6.1 (Theorem III.2, row D2), thm:III-10.1 (Theorem III.12,
+%   row D11), sec:III-10, sec:III-B
+% refs to shared blocks (input by units III-2 and III-4 of this paper): sec:S-CERT, sec:S-CERT.unsat,
+%   sec:S-CERT.lratcheck, sec:S-CERT.second, sec:S-CERT.storage, sec:S-CERT.tables, sec:S-VERDICT, sec:S-VERDICT.second,
+%   def:S-VERDICT.forms, def:S-VERDICT.normal, lem:S-VERDICT.normal, lem:S-VERDICT.bridge, prop:S-VERDICT.links,
+%   rem:S-VERDICT.chain, rem:S-VERDICT.e3, rem:S-VERDICT.secondcaveats, tab:S-VERDICT.trust, def:S-ENCB.formula,
+%   def:S-ENCB.polar, def:S-ENCB.cubes, lem:S-ENCB.cover, lem:S-ENCB.texts, rem:S-ENCB.encA
+% Labels defined here: sec:III-A, sec:III-A.d1, sec:III-A.d2, sec:III-A.d11, sec:III-A.history, sec:III-A.files,
+%   tab:III-A.families, tab:III-A.d1c, tab:III-A.d1n, tab:III-A.d2, tab:III-A.d11, tab:III-A.files, tab:III-A.lean,
+%   lem:III-A.index, lem:III-A.oct9cubes, rem:III-A.kinds, rem:III-A.windows.
+% Lean names appear only in status lines and in the tables tab:III-A.lean (map) and tab:III-A.files.
+
+\section{Certificate inventory}\label{sec:III-A}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This appendix lists the certificates of the SAT verdicts on which three results of this paper rest: the upper bound
+of Theorem~\ref{thm:III-5.1} (row D1 of the repository's index \dirn{RESULTS.md}, sixfold symmetry), the upper bound
+of Theorem~\ref{thm:III-6.1} (row D2, sevenfold symmetry) and Theorem~\ref{thm:III-10.1} (row D11, eightfold sets of
+$128$ points without a convex $9$-gon). The lower bounds of rows D1 and D2 are explicit point sets, checked by exact
+computation and, for one set of each row, by the Lean kernel; their data are in Appendix~\ref{sec:III-B}.
+
+The entries follow Section~\ref{sec:S-CERT.tables}. The formulas whose verdicts enter one hypothesis of a Lean
+theorem, or one step of a written argument, form a \emph{family}, and each family has one entry: what the formulas
+say, the program that writes them and their number; the solver and its version, the \cakelpr{} build and the number of
+exact verdict lines; the second checks, re-checks and re-solves, with their dates; where the proofs are kept, in the
+four ways of Section~\ref{sec:S-CERT.storage}; and the files of the records that list, formula by formula, the hashes of
+formula and proof and the verdict (Table~\ref{tab:III-A.files}). Certified files, verdict lines, bindings, second
+checks, re-checks and re-solves are meant as in Section~\ref{sec:S-CERT}. How a verdict enters a Lean theorem as a
+hypothesis, and the trust items (E1)--(E6) between a certified file and that hypothesis, are described in
+Section~\ref{sec:S-VERDICT}; Table~\ref{tab:III-A.lean} names the Lean declarations that this appendix refers to.
+
+\paragraph{Conventions.} A hash is a SHA-256 digest; the text and the tables print its leading eight hexadecimal
+digits, and the full digests are in the record files of Table~\ref{tab:III-A.files}. The size of a proof is the number
+of bytes of the LRAT proof as the checker read it, uncompressed; the proofs are stored compressed with zstd. Times of
+day are in Korean standard time (KST), as in the records, unless marked UTC. Times and memory show what a check costs;
+they are not part of any certificate. Every number below is copied from the record named, or, where this is said,
+counted or summed from its files. Every statement about a run is what the record reports; nothing was run again for
+this paper. Records are directories under \dirn{archive/es7-2026-10-19/results} of the repository~\cite{Supp}; each is
+given once with its full path and afterwards by its directory name, and a section sign after a record's name refers to
+the sections of its \texttt{README.md}.
+
+Table~\ref{tab:III-A.families} gives an overview. Three families are the hypotheses of the Lean theorems: the $64$
+cube texts of encoder~B for row D1, the one text of encoder~B for row D2 and the $38$ cube texts of row D11. The
+verdicts of encoder~A for rows D1 and D2 are cross-checks, used by no Lean theorem (Remark~\ref{rem:S-ENCB.encA}).
+Earlier checks of the same formulas, and the verdicts of earlier formulas, are in Section~\ref{sec:III-A.history}.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.235\linewidth}r>{\raggedright\arraybackslash}p{0.075\linewidth}l>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.115\linewidth}@{}}
+\toprule
+row & formulas & number & CaDiCaL & \cakelpr{} & exact verdict lines & second check & where the proofs are\\
+\midrule
+D1 & encoder~B: $F_B(6,8,11)\wedge C_i$, $i<64$; hypothesis of the Lean theorem & $64$ & 2.1.3 & \texttt{c14ff498} & $64$, 26 Nov & \texttt{lrats}, $64$ of $64$, 30 Nov & Drive only\\
+D1 & encoder~A: base, $Y(1,2)$ and a pattern; cross-check & $32$ & 2.1.3 & \texttt{c14ff498} & $32$, 26 Nov & \texttt{lrats}, $32$ of $32$, 30 Nov & Drive only\\
+D2 & encoder~B: $F_B(7,8,10)$; hypothesis of the Lean theorem & $1$ & 2.1.3 & \texttt{c14ff498} & $1$, 25 Nov & \texttt{lrats}, $1$ of $1$, 30 Nov & Drive only\\
+D2 & encoder~A: base and $H(1)$; cross-check & $1$ & 3.0.1 & macOS & $1$, 2--3 Nov (UTC); again 4 Nov & none & outside Git\\
+D11 & the texts $s_q$ of the $38$ cubes $q$; hypothesis of the Lean theorem & $38$ & 2.1.3 & \texttt{c14ff498} & $38$, 1 Dec; re-check $38$, 2 Dec & \texttt{lrats} on restrictions, $38$ of $38$, 1 Dec & workstation and Drive\\
+\bottomrule
+\end{tabular}
+\caption{The families of verdicts of rows D1, D2 and D11, all in 2026. ``\cakelpr'': the leading digits of the SHA-256
+of the checker's binary; \texttt{c14ff498} is the build of the project's Linux workstation. ``macOS'': the \cakelpr{} of
+the macOS machine; its log of 2--3 November names no binary, and the check of 4 November used the build
+\texttt{2fee767a\dots}, which, in the words of RECERT20261125, was ``never reproduced from source''
+(Section~\ref{sec:S-CERT.unsat}, item (d)). ``\texttt{lrats}'': the streaming LRAT checker proved sound in Lean (Section~\ref{sec:S-VERDICT.second}).
+``Drive'': the owner's private Google Drive archive, way (iii) of Section~\ref{sec:S-CERT.storage}; none of these
+proofs is public. The entries are explained in Sections~\ref{sec:III-A.d1}--\ref{sec:III-A.d11}.}
+\label{tab:III-A.families}
+\end{table}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Row D1: ninety-six cube verdicts}\label{sec:III-A.d1}
+
+RESULTS.md, row D1, Status: ``Upper bound: CERTIFIED again since 26 Nov, proofs kept. All 96 cube proofs, deleted on
+24 Nov after two cake\_lpr acceptances each, were re-solved from the kept CNFs; cake\_lpr accepted 96 of 96'' and
+``The verdicts are bound to the hashes of formula and proof,
+for two separately implemented encoders, on the Lean-checked layer reduction: encoder B's formula by 64 cube verdicts,
+encoder A's by 32 under a symmetry-breaking unit.'' The record of the certificates is
+\dirn{archive/es7-2026-10-19/results/C6UPPER}.
+
+\paragraph{Encoder~B: the formulas.} Let $F_B=F_B(6,8,11)$ be encoder~B's formula of type $(6,8,11)$
+(Definition~\ref{def:S-ENCB.formula}), and let $C_0,\dots,C_{63}$ be its $64$ cubes: the sign patterns of the variables
+$Y(1,2)$, $Y(1,3)$, $Y(1,4)$, $Y(2,3)$, $Y(2,4)$, $Y(3,4)$, which are the DIMACS variables $1,2,3,10,11,18$ of $F_B$,
+in the order of Definition~\ref{def:S-ENCB.cubes}. The formula of the cube $C_i$ is $F_B\wedge C_i$, and its printed
+text is $\mathrm{text}_i=\mathrm{text}(\nu_{6,8,11},F_B\wedge C_i)$ (Lemma~\ref{lem:S-ENCB.texts}). Each
+$\mathrm{text}_i$ has the header \texttt{p cnf 78059 2387089}: the $2{,}387{,}083$ clauses of $F_B$ followed by the six
+unit clauses of $C_i$, over $78{,}059$ variables; it has between $58{,}618{,}884$ and $58{,}618{,}890$ bytes. The text
+of $F_B$ alone has the header \texttt{p cnf 78059 2387083}, $58{,}618{,}857$ bytes and the hash \texttt{479e31a9\dots}.
+
+The certified files were written by programs of C6UPPER: the base formula by the generator
+\dirn{archive/es7-2026-10-19/results/C6UPPER/encb/gen_b2.py} on input $(6,8,11)$; the $32$ cubes with the unit
+$Y(1,2)$ by \dirn{archive/es7-2026-10-19/results/C6UPPER/tools/mkcubes.py}, which writes the base formula with an
+adjusted header followed by the six unit lines; and the $32$ cubes with $\neg Y(1,2)$, in the same layout, by the script
+of the run for that half on 6 November 2026 (C6UPPER/noty12-2026-11-06). That these files are the texts of the Lean
+theorem is trust item (E1). A compiled Lean program of the record
+\dirn{archive/es7-2026-10-19/results/ENCBLEAN} printed $\mathrm{text}_i$ for every $i<64$, and the hash of each printed
+text equals that of the certified file of the same cube: $64$ of $64$, and with the text of $F_B$ and three texts of
+other types, $68$ of $68$ (ENCBLEAN, section M9). For the files solved again on 26 November this was compared once
+more, cube by cube (C6UPPER/receipts/resolve-20261126). The comparison rests on running compiled code and on SHA-256;
+it is not a Lean theorem (Table~\ref{tab:S-VERDICT.trust}).
+
+The records name a cube of encoder~B by a letter, \texttt{c} if its literal on $Y(1,2)$ is positive and \texttt{n} if it
+is negative, followed by five binary digits for $Y(1,3)$, $Y(1,4)$, $Y(2,3)$, $Y(2,4)$, $Y(3,4)$, the digit $1$ for a
+positive literal. The Lean hypothesis is stated for the members of a list of cubes; the next lemma gives the position
+of each named cube in that list.
+
+\begin{lemma}[positions of the sixfold cubes]\label{lem:III-A.index}
+Let $(v_1,\dots,v_6)=(1,2,3,10,11,18)$. For $0\le i<64$ write $i=\sum_{k=1}^{6}b_k2^{6-k}$ with $b_k\in\{0,1\}$. Then
+the cube $C_i$ consists of the six literals $(-1)^{b_k}v_k$, $k=1,\dots,6$. Hence $C_i$ is the cube whose name, read as
+a binary number of six digits with \texttt{c} read as $1$ and \texttt{n} as $0$, is $63-i$. In particular $C_0$ is
+\texttt{c11111}, $C_{31}$ is \texttt{c00000}, $C_{32}$ is \texttt{n11111} and $C_{63}$ is \texttt{n00000}.
+\end{lemma}
+\statusline{\WrittenProof{}; the lemma is not a Lean theorem. When the compiled printer of ENCBLEAN printed the $64$
+texts by position, it reported for each position the units of its cube, in agreement with the lemma (computational
+evidence, the hash-binding log of ENCBLEAN). The Lean theorems quantify over the members of the list, not over
+positions, and do not use the lemma}{none; the lemma is about the definitions \lean{EncB.signPatterns} and
+\lean{EncB.cubes64}}{\dirn{archive/es7-2026-10-19/results/ENCBLEAN}}
+
+\begin{proof}
+By Definition~\ref{def:S-ENCB.cubes}, the list of sign patterns of $(v_1,\dots,v_n)$ is, for $n=0$, the list whose
+only member is the empty pattern, and, for $n\ge1$, the list of the patterns of $(v_2,\dots,v_n)$, each preceded by
+$+v_1$, followed by the same patterns, each preceded by $-v_1$. We show by induction on $n$ that the pattern at position
+$j$, $0\le j<2^n$, counted from $0$, is $((-1)^{b_1}v_1,\dots,(-1)^{b_n}v_n)$, where $j=\sum_{k=1}^{n}b_k2^{n-k}$ with
+$b_k\in\{0,1\}$. For $n=0$ there is one position and nothing to show. Let $n\ge1$. The positions $j<2^{n-1}$ are those
+with $b_1=0$; they carry $+v_1$ followed by the pattern of $(v_2,\dots,v_n)$ at position $j=\sum_{k=2}^{n}b_k2^{n-k}$.
+The positions $j\ge2^{n-1}$ are those with $b_1=1$; they carry $-v_1$ followed by the pattern at position
+$j-2^{n-1}=\sum_{k=2}^{n}b_k2^{n-k}$. By the induction hypothesis that pattern is
+$((-1)^{b_2}v_2,\dots,(-1)^{b_n}v_n)$ in both cases. For $n=6$ and $(v_1,\dots,v_6)=(1,2,3,10,11,18)$ this is the
+statement about $C_i$. The $k$-th digit of the name of $C_i$ is $1$ exactly when its $k$-th literal is positive, that is, when
+$b_k=0$. So the name, read in binary, is $\sum_{k=1}^{6}(1-b_k)2^{6-k}=63-i$.
+\end{proof}
+
+\begin{remark}[two kinds of cubes]\label{rem:III-A.kinds}
+The variable $Y(i,j)$ is meant as $i\prec j$, which for the model of a polar labelling means $\psi_i<\psi_j$
+(Definitions~\ref{def:S-ENCB.formula} and~\ref{def:S-ENCB.polar}); so a cube prescribes, for each pair of the layers
+$1,2,3,4$, which of the two phases is smaller. Exactly $4!=24$ of the $64$ cubes agree with a strict
+order of $\psi_1,\dots,\psi_4$, one for each order, twelve with $Y(1,2)$ and twelve with $\neg Y(1,2)$. We call them
+\emph{phase-order cubes} and write the order by its indices, for example $4{<}3{<}1{<}2$. A relation that compares every
+two of four elements and contains no cycle of length three is a strict order; so each of the other $40$ cubes prescribes
+such a cycle on three layers $i<j<l$, either $Y(i,j)$, $Y(j,l)$ and $\neg Y(i,l)$ or $\neg Y(i,j)$, $\neg Y(j,l)$ and
+$Y(i,l)$. Each of these two triples of unit clauses falsifies a phase-order clause of family (F1) of $F_B$, so the
+formula of such a cube is refuted by unit propagation alone. In the records these \emph{contradictory} cubes take about a
+second each and have the smallest proofs (Tables~\ref{tab:III-A.d1c} and~\ref{tab:III-A.d1n}). This is a written
+observation, not refereed; no proof uses it, since every cube has a verdict of its own.
+\end{remark}
+
+\paragraph{Encoder~A: the formulas.} The other $32$ verdicts of the row are for encoder~A, the separately implemented
+generator \dirn{archive/es7-2026-10-19/results/C7UPPER/gen.py} (Remark~\ref{rem:S-ENCB.encA}). Its base formula of
+type $(6,8,11)$ has $78{,}059$ variables and $2{,}387{,}083$ clauses, and the hash \texttt{542c8a3a\dots}; in it
+$Y(1,2)$ is the variable $7{,}635$, and $Y(1,3)$, $Y(1,4)$, $Y(2,3)$, $Y(2,4)$, $Y(3,4)$ are the variables $7{,}636$,
+$7{,}637$, $7{,}644$, $7{,}645$, $7{,}652$ (C6UPPER, \S3). Each of its $32$ cube formulas is the base formula followed by
+the unit clause $Y(1,2)$ and the five unit clauses of one sign pattern of these five variables, written by
+\dirn{archive/es7-2026-10-19/results/C6UPPER/tools/mkcubes.py}. The records give them the names of encoder~B's cubes with
+$Y(1,2)$, and Table~\ref{tab:III-A.d1c} lists both encoders' cubes of the same name in one row. Twelve of them are the
+phase-order cubes with $\psi_1<\psi_2$ and twenty contradict transitivity together with $Y(1,2)$ (C6UPPER, \S3).
+Encoder~A has no Lean counterpart. With the written soundness proof of the draft preprint P1 and the reflection argument
+that justifies the unit $Y(1,2)$~\cite[\dirn{archive/es7-2026-10-19/results/WRITEUP/P1}]{Repo}, these $32$ verdicts give
+the sixfold bound a second time. RESULTS.md, row D1: ``Encoder A's soundness is a written proof, not refereed, with the
+gaps (G1)--(G4) listed in P1.''
+
+\paragraph{The verdicts.} The current certificates are those of a re-solve on 26 November 2026, recorded in
+\dirn{archive/es7-2026-10-19/results/C6UPPER/receipts/resolve-20261126}. Each of the $96$ formulas, kept since
+6 November, was hashed again and compared with its receipt, solved by CaDiCaL~\cite{CaDiCaL} version 2.1.3 with LRAT
+output~\cite{LRAT17}, and checked by \cakelpr{}~\cite{CakeLPR} build \texttt{c14ff498\dots} with a heap of
+$8{,}000$\,MB; a verdict counted only on the exact line \texttt{s VERIFIED UNSAT}. All $96$ outputs have that line, from
+06:54:07 to 12:32:38 on 26 November; the runs took $17.1$ hours of CaDiCaL and $1.2$ hours of \cakelpr{} time in all.
+Every formula hash equals its receipt's, and every proof hash equals the recorded hash of the proof that had been
+accepted on 6 November and deleted on 24 November: CaDiCaL wrote the same proofs again, byte for byte
+(Section~\ref{sec:III-A.history}). The $96$ proofs are $69$ distinct files: $15$ proof files serve $2$ or $4$ cubes
+each, cubes with different formulas and the same proof bytes, and each such cube was checked by \cakelpr{} against its
+own formula (record file \texttt{joins.txt}). Tables~\ref{tab:III-A.d1c} and~\ref{tab:III-A.d1n} list the $96$
+formulas, proofs and proof sizes. Counted from the record's file \texttt{certify\_all.jsonl}: the phase-order cubes took
+$1{,}310$ to $2{,}162$\,s of CaDiCaL time each, with proofs of $3.65$ to $5.36$\,GB, and the contradictory cubes at most
+$1$\,s each, with proofs of about $40$\,MB (encoder~B) and $7$\,MB (encoder~A). The record gives $162.8$\,GB for the $96$
+proofs and $41$\,GB for them compressed.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}rllllrllr@{}}
+\caption{The $32$ cubes of row D1 with $Y(1,2)$, for both encoders. $i$: the position of encoder~B's cube in the list
+of the Lean hypothesis (Lemma~\ref{lem:III-A.index}); encoder~A has no such list. ``order'': the order of
+$\psi_1,\dots,\psi_4$ that the cube prescribes, by indices, or --- for a contradictory cube
+(Remark~\ref{rem:III-A.kinds}). ``formula'', ``proof'': leading digits of the SHA-256 of the certified cube file and of
+the LRAT proof accepted on 26 November 2026; ``bytes'': the size of that proof. Equal proof hashes in one column mark a
+proof file that serves several cubes. Generated from \dirn{certify\_all.jsonl} of
+C6UPPER/receipts/resolve-20261126.}\label{tab:III-A.d1c}\\
+\toprule
+& & & \multicolumn{3}{c}{encoder~B} & \multicolumn{3}{c}{encoder~A}\\
+\cmidrule(lr){4-6}\cmidrule(l){7-9}
+$i$ & cube & order & formula & proof & bytes & formula & proof & bytes\\
+\midrule
+\endfirsthead
+\toprule
+$i$ & cube & order & formula & proof & bytes & formula & proof & bytes\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+0 & \texttt{c11111} & $1{<}2{<}3{<}4$ & \texttt{0fa206f7} & \texttt{b3cc4b51} & $5{,}235{,}816{,}819$ & \texttt{e5854419} & \texttt{b666f7c3} & $5{,}253{,}943{,}551$\\
+1 & \texttt{c11110} & $1{<}2{<}4{<}3$ & \texttt{20587c9f} & \texttt{a24719ab} & $4{,}927{,}343{,}227$ & \texttt{53bb2a19} & \texttt{c72fd8d4} & $4{,}988{,}934{,}260$\\
+2 & \texttt{c11101} & --- & \texttt{2d7d0cc6} & \texttt{b878027c} & $39{,}778{,}615$ & \texttt{4761ce23} & \texttt{9b4e18e6} & $6{,}871{,}875$\\
+3 & \texttt{c11100} & $1{<}4{<}2{<}3$ & \texttt{62f92edd} & \texttt{7da1e009} & $3{,}652{,}206{,}850$ & \texttt{98f9e972} & \texttt{eddc6c05} & $3{,}982{,}770{,}516$\\
+4 & \texttt{c11011} & $1{<}3{<}2{<}4$ & \texttt{32bdbdc2} & \texttt{f0598e6b} & $4{,}146{,}977{,}632$ & \texttt{8789c9f2} & \texttt{2fca62e2} & $4{,}487{,}728{,}794$\\
+5 & \texttt{c11010} & --- & \texttt{e5839d1f} & \texttt{b32a1649} & $39{,}778{,}032$ & \texttt{d2b833c1} & \texttt{3c1a5f66} & $6{,}872{,}351$\\
+6 & \texttt{c11001} & $1{<}3{<}4{<}2$ & \texttt{903f8aee} & \texttt{4fc2c109} & $4{,}213{,}781{,}310$ & \texttt{6235587d} & \texttt{2138536b} & $4{,}551{,}596{,}279$\\
+7 & \texttt{c11000} & $1{<}4{<}3{<}2$ & \texttt{560a5f79} & \texttt{cacc217c} & $4{,}531{,}800{,}506$ & \texttt{153f913a} & \texttt{9367a488} & $3{,}869{,}990{,}334$\\
+8 & \texttt{c10111} & --- & \texttt{a5b4c38c} & \texttt{0dbdc02f} & $39{,}780{,}413$ & \texttt{21e74a24} & \texttt{af78004e} & $6{,}872{,}515$\\
+9 & \texttt{c10110} & --- & \texttt{552628c3} & \texttt{0dbdc02f} & $39{,}780{,}413$ & \texttt{34e3f7a2} & \texttt{af78004e} & $6{,}872{,}515$\\
+10 & \texttt{c10101} & --- & \texttt{5bfddfed} & \texttt{171478fe} & $39{,}780{,}433$ & \texttt{93f3cbb3} & \texttt{acf72bdb} & $6{,}872{,}535$\\
+11 & \texttt{c10100} & $4{<}1{<}2{<}3$ & \texttt{e2afaf9c} & \texttt{afbc5c89} & $4{,}754{,}951{,}869$ & \texttt{af394b04} & \texttt{9d8d418b} & $4{,}384{,}791{,}823$\\
+12 & \texttt{c10011} & --- & \texttt{e9ff2db2} & \texttt{4581a9ca} & $39{,}779{,}086$ & \texttt{87033166} & \texttt{8b9ae8f1} & $6{,}872{,}368$\\
+13 & \texttt{c10010} & --- & \texttt{34e29e7d} & \texttt{4581a9ca} & $39{,}779{,}086$ & \texttt{f3a61a8f} & \texttt{8b9ae8f1} & $6{,}872{,}368$\\
+14 & \texttt{c10001} & --- & \texttt{d13c1912} & \texttt{44015f40} & $39{,}779{,}106$ & \texttt{2cabade9} & \texttt{5c19f65e} & $6{,}872{,}388$\\
+15 & \texttt{c10000} & $4{<}1{<}3{<}2$ & \texttt{6d3767df} & \texttt{5b7f8c34} & $3{,}979{,}027{,}273$ & \texttt{9379eb4b} & \texttt{4ef2cfb0} & $4{,}078{,}560{,}263$\\
+16 & \texttt{c01111} & --- & \texttt{4d3d4a0d} & \texttt{8cb5dbd2} & $39{,}771{,}322$ & \texttt{6511fcda} & \texttt{4dcb7180} & $6{,}865{,}552$\\
+17 & \texttt{c01110} & --- & \texttt{89be9ca6} & \texttt{8cb5dbd2} & $39{,}771{,}322$ & \texttt{1b0c50fe} & \texttt{4dcb7180} & $6{,}865{,}552$\\
+18 & \texttt{c01101} & --- & \texttt{bc78f9d6} & \texttt{8cb5dbd2} & $39{,}771{,}322$ & \texttt{1ff7d3d3} & \texttt{4dcb7180} & $6{,}865{,}552$\\
+19 & \texttt{c01100} & --- & \texttt{c7ba9ad2} & \texttt{8cb5dbd2} & $39{,}771{,}322$ & \texttt{5f24c5fd} & \texttt{4dcb7180} & $6{,}865{,}552$\\
+20 & \texttt{c01011} & $3{<}1{<}2{<}4$ & \texttt{b8fde94c} & \texttt{0381e5d5} & $4{,}430{,}070{,}763$ & \texttt{ccb712e4} & \texttt{d3819218} & $4{,}385{,}350{,}511$\\
+21 & \texttt{c01010} & --- & \texttt{aa729a98} & \texttt{503db12a} & $39{,}778{,}917$ & \texttt{be993688} & \texttt{2c84e247} & $6{,}873{,}817$\\
+22 & \texttt{c01001} & $3{<}1{<}4{<}2$ & \texttt{46373120} & \texttt{41775291} & $3{,}954{,}721{,}072$ & \texttt{bea18750} & \texttt{aa64afa7} & $4{,}169{,}919{,}066$\\
+23 & \texttt{c01000} & --- & \texttt{a77aaf7b} & \texttt{5f20aa1a} & $39{,}778{,}294$ & \texttt{5b5f1464} & \texttt{cd3f0f39} & $6{,}873{,}007$\\
+24 & \texttt{c00111} & --- & \texttt{75ab435a} & \texttt{94913b2e} & $39{,}771{,}081$ & \texttt{26a5f8d7} & \texttt{da2179cb} & $6{,}864{,}520$\\
+25 & \texttt{c00110} & --- & \texttt{43a6d20e} & \texttt{94913b2e} & $39{,}771{,}081$ & \texttt{e23bb96f} & \texttt{da2179cb} & $6{,}864{,}520$\\
+26 & \texttt{c00101} & --- & \texttt{51c8a0c3} & \texttt{94913b2e} & $39{,}771{,}081$ & \texttt{d32d25ae} & \texttt{da2179cb} & $6{,}864{,}520$\\
+27 & \texttt{c00100} & --- & \texttt{67bd7187} & \texttt{94913b2e} & $39{,}771{,}081$ & \texttt{ecbf3935} & \texttt{da2179cb} & $6{,}864{,}520$\\
+28 & \texttt{c00011} & --- & \texttt{28674d8c} & \texttt{637e640a} & $39{,}771{,}101$ & \texttt{93f3523a} & \texttt{f2d85a4d} & $6{,}864{,}540$\\
+29 & \texttt{c00010} & --- & \texttt{311ffa98} & \texttt{637e640a} & $39{,}771{,}101$ & \texttt{ce082c44} & \texttt{f2d85a4d} & $6{,}864{,}540$\\
+30 & \texttt{c00001} & $3{<}4{<}1{<}2$ & \texttt{acc3782c} & \texttt{c6ce85da} & $4{,}708{,}665{,}706$ & \texttt{ef59da1b} & \texttt{ae948f6e} & $4{,}415{,}018{,}497$\\
+31 & \texttt{c00000} & $4{<}3{<}1{<}2$ & \texttt{206f2b4f} & \texttt{ecea6c27} & $4{,}492{,}377{,}983$ & \texttt{85485df7} & \texttt{4774604b} & $3{,}982{,}645{,}312$\\
+\end{longtable}}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}rllllr@{}}
+\caption{The $32$ cubes of row D1 with $\neg Y(1,2)$ (encoder~B only), with the columns of
+Table~\ref{tab:III-A.d1c}. Generated from \dirn{certify\_all.jsonl} of C6UPPER/receipts/resolve-20261126.}
+\label{tab:III-A.d1n}\\
+\toprule
+$i$ & cube & order & formula & proof & bytes\\
+\midrule
+\endfirsthead
+\toprule
+$i$ & cube & order & formula & proof & bytes\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+32 & \texttt{n11111} & $2{<}1{<}3{<}4$ & \texttt{efdf4681} & \texttt{6bb86d5f} & $4{,}642{,}713{,}537$\\
+33 & \texttt{n11110} & $2{<}1{<}4{<}3$ & \texttt{58c24c0d} & \texttt{44092acf} & $4{,}196{,}410{,}590$\\
+34 & \texttt{n11101} & --- & \texttt{f4143315} & \texttt{84e0192f} & $39{,}770{,}051$\\
+35 & \texttt{n11100} & --- & \texttt{8d2166fc} & \texttt{84e0192f} & $39{,}770{,}051$\\
+36 & \texttt{n11011} & --- & \texttt{1095c73e} & \texttt{62e58c28} & $39{,}770{,}031$\\
+37 & \texttt{n11010} & --- & \texttt{59230b01} & \texttt{62e58c28} & $39{,}770{,}031$\\
+38 & \texttt{n11001} & --- & \texttt{293e387c} & \texttt{62e58c28} & $39{,}770{,}031$\\
+39 & \texttt{n11000} & --- & \texttt{a312feb8} & \texttt{62e58c28} & $39{,}770{,}031$\\
+40 & \texttt{n10111} & --- & \texttt{4c6fd46e} & \texttt{1d38254d} & $39{,}778{,}750$\\
+41 & \texttt{n10110} & $2{<}4{<}1{<}3$ & \texttt{57aea44c} & \texttt{fbefb536} & $4{,}160{,}540{,}922$\\
+42 & \texttt{n10101} & --- & \texttt{252ae83b} & \texttt{32aa26cb} & $39{,}779{,}546$\\
+43 & \texttt{n10100} & $4{<}2{<}1{<}3$ & \texttt{96161b8e} & \texttt{bc062bbc} & $4{,}877{,}416{,}808$\\
+44 & \texttt{n10011} & --- & \texttt{6079d715} & \texttt{dd7b24ad} & $39{,}771{,}102$\\
+45 & \texttt{n10010} & --- & \texttt{8f114891} & \texttt{dd7b24ad} & $39{,}771{,}102$\\
+46 & \texttt{n10001} & --- & \texttt{988ab6f6} & \texttt{dd7b24ad} & $39{,}771{,}102$\\
+47 & \texttt{n10000} & --- & \texttt{b5cc9acd} & \texttt{dd7b24ad} & $39{,}771{,}102$\\
+48 & \texttt{n01111} & $2{<}3{<}1{<}4$ & \texttt{b5c41bb2} & \texttt{4d65aa3e} & $4{,}095{,}917{,}163$\\
+49 & \texttt{n01110} & --- & \texttt{8dd7fa5b} & \texttt{774d4fbe} & $39{,}778{,}110$\\
+50 & \texttt{n01101} & --- & \texttt{54d7b613} & \texttt{86732bb8} & $39{,}778{,}090$\\
+51 & \texttt{n01100} & --- & \texttt{32da787e} & \texttt{86732bb8} & $39{,}778{,}090$\\
+52 & \texttt{n01011} & $3{<}2{<}1{<}4$ & \texttt{b32a2358} & \texttt{c9441a02} & $5{,}239{,}752{,}888$\\
+53 & \texttt{n01010} & --- & \texttt{fab22841} & \texttt{6e661581} & $39{,}778{,}186$\\
+54 & \texttt{n01001} & --- & \texttt{f67ba2ea} & \texttt{90ef58c6} & $39{,}778{,}166$\\
+55 & \texttt{n01000} & --- & \texttt{f3eba89a} & \texttt{90ef58c6} & $39{,}778{,}166$\\
+56 & \texttt{n00111} & $2{<}3{<}4{<}1$ & \texttt{23548d04} & \texttt{211c7854} & $4{,}488{,}453{,}500$\\
+57 & \texttt{n00110} & $2{<}4{<}3{<}1$ & \texttt{d617d0ef} & \texttt{345466b3} & $4{,}840{,}663{,}560$\\
+58 & \texttt{n00101} & --- & \texttt{2c7f8184} & \texttt{f534ac99} & $39{,}778{,}113$\\
+59 & \texttt{n00100} & $4{<}2{<}3{<}1$ & \texttt{34841baf} & \texttt{2928f805} & $4{,}118{,}828{,}048$\\
+60 & \texttt{n00011} & $3{<}2{<}4{<}1$ & \texttt{ad5d1d6b} & \texttt{16411966} & $4{,}326{,}921{,}437$\\
+61 & \texttt{n00010} & --- & \texttt{db00f3c7} & \texttt{d13da8d4} & $39{,}777{,}613$\\
+62 & \texttt{n00001} & $3{<}4{<}2{<}1$ & \texttt{d8e2f2be} & \texttt{d8f8931f} & $5{,}152{,}818{,}356$\\
+63 & \texttt{n00000} & $4{<}3{<}2{<}1$ & \texttt{33894742} & \texttt{b917eafb} & $5{,}360{,}573{,}359$\\
+\end{longtable}}
+
+\paragraph{Second check.} On 30 November 2026, from 21:08 to 21:26, the streaming checker \texttt{lrats} (binary
+\texttt{79f0aa02\dots}; Section~\ref{sec:S-VERDICT.second}) accepted all $96$ proofs, each read from its stored
+compressed file against its formula; in every line of its record the hashes of formula and proof equal the recorded
+ones (\dirn{archive/es7-2026-10-19/results/LEANLRAT20261125/stream}; $4{,}620$\,s of checker time, at most $151$\,s and
+$2.3$\,GB for one proof). This is the binary fixed on 30 November, and its record states that the fixed source and binary
+``were not reviewed or fuzzed again'' (Remark~\ref{rem:S-VERDICT.secondcaveats}). A second check changes no label: the
+certificate is the \cakelpr{} verdict (Section~\ref{sec:S-CERT.second}).
+
+\paragraph{Where the proofs are.} In the owner's private Google Drive archive only, since 2 December 2026 (way (iii) of
+Section~\ref{sec:S-CERT.storage}). The folder of the re-solve was copied into that archive and read back in full, and its
+local copy was deleted at 14:49:53 on 2 December, after a guard had checked every file again
+(\dirn{archive/es7-2026-10-19/results/CLEANUP20261130}, \S\S4--6). RESULTS.md calls these proofs kept: they are kept
+there, as one copy at one provider (CLEANUP20261130, \S8), and they are not public. The $96$ formulas are kept on the
+workstation, and the two base formulas can be generated again with their recorded hashes (C6UPPER, \S6). If the archive
+were lost, the proofs would have to be solved again: the re-solve of 26 November took the times above and gave the
+recorded proofs byte for byte.
+
+\paragraph{How the verdicts enter Theorem~\ref{thm:III-5.1}.} The $64$ verdicts of encoder~B are the hypothesis of the
+text form of the upper bound of Theorem~\ref{thm:III-5.1}: $\operatorname{UNSAT}_{\mathrm{text}}(\mathrm{text}_i)$ for
+every $i<64$ (Definition~\ref{def:S-VERDICT.forms}). By Proposition~\ref{prop:S-VERDICT.links}(d) and
+Lemma~\ref{lem:S-ENCB.texts}(b) this hypothesis is equivalent to the clause-list form, the unsatisfiability of
+$F_B\wedge C_i$ for every $i<64$, which the other Lean form of the theorem takes; by Lemma~\ref{lem:S-ENCB.cover}(c) the
+$64$ verdicts together show that $F_B$, the formula \texttt{479e31a9\dots}, is unsatisfiable. From a certified file to
+the hypothesis the steps are those of Remark~\ref{rem:S-VERDICT.chain}, with (E1) checked as described above and (E3)
+tested as in Table~\ref{tab:S-VERDICT.trust}. RESULTS.md, row D1: ``Via encoder B the bound is Lean-checked end to end
+modulo the 64 verdicts'' and ``the trust items (E1)--(E6) of ENCBLEAN''. The $32$ verdicts of encoder~A enter no Lean
+theorem.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Row D2: one verdict}\label{sec:III-A.d2}
+
+RESULTS.md, row D2, Status: ``Upper bound: encoder B's formula CERTIFIED since 25 Nov'' and ``via encoder B
+Lean-checked modulo this cake\_lpr verdict and ENCBLEAN's trust items E1, E3--E6''. The record of the verdict is
+\dirn{archive/es7-2026-10-19/results/RECERT20261125}.
+
+\paragraph{The formula.} Encoder~B's formula $F_B(7,8,10)$ (Definition~\ref{def:S-ENCB.formula}), with no cube. Its
+printed text $\mathrm{text}(\nu_{7,8,10},F_B(7,8,10))$ (Lemma~\ref{lem:S-ENCB.texts}(c)) has the header
+\texttt{p cnf 80080 2748538}, that is $80{,}080$ variables and $2{,}748{,}538$ clauses, and $67{,}820{,}434$ bytes; its
+hash is \texttt{b4d29017\dots}, that of the formula which the generator
+\dirn{archive/es7-2026-10-19/results/C7UPPER/gen_b.py} writes on input $(7,8,10)$
+(\dirn{archive/es7-2026-10-19/results/C7UPPER}, \S3; the file \texttt{B\_m7K8t10.cnf} of RECERT20261125). On 25 November 2026, before any solving, the formula was
+generated again by that program and printed by the compiled Lean program of ENCBLEAN; the two texts are the same byte
+for byte and have the recorded hash (RECERT20261125, ``Method''). This is (E1) for row D2; the printed text had already
+been compared with the recorded hash on 22 November
+(\dirn{archive/es7-2026-10-19/results/FORMAL20261122/sevenfold}, \S1). For (E3), \cakelpr{} \texttt{c14ff498\dots},
+run with the formula alone, printed the formula it had read, and the printout equals the text line for line, header
+included (RECERT20261125, ``Method''; Remark~\ref{rem:S-VERDICT.e3}).
+
+\paragraph{The verdict.} On 25 November 2026 CaDiCaL~2.1.3 refuted the formula in $538$\,s; its LRAT proof has
+$1{,}678{,}550{,}246$ bytes. \cakelpr{} \texttt{c14ff498\dots}, with a heap of $4{,}000$\,MB, accepted it in $36$\,s,
+and its output file holds exactly the one line \texttt{s VERIFIED UNSAT}. The binding is the line that the record's
+certification script wrote at 19:37:01 after hashing both files (RECERT20261125, file \texttt{data/certify.jsonl}).
+Table~\ref{tab:III-A.d2} gives the full hashes.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+file & SHA-256\\
+\midrule
+formula, \texttt{B\_m7K8t10.cnf} & \texttt{b4d290176cb675c61ecbcf70380cc520aabf093d00e2572328a0975ae2d296e2}\\
+LRAT proof accepted on 25 November 2026 & \texttt{17707d6c60f3a7b2032104a0d29c20d07c6a4a29ddcd7046e3488a8d6426271e}\\
+the same proof as stored (zstd) & \texttt{717b67dbe90e48c8fc286b4553830706b4ec090569a732c3344382ef0c3e3e39}\\
+\bottomrule
+\end{tabular}
+\caption{The certificate of row D2 (RECERT20261125, files \texttt{data/certify.jsonl} and
+\texttt{data/proofs\_zst.sha256}).}
+\label{tab:III-A.d2}
+\end{table}
+
+\paragraph{Second check.} On 30 November 2026 at 21:44 \texttt{lrats} (\texttt{79f0aa02\dots}) accepted the proof, with
+the hashes of formula and proof equal to the recorded ones (LEANLRAT20261125/stream, file \texttt{data/sym.jsonl}); the
+caveat on the fixed binary stated for row D1 applies. Lean core's LRAT checker was not run on this proof
+(LEANLRAT20261125/stream, \S6).
+
+\paragraph{Where the proof is.} In the owner's Google Drive archive only, since 2 December 2026 (way (iii)): the folder
+of RECERT20261125 was deleted locally at 14:48:42 that day, after the same checks as for row D1 (CLEANUP20261130, \S6).
+It is not public. For a re-solve of the three formulas of RECERT20261125, this one among them, the record
+CLEANUP20261130 (\S4) gives about $11$ minutes of CaDiCaL and $2$ minutes of \cakelpr{} time.
+
+\paragraph{How the verdict enters Theorem~\ref{thm:III-6.1}.} The Lean form of the upper bound of
+Theorem~\ref{thm:III-6.1} takes $\operatorname{UNSAT}_{\mathrm{text}}(\mathrm{text}(\nu_{7,8,10},F_B(7,8,10)))$ as its
+hypothesis. By Lemma~\ref{lem:S-ENCB.texts}(c) this is equivalent to the unsatisfiability of $F_B(7,8,10)$, which a
+second Lean form takes. Besides this verdict, RESULTS.md names ``ENCBLEAN's trust items E1, E3--E6''; the item (E2) of the
+row is the verdict itself (Table~\ref{tab:S-VERDICT.trust}).
+
+\paragraph{Encoder~A.} RESULTS.md attaches the label CERTIFIED to encoder~B's formula only; of encoder~A it says
+``encoder A: a CaDiCaL 3.0.1 proof accepted by the macOS cake\_lpr build only''. The formula is encoder~A's base formula
+of type $(7,8,10)$, written by \dirn{archive/es7-2026-10-19/results/C7UPPER/gen.py} (hash \texttt{1a7c0e70\dots}), with
+the unit clause $H(1)$, the variable $7{,}857$, appended; it has the header \texttt{p cnf 80080 2748539} and the hash
+\texttt{fa297b5b\dots}. CaDiCaL~3.0.1 refuted it in $833$\,s; the LRAT proof has $1{,}702{,}278{,}368$ bytes and the
+hash \texttt{c750a805\dots} (C7UPPER, \S3). It was accepted by the \cakelpr{} of the macOS machine when it was made
+(2--3 November 2026, UTC), with a log that names no binary, and again on 4 November by the macOS build
+\texttt{2fee767a\dots}, against the formula generated again with its recorded hash
+(\dirn{archive/es7-2026-10-19/results/C6C7REVIEW}, file \texttt{replay.json}). \lratcheck{}
+also accepted it, which never counts (Section~\ref{sec:S-CERT.lratcheck}). No checker proved sound in Lean was run on
+it. The record names a local archive outside Git for the proof (C7UPPER, \S3). This verdict enters no Lean theorem.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Row D11: thirty-eight cube texts}\label{sec:III-A.d11}
+
+RESULTS.md, row D11, Status: ``\textbf{Lean-checked modulo 38 CERTIFIED verdicts} since 2 Dec'', ``not refereed and
+not reviewed by anyone'' and ``38 cube texts, each with a cake\_lpr verdict and a second check by a checker proved
+sound in Lean; on 2 Dec all 38 proofs were re-checked from the stored files with cake\_lpr (a re-check, not an
+independent check); proofs kept; trust items E1--E6 (E3 tested on all 38 texts, E1 on one text with Lean's
+interpreter)''. The record is \dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201}.
+
+\paragraph{The formulas.} Theorem~\ref{thm:III-10.1} concerns sets of $128$ points with a polar labelling of their
+$16$ layers, with phases $\psi_0=0<\psi_i<45^\circ$ (Section~\ref{sec:III-10}). A \emph{cube} is a triple
+$q=(\mathrm{lo},\mathrm{hi},r)$ of natural numbers. A polar labelling \emph{belongs} to $q$ if $0<\mathrm{lo}$,
+$\mathrm{hi}<16$, the phases of the layers $\mathrm{lo},\dots,\mathrm{hi}$ strictly increase, and the layers among them whose phase is below $22.5^\circ$
+are exactly $\mathrm{lo},\dots,\mathrm{lo}+r-1$ (the record's words: ``A window \texttt{lo} \dots{} \texttt{hi} of
+increasing phases and the number \texttt{r} of its layers below 22.5$^\circ$'', OCT9LEAN20261201, \S3). The clause list
+$\Phi_q$ of the cube, defined in Section~\ref{sec:III-10}, consists of the phase-order clauses (F1) and the nesting
+units (F3) of encoder~B of type $(8,9,16)$, the unit clauses that order the phases of the layers
+$\mathrm{lo},\dots,\mathrm{hi}$, the record's phase rules for every orbit of triples, whose signs are decided exactly on
+closed cells of the phase space without floating point, and the chain clauses (F4) except those that contain a literal
+false in the cube. The record proves in Lean that every clause of $\Phi_q$ holds in the model of a configuration whose
+labelling belongs to $q$; this is part of the proof of Theorem~\ref{thm:III-10.1}. The text of the cube is
+$s_q=\mathrm{text}(n_q,\Phi_q^{\kappa_q})$, the printed text of the normalized renumbering of $\Phi_q$
+(Definition~\ref{def:S-VERDICT.normal}), where $\kappa_q$ is the list of codes that the record computes, a fixed list of
+codes of encoder~B followed by the other codes of $\Phi_q$ in the order in which they occur (as described before
+Lemma~\ref{lem:S-VERDICT.normal}), and $n_q$ is the length of $\kappa_q$.
+
+\begin{lemma}[the cubes of row D11]\label{lem:III-A.oct9cubes}
+The list of cubes over which the hypothesis of Theorem~\ref{thm:III-10.1} quantifies consists of the triples
+$(\mathrm{lo},\mathrm{hi},r)$ with $(\mathrm{lo},\mathrm{hi})$ running through $(3,13)$, $(1,12)$, $(4,15)$ in this order
+and, for each of them, $r=0,1,\dots,\mathrm{hi}-\mathrm{lo}+1$ in increasing order. It has $12+13+13=38$ members.
+\end{lemma}
+\statusline{\WrittenProof{}; the lemma is not a Lean theorem. The record reports for the list as printed by Lean:
+``the same 38 cubes as the ids of \texttt{data/results.jsonl}'' (OCT9LEAN20261201, \S6), and a control file of the
+record checks by kernel evaluation that the list has length $38$ (an unnamed example in
+\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201/controls/Ctl.lean}, not a theorem of the record)}{none; the
+lemma is about the definitions \lean{Oct9.windows}, \lean{Oct9.cubesOf} and
+\lean{Oct9.cubes}}{\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201}}
+
+\begin{proof}
+The record defines the list of \emph{windows} as $((3,13),(1,12),(4,15))$; the cubes of a window
+$(\mathrm{lo},\mathrm{hi})$ as the triples $(\mathrm{lo},\mathrm{hi},r)$ for $r$ running through the
+$\mathrm{hi}-\mathrm{lo}+2$ numbers $0,1,\dots,\mathrm{hi}-\mathrm{lo}+1$ in increasing order; and the list of cubes as
+the concatenation of the cubes of the three windows in the order of the windows. So the windows give $13-3+2=12$,
+$12-1+2=13$ and $15-4+2=13$ cubes, $38$ in all.
+\end{proof}
+
+A window $(\mathrm{lo},\mathrm{hi})$ has $\mathrm{hi}-\mathrm{lo}+1$ layers, so the possible numbers of its layers with
+phase below $22.5^\circ$ are exactly the values of $r$ in Lemma~\ref{lem:III-A.oct9cubes}. That every labelling whose
+phases increase on a window belongs to one of the cubes of that window is part of the proof of
+Theorem~\ref{thm:III-10.1}. The records name the cube $(\mathrm{lo},\mathrm{hi},r)$
+\texttt{w}$\mathrm{lo}$\texttt{\_}$\mathrm{hi}$\texttt{\_r}$r$, for example \texttt{w3\_13\_r0}.
+
+\begin{remark}[windows without cubes]\label{rem:III-A.windows}
+Theorem~\ref{thm:III-10.1} also excludes weakly monotone phases on the windows of the layers $2,\dots,13$ and
+$3,\dots,14$. Each of them contains the window $3,\dots,13$, and phases that are weakly monotone on a set of layers are
+weakly monotone on every subset; so these two windows need no cubes of their own (Section~\ref{sec:III-10}). Decreasing
+phases need no cubes either: the theorem reduces them to increasing ones by a reflection (Section~\ref{sec:III-10}).
+The window of the layers $0,\dots,11$ is not covered (RESULTS.md, row D11).
+\end{remark}
+
+\paragraph{The program.} The texts are printed by an executable compiled from the record's Lean sources (hash
+\texttt{961ff1f2\dots}), which prints $s_q$ for the cube $q$ given on its command line. The texts are not stored;
+printing one takes about $90$\,s and $5$\,GB (OCT9LEAN20261201, \S5). Counted from the record's file
+\texttt{data/results.jsonl}, they have $424{,}267$ to $439{,}121$ variables, $18{,}062{,}449$ to $20{,}265{,}694$
+clauses and $0.51$ to $0.57$\,GB each (Table~\ref{tab:III-A.d11}). Trust item (E1), that the executable prints the texts
+of the theorem, was tested on one text: the text of the cube $(4,15,12)$, printed by Lean's interpreter, which runs the intermediate
+code of the definitions from the compiled module files instead of the executable ($1{,}424$\,s, $5.3$\,GB), has the hash
+of the record's ledger,
+\texttt{ab42016c\dots}. In the record's words it is ``Not checked by an independent generator'' (OCT9LEAN20261201, \S7).
+
+\paragraph{The verdicts.} On 1 December 2026, as a pilot, three cubes of the window $3,\dots,13$ were solved without proofs
+and the cube $(3,13,0)$ was run end to end (accepted at 06:22:30); then the record's driver ran the cubes from 06:22:43
+to 10:18:44 with five workers. For each cube the executable printed the text, CaDiCaL~2.1.3 refuted it with an
+LRAT proof (exit code $20$), and \cakelpr{} \texttt{c14ff498\dots}, with a heap of $9{,}000$\,MB, read exactly these two
+files; a verdict counted only on the exact line \texttt{s VERIFIED UNSAT}. Result: $38$ of $38$. The binding of each
+verdict is one line of the record's file \texttt{data/results.jsonl}, with the hashes of the executable, the text, the
+proof, the restricted formula and proof of the second check, and the stored file. CaDiCaL took $16{,}678$\,s,
+$25{,}137$\,s and $17{,}672$\,s for the three windows ($470$ to $3{,}378$\,s per cube) and at most $3.1$\,GB;
+\cakelpr{} took at most $102$\,s and $9.1$\,GB per cube, $2{,}478$\,s in all. The proofs have $81{,}975{,}656{,}763$
+bytes uncompressed and $20{,}018{,}790{,}448$ bytes as stored. Table~\ref{tab:III-A.d11} lists the $38$ texts and
+proofs.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}rlrrllrr@{}}
+\caption{The $38$ cube texts of row D11, in the order of the list of Lemma~\ref{lem:III-A.oct9cubes}. $k$: the
+position in that list. ``variables'', ``clauses'': the header of the text $s_q$. ``text'', ``proof'': leading digits of
+the SHA-256 of $s_q$ and of the LRAT proof accepted on 1 December 2026; ``bytes'': the size of that proof.
+``restricted'': the number of clauses of the restricted formula of the second check. Generated from
+\texttt{data/results.jsonl} and \texttt{logs/cubes.out} of OCT9LEAN20261201.}\label{tab:III-A.d11}\\
+\toprule
+$k$ & cube $q$ & variables & clauses & text & proof & bytes & restricted\\
+\midrule
+\endfirsthead
+\toprule
+$k$ & cube $q$ & variables & clauses & text & proof & bytes & restricted\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+0 & $(3,13,0)$ & $434{,}981$ & $19{,}747{,}174$ & \texttt{f2dc7327} & \texttt{2057cf92} & $1{,}503{,}493{,}652$ & $639{,}601$\\
+1 & $(3,13,1)$ & $436{,}241$ & $19{,}896{,}184$ & \texttt{ebb0a9b4} & \texttt{0c7ac928} & $1{,}468{,}417{,}470$ & $599{,}601$\\
+2 & $(3,13,2)$ & $437{,}273$ & $20{,}021{,}182$ & \texttt{927974e2} & \texttt{1c85f7f1} & $1{,}616{,}789{,}075$ & $700{,}669$\\
+3 & $(3,13,3)$ & $438{,}077$ & $20{,}121{,}418$ & \texttt{af0a024d} & \texttt{1758272c} & $1{,}715{,}537{,}935$ & $807{,}368$\\
+4 & $(3,13,4)$ & $438{,}653$ & $20{,}196{,}118$ & \texttt{73396472} & \texttt{bcecf52a} & $1{,}738{,}345{,}062$ & $804{,}221$\\
+5 & $(3,13,5)$ & $439{,}001$ & $20{,}244{,}484$ & \texttt{98fe9a64} & \texttt{9c0fb659} & $1{,}823{,}619{,}975$ & $840{,}859$\\
+6 & $(3,13,6)$ & $439{,}121$ & $20{,}265{,}694$ & \texttt{fe0c7ee9} & \texttt{5249c9ec} & $2{,}012{,}681{,}076$ & $992{,}283$\\
+7 & $(3,13,7)$ & $439{,}013$ & $20{,}258{,}902$ & \texttt{5dace46e} & \texttt{ce21a143} & $2{,}268{,}375{,}890$ & $1{,}102{,}266$\\
+8 & $(3,13,8)$ & $438{,}677$ & $20{,}223{,}238$ & \texttt{977c7207} & \texttt{25ed4029} & $2{,}715{,}053{,}521$ & $1{,}181{,}707$\\
+9 & $(3,13,9)$ & $438{,}113$ & $20{,}157{,}808$ & \texttt{59463c10} & \texttt{8e009a3d} & $2{,}729{,}786{,}983$ & $1{,}238{,}988$\\
+10 & $(3,13,10)$ & $437{,}321$ & $20{,}061{,}694$ & \texttt{1c73d78b} & \texttt{598ae12a} & $2{,}419{,}036{,}274$ & $1{,}054{,}815$\\
+11 & $(3,13,11)$ & $436{,}301$ & $19{,}933{,}954$ & \texttt{e2cb9fa3} & \texttt{1c1ae049} & $2{,}482{,}603{,}564$ & $1{,}076{,}413$\\
+12 & $(1,12,0)$ & $424{,}267$ & $18{,}062{,}449$ & \texttt{7aa77131} & \texttt{b63024a2} & $1{,}677{,}988{,}436$ & $883{,}445$\\
+13 & $(1,12,1)$ & $425{,}591$ & $18{,}206{,}359$ & \texttt{dcce87cb} & \texttt{a2b91abc} & $1{,}672{,}197{,}865$ & $815{,}784$\\
+14 & $(1,12,2)$ & $426{,}707$ & $18{,}330{,}589$ & \texttt{c125789b} & \texttt{784c215e} & $1{,}746{,}080{,}685$ & $882{,}007$\\
+15 & $(1,12,3)$ & $427{,}619$ & $18{,}434{,}577$ & \texttt{71d3fa59} & \texttt{bbaa2cf7} & $1{,}763{,}600{,}802$ & $900{,}666$\\
+16 & $(1,12,4)$ & $428{,}327$ & $18{,}517{,}729$ & \texttt{5efd1090} & \texttt{457e8e97} & $1{,}831{,}921{,}638$ & $912{,}563$\\
+17 & $(1,12,5)$ & $428{,}831$ & $18{,}579{,}427$ & \texttt{2de95df9} & \texttt{f5933961} & $1{,}955{,}085{,}200$ & $976{,}408$\\
+18 & $(1,12,6)$ & $429{,}131$ & $18{,}619{,}029$ & \texttt{75f6aa44} & \texttt{460a8aff} & $1{,}984{,}009{,}713$ & $1{,}069{,}124$\\
+19 & $(1,12,7)$ & $429{,}227$ & $18{,}635{,}869$ & \texttt{cdbff5ec} & \texttt{15d64a4f} & $2{,}319{,}231{,}303$ & $1{,}142{,}298$\\
+20 & $(1,12,8)$ & $429{,}119$ & $18{,}629{,}257$ & \texttt{9d00e82f} & \texttt{d190ae06} & $3{,}003{,}022{,}301$ & $1{,}350{,}837$\\
+21 & $(1,12,9)$ & $428{,}807$ & $18{,}598{,}479$ & \texttt{33f06f2f} & \texttt{a33e045d} & $3{,}507{,}106{,}941$ & $1{,}424{,}016$\\
+22 & $(1,12,10)$ & $428{,}291$ & $18{,}542{,}797$ & \texttt{858a490d} & \texttt{c4d8a3e0} & $3{,}485{,}369{,}697$ & $1{,}516{,}048$\\
+23 & $(1,12,11)$ & $427{,}571$ & $18{,}461{,}449$ & \texttt{fc8ecbdf} & \texttt{67b310b2} & $3{,}486{,}867{,}868$ & $1{,}493{,}239$\\
+24 & $(1,12,12)$ & $426{,}647$ & $18{,}353{,}649$ & \texttt{f37aa71b} & \texttt{71e72276} & $3{,}353{,}638{,}412$ & $1{,}405{,}365$\\
+25 & $(4,15,0)$ & $432{,}882$ & $19{,}380{,}528$ & \texttt{be519cb0} & \texttt{f5156a68} & $1{,}209{,}020{,}682$ & $489{,}795$\\
+26 & $(4,15,1)$ & $434{,}202$ & $19{,}539{,}544$ & \texttt{b5910db9} & \texttt{4fd7eb75} & $1{,}289{,}726{,}922$ & $516{,}336$\\
+27 & $(4,15,2)$ & $435{,}282$ & $19{,}672{,}900$ & \texttt{f534a598} & \texttt{2d3af9d7} & $1{,}608{,}317{,}207$ & $639{,}275$\\
+28 & $(4,15,3)$ & $436{,}122$ & $19{,}779{,}792$ & \texttt{f062c18a} & \texttt{4c693e03} & $1{,}690{,}087{,}960$ & $704{,}075$\\
+29 & $(4,15,4)$ & $436{,}722$ & $19{,}859{,}392$ & \texttt{69dd0982} & \texttt{66770a6b} & $1{,}712{,}537{,}511$ & $724{,}065$\\
+30 & $(4,15,5)$ & $437{,}082$ & $19{,}910{,}848$ & \texttt{39b413e5} & \texttt{a2c3f1cb} & $1{,}727{,}021{,}347$ & $816{,}472$\\
+31 & $(4,15,6)$ & $437{,}202$ & $19{,}933{,}284$ & \texttt{833c8389} & \texttt{3fd38f5b} & $1{,}930{,}664{,}785$ & $872{,}855$\\
+32 & $(4,15,7)$ & $437{,}082$ & $19{,}925{,}800$ & \texttt{14af50e3} & \texttt{6b177a57} & $1{,}977{,}149{,}914$ & $982{,}718$\\
+33 & $(4,15,8)$ & $436{,}722$ & $19{,}887{,}472$ & \texttt{78ed2ca9} & \texttt{dbd48116} & $2{,}266{,}149{,}713$ & $1{,}068{,}761$\\
+34 & $(4,15,9)$ & $436{,}122$ & $19{,}817{,}352$ & \texttt{a7e6a0d1} & \texttt{3be5b119} & $2{,}408{,}984{,}016$ & $1{,}082{,}695$\\
+35 & $(4,15,10)$ & $435{,}287$ & $19{,}714{,}533$ & \texttt{e384af80} & \texttt{f99e8113} & $2{,}654{,}133{,}515$ & $1{,}171{,}430$\\
+36 & $(4,15,11)$ & $434{,}212$ & $19{,}577{,}920$ & \texttt{ba7e0ca4} & \texttt{c6bcf075} & $2{,}490{,}585{,}999$ & $1{,}134{,}996$\\
+37 & $(4,15,12)$ & $432{,}882$ & $19{,}406{,}400$ & \texttt{ab42016c} & \texttt{419bf871} & $2{,}731{,}415{,}854$ & $1{,}143{,}785$\\
+\end{longtable}}
+
+\paragraph{Second check.} For each cube an auxiliary program, which is not trusted, restricted the formula and the proof
+to what the derivation of the empty clause uses; the driver, which is not verified either, compared every clause of the
+restricted formula byte for byte with the clause of the same number in the text; and \texttt{lrats}
+(\texttt{79f0aa02\dots}) accepted the restricted pair: $38$ of $38$, on 1 December. Counted from the record's file, the
+restricted formulas keep $489{,}795$ to $1{,}516{,}048$ clauses. If the comparison is right, the restricted formula is
+contained in the clause list of the text, and its unsatisfiability gives that of the clause list
+(Lemma~\ref{lem:S-VERDICT.bridge}(a); Remark~\ref{rem:S-VERDICT.secondcaveats}). \texttt{lrats} took at most $23.5$\,s
+and $1.6$\,GB per cube; the caveat on its fixed binary stated for row D1 applies.
+
+\paragraph{Re-check.} On 2 December 2026, from 11:06 to 12:00, a script of the record printed every text again with the
+executable, with the same hash as on 1 December, tested (E3) on it, decompressed the stored proof, with the same hash as
+the proof accepted on 1 December, and ran \cakelpr{} again on the two: $38$ of $38$ texts, (E3) tests, proofs and exact
+verdict lines (OCT9LEAN20261201, \S5; file \texttt{data/recheck.jsonl}). The test of (E3) is that of
+Remark~\ref{rem:S-VERDICT.e3}: \cakelpr{}, run with the formula alone, prints the formula it parsed, and ``every clause
+line must equal the text's byte for byte, the clause count the header's, the largest variable at most the header's''
+(OCT9LEAN20261201, \S7). On 1 December it had been run on the text of the cube $(3,13,0)$ only. In the words of
+RESULTS.md the re-check is ``a re-check, not an independent check'': the same checker on the same files.
+
+\paragraph{Where the proofs are.} On the workstation, in the record's work directory, and in the owner's private Google
+Drive archive (way (iii); OCT9LEAN20261201, \S5; CLEANUP20261130, \S8). The archive copy was restored once as a test, on
+2 December 2026: the record's Lean files were rebuilt from it with no difference, the executable built from the restored
+sources has the recorded hash, the folder of the proofs came back with all its $1{,}006$ files equal, and for the cube
+$(1,12,12)$ the restored executable printed the text with the recorded hash and the restored \cakelpr{} accepted the
+restored proof (CLEANUP20261130, \S2). The proofs are not public.
+
+\paragraph{How the verdicts enter Theorem~\ref{thm:III-10.1}.} The theorem takes as its hypothesis that
+$\operatorname{UNSAT}_{\mathrm{text}}(s_q)$ holds for every cube $q$ of Lemma~\ref{lem:III-A.oct9cubes} (text form,
+Definition~\ref{def:S-VERDICT.forms}). The step from such a text to the clauses of the cube is
+Lemma~\ref{lem:S-VERDICT.normal}, inside the Lean proof; from a certified file to the hypothesis the steps are those of
+Remark~\ref{rem:S-VERDICT.chain}, with (E1) and (E3) as above. The certified file of a cube is the printed text itself,
+so (E1) is the statement that the executable prints the texts of the theorem.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Earlier evidence}\label{sec:III-A.history}
+
+The verdicts below were made before those of Sections~\ref{sec:III-A.d1}--\ref{sec:III-A.d11}, or are for other
+formulas. They are kept apart from the current certificates, and no Lean theorem uses them. Labels are quoted from
+RESULTS.md where it names them, and otherwise the records' words are used.
+
+\paragraph{Row D1: the same formulas.}
+\begin{itemize}
+\item \emph{3 November 2026.} The $32$ cubes with $Y(1,2)$ of each encoder were solved with CaDiCaL~3.0.1 (commit
+  \texttt{c6073042}), and \lratcheck{} and \cakelpr{} accepted every proof. The logs of these \cakelpr{} runs record the
+  cube labels and the verdict lines, ``not CNF or proof hashes'' (C6UPPER, \S5), and they do not name the \cakelpr{}
+  binary.
+\item \emph{4 November.} A replay (record C6C7REVIEW) checked three phase-order proofs of each encoder again with both
+  checkers, against formulas generated again with matching hashes, using the macOS \cakelpr{} build
+  \texttt{2fee767a\dots}; the same day all $64$ proofs were replayed with \lratcheck{} only, which is not a certificate
+  (C6UPPER, \S5).
+\item \emph{6 November.} In a hash-bound replay (C6UPPER/replay-2026-11-06) both base formulas and all $64$ cube formulas
+  with $Y(1,2)$ were generated again, with the recorded hashes, solved with CaDiCaL~2.1.3 and checked by \cakelpr{}
+  \texttt{c14ff498\dots}: $64$ of $64$ accepted. The $40$ proofs of the contradictory cubes were byte for byte those of
+  3 November, and the $24$ phase-order proofs were different files. The same day the $32$ cubes of encoder~B with
+  $\neg Y(1,2)$ were solved and checked with the same two binaries, $32$ of $32$ accepted (C6UPPER/noty12-2026-11-06).
+  With these $64$ verdicts on encoder~B's cubes, the bound via encoder~B no longer used the reflection argument (C6UPPER,
+  \S7).
+\item \emph{24 November.} Each of the $96$ proofs of 6 November was decompressed, compared with its recorded hash and
+  accepted by \cakelpr{} \texttt{c14ff498\dots} again ($96$ of $96$, 01:22 to 04:54; C6UPPER, \S8). Then, with the owner's
+  approval, the $96$ compressed proofs ($43.34$\,GB) were deleted (05:06); the formulas were kept. Until 26 November the
+  $96$ verdicts were recorded verdicts in the sense of RESULTS.md: ``pieces that were certified in this way when they
+  were solved and whose proofs were deleted afterwards''.
+\item \emph{26 November.} The re-solve of Section~\ref{sec:III-A.d1} gave the deleted proofs again, byte for byte. So,
+  up to SHA-256, each pair of formula and proof that carries the current label was accepted by \cakelpr{}
+  \texttt{c14ff498\dots} on 6, 24 and 26 November.
+\end{itemize}
+
+\paragraph{Row D2: encoder~B's formula, verdicts of the macOS build.} Before 25 November the formula \texttt{b4d29017\dots}
+had \cakelpr{} verdicts from the macOS machine only (RECERT20261125): a proof of CaDiCaL~3.0.1 ($1{,}630{,}259{,}870$
+bytes, hash \texttt{75f9bd35\dots}, solved in $802$\,s), accepted when it was made, 2--3 November (UTC), with a log
+that ``carries no hashes'' (FORMAL20261122/sevenfold, \S1), and again in the replay of 4 November by the build
+\texttt{2fee767a\dots} (C7UPPER, \S3; C6C7REVIEW, file \texttt{replay.json}). On 22 November the record FORMAL20261122/sevenfold
+stated the Lean form of row D2 modulo this verdict, with a caveat on its provenance: ``the E2 provenance is weaker than
+for m = 6'' (FORMAL20261122/sevenfold, \S1). On 25 November the labels of the rows that rested on verdicts of that build
+were lowered and raised again by the re-certification of Section~\ref{sec:III-A.d2} (Section~\ref{sec:S-CERT.unsat},
+item (d)). The verdicts of the macOS build ``remain as earlier evidence'' (RECERT20261125).
+
+\paragraph{Row D11: another formula.} Before the Lean form of the row, row D11 rested on the record
+\dirn{archive/es7-2026-10-19/results/LBK9OCT20261111}, for a different formula: encoder~A's encoding with the generated
+clause families of that record (chord, cone, threshold-order, cell and bin-order clauses), one step of the
+threshold-order family in floating-point arithmetic, and $68$ cube verdicts for the four theorems of that record ($16+14+12+13+13$ cubes), on
+written soundness arguments, not refereed. Their proofs were deleted on 25 November after two \cakelpr{} acceptances
+each. On 1 December all $68$ cubes were solved again with CaDiCaL~2.1.3 (01:50 to 04:51); every formula has its recorded
+hash, every proof is byte for byte the deleted one, \cakelpr{} \texttt{c14ff498\dots}, with a heap of $11{,}000$\,MB,
+accepted all $68$, and \texttt{lrats} accepted all $68$, restricted to the clauses each proof uses
+(LBK9OCT20261111/receipts/resolve-20261201). The proofs are kept, $21.4$\,GB as stored, in a work directory of the
+workstation, and the folder was also copied into the Drive archive (CLEANUP20261130, \S8). RESULTS.md, row D11:
+``Earlier evidence for a different formula, kept: the 68 cube verdicts of LBK9OCT20261111 on written soundness arguments,
+CERTIFIED again since 1 Dec''; ``whose two floating-point steps were re-checked on 25 Nov (the threshold-order step with
+outward-rounded interval arithmetic, byte-identical clauses; encoder A's binary64 angular classification within 6.8e-16
+of the exact directions)''. Theorem~\ref{thm:III-10.1} uses none of these formulas, proofs or arguments.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Record files and Lean counterparts}\label{sec:III-A.files}
+
+Table~\ref{tab:III-A.files} lists, for each family, the record files that give the hashes and verdicts formula by
+formula, and Table~\ref{tab:III-A.lean} the Lean declarations behind the notions of this appendix. Each path in
+Table~\ref{tab:III-A.files} begins with the name of a record, a directory under \dirn{archive/es7-2026-10-19/results}.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}@{}}
+\toprule
+family & formulas, proofs and verdicts & other checks\\
+\midrule
+D1, both encoders &
+\dirn{C6UPPER/receipts/resolve-20261126/certify_all.jsonl} (the verdicts of 26 November);
+\dirn{C6UPPER/receipts/c6upper_proofs_20261124.tsv} (the proofs of 6 November and the re-check of 24 November);
+\dirn{C6UPPER/replay-2026-11-06/results.tsv}; \dirn{C6UPPER/noty12-2026-11-06/results.tsv} and
+\dirn{C6UPPER/noty12-2026-11-06/cubes.sha256} &
+(E1): \dirn{ENCBLEAN/logs/m9_review_fix_hash_binding.log} and \dirn{C6UPPER/receipts/resolve-20261126/joins.txt};
+compressed files: \dirn{C6UPPER/receipts/resolve-20261126/zst_roundtrip.tsv};
+second check: \dirn{LEANLRAT20261125/stream/data/second.jsonl}\\
+D2, encoder~B &
+\dirn{RECERT20261125/data/certify.jsonl}; \dirn{RECERT20261125/data/proofs_zst.sha256};
+\dirn{RECERT20261125/data/B_m7K8t10.cake.out} &
+(E1): \dirn{RECERT20261125/data/regen.log}, \dirn{FORMAL20261122/sevenfold/logs/hash7810.log}; second check:
+\dirn{LEANLRAT20261125/stream/data/sym.jsonl}\\
+D2, encoder~A & \dirn{C7UPPER/SHA256SUMS.txt}; \dirn{C6C7REVIEW/replay.json} & ---\\
+D11 &
+\dirn{OCT9LEAN20261201/data/results.jsonl}; \dirn{OCT9LEAN20261201/data/oct9.sha256} (the executable);
+\dirn{OCT9LEAN20261201/data/tools.sha256} &
+re-check and (E3): \dirn{OCT9LEAN20261201/data/recheck.jsonl}; (E1): \dirn{OCT9LEAN20261201/data/e1.out}; the list
+printed by Lean: \dirn{OCT9LEAN20261201/logs/cubes.out}\\
+D11, earlier formula & \dirn{LBK9OCT20261111/receipts/resolve-20261201/results.jsonl} &
+second check: \dirn{LBK9OCT20261111/receipts/resolve-20261201/second.jsonl}\\
+\bottomrule
+\end{tabular}
+\caption{Record files with the data of each family, formula by formula.}
+\label{tab:III-A.files}
+\end{table}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.61\linewidth}@{}}
+\toprule
+notion & Lean counterpart\\
+\midrule
+row D1: the cubes $C_0,\dots,C_{63}$ and their list (Lemma~\ref{lem:III-A.index}) & \lean{EncB.cubeVars64},
+\lean{EncB.signPatterns}, \lean{EncB.cubes64} (\dirn{ENCBLEAN/EncB/Cover.lean}, lines 98, 46, 101)\\
+row D1: $\mathrm{text}_i$ & \lean{EncB.cnfText} of \lean{EncB.encode} at $(6,8,11)$ and the $i$-th member of
+\lean{EncB.cubes64} (\dirn{ENCBLEAN/EncB/Render.lean}, line 152; \dirn{ENCBLEAN/EncB/Coded.lean}, line 320)\\
+row D1: the hypotheses and the end theorems & text form: \lean{EncB.Geo.sixfold_es8_of_texts},
+\lean{EncB.Geo.sixfold_es8_order6_of_texts}; clause-list form \lean{EncB.CubesUnsat64}
+(\dirn{ENCBLEAN/EncB/Cover.lean}, line 110): \lean{EncB.Geo.sixfold_es8}, \lean{EncB.Geo.sixfold_es8_order6}
+(\dirn{ENCBLEAN/geo/ES8Geo/Main.lean}, lines 102, 120, 95, 113); the equivalence
+\lean{EncB.Geo.texts_iff_cubesUnsat64} (\dirn{ENCBLEAN/geo/ES8Geo/Audit.lean}, line 17)\\
+row D2: the text and the end theorems & \lean{EncB.cnfText} of \lean{EncB.encode} at $(7,8,10)$ with no cube; text
+form: \lean{EncB.Geo7.sevenfold_es8_of_text}, \lean{EncB.Geo7.sevenfold_es8_order7_of_text}; clause-list form:
+\lean{EncB.Geo7.sevenfold_es8} (\dirn{FORMAL20261122/sevenfold/src/Geo7/Main7.lean}, lines 64, 103, 56); the
+equivalence \lean{EncB.text7810_iff} (\dirn{FORMAL20261122/sevenfold/src/EncBO/Compose7.lean}, line 51)\\
+row D11: cubes and the list of Lemma~\ref{lem:III-A.oct9cubes} & \lean{Oct9.Cube}
+(\dirn{OCT9LEAN20261201/src/Oct9/Defs.lean}, line 75); \lean{Oct9.windows}, \lean{Oct9.cubesOf}, \lean{Oct9.cubes}
+(\dirn{OCT9LEAN20261201/src/Oct9/Main.lean}, lines 15, 18, 21)\\
+row D11: a labelling belongs to a cube & \lean{Oct9.CubeOk} (\dirn{OCT9LEAN20261201/src/Oct9/Sound.lean}, line 20)\\
+row D11: $\Phi_q$, $s_q$, $\operatorname{UNSAT}_{\mathrm{text}}$ & \lean{Oct9.clausesOf}
+(\dirn{OCT9LEAN20261201/src/Oct9/Defs.lean}, line 122); \lean{Oct9.textOf}, \lean{Oct9.TextUnsat}
+(\dirn{OCT9LEAN20261201/src/Oct9/Encode.lean}, lines 101, 104); $\kappa_q$: \lean{EncB.allCodesOf}
+(\dirn{THMA20261201/src/EncB/Coded.lean}, line 300; the record links this directory)\\
+row D11: the hypothesis and the end theorems & \lean{Oct9.Verdicts}; \lean{Oct9.oct9}, \lean{Oct9.oct9_order8}
+(\dirn{OCT9LEAN20261201/src/Oct9/Main.lean}, lines 24, 110, 143)\\
+\bottomrule
+\end{tabular}
+\caption{Lean counterparts of the notions of this appendix. Paths begin with the name of a record, as in
+Table~\ref{tab:III-A.files}; a line number is that of the declaration. The statements are mapped in their status
+lines.}
+\label{tab:III-A.lean}
+\end{table}

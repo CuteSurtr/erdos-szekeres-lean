@@ -1,0 +1,352 @@
+% III-1.tex -- Paper III ("Rotationally symmetric point sets without a convex octagon", with k = 9), unit III-1:
+% introduction and credit. Writer draft of 4 December 2026.
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md lines 1-31 (header, the two ES(8) bounds), 74-82 (credit of section A), 93 (row A1), 146-164 (section D,
+%   rows D1-D11), 183-196 (open problems); R/WRITEUP/P1/p1.tex lines 89-113, 215-229, 251-284 (P1's introduction and
+%   "Related work and credit"; updated where it lags, PLAN register R-P1); R/NOVELTY20261106/README.md lines 55-114;
+%   R/NOVELTY20261113B/README.md lines 125-140, 205-230, 555-605, 686-730, 770-780, 832-845; R/NOVELTY20261115/
+%   NOVELTY_MAP_1118.md lines 85-98; R/NOVELTY20261115/WATCH_1118.md lines 240-247 (as quoted in inv-LIT 2.D);
+%   R/LIT/RELATED.md lines 200-278; R/PRIMEFOLD/README.md lines 205-250; R/ES8SYM/README.md lines 160-170, 222-250;
+%   R/CATALAN20261110/README.md lines 1-25; R/SIZERULELEAN20261201/README.md lines 1-24; R/SYM16FIVE20261110/README.md
+%   lines 78-80 (via inv-LIT 2.D); R/MIRRORETV/README.md lines 23-27, 221-225 (via inv-LIT 2.C, 2.D); R/ALGAN20261112/
+%   README.md lines 276-279 (via inv-LIT 2.D); R/LBK9OCT20261111/README.md lines 392-407 (via inv-LIT 2.D);
+%   R/SYM5/README.md lines 21-30 (via inv-LIT 2.C); docs/RELATED_WORK_2026-10-14.md lines 505-530 (Scheucher's papers);
+%   R/LEANLB20261111/LeanLB/Main.lean (forms of the seven sets); R/ES8SYM/lean/C6check.lean lines 83-88.
+%   Plan and corrections: inv/PLAN.md sections 0-2, 5 (all rows), 6, 7 (R-D2-R-D9, R-M1-R-M9, R-P1-R-P5, R-L1-R-L10,
+%   R-N1-R-N4); inv/CRITIC.md (sections 4.2, 6, 8.2, 9.2); inv/inv-LIT-credits.md sections 1, 2.C, 2.D, 3;
+%   inv/inv-MAC-branch-records.md; inv/LATEST.md section 6; build/requests/BIB.txt.
+%   Unmerged branches (read-only worktrees): mac-finish-2026-12-01 @ c33a39a36: R/SIXFOLDNATIVE20261201/README.md
+%   lines 1-31, 60-90; R/NESTEDORBITS20261201/README.md lines 1-30, 225-242; R/ROTATIONINTERVAL20261201/README.md
+%   lines 1-30, 66-86; R/ESARCHIVECHECK20261201/README.md lines 1-45; R/SECONDCHECKER20261201/README.md lines 1-45;
+%   R/STATUS20261201/README.md lines 1-34. es-mac-2026-11-21 @ ee7994318: the five record directories that main lacks
+%   (listing only; ES8CHECK20261121 line 1).
+% Decisions of this unit:
+%   - No theorem, lemma, proposition, corollary or definition is stated here: the results are described in words, with
+%     their RESULTS.md labels, and referred to the sections that state them. No Lean name appears in this unit.
+%   - P1 credits a SAT verification of ES(6) = 17 to Scheucher 2020 (p1.tex:97); the project's survey summarises that
+%     paper as one on two disjoint 5-holes and gives the planar g(6) = 17 refutation for Scheucher 2023
+%     (docs/RELATED_WORK_2026-10-14.md:511-523), so only Sche23 is cited for it here. Sche20 and SMHM24 are cited only
+%     "as credited in [SMQH25, Section 1]", as in P1.
+%   - Read status of Sche20, Sche23, SMHM24, KKS70 and ES35 (build/requests/BIB.txt item 3): for unit III-OPEN.
+% refs out: sec:III-2 sec:III-3 sec:III-4 sec:III-5 sec:III-6 sec:III-7 sec:III-8 sec:III-9 sec:III-10 sec:III-11
+%   sec:III-A sec:III-B sec:III-C sec:III-OPEN thm:III-5.1 thm:III-6.1 thm:III-7.1 prop:III-8.1 thm:III-9.1
+%   thm:III-9.2 thm:III-9.3 thm:III-10.1 def:S-DEF.symmax lem:S-DEF.order sec:S-DEF.labels sec:S-VERDICT
+%   sec:S-VERDICT.trust sec:S-VERDICT.second sec:S-CERT sec:S-ENCB rem:S-ENCB.encA lem:S-LAYER.decomposition
+%   rem:S-LAYER.labels lem:S-LAYER.centre thm:S-MIRROR.baek rem:S-MIRROR.baek-credit def:S-MIRROR.etv
+% Labels defined here: sec:III-1, sec:III-1.credit, sec:III-1.unmerged.
+
+\section{Introduction}\label{sec:III-1}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+\paragraph{The problem.} Let $\ES(k)$ be the least $N$ such that every set of $N$ points in general position in the
+plane contains $k$ points in convex position, a \emph{convex $k$-gon}; Section~\ref{sec:III-2} gives the definitions.
+Erd\H{o}s and Szekeres proved that $\ES(k)$ exists~\cite{ES35}, constructed $2^{k-2}$ points in general position
+without $k$ points in convex position~\cite{ES61}, and conjectured $\ES(k)=2^{k-2}+1$. The conjecture holds for
+$k\le6$: $\ES(4)=5$ (E.~Klein, see~\cite{ES35}), $\ES(5)=9$ (Makai, as reported in~\cite[p.~463]{ES35}, and Makai and
+Tur\'an according to~\cite{ES61}; unpublished; published proof by Kalbfleisch, Kalbfleisch and Stanton~\cite{KKS70})
+and $\ES(6)=17$, proved by Szekeres and Peters with a computer search~\cite{SP06}; Mari\'c verified it with a formally
+verified reduction~\cite{Mar19}, faster SAT proofs are in~\cite{Sche23,HS24}, and a Lean-verified encoding gives
+$\ES(6)\le17$ as a corollary~\cite[\S7]{SNGCCH24}. The conjecture is open for $k=7$ and $k=8$. For $k=8$ the best upper
+bound published in a peer-reviewed journal that the project's records found is $\ES(8)\le408$~\cite{MV16}, and
+Schroeder's preprint, which has not been peer-reviewed, gives $\ES(8)\le319$~\cite{Sch26}. Work of the same project as this paper gives
+$\ES(8)\le310$, ``Lean-checked, standard axioms only, no hypotheses'', and $\ES(8)\le302$, ``Lean-checked modulo
+2,759 SAT verdicts certified by cake\_lpr'' and ``Not reviewed by any person'', with the trust items E1--E6 (``E3
+tested, not proved''); neither is refereed. Both build on Schroeder's work, as the index of the repository says for
+its section on the upper bound: ``The omission method, the original state catalogs, the projective reduction, the
+minimum-slope partition and substantial parts of the geometric formalization come from Michael Schroeder's version-1
+archive''.\footnote{The index \dirn{RESULTS.md} of the repository~\cite{Repo}: row A1, the list of the two upper
+bounds on $\ES(8)$ at its head (lines 22--27), and the credit of its section A (lines 75--80); the trust items of
+$\ES(8)\le302$ are named in the label of
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md}, lines 12--13.} Asymptotically
+$\ES(k)=2^{k+o(k)}$ by
+Suk~\cite{Suk17}, with a smaller error term in~\cite{HMPT20}; a preprint that has not been
+peer-reviewed~\cite{HSS26} claims a still smaller error term, and only its abstract was read.
+
+\paragraph{Symmetric point sets.} Imposing a symmetry shrinks the search space, and optimality may be easier to prove
+for structured sets. Subercaseaux, Mackey, Qian and Heule (SMQH)~\cite{SMQH25} built rotational symmetry into SAT
+encodings, combined them with a local-search realizer, and found fourfold and fivefold symmetric $16$-point sets
+without a convex hexagon~\cite[\S6.1, App.~C]{SMQH25} (see also Mackey's thesis~\cite{Mac25}); for $32$ points without
+a convex heptagon they report that no realizable fourfold symmetric set exists~\cite[\S6.2]{SMQH25}. They
+wrote~\cite[\S7]{SMQH25}: ``for the Erd\H{o}s--Szekeres problem, we suspect that there are symmetric constructions for
+all $k\ge7$, and proving this could represent progress toward the conjectured bound $g(k)=2^{k-2}+1$, since it might be
+easier to prove optimality for more structured solutions.'' Their results stop at $k=7$. This paper treats $k=8$ for
+every symmetry type, and one question for $k=9$.
+
+For $m\ge1$ and $k\ge3$ let $N_{\mathrm{rot}}(m,k)$ and $N_{\mathrm{refl}}(k)$ be the largest numbers of points of an
+$m$-fold rotationally symmetric, respectively mirror symmetric, point set in general position without a convex $k$-gon
+(Definition~\ref{def:S-DEF.symmax}). If $\ES(8)=65$, then all these numbers are at most $64$ for $k=8$. An $m$-fold
+symmetric set is invariant under a rotation of order $m$ about its centre, that is, under the rotation by $2\pi j/m$
+for some $j$ prime to $m$; this is the same as invariance under the rotation by $2\pi/m$ about that centre
+(Lemma~\ref{lem:S-DEF.order}). Several Lean theorems below are stated for the rotation by $2\pi/m$, some with
+the centre at the origin; the sections that state them say which form each has.
+
+\paragraph{Results.} The results of this paper are listed below with the sections that state them, the rows of the
+repository's index \dirn{RESULTS.md} that record them, and their status labels in the words of that index. The table
+at the head of the paper quotes each label in full, the paragraph ``What is and is not claimed'' there states the
+scope of the paper, and Section~\ref{sec:S-DEF.labels} defines the label words. All point sets are finite and lie in
+the real plane.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Sixfold and sevenfold symmetry} (Theorems~\ref{thm:III-5.1} and~\ref{thm:III-6.1}, Sections~\ref{sec:III-5}
+  and~\ref{sec:III-6}; rows D1 and D2). Every set of at least $61$ points in general position that is invariant under a
+  rotation of order $6$ contains a convex octagon, and sixfold symmetric sets of $60$ points in general position
+  without a convex octagon exist. Every set of at least $65$ points in general position that is invariant under a
+  rotation of order $7$ contains a convex octagon, and sevenfold symmetric sets of $64$ points in general position
+  without a convex octagon exist, each formed by a centre and nine regular heptagons. A sixfold symmetric set in general
+  position has $6t$ points or consists of its centre alone (Lemma~\ref{lem:S-LAYER.centre}), and a sevenfold symmetric
+  one has $7t$ or $7t+1$ points. So these statements are the sixfold and the sevenfold case of $\ES(8)=65$, with
+  attainment: the largest sizes below $65$ that the two symmetries allow, $60$ and $64$, occur, and
+  $N_{\mathrm{rot}}(6,8)=60$ and $N_{\mathrm{rot}}(7,8)=64$. The upper bounds are computer-assisted. For order $6$ the
+  upper bound is CERTIFIED for two separately implemented encoders, encoder~B's formula by $64$ cube verdicts and
+  encoder~A's by $32$ under a symmetry-breaking unit, and via encoder~B it is ``Lean-checked end to end modulo the 64
+  verdicts'' and the trust items (E1)--(E6) (Section~\ref{sec:S-VERDICT.trust}). For order $7$ encoder~B's formula is
+  CERTIFIED, and via encoder~B the bound is
+  ``Lean-checked modulo this cake\_lpr verdict and ENCBLEAN's trust items E1, E3--E6''; encoder~A's proof, made by
+  CaDiCaL~3.0.1, was accepted ``by the macOS cake\_lpr build only''. The soundness of encoder~A is a written proof, not
+  refereed, with the gaps (G1)--(G4) listed in the project's draft P1. The lower bounds are EXACT, five sets of $60$
+  points and seven order types of $64$ points, and one set of each size is Lean-checked.
+\item \emph{Reflections, and rotations of order at least $8$} (Theorem~\ref{thm:III-7.1}, Section~\ref{sec:III-7};
+  row D3). $N_{\mathrm{refl}}(8)=46$. The upper bound follows from Baek's theorem~\cite[Theorem~1.6]{Bae25} through an
+  elementary mirror lemma; it is ``Lean-checked from Baek's theorem without SAT input (also two CERTIFIED SAT
+  encodings)'', and $46$ is attained by a set that is EXACT and Lean-checked. A set without a convex octagon that is
+  invariant under a rotation of order $m\ge8$ has no point other than the centre; RESULTS.md labels this ``Order at
+  least 8: Lean-checked''. In Lean it is proved for sets of complex numbers that multiplication by $e^{2\pi i/m}$ maps
+  into themselves, that is, for the centre $0$ and the rotation by $2\pi/m$; the passage to an arbitrary centre and an
+  arbitrary rotation of order $m$ is a written step.
+\item \emph{The other symmetry types} (Proposition~\ref{prop:III-8.1}, Section~\ref{sec:III-8}; rows D4 and D10).
+  There are sets in general position without a convex octagon with $64$ points and a half-turn, $61$ points and
+  threefold symmetry (with the centre), $56$ points and fivefold symmetry (with the centre), and $52$ points and
+  fourfold symmetry. These four sets, together with one sixfold, one sevenfold and one mirror symmetric set
+  of~(1) and~(2), are Lean-checked, by kernel evaluation on the explicit sets. For the half-turn and the orders $3$, $4$ and $5$ the maxima
+  are open (Section~\ref{sec:III-11}). For order $4$, one explicit table of orientation signs on $56$ labels, invariant
+  under a fixed permutation of the labels that plays the role of the quarter-turn and consistent with the three-term
+  Grassmann--Pl\"ucker relations, has no realization: no map from the labels to points of the plane turns that
+  permutation into the counterclockwise quarter-turn about the origin and gives every triple of labels its sign in the
+  table (Lean-checked). Whether a fourfold symmetric set of $56$ points in general position without a convex octagon
+  exists stays open.
+\item \emph{Nested regular polygons} (Section~\ref{sec:III-3}; rows D5, D9 and the two-layer threshold of row D10).
+  The layer lemma:
+  if a set in general position is invariant under a rotation of order $m$ about a point $c$ and has no $K$ points in
+  convex position for some $K\le2m$, then its convex layers, with $c$ removed, are single orbits, that is, strictly
+  nested regular $m$-gons (Lemma~\ref{lem:S-LAYER.decomposition}). RESULTS.md labels it ``Lean-checked''; the
+  assembly of its Lean-checked parts into the decomposition into layers is a written step
+  (Remark~\ref{rem:S-LAYER.labels}). The chord lemma determines the orientation of a triple of vertices of concentric
+  regular $m$-gons, such as nested layers, from the phases of the layers alone, whatever the radii, when two of the
+  three points are vertices of one layer less than half a turn apart and the third lies in a direction that makes an
+  angle of at least $90^\circ$ with the outer normal of their chord (Lean-checked; the clause families generated from
+  it are not formalized). The
+  two-layer threshold: for $m\ge4$, two concentric regular $m$-gons of radii $1$ and $r\in(0,1]$, turned against each
+  other by $D\in(0,2\pi/m)$, contain $m+1$ points in convex position exactly when
+  $r>\cos(\pi/m+\delta)/\cos(\pi/m)$, where $\delta=\min(D,2\pi/m-D)$ (Lean-checked for every $m\ge4$; the statement is
+  false for $m=3$).
+\item \emph{Sets of $2^{k-2}$ points} (Theorems~\ref{thm:III-9.1}, \ref{thm:III-9.2} and~\ref{thm:III-9.3},
+  Section~\ref{sec:III-9}; rows D6, D7 and D8). For $k=3,4,5,6,8$ there are $(k-1)$-fold symmetric sets of $2^{k-2}$
+  points in general position without a convex $k$-gon (Lean-checked; ``those for k = 5 and 6 were already in print'').
+  For $m\ge2$ a set of $2^{m-1}$ points invariant under the rotation by $2\pi/m$ about some point exists exactly when
+  $m$ is a power of $2$, an odd prime or an odd base-$2$ Fermat pseudoprime (Lean-checked; a statement about sizes, in
+  which general position is not asked for). One orbit of tiny rotated generic clusters cannot give an eightfold
+  symmetric set of $128$ points without a convex $9$-gon (Lean-checked). ``The general statement is a conjecture'':
+  that for every $k\ge3$ that the size rule allows there is a $(k-1)$-fold symmetric set of $2^{k-2}$ points in general
+  position without a convex $k$-gon. For every odd $m=2h+1$ there is an $m$-fold symmetric set of
+  $m(\mathrm{Cat}(h+1)-\mathrm{Cat}(h))+1$ points in
+  general position without $m+1$ points in convex position, where $\mathrm{Cat}$ denotes the Catalan numbers
+  (Lean-checked for every $h$). There are at least $49$ order types of fivefold symmetric $16$-point sets in general
+  position without a convex hexagon, so the list of $46$ in Appendix~B of~\cite{SMQH25} is incomplete (the $49$ sets
+  and their pairwise different order types are Lean-checked; ``The comparison with the list of 46 is not a Lean
+  statement'').
+\item \emph{The case $k=9$} (Theorem~\ref{thm:III-10.1}, Section~\ref{sec:III-10}; row D11). Let $T$ be an eightfold
+  symmetric set of $128$ points in general position without a convex $9$-gon; its sixteen convex layers are regular
+  octagons, layer $0$ being the outer hull. Then the phases of the layers are not weakly monotone on the layers $3$
+  to $13$, nor on the windows of twelve consecutive layers that start at the layers $1$ to $4$; the window of the
+  layers $0$ to $11$ is not covered. In Lean the statement holds for every polar labelling of the layers and every
+  rotation of order $8$. Its label: ``Lean-checked modulo 38 CERTIFIED verdicts'', ``not refereed and not reviewed by
+  anyone'', with the trust items E1--E6. ``Whether such a set exists is open; the best known has 120 points''.
+\end{enumerate}
+
+\paragraph{Method.} For $m\ge3$ and $K\le2m$, the layer lemma turns an $m$-fold symmetric set in general position
+without $K$ points in convex position into strictly nested regular $m$-gons about the centre. For convex octagons,
+$K=8$, it applies to the orders $m\ge4$; the half-turn and order $3$ need other methods. The orientation of a triple of
+points of such a configuration is determined, in many cases, by the circular order of the directions of the points
+and of their antipodes, which depends only on the relative phases of the layers. Together with nesting facts and a
+clause family that forbids convex octagons through chains around a pivot, this gives a CNF formula in which each
+rotation orbit of triples has one orientation variable (encoder~B, Section~\ref{sec:III-4} and
+Section~\ref{sec:S-ENCB}). The formulas, split into cubes where needed, are refuted by the solver
+CaDiCaL~\cite{CaDiCaL}, whose proofs in the LRAT format~\cite{LRAT17} are accepted by the verified checker
+\cakelpr~\cite{CakeLPR} (Section~\ref{sec:S-CERT}). For encoder~B it is proved in the proof assistant
+Lean~4~\cite{Lean4}, with its library Mathlib~\cite{Mathlib}, that a counterexample to the geometric statement would
+give a model of the formula that a Lean program prints; the theorem takes the unsatisfiability of the printed formulas
+as hypotheses, and the CERTIFIED verdicts of \cakelpr{} support them (Section~\ref{sec:S-VERDICT}). Encoder~A,
+implemented separately, is a cross-check whose soundness is a written proof (Remark~\ref{rem:S-ENCB.encA}). The point
+sets of rows D1, D2 and D4 were found by search, and they are checked by exact computation and by a decision
+procedure evaluated by the Lean kernel.
+
+\paragraph{Organisation.} Section~\ref{sec:III-2} gives the definitions, the status labels, the form in which SAT
+verdicts enter Lean theorems and the way certificates are described. Section~\ref{sec:III-3} treats nested regular
+polygons (the layer lemma, the chord lemma and the two-layer threshold), and Section~\ref{sec:III-4} encoder~B, its
+soundness in Lean and encoder~A. Sections~\ref{sec:III-5} and~\ref{sec:III-6} prove the sixfold and the sevenfold
+case, Section~\ref{sec:III-7} the case of reflections and of rotations of order at least $8$, and
+Section~\ref{sec:III-8} gives the explicit sets for the other symmetry types and the $56$-point sign table.
+Section~\ref{sec:III-9} is about sets of $2^{k-2}$ points, Section~\ref{sec:III-10} about $k=9$, and
+Section~\ref{sec:III-11} lists open problems. Appendix~\ref{sec:III-A} lists the certificates, Appendix~\ref{sec:III-B}
+the coordinates or generators of the point sets, Appendix~\ref{sec:III-C} the label of every ingredient, and
+Appendix~\ref{sec:III-OPEN} the items that are open before circulation. Sections~\ref{sec:III-3}
+to~\ref{sec:III-6} reuse, and bring up to date, the exposition of the project's draft P1 on rows D1 and D2 (6~November
+2026), which ``is not refereed and has not been circulated''.\footnote{\dirn{RESULTS.md}, section D (lines
+146--148); the draft is \dirn{archive/es7-2026-10-19/results/WRITEUP/P1}. Its statements on the sevenfold bound in
+Lean, on the kept sixfold cube proofs and their second check, and on the Lean-checked lower-bound sets are out of
+date; this paper follows the later records.} Paths such as \dirn{archive/es7-2026-10-19/results/SIX60} name directories of the project
+repository~\cite{Repo}, branch \texttt{main}, commit \texttt{997b1f3c9}; the record directories of the rows of this
+paper form its supplementary material~\cite{Supp}.
+
+\subsection{Related work and credit}\label{sec:III-1.credit}
+
+\paragraph{Rotational symmetry and the layer lemma: SMQH and Mackey.} Rotational symmetry in SAT encodings for
+Erd\H{o}s--Szekeres-type problems, and the special case of the layer lemma below, are due to SMQH~\cite{SMQH25} and
+Mackey~\cite{Mac25}; encoder~B likewise builds the rotation into its variables. The special case is stated by
+SMQH~\cite[\S3.2]{SMQH25}: sixteen points with fourfold symmetry and no convex hexagon form four layers of four points.
+RESULTS.md gives this credit with row D5. The type of result of rows D1 and D2 and its method, SAT encodings with
+built-in symmetry for symmetric extremal sets, are in print for $k=6$ and $k=7$~\cite{SMQH25,Mac25}: for $16$ points
+without a convex hexagon the threefold formula is unsatisfiable and the fourfold and fivefold ones are
+satisfiable~\cite[\S6.1]{SMQH25}, and for $32$ points without a convex heptagon only rotational symmetries of order $1$,
+$2$ and $4$ could exist, and they report that the fourfold one is not realizable~\cite[\S6.2]{SMQH25}. Mackey's thesis
+treats $16$-point sets without a convex hexagon with threefold, fourfold and fivefold symmetry~\cite{Mac25}. An exactly
+fivefold symmetric $16$-point set without a convex hexagon, three concentric regular pentagons and their centre,
+appears with a proof in a school paper of 2010~\cite{HL10}. It and the fivefold $16$-point set with centre of
+SMQH~\cite[App.~C, Table~2]{SMQH25} and of Mackey's thesis~\cite[Fig.~3.33]{Mac25} are the case $k=6$ of the pattern of
+the sevenfold $64$-point sets of row D2: a centre and nested regular polygons.\footnote{\dirn{archive/es7-2026-10-19/results/ES8SYM}
+(its \S8) and \dirn{archive/es7-2026-10-19/results/NOVELTY20261113B} (claim C7).} Symmetric or almost symmetric extremal
+constructions for variants of the problem appeared earlier~\cite{MS00,Sche20,SMHM24} (as credited in~\cite[\S1]{SMQH25}).
+For $k=8$, the centrally symmetric $64$-point sets discussed below, which follow from published results, and the
+sevenfold $64$-point sets of row D2 are symmetric constructions of the kind that SMQH's sentence above speaks of; the
+conjecture recorded with row D6 is ``a specific form of the suspicion in SMQH''.\footnote{\dirn{archive/es7-2026-10-19/results/PRIMEFOLD},
+its \S7.}
+
+\paragraph{Reflections: Baek's theorem.} The bound $N_{\mathrm{refl}}(8)\le46$ follows from Baek's
+theorem~\cite[Theorem~1.6]{Bae25} (Theorem~\ref{thm:S-MIRROR.baek}), the case $a=4$ of the Erd\H{o}s--Tuza--Valtr
+problem~\cite{ETV96}, through an elementary mirror lemma: a reflection-invariant set in general position without a
+convex octagon has at most $2\cdot22+2=46$ points, since $N(8,4,8)=22$, where $N(n,a,b)$ is the Erd\H{o}s--Tuza--Valtr
+function (Definition~\ref{def:S-MIRROR.etv}). Baek's paper states no theorem about symmetric sets; the mirror bound
+combines his theorem with the mirror lemma (Remark~\ref{rem:S-MIRROR.baek-credit}). Balko and Valtr had reported
+$N(8,4,8)=22$ from SAT computations over pseudolinear colourings~\cite{BV15,BV17}. The Lean proof of the mirror bound
+uses the repository's adaptation of Baek's Lean code for his theorem~\cite{BaeLean}, as distributed in Schroeder's
+archive~\cite{Sch26}, and bridge lemmas adapted from that archive.
+
+\paragraph{The half-turn: Valtr's construction and Baek--Balko.} Centrally symmetric $64$-point sets without a convex
+octagon follow from published results, although no source that the project inspected states them: Baek and Balko's
+blow-up lemma~\cite[Lemma~14]{BB25}, applied with a half-turn-symmetric labelling to the fourfold $16$-point set without
+a convex hexagon of SMQH~\cite[App.~C, Table~1]{SMQH25} or of Mackey's thesis~\cite[Fig.~3.28]{Mac25}, gives such
+sets.\footnote{\dirn{archive/es7-2026-10-19/results/ES8SYM}, \S5 and~\S8.} The conference version~\cite{BB25} omits
+the proof of Lemma~14, and its journal version~\cite{BB26} was not read. So the half-turn value $64$ of row D4 is, in
+substance, in the literature; row D4 gives an explicit such set, checked in Lean. The blow-up method goes back to the
+construction of Erd\H{o}s and Szekeres~\cite{ES61} and to Valtr's construction, which Baek and Balko
+describe~\cite[\S4 and \S6.1]{BB25}; the rotated-cluster constructions of Section~\ref{sec:III-9} are a tiny-cluster
+form of it with rotated directions.\footnote{\dirn{archive/es7-2026-10-19/results/PRIMEFOLD}, its \S8.}
+
+\paragraph{Heptagons: Dumitru.} For convex heptagons the analogous questions are the subject of section C of
+RESULTS.md. Dumitru reports SAT computations for the $33$-point problem on anchored subfamilies~\cite{Dum25}. One of his
+convex-layer templates implies the fivefold case of the heptagon analogue of the statements here, with
+priority~\cite[\S7, Table~1]{Dum25}; RESULTS.md records that he ``reported this bound earlier, which has priority; his
+proofs are not public'' (row C4). The project's records found no statement on symmetric sets for $k\ge8$
+in~\cite{Dum25}.
+
+\paragraph{Sets of $2^{k-2}$ points and rotated clusters.} The sets of row D6 for $k=5$ and $k=6$ were in print:
+Eppstein's figure of eight points without a convex pentagon~\cite[Fig.~1.2]{Epp18}, and the fivefold $16$-point set
+without a convex hexagon of SMQH~\cite[App.~C, Table~2]{SMQH25} and of Mackey's thesis~\cite[Fig.~3.33]{Mac25}. Since
+$\ES(5)=9$ and $\ES(6)=17$ (see above), these sizes are the largest possible. Georgiev, G\'omez-Serrano, Tao and Wagner
+give $2^{k-2}$-point sets without a convex $k$-gon for $k\le8$, with no symmetry stated~\cite[\S38]{GGTW25}; the
+project's records cite this item of their paper under different numbers. The size rule of row D6 is elementary: orbit
+counting and Fermat's little theorem; SMQH apply the same orbit count to $32$ points~\cite[\S6.2]{SMQH25}. The Catalan
+family of row D7 is, in the words of RESULTS.md, ``Not a novelty claim''; the numbers $\mathrm{Cat}(h+1)-\mathrm{Cat}(h)$
+form the sequence A000245 of~\cite{OEIS}. Row D8 concerns the list of $46$ fivefold classes in Appendix~B of arXiv
+version~1 of~\cite{SMQH25}; the version in the CICM proceedings was not read.
+
+\paragraph{Nested regular polygons and realizability.} The chord lemma of row D9 is elementary half-plane geometry: a
+literature check of 6~November 2026 calls it ``unpublished but elementary half-plane geometry'', and found no published
+statement of it.\footnote{\dirn{archive/es7-2026-10-19/results/NOVELTY20261106} and
+\dirn{archive/es7-2026-10-19/results/LIT}, \dirn{RELATED.md}.} For the two-layer threshold of row D10, the ``if''
+direction is in the literature in a generic form, without regular polygons and without a threshold: points of an outer
+polygon beyond exactly the same edge of an inner polygon are in convex position with it (Dehnhardt, Harborth and
+L\'angi~\cite[Lemma~1]{DHL}). The ratio $\cos(\pi/m+\delta)/\cos(\pi/m)$ occurs in a circumscription problem of
+Mathar~\cite[eq.~(12)]{Mathar}, and the school paper~\cite{HL10} has three concentric regular pentagons and a one-point
+criterion without a threshold; \'Abrego and Fern\'andez-Merchant study layered $m$-fold symmetric sets for crossing
+numbers~\cite{AFM}. Its record says of the lemma: ``Not claimed as a new theorem.''\footnote{\dirn{archive/es7-2026-10-19/results/ALGAN20261112}.}
+The certificates of non-realizability used in the project are of classical types: biquadratic final polynomials
+(Bokowski and Richter~\cite{BR90}), their symmetric form (Bokowski and Sturmfels~\cite{BS89LNM}; not read) and
+semidefinite certificates for symmetric realizations (Miyata, Moriyama and Imai~\cite{MMI09}).
+
+\paragraph{Computer-assisted Erd\H{o}s--Szekeres-type results.} Besides the works cited above, Balko and
+Valtr~\cite{BV15,BV17} ran a SAT attack on the Erd\H{o}s--Tuza--Valtr refinement~\cite{ETV96} of the conjecture;
+Subercaseaux et al.\ verified the encoding of the empty hexagon theorem in Lean~4 and checked its proof with
+\cakelpr~\cite{SNGCCH24}, a precedent for the combination of Lean and verified proof checking used here; Krapivin,
+Przybocki and Heule study satisfiability modulo realizability~\cite{KPH26}; and Koshelev and Koshka treat other
+forbidden configurations under symmetry, such as empty hexagons in axially symmetric sets~\cite{KK26}. In this paper
+the soundness of the encoding is proved in Lean for encoder~B's formulas of rows D1 and D2 and for the formula of row
+D11, which reuses encoder~B's clause families; the soundness of encoder~A is a written proof.
+
+\paragraph{What we did not find.} The project's literature checks are dated and bounded searches; none of them is a
+priority claim. The check of 6~November 2026 ``found no prior or concurrent work on octagon-free rotationally symmetric
+sets; it is a dated search, not a priority claim'' (RESULTS.md, section D). A later check of 13~November 2026 found
+none of the numbers of rows D1, D2 and D4 ($60$, $64$, $61$, $52$, $56$), nor the $120$ points of row D11, in any
+source, and found the type of result and the method in print for $k=6$ and $k=7$ (above).\footnote{\dirn{archive/es7-2026-10-19/results/NOVELTY20261113B},
+claim C7; and \dirn{archive/es7-2026-10-19/results/NOVELTY20261115}, \dirn{NOVELTY_MAP_1118.md}, rows D1 to D11.} It
+found one earlier text on a roughly sevenfold arrangement for the octagon problem, a $36$-point arrangement built from a
+regular heptagon~\cite{War24}; the check recorded there found nine points in convex position, and three collinear
+points, among its printed coordinates. A watch of 18~November 2026 found no work on symmetric octagon-free sets and no
+public correction of the list of $46$ of~\cite{SMQH25}; a search of arXiv on 25~November 2026 found no work on
+symmetric configurations, and other sources were not searched again then. For the converse direction of the two-layer
+threshold and its explicit value, the check of 13~November 2026 found no prior statement, and it adds that the lemma is
+elementary, so that a folklore or olympiad-style source cannot be excluded. For the older formula of the case $k=9$, a
+bounded check of 11~November 2026 found no matching prior result.\footnote{\dirn{archive/es7-2026-10-19/results/LBK9OCT20261111},
+its \S10.} No novelty record covers the $56$-point sign table of row D10 or the Lean record of row D11. Not read were
+the CICM chapter of~\cite{SMQH25}, the journal versions~\cite{BB26} and~\cite{BV17}, and~\cite{ETV96}; a fresh search
+before submission is an open item (Appendix~\ref{sec:III-OPEN}).
+
+\subsection{Results on unmerged branches}\label{sec:III-1.unmerged}
+
+Some records exist only on two branches of the repository that are not merged into its branch \texttt{main}:
+\texttt{mac-finish-2026-12-01}, at commit \texttt{c33a39a36}, and \texttt{es-mac-2026-11-21}, at commit
+\texttt{ee7994318}. The branch \texttt{main}, at commit \texttt{997b1f3c9}, is the authority for this paper, and
+whether these branches are merged is the repository owner's decision. The records listed here are those that concern
+this paper. Their labels are their own, quoted, and are not labels of RESULTS.md; nothing from them is used in the
+theorems of this paper, and we claim nothing beyond what they say. In these records, CERTIFIED means acceptance by the
+macOS build \texttt{2fee767a}\dots{} of \cakelpr{}, a build that, according to a record on \texttt{main}, ``was never
+reproduced from source''.\footnote{\dirn{archive/es7-2026-10-19/results/RECERT20261125/README.md}, lines 4--5; on the
+branch, \dirn{archive/es7-2026-10-19/results/ESARCHIVECHECK20261201/README.md}, lines 22--23: ``CERTIFIED here means:
+accepted by that build.''} All four records are on \texttt{mac-finish-2026-12-01}.
+\begin{itemize}
+\item \dirn{archive/es7-2026-10-19/results/SIXFOLDNATIVE20261201}: Lean theorems without hypotheses saying that among
+  the finite point sets in the plane that are in general position, invariant under a rotation of order $6$ about some
+  point and without a convex octagon, the largest have exactly $60$ points. The record's label: ``Label: Lean with
+  native evaluation, no hypotheses.'' It adds that these theorems ``are not `Lean-checked' in the sense of RESULTS.md:
+  the SAT refutations are checked by compiled code'', that they ``do not change the label of RESULTS row D1'', and
+  that its route and the route of row D1 are such that ``Neither is stronger than the other under the labels of
+  RESULTS.md''.
+\item \dirn{archive/es7-2026-10-19/results/NESTEDORBITS20261201}: for the rotation by $120^\circ$ about a point, the union
+  of three orbits whose convex hulls are strictly nested contains no six points in convex position; a subset in convex
+  position of points on $q$ strictly nested orbits has at most $q+2$ points; and for every $q\ge1$ there are $q$
+  strictly nested orbits, $3q$ points in general position, whose largest subset in convex position has exactly $q+2$
+  points. The record's label: ``Label of every statement in this section: Lean-checked.'' It names row D5 of
+  RESULTS.md as the closest entry and claims no novelty or priority.
+\item \dirn{archive/es7-2026-10-19/results/ROTATIONINTERVAL20261201}: for every $m\ge2$, if a finite set invariant under
+  the rotation by $2\pi/m$ about a point contains no convex $\lfloor5m/2\rfloor$-gon, then there are two linear orders
+  of its orbits such that an orbit lies in the convex hull of a nonempty family of orbits exactly when, in each of the
+  two orders, it comes no later than the last orbit of the family; the threshold $\lfloor5m/2\rfloor$ cannot be raised
+  by one, even for sets in general position; and for $m=3$ an explicit $12$-point set in general position, invariant
+  under the rotation by $2\pi/3$, has a convex heptagon and no convex octagon, and its orbits admit no such pair of
+  orders. The record's label: ``Label: Lean-checked.'' It makes ``no statement about any Erdos-Szekeres number''.
+\item \dirn{archive/es7-2026-10-19/results/ESARCHIVECHECK20261201}: it checked $92$ archived SAT refutations again with
+  the macOS build of \cakelpr{}, among them the two formulas of the sevenfold octagon case (encoders A and B, row D2)
+  and two encodings of the $23$-point formula of the mirror octagon case (row D3). The record marks these rows
+  ``re-check only'' and says: ``Nothing here is Lean-checked''.
+\end{itemize}
+The status page of that branch says: ``Only RESULTS row C11 changed its label. No ES bound changed. Nothing here is
+claimed as new.''\footnote{\dirn{archive/es7-2026-10-19/results/STATUS20261201/README.md} on the branch
+\texttt{mac-finish-2026-12-01}, line 29; a page of the same name on \texttt{main} has other contents.} Its record
+\dirn{archive/es7-2026-10-19/results/SECONDCHECKER20261201} reports that the type checker nanoda\_lib, separate from
+Lean's kernel, accepted exports of the Lean proofs of the records NESTEDORBITS20261201 and ROTATIONINTERVAL20261201,
+with the label ``accepted by nanoda\_lib 0.4.33 (commit \texttt{7aa17cf6}) on a lean4export v4.24.0 (commit
+\texttt{f7f95b22}) export'', which ``is separate from `Lean-checked'\,''. On \texttt{main} a second checker is instead an
+LRAT checker for SAT proofs (Section~\ref{sec:S-VERDICT.second}). Of the five records that only the branch \texttt{es-mac-2026-11-21} has, four
+concern the bound $\ES(8)\le304$, the Erd\H{o}s--Tuza--Valtr number $M(5;7)$ and the method of the upper bounds on
+$\ES(8)$, and one is a status page; none of them concerns this paper.

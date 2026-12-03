@@ -1,0 +1,923 @@
+% II-8.tex -- Paper II, unit II-8: Theorem A assembled; the largest symmetric heptagon-free sets (RESULTS rows C1, C7).
+% Writer draft of 4 December 2026.
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results): RESULTS.md:123-138 (section C header,
+%   rows C1 and C7, quoted verbatim in the status lines; link text only); R/FIVELEAN20261201 (README sections 1-4;
+%   src/Five/ThmA.lean:14-29, src/Five/RowC7.lean:13-39, src/Five/Main.lean:99; controls/Audit.lean, Ctl.lean,
+%   logs/ctl_Audit.out); R/THMA20261201 (README sections 1-9; src/ThmA/Main.lean:20-43, src/ThmA/RowC1.lean:1-131;
+%   src/Ang/Compose.lean:169-179; src/Tri/Texts.lean:47-56; src/HT/Text.lean:150; src/GeoAng/Main.lean:192;
+%   src/GeoTri/Main.lean:168; src/GeoTri/Five.lean:118; data/halfturn/list.txt, data/threefold/list1.txt, counted);
+%   R/ROWC7LEAN20261201 (README sections 1-4; src/RowC7/Main.lean:16-170; controls/Ctl.lean, Audit.lean, Bad1.lean,
+%   Bad2.lean; logs/controls.out, ctl_Audit.out); R/LEANLB7_20261126 (README sections 1-3; LeanLB/Main7.lean,
+%   Statement7.lean, Statement.lean, Checker.lean, CheckerSound.lean, Bridge.lean, Geometry.lean, Geometry7.lean,
+%   G/Checker.lean, G/Sound.lean, G/Bridge.lean, G/Approx.lean, G/Five.lean, Check/*.lean; logs/audit7.log,
+%   logs/reject7.log); R/SYMLEAN/mirror/ReductionThreeClasses.lean (lines in Table tab:II-8.map);
+%   R/FORMAL20261122/fourfold (README sections 1-3; src/Geo4/Main4.lean:30-110); R/CLEANUP20261130/README.md (section 4,
+%   item 4); R/SYMMAX/README.md (table, Coordinates, Verification); R/SYM2/README.md (Result, Attribution, Verification);
+%   R/WRITEUP/SYMMETRIC.md:43-49, 110-112; ErdosSzekeres/Suk/TriangleMembership.lean:39.
+%   Plan items applied: PLAN 4.1, 4.7, register R-C1, R-C2, R-C3, R-C6, R-C12, R-L4 (Dumitru without initials), R-L6,
+%   R-S8; CRITIC.md N1 (no review of the FIVELEAN route, added to the status line of Theorem A), spot-check 5 and 11
+%   (the one-line "order m" remark is Corollary cor:II-8.1, labelled written), section 8.2 (credits).
+% Labels defined here (numbered per kind; frozen after this draft): sec:II-8, sec:II-8.verdicts, sec:II-8.thmA,
+%   sec:II-8.max, sec:II-8.upper, sec:II-8.lower, sec:II-8.proof, sec:II-8.claims; def:II-8.1, def:II-8.2;
+%   thm:II-8.1 (Theorem A, row C1), thm:II-8.2 (row C7); prop:II-8.1, prop:II-8.2; cor:II-8.1, cor:II-8.2;
+%   lem:II-8.1 ... lem:II-8.7; rem:II-8.outline, rem:II-8.plane, rem:II-8.parts, rem:II-8.exact, rem:II-8.rowc7,
+%   rem:II-8.es7, rem:II-8.notclaimed; tab:II-8.counts, tab:II-8.map.
+% refs out (labels of other units, as PLAN implies them; the assembler resolves them):
+%   sec:II-1 sec:II-2 sec:II-3 sec:II-4 sec:II-5 sec:II-6 sec:II-7 sec:II-A sec:II-B (section labels of those units);
+%   def:II-3.1 = the case classes HalfTurn34, Threefold33, Fivefold35, MirrorOneAxis33, MirrorNoAxis34
+%     (ErdosSzekeres.SymReduction, RTC:493-516);
+%   thm:II-3.1 = the reduction for isometries, three classes (SymReduction.heptagon_of_nontrivial_isometry_3, RTC:4292);
+%   thm:II-3.2 = the reduction for affine bijections, three classes (SymReduction.heptagon_of_nontrivial_affineEquiv_3,
+%     RTC:4303);
+%   lem:II-3.1 = orbit selection for a rotation of prime order, centre removed (SymReduction.rot_erase_facts, RTC:702;
+%     from orbit_select, RTC:220);
+%   lem:II-3.2 = the half-turn facts: centre not in S, |S| even, invariant subsets of every even size
+%     (SymReduction.halfTurn_facts, RTC:673);
+%   lem:II-3.3 = the half-turn case: HalfTurn34 and at least 33 points give a convex 7-gon (SymReduction.case_halfTurn,
+%     RTC:696);
+%   lem:II-3.4 = concyclic points are in convex position (SymReduction.convexPosition_of_concyclic, RTC:535;
+%     hasConvexNGon_of_concyclic, RTC:548);
+%   thm:II-4.1 = row C6, the mirror bound: at most 32 points (MirrorOdd.mirror_seven_line, RTC:3528);
+%   thm:II-5.1 = the half-turn class HalfTurn34 from the 2,345 half-turn verdicts (Ang.Geo.halfTurn34_of_verdicts,
+%     R/THMA20261201/src/GeoAng/Main.lean:192; row C3);
+%   thm:II-5.2 = the threefold class Threefold33 from the 387 threefold verdicts (Tri.Geo.threefold33_of_verdicts with
+%     Tri.verdicts_of_texts, R/THMA20261201/src/GeoTri/Main.lean:168, src/Tri/Texts.lean:56; row C2);
+%   thm:II-6.1 = the fivefold class Fivefold35 without hypotheses, kernel-checked refutation (Tri.Geo.fivefold35,
+%     R/FIVELEAN20261201/src/Five/Main.lean:99; row C4);
+%   thm:II-7.1 = row C5, the fourfold theorem from one verdict, at least 29 points, rotation by pi/2
+%     (EncB.Cut4.fourfold_heptagon_of_text, R/FORMAL20261122/fourfold/src/Geo4/Main4.lean:103).
+%   Shared-block labels used (input by other units: S-DEF, S-VERDICT, S-CERT by II-2; S-MIRROR by II-4; S-ENCB by II-7):
+%   def:S-DEF.point def:S-DEF.gp def:S-DEF.convex def:S-DEF.invariant def:S-DEF.isometry def:S-DEF.rotation
+%   def:S-DEF.reflection def:S-DEF.symmetric def:S-DEF.symmax def:S-DEF.forces def:S-DEF.es lem:S-DEF.orient
+%   lem:S-DEF.order sec:S-DEF.labels def:S-VERDICT.text def:S-VERDICT.normal def:S-VERDICT.forms
+%   def:S-VERDICT.certified def:S-VERDICT.modulo def:S-VERDICT.trust rem:S-VERDICT.limits sec:S-VERDICT.second
+%   tab:S-VERDICT.trust sec:S-CERT.storage sec:S-CERT.exact def:S-ENCB.formula thm:S-MIRROR.baek.
+% Open item for the author (PLAN 4.12 item 7, register R-C6): the file R/THMA20261201/src/ThmA/RowC1.lean, which holds
+%   the two theorems of Proposition prop:II-8.1, says in its first line that it was written by an AI model during the
+%   review of 30 November 2026 and kept as received. Whether and how to disclose this is the author's decision; the
+%   text below does not mention it.
+
+\section{Theorem A assembled; the largest symmetric heptagon-free sets}\label{sec:II-8}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section assembles the two results of this paper that concern every kind of symmetry at once. One is Theorem~A,
+row C1 of the index \dirn{RESULTS.md} of the repository~\cite{Repo}: every set of at least $33$ points in general
+position that an isometry or an affine bijection other than the identity maps into itself contains a convex $7$-gon
+(Theorem~\ref{thm:II-8.1}). The other is row C7, the largest point sets without a convex $7$-gon for each kind of
+symmetry (Theorem~\ref{thm:II-8.2} and Corollary~\ref{cor:II-8.1}). Each is proved in Lean by combining results of
+the preceding sections: the reduction of Theorem~A to case classes (Section~\ref{sec:II-3}); the mirror classes and the
+mirror bound, which follow from Baek's theorem (Section~\ref{sec:II-4}); the half-turn and threefold classes, which take
+$2{,}345$ and $387$ SAT verdicts as hypotheses (Section~\ref{sec:II-5}); the fivefold class, whose refutation the Lean
+kernel checks (Section~\ref{sec:II-6}); and, for row C7 only, the fourfold theorem, which takes one verdict
+(Section~\ref{sec:II-7}). Row C7 needs in addition five upper bounds, proved in Section~\ref{sec:II-8.upper}, and six
+explicit point sets, whose properties the Lean kernel checks by evaluation (Section~\ref{sec:II-8.lower}).
+
+We use the definitions of Section~\ref{sec:II-2}: points, general position, convex position and convex $k$-gons
+(Definitions~\ref{def:S-DEF.point}, \ref{def:S-DEF.gp} and~\ref{def:S-DEF.convex}); invariance, isometries and affine
+bijections, the rotation $\rho_{c,\theta}$ by $\theta$ about $c$ and the half-turn $\rho_{c,\pi}$, the reflection
+$\sigma_\ell$ in a line $\ell$, $m$-fold symmetric and mirror symmetric sets, and the maxima $N_{\mathrm{rot}}(m,k)$ and
+$N_{\mathrm{refl}}(k)$ (Definitions~\ref{def:S-DEF.invariant}--\ref{def:S-DEF.symmax}); and the verdict hypotheses,
+CERTIFIED verdicts and the label ``Lean-checked modulo $N$ CERTIFIED verdicts'' (Definitions~\ref{def:S-VERDICT.forms},
+\ref{def:S-VERDICT.certified} and~\ref{def:S-VERDICT.modulo}). A point $(x,y)$ is identified with the complex number
+$x+iy$ where convenient, and $O$ is the origin. For a point $c$ and a complex number $w$ we write $\kappa_{c,w}$ for the
+map $z\mapsto c+w(z-c)$; by Lemma~\ref{lem:S-DEF.order}(a), $\rho_{c,\theta}=\kappa_{c,e^{i\theta}}$. Records are named
+by their directory names under \dirn{archive/es7-2026-10-19/results}, as in RESULTS.md, and a section sign after a
+record's name refers to the sections of its \texttt{README.md}. Table~\ref{tab:II-8.map} at the end of the section gives
+the file and the line of every Lean declaration named in the status lines, and of the definitions behind
+Definitions~\ref{def:II-8.1} and~\ref{def:II-8.2}. The proofs below are expositions of the Lean proofs, written and not
+refereed; where a statement is Lean-checked, the Lean check, as recorded, is the evidence.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The verdict hypotheses}\label{sec:II-8.verdicts}
+
+The SAT verdicts that enter Theorems~\ref{thm:II-8.1} and~\ref{thm:II-8.2} belong to four families of printed texts. In
+each family, a program compiled from a printer defined in Lean writes, for each member of a finite list defined in
+Lean, the printed text (Definition~\ref{def:S-VERDICT.text}) of a normalized renumbering
+(Definition~\ref{def:S-VERDICT.normal}) of a clause list defined in Lean, and the hypothesis on the member is the text
+form of Definition~\ref{def:S-VERDICT.forms}(a): every clause list that the reference parser reads from the text is
+unsatisfiable. The encodings, and the Lean proofs of their soundness (a counterexample to the geometric statement
+yields an assignment that satisfies the clause list), are the subject of Sections~\ref{sec:II-5}, \ref{sec:II-6}
+and~\ref{sec:II-7}. Here we name the families and describe the formulas in words.
+
+\begin{definition}[the verdict hypotheses of rows C1 and C7]\label{def:II-8.1}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item $\mathsf{V}_{\mathrm{half}}$ is the statement that each of the following texts of the half-turn encoder of the
+  record THMA20261201 is unsatisfiable in text form: the text of the top cover; for $a=1,\dots,8$, the text of the
+  cover of the second layer for $a$; for each such $a$ and each member of a list of canonical second layers defined in
+  Lean for $a$, the text of that piece; and, for each member of a list of hexagonal hulls defined in Lean, the text of
+  that piece.
+\item For $d\in\mathbb{N}$, $\mathsf{V}_{\mathrm{three}}(d)$ is the statement that each of the following texts of the
+  threefold encoder of THMA20261201 is unsatisfiable in text form: the text of its top cover, and, for each member of a
+  list of jobs defined in Lean, in which nested triangles are split up to $d$ further layers, the text of that job.
+\item $\mathsf{V}_{\mathrm{four}}$ is the statement that the one text of the record FORMAL20261122\slash fourfold,
+  printed from encoder~B at $(m,K,t)=(4,7,8)$ together with the clauses of its cuts, is unsatisfiable in text form.
+\item $\mathsf{V}_{\mathrm{five}}$ is the statement that the one fivefold text of THMA20261201 is unsatisfiable in text
+  form.
+\end{enumerate}
+For $d\in\mathbb{N}$ put $\mathsf{H}_{\mathrm A}(d)=\mathsf{V}_{\mathrm{half}}\wedge\mathsf{V}_{\mathrm{three}}(d)$ and
+$\mathsf{H}_7(d)=\mathsf{H}_{\mathrm A}(d)\wedge\mathsf{V}_{\mathrm{four}}$, and, for the forms of the records
+THMA20261201 and ROWC7LEAN20261201, $\mathsf{H}'_{\mathrm A}(d)=\mathsf{H}_{\mathrm A}(d)\wedge\mathsf{V}_{\mathrm{five}}$
+and $\mathsf{H}'_7(d)=\mathsf{H}'_{\mathrm A}(d)\wedge\mathsf{V}_{\mathrm{four}}$.
+\end{definition}
+
+\paragraph{The formulas.} We describe the four families in the words of their records; the sections named above define
+them. (a)~In the half-turn texts the $34$ points of a half-turn symmetric set are sorted by angle about the centre; the
+signs of the brackets $[p\,q]=\det(P_p,P_q)$ of their position vectors $P_p$, $P_q$ are constants of the formula, and
+the orientations of triples, chains and hull edges are its variables. Its clauses, in the words of the docstrings of
+the encoder, are three-term relations anchored at a point with the centre, the condition that four points are not in
+alternating position, the extension of chains (chains of the forbidden length are excluded), chains around the
+centre, the exclusion of symmetric polygons, and the definition of the hull edges of the points outside the orbits
+already used; the covers and pieces add clauses that fix the layers. The cases are split by the outer layer (the top
+cover), the second layer ($8$ covers and their canonical pieces) and the hexagonal hulls (THMA20261201, \S2;
+\dirn{archive/es7-2026-10-19/results/THMA20261201/src/Ang/Enc.lean}).
+(b)~The threefold texts use the same encoder for $33$-point sets with threefold symmetry, with the bracket signs
+unknown, that is, as variables; there is a top cover and a list of jobs, and for $d=1$ nested triangles are split one
+layer further (THMA20261201, \S2). (c)~The fourfold text is the formula of encoder~B (Definition~\ref{def:S-ENCB.formula}) at
+$(m,K,t)=(4,7,8)$, which alone is satisfiable, together with one clause for each of $1{,}479$ cuts: sets of orientation
+signs that no real configuration has, $1{,}473$ from three-term Grassmann--Pl\"ucker relations and $6$ from
+biquadratic final polynomials. The Lean kernel checks the validity of every cut. After the normalization the text has
+$10{,}749$ variables and $156{,}166$ clauses (FORMAL20261122\slash fourfold, \S\S2--3). (d)~The fivefold text is the
+threefold encoder's formula for $35$ points with fivefold symmetry, $862{,}675$ clauses (FIVELEAN20261201, \S2). Since
+1~December 2026 the Lean kernel checks a refutation of its clause list (Section~\ref{sec:II-6}), so the forms with
+$\mathsf{H}_{\mathrm A}$ and $\mathsf{H}_7$ do not need it. In all four families the soundness of the encoding is
+proved in Lean, inside the theorems that take the verdicts as hypotheses; it is not a written argument.
+
+\paragraph{Counting the verdicts.} The lists of Definition~\ref{def:II-8.1} are defined in Lean, and the Lean theorems
+quantify over them without stating their lengths. The record's programs print them: the half-turn list has
+$1+8+2{,}296+40=2{,}345$ members, with $287$ canonical pieces for each $a$, and the threefold list for $d=1$ has
+$1+386=387$ (THMA20261201, files \dirn{archive/es7-2026-10-19/results/THMA20261201/data/halfturn/list.txt} and
+\dirn{archive/es7-2026-10-19/results/THMA20261201/data/threefold/list1.txt}). These numbers count the printed lists;
+they are not statements proved in Lean. The theorems below hold for every $d$, and the records certified the texts for
+$d=1$. Counted as in Definition~\ref{def:S-VERDICT.forms}, $\mathsf{H}_{\mathrm A}(1)$ consists of $2{,}732$ verdicts,
+$\mathsf{H}_7(1)$ and $\mathsf{H}'_{\mathrm A}(1)$ of $2{,}733$ each, and $\mathsf{H}'_7(1)$ of $2{,}734$. The two
+hypotheses with $2{,}733$ verdicts are different sets of verdicts: $\mathsf{H}_7(1)$ contains the fourfold text and
+not the fivefold one, and $\mathsf{H}'_{\mathrm A}(1)$ contains the fivefold text and not the fourfold one.
+Table~\ref{tab:II-8.counts} says which theorem takes which hypothesis.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}@{}}
+\toprule
+statement & hypothesis & verdicts for $d=1$ & Lean & record\\
+\midrule
+Theorem~\ref{thm:II-8.1} (Theorem A) & $\mathsf{H}_{\mathrm A}(d)$ & $2{,}345+387=2{,}732$ & \lean{Five.theoremA},
+\lean{Five.theoremA_affine} & FIVELEAN20261201\\
+the same statement & $\mathsf{H}'_{\mathrm A}(d)$ & $2{,}345+387+1=2{,}733$ & \lean{ThmA.theoremA},
+\lean{ThmA.theoremA_affine} & THMA20261201\\
+Proposition~\ref{prop:II-8.1} (Mathlib's plane) & $\mathsf{H}'_{\mathrm A}(d)$ & $2{,}733$ & \lean{rowC1_isometry},
+\lean{rowC1_affine} & THMA20261201\\
+Theorem~\ref{thm:II-8.2} (row C7) & $\mathsf{H}_7(d)$ & $2{,}345+387+1=2{,}733$ & \lean{Five.rowC7} &
+FIVELEAN20261201\\
+the same statement & $\mathsf{H}'_7(d)$ & $2{,}345+387+1+1=2{,}734$ & \lean{RowC7.rowC7} & ROWC7LEAN20261201\\
+\bottomrule
+\end{tabular}
+\caption{Which statement takes which verdict hypothesis (Definition~\ref{def:II-8.1}). Compared with
+$\mathsf{H}_{\mathrm A}(d)$, the hypothesis $\mathsf{H}'_{\mathrm A}(d)$ adds the fivefold text, $\mathsf{H}_7(d)$ adds
+the fourfold text, and $\mathsf{H}'_7(d)$ adds both; so the two counts $2{,}733$ concern different sets of verdicts.}
+\label{tab:II-8.counts}
+\end{table}
+
+\paragraph{Certificates.} Every text of the four families was certified in the sense of
+Definition~\ref{def:S-VERDICT.certified}: CaDiCaL~2.1.3~\cite{CaDiCaL} wrote an LRAT proof~\cite{LRAT17}, the verified
+checker \cakelpr~\cite{CakeLPR}, build \texttt{c14ff498}\dots, accepted it with the output line \texttt{s VERIFIED
+UNSAT}, and the hashes of the text and of the proof are recorded. Lean core's LRAT checker~\cite{Lean4} also accepted
+each proof; this second check is not the certificate (Section~\ref{sec:S-VERDICT.second}). The sources are
+THMA20261201, \S\S1 and~3, and FORMAL20261122\slash fourfold, \S\S1 and~3. The proofs are kept outside the
+repository, in the records' work directories on the owner's workstation and in the owner's private archive
+(Section~\ref{sec:S-CERT.storage}); none of them is public. The proof of the fivefold text is also in the repository,
+renumbered, as the Lean data of the kernel-checked refutation of Section~\ref{sec:II-6}. Appendix~\ref{sec:II-A} lists the families with their
+hashes. The step from a certified file to a hypothesis rests on the trust items (E1)--(E6)
+(Definition~\ref{def:S-VERDICT.trust}) as THMA20261201, \S5, and FORMAL20261122\slash fourfold, \S3, read them
+(Table~\ref{tab:S-VERDICT.trust}); in particular (E3) was tested on all these texts and is not proved.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Theorem A}\label{sec:II-8.thmA}
+
+Section~\ref{sec:II-3} reduces Theorem~A to five \emph{case classes} (Definition~\ref{def:II-3.1}), statements about
+point sets of one size with one kind of symmetry. The \emph{half-turn class} is the statement that every point set $S$
+of exactly $34$ points in general position that is invariant under the half-turn about a point $c\notin S$ contains a
+convex $7$-gon; the \emph{threefold class} and the \emph{fivefold class} say the same for exactly $33$ points invariant
+under $\rho_{c,2\pi/3}$ and for exactly $35$ points invariant under $\rho_{c,2\pi/5}$, with $c\notin S$; and the two
+\emph{mirror classes} say it for $33$ points invariant under a reflection with exactly one point of the set on the axis,
+and for $34$ points with no point on the axis. The reduction theorems (Theorems~\ref{thm:II-3.1}
+and~\ref{thm:II-3.2}) say: if the half-turn, the threefold and the fivefold class hold, then every point set in general
+position with at least $33$ points that an isometry, or an affine bijection, other than the identity maps into itself
+contains a convex $7$-gon. The two mirror classes are proved in the same Lean
+file from Baek's theorem (Theorem~\ref{thm:S-MIRROR.baek}), without SAT input (Section~\ref{sec:II-4}).
+
+\begin{remark}[how the reduction uses the classes]\label{rem:II-8.outline}
+We recall the outline of the reduction; Section~\ref{sec:II-3} gives the proofs. An isometry other than the identity
+that maps a finite set with at least two points into itself is a rotation $\kappa_{c,w}$ with $w\ne1$ a root of unity,
+or a reflection. In the rotation case some power of the map is the half-turn about $c$, or has odd prime order $p$. For
+the half-turn, $17$ pairs of points symmetric about $c$ form an instance of the half-turn class; for $p=3$ and $p=5$, $11$ and
+$7$ orbits of points other than $c$ form instances of the threefold and the fivefold class; and for $p\ge7$ a single orbit of a
+point other than $c$ consists of $p$ points on a circle about $c$, which are in convex position. In the reflection case,
+pairs of mirror images, with at most one point of the axis, form an instance of a mirror class. An affine bijection
+other than the identity that maps such a set into itself is conjugated, by a linear bijection, to an isometry of the
+image set, and linear bijections preserve general position and convex position.
+\end{remark}
+
+\begin{theorem}[Theorem A]\label{thm:II-8.1}
+Let $d\in\mathbb{N}$ and assume $\mathsf{H}_{\mathrm A}(d)$. Let $S$ be a point set in general position with
+$|S|\ge33$, and let $g$ be a map of the plane to itself with $g\ne\mathrm{id}$ and $g(S)\subseteq S$ such that
+\begin{enumerate}[label=(\alph*)]
+\item $g$ is an isometry, or
+\item $g$ is an affine bijection.
+\end{enumerate}
+Then $S$ contains a convex $7$-gon.
+\end{theorem}
+\statusline{``Lean-checked modulo 2,732 CERTIFIED verdicts since 1 Dec (FIVELEAN20261201; with a fivefold verdict as
+well, 2,733, in THMA20261201): 2,345 half-turn texts (C3) and 387 threefold texts (C2); the fivefold case (C4) needs no
+verdict; each with a CaDiCaL 2.1.3 proof accepted by cake\_lpr and by a second checker (Lean core's LRAT checker),
+proofs kept; trust items E1--E6 (E3 tested, not proved). Reviewed by AI models, not by a person. The reduction and the
+two mirror classes (C6) need no SAT input. Earlier evidence, not used by this proof: the older encoders, certificates
+and recorded verdicts named in C2 and C3'' (RESULTS.md, row C1). The AI-model review was of THMA20261201; the record of
+this theorem, FIVELEAN20261201, says: ``Not refereed; not reviewed by anyone''}{(a)~\lean{Five.theoremA};
+(b)~\lean{Five.theoremA_affine}}{\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201},
+\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+The Lean proof applies the reduction to three theorems on the classes. (1)~By Theorem~\ref{thm:II-5.1},
+$\mathsf{V}_{\mathrm{half}}$ implies the half-turn class. (2)~By Theorem~\ref{thm:II-5.2},
+$\mathsf{V}_{\mathrm{three}}(d)$ implies the threefold class: the Lean proof derives from the unsatisfiability of the
+printed threefold texts the statements on the clause lists that the soundness theorem of the threefold encoder uses,
+and applies that theorem. (3)~By Theorem~\ref{thm:II-6.1}, the fivefold class holds; this uses no hypothesis. The
+records state (1), (2) and~(3) for copies of the class definitions in their own Lean namespaces. The copies unfold to
+the same propositions as the classes of Section~\ref{sec:II-3}, and the Lean kernel accepts each of the three theorems
+where the reduction expects the corresponding class. Part~(a) is now Theorem~\ref{thm:II-3.1}, and part~(b)
+Theorem~\ref{thm:II-3.2}, applied to these three classes and to $S$ and $g$; the two mirror classes that the reduction
+also uses are proved there without hypotheses. Neither the reduction nor the mirror classes use a verdict, so the
+verdicts of the theorem are those of $\mathsf{H}_{\mathrm A}(d)$, $2{,}732$ for $d=1$. The record's audit file pins the
+axioms of both theorems to \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201/controls/Audit.lean}).
+\end{proof}
+
+The record THMA20261201 has the same theorem with $\mathsf{H}'_{\mathrm A}(d)$ in place of $\mathsf{H}_{\mathrm A}(d)$
+(Table~\ref{tab:II-8.counts}): there the fivefold class is derived from $\mathsf{V}_{\mathrm{five}}$ through the
+soundness of the fivefold encoding (Section~\ref{sec:II-6}), and so its theorems take $2{,}733$ verdicts. Its forms in
+Mathlib's Euclidean plane are stated from that version.
+
+\begin{proposition}[Theorem A in Mathlib's Euclidean plane]\label{prop:II-8.1}
+Let $E$ be the Euclidean plane of Mathlib~\cite{Mathlib}, the pairs of real numbers with the Euclidean distance
+$\operatorname{dist}$. Let $d\in\mathbb{N}$ and assume $\mathsf{H}'_{\mathrm A}(d)$. Let $S\subseteq E$ be a finite set with
+$|S|\ge33$ such that no three distinct points of $S$ are collinear (lie on one line), and let $g\colon E\to E$ be a map
+with $g\ne\mathrm{id}$ and $g(S)\subseteq S$ such that
+\begin{enumerate}[label=(\alph*)]
+\item $\operatorname{dist}(g(x),g(y))=\operatorname{dist}(x,y)$ for all $x,y\in E$, or
+\item $g$ is an affine bijection of $E$.
+\end{enumerate}
+Then there is $T\subseteq S$ with $|T|=7$ that is convex independent: no point of $T$ lies in the convex hull of the
+other points of $T$.
+\end{proposition}
+\statusline{record's label (THMA20261201, \S1): ``Lean-checked (Lean 4.24.0, Mathlib f897ebcf, axioms [propext,
+Classical.choice, Quot.sound]) modulo 2,733 CERTIFIED verdicts (2,345 half-turn, 387 threefold, 1 fivefold) and the
+trust items E1--E6 of \S5''; RESULTS.md, row C1: ``with a fivefold verdict as well, 2,733, in
+THMA20261201''}{(a)~\lean{rowC1_isometry}, (b)~\lean{rowC1_affine}, through \lean{ThmA.theoremA} and
+\lean{ThmA.theoremA_affine}}{\dirn{archive/es7-2026-10-19/results/THMA20261201}}
+
+\begin{proof}
+Let $e\colon E\to\mathbb{R}^2$ be the coordinate map of Mathlib, a linear bijection; for $x,y\in E$ the squared
+Euclidean distance of $e(x)$ and $e(y)$ is $\operatorname{dist}(x,y)^2$. (i)~The set $e(S)$ is in general position: if
+$e(a),e(b),e(c)$ lay on a line $\{p_0+tv\}$, then $a,b,c$ would lie on the line $\{e^{-1}(p_0)+te^{-1}(v)\}$, since
+$e^{-1}$ is linear. (ii)~If $e(S)$ contains a convex $7$-gon $e(T)$, then $T\subseteq S$, $|T|=7$, and $T$ is convex
+independent: if $p\in T$ lay in the convex hull of $T\setminus\{p\}$, then $e(p)$ would lie in the convex hull of
+$e(T)\setminus\{e(p)\}$, because a linear map maps the convex hull of a set onto the convex hull of its image.
+(iii)~Let $g'=e\circ g\circ e^{-1}$. Then $g'(e(S))\subseteq e(S)$, and $g'\ne\mathrm{id}$ because $e$ is a bijection
+and $g\ne\mathrm{id}$. In case~(a), $g'$ preserves squared Euclidean distances, that is, it is an isometry in the sense
+of Definition~\ref{def:S-DEF.isometry}; in case~(b), $g'$ is an affine bijection of $\mathbb{R}^2$. The version of
+Theorem~\ref{thm:II-8.1} with $\mathsf{H}'_{\mathrm A}(d)$ therefore gives a convex $7$-gon in $e(S)$, and~(ii) gives $T$.
+\end{proof}
+
+\begin{remark}[the plane form with $2{,}732$ verdicts]\label{rem:II-8.plane}
+The transport of the proof above applies equally to Theorem~\ref{thm:II-8.1} itself and gives the conclusion of
+Proposition~\ref{prop:II-8.1} under $\mathsf{H}_{\mathrm A}(d)$ alone, that is, modulo $2{,}732$ verdicts. No Lean
+declaration states this combination; it is a written step, not refereed. The label of row C1, modulo $2{,}732$
+verdicts, belongs to Theorem~\ref{thm:II-8.1} in the form stated there.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The largest symmetric heptagon-free sets}\label{sec:II-8.max}
+
+\begin{definition}[size sets]\label{def:II-8.2}
+For $\theta\in\mathbb{R}$ let $R(\theta)$ be the set of the numbers $|S|$ of all point sets $S$ in general position
+that contain no convex $7$-gon and are invariant under $\rho_{c,\theta}$ for some point $c$. Let $M$ be the set of the
+numbers $|S|$ of all point sets $S$ in general position that contain no convex $7$-gon and are invariant under the
+reflection $\sigma_\ell$ in some line $\ell=\{p:\ n_0p_x+n_1p_y=d\}$ with $n_0^2+n_1^2=1$
+(Definition~\ref{def:S-DEF.reflection}). For a set $A$ of natural numbers, $v$ is the \emph{largest element} of $A$ if
+$v\in A$ and $a\le v$ for every $a\in A$.
+\end{definition}
+
+By Definition~\ref{def:S-DEF.symmax}, $N_{\mathrm{rot}}(m,7)$ is the largest number of points of an $m$-fold symmetric
+point set in general position without a convex $7$-gon, and $N_{\mathrm{refl}}(7)$ the same for mirror symmetric sets.
+The Lean statement below is about the sets $R(2\pi/m)$, that is, about invariance under the rotation by $2\pi/m$; the
+passage to all rotations of order $m$ is Corollary~\ref{cor:II-8.1}.
+
+\begin{theorem}[the largest symmetric heptagon-free sets]\label{thm:II-8.2}
+Let $d\in\mathbb{N}$ and assume $\mathsf{H}_7(d)$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $31$, $28$, $31$, $30$ and $32$ are the largest elements of $R(2\pi/3)$, $R(2\pi/4)$, $R(2\pi/5)$, $R(2\pi/6)$
+  and $R(2\pi/2)$, respectively;
+\item $32$ is the largest element of $M$;
+\item for every natural number $n\ge7$, every point $c$ and every point set $S$ that is invariant under
+  $\rho_{c,2\pi/n}$ and contains no convex $7$-gon, $S\subseteq\{c\}$.
+\end{enumerate}
+\end{theorem}
+\statusline{``Lean-checked modulo 2,733 CERTIFIED verdicts since 1 Dec, as one theorem (FIVELEAN20261201, from
+ROWC7LEAN20261201): the verdicts of C1 (2,732) and of C5 (1). The mirror value and the orders at least 7 need none.
+Lower bounds: EXACT point sets, each checked by two exact methods, and Lean-checked since 26 Nov (kernel evaluation,
+standard axioms)'' (RESULTS.md, row C7)}{\lean{Five.rowC7} (with $\mathsf{H}_7(d)$); \lean{RowC7.rowC7} (with
+$\mathsf{H}'_7(d)$, $2{,}734$ verdicts for $d=1$; Remark~\ref{rem:II-8.rowc7})}{\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201},
+\dirn{archive/es7-2026-10-19/results/ROWC7LEAN20261201}, \dirn{archive/es7-2026-10-19/results/LEANLB7_20261126},
+\dirn{archive/es7-2026-10-19/results/SYMMAX}, \dirn{archive/es7-2026-10-19/results/SYM2}}
+
+The proof is given in Section~\ref{sec:II-8.proof}, after the upper bounds (Section~\ref{sec:II-8.upper}) and the
+lower bounds (Section~\ref{sec:II-8.lower}). Part~(c) does not assume general position. Here $R(2\pi/2)$ is the set of
+sizes for the half-turn $\rho_{c,\pi}$.
+
+\begin{remark}[which part uses which verdicts]\label{rem:II-8.parts}
+In the proof of Section~\ref{sec:II-8.proof}, the values for $R(2\pi/3)$ and $R(2\pi/6)$ use
+$\mathsf{V}_{\mathrm{three}}(d)$, the value for $R(2\pi/4)$ uses $\mathsf{V}_{\mathrm{four}}$, and the value for
+$R(2\pi/2)$ uses $\mathsf{V}_{\mathrm{half}}$. The value for $R(2\pi/5)$, part~(b) and part~(c) use no verdict: the
+fivefold bound rests on the fivefold class, which holds without hypotheses (Section~\ref{sec:II-6}). Part~(c)
+without hypotheses is the Lean declaration of Lemma~\ref{lem:II-8.5}, and part~(b) without hypotheses is proved, as an
+unnamed example, in the control file of ROWC7LEAN20261201. No Lean statement gives the fivefold value without the
+hypotheses of the theorem; that it holds without them is the composition of Lemma~\ref{lem:II-8.2},
+Theorem~\ref{thm:II-6.1} and Proposition~\ref{prop:II-8.2}, a written step.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Upper bounds}\label{sec:II-8.upper}
+
+We use the following facts. For points $c$ and complex numbers $w$, and integers $k\ge0$:
+\begin{enumerate}[label=(F\arabic*)]
+\item $\kappa_{c,w}^k=\kappa_{c,w^k}$, where $\kappa^k$ is the $k$-fold iterate and $\kappa^0=\mathrm{id}$, by
+  induction on $k$: $c+w\bigl((c+w^k(z-c))-c\bigr)=c+w^{k+1}(z-c)$.
+\item If $w\ne1$, then $\kappa_{c,w}(z)=z$ holds only for $z=c$, since $\kappa_{c,w}(z)-z=(w-1)(z-c)$.
+\item If $|w|=1$, then $|\kappa_{c,w}(z)-c|=|w|\,|z-c|=|z-c|$ for every $z$.
+\item (Lemma~\ref{lem:II-3.1}, orbit selection.) Let $p$ be a prime, $w^p=1$, $w\ne1$, and let the point set $S$ be
+  invariant under $\kappa_{c,w}$. Then $p$ divides $|S\setminus\{c\}|$, and for every $k$ with
+  $kp\le|S\setminus\{c\}|$ there is a set $T\subseteq S$ with $c\notin T$, $|T|=kp$, that is invariant under
+  $\kappa_{c,w}$.
+\item (Lemma~\ref{lem:II-3.2}.) If $S$ is in general position, $|S|\ge2$, and $S$ is invariant under the half-turn
+  about $c$, then $c\notin S$ and $|S|$ is even.
+\item (Lemma~\ref{lem:II-3.3}.) If the half-turn class holds, $S$ is in general position, $|S|\ge33$, and $S$ is
+  invariant under the half-turn about a point, then $S$ contains a convex $7$-gon. (By~(F5), $|S|\ge34$; the proof
+  selects $17$ pairs of points symmetric about the centre, $34$ points, and applies the half-turn class to them.)
+\item (Lemma~\ref{lem:II-3.4}.) A finite point set all of whose points have the same Euclidean distance from a point
+  $c$ is in convex position. Hence a point set that contains $7$ or more such points contains a convex $7$-gon.
+\end{enumerate}
+
+\begin{lemma}[threefold sets]\label{lem:II-8.1}
+Assume the threefold class. Let $S$ be a point set in general position that is invariant under $\rho_{c,2\pi/3}$
+for a point $c$ and contains no convex $7$-gon. Then $|S|\le31$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.rowC7}, row C7)}{\lean{RowC7.upper3}}{\dirn{archive/es7-2026-10-19/results/ROWC7LEAN20261201}}
+
+\begin{proof}
+Suppose that $|S|\ge32$. Let $w=e^{2\pi i/3}$; then $\rho_{c,2\pi/3}=\kappa_{c,w}$, $w^3=1$ and $w\ne1$. By~(F4) with
+$p=3$, the number $|S\setminus\{c\}|$ is a multiple of $3$. It is at least $|S|-1\ge31$, and $31$ and $32$ are not
+multiples of $3$, so $|S\setminus\{c\}|\ge33=11\cdot3$. By~(F4) with $k=11$ there is a set $T\subseteq S$ with $33$
+points and $c\notin T$ that is invariant under $\kappa_{c,w}=\rho_{c,2\pi/3}$. As a subset of $S$, $T$ is in general
+position. By the threefold class, $T$ contains a convex $7$-gon, and so does $S$, a contradiction.
+\end{proof}
+
+\begin{lemma}[fivefold sets]\label{lem:II-8.2}
+Assume the fivefold class. Let $S$ be a point set in general position that is invariant under $\rho_{c,2\pi/5}$
+for a point $c$ and contains no convex $7$-gon. Then $|S|\le31$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.rowC7}, row C7)}{\lean{RowC7.upper5}}{\dirn{archive/es7-2026-10-19/results/ROWC7LEAN20261201}}
+
+\begin{proof}
+As for Lemma~\ref{lem:II-8.1}, with $w=e^{2\pi i/5}$ and $p=5$: if $|S|\ge32$, then $|S\setminus\{c\}|\ge31$ is a
+multiple of $5$, so $|S\setminus\{c\}|\ge35=7\cdot5$; (F4) with $k=7$ gives an invariant set $T\subseteq S$ of $35$
+points with $c\notin T$, in general position, and the fivefold class gives a convex $7$-gon in $T\subseteq S$, a
+contradiction.
+\end{proof}
+
+\begin{lemma}[half-turn]\label{lem:II-8.3}
+Assume the half-turn class. Let $S$ be a point set in general position that is invariant under $\rho_{c,2\pi/2}$ for a
+point $c$ and contains no convex $7$-gon. Then $|S|\le32$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.rowC7}, row C7)}{\lean{RowC7.upper2}}{\dirn{archive/es7-2026-10-19/results/ROWC7LEAN20261201}}
+
+\begin{proof}
+Since $\cos\pi=-1$ and $\sin\pi=0$, $\rho_{c,\pi}(p)=2c-p$ is the half-turn about $c$ (in the Lean proof: $e^{i\pi}=-1$,
+so $\rho_{c,\pi}=\kappa_{c,-1}$, which is the half-turn). If $|S|\ge33$, then (F6) gives a convex $7$-gon in $S$, a
+contradiction.
+\end{proof}
+
+\begin{lemma}[sixfold sets]\label{lem:II-8.4}
+Assume the threefold class. Let $S$ be a point set in general position that is invariant under $\rho_{c,2\pi/6}$
+for a point $c$ and contains no convex $7$-gon. Then $|S|\le30$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.rowC7}, row C7)}{\lean{RowC7.upper6}}{\dirn{archive/es7-2026-10-19/results/ROWC7LEAN20261201}}
+
+\begin{proof}
+Let $\rho=\rho_{c,2\pi/6}$. A set invariant under $\rho$ is invariant under every iterate $\rho^k$, by induction on
+$k$; and $\rho^k=\rho_{c,2\pi k/6}$ by~(F1), since $\rho=\kappa_{c,e^{2\pi i/6}}$ and $(e^{2\pi i/6})^k=e^{2\pi ik/6}$.
+Hence $S$ is invariant under $\rho^2=\rho_{c,2\pi/3}$ and under $\rho^3=\rho_{c,2\pi/2}$, the half-turn about $c$. By
+Lemma~\ref{lem:II-8.1}, $|S|\le31$. Suppose that $|S|>30$; then $|S|=31\ge2$. By~(F5), $c\notin S$ and $|S|$ is even;
+by~(F4) for $\rho_{c,2\pi/3}$, the number $|S\setminus\{c\}|=|S|$ is a multiple of $3$. So $31$ would be a multiple of
+$6$, which it is not. Hence $|S|\le30$. (Evenness alone excludes $31$; the Lean proof records both divisibilities.)
+\end{proof}
+
+\begin{lemma}[rotations by $2\pi/n$, $n\ge7$]\label{lem:II-8.5}
+Let $n\ge7$ be a natural number, $c$ a point and $S$ a point set, not necessarily in general position, that is
+invariant under $\rho_{c,2\pi/n}$ and contains no convex $7$-gon. Then $S\subseteq\{c\}$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Five.rowC7}, row C7; the record's audit also pins the axioms of the lemma
+itself); RESULTS.md, row C7: ``The mirror value and the orders at least 7 need none''}{\lean{RowC7.upper_big}}{\dirn{archive/es7-2026-10-19/results/ROWC7LEAN20261201}}
+
+\begin{proof}
+Suppose that some $q\in S$ is different from $c$. Let $w=e^{2\pi i/n}$, a primitive $n$-th root of unity: $w^n=1$ and
+$w^k\ne1$ for $1\le k<n$. Then $|w|^n=1$, so $|w|=1$. Let $\rho=\rho_{c,2\pi/n}=\kappa_{c,w}$. The \emph{minimal period}
+of $q$ is the least $k\ge1$ with $\rho^k(q)=q$. It equals $n$: by~(F1), $\rho^n(q)=c+w^n(q-c)=q$, so the minimal period
+$k$ exists and divides $n$; and $\rho^k(q)=q$ means $\kappa_{c,w^k}(q)=q$, so $w^k=1$ by~(F2), since $q\ne c$, and $n$
+divides $k$. Hence the points $\rho^j(q)$, $0\le j<n$, are pairwise distinct: if $\rho^i(q)=\rho^j(q)$ with
+$0\le i<j<n$, then $\rho^{j-i}(q)=q$, because $\rho$ is injective, and $0<j-i<n$. These $n$ points lie in $S$, because
+$S$ is invariant under $\rho$, and by~(F3) and~(F1) each has distance $|q-c|$ from $c$. By~(F7), since $n\ge7$, $S$
+contains a convex $7$-gon, a contradiction. General position was not used.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Lower bounds: six explicit point sets}\label{sec:II-8.lower}
+
+Let $\omega=e^{2\pi i/3}$ and $\zeta=e^{2\pi i/5}$. The six sets are given by the rows of six files of the repository:
+\dirn{archive/es7-2026-10-19/results/SYMMAX/c3_31points.txt}, \dirn{archive/es7-2026-10-19/results/SYMMAX/c6_30points.txt},
+\dirn{archive/es7-2026-10-19/results/SYMMAX/c5_31points.txt}, \dirn{archive/es7-2026-10-19/results/SYMMAX/c4_28points.txt},
+\dirn{archive/es7-2026-10-19/results/SYM2/sym7_32points.txt} and \dirn{archive/es7-2026-10-19/results/SYMMAX/mirror_32points.txt}.
+Their rows are integers, read as in the record SYMMAX (section ``Coordinates''): a row $(a,b)$ of the threefold and
+the sixfold file is the point $a+b\omega$ (Eisenstein coordinates); a row $(c_0,c_1,c_2,c_3)$ of the fivefold file is
+the point $c_0+c_1\zeta+c_2\zeta^2+c_3\zeta^3$; and a row $(x,y)$ of the fourfold, the half-turn and the mirror file
+is the point $(x,y)$. Let $S_3$, $S_6$,
+$S_5$, $S_4$, $S_2$ and $S_M$ be the sets of the points of the rows of these files, in this order. Appendix~\ref{sec:II-B}
+lists the coordinates.
+
+\begin{proposition}[six heptagon-free symmetric sets]\label{prop:II-8.2}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item $|S_3|=31$, $|S_4|=28$, $|S_5|=31$, $|S_6|=30$, $|S_2|=32$ and $|S_M|=32$.
+\item Each of the six sets is in general position and contains no convex $7$-gon.
+\item For $m=3,4,5,6,2$ the set $S_m$ is invariant under $\rho_{O,2\pi/m}$, and $S_M$ is invariant under the
+  reflection in the line $x=0$, the map $(x,y)\mapsto(-x,y)$.
+\end{enumerate}
+\end{proposition}
+\statusline{``Lower bounds: EXACT point sets, each checked by two exact methods, and Lean-checked since 26 Nov (kernel
+evaluation, standard axioms)'' (RESULTS.md, row C7)}{\lean{LeanLB.threefold31}, \lean{LeanLB.fourfold28},
+\lean{LeanLB.fivefold31}, \lean{LeanLB.sixfold30}, \lean{LeanLB.halfturn32},
+\lean{LeanLB.mirror32}}{\dirn{archive/es7-2026-10-19/results/LEANLB7_20261126},
+\dirn{archive/es7-2026-10-19/results/SYMMAX}, \dirn{archive/es7-2026-10-19/results/SYM2}}
+
+The Lean proof evaluates a checker in the kernel. We describe the checker, prove that it is sound
+(Lemmas~\ref{lem:II-8.6} and~\ref{lem:II-8.7}), and then say which finite statements the kernel evaluates for each set
+and why they imply the proposition. The record LEANLB7\_20261126 took the checker, its soundness proof and the passage to
+the plane byte for byte from its predecessor LEANLB20261111, with the bound $B=5$ in place of $6$ (LEANLB7\_20261126,
+\S2).
+
+\paragraph{The checker.} Let $L=(x_1,\dots,x_r)$ be a finite list of \emph{items}, elements of some set, let
+$\mathrm{op}$ be a test on triples of items and $\mathrm{ab}$ a test on pairs of items (each with value true or false),
+and let $B\in\mathbb{N}$. For an item $p$ let $A_p$ be the list of the items $x_j$ of $L$ with $\mathrm{ab}(p,x_j)$, in
+the order of $L$. The checker sorts $A_p$ by insertion with the comparison $\mathrm{op}(p,\cdot,\cdot)$; all that the
+argument uses is that the result $\ell_p=(y_1,\dots,y_s)$ is a permutation of $A_p$. The check for the \emph{anchor}
+$p$ succeeds if
+\begin{enumerate}[label=(\roman*)]
+\item $\mathrm{op}(p,y_i,y_j)$ holds for all $1\le i<j\le s$, and
+\item the numbers $v(i,j)$, $1\le i<j\le s$, defined by
+  \[
+    v(i,j)=1+\max\bigl(\{1\}\cup\{v(h,i):\ 1\le h<i,\ \mathrm{op}(y_h,y_i,y_j)\}\bigr),
+  \]
+  are all at most $B$. (The programme computes the $v(i,j)$ for $j=1,\dots,s$ in turn, a dynamic programme over pairs.)
+\end{enumerate}
+$\mathrm{checkAll}_B(L)$ is true if the check succeeds for every anchor $p$ in $L$; the Lean files evaluate it in one or
+two ranges of positions of anchors and join the ranges by a lemma. $\mathrm{gpOK}(L)$ is true if
+$\mathrm{ab}(x_i,x_j)$ or $\mathrm{ab}(x_j,x_i)$ holds for all $i<j$, and $\mathrm{op}(x_i,x_j,x_k)$ or
+$\mathrm{op}(x_i,x_k,x_j)$ holds for all $i<j<k$.
+
+The \emph{integer checker} is this programme for items that are pairs $a=(a_1,a_2)$ of natural numbers, with
+$\mathrm{op}(a,b,c)$ true if and only if
+$\mathrm{oz}(a,b,c)=(b_1-a_1)(c_2-a_2)-(b_2-a_2)(c_1-a_1)>0$ (the programme compares the two sums
+$a_1b_2+b_1c_2+c_1a_2$ and $a_2b_1+b_2c_1+c_2a_1$ of natural numbers), and $\mathrm{ab}(p,q)$ true if and only if
+$p_2<q_2$, or $p_2=q_2$ and $p_1<q_1$. Its test $\mathrm{gpOK}$ requires instead that $x_i\ne x_j$ for $i<j$ and
+$\mathrm{oz}(x_i,x_j,x_k)\ne0$ for $i<j<k$. The record defines the two programmes in separate Lean files with the same
+text apart from the tests.
+
+\begin{lemma}[soundness of the checker]\label{lem:II-8.6}
+Let $L=(x_1,\dots,x_r)$ be a list of items with $r\ge3$, let $B\ge1$, let $\varphi$ map items to points, let
+$\mathrm{op}$ and $\mathrm{ab}$ be tests as above, and let $h$ map items to a linearly ordered set. Assume:
+\begin{enumerate}[label=(H\arabic*)]
+\item if $a,b,c$ are items of $L$ and $\mathrm{op}(a,b,c)$ holds, then $\orient(\varphi(a),\varphi(b),\varphi(c))>0$;
+\item $\mathrm{op}(b,c,a)=\mathrm{op}(a,b,c)$ for all items $a,b,c$;
+\item if $p,q$ are items of $L$ and $\mathrm{ab}(p,q)$ holds, then $h(p)<h(q)$.
+\end{enumerate}
+If $\mathrm{gpOK}(L)$ and $\mathrm{checkAll}_B(L)$ are true, then the point set
+$\varphi(L)=\{\varphi(x_1),\dots,\varphi(x_r)\}$ has exactly $r$ points, is in general position and contains no convex
+$(B+2)$-gon. The same conclusion holds for the integer checker if $\varphi$ maps pairs of natural numbers to points so
+that, for a real number $\delta>0$, $\orient(\varphi(a),\varphi(b),\varphi(c))=\delta\cdot\mathrm{oz}(a,b,c)$ for all
+pairs $a,b,c$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{LeanLB.fivefold31}, for the general checker, and of
+\lean{LeanLB.threefold31}, \lean{LeanLB.fourfold28}, \lean{LeanLB.sixfold30}, \lean{LeanLB.halfturn32} and
+\lean{LeanLB.mirror32}, for the integer checker; row C7)}{general checker: \lean{LeanLB.G.lowerBound}, with
+\lean{LeanLB.G.card_le_of_check}, \lean{LeanLB.G.runDP_sound}, \lean{LeanLB.G.convexSigns_of_convexPosition},
+\lean{LeanLB.G.gpOK_sound}; integer checker: \lean{LeanLB.lowerBound_of_check}, with \lean{LeanLB.card_le_of_check},
+\lean{LeanLB.runDP_sound}, \lean{LeanLB.convexSigns_of_convexPosition},
+\lean{LeanLB.gpOK_sound}}{\dirn{archive/es7-2026-10-19/results/LEANLB7_20261126}}
+
+\begin{proof}
+We prove the statement for the general checker in five steps; the integer case is discussed at the end.
+
+\emph{Step 1: the items are distinct and the orientations are nonzero.} If $x_i=x_j$ with $i<j$, then $\mathrm{gpOK}$
+gives $\mathrm{ab}(x_i,x_i)$, and (H3) gives $h(x_i)<h(x_i)$, which is impossible; so the items of $L$ are pairwise
+distinct. Let $a,b,c$ be three distinct items of $L$, and let $(u,v,w)$ be the three in the order of their positions in
+$L$. Then $\mathrm{gpOK}$ gives $\mathrm{op}(u,v,w)$ or $\mathrm{op}(u,w,v)$. By (H2) the value of $\mathrm{op}$ does
+not change under cyclic shifts, and the cyclic shifts of $(u,v,w)$ and of $(u,w,v)$ are all six orders of $a,b,c$; so
+$\mathrm{op}(a,b,c)$ or $\mathrm{op}(a,c,b)$ holds. By (H1), $\orient(\varphi(a),\varphi(b),\varphi(c))>0$ or
+$\orient(\varphi(a),\varphi(c),\varphi(b))>0$, and the latter is $-\orient(\varphi(a),\varphi(b),\varphi(c))$
+(Lemma~\ref{lem:S-DEF.orient}(a)); so $\orient(\varphi(a),\varphi(b),\varphi(c))\ne0$. The map $\varphi$ is injective
+on the items of $L$: if $\varphi(x)=\varphi(y)$ for distinct items $x,y$, choose an item $c$ of $L$ other than $x$
+and $y$ ($r\ge3$); then $\orient(\varphi(x),\varphi(y),\varphi(c))=0$, because two of its arguments coincide, a
+contradiction. Hence $\varphi(L)$ has $r$ points, and by Lemma~\ref{lem:S-DEF.orient}(b) it is in general position.
+
+\emph{Step 2: a four-point condition.} Let $U$ be a set of items of $L$ such that $\varphi(U)$ is in convex position.
+We show: if $p,a,b,c\in U$ and $\mathrm{op}(p,a,b)$, $\mathrm{op}(p,a,c)$ and $\mathrm{op}(p,b,c)$ hold, then
+$\mathrm{op}(a,b,c)$ holds. Suppose not. Write $P,A,X,C$ for $\varphi(p),\varphi(a),\varphi(b),\varphi(c)$. By (H1),
+$\orient(P,A,X)$, $\orient(P,A,C)$ and $\orient(P,X,C)$ are positive; an orientation with two equal arguments is $0$,
+so $X$ differs from $P$, $A$ and $C$, and $a,b,c$ are distinct. By Step~1, $\mathrm{op}(a,c,b)$ holds, so
+$\orient(A,C,X)>0$ by (H1). Put $\Delta=\orient(P,A,C)>0$, $\lambda_P=\orient(A,C,X)$, $\lambda_A=\orient(C,P,X)$ and
+$\lambda_C=\orient(P,A,X)$; these are positive, since $\orient(C,P,X)=\orient(P,X,C)$ by
+Lemma~\ref{lem:S-DEF.orient}(a). For all points $P,A,C,X$ one has $\lambda_P+\lambda_A+\lambda_C=\Delta$ and
+$\Delta X=\lambda_PP+\lambda_AA+\lambda_CC$, by a direct computation (both sides are affine in $X$ and agree at
+$X=P,A,C$). So $X$ is a convex combination of $P,A,C$, which are points of $\varphi(U)\setminus\{X\}$, and $\varphi(U)$
+is not in convex position, a contradiction. (The Lean proof uses the library's criterion for a point to lie in a
+triangle in terms of these orientations.)
+
+\emph{Step 3: one anchor.} Let $U$ be as in Step~2 with $|U|\ge3$, and let $p\in U$ have the least value $h(p)$ on $U$.
+For $q\in U\setminus\{p\}$, $\mathrm{gpOK}$ gives $\mathrm{ab}(p,q)$ or $\mathrm{ab}(q,p)$, and the latter would give
+$h(q)<h(p)$ by (H3); so $\mathrm{ab}(p,q)$, and $q$ is an item of $A_p$, hence of the sorted list
+$\ell_p=(y_1,\dots,y_s)$. By (i) and (H1), $\orient(\varphi(p),\varphi(y_i),\varphi(y_j))>0$ for $i<j$, so the items
+$y_1,\dots,y_s$ are pairwise distinct; and $p$ is not among them, since $\mathrm{ab}(p,p)$ would give $h(p)<h(p)$. Let
+$\chi=(y_{k_1},\dots,y_{k_u})$, $k_1<\dots<k_u$, be the subsequence of $\ell_p$ formed by the items in $U$. It lists each
+item of $U\setminus\{p\}$ exactly once, so $u=|U|-1\ge2$. For entries $y_{k_\alpha},y_{k_\beta},y_{k_\gamma}$ of $\chi$
+with $\alpha<\beta<\gamma$, (i) gives $\mathrm{op}(p,y_{k_\alpha},y_{k_\beta})$, $\mathrm{op}(p,y_{k_\alpha},y_{k_\gamma})$
+and $\mathrm{op}(p,y_{k_\beta},y_{k_\gamma})$, and Step~2 gives $\mathrm{op}(y_{k_\alpha},y_{k_\beta},y_{k_\gamma})$. In
+particular every three consecutive entries of $\chi$ satisfy $\mathrm{op}$.
+
+\emph{Step 4: the dynamic programme.} We show: if $k_1<\dots<k_u$ with $u\ge2$ and
+$\mathrm{op}(y_{k_\tau},y_{k_{\tau+1}},y_{k_{\tau+2}})$ holds for $1\le\tau\le u-2$, then $u\le v(k_{u-1},k_u)$. For
+$u=2$ this holds because $v(i,j)\ge1+1$. For $u\ge3$, the induction hypothesis for $k_1<\dots<k_{u-1}$ gives
+$u-1\le v(k_{u-2},k_{u-1})$; since $k_{u-2}<k_{u-1}$ and $\mathrm{op}(y_{k_{u-2}},y_{k_{u-1}},y_{k_u})$ holds, the
+definition gives $v(k_{u-1},k_u)\ge1+v(k_{u-2},k_{u-1})\ge u$. By (ii), $u\le B$. With Step~3, $|U|-1\le B$ for every
+set $U$ of items with $|U|\ge3$ and $\varphi(U)$ in convex position.
+
+\emph{Step 5: conclusion.} Suppose that $\varphi(L)$ contains a convex $(B+2)$-gon $T$. Let $U$ be the set of the items
+$x$ of $L$ with $\varphi(x)\in T$. Then $\varphi(U)=T$ is in convex position and $|U|\ge|T|=B+2\ge3$, while Steps 3
+and~4 give $|U|\le B+1$, a contradiction.
+
+\emph{The integer checker.} Take $\mathrm{op}(a,b,c)$ true if and only if $\mathrm{oz}(a,b,c)>0$, $\mathrm{ab}$ as in
+its definition, and $h(p)=(p_2,p_1)$ in the lexicographic order. Then (H1) holds because
+$\orient(\varphi(a),\varphi(b),\varphi(c))=\delta\,\mathrm{oz}(a,b,c)$ with $\delta>0$; (H2) because $\mathrm{oz}$ is
+invariant under cyclic shifts (Lemma~\ref{lem:S-DEF.orient}(a), with integer coordinates); and (H3) by the definition
+of the lexicographic order. Its test $\mathrm{gpOK}$ implies the general one: distinct pairs are comparable in the
+lexicographic order, and $\mathrm{oz}(x_i,x_j,x_k)\ne0$ gives $\mathrm{oz}(x_i,x_j,x_k)>0$ or
+$\mathrm{oz}(x_i,x_k,x_j)=-\mathrm{oz}(x_i,x_j,x_k)>0$. So the argument above applies. In Lean this case is a separate
+proof of the integer programme with the same steps.
+\end{proof}
+
+\paragraph{Certified approximations.} The points of $S_5$ have irrational coordinates. Let $t=2\cos(2\pi/5)$ and
+$s=\sin(2\pi/5)$. An \emph{exact point} is a pair $q=(X,Y)$ of integer polynomials of degree at most $2$, written
+$X(t)=X_0+X_1t+X_2t^2$, and stands for the point $E(q)=\bigl(X(t)/2,\ s\,Y(t)\bigr)$. For a row
+$w=(c_0,c_1,c_2,c_3)$ of the fivefold file let $\Lambda(w)=(X,Y)$ with $X=(2c_0-c_2-c_3)+(c_1-c_2-c_3)t$ and
+$Y=c_1+(c_2-c_3)t$; since $\zeta=t/2+is$, $\zeta^2=(-1-t)/2+ist$ and $\zeta^3=(-1-t)/2-ist$ (because $t^2=1-t$),
+the point of the row is $c_0+c_1\zeta+c_2\zeta^2+c_3\zeta^3=E(\Lambda(w))$. The items of the checker for $S_5$ are pairs $(q,\tilde n)$ of an
+exact point $q$ and a pair $\tilde n=(\tilde n_1,\tilde n_2)$ of natural numbers, approximations of $\mathrm{sc}\cdot X(t)$
+and $\mathrm{sc}\cdot Y(t)$, translated, for a scale $\mathrm{sc}>0$. Fix integers $\mathrm{lo}>0$, $D>0$,
+$\mathrm{sc}>0$, $s_0$, $s_1$ and a natural number $M_x$. For an integer polynomial $X$ of degree at most $2$ let
+\[
+  \mathrm{low}(X)=D^2X_0+\min(X_1\,\mathrm{lo}\,D,\ X_1(\mathrm{lo}+1)D)+\min(X_2\,\mathrm{lo}^2,\ X_2(\mathrm{lo}+1)^2),
+\]
+and let $\mathrm{upp}(X)$ be the same expression with $\max$ in place of $\min$. The item $(q,\tilde n)$ is
+\emph{certified} if $\tilde n_1,\tilde n_2\le M_x$ and, for $n=\tilde n_1-s_0$, the inequalities
+$(n-1)D^2\le\mathrm{sc}\cdot\mathrm{low}(X)$ and $\mathrm{sc}\cdot\mathrm{upp}(X)\le(n+1)D^2$ hold, and the same with
+$\tilde n_2-s_1$ and $Y$.
+
+\begin{lemma}[certified approximations]\label{lem:II-8.7}
+Let $\mathrm{lo}/D<t<(\mathrm{lo}+1)/D$, and let $a,b,c,p,q$ be certified items. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $|\tilde n_1-s_0-\mathrm{sc}\,X(t)|\le1$ and $|\tilde n_2-s_1-\mathrm{sc}\,Y(t)|\le1$ for each of them;
+\item if $\mathrm{oz}(\tilde n_a,\tilde n_b,\tilde n_c)>8M_x+8$, then $\orient(E(q_a),E(q_b),E(q_c))>0$;
+\item if $\tilde n_{p,2}+\tilde n_{p,1}+4<\tilde n_{q,2}+\tilde n_{q,1}$, then $Y_p(t)+X_p(t)<Y_q(t)+X_q(t)$.
+\end{enumerate}
+Moreover, for the constants of the record, $\mathrm{lo}/D<t<(\mathrm{lo}+1)/D$ holds with $D=2^{80}$, and $s>0$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{LeanLB.fivefold31}, row C7)}{\lean{LeanLB.G.apxOK_sound},
+\lean{LeanLB.G.certOK_sound}, \lean{LeanLB.G.opA_sound}, \lean{LeanLB.G.abA_sound}, \lean{LeanLB.G.t5_bounds},
+\lean{LeanLB.G.s5_pos}}{\dirn{archive/es7-2026-10-19/results/LEANLB7_20261126}}
+
+\begin{proof}
+(a) Let $T=tD$, so that $\mathrm{lo}<T<\mathrm{lo}+1$ and $\mathrm{lo}^2\le T^2\le(\mathrm{lo}+1)^2$ (as
+$\mathrm{lo}>0$). Then $D^2X(t)=D^2X_0+X_1TD+X_2T^2$, and comparing each term with its two bounds, according to the
+sign of $X_1$ and of $X_2$, gives $\mathrm{low}(X)\le D^2X(t)\le\mathrm{upp}(X)$. Multiplying by $\mathrm{sc}>0$ and
+using the certificate, $(n-1)D^2\le\mathrm{sc}\,D^2X(t)\le(n+1)D^2$; dividing by $D^2>0$ gives
+$|n-\mathrm{sc}\,X(t)|\le1$. The same holds for $Y$.
+
+(b) Put $u_\bullet=X_\bullet(t)$ and $v_\bullet=Y_\bullet(t)$ for $\bullet=a,b,c$. Then
+$\mathrm{oz}(\tilde n_a,\tilde n_b,\tilde n_c)=x'y'-x''y''$ with $x'=\tilde n_{b,1}-\tilde n_{a,1}$,
+$y'=\tilde n_{c,2}-\tilde n_{a,2}$, $x''=\tilde n_{b,2}-\tilde n_{a,2}$ and $y''=\tilde n_{c,1}-\tilde n_{a,1}$; the
+corresponding exact values are $x=\mathrm{sc}(u_b-u_a)$, $y=\mathrm{sc}(v_c-v_a)$, $\bar x=\mathrm{sc}(v_b-v_a)$ and
+$\bar y=\mathrm{sc}(u_c-u_a)$. By~(a), each of the four approximate differences is within $2$ of its exact value (the
+translations $s_0$, $s_1$ cancel), and each has absolute value at most $M_x$, since the numbers $\tilde n$ lie in
+$[0,M_x]$. Hence $|x'y'-xy|\le|x'|\,|y'-y|+|y|\,|x'-x|\le2M_x+2(M_x+2)=4M_x+4$, using $|y|\le|y'|+2$, and in the same way
+$|x''y''-\bar x\bar y|\le4M_x+4$. So
+$xy-\bar x\bar y=\mathrm{sc}^2\bigl((u_b-u_a)(v_c-v_a)-(v_b-v_a)(u_c-u_a)\bigr)$ differs from
+$\mathrm{oz}(\tilde n_a,\tilde n_b,\tilde n_c)$ by at most $8M_x+8$, and is therefore positive. Finally
+$\orient(E(q_a),E(q_b),E(q_c))=\frac s2\bigl((u_b-u_a)(v_c-v_a)-(v_b-v_a)(u_c-u_a)\bigr)$, and $s>0$.
+
+(c) By~(a), $(\tilde n_{p,2}-s_1)+(\tilde n_{p,1}-s_0)\ge\mathrm{sc}(Y_p(t)+X_p(t))-2$ and
+$(\tilde n_{q,2}-s_1)+(\tilde n_{q,1}-s_0)\le\mathrm{sc}(Y_q(t)+X_q(t))+2$. With the hypothesis,
+$\mathrm{sc}(Y_p(t)+X_p(t))<\mathrm{sc}(Y_q(t)+X_q(t))$, and $\mathrm{sc}>0$.
+
+For the constants: $t=2\cos(2\pi/5)=(\sqrt5-1)/2$, and the two rational bounds on $t$ are equivalent to bounds on
+$\sqrt5$ that the Lean proof checks by squaring; $s=\sin(2\pi/5)>0$ because $0<2\pi/5<\pi$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:II-8.2}]
+\emph{The sets $S_3$, $S_6$, $S_4$, $S_2$ and $S_M$.} For each of them the record has, in Lean: the rows of the file;
+a list $N=(n_1,\dots,n_r)$ of pairs of natural numbers and an integer vector $\sigma$; and two vectors $A,B$, namely
+$A=(1,0)$, $B=(-\tfrac12,\tfrac{\sqrt3}2)$ for $S_3$ and $S_6$, and $A=(1,0)$, $B=(0,1)$ for $S_4$, $S_2$ and $S_M$. Let
+$\lambda(w)\in\mathbb{Z}^2$ be the row $w$ itself, read as a pair, and $\varphi(n)=(n_1-\sigma_1)A+(n_2-\sigma_2)B$.
+The following are proved in Lean by ordinary proofs: the point of a row $w$ is $\lambda(w)_1A+\lambda(w)_2B$ (for the
+Eisenstein rows because $\omega=(-\tfrac12,\tfrac{\sqrt3}2)$); and
+$\orient(\varphi(a),\varphi(b),\varphi(c))=\delta\,\mathrm{oz}(a,b,c)$ with $\delta=A_xB_y-A_yB_x$, which is
+$\tfrac{\sqrt3}2$ or $1$, by bilinearity of $\det$ and the invariance of $\orient$ under translations. The following
+finite statements are checked by evaluation in the Lean kernel itself, not by
+compiled code: $|N|=r$, with $r=31,30,28,32,32$; the integer test $\mathrm{gpOK}(N)$; $\mathrm{checkAll}_5(N)$ for the integer
+checker; the list of the pairs $\lambda(w)$ of the rows equals, entry by entry, the list of the pairs $n_j-\sigma$; and
+$\varrho(w)$ is again a row for every row $w$, where $\varrho$ is the action of the symmetry on rows:
+$(a,b)\mapsto(-b,a-b)$ for $S_3$ (multiplication by $\omega$), $(a,b)\mapsto(a-b,a)$ for $S_6$ (multiplication by
+$1+\omega=e^{i\pi/3}$), $(x,y)\mapsto(-y,x)$ for $S_4$, $(x,y)\mapsto(-x,-y)$ for $S_2$ and $(x,y)\mapsto(-x,y)$ for
+$S_M$. Finally it is proved in Lean that the symmetry $f$ of the set, namely $\rho_{O,2\pi/3}$, $\rho_{O,2\pi/6}$,
+$\rho_{O,2\pi/4}$, $\rho_{O,2\pi/2}$ or the reflection in $x=0$, maps the point of $w$ to the point of $\varrho(w)$.
+
+From these facts: the points of the rows are, entry by entry, the points $\varphi(n_j)$, so the set is $\varphi(N)$.
+By Lemma~\ref{lem:II-8.6} for the integer checker, with $B=5$ and $r\ge3$, it has $r$ points, is in general position
+and contains no convex $7$-gon. It is invariant under $f$: the point of a row $w$ is mapped to the point of
+$\varrho(w)$, which is a row.
+
+\emph{The set $S_5$.} The record has the $31$ rows of the fivefold file, a list $L$ of $31$ items $(q,\tilde n)$, and
+constants $\mathrm{lo}$, $D=2^{80}$, $\mathrm{sc}$, $s_0$, $s_1$, $M_x$. The kernel evaluates: $|L|=31$; every item of
+$L$ is certified; $\mathrm{gpOK}(L)$ and $\mathrm{checkAll}_5(L)$ for the general checker with
+$\mathrm{op}(a,b,c)$ true if and only if $\mathrm{oz}(\tilde n_a,\tilde n_b,\tilde n_c)>8M_x+8$, and $\mathrm{ab}(p,q)$
+true if and only if $\tilde n_{p,2}+\tilde n_{p,1}+4<\tilde n_{q,2}+\tilde n_{q,1}$; the list of the exact points $q$ of
+$L$ equals, entry by entry, the list of the $\Lambda(w)$ of the rows; and
+$\varrho_5(c_0,c_1,c_2,c_3)=(-c_3,\,c_0-c_3,\,c_1-c_3,\,c_2-c_3)$ is again a row for every row. Proved in Lean: the point
+of a row $w$ is $E(\Lambda(w))$; $\rho_{O,2\pi/5}$ maps the point of $w$ to the point of $\varrho_5(w)$, because
+$\zeta(c_0+c_1\zeta+c_2\zeta^2+c_3\zeta^3)=-c_3+(c_0-c_3)\zeta+(c_1-c_3)\zeta^2+(c_2-c_3)\zeta^3$ by
+$1+\zeta+\zeta^2+\zeta^3+\zeta^4=0$; and Lemma~\ref{lem:II-8.7}. Apply Lemma~\ref{lem:II-8.6} to $L$ with
+$\varphi(q,\tilde n)=E(q)$, $B=5$ and $h(q,\tilde n)=Y(t)+X(t)$: (H1) is Lemma~\ref{lem:II-8.7}(b), since the items of
+$L$ are certified; (H2) holds because $\mathrm{oz}$ is invariant under cyclic shifts; (H3) is
+Lemma~\ref{lem:II-8.7}(c). So $S_5=\varphi(L)$ has $31$ points, is in general position and contains no convex
+$7$-gon, and it is invariant under $\rho_{O,2\pi/5}$ as before.
+
+The six Lean files that hold the rows are generated from the repository's point files by a script of the record, and
+the record's audit checks that the script reproduces them byte for byte; the audit also records the SHA-256 of each
+of the six files and checks that the axioms of the six theorems are \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound} (LEANLB7\_20261126, \S3, and
+\dirn{archive/es7-2026-10-19/results/LEANLB7_20261126/logs/audit7.log}).
+\end{proof}
+
+\begin{remark}[the exact checks and the controls]\label{rem:II-8.exact}
+Before the Lean check, the six sets were checked by exact computation (label EXACT; Section~\ref{sec:S-CERT.exact}):
+for each set, a dynamic programme with exact orientation signs computed the largest subset in convex position (integer
+arithmetic; for the fivefold set, signs of numbers $A+B\sqrt5$ decided in integers), and a separate brute force tested
+every $7$-point subset, using that a subset in general position is in convex position if and only if no point lies in a
+triangle of three others (records SYMMAX and SYM2, sections ``Verification''; for $S_3$, $2{,}629{,}575$ subsets, none in
+convex position). The record LEANLB7\_20261126 also runs four controls that the kernel must reject and does reject (\S3, and \dirn{archive/es7-2026-10-19/results/LEANLB7_20261126/logs/reject7.log}): $\mathrm{checkAll}_4$ on the half-turn set, which contains convex hexagons, as every $17$
+points in general position do~\cite{SP06}; $\mathrm{gpOK}$ on that list with three collinear points put in front; a
+certificate with a changed approximation; and $\mathrm{checkAll}_4$ on the fivefold set. It also cites a control of
+its predecessor LEANLB20261111, in which the kernel rejects $\mathrm{checkAll}_5$ on that record's $46$-point mirror
+symmetric set without a convex octagon, a set that contains convex $7$-gons, ``so the bound $B = 5$ is not vacuous''
+(LEANLB7\_20261126, \S3).
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:II-8.2}, and two corollaries}\label{sec:II-8.proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:II-8.2}]
+We follow the Lean proof. By Theorem~\ref{thm:II-5.2}, $\mathsf{V}_{\mathrm{three}}(d)$ gives the threefold class;
+by Theorem~\ref{thm:II-5.1}, $\mathsf{V}_{\mathrm{half}}$ gives the half-turn class; and by Theorem~\ref{thm:II-6.1}, the fivefold class
+holds.
+
+\emph{Lower bounds.} By Proposition~\ref{prop:II-8.2}, the sets $S_3$, $S_4$, $S_5$, $S_6$ and $S_2$ are in general
+position, contain no convex $7$-gon and are invariant under $\rho_{O,2\pi/m}$ for $m=3,4,5,6,2$; so $31\in R(2\pi/3)$,
+$28\in R(2\pi/4)$, $31\in R(2\pi/5)$, $30\in R(2\pi/6)$ and $32\in R(2\pi/2)$, with the centre $c=O$. The set $S_M$ is
+invariant under the reflection in the line $\{p:\ 1\cdot p_x+0\cdot p_y=0\}$, and $1^2+0^2=1$; so $32\in M$.
+
+\emph{Upper bounds.} Let $S$ be a point set in general position without a convex $7$-gon that is invariant under
+$\rho_{c,\theta}$ for a point $c$. For $\theta=2\pi/3$, Lemma~\ref{lem:II-8.1} with the threefold class gives $|S|\le31$. For
+$\theta=2\pi/4$: if $|S|\ge29$, the fourfold theorem (Theorem~\ref{thm:II-7.1}), which takes
+$\mathsf{V}_{\mathrm{four}}$, gives a convex $7$-gon in $S$; so $|S|\le28$. (That theorem is stated with copies of the
+definitions of invariance and of the rotation, with the same text as the ones used here; the control file of
+ROWC7LEAN20261201 proves the two rotations equal by unfolding the definitions, and the Lean kernel accepts the
+invariance hypothesis of the present theorem where the fourfold theorem expects its own; see also
+Definition~\ref{def:S-DEF.rotation}.) For $\theta=2\pi/5$, Lemma~\ref{lem:II-8.2} with the fivefold class gives
+$|S|\le31$. For $\theta=2\pi/6$, Lemma~\ref{lem:II-8.4} with the threefold class gives $|S|\le30$. For $\theta=2\pi/2$,
+Lemma~\ref{lem:II-8.3} with the half-turn class gives $|S|\le32$. If instead $S$ is invariant under the reflection in a line,
+the mirror bound (Theorem~\ref{thm:II-4.1}, row C6) gives $|S|\le32$. This proves (a) and~(b), and (c) is
+Lemma~\ref{lem:II-8.5}. The verdicts used are those of $\mathsf{V}_{\mathrm{three}}(d)$, $\mathsf{V}_{\mathrm{four}}$ and
+$\mathsf{V}_{\mathrm{half}}$, that is, those of $\mathsf{H}_7(d)$. The record's audit file pins the axioms of the
+theorem to \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201/controls/Audit.lean}).
+\end{proof}
+
+\begin{remark}[the form with $2{,}734$ verdicts, and the controls]\label{rem:II-8.rowc7}
+The record ROWC7LEAN20261201 proves Theorem~\ref{thm:II-8.2} with $\mathsf{H}'_7(d)$ in place of $\mathsf{H}_7(d)$;
+there the fivefold class is derived from $\mathsf{V}_{\mathrm{five}}$ instead of the kernel-checked refutation, so that form
+takes $2{,}734$ verdicts for $d=1$. Its record's label reads: ``Lean-checked (Lean 4.24.0, Mathlib f897ebcf, axioms
+[propext, Classical.choice, Quot.sound]) modulo 2,734 CERTIFIED verdicts: the 2,733 of THMA20261201 and the one of
+FORMAL20261122/fourfold (text 254f0686\dots), with the trust items E1--E6 of those records'' (ROWC7LEAN20261201, \S1).
+RESULTS.md, row C7, names both forms. The control file of the same record proves, by unfolding the definitions, that
+its copy of the rotation equals those of the reduction and of the fourfold theorem and that its copy of the reflection
+equals that of the mirror bound; it also proves part~(b) without any verdict, and derives from part~(a) that
+the largest element is determined (for $R(2\pi/6)$, any largest element equals $30$); two statements that must not
+compile do not: the value $30$ for $R(2\pi/3)$, and the threefold bound without the threefold class
+(ROWC7LEAN20261201, \S4).
+\end{remark}
+
+\begin{corollary}[rotations of order $m$]\label{cor:II-8.1}
+Let $d\in\mathbb{N}$ and assume $\mathsf{H}_7(d)$. Then $N_{\mathrm{rot}}(3,7)=31$, $N_{\mathrm{rot}}(4,7)=28$,
+$N_{\mathrm{rot}}(5,7)=31$, $N_{\mathrm{rot}}(6,7)=30$, $N_{\mathrm{rot}}(2,7)=32$ and $N_{\mathrm{refl}}(7)=32$. For
+$n\ge7$, a point set that is invariant under a rotation of order $n$ about a point $c$ and contains no convex $7$-gon is
+contained in $\{c\}$; hence $N_{\mathrm{rot}}(n,7)=1$.
+\end{corollary}
+\statusline{\WrittenProof{}: the step from the rotation by $2\pi/m$ to every rotation of order $m$, by
+Lemma~\ref{lem:S-DEF.order}(b), which ROWC7LEAN20261201, \S3, does not restate in Lean (``this is not restated
+here''); the values themselves are those of Theorem~\ref{thm:II-8.2}, with its label}{none (the Lean form is
+Theorem~\ref{thm:II-8.2})}{\dirn{archive/es7-2026-10-19/results/ROWC7LEAN20261201}}
+
+\begin{proof}
+Let $m\in\{2,\dots,6\}$. By Lemma~\ref{lem:S-DEF.order}(b), a point set is $m$-fold symmetric with centre $c$ if and
+only if it is invariant under $\rho_{c,2\pi/m}$. Hence the numbers of points of the $m$-fold symmetric point sets in
+general position without a convex $7$-gon form the set $R(2\pi/m)$, and $N_{\mathrm{rot}}(m,7)$, the largest of them
+(Definition~\ref{def:S-DEF.symmax}), is the largest element of $R(2\pi/m)$, given by Theorem~\ref{thm:II-8.2}(a).
+Every line is of the form $\{p:\ n_0p_x+n_1p_y=d\}$ with $n_0^2+n_1^2=1$ (Definition~\ref{def:S-DEF.reflection}), so the
+numbers of points of the mirror symmetric sets in question form the set $M$, and $N_{\mathrm{refl}}(7)=32$ by
+Theorem~\ref{thm:II-8.2}(b). Let $n\ge7$, and let $S$ be invariant under $\rho_{c,2\pi j/n}$ with $\gcd(j,n)=1$ and
+contain no convex $7$-gon. By Lemma~\ref{lem:S-DEF.order}(b), $S$ is invariant under $\rho_{c,2\pi/n}$, and
+Theorem~\ref{thm:II-8.2}(c) gives $S\subseteq\{c\}$. The set $\{c\}$ is invariant under every rotation about $c$, is in
+general position and contains no convex $7$-gon, so $N_{\mathrm{rot}}(n,7)=1$.
+\end{proof}
+
+\begin{corollary}[Theorem A is sharp]\label{cor:II-8.2}
+There is a point set of $32$ points in general position without a convex $7$-gon that is invariant under a half-turn,
+and one that is invariant under a reflection in a line. Consequently Theorem~\ref{thm:II-8.1}, in each of its two
+forms, does not hold with $32$ in place of $33$.
+\end{corollary}
+\statusline{the two sets: as Proposition~\ref{prop:II-8.2}, ``Lower bounds: EXACT point sets, each checked by two
+exact methods, and Lean-checked since 26 Nov (kernel evaluation, standard axioms)'' (RESULTS.md, row C7); that the
+half-turn and the reflection are isometries and affine bijections other than the identity:
+\WrittenProof{}}{\lean{LeanLB.halfturn32}, \lean{LeanLB.mirror32}}{\dirn{archive/es7-2026-10-19/results/LEANLB7_20261126},
+\dirn{archive/es7-2026-10-19/results/SYM2}, \dirn{archive/es7-2026-10-19/results/SYMMAX}}
+
+\begin{proof}
+Take $S_2$ and $S_M$ of Proposition~\ref{prop:II-8.2}. The half-turn $\rho_{O,\pi}(p)=-p$ and the reflection
+$(x,y)\mapsto(-x,y)$ preserve Euclidean distances, and they are affine bijections, given by the invertible matrices
+$-I$ and $\mathrm{diag}(-1,1)$. Neither is the identity, since they move the point $(1,0)$. Each maps its set into
+itself, and each set has $32$ points, is in general position and contains no convex $7$-gon.
+\end{proof}
+
+\begin{remark}[$\ES(7)\ge33$]\label{rem:II-8.es7}
+From $S_2$ the record LEANLB7\_20261126 also derives in Lean that $32$ points do not force a convex $7$-gon, and hence that
+every number of points that forces one is at least $33$, that is, $\ES(7)\ge33$ (Definitions~\ref{def:S-DEF.forces}
+and~\ref{def:S-DEF.es}). The library had this bound already, for every $k$, from the Erd\H{o}s--Szekeres construction
+(RESULTS.md, row B3); the record checks one explicit set instead.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Credits, and what is not claimed}\label{sec:II-8.claims}
+
+\paragraph{Credits.} The case classes carry the credits given in the sections that prove them and in
+Section~\ref{sec:II-1}. The mirror classes and the mirror bound follow from Baek's theorem~\cite[Theorem~1.6]{Bae25}
+through the mirror reduction (Section~\ref{sec:II-4}). The fivefold bound was reported earlier by
+Dumitru~\cite[\S7, Table~1]{Dum25}, ``which has priority; his proofs are not public'' (RESULTS.md, row C4). The
+exclusion of fourfold sets of $32$ points, which Theorem~A does not need and Theorem~\ref{thm:II-8.2} uses, was stated by
+Subercaseaux, Mackey, Qian and Heule~\cite[\S6.2]{SMQH25}; the record SYMMAX credits the fourfold value $28$ to them
+(``the statement is theirs; our file is an explicit realization''; they ``also report realizable 28-point
+restrictions''), although RESULTS.md, row C7, does not repeat this credit. The $32$-point half-turn set $S_2$ is ``an
+explicit case of the Valtr construction described by Baek and Balko'' (SYMMAX), that
+is,~\cite[Definition~13, Lemma~14 and \S6.1]{BB25}. The $32$-point mirror set $S_M$ was found by a computer search; a
+$32$-point mirror set also follows from the classical construction in Lov\'asz's form~\cite{Lov79}, as given by Morris
+and Soltan~\cite[Theorem~2.6]{MS00}, with the cluster at angle $-\theta$ chosen as the mirror image of the cluster at
+$\theta$ (SYMMAX; \dirn{archive/es7-2026-10-19/results/WRITEUP/SYMMETRIC.md}).
+
+\begin{remark}[what is not claimed]\label{rem:II-8.notclaimed}
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+\item $\ES(7)$ is open: ``ES(7) itself is open, and nothing here improves its unrestricted bounds'' (RESULTS.md,
+  section~C). Theorem~\ref{thm:II-8.1} excludes symmetric counterexamples only.
+\item Theorems~\ref{thm:II-8.1} and~\ref{thm:II-8.2} are Lean-checked modulo verdicts, never Lean-checked outright. The
+  Lean kernel does not check the $2{,}732$ or $2{,}733$ verdicts; they rest on \cakelpr, item (E2); item (E3) is tested,
+  not proved; and (E1) is checked by compiled code (Remark~\ref{rem:S-VERDICT.limits}). The record FIVELEAN20261201
+  gives the reason why these refutations are not checked in the kernel: ``their proofs are too large for the kernel''
+  (\S3).
+\item The proofs behind the verdicts are not public (Section~\ref{sec:S-CERT.storage}).
+\item Nothing here is refereed. The AI-model review named in row C1 was of the record THMA20261201;
+  FIVELEAN20261201, the record of Theorem~\ref{thm:II-8.1}, says ``Not refereed; not reviewed by anyone.''
+\item In Lean, the values of Theorem~\ref{thm:II-8.2} are stated for the rotation by $2\pi/m$; the forms for every
+  rotation of order $m$ (Corollary~\ref{cor:II-8.1}) and the form of Proposition~\ref{prop:II-8.1} with $2{,}732$
+  verdicts (Remark~\ref{rem:II-8.plane}) are written steps.
+\end{enumerate}
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}@{}}
+\caption{Lean declarations of this section, with their lines on branch \texttt{main}, commit \texttt{997b1f3c9}. R
+stands for \dirn{archive/es7-2026-10-19/results}, RTC for \dirn{R/SYMLEAN/mirror/ReductionThreeClasses.lean}, LB for
+\dirn{R/LEANLB7_20261126/LeanLB} (byte-identical to the copy under \dirn{R/ROWC7LEAN20261201/src/LeanLB}) and C7 for
+\dirn{R/ROWC7LEAN20261201/src/RowC7/Main.lean}. Under \dirn{R/FIVELEAN20261201/src} the directories of other records
+are symbolic links; the files are named where they lie.}\label{tab:II-8.map}\\
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Def.~\ref{def:II-8.1} & \lean{Five.Verdicts} ($\mathsf{H}_{\mathrm A}$); \lean{ThmA.Verdicts} ($\mathsf{H}'_{\mathrm A}$);
+\lean{Ang.HalfVerdicts} ($\mathsf{V}_{\mathrm{half}}$), with \lean{Ang.canonSecond}, \lean{Ang.canonHex};
+\lean{Tri.TextsOk} ($\mathsf{V}_{\mathrm{three}}$), with \lean{Tri.triJobs}; the text form \lean{HT.TextUnsat};
+$\mathsf{V}_{\mathrm{four}}$ is written out in \lean{Five.rowC7} and \lean{RowC7.rowC7} for the text
+\lean{EncB.Cut4.cutText} & \dirn{R/FIVELEAN20261201/src/Five/ThmA.lean}: 15; \dirn{R/THMA20261201/src/ThmA/Main.lean}:
+22; \dirn{R/THMA20261201/src/Ang/Compose.lean}: 179, 169, 172; \dirn{R/THMA20261201/src/Tri/Texts.lean}: 52, 47;
+\dirn{R/THMA20261201/src/HT/Text.lean}: 150; \dirn{R/FIVELEAN20261201/src/Five/RowC7.lean}: 15;
+\dirn{R/FORMAL20261122/fourfold/src/EncB4/CutCompose.lean}: 111\\
+case classes (Section~\ref{sec:II-8.thmA}) & half-turn, threefold, fivefold and the two mirror classes:
+\lean{ErdosSzekeres.SymReduction.HalfTurn34}, \lean{ErdosSzekeres.SymReduction.Threefold33},
+\lean{ErdosSzekeres.SymReduction.Fivefold35}, \lean{ErdosSzekeres.SymReduction.MirrorOneAxis33},
+\lean{ErdosSzekeres.SymReduction.MirrorNoAxis34} & RTC: 493, 498, 503, 508, 514\\
+Thm.~\ref{thm:II-8.1} & \lean{Five.theoremA}, \lean{Five.theoremA_affine}; they apply
+\lean{ErdosSzekeres.SymReduction.heptagon_of_nontrivial_isometry_3} and
+\lean{ErdosSzekeres.SymReduction.heptagon_of_nontrivial_affineEquiv_3} to \lean{Ang.Geo.halfTurn34_of_verdicts},
+\lean{Tri.Geo.threefold33_of_verdicts} with \lean{Tri.verdicts_of_texts}, and \lean{Tri.Geo.fivefold35} &
+\dirn{R/FIVELEAN20261201/src/Five/ThmA.lean}: 20, 26; RTC: 4292, 4303; \dirn{R/THMA20261201/src/GeoAng/Main.lean}: 192;
+\dirn{R/THMA20261201/src/GeoTri/Main.lean}: 168; \dirn{R/THMA20261201/src/Tri/Texts.lean}: 56;
+\dirn{R/FIVELEAN20261201/src/Five/Main.lean}: 99\\
+Thm.~\ref{thm:II-8.1} with $\mathsf{H}'_{\mathrm A}$ & \lean{ThmA.theoremA}, \lean{ThmA.theoremA_affine}; the fivefold
+class from the text: \lean{ThmA.fivefold35}, \lean{Tri.Geo.fivefold35_of_text} &
+\dirn{R/THMA20261201/src/ThmA/Main.lean}: 35, 41, 32; \dirn{R/THMA20261201/src/GeoTri/Five.lean}: 118\\
+Prop.~\ref{prop:II-8.1} & \lean{rowC1_isometry}, \lean{rowC1_affine}, with the transport \lean{rowC1_aux} &
+\dirn{R/THMA20261201/src/ThmA/RowC1.lean}: 78, 107, 10\\
+Def.~\ref{def:II-8.2} & \lean{RowC7.rotSizes}, \lean{RowC7.mirSizes}; the copies \lean{LeanLB.Invariant},
+\lean{LeanLB.rotAbout}, \lean{LeanLB.lineRefl}, and \lean{RowC7.rot_eq}; ``largest element'' is Mathlib's
+\nolinkurl{IsGreatest} & C7: 17, 20, 23; \dirn{LB/Statement.lean}: 32, 35, 41\\
+Thm.~\ref{thm:II-8.2} & \lean{Five.rowC7}; \lean{RowC7.rowC7}; they use \lean{EncB.Cut4.fourfold_heptagon_of_text}
+and \lean{MirrorOdd.mirror_seven_line} & \dirn{R/FIVELEAN20261201/src/Five/RowC7.lean}: 14; C7: 145;
+\dirn{R/FORMAL20261122/fourfold/src/Geo4/Main4.lean}: 103; RTC: 3528\\
+Lem.~\ref{lem:II-8.1} & \lean{RowC7.upper3}, with \lean{RowC7.inv_crot} & C7: 32, 26\\
+Lem.~\ref{lem:II-8.2} & \lean{RowC7.upper5} & C7: 47\\
+Lem.~\ref{lem:II-8.3} & \lean{RowC7.upper2}, with \lean{RowC7.half_of_rot} & C7: 69, 61\\
+Lem.~\ref{lem:II-8.4} & \lean{RowC7.upper6}, with \lean{RowC7.iterate_rot} & C7: 81, 74\\
+Lem.~\ref{lem:II-8.5} & \lean{RowC7.upper_big} & C7: 105\\
+(F1)--(F7) & \lean{ErdosSzekeres.SymReduction.crot_iterate}, \lean{ErdosSzekeres.SymReduction.crot_eq_self_iff},
+\lean{ErdosSzekeres.SymReduction.eDist2_crot_center}, \lean{ErdosSzekeres.SymReduction.rot_erase_facts},
+\lean{ErdosSzekeres.SymReduction.halfTurn_facts}, \lean{ErdosSzekeres.SymReduction.case_halfTurn},
+\lean{ErdosSzekeres.SymReduction.hasConvexNGon_of_concyclic}; also \lean{ErdosSzekeres.SymReduction.rotAbout_eq_crot},
+\lean{ErdosSzekeres.SymReduction.halfTurn_eq_crot}, \lean{ErdosSzekeres.SymReduction.isPrimitiveRoot_rot3},
+\lean{ErdosSzekeres.SymReduction.isPrimitiveRoot_rot5}, \lean{ErdosSzekeres.SymReduction.orbitFS},
+\lean{ErdosSzekeres.SymReduction.card_orbitFS_of_minimalPeriod} & RTC: 390, 396, 420, 702, 673, 696, 548; 430, 441,
+610, 617, 91, 137\\
+Prop.~\ref{prop:II-8.2} & \lean{LeanLB.threefold31}, \lean{LeanLB.sixfold30}, \lean{LeanLB.fourfold28},
+\lean{LeanLB.halfturn32}, \lean{LeanLB.mirror32}, \lean{LeanLB.fivefold31}; the sets \lean{LeanLB.setC3N31},
+\lean{LeanLB.setC6N30}, \lean{LeanLB.setC4N28}, \lean{LeanLB.setC2N32}, \lean{LeanLB.setMirN32},
+\lean{LeanLB.setC5N31}, read with \lean{LeanLB.cycPoint} and \lean{LeanLB.intPoint} & \dirn{LB/Main7.lean}: 24, 43,
+62, 80, 97, 114; \dirn{LB/Statement7.lean}: 31, 34, 37, 40, 43, 46; \dirn{LB/Statement.lean}: 49, 53\\
+proof of Prop.~\ref{prop:II-8.2} & identities: \lean{LeanLB.cycPoint_three}, \lean{LeanLB.intPoint_eq},
+\lean{LeanLB.embed_scaling}, \lean{LeanLB.rot_three}, \lean{LeanLB.rot_four}, \lean{LeanLB.rot_two},
+\lean{LeanLB.refl_x}, \lean{LeanLB.rot_six_eis}, \lean{LeanLB.G.cycPoint_five}, \lean{LeanLB.G.rot_cycPoint_mulZ5};
+assembly: \lean{LeanLB.map_eq_of_link}, \lean{LeanLB.invariant_of_rows}; kernel evaluations: the six modules
+\dirn{LB/Check/C3N31.lean}, \dots, \dirn{LB/Check/C5N31.lean} (statements ending in \texttt{\_len}, \texttt{\_gp},
+\texttt{\_dp}, \texttt{\_link}, \texttt{\_closed}, and \texttt{\_cert} for the fivefold set) & \dirn{LB/Geometry.lean}:
+83, 94, 31, 117, 100, 128, 135, 142, 152; \dirn{LB/Geometry7.lean}: 26, 61; \dirn{LB/G/Five.lean}: 93\\
+Lem.~\ref{lem:II-8.6} & general checker: \lean{LeanLB.G.lowerBound}, \lean{LeanLB.G.card_le_of_check},
+\lean{LeanLB.G.runDP_sound}, \lean{LeanLB.G.convexSigns_of_convexPosition}, \lean{LeanLB.G.gpOK_sound}, programmes
+\lean{LeanLB.G.checkAll}, \lean{LeanLB.G.gpOK}; integer checker: \lean{LeanLB.lowerBound_of_check},
+\lean{LeanLB.card_le_of_check}, \lean{LeanLB.runDP_sound}, \lean{LeanLB.convexSigns_of_convexPosition},
+\lean{LeanLB.gpOK_sound}, programmes \lean{LeanLB.checkAll}, \lean{LeanLB.gpOK}; ranges of anchors:
+\lean{LeanLB.checkFrom_trans}, \lean{LeanLB.checkAll_of_checkFrom}; triangle criterion:
+\lean{ErdosSzekeres.Suk.mem_triangle_iff_orient_products} & \dirn{LB/G/Bridge.lean}: 74, 23; \dirn{LB/G/Sound.lean}:
+186, 94, 254; \dirn{LB/G/Checker.lean}: 55, 65; \dirn{LB/Bridge.lean}: 95, 29; \dirn{LB/CheckerSound.lean}: 240, 143,
+318, 288, 296; \dirn{LB/Checker.lean}: 79, 93; \dirn{ErdosSzekeres/Suk/TriangleMembership.lean}: 39\\
+Lem.~\ref{lem:II-8.7} & \lean{LeanLB.G.apxOK_sound}, \lean{LeanLB.G.certOK_sound}, \lean{LeanLB.G.opA_sound},
+\lean{LeanLB.G.abA_sound}, \lean{LeanLB.G.t5_bounds}, \lean{LeanLB.G.s5_pos}; the tests \lean{LeanLB.G.certOK},
+\lean{LeanLB.G.opA}, \lean{LeanLB.G.abA} & \dirn{LB/G/Approx.lean}: 79, 148, 161, 209; \dirn{LB/G/Five.lean}: 49, 33;
+\dirn{LB/G/Approx.lean}: 111, 116, 121\\
+Cor.~\ref{cor:II-8.2} & \lean{LeanLB.halfturn32}, \lean{LeanLB.mirror32} & \dirn{LB/Main7.lean}: 80, 97\\
+Rem.~\ref{rem:II-8.es7} & \lean{LeanLB.not_forcesConvexNGon_32_7}, \lean{LeanLB.heptagon_lower_bound} &
+\dirn{LB/Main7.lean}: 175, 179\\
+\end{longtable}}

@@ -1,0 +1,866 @@
+% Unit II-10 of Paper II (papers/paper-II-symmetric-heptagons/sections/II-10.tex): centrally symmetric sets of 2^(k-2)
+% points without a convex k-gon, RESULTS.md row C10. Writer draft of 4 December 2026.
+% Sources (repository, branch main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md:125-126, 141 (row C10); R/CENTRALLEAN20261201/README.md:1-44, src/Central/General.lean:1-802,
+%   src/Central/Main.lean:1-140, controls/{Audit,Ctl,Bad1,Bad2,Bad3}.lean, logs/controls.out, logs/build.tsv (the
+%   library modules listed there have the hashes of the files on main); the links under src/LeanLB resolve to
+%   R/LEANLB20261111/LeanLB (Bridge, Checker, CheckerSound, Geometry, Statement, Main, Data/C2N64) and
+%   R/LEANLB7_20261126/LeanLB (Main7, Statement7, Data/C2N32);
+%   ErdosSzekeres/LowerBound/{Defs,Triangle,StackUnion,Stacking,Placement,Construction}.lean;
+%   ErdosSzekeres/Orientation.lean:12-21; ErdosSzekeres/OrientationConvexity.lean:31-41;
+%   ErdosSzekeres/Suk/Quadrilateral.lean:20-89; ErdosSzekeres/Suk/TriangleMembership.lean:62-100; math.md:80-157, 1299;
+%   R/SYM2/README.md:1-121; R/SYMEVEN/README.md:1-219; R/ES8SYM/README.md:27, 65, 160; R/LEANLB20261111/README.md:13;
+%   inv/PLAN.md 4.10 and register R-C13, R-L3, R-L8; inv/CRITIC.md 6 (item 14) and 8.2; inv/inv-C-heptagons.md C10;
+%   inv/inv-LIT-credits.md 2, C10; build/requests/S-DEF.txt items 3 and 5.
+% The status line of Theorem thm:II-10.1 quotes the Status cell of row C10 in full and adds nothing about review
+%   (S-DEF, sec:S-DEF.labels, rule (iii); build/requests/S-DEF.txt item 3).
+% refs out: sec:II-2 sec:II-5 sec:II-8 sec:II-B def:S-DEF.point def:S-DEF.convex lem:S-DEF.orient def:S-DEF.cap def:S-DEF.invariant def:S-DEF.rotation def:S-DEF.symmetric rem:S-DEF.centre lem:S-DEF.es def:S-DEF.conjecture def:S-DEF.symmax
+% (The S-DEF labels belong to the shared block S-DEF, which unit II-2 includes.)
+% Labels defined here: sec:II-10 sec:II-10.statement sec:II-10.blocks sec:II-10.place sec:II-10.odd sec:II-10.even
+%   sec:II-10.four sec:II-10.proof sec:II-10.explicit sec:II-10.map thm:II-10.1 cor:II-10.2 def:II-10.3 lem:II-10.4
+%   lem:II-10.5 lem:II-10.6 lem:II-10.7 lem:II-10.8 lem:II-10.9 lem:II-10.10 prop:II-10.11 lem:II-10.12 lem:II-10.13
+%   prop:II-10.14 lem:II-10.15 prop:II-10.16 prop:II-10.17 rem:II-10.18 rem:II-10.19 tab:II-10.map
+
+\section{Centrally symmetric sets of $2^{k-2}$ points}\label{sec:II-10}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, possibly unfinished, not reviewed. The writing of this section was stopped on 4 December 2026 before its writer reported back, so the text may be unfinished; it has not been reviewed. Its statements, status labels, numbers and proofs may contain errors.}
+
+Row~C10 of the index \dirn{RESULTS.md} of the repository~\cite{Repo} reads: ``Centrally symmetric sets of
+$2^{k-2}$ points with no convex $k$-gon exist for every $k\ge3$ except $k=4$'' (line~141). This section states the
+Lean form of this result (Theorem~\ref{thm:II-10.1}), derives the form for an arbitrary centre
+(Corollary~\ref{cor:II-10.2}), and proves both. The proof follows, lemma by lemma, the Lean proof of the record
+\dirn{archive/es7-2026-10-19/results/CENTRALLEAN20261201}, which uses no SAT verdict and no hypothesis.
+
+\paragraph{Credit.} No novelty is claimed for the existence part. Row~C10 says: ``Existence also follows from
+published work (Valtr's construction as described by Baek and Balko; the fourfold 16-point sets of Subercaseaux,
+Mackey, Qian and Heule)''. In more detail, as the records
+\dirn{archive/es7-2026-10-19/results/SYM2} and \dirn{archive/es7-2026-10-19/results/SYMEVEN} describe it:
+\begin{itemize}
+\item Baek and Balko~\cite[Definition~13, Lemma~14 and \S6.1]{BB25} describe a construction due to Valtr that blows up
+  a base of $k-1$ points in general position into $2^{k-2}$ points without a convex $k$-gon. For odd $k$, a
+  centrally symmetric base with each cluster paired with its image under $p\mapsto-p$ gives a centrally symmetric set,
+  since the half-turn exchanges cups and caps (\dirn{archive/es7-2026-10-19/results/SYM2/README.md}, lines 24--29).
+\item For $k=6$, the fourfold symmetric 16-point sets without a convex hexagon of Subercaseaux, Mackey, Qian and
+  Heule~\cite[\S6.1 and App.~C, Table~1]{SMQH25} and of Mackey's thesis~\cite[Fig.~3.28]{Mac25} are centrally
+  symmetric, ``since the square of a quarter-turn is the half-turn''
+  (\dirn{archive/es7-2026-10-19/results/SYMEVEN/README.md}, lines 14--16).
+\item For every even $k\ge8$, Lemma~14 of~\cite{BB25}, applied to either of these 16-point sets ``with a
+  half-turn-symmetric labelling that is not a threshold, gives such a set'' (the same file, lines 17--18). The
+  conference version~\cite{BB25} omits the proof of Lemma~14, and the full text of the journal version~\cite{BB26}
+  was not read by the project (lines 18--19).
+\end{itemize}
+The record SYMEVEN concludes: ``This is not a novelty claim: the statement is implied by the results credited above.''
+(line~219). Subercaseaux, Mackey, Qian and Heule~\cite[\S7]{SMQH25} ``suspect that there are symmetric constructions
+for all k $\ge$ 7'' and list a twofold symmetric 32-point realization without a convex heptagon as further work (as
+quoted in the same file, lines 186--188).
+
+\paragraph{The proof given here.} The Lean proof is neither the cubic construction of the record SYM2 nor the written
+proof of the record SYMEVEN: ``The proof in src/Central/General.lean is not the one of SYMEVEN PROOF.md (no cubic base,
+no blow-up lemma); it uses the repository's Erd\H{o}s--Szekeres construction (ErdosSzekeres/LowerBound, blocks stacked
+downward).'' (\dirn{archive/es7-2026-10-19/results/CENTRALLEAN20261201/README.md}, lines 16--17.) Those two other
+proofs are described in Remark~\ref{rem:II-10.18}. The construction of Erd\H{o}s and Szekeres~\cite{ES61}
+(Lemma~\ref{lem:S-DEF.es}(d)) is built from blocks of points, each placed far above or far below the previous ones.
+For odd $k=2j-1$ we take the blocks that have no $j$-cap, move their union $R$ far up and to the left, and add its
+image under $p\mapsto-p$; a convex polygon that meets both halves is a cap in one half and a cup in the other, so it
+has at most $(j-1)+(j-1)=k-1$ points. For even $k=2j\ge6$ we insert a thin centrally symmetric middle block between
+the two halves. The convex polygons that the chain counts do not bound have two points $p,q$ in the middle block; they
+consist of $p$, $q$ and a pair $a,-a$, so they have four points. For $k=4$, four centrally symmetric points in
+general position form a convex quadrilateral (Proposition~\ref{prop:II-10.16}).
+
+\paragraph{Organisation.} \S\ref{sec:II-10.statement} states the results. \S\ref{sec:II-10.blocks} gives the
+blocks of the Erd\H{o}s--Szekeres construction in the form that the Lean proof uses, \S\ref{sec:II-10.place} the
+placement of a block and its image, \S\ref{sec:II-10.odd} and~\S\ref{sec:II-10.even} the constructions for odd and
+even $k$, \S\ref{sec:II-10.four} the exception $k=4$, and \S\ref{sec:II-10.proof} the proofs of the theorem and the
+corollary. \S\ref{sec:II-10.explicit} describes the explicit sets that the record also checks in Lean, and the other
+constructions of the records. Table~\ref{tab:II-10.map} lists the Lean declarations with their files and lines.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Statement}\label{sec:II-10.statement}
+
+We use the definitions of \S\ref{sec:II-2}: points, orientation, general position, convex position and convex $k$-gons
+(Definitions~\ref{def:S-DEF.point}--\ref{def:S-DEF.convex}), invariance (Definition~\ref{def:S-DEF.invariant}),
+rotations and the half-turn (Definition~\ref{def:S-DEF.rotation}). Throughout this section $O=(0,0)$ is the origin, and
+for a point set $S$ and a vector $v$ we write $-S=\{-p:\ p\in S\}$ and $S+v=\{p+v:\ p\in S\}$. The rotation by
+$\pi=2\pi/2$ about a point $c$ is the half-turn $\rho_{c,\pi}(p)=2c-p$; in particular $\rho_{O,\pi}(p)=-p$. So a point
+set $S$ is invariant under $\rho_{O,\pi}$ if and only if $-p\in S$ for every $p\in S$, that is, if and only if
+$-S=S$ ($S$ is finite and $p\mapsto-p$ is injective).
+
+\begin{theorem}[row~C10]\label{thm:II-10.1}
+Let $k\ge3$ be an integer. There is a point set $S$ with $|S|=2^{k-2}$, in general position, invariant under the
+rotation $\rho_{O,2\pi/2}=\rho_{O,\pi}$ about the origin, and without a convex $k$-gon, if and only if $k\ne4$.
+\end{theorem}
+\statusline{Lean-checked since 1 Dec for every $k$, no hypotheses, no SAT input (CENTRALLEAN20261201; a different proof
+from SYMEVEN's). Existence also follows from published work (Valtr's construction as described by Baek and Balko; the
+fourfold 16-point sets of Subercaseaux, Mackey, Qian and Heule). The records add EXACT instances (16, 32, 64 and 256
+points for $k = 6, 7, 8, 10$) and a self-contained written proof for even $k$, reviewed.
+Not refereed}{\lean{Central.central_iff}; its two directions are \lean{Central.central} and, through
+\lean{Central.four}, the exception $k=4$}{\dirn{archive/es7-2026-10-19/results/CENTRALLEAN20261201},
+\dirn{archive/es7-2026-10-19/results/SYM2}, \dirn{archive/es7-2026-10-19/results/SYMEVEN}}
+
+This is the Lean statement. As there, the angle is written $2\pi/2$, the centre is the origin, invariance means that
+the rotation maps the set into itself, and the rotation is the map $\rho_{c,\theta}$ of
+Definition~\ref{def:S-DEF.rotation} (in Lean a copy of it, as said there). The existence for $k\ne4$
+comes from the constructions of Propositions~\ref{prop:II-10.11} (odd $k$) and~\ref{prop:II-10.14} (even $k\ge6$), and
+the exception from Proposition~\ref{prop:II-10.16}, which allows any centre; the proof is completed in
+\S\ref{sec:II-10.proof}. The form for an arbitrary centre is a written consequence:
+
+\begin{corollary}[any centre]\label{cor:II-10.2}
+Let $k\ge3$ be an integer. There is a centrally symmetric point set (Definition~\ref{def:S-DEF.symmetric}) with
+$2^{k-2}$ points, in general position and without a convex $k$-gon, if and only if $k\ne4$. Moreover, for $k\ne4$ and
+every point $c$ there is such a set with centre $c$.
+\end{corollary}
+\statusline{written proof, not refereed; it combines Theorem~\ref{thm:II-10.1} and Proposition~\ref{prop:II-10.16},
+both Lean-checked}{none for the corollary as stated; it uses \lean{Central.central} (centre $O$) and
+\lean{Central.four} (any centre)}{\dirn{archive/es7-2026-10-19/results/CENTRALLEAN20261201}}
+
+\paragraph{What the record reports.} Its label is ``Lean-checked (Lean 4.24.0, Mathlib f897ebcf, axioms [propext,
+Classical.choice, Quot.sound], no hypotheses, no SAT input)''
+(\dirn{archive/es7-2026-10-19/results/CENTRALLEAN20261201/README.md}, line~7), for the theorem, its two directions and
+the explicit sets of Proposition~\ref{prop:II-10.17}; its audit file prints the axioms of these four declarations. The
+record reports that the sources were compiled with the build tool of the record THMA20261201, 61 modules, of which
+those shared with the record MIRRORVALUES20261201 were taken from that record's build, with the same sources and
+hashes; and five control files with the expected outcome
+(\dirn{archive/es7-2026-10-19/results/CENTRALLEAN20261201/logs/controls.out}). Two of them must compile and do: the
+audit, and a file that derives from the record's declarations that there is no such set for $k=4$, that the symmetry
+is $p\mapsto-p$, and that there are such sets of $1{,}024$ points for $k=12$ and $2{,}048$ points for $k=13$. Three
+must fail and do: two that claim a set for $k=4$, and one that claims that the 16 points used for $k=6$ in
+Proposition~\ref{prop:II-10.17} contain no convex pentagon.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Chains, stacked blocks and the Erd\H{o}s--Szekeres construction}\label{sec:II-10.blocks}
+
+The Lean proof uses the construction of Erd\H{o}s and Szekeres~\cite{ES61} in the form of the repository's library
+(directory \dirn{ErdosSzekeres/LowerBound}, row~B3, Lemma~\ref{lem:S-DEF.es}(d)). We state what is needed and prove
+it, following the library's Lean proofs; \dirn{math.md}, \S1.1, gives the same argument in writing. Lemmas
+\ref{lem:II-10.4}--\ref{lem:II-10.9}, like the lemmas of the later subsections, are tools: they are not rows of the
+index, and their status lines name the Lean theorems of which they are part.
+
+\begin{definition}[abscissae, chains and stacked blocks]\label{def:II-10.3}
+Let $S$, $T$, $A$, $B$ be point sets and $\sigma\in\mathbb{R}$. The \emph{abscissa} of a point $p$ is $p_x$.
+\begin{enumerate}[label=(\alph*)]
+\item $S$ has \emph{distinct abscissae} if $p_x\ne q_x$ for all distinct $p,q\in S$.
+\item $T$ is a \emph{$\sigma$-chain} if $\sigma\orient(a,b,c)>0$ for all $a,b,c\in T$ with $a_x<b_x<c_x$. A
+  $1$-chain is a \emph{cup} and a $(-1)$-chain is a \emph{cap}. We write $\gamma_\sigma(S)$ for the largest number of
+  points of a $\sigma$-chain contained in $S$, $\gamma_+(S)=\gamma_1(S)$ and $\gamma_-(S)=\gamma_{-1}(S)$, and
+  $\kappa(S)$ for the largest number of points of a subset of $S$ in convex position.
+\item $B$ is \emph{$\sigma$-stacked on} $A$, written $A\prec_\sigma B$, if
+  \begin{enumerate}[label=(S\arabic*)]
+  \item $a_x<b_x$ for all $a\in A$ and $b\in B$;
+  \item $\sigma\orient(a,a',b)>0$ for all $a,a'\in A$ with $a_x<a'_x$ and all $b\in B$;
+  \item $\sigma\orient(a,b,b')<0$ for all $a\in A$ and all $b,b'\in B$ with $b_x<b'_x$.
+  \end{enumerate}
+\end{enumerate}
+\end{definition}
+
+The maxima in~(b) exist because $S$ is finite and the empty set is a $\sigma$-chain and is in convex position. Every
+subset of a $\sigma$-chain is a $\sigma$-chain, and every set with at most two points is one. For a set with distinct
+abscissae, the only kind to which we apply these notions, a cup or a cap in the sense of~(b) is one in the sense of
+Definition~\ref{def:S-DEF.cap}; so $\gamma_+(S)\le m$ says that $S$ contains no $(m+1)$-cup, and $\gamma_-(S)\le m$
+that it contains no $(m+1)$-cap. If $\kappa(S)\le k-1$, then $S$ contains no convex $k$-gon. The Lean definitions
+state these quantities as bounds: ``every $\sigma$-chain $T\subseteq S$ has $|T|\le m$'' and ``every $T\subseteq S$
+in convex position has $|T|\le m$'', which say $\gamma_\sigma(S)\le m$ and $\kappa(S)\le m$.
+
+In~(c), for $\sigma=1$ the set $B$ lies to the right of $A$ and above every line through two points of $A$, and $A$
+lies below every line through two points of $B$: for $a_x<a'_x$, $\orient(a,a',b)>0$ says that $b$ lies to the left
+of the line from $a$ to $a'$, that is, above it, and $\orient(a,b,b')=\orient(b,b',a)<0$ says that $a$ lies below
+the line through $b$ and $b'$. For $\sigma=-1$, ``above'' and ``below'' are exchanged: $B$ lies far below~$A$.
+
+\begin{lemma}[translations, the point reflection and horizontal scalings]\label{lem:II-10.4}
+Let $S,T,A,B$ be point sets and $\sigma\in\mathbb{R}$.
+\begin{enumerate}[label=(\alph*)]
+\item For every vector $v$: $|S+v|=|S|$; $S+v$ is in general position if $S$ is, and has distinct abscissae if $S$
+  has; $\gamma_\sigma(S+v)\le\gamma_\sigma(S)$ and $\kappa(S+v)\le\kappa(S)$.
+\item $\orient(-p,-q,-r)=\orient(p,q,r)$ for all points $p,q,r$. Moreover $|{-S}|=|S|$; $-S$ is in general position if $S$
+  is, and has distinct abscissae if $S$ has; if $-T$ is a $\sigma$-chain, then $T$ is a $(-\sigma)$-chain;
+  $\gamma_{-\sigma}(-S)\le\gamma_\sigma(S)$; $\kappa(-S)\le\kappa(S)$; and if $A\prec_\sigma B$, then
+  $-B\prec_\sigma-A$.
+\item Let $\varepsilon>0$ and $\phi_\varepsilon(x,y)=(\varepsilon x,y)$. Then
+  $\orient(\phi_\varepsilon(p),\phi_\varepsilon(q),\phi_\varepsilon(r))=\varepsilon\orient(p,q,r)$ for all points
+  $p,q,r$. Moreover $|\phi_\varepsilon(S)|=|S|$; $\phi_\varepsilon(S)$ is in general position if $S$ is, and has distinct
+  abscissae if $S$ has; $\gamma_\sigma(\phi_\varepsilon(S))\le\gamma_\sigma(S)$;
+  $\kappa(\phi_\varepsilon(S))\le\kappa(S)$; and if $-S=S$, then $-\phi_\varepsilon(S)=\phi_\varepsilon(S)$.
+\end{enumerate}
+\end{lemma}
+\statusline{(a): Lean-checked (as part of \lean{ErdosSzekeres.not_forcesConvexNGon_two_pow}, row~B3, and of
+\lean{Central.central_iff}, row~C10); (b), (c): Lean-checked (as part of \lean{Central.central_iff}, row~C10)}{see
+Table~\ref{tab:II-10.map}}{\dirn{ErdosSzekeres/LowerBound/Placement.lean},
+\dirn{archive/es7-2026-10-19/results/CENTRALLEAN20261201/src/Central/General.lean}}
+
+\begin{proof}
+The three maps $p\mapsto p+v$, $p\mapsto-p$ and $\phi_\varepsilon$ are injective, which gives the statements on the
+numbers of points. Each of them maps convex combinations to convex combinations: $f(\sum_i\lambda_ix_i)=
+\sum_i\lambda_if(x_i)$ for weights $\lambda_i\ge0$ with $\sum_i\lambda_i=1$, since $f$ is a translation or a linear
+map. Hence, for each of them, if $f(T)$ is in convex position, then so is $T$: if $t\in\conv(T\setminus\{t\})$, then
+$f(t)\in\conv(f(T\setminus\{t\}))=\conv(f(T)\setminus\{f(t)\})$, the last equality because $f$ is injective. So every
+subset of $f(S)$ in convex position is $f(T)$ for a subset $T\subseteq S$ in convex position with $|T|=|f(T)|$, and
+$\kappa(f(S))\le\kappa(S)$. For general position we use Lemma~\ref{lem:S-DEF.orient}(b): three distinct points of
+$f(S)$ are the images of three distinct points of $S$, and in each case below their orientation is a nonzero multiple
+of the orientation of the preimages.
+
+(a) A translation does not change orientations (Lemma~\ref{lem:S-DEF.orient}(a)) or differences of abscissae. So a
+$\sigma$-chain $T'\subseteq S+v$ is the translate of the $\sigma$-chain $T'-v\subseteq S$, and
+$\gamma_\sigma(S+v)\le\gamma_\sigma(S)$; distinct abscissae are kept.
+
+(b) $\orient(-p,-q,-r)=\det(-(q-p),-(r-p))=\det(q-p,r-p)=\orient(p,q,r)$. The map $p\mapsto-p$ changes the sign of
+abscissae, so it keeps distinct abscissae and reverses their order. Let $-T$ be a $\sigma$-chain and let $a,b,c\in T$
+with $a_x<b_x<c_x$. Then $-c,-b,-a\in-T$ have increasing abscissae, so
+$0<\sigma\orient(-c,-b,-a)=\sigma\orient(c,b,a)=-\sigma\orient(a,b,c)$; thus $T$ is a $(-\sigma)$-chain. If
+$T'\subseteq-S$ is a $(-\sigma)$-chain, then $T'=-U$ with $U\subseteq S$, and by what was just shown (with $-\sigma$
+in place of $\sigma$) $U$ is a $\sigma$-chain; so $|T'|=|U|\le\gamma_\sigma(S)$. Now let $A\prec_\sigma B$. For
+(S1), if $b'\in-B$ and $a'\in-A$, then $-a'\in A$ and $-b'\in B$, so $(-a')_x<(-b')_x$ and $b'_x<a'_x$. For (S2),
+let $b_1',b_2'\in-B$ with $(b_1')_x<(b_2')_x$ and $a'\in-A$; put $b_i=-b_i'\in B$ and $a=-a'\in A$, so that
+$(b_2)_x<(b_1)_x$. By (S3) for $A\prec_\sigma B$, $\sigma\orient(a,b_2,b_1)<0$, and
+$\orient(b_1',b_2',a')=\orient(b_1,b_2,a)=\orient(a,b_1,b_2)=-\orient(a,b_2,b_1)$ by the identity above and
+Lemma~\ref{lem:S-DEF.orient}(a); so $\sigma\orient(b_1',b_2',a')>0$. For (S3), let $b'\in-B$ and $a_1',a_2'\in-A$ with
+$(a_1')_x<(a_2')_x$; put $a_i=-a_i'$ and $b=-b'$, so that $(a_2)_x<(a_1)_x$. By (S2) for $A\prec_\sigma B$,
+$\sigma\orient(a_2,a_1,b)>0$, and $\orient(b',a_1',a_2')=\orient(b,a_1,a_2)=\orient(a_1,a_2,b)=-\orient(a_2,a_1,b)$;
+so $\sigma\orient(b',a_1',a_2')<0$. Hence $-B\prec_\sigma-A$.
+
+(c) Expanding, $\orient(\phi_\varepsilon(p),\phi_\varepsilon(q),\phi_\varepsilon(r))=(\varepsilon q_x-\varepsilon
+p_x)(r_y-p_y)-(q_y-p_y)(\varepsilon r_x-\varepsilon p_x)=\varepsilon\orient(p,q,r)$. The map multiplies abscissae by
+$\varepsilon>0$, so it keeps their order and their distinctness. If $\phi_\varepsilon(T)$ is a $\sigma$-chain and
+$a,b,c\in T$ with $a_x<b_x<c_x$, then $0<\sigma\orient(\phi_\varepsilon(a),\phi_\varepsilon(b),\phi_\varepsilon(c))
+=\varepsilon\,\sigma\orient(a,b,c)$, so $T$ is a $\sigma$-chain; this gives
+$\gamma_\sigma(\phi_\varepsilon(S))\le\gamma_\sigma(S)$ as in~(a). Finally $\phi_\varepsilon(-p)=-\phi_\varepsilon(p)$,
+so $-S=S$ gives $-\phi_\varepsilon(S)=\phi_\varepsilon(-S)=\phi_\varepsilon(S)$.
+\end{proof}
+
+\begin{lemma}[a point in a triangle]\label{lem:II-10.5}
+\begin{enumerate}[label=(\alph*)]
+\item Let $\delta\in\mathbb{R}$ and let $a,b,c,d$ be points with $\delta\orient(a,b,c)>0$,
+  $\delta\orient(a,b,d)>0$, $\delta\orient(b,c,d)>0$ and $\delta\orient(c,a,d)>0$. Then $d\in\conv\{a,b,c\}$.
+\item Let $T$ be in convex position and $a,b,c,d\in T$ with $d\notin\{a,b,c\}$. Then $d\notin\conv\{a,b,c\}$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{ErdosSzekeres.not_forcesConvexNGon_two_pow}, row~B3, and of
+\lean{Central.central_iff}, row~C10)}{\lean{ErdosSzekeres.LowerBound.mem_convexHull_of_orient},
+\lean{ErdosSzekeres.ConvexPosition.not_mem_convexHull_triple}}{\dirn{ErdosSzekeres/LowerBound/Triangle.lean}}
+
+\begin{proof}
+(a) Put $D=\orient(a,b,c)$. The hypotheses give $\delta\ne0$ and $D\ne0$, and they say that $\orient(b,c,d)$,
+$\orient(c,a,d)$ and $\orient(a,b,d)$ have the sign of $D$. Expanding both sides gives the identities
+\[
+  D\,d=\orient(b,c,d)\,a+\orient(c,a,d)\,b+\orient(a,b,d)\,c,\qquad D=\orient(b,c,d)+\orient(c,a,d)+\orient(a,b,d).
+\]
+Dividing by $D$ writes $d$ as a combination of $a,b,c$ with positive weights whose sum is~$1$.
+
+(b) The points $a,b,c$ lie in $T\setminus\{d\}$, so $\conv\{a,b,c\}\subseteq\conv(T\setminus\{d\})$, and
+$d\notin\conv(T\setminus\{d\})$ because $T$ is in convex position.
+\end{proof}
+
+\begin{lemma}[stacked unions]\label{lem:II-10.6}
+Let $\sigma\in\mathbb{R}$, and let $A$, $B$ be point sets with $A\prec_\sigma B$.
+\begin{enumerate}[label=(\alph*)]
+\item $A$ and $B$ are disjoint, so $|A\cup B|=|A|+|B|$. If $A$ and $B$ have distinct abscissae, so has $A\cup B$; if
+  moreover $A$ and $B$ are in general position, so is $A\cup B$.
+\item Let $\sigma\ne0$ and let $P$ be in convex position. If $A$ is in general position and $P$ meets $B$, then
+  $P\cap A$ is a $\sigma$-chain. If $B$ is in general position and $P$ meets $A$, then $P\cap B$ is a
+  $(-\sigma)$-chain.
+\item Let $Q$ be a point set. If $Q$ is a $\sigma$-chain that meets $A$ and $B$ has distinct abscissae, then
+  $|Q\cap B|\le1$. If $Q$ is a $(-\sigma)$-chain that meets $B$ and $A$ has distinct abscissae, then $|Q\cap A|\le1$.
+\item Let $m,m',c,c'\in\mathbb{N}$.
+  \begin{enumerate}[label=(\roman*)]
+  \item If $B$ has distinct abscissae, $\gamma_\sigma(A)\le m$ and $\gamma_\sigma(B)\le m'$, then
+    $\gamma_\sigma(A\cup B)\le\max(m+1,m')$.
+  \item If $A$ has distinct abscissae, $\gamma_{-\sigma}(A)\le m$ and $\gamma_{-\sigma}(B)\le m'$, then
+    $\gamma_{-\sigma}(A\cup B)\le\max(m,m'+1)$.
+  \item If $\sigma\ne0$, $A$ and $B$ are in general position, $\kappa(A)\le c$, $\kappa(B)\le c'$,
+    $\gamma_\sigma(A)\le m$ and $\gamma_{-\sigma}(B)\le m'$, then $\kappa(A\cup B)\le\max(c,c',m+m')$.
+  \end{enumerate}
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{ErdosSzekeres.not_forcesConvexNGon_two_pow}, row~B3, and of
+\lean{Central.central_iff}, row~C10)}{see Table~\ref{tab:II-10.map}}{\dirn{ErdosSzekeres/LowerBound/StackUnion.lean},
+\dirn{ErdosSzekeres/LowerBound/Stacking.lean}}
+
+For $\sigma=-1$, where $B$ lies far below $A$, part~(b) says: a convex polygon that meets both blocks is a cap in $A$
+and a cup in $B$.
+
+\begin{proof}
+(a) A point of $A\cap B$ would have an abscissa smaller than itself, by (S1). Two points in different blocks have
+different abscissae by (S1), which gives distinct abscissae of $A\cup B$. For general position, since $A\cup B$ has
+distinct abscissae, any three distinct points of it can be listed as $x,y,z$ with $x_x<y_x<z_x$, and their orientation
+in any other order is $\pm\orient(x,y,z)$ (Lemma~\ref{lem:S-DEF.orient}(a)); by Lemma~\ref{lem:S-DEF.orient}(b) it
+suffices to show $\orient(x,y,z)\ne0$. If the three points lie in one block, this is general position of that block. If
+$x,y\in A$ and $z\in B$, (S2) gives $\sigma\orient(x,y,z)>0$. If $x\in A$ and $y,z\in B$, (S3) gives
+$\sigma\orient(x,y,z)<0$. No other distribution is possible, since by (S1) no point of $B$ lies to the left of a point
+of~$A$.
+
+(b) Let $b\in P\cap B$ and $x,y,z\in P\cap A$ with $x_x<y_x<z_x$. The three points are distinct, so
+$\sigma\orient(x,y,z)\ne0$ by general position of $A$ and $\sigma\ne0$. Suppose $\sigma\orient(x,y,z)<0$. Then
+$\sigma\orient(x,z,b)>0$ by (S2); $\sigma\orient(x,z,y)=-\sigma\orient(x,y,z)>0$; $\sigma\orient(z,b,y)=
+\sigma\orient(y,z,b)>0$ and $\sigma\orient(b,x,y)=\sigma\orient(x,y,b)>0$ by Lemma~\ref{lem:S-DEF.orient}(a) and (S2).
+By Lemma~\ref{lem:II-10.5}(a) with $\delta=\sigma$, $y\in\conv\{x,z,b\}$. But $y\ne x,z$ (abscissae) and $y\ne b$ (as
+$y_x<b_x$ by (S1)), which contradicts Lemma~\ref{lem:II-10.5}(b). So $\sigma\orient(x,y,z)>0$.
+
+For the second statement let $a\in P\cap A$ and $x,y,z\in P\cap B$ with $x_x<y_x<z_x$, and suppose
+$-\sigma\orient(x,y,z)<0$ (it is nonzero as before). With $\delta=-\sigma$: $\delta\orient(a,x,z)>0$ and
+$\delta\orient(a,x,y)>0$ by (S3); $\delta\orient(x,z,y)=\sigma\orient(x,y,z)>0$; and
+$\delta\orient(z,a,y)=\delta\orient(a,y,z)>0$ by (S3). By Lemma~\ref{lem:II-10.5}(a), $y\in\conv\{a,x,z\}$, with $y\notin\{a,x,z\}$; this contradicts
+Lemma~\ref{lem:II-10.5}(b).
+
+(c) Let $a\in Q\cap A$. If $x,y\in Q\cap B$ had $x_x<y_x$, then $a_x<x_x<y_x$ by (S1), so $\sigma\orient(a,x,y)>0$
+because $Q$ is a $\sigma$-chain, while (S3) gives $\sigma\orient(a,x,y)<0$. So all points of $Q\cap B$ have the same
+abscissa, and as $B$ has distinct abscissae, $|Q\cap B|\le1$. For the second statement let $b\in Q\cap B$; if
+$x,y\in Q\cap A$ had $x_x<y_x$, then $x_x<y_x<b_x$, so $-\sigma\orient(x,y,b)>0$, while (S2) gives
+$\sigma\orient(x,y,b)>0$.
+
+(d) For (i), let $T\subseteq A\cup B$ be a $\sigma$-chain. If $T$ does not meet $A$, then $T\subseteq B$ and
+$|T|\le m'$. Otherwise $T\cap A$ is a $\sigma$-chain in $A$, so $|T\cap A|\le m$, and $|T\cap B|\le1$ by~(c); so
+$|T|\le m+1$. Part (ii) is the same with the roles of $A$ and $B$ exchanged, using the second statement of~(c). For
+(iii), let $T\subseteq A\cup B$ be in convex position. If $T$ does not meet $A$, then $|T|\le c'$; if it does not meet
+$B$, then $|T|\le c$. Otherwise, by~(b), $T\cap A$ is a $\sigma$-chain and $T\cap B$ a $(-\sigma)$-chain, so
+$|T|\le|T\cap A|+|T\cap B|\le m+m'$.
+\end{proof}
+
+\begin{lemma}[stacking by translation]\label{lem:II-10.7}
+Let $\sigma\ne0$ and let $A$, $B$ be point sets. There is a vector $v$ with $A\prec_\sigma B+v$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{ErdosSzekeres.not_forcesConvexNGon_two_pow}, row~B3, and of
+\lean{Central.central_iff}, row~C10)}{\lean{ErdosSzekeres.LowerBound.exists_stacked}}{\dirn{ErdosSzekeres/LowerBound/Placement.lean}}
+
+\begin{proof}
+Choose $t$ with $a_x<b_x+t$ for all $a\in A$ and $b\in B$, and put $v_M=(t,\sigma M)$ for $M\in\mathbb{R}$; then (S1)
+holds for $A$ and $B+v_M$. For points $a,a',q$ and $h\in\mathbb{R}$, $\orient(a,a',q+(0,h))=\orient(a,a',q)+h\,(a'_x-a_x)$
+and $\orient(a,q+(0,h),q'+(0,h))=\orient(a,q,q')-h\,(q'_x-q_x)$. Hence, for $a,a'\in A$ with $a_x<a'_x$ and $b\in B$,
+$\sigma\orient(a,a',b+v_M)$ is an affine function of $M$ with slope $\sigma^2(a'_x-a_x)>0$, and for $a\in A$ and
+$b,b'\in B$ with $b_x<b'_x$, $\sigma\orient(a,b+v_M,b'+v_M)$ is an affine function of $M$ with slope
+$-\sigma^2(b'_x-b_x)<0$. Each of these finitely many conditions of (S2) and (S3) therefore holds for all sufficiently
+large $M$, and some $M$ satisfies all of them; take $v=v_M$.
+\end{proof}
+
+\begin{lemma}[cup--cap sets; Erd\H{o}s and Szekeres~\cite{ES61}]\label{lem:II-10.8}
+Let $k,l\ge2$ be integers. There is a point set $G$ in general position, with distinct abscissae,
+$|G|=\binom{k+l-4}{k-2}$, $\gamma_+(G)\le k-1$, $\gamma_-(G)\le l-1$ and $\kappa(G)\le k+l-3$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{ErdosSzekeres.not_forcesConvexNGon_two_pow}, row~B3, and of
+\lean{Central.central_iff}, row~C10)}{\lean{ErdosSzekeres.LowerBound.exists_cupCapFree}}{\dirn{ErdosSzekeres/LowerBound/Construction.lean}}
+
+So $G$ contains no $k$-cup and no $l$-cap. We write $G(k,l)$ for such a set.
+
+\begin{proof}
+By induction on $k+l$. If $k=2$ or $l=2$, a single point has all the properties: $\binom{l-2}{0}=\binom{k-2}{k-2}=1$,
+and every subset of a one-point set has at most $1\le\min(k-1,l-1,k+l-3)$ points. Let $k,l\ge3$, and let
+$A=G(k-1,l)$ and $B=G(k,l-1)$ be given by induction. By Lemma~\ref{lem:II-10.7} there is $v$ with $A\prec_1B+v$; put
+$G=A\cup(B+v)$. By Lemma~\ref{lem:II-10.4}(a), $B+v$ has the properties of~$B$. By
+Lemma~\ref{lem:II-10.6}(a), $G$ is in general position with distinct abscissae, and
+$|G|=\binom{k+l-5}{k-3}+\binom{k+l-5}{k-2}=\binom{k+l-4}{k-2}$ by Pascal's rule. With $\sigma=1$:
+Lemma~\ref{lem:II-10.6}(d)(i) with $m=k-2$, $m'=k-1$ gives $\gamma_+(G)\le\max(k-1,k-1)=k-1$;
+Lemma~\ref{lem:II-10.6}(d)(ii) with $m=l-1$, $m'=l-2$ gives $\gamma_-(G)\le l-1$; and
+Lemma~\ref{lem:II-10.6}(d)(iii) with $c=c'=k+l-4$, $m=k-2$ (cups of $A$) and $m'=l-2$ (caps of $B+v$) gives
+$\kappa(G)\le k+l-4\le k+l-3$.
+\end{proof}
+
+\begin{lemma}[blocks stacked downward; Erd\H{o}s and Szekeres~\cite{ES61}]\label{lem:II-10.9}
+Let $n\ge3$ and $1\le j\le n-1$ be integers. There is a point set $U$ in general position, with distinct abscissae,
+\[
+  |U|=\sum_{i=0}^{j-1}\binom{n-2}{i},\qquad\gamma_-(U)\le j\qquad\text{and}\qquad\kappa(U)\le n-1.
+\]
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{ErdosSzekeres.not_forcesConvexNGon_two_pow}, row~B3, and of
+\lean{Central.central_iff}, row~C10)}{\lean{ErdosSzekeres.LowerBound.exists_capChain}}{\dirn{ErdosSzekeres/LowerBound/Construction.lean}}
+
+So $U$ contains no $(j+1)$-cap and no convex $n$-gon. It is the union of the blocks $T_0,\dots,T_{j-1}$ below, where
+$T_i$ is a translate of $G(n-i,i+2)$. For $j=n-1$ the set $U$ has $\sum_{i=0}^{n-2}\binom{n-2}{i}=2^{n-2}$ points:
+this is the set of Lemma~\ref{lem:S-DEF.es}(d) (row~B3).
+
+\begin{proof}
+By induction on $j$. For $j=1$ take $U=G(n,2)$ (Lemma~\ref{lem:II-10.8}): one point, $\binom{n-2}{n-2}=\binom{n-2}{0}$,
+$\gamma_-(U)\le1$ and $\kappa(U)\le n-1$. Let $1\le j\le n-2$ and let $U$ be given for $j$. Let $T=G(n-j,j+2)$, so that
+$|T|=\binom{n-2}{n-j-2}=\binom{n-2}{j}$, $\gamma_+(T)\le n-j-1$, $\gamma_-(T)\le j+1$ and $\kappa(T)\le n-1$. By
+Lemma~\ref{lem:II-10.7} there is $v$ with $U\prec_{-1}T+v$; put $U'=U\cup(T+v)$. By Lemmas~\ref{lem:II-10.4}(a)
+and~\ref{lem:II-10.6}(a), $U'$ is in general position with distinct abscissae and
+$|U'|=\sum_{i=0}^{j-1}\binom{n-2}{i}+\binom{n-2}{j}$. With $\sigma=-1$, Lemma~\ref{lem:II-10.6}(d)(i) (caps are
+$\sigma$-chains) with $m=j$ and $m'=j+1$ gives $\gamma_-(U')\le j+1$, and Lemma~\ref{lem:II-10.6}(d)(iii) with
+$c=c'=n-1$, $m=j$ (caps of $U$) and $m'=n-j-1$ (cups of $T+v$) gives $\kappa(U')\le\max(n-1,j+(n-j-1))=n-1$.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{A block and its mirror image}\label{sec:II-10.place}
+
+The next lemma moves a set $R$ far up and to the left, to $A=R+v$, so that $-A$ lies far below and to the right of
+$A$, and so that a given thin block $M$ around the vertical axis lies between $A$ and $-A$.
+
+\begin{lemma}[placement]\label{lem:II-10.10}
+Let $R$ and $M$ be point sets such that
+\begin{enumerate}[label=(\roman*)]
+\item $m_x\ne0$ for every $m\in M$, and
+\item $2|m_x|<b_x-a_x$ for all $a,b\in R$ with $a_x<b_x$ and all $m\in M$.
+\end{enumerate}
+Then there is a vector $v$ such that $A=R+v$ satisfies:
+\begin{enumerate}[label=(P\arabic*)]
+\item $A\prec_{-1}M$;
+\item $A\prec_{-1}-A$;
+\item $\orient(a,-b,m)>0$ and $\orient(b,-a,m)<0$ for all $a,b\in A$ with $a_x<b_x$ and all $m\in M$;
+\item $\orient(a,-a,m)\ne0$ for all $a\in A$ and $m\in M$.
+\end{enumerate}
+In particular (with $M=\emptyset$), for every point set $R$ there is a vector $v$ with $R+v\prec_{-1}-(R+v)$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Central.central_iff}, row~C10)}{\lean{Central.exists_place};
+the case $M=\emptyset$: \lean{Central.exists_opposite}}{\dirn{archive/es7-2026-10-19/results/CENTRALLEAN20261201/src/Central/General.lean}}
+
+By (P3), for distinct $a,b\in A$ the line through $a$ and $-b$ has all of $M$ strictly on one side, and by (P4) the
+line through $a$ and $-a$ contains no point of~$M$.
+
+\begin{proof}
+Choose $t\in\mathbb{R}$ with $a_x-t<m_x$ for all $a\in R$ and $m\in M$, and $a_x-t<-(b_x-t)$, that is
+$a_x+b_x<2t$, for all $a,b\in R$; both hold for all large $t$. For $H\in\mathbb{R}$ put $w_H=(-t,H)$ and, for
+$a\in R$, $\bar a=a+w_H$. Each of the following quantities, for fixed points, is an affine function of $H$; we give its
+slope, obtained by expanding the definition of $\orient$:
+\begin{enumerate}[label=(h\arabic*)]
+\item for $a,a'\in R$ and $m\in M$: $\orient(\bar a,\bar a',m)$, slope $-(a'_x-a_x)$;
+\item for $a\in R$ and $m,m'\in M$: $\orient(\bar a,m,m')$, slope $m'_x-m_x$;
+\item for $a,a',b\in R$: $\orient(\bar a,\bar a',-\bar b)$, slope $-2(a'_x-a_x)$;
+\item for $a,b\in R$ and $m\in M$: $\orient(\bar a,-\bar b,m)$, slope $(b_x-a_x)+2m_x$, and $\orient(\bar
+  b,-\bar a,m)$, slope $-\bigl((b_x-a_x)-2m_x\bigr)$;
+\item for $a\in R$ and $m\in M$: $\orient(\bar a,-\bar a,m)$, slope $2m_x$.
+\end{enumerate}
+For example, in (h4), $-\bar b-\bar a=(-(a_x+b_x)+2t,\,-(a_y+b_y)-2H)$ and $m-\bar a=(m_x-a_x+t,\,m_y-a_y-H)$, and
+the coefficient of $H$ in $\det(-\bar b-\bar a,\,m-\bar a)$ is $(a_x+b_x-2t)+2(m_x-a_x+t)=(b_x-a_x)+2m_x$.
+
+Consequently, for all sufficiently large $H$: $\orient(\bar a,\bar a',m)<0$ whenever $a_x<a'_x$; $\orient(\bar
+a,m,m')>0$ whenever $m_x<m'_x$; $\orient(\bar a,\bar a',-\bar b)<0$ whenever $a_x<a'_x$; $\orient(\bar a,-\bar b,m)>0$
+and $\orient(\bar b,-\bar a,m)<0$ whenever $a_x<b_x$, since then both slopes in (h4) have the required sign by
+hypothesis~(ii); and $\orient(\bar a,-\bar a,m)\ne0$, since its slope $2m_x$ is nonzero by hypothesis~(i). These are
+finitely many conditions, so one $H$ satisfies all of them. Put $v=w_H$ and $A=R+v$.
+
+(P1): (S1) is the choice of $t$, (S2) is the condition from (h1) and (S3) the condition from (h2), each multiplied by
+$\sigma=-1$. (P3) and (P4) are the conditions from (h4) and (h5). (P2): For $a=a^\circ+v$ and $b=-(b^\circ+v)$ with
+$a^\circ,b^\circ\in R$, $a_x=a^\circ_x-t<-(b^\circ_x-t)=b_x$ by the choice of $t$; this is (S1). (S2) is the condition
+from (h3). For (S3) let $a\in A$ and $b,b'\in-A$ with $b_x<b'_x$; write $b=-d$ and $b'=-d'$ with $d,d'\in A$, so that
+$d'_x<d_x$. The condition from (h3) gives $\orient(d',d,-a)<0$, and $\orient(d',d,-a)=\orient(-d',-d,a)=\orient(b',b,a)$
+by Lemma~\ref{lem:II-10.4}(b). So $\orient(a,b,b')=\orient(b,b',a)=-\orient(b',b,a)>0$, that is,
+$-\orient(a,b,b')<0$. For $M=\emptyset$ the hypotheses hold trivially and (P2) is the last statement.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Odd $k$}\label{sec:II-10.odd}
+
+\begin{proposition}[odd $k$]\label{prop:II-10.11}
+Let $j\ge2$ and $k=2j-1$. There is a point set $S$ with $|S|=2^{k-2}$, in general position, with $-p\in S$ for every
+$p\in S$, and without a convex $k$-gon.
+\end{proposition}
+\statusline{Lean-checked (as part of \lean{Central.central_iff}, row~C10)}{\lean{Central.odd}}{\dirn{archive/es7-2026-10-19/results/CENTRALLEAN20261201/src/Central/General.lean}}
+
+\begin{proof}
+Lemma~\ref{lem:II-10.9} with $n=k=2j-1\ge3$ and $j-1$ in place of $j$ (note $1\le j-1\le k-1$) gives a set $R$ in
+general position with distinct abscissae, $|R|=\sum_{i=0}^{j-2}\binom{2j-3}{i}$, $\gamma_-(R)\le j-1$ and
+$\kappa(R)\le k-1=2j-2$. By Lemma~\ref{lem:II-10.10} (with $M=\emptyset$) there is $v$ such that $A=R+v$ satisfies
+$A\prec_{-1}-A$. Put $S=A\cup-A$.
+
+By Lemma~\ref{lem:II-10.4}(a) and~(b), $A$ and $-A$ are in general position with distinct abscissae,
+$\gamma_-(A)\le j-1$, $\gamma_+(-A)\le\gamma_-(A)\le j-1$, and $\kappa(A),\kappa(-A)\le2j-2$. By
+Lemma~\ref{lem:II-10.6}(a), $S$ is in general position and $|S|=2|R|$. Write $j=m+2$ with $m\ge0$; then $2j-3=2m+1$,
+and by the symmetry $\binom{2m+1}{i}=\binom{2m+1}{2m+1-i}$ the sum of $\binom{2m+1}{i}$ over $i\le m$ equals the sum
+over $i\ge m+1$, so $|S|=2\sum_{i=0}^{m}\binom{2m+1}{i}=2^{2m+1}=2^{2j-3}=2^{k-2}$. If $p\in A$, then $-p\in-A$, and if
+$p\in-A$, then $-p\in A$. Finally, Lemma~\ref{lem:II-10.6}(d)(iii) with $\sigma=-1$, $c=c'=2j-2$, $m=j-1$ (caps of
+$A$) and $m'=j-1$ (cups of $-A$) gives $\kappa(S)\le\max(2j-2,(j-1)+(j-1))=2j-2=k-1$, so $S$ contains no convex
+$k$-gon.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Even $k\ge6$}\label{sec:II-10.even}
+
+\begin{lemma}[two auxiliary facts]\label{lem:II-10.12}
+\begin{enumerate}[label=(\alph*)]
+\item If $Q$ has distinct abscissae and is both a cup and a cap, then $|Q|\le2$.
+\item Let $A$, $M$, $B$ be point sets such that $A\cup M$, $M\cup B$ and $A\cup B$ are in general position and
+  $\orient(a,b,m)\ne0$ for all $a\in A$, $b\in B$ and $m\in M$. Then $A\cup M\cup B$ is in general position.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Central.central_iff}, row~C10)}{\lean{Central.card_le_two},
+\lean{Central.gp_three}}{\dirn{archive/es7-2026-10-19/results/CENTRALLEAN20261201/src/Central/General.lean}}
+
+\begin{proof}
+(a) Three points $a,b,c\in Q$ can be listed with $a_x<b_x<c_x$; then $\orient(a,b,c)>0$ (cup) and
+$\orient(a,b,c)<0$ (cap), which is impossible.
+
+(b) Three distinct points of $A\cup M\cup B$ either lie in the union of two of the three sets, and then are not on one
+line by hypothesis, or consist of one point of each set; then their orientation, in some order, is
+$\pm\orient(a,b,m)\ne0$ (Lemma~\ref{lem:S-DEF.orient}(a)). Conclude with Lemma~\ref{lem:S-DEF.orient}(b).
+\end{proof}
+
+\begin{lemma}[the middle block]\label{lem:II-10.13}
+Let $j\ge3$. There is a point set $M_0$ in general position, with distinct abscissae, $-M_0=M_0$,
+$|M_0|=\binom{2j-2}{j-1}$, $\gamma_+(M_0)\le j$, $\gamma_-(M_0)\le j$ and $\kappa(M_0)\le2j-2$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Central.central_iff}, row~C10)}{\lean{Central.exists_middle}}{\dirn{archive/es7-2026-10-19/results/CENTRALLEAN20261201/src/Central/General.lean}}
+
+\begin{proof}
+Let $X=G(j+1,j)$ (Lemma~\ref{lem:II-10.8}): $|X|=\binom{2j-3}{j-1}$, $\gamma_+(X)\le j$, $\gamma_-(X)\le j-1$ and
+$\kappa(X)\le2j-2$. By Lemma~\ref{lem:II-10.10} there is $v$ such that $A=X+v$ satisfies $A\prec_{-1}-A$; put
+$M_0=A\cup-A$. Then $-M_0=M_0$. By Lemma~\ref{lem:II-10.4}(a) and~(b), $A$ and $-A$ are in general position with
+distinct abscissae, $\gamma_+(A)\le j$, $\gamma_-(A)\le j-1$, $\gamma_+(-A)\le\gamma_-(A)\le j-1$,
+$\gamma_-(-A)\le\gamma_+(A)\le j$, and $\kappa(A),\kappa(-A)\le2j-2$. By Lemma~\ref{lem:II-10.6}(a), $M_0$ is in
+general position with distinct abscissae, and $|M_0|=2\binom{2j-3}{j-1}=\binom{2j-3}{j-2}+\binom{2j-3}{j-1}=
+\binom{2j-2}{j-1}$ by symmetry and Pascal's rule. With $\sigma=-1$ in Lemma~\ref{lem:II-10.6}(d): part (ii) (cups are
+$(-\sigma)$-chains) with $m=j$ and $m'=j-1$ gives $\gamma_+(M_0)\le\max(j,j)=j$; part (i) (caps) with $m=j-1$ and
+$m'=j$ gives $\gamma_-(M_0)\le\max(j,j)=j$; and part (iii) with $c=c'=2j-2$, $m=j-1$ (caps of $A$) and $m'=j-1$ (cups of
+$-A$) gives $\kappa(M_0)\le2j-2$.
+\end{proof}
+
+\begin{proposition}[even $k\ge6$]\label{prop:II-10.14}
+Let $j\ge3$ and $k=2j$. There is a point set $S$ with $|S|=2^{k-2}$, in general position, with $-p\in S$ for every
+$p\in S$, and without a convex $k$-gon.
+\end{proposition}
+\statusline{Lean-checked (as part of \lean{Central.central_iff}, row~C10)}{\lean{Central.even}}{\dirn{archive/es7-2026-10-19/results/CENTRALLEAN20261201/src/Central/General.lean}}
+
+\begin{proof}
+\emph{Step 1 (the outer blocks and the middle block).} Lemma~\ref{lem:II-10.9} with $n=2j$ and $j-1$ in place of $j$
+gives a set $R$ in general position with distinct abscissae, $|R|=\sum_{i=0}^{j-2}\binom{2j-2}{i}$,
+$\gamma_-(R)\le j-1$ and $\kappa(R)\le2j-1$. Lemma~\ref{lem:II-10.13} gives the set $M_0$.
+
+\emph{Step 2 (thinning the middle block).} There are finitely many conditions $2\varepsilon|m_x|<b_x-a_x$, one for
+each $m\in M_0$ and each pair $a,b\in R$ with $a_x<b_x$, and each holds for all sufficiently small $\varepsilon>0$.
+Fix such an $\varepsilon>0$ satisfying all of them and put $M=\phi_\varepsilon(M_0)$. By Lemma~\ref{lem:II-10.4}(c),
+$M$ is in general position with distinct abscissae, $-M=M$, $|M|=\binom{2j-2}{j-1}$, $\gamma_+(M)\le j$,
+$\gamma_-(M)\le j$ and $\kappa(M)\le2j-2$; and $2|m_x|<b_x-a_x$ for all $m\in M$ and $a,b\in R$ with $a_x<b_x$.
+
+\emph{Step 3 (no point of $M$ on the vertical axis).} Let $m\in M$ with $m_x=0$. Then $-m\in M$ has the same abscissa,
+so $m=-m$ by distinct abscissae, and $m=O$. As $|M|=\binom{2j-2}{j-1}>1$, there is $p\in M$ with $p\ne O$; then
+$-p\in M$, $-p\ne p$, and $O,p,-p$ are three distinct points of $M$ with $\orient(O,p,-p)=0$, against general position.
+So $m_x\ne0$ for all $m\in M$.
+
+\emph{Step 4 (placement).} By Steps 2 and~3, $R$ and $M$ satisfy the hypotheses of Lemma~\ref{lem:II-10.10}; let $v$
+and $A=R+v$ be as there, with (P1)--(P4). By Lemma~\ref{lem:II-10.4}(a) and~(b), $A$ and $-A$ are in general position
+with distinct abscissae, $\gamma_-(A)\le j-1$, $\gamma_+(-A)\le j-1$ and $\kappa(A),\kappa(-A)\le2j-1$. By
+Lemma~\ref{lem:II-10.4}(b) applied to (P1), $-M\prec_{-1}-A$, that is,
+\begin{enumerate}[label=(P\arabic*$'$)]
+\item $M\prec_{-1}-A$.
+\end{enumerate}
+Put $S=A\cup M\cup-A$.
+
+\emph{Step 5 (size).} By (S1) of (P1), (P2) and (P1$'$) the three sets are pairwise disjoint, so
+$|S|=2|R|+|M|=2\sum_{i=0}^{j-2}\binom{2j-2}{i}+\binom{2j-2}{j-1}$. By the symmetry
+$\binom{2j-2}{i}=\binom{2j-2}{2j-2-i}$ this is $\sum_{i=0}^{2j-2}\binom{2j-2}{i}=2^{2j-2}=2^{k-2}$.
+
+\emph{Step 6 (general position).} By Lemma~\ref{lem:II-10.6}(a), $A\cup M$, $M\cup-A$ and $A\cup-A$ are in general
+position, by (P1), (P1$'$) and (P2). Let $a\in A$, $b\in-A$ and $m\in M$; then $-b\in A$. If $a_x<(-b)_x$, (P3) for
+the pair $a,-b$ gives $\orient(a,b,m)>0$. If $a_x=(-b)_x$, then $a=-b$ by distinct abscissae of $A$, and
+$\orient(a,b,m)=\orient(a,-a,m)\ne0$ by (P4). If $a_x>(-b)_x$, (P3) for the pair $-b,a$ gives
+$\orient(a,b,m)=\orient(a,-(-b),m)<0$. By Lemma~\ref{lem:II-10.12}(b), $S$ is in general position.
+
+\emph{Step 7 (symmetry).} If $p\in A$, then $-p\in-A$; if $p\in M$, then $-p\in M$; if $p\in-A$, then $-p\in A$.
+
+\emph{Step 8 (no convex $k$-gon).} Let $P\subseteq S$ be in convex position; we show $|P|\le2j-1$. Put $P_A=P\cap A$,
+$P_M=P\cap M$ and $P_B=P\cap-A$, so that $|P|\le|P_A|+|P_M|+|P_B|$. Each of them is in convex position, so
+$|P_A|,|P_B|\le2j-1$ and $|P_M|\le2j-2$. Lemma~\ref{lem:II-10.6}(b), applied to the stackings (P1), (P2) and (P1$'$),
+gives:
+\begin{enumerate}[label=(\roman*)]
+\item if $P$ meets $M\cup-A$, then $P_A$ is a cap, by (P1) or (P2), so $|P_A|\le j-1$;
+\item if $P$ meets $A\cup M$, then $P_B$ is a cup, by (P2) or (P1$'$), so $|P_B|\le j-1$;
+\item if $P$ meets $A$, then $P_M$ is a cup, by (P1), so $|P_M|\le j$;
+\item if $P$ meets $-A$, then $P_M$ is a cap, by (P1$'$), so $|P_M|\le j$.
+\end{enumerate}
+If $P_A=P_B=\emptyset$, then $|P|=|P_M|\le2j-2$. If $P_A=\emptyset\ne P_B$, then either $P_M=\emptyset$ and
+$|P|=|P_B|\le2j-1$, or $|P_B|\le j-1$ by~(ii) and $|P_M|\le j$ by~(iv), so $|P|\le2j-1$. If $P_A\ne\emptyset=P_B$, then
+in the same way, by (i) and~(iii), $|P|\le2j-1$.
+
+Let now $P_A\ne\emptyset\ne P_B$. By (i) and~(ii), $|P_A|,|P_B|\le j-1$, so if $|P_M|\le1$, then $|P|\le2j-1$. Let
+$|P_M|\ge2$. By (iii) and~(iv), $P_M$ is a cup and a cap, so $|P_M|=2$ by Lemma~\ref{lem:II-10.12}(a); write
+$P_M=\{p,q\}$ with $p_x<q_x$. We claim that $s=-a$ for all $a\in P_A$ and $s\in P_B$. Suppose $s\ne-a$. By (S3) of
+(P1), $\orient(a,p,q)>0$, and by (S2) of (P1$'$), $\orient(p,q,s)<0$: the point $a$ lies above the line through $p$ and
+$q$, and $s$ below it. Put $a'=-s\in A$. Then $a'\ne a$, so $a'_x\ne a_x$.
+\begin{itemize}
+\item If $a_x<a'_x$, then (P3) for the pair $a,a'$ gives $\orient(a,s,m)=\orient(a,-a',m)>0$ for $m=p,q$. Further
+  $\orient(s,q,p)=-\orient(p,q,s)>0$ and $\orient(q,a,p)=\orient(a,p,q)>0$ (Lemma~\ref{lem:S-DEF.orient}(a)). By
+  Lemma~\ref{lem:II-10.5}(a) with $\delta=1$, applied to the triangle $a,s,q$, the point $p$ lies in
+  $\conv\{a,s,q\}$.
+\item If $a'_x<a_x$, then (P3) for the pair $a',a$ gives $\orient(a,s,m)=\orient(a,-a',m)<0$ for $m=p,q$. Further
+  $\orient(s,p,q)=\orient(p,q,s)<0$ and $\orient(p,a,q)=-\orient(a,p,q)<0$. By Lemma~\ref{lem:II-10.5}(a) with
+  $\delta=-1$, applied to the triangle $a,s,p$, the point $q$ lies in $\conv\{a,s,p\}$.
+\end{itemize}
+In both cases a point of $P$ lies in the triangle of three other points of $P$ (the sets $A$, $M$, $-A$ are pairwise
+disjoint and $p\ne q$), which contradicts Lemma~\ref{lem:II-10.5}(b). This proves the claim. Fixing $s\in P_B$, every
+$a\in P_A$ equals $-s$, so $|P_A|\le1$; fixing $a\in P_A$, every $s\in P_B$ equals $-a$, so $|P_B|\le1$. Hence
+$P=\{a,p,q,-a\}$ and $|P|\le4\le2j-1$, because $j\ge3$.
+
+In all cases $|P|\le2j-1<k$, so $S$ contains no convex $k$-gon.
+\end{proof}
+
+In Step~8 the hypothesis $j\ge3$ is used only for $4\le2j-1$, the bound in the case $P=\{a,p,q,-a\}$. (For $k=4$
+the statement fails: four centrally symmetric points in general position contain a convex $4$-gon, by
+Proposition~\ref{prop:II-10.16}.)
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The exception $k=4$}\label{sec:II-10.four}
+
+\begin{lemma}[four points]\label{lem:II-10.15}
+\begin{enumerate}[label=(\alph*)]
+\item Let $p,q,r,s$ be points such that $\orient(q,r,s)\ne0$ and the product $\orient(p,q,r)\orient(p,q,s)$ is
+  positive. Then $p\notin\conv\{q,r,s\}$.
+\item Let $w,x,y,z$ be points with $\orient(w,x,y)\orient(w,x,z)>0$ and $\orient(y,z,w)\orient(y,z,x)>0$.
+  Then $w,x,y,z$ are pairwise distinct and $\{w,x,y,z\}$ is in convex position.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{Central.central_iff}, row~C10)}{(a)
+\lean{ErdosSzekeres.Suk.not_mem_triangle_of_same_side}; (b)
+\lean{ErdosSzekeres.Suk.convexPosition_four_of_pair_separation}, used through
+\lean{ErdosSzekeres.convexPosition_four_iff_signs}}{\dirn{ErdosSzekeres/Suk/TriangleMembership.lean},
+\dirn{ErdosSzekeres/OrientationConvexity.lean}}
+
+Part~(a) says that if the line through $p$ and $q$ has $r$ and $s$ strictly on one side, then $p$ is not in the
+triangle $qrs$; part~(b) is the criterion ``each of the lines $wx$ and $yz$ has the other two points strictly on one
+side''.
+
+\begin{proof}
+(a) For fixed points $u,u'$ the map $x\mapsto\orient(u,u',x)=\det(u'-u,x-u)$ is affine. Suppose
+$p=\lambda_qq+\lambda_rr+\lambda_ss$ with $\lambda_q,\lambda_r,\lambda_s\ge0$ and $\lambda_q+\lambda_r+\lambda_s=1$.
+Since an orientation with a repeated point is $0$, $\orient(q,r,p)=\lambda_s\orient(q,r,s)$ and
+$\orient(q,s,p)=\lambda_r\orient(q,s,r)=-\lambda_r\orient(q,r,s)$. By Lemma~\ref{lem:S-DEF.orient}(a),
+$\orient(p,q,r)=\orient(q,r,p)$ and $\orient(p,q,s)=\orient(q,s,p)$, so
+$\orient(p,q,r)\orient(p,q,s)=-\lambda_r\lambda_s\orient(q,r,s)^2\le0$, a contradiction. (The Lean proof uses the
+equivalent description of the closed triangle by three closed half-planes.)
+
+(b) The four orientations $\orient(w,x,y)$, $\orient(w,x,z)$, $\orient(y,z,w)$, $\orient(y,z,x)$ are nonzero. Each
+pair of the four points occurs in one of these triples, and an orientation with a repeated point is $0$, so the points
+are pairwise distinct. By Lemma~\ref{lem:S-DEF.orient}(a), $\orient(x,w,y)\orient(x,w,z)=\orient(w,x,y)\orient(w,x,z)$,
+$\orient(z,y,w)\orient(z,y,x)=\orient(y,z,w)\orient(y,z,x)$, $\orient(x,y,z)=\orient(y,z,x)$,
+$\orient(w,y,z)=\orient(y,z,w)$, $\orient(z,w,x)=\orient(w,x,z)$ and $\orient(y,w,x)=\orient(w,x,y)$; so the
+hypotheses of~(a) hold for $(p,q,r,s)=(w,x,y,z)$, $(x,w,y,z)$, $(y,z,w,x)$ and $(z,y,w,x)$. Part~(a) gives
+$w\notin\conv\{x,y,z\}$, $x\notin\conv\{w,y,z\}$, $y\notin\conv\{z,w,x\}$ and $z\notin\conv\{y,w,x\}$. As the
+points are distinct, each of these sets consists of the three other points, so $\{w,x,y,z\}$ is in convex position.
+\end{proof}
+
+\begin{proposition}[the exception $k=4$]\label{prop:II-10.16}
+Let $c$ be a point and let $S$ be a set of four points in general position that is invariant under the half-turn
+$\rho_{c,2\pi/2}=\rho_{c,\pi}$. Then $S$ contains a convex $4$-gon.
+\end{proposition}
+\statusline{Lean-checked (as part of \lean{Central.central_iff}, row~C10)}{\lean{Central.four}, with
+\lean{Central.half_turn}}{\dirn{archive/es7-2026-10-19/results/CENTRALLEAN20261201/src/Central/Main.lean}}
+
+Since $|S|=4$, the convex $4$-gon is $S$ itself. Geometrically, the four points are $p,q,2c-p,2c-q$, the vertices of a
+parallelogram with centre~$c$: ``four centrally symmetric points in general position always form a parallelogram''
+(\dirn{archive/es7-2026-10-19/results/SYMEVEN/README.md}, line~10). The Lean proof argues with orientations, as
+follows.
+
+\begin{proof}
+Write $\tau(p)=\rho_{c,\pi}(p)=2c-p$ (Definition~\ref{def:S-DEF.rotation}). Then $\tau(\tau(p))=p$, and $\tau(p)=p$
+only for $p=c$. Since $|S|=4$, there is $p\in S$ with $p\ne c$, and then a point $q\in S\setminus\{c,p,\tau(p)\}$. As
+$S$ is invariant, $\tau(p),\tau(q)\in S$. The four points $p,q,\tau(p),\tau(q)$ are pairwise distinct: $\tau(p)\ne p$
+and $\tau(q)\ne q$ (as $p,q\ne c$), $q\notin\{p,\tau(p)\}$ by the choice of $q$, $\tau(q)\ne p$ (else
+$q=\tau(p)$), and $\tau(q)\ne\tau(p)$ (else $q=p$).
+
+Put $D=\orient(p,q,\tau(p))$; it is nonzero by general position. We claim
+\[
+  \orient(p,q,\tau(q))=\orient(p,\tau(p),\tau(q))=\orient(q,\tau(p),\tau(q))=D.
+\]
+By Lemma~\ref{lem:S-DEF.orient}(a) we may translate all points by $-c$, which replaces $c$ by $O$ and $\tau$ by
+$p\mapsto-p$. Using $\orient(x,y,z)=\det(x,y)+\det(y,z)+\det(z,x)$ (the proof of Lemma~\ref{lem:S-DEF.orient}(a)) and
+$\det(x,x)=0$, each of $\orient(p,q,-p)$, $\orient(p,q,-q)$, $\orient(p,-p,-q)$ and $\orient(q,-p,-q)$ equals
+$2\det(p,q)$; for example $\orient(p,q,-p)=\det(p,q)+\det(q,-p)+\det(-p,p)=2\det(p,q)$.
+
+Now apply Lemma~\ref{lem:II-10.15}(b) to $(w,x,y,z)=(p,q,\tau(p),\tau(q))$:
+$\orient(p,q,\tau(p))\orient(p,q,\tau(q))=D^2>0$, and $\orient(\tau(p),\tau(q),p)\orient(\tau(p),\tau(q),q)
+=\orient(p,\tau(p),\tau(q))\orient(q,\tau(p),\tau(q))=D^2>0$ by Lemma~\ref{lem:S-DEF.orient}(a). So
+$\{p,q,\tau(p),\tau(q)\}\subseteq S$ is a set of four points in convex position.
+\end{proof}
+
+In Lean the last step is a criterion that decides, from the signs of the four orientations, whether four points with
+nonzero orientations are in convex position; here all four signs are equal, a case of the criterion that reduces to
+Lemma~\ref{lem:II-10.15}(b).
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:II-10.1} and Corollary~\ref{cor:II-10.2}}\label{sec:II-10.proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:II-10.1}]
+Let $k\ge3$. If $k\ne4$, then either $k$ is odd, $k=2j-1$ with $j\ge2$, and Proposition~\ref{prop:II-10.11} applies,
+or $k$ is even, $k=2j$ with $j\ge3$ (as $k\ge3$ and $k\ne4$), and Proposition~\ref{prop:II-10.14} applies. In both
+cases we get $S$ with $|S|=2^{k-2}$, in general position, without a convex $k$-gon, and with $-p\in S$ for every
+$p\in S$; as $\rho_{O,\pi}(p)=(2\cdot0-p_x,2\cdot0-p_y)=-p$, the set $S$ is invariant under $\rho_{O,\pi}$. Conversely,
+let $k=4$ and let $S$ have $2^{4-2}=4$ points, be in general position and be invariant under $\rho_{O,\pi}$. By
+Proposition~\ref{prop:II-10.16} with $c=O$, $S$ contains a convex $4$-gon. So for $k=4$ no set with the four
+properties exists.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:II-10.2}]
+A centrally symmetric set is a set invariant under the half-turn $\rho_{c,\pi}$ about some point $c$
+(Definition~\ref{def:S-DEF.symmetric}; a rotation of order $2$ about $c$ is $\rho_{c,\pi j}$ with $j$ odd, which is
+$\rho_{c,\pi}$). Let $k\ne4$ and let $S$ be the set of Theorem~\ref{thm:II-10.1}. For a point $c$, the set $S+c$ has
+$2^{k-2}$ points, is in general position, has no convex $k$-gon and is invariant under $\rho_{c,\pi}$, by
+Remark~\ref{rem:S-DEF.centre} (translations commute with rotations up to moving the centre, and preserve general
+position and convex $k$-gons). Conversely, a centrally symmetric set of $2^{4-2}=4$ points in general position, with
+centre $c$, contains a convex $4$-gon by Proposition~\ref{prop:II-10.16}.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Explicit sets and other constructions}\label{sec:II-10.explicit}
+
+The record also checks explicit sets for small $k$, by evaluation in Lean's kernel; Theorem~\ref{thm:II-10.1} does not
+use them.
+
+\begin{proposition}[explicit sets]\label{prop:II-10.17}
+For each $k\in\{3,5,6,7,8\}$ there is a point set $S$ with $|S|=2^{k-2}$, in general position, invariant under
+$\rho_{O,2\pi/2}=\rho_{O,\pi}$, and without a convex $k$-gon.
+\end{proposition}
+\statusline{Lean-checked since 1 Dec for every $k$, no hypotheses, no SAT input (row~C10, whose Lean column lists
+this declaration; the record describes it as ``explicit sets for k = 3, 5, 6, 7, 8 (kernel
+evaluation)'')}{\lean{Central.sets}; for $k=7,8$ through \lean{LeanLB.halfturn32} and
+\lean{LeanLB.halfturn64}}{\dirn{archive/es7-2026-10-19/results/CENTRALLEAN20261201/src/Central/Main.lean},
+\dirn{archive/es7-2026-10-19/results/LEANLB7_20261126}, \dirn{archive/es7-2026-10-19/results/LEANLB20261111}}
+
+\begin{proof}[Description of the Lean proof]
+For $k=3$ the set is $\{(1,0),(-1,0)\}$: it has two points, it is in general position because it has no three
+distinct points, it is invariant under $p\mapsto-p$, and it has no $3$-element subset at all.
+
+For $k=5$ and $k=6$ the Lean proof applies a lemma of the record about lists of integer points. Let a list of $n\ge3$
+integer points (the \emph{rows}), a list $N$ of $n$ points with nonnegative integer coordinates, an integer vector
+$s$ and an integer $B\ge1$ be given, such that the $i$-th entry of $N$ is the $i$-th row plus $s$, and suppose that
+\begin{enumerate}[label=(\roman*)]
+\item the \emph{general-position check} returns true on $N$;
+\item the \emph{convex-subset check} with bound $B$ returns true on $N$;
+\item the list of rows is closed under $(x,y)\mapsto(-x,-y)$.
+\end{enumerate}
+Then the set $S$ of the rows has $n$ points, is in general position, is invariant under $\rho_{O,\pi}$, and contains
+no $B+2$ points in convex position. The two checks are Boolean functions defined in Lean that use only integer
+arithmetic. The general-position check tests that the entries of $N$ are pairwise distinct and that any three of them
+at distinct positions have a nonzero orientation. The convex-subset check takes every entry $p$ of $N$ in turn as an
+anchor, sorts the entries above $p$ (with larger $y$-coordinate, or equal $y$-coordinate and larger $x$-coordinate)
+counterclockwise around $p$, tests that the sorted list is pairwise counterclockwise around $p$ (every earlier entry
+$e$ and later entry $e'$ have $\orient(p,e,e')>0$), and computes by dynamic programming, for every pair of these
+entries, the largest length of a chain of them, in the sorted order, whose consecutive triples turn left; it returns
+true only if all these tests pass and no length exceeds $B$. Their soundness is proved in Lean, in the record
+LEANLB20261111: if (i) holds, the entries are distinct and no three of them are collinear; if (ii) holds, every subset
+$U$ of the entries in convex position has at most $B+1$ points. Indeed, the lowest point $p$ of $U$ is an anchor, the
+other points of $U$ lie above it, and, taken in the sorted order around $p$, they form a chain whose consecutive
+triples turn left, because $U$ is in convex position; this chain has $|U|-1\le B$ points. The points of $S$ are the entries of $N$ translated by $-s$, which does
+not change orientations, so general position and the bound on convex subsets carry over to $S$. Invariance follows
+from~(iii), since $\rho_{O,\pi}$ maps $(x,y)$ to $(-x,-y)$.
+
+The kernel evaluates the finite statements (i), (ii), (iii), the length $n$ and the link between the rows and $N$. For
+$k=5$: $n=8$, $B=3$, $s=(3,3)$, and the rows are the vertices $(\pm1,0)$ and $(0,\pm1)$ of a square together with
+their images $(3,1)$, $(-1,3)$, $(-3,-1)$, $(1,-3)$ under the map $z\mapsto(3+i)z$ of the complex plane: two squares
+centred at~$O$. For $k=6$: $n=16$, $B=4$, $s=(3\cdot10^9,27\cdot10^9)$, and the rows are the 16 points of the file
+\dirn{archive/es7-2026-10-19/results/SYMEVEN/k6_points.txt}, whose coordinates have absolute value at most
+$2.7\cdot10^{10}$. For $k=7$ and $k=8$ the Lean proof uses two theorems of earlier records, proved in the same way with
+$B=5$ and $B=6$: the 32 points of \dirn{archive/es7-2026-10-19/results/SYM2/sym7_32points.txt}, with coordinates of
+absolute value at most $1{,}250{,}000$ (record \dirn{archive/es7-2026-10-19/results/LEANLB7_20261126}), and the 64
+points of \dirn{archive/es7-2026-10-19/results/ES8SYM/sets/c2_64points_k8.txt} (record
+\dirn{archive/es7-2026-10-19/results/LEANLB20261111}). They are also the lower-bound sets of row~C7 for the half-turn
+(\S\ref{sec:II-8}; the coordinates of the 32-point set are in \S\ref{sec:II-B}) and of row~D4. In each case
+$2^{k-2}$ equals $2$, $8$, $16$, $32$ or $64$.
+\end{proof}
+
+\begin{remark}[other constructions and the records' instances]\label{rem:II-10.18}
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Odd $k$ (record SYM2).} With $n=k-2$ and $x_i=2i-n$, the record places, for $i<n/2$, a copy of a set with
+  no $(i+2)$-cup and no $(k-i)$-cap, shrunk and flattened by $(x,y)\mapsto(\varepsilon x,\varepsilon^2y)$, at the point
+  $(x_i,x_i^3)$ of the cubic $y=x^3$, and for $i>n/2$ the image of the copy for $n-i$ under $p\mapsto-p$. It proves in
+  writing that for small $\varepsilon$ the union of these $2^{k-2}$ points is in general position and has no convex
+  $k$-gon (\dirn{archive/es7-2026-10-19/results/SYM2/README.md}, ``Construction and proof (every odd k)''). Its
+  32-point set for $k=7$ was checked by exact integer arithmetic, including a test of all $\binom{32}{7}=3{,}365{,}856$
+  seven-point subsets, none in convex position; it is the set used for $k=7$ in Proposition~\ref{prop:II-10.17}.
+\item \emph{Even $k\ge6$ (record SYMEVEN).} The record puts clusters on the cubic at the abscissae $0$,
+  $\pm1,\pm3,\dots,\pm(k-3)$, with a centrally symmetric middle cluster much smaller than the others, and proves in
+  writing that the union has no convex $k$-gon: this is the ``self-contained written proof for even $k$, reviewed'' of
+  row~C10. Its integer instances for $k=6$, $8$ and $10$, with $16$, $64$ and $256$ points, were checked by exact
+  computation; the 16-point instance is the set used for $k=6$ in Proposition~\ref{prop:II-10.17}. The 64-point set
+  used there for $k=8$ is a different set, of the record ES8SYM. The record SYMEVEN also gives two explicit sets for
+  $k=8$ and $10$ from the route through Lemma~14 of~\cite{BB25}, with the label ``Written proof, not refereed, from the
+  published Lemma 14 (whose proof we did not see)'' for that route (\dirn{archive/es7-2026-10-19/results/SYMEVEN/README.md},
+  lines 173--174).
+\item \emph{The EXACT instances of row~C10.} We read them as the sets of 16, 64 and 256 points of SYMEVEN for
+  $k=6$, $8$, $10$ and the 32-point set of SYM2 for $k=7$, the two records that the row names besides the Lean record.
+\item \emph{Not in Lean.} ``The sets $S_\varepsilon$ of SYMEVEN and their integer instances for k = 10 (256 points),
+  and Valtr's construction, are not in Lean (the row's statement does not need them).''
+  (\dirn{archive/es7-2026-10-19/results/CENTRALLEAN20261201/README.md}, line~29.)
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[largest centrally symmetric sets]\label{rem:II-10.19}
+A centrally symmetric set in general position with at least two points does not contain its centre $c$, since $p$,
+$c$ and $2c-p$ would lie on one line; so it has an even number of points. The sets of Theorem~\ref{thm:II-10.1} have
+$2^{k-2}$ points, so each of them is a largest centrally symmetric set in general position without a convex $k$-gon if
+$\ES(k)=2^{k-2}+1$, the case $k$ of the Erd\H{o}s--Szekeres conjecture (Definition~\ref{def:S-DEF.conjecture}). For
+$k=6$ this holds, since $\ES(6)=17$~\cite{SP06}. For $k=7$, row~C3 (\S\ref{sec:II-5}) states that every set of at least
+33 points in general position invariant under a half-turn contains a convex heptagon, with the label ``Lean-checked
+modulo 2,345 CERTIFIED verdicts''; so, modulo those verdicts, $32=2^{7-2}$ is the largest size $N_{\mathrm{rot}}(2,7)$
+(Definition~\ref{def:S-DEF.symmax}).
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Lean declarations}\label{sec:II-10.map}
+
+Table~\ref{tab:II-10.map} lists the Lean declarations behind the statements of this section, with the line of the
+keyword \texttt{theorem} or \texttt{def}, on branch \texttt{main}, commit \texttt{997b1f3c9}. Paths are relative to the
+repository root; C stands for \dirn{archive/es7-2026-10-19/results/CENTRALLEAN20261201/src/Central}, LB for
+\dirn{ErdosSzekeres/LowerBound}, L1 for \dirn{archive/es7-2026-10-19/results/LEANLB20261111/LeanLB} and L7 for
+\dirn{archive/es7-2026-10-19/results/LEANLB7_20261126/LeanLB}. The record's build log gives the SHA-256 hash of every
+source file that was compiled; its modules from the records LEANLB20261111 and LEANLB7\_20261126 are links to the files
+named.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}
+  >{\raggedright\arraybackslash}p{0.29\linewidth}@{}}
+\caption{Lean declarations of \S\ref{sec:II-10}.}\label{tab:II-10.map}\\
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declaration(s) & file: line(s)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Thm.~\ref{thm:II-10.1} & \lean{Central.central_iff}; \lean{Central.central} & C/General.lean: 795, 772\\
+Cor.~\ref{cor:II-10.2} & none (written); uses \lean{Central.central}, \lean{Central.four} & C/General.lean: 772;
+C/Main.lean: 78\\
+symmetry & \lean{LeanLB.Invariant}, \lean{LeanLB.rotAbout}; \lean{Central.half_turn} & L1/Statement.lean: 32, 35;
+C/Main.lean: 33\\
+Def.~\ref{def:II-10.3} & \lean{ErdosSzekeres.LowerBound.DistinctX}, \lean{ErdosSzekeres.LowerBound.IsChain},
+\lean{ErdosSzekeres.LowerBound.ChainBound}, \lean{ErdosSzekeres.LowerBound.ConvexBound},
+\lean{ErdosSzekeres.LowerBound.Stacked}; $\kappa(S)\le k-1$ excludes a convex $k$-gon:
+\lean{ErdosSzekeres.LowerBound.not_hasConvexNGon_of_convexBound} & LB/Defs.lean: 15, 19, 23, 27, 33, 51\\
+Lemma~\ref{lem:II-10.4}(a) & \lean{ErdosSzekeres.LowerBound.translate}, \lean{ErdosSzekeres.LowerBound.card_translate},
+\lean{ErdosSzekeres.LowerBound.generalPosition_translate}, \lean{ErdosSzekeres.LowerBound.distinctX_translate},
+\lean{ErdosSzekeres.LowerBound.chainBound_translate}, \lean{ErdosSzekeres.LowerBound.convexBound_translate};
+\lean{ErdosSzekeres.orient_translate} & LB/Placement.lean: 10, 15, 18, 23, 31, 53;
+\dirn{ErdosSzekeres/Orientation.lean}: 18\\
+Lemma~\ref{lem:II-10.4}(b) & \lean{Central.negL}, \lean{Central.ng}, \lean{Central.orient_neg}, \lean{Central.mem_ng},
+\lean{Central.card_ng}, \lean{Central.gp_ng}, \lean{Central.x_ng}, \lean{Central.isChain_ng},
+\lean{Central.chainBound_ng}, \lean{Central.convexBound_ng}, \lean{Central.stacked_ng} & C/General.lean: 42, 51, 82,
+92, 104, 108, 115, 121, 129, 138, 140\\
+Lemma~\ref{lem:II-10.4}(c) & \lean{Central.thinL}, \lean{Central.orient_thin}, \lean{Central.thin},
+\lean{Central.card_thin}, \lean{Central.gp_thin}, \lean{Central.x_thin}, \lean{Central.chainBound_thin},
+\lean{Central.convexBound_thin}, \lean{Central.ng_thin} & C/General.lean: 55, 85, 170, 173, 177, 187, 195, 208, 211\\
+convex position under linear maps & \lean{Central.convexPosition_of_linear}, \lean{Central.convexBound_linear} &
+C/General.lean: 20, 33\\
+Lemma~\ref{lem:II-10.5} & \lean{ErdosSzekeres.LowerBound.mem_convexHull_of_orient},
+\lean{ErdosSzekeres.ConvexPosition.not_mem_convexHull_triple} & LB/Triangle.lean: 9, 38\\
+Lemma~\ref{lem:II-10.6}(a) & \lean{ErdosSzekeres.LowerBound.Stacked.disjoint},
+\lean{ErdosSzekeres.LowerBound.Stacked.card_union}, \lean{ErdosSzekeres.LowerBound.Stacked.distinctX_union},
+\lean{ErdosSzekeres.LowerBound.Stacked.generalPosition_union} & LB/StackUnion.lean: 11, 14, 17, 52\\
+Lemma~\ref{lem:II-10.6}(b)--(d) & \lean{ErdosSzekeres.LowerBound.Stacked.isChain_inter_left},
+\lean{ErdosSzekeres.LowerBound.Stacked.isChain_inter_right},
+\lean{ErdosSzekeres.LowerBound.Stacked.card_inter_right_le_one},
+\lean{ErdosSzekeres.LowerBound.Stacked.card_inter_left_le_one},
+\lean{ErdosSzekeres.LowerBound.Stacked.chainBound_union},
+\lean{ErdosSzekeres.LowerBound.Stacked.chainBound_neg_union},
+\lean{ErdosSzekeres.LowerBound.Stacked.convexBound_union} & LB/Stacking.lean: 43, 65, 16, 29, 103, 115, 127\\
+Lemma~\ref{lem:II-10.7} & \lean{ErdosSzekeres.LowerBound.exists_stacked} & LB/Placement.lean: 67\\
+Lemma~\ref{lem:II-10.8} & \lean{ErdosSzekeres.LowerBound.exists_cupCapFree} & LB/Construction.lean: 35\\
+Lemma~\ref{lem:II-10.9} & \lean{ErdosSzekeres.LowerBound.exists_capChain}; for $j=n-1$:
+\lean{ErdosSzekeres.LowerBound.exists_generalPosition_without_convexNGon} & LB/Construction.lean: 67, 97\\
+Lemma~\ref{lem:II-10.10} & \lean{Central.exists_place}, \lean{Central.exists_opposite}, \lean{Central.eventually_lin}
+& C/General.lean: 237, 366, 230\\
+Prop.~\ref{prop:II-10.11} & \lean{Central.odd}, \lean{Central.sum_odd} & C/General.lean: 405, 373\\
+Lemma~\ref{lem:II-10.12} & \lean{Central.card_le_two}, \lean{Central.gp_three} & C/General.lean: 432, 459\\
+Lemma~\ref{lem:II-10.13} & \lean{Central.exists_middle}, \lean{Central.choose_middle} & C/General.lean: 491, 392\\
+Prop.~\ref{prop:II-10.14} & \lean{Central.even}, \lean{Central.sum_even} & C/General.lean: 520, 377\\
+Lemma~\ref{lem:II-10.15} & \lean{ErdosSzekeres.Suk.not_mem_triangle_of_same_side},
+\lean{ErdosSzekeres.Suk.convexPosition_four_of_pair_separation}; as used:
+\lean{ErdosSzekeres.convexPosition_four_iff_signs},
+\lean{ErdosSzekeres.Suk.convexPosition_four_iff_pair_separation} &
+\dirn{ErdosSzekeres/Suk/TriangleMembership.lean}: 62, 76; \dirn{ErdosSzekeres/OrientationConvexity.lean}: 31;
+\dirn{ErdosSzekeres/Suk/Quadrilateral.lean}: 20\\
+Prop.~\ref{prop:II-10.16} & \lean{Central.four} & C/Main.lean: 78\\
+Prop.~\ref{prop:II-10.17} & \lean{Central.sets}, \lean{Central.of_rows}, \lean{Central.rowsK5}, \lean{Central.rowsK6},
+\lean{Central.natK6} & C/Main.lean: 41, 14, 26, 28, 30\\
+\quad checker & \lean{LeanLB.gpOK}, \lean{LeanLB.checkAll}; \lean{LeanLB.gpOK_sound}, \lean{LeanLB.card_le_of_check};
+\lean{LeanLB.lowerBound_of_check}; \lean{LeanLB.invariant_of_rows}, \lean{LeanLB.rot_two} & L1/Checker.lean: 93, 79;
+L1/CheckerSound.lean: 318, 240; L1/Bridge.lean: 95; L1/Geometry.lean: 152, 128\\
+\quad $k=7,8$ & \lean{LeanLB.halfturn32}; \lean{LeanLB.halfturn64} & L7/Main7.lean: 80; L1/Main.lean: 61\\
+\end{longtable}}

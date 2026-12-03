@@ -1,0 +1,328 @@
+% refs out: sec:III-3 sec:III-4 sec:III-5 sec:III-6 sec:III-7 sec:III-8 sec:III-9 sec:III-10 sec:III-11 sec:III-A
+%   sec:III-B sec:III-C tab:S-ENCB.uses rem:S-ENCB.encA (the last two are labels of the block S-ENCB, which unit III-4
+%   inputs).
+%
+% III-2.tex -- Paper III, unit III-2: definitions, status labels, verdict hypotheses and certificates.
+% Writer draft of 4 December 2026. The section inputs the shared blocks S-DEF, S-VERDICT and S-CERT (with \blockinput;
+% no other unit of this paper inputs them) and adds, in two subsections at its end, what is particular to this paper:
+% octagon-free sets and the m-fold cases of ES(8) = 65 (RESULTS.md:146, rows D1 and D2), order types (rows D1, D2 and
+% D8), how the labels of section D are attached, and which results of this paper rest on SAT verdicts, in which role,
+% and where their certificates are listed. Nothing of the blocks is repeated; their labels are used.
+% Sources (repository, branch main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md:144-164 (head of section D, rows D1-D11), 166-193 (open problems: lines 168, 183-185, 189-190);
+%   R/SYMSETSLEAN20261201/src/SymSets/Basic.lean:19-26 (SameOrderType) and Main.lean:63-67 (fortyNine);
+%   R/ENCBLEAN/geo/ES8Geo/Main.lean:94-127 and Audit.lean:17; R/ENCBLEAN/EncB/Cover.lean:109 (CubesUnsat64);
+%   R/FORMAL20261122/sevenfold/src/Geo7/Main7.lean:56, 64, 103; R/OCT9LEAN20261201/src/Oct9/Main.lean:20-24, 110, 143
+%   and README.md:9-12, 74-75; R/CLUSTER8LEAN20261201/README.md:7 and src/Cluster8/Main.lean:38;
+%   R/RECERT20261125/README.md:3-7; R/WRITEUP/P1/p1.tex:148-171, 727-732, 834-836;
+%   inv/PLAN.md sections 2 and 5 (outline row III-2) and register R-M3, R-N1 to R-N4, R-P1, R-S8;
+%   inv/CRITIC.md 9.2 (N3, N5, N6); WRITING_RULES.md sections 4, 8 and 9; the blocks S-DEF, S-VERDICT, S-CERT and
+%   S-ENCB (tab:S-ENCB.uses, rem:S-ENCB.encA) as they stand on 4 December 2026.
+% Lean names appear only in the status lines and in tab:III-2.map (WRITING_RULES section 4).
+% Labels defined here: sec:III-2 sec:III-2.conv sec:III-2.verdicts def:III-2.case def:III-2.ordertype lem:III-2.case
+%   lem:III-2.ordertype rem:III-2.case tab:III-2.map
+
+\section{Definitions, status labels, verdict hypotheses and certificates}\label{sec:III-2}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section fixes the language of the paper. Its subsections from Section~\ref{sec:S-DEF.points} to
+Section~\ref{sec:S-CERT} are written for this paper and for two companion drafts on the same records, one on the upper
+bound for $\ES(8)$ and one on symmetric point sets without a convex heptagon. They give the definitions, the notation
+and the status labels (Sections~\ref{sec:S-DEF.points}--\ref{sec:S-DEF.notation}), say how a SAT verdict enters a Lean
+theorem as a hypothesis (Section~\ref{sec:S-VERDICT}), and say how certificates are described
+(Section~\ref{sec:S-CERT}). They therefore also contain material that this paper does not use, for example the
+hypotheses of the bound $\ES(8)\le302$ in Proposition~\ref{prop:S-VERDICT.links}(a)--(c) and the exact trees of
+Section~\ref{sec:S-CERT.exact}. The last two subsections are particular to this paper. Section~\ref{sec:III-2.conv}
+states its conventions: octagon-free sets and the $m$-fold cases of $\ES(8)=65$, order types, and how the labels of
+section~D of the index \dirn{RESULTS.md} are attached. Section~\ref{sec:III-2.verdicts} says which results of this
+paper rest on SAT verdicts, in which role, and where their certificates are listed.
+
+\blockinput{S-DEF}
+
+\blockinput{S-VERDICT}
+
+\blockinput{S-CERT}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Conventions of this paper}\label{sec:III-2.conv}
+
+\paragraph{Octagons and the symmetric maxima.} Most results of this paper concern convex octagons. A point set is
+\emph{octagon-free} if it contains no convex octagon, that is, if it is $8$-free (Definition~\ref{def:S-DEF.convex}).
+Section~\ref{sec:III-3} on nested regular polygons and Section~\ref{sec:III-9} on sets of $2^{k-2}$ points also treat
+other numbers of points in convex position, and Section~\ref{sec:III-10} concerns convex $9$-gons. The largest sizes
+of octagon-free point sets in general position that are $m$-fold symmetric, respectively mirror symmetric, are the
+numbers $N_{\mathrm{rot}}(m,8)$ and $N_{\mathrm{refl}}(8)$ of Definition~\ref{def:S-DEF.symmax}; section~D of
+\dirn{RESULTS.md} writes them N(type), and $N_{\mathrm{mirror}}(8)$ for $N_{\mathrm{refl}}(8)$ (see the text after
+Definition~\ref{def:S-DEF.symmax}). As in Table~\ref{tab:S-DEF.notation}, the radius ratio of two concentric regular
+polygons, which row~D10 of \dirn{RESULTS.md} writes $\rho$, is written $r$ here, and the index of the Catalan family of
+row~D7 is written $h$.
+
+Section~D of \dirn{RESULTS.md} opens with the sentence ``N(type) is as in section C, with no convex octagon; if ES(8) =
+65, every N(type) is at most 64.'' (\dirn{RESULTS.md}, line~146), and the titles of its rows D1 and~D2 are ``The 6-fold
+case of ES(8) = 65, with attainment'' and ``The 7-fold case of ES(8) = 65, with attainment'' (lines 154 and~155). We
+fix the meaning of these words.
+
+\begin{definition}[the cases of $\ES(8)=65$]\label{def:III-2.case}
+Let $m\ge1$. The \emph{$m$-fold case of $\ES(8)=65$} is the statement that every $m$-fold symmetric point set in
+general position with at least $65$ points contains a convex octagon, that is, $N_{\mathrm{rot}}(m,8)\le64$. The
+\emph{mirror case of $\ES(8)=65$} is the same statement for mirror symmetric point sets, that is,
+$N_{\mathrm{refl}}(8)\le64$.
+\end{definition}
+
+The two forms of each statement are equivalent by Definition~\ref{def:S-DEF.symmax}: $N_{\mathrm{rot}}(m,8)$ is the
+largest size of an $m$-fold symmetric octagon-free point set in general position, and $N_{\mathrm{refl}}(8)$ the
+largest size of a mirror symmetric one.
+
+\begin{lemma}[the cases and $\ES(8)$]\label{lem:III-2.case}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item If $\ES(8)=65$, then the $m$-fold case of $\ES(8)=65$ holds for every $m\ge1$, and so does the mirror case.
+\item The $1$-fold case of $\ES(8)=65$ is equivalent to $\ES(8)=65$.
+\end{enumerate}
+\end{lemma}
+\statusline{\WrittenProof}{none}{\dirn{RESULTS.md}, line~146, for the sentence quoted above, which states~(a)}
+
+\begin{proof}
+(a) If $\ES(8)=65$, then $\ES(8)\le65$, so $65$ points force a convex octagon by Lemma~\ref{lem:S-DEF.es}(c): every
+point set in general position with at least $65$ points contains a convex octagon, in particular every $m$-fold
+symmetric one and every mirror symmetric one.
+
+(b) Let $m=1$. Every integer $j$ satisfies $\gcd(j,1)=1$, and by Lemma~\ref{lem:S-DEF.order}(a), applied with $m=1$,
+$\rho_{c,2\pi j}=\rho^{0}$ is the identity for every point $c$. So a rotation of order $1$ is the identity
+(Definition~\ref{def:S-DEF.rotation}), and every point set is $1$-fold symmetric (Definitions~\ref{def:S-DEF.invariant}
+and~\ref{def:S-DEF.symmetric}). Hence the $1$-fold case says that every point set in general position with at least
+$65$ points contains a convex octagon, that is, that $65$ points force a convex octagon
+(Definition~\ref{def:S-DEF.forces}). By Lemma~\ref{lem:S-DEF.es}(c) this holds if and only if $\ES(8)\le65$, and since
+$\ES(8)\ge2^{6}+1=65$ by Lemma~\ref{lem:S-DEF.es}(d), if and only if $\ES(8)=65$.
+\end{proof}
+
+\begin{remark}[the cases in this paper]\label{rem:III-2.case}
+Sections~\ref{sec:III-5} and~\ref{sec:III-6} treat the cases $m=6$ and $m=7$ together with attainment, as the titles of
+rows D1 and~D2 say; row~D1 states its upper bound from $61$ points on. Section~\ref{sec:III-7} treats the mirror case
+and rotations of order at least~$8$, and Section~\ref{sec:III-8} gives the octagon-free sets of row~D4 for the orders
+$m=2,3,4,5$. For these four orders, and for $m=1$ by Lemma~\ref{lem:III-2.case}(b), the case is open. Among its open
+problems \dirn{RESULTS.md} lists ``65 $\le$ ES(8) $\le$ 310'' (line~168); for the orders $3$, $4$ and~$5$, ``The 3-, 4-
+and 5-fold maxima are open'', with ``the only upper bounds are ES(8) $\le$ 310 and, modulo 2,759 SAT verdicts, ES(8)
+$\le$ 302'' (lines 183--185); and for the half-turn, ``The half-turn value is at least 64, and equals 64 if ES(8) =
+65'' (lines 189--190). Each section states the status of its own results; Section~\ref{sec:III-11} returns to the open
+cases.
+\end{remark}
+
+\paragraph{Order types.} Order types occur in the lower bounds of rows D1 and~D2, whose sets are of several order
+types, and in row~D8, which counts order types of fivefold sets. For a real number $x$ let $\operatorname{sgn}x$ be
+$1$, $0$ or $-1$ according as $x>0$, $x=0$ or $x<0$.
+
+\begin{definition}[order types]\label{def:III-2.ordertype}
+Let $S$ and $T$ be point sets. A bijection $f\colon S\to T$ \emph{preserves orientations} if
+$\operatorname{sgn}\orient(f(a),f(b),f(c))=\operatorname{sgn}\orient(a,b,c)$ for all $a,b,c\in S$, and it
+\emph{reverses orientations} if $\operatorname{sgn}\orient(f(a),f(b),f(c))=-\operatorname{sgn}\orient(a,b,c)$ for all
+$a,b,c\in S$. The sets $S$ and $T$ have the \emph{same order type} if some bijection $S\to T$ preserves orientations,
+and they have the \emph{same order type up to reflection} if some bijection $S\to T$ preserves or reverses
+orientations. Otherwise they have \emph{different order types}, respectively \emph{different order types also up to
+reflection}.
+\end{definition}
+
+The Lean statement of row~D8 uses the second relation (Table~\ref{tab:III-2.map}). There the bijection is a map of the
+plane that maps $S$ bijectively onto $T$; this comes to the same, since such a map restricts to a bijection $S\to T$
+and every bijection $S\to T$ extends to a map of the plane.
+
+\begin{lemma}[order types]\label{lem:III-2.ordertype}
+Let $S$ and $T$ be point sets.
+\begin{enumerate}[label=(\alph*)]
+\item Having the same order type is an equivalence relation on point sets, and so is having the same order type up to
+  reflection.
+\item Let $g(p)=Ap+v$ be an affine bijection of the plane (Definition~\ref{def:S-DEF.isometry}). Then
+  $\orient(g(p),g(q),g(r))=\det(A)\,\orient(p,q,r)$ for all points $p,q,r$. Hence $g$ restricts to a bijection of $S$
+  onto $g(S)$ that preserves orientations if $\det(A)>0$ and reverses them if $\det(A)<0$. Translations and rotations
+  have $\det(A)=1$, and reflections (Definition~\ref{def:S-DEF.reflection}) have $\det(A)=-1$; in particular, a point
+  set and its image under a reflection have the same order type up to reflection.
+\item Let $f\colon S\to T$ be a bijection that preserves or reverses orientations. Then $S$ is in general position if
+  and only if $T$ is. If $S$ is in general position, then a subset $X\subseteq S$ is in convex position if and only if
+  $f(X)$ is; hence, for every $k$, $f$ maps the convex $k$-gons of $S$ bijectively onto the convex $k$-gons of $T$, and
+  $S$ contains a convex $k$-gon if and only if $T$ does.
+\end{enumerate}
+\end{lemma}
+\statusline{\WrittenProof}{none}{none}
+
+\begin{proof}
+Say that a bijection $f\colon S\to T$ has \emph{factor} $\varepsilon\in\{1,-1\}$ if
+$\operatorname{sgn}\orient(f(a),f(b),f(c))=\varepsilon\operatorname{sgn}\orient(a,b,c)$ for all $a,b,c\in S$. So $f$
+preserves orientations if it has factor $1$, and reverses them if it has factor $-1$.
+
+(a) The identity of $S$ has factor $1$. If $f\colon S\to T$ has factor $\varepsilon$, then $f^{-1}$ has factor
+$\varepsilon$: for $a',b',c'\in T$ put $a=f^{-1}(a')$, $b=f^{-1}(b')$, $c=f^{-1}(c')$; then
+$\operatorname{sgn}\orient(a',b',c')=\varepsilon\operatorname{sgn}\orient(a,b,c)$, and multiplying by $\varepsilon$,
+using $\varepsilon^2=1$, gives $\operatorname{sgn}\orient(a,b,c)=\varepsilon\operatorname{sgn}\orient(a',b',c')$. If
+moreover $f'\colon T\to U$ has factor $\varepsilon'$, then $f'\circ f$ has factor $\varepsilon\varepsilon'$. So the
+bijections with factor $1$ include the identities and are closed under inverses and composition, and so are the
+bijections with factor $1$ or $-1$; this gives the two statements.
+
+(b) Write $\det(u,w)=u_xw_y-u_yw_x$ for vectors $u,w$, as in Definition~\ref{def:S-DEF.orient}; it is the determinant
+of the matrix with columns $u$ and $w$. Since $g(q)-g(p)=A(q-p)$ and $g(r)-g(p)=A(r-p)$, and the matrix with columns
+$Au$ and $Aw$ is $A$ times the matrix with columns $u$ and $w$, the multiplicativity of the determinant gives
+$\orient(g(p),g(q),g(r))=\det(A(q-p),A(r-p))=\det(A)\det(q-p,r-p)=\det(A)\orient(p,q,r)$. As
+$\operatorname{sgn}(\det(A)x)=\operatorname{sgn}(\det A)\operatorname{sgn}x$ for real $x$, and $g$ is injective, $g$
+restricts to a bijection of $S$ onto $g(S)$ with factor $\operatorname{sgn}\det(A)$. A translation $p\mapsto p+v$ has
+$A=I$. The rotation $\rho_{c,\theta}$ is $p\mapsto R_\theta p+(c-R_\theta c)$ with
+$R_\theta=\bigl(\begin{smallmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{smallmatrix}\bigr)$
+(Definition~\ref{def:S-DEF.rotation}), and $\det R_\theta=\cos^2\theta+\sin^2\theta=1$. The reflection $\sigma_\ell$ of
+Definition~\ref{def:S-DEF.reflection}, with $n_0^2+n_1^2=1$, is $p\mapsto Ap+2d\,(n_0,n_1)$ with
+$A=\bigl(\begin{smallmatrix}1-2n_0^2&-2n_0n_1\\ -2n_0n_1&1-2n_1^2\end{smallmatrix}\bigr)$, and
+$\det A=(1-2n_0^2)(1-2n_1^2)-4n_0^2n_1^2=1-2(n_0^2+n_1^2)=-1$.
+
+(c) Let $f$ have factor $\varepsilon$. Pairwise distinct points $a,b,c$ of $S$ have pairwise distinct images, and every
+triple of pairwise distinct points of $T$ is of the form $f(a),f(b),f(c)$ with $a,b,c\in S$ pairwise distinct, since
+$f$ is a bijection. As $\orient(f(a),f(b),f(c))\ne0$ if and only if $\orient(a,b,c)\ne0$, Lemma~\ref{lem:S-DEF.orient}(b)
+shows that $S$ is in general position if and only if $T$ is.
+
+For convex position we use the following characterization. \emph{Claim.} Let $Y$ be a point set in general position
+and $t\in Y$. Then $t\in\conv(Y\setminus\{t\})$ if and only if there are pairwise distinct $a,b,c\in Y\setminus\{t\}$
+such that $\orient(b,c,t)$, $\orient(c,a,t)$ and $\orient(a,b,t)$ all have the sign of $\orient(a,b,c)$.
+
+To prove the claim we use two identities, valid for all points $a,b,c,t$:
+\begin{align*}
+  \orient(b,c,t)+\orient(c,a,t)+\orient(a,b,t)&=\orient(a,b,c),\tag{I1}\\
+  \orient(b,c,t)\,a+\orient(c,a,t)\,b+\orient(a,b,t)\,c&=\orient(a,b,c)\,t.\tag{I2}
+\end{align*}
+For (I1), write each orientation as $\orient(p,q,r)=\det(p,q)+\det(q,r)+\det(r,p)$ (the proof of
+Lemma~\ref{lem:S-DEF.orient}(a)). The terms of the left-hand side that contain $t$ cancel in pairs, because
+$\det(u,w)=-\det(w,u)$, and what remains is $\det(a,b)+\det(b,c)+\det(c,a)=\orient(a,b,c)$. For (I2) we use that
+$\det(v,w)\,u+\det(w,u)\,v+\det(u,v)\,w=0$ for all vectors $u,v,w$: each coordinate of the left-hand side, expanded, is
+a sum of six products of three coordinates that cancel in pairs; for instance, the $x$-coordinate is
+$(v_xw_y-v_yw_x)u_x+(w_xu_y-w_yu_x)v_x+(u_xv_y-u_yv_x)w_x=0$. Apply this to $u=a-t$, $v=b-t$, $w=c-t$. By
+Definition~\ref{def:S-DEF.orient} and Lemma~\ref{lem:S-DEF.orient}(a),
+$\det(b-t,c-t)=\orient(t,b,c)=\orient(b,c,t)$, $\det(c-t,a-t)=\orient(c,a,t)$ and $\det(a-t,b-t)=\orient(a,b,t)$; so
+$\orient(b,c,t)(a-t)+\orient(c,a,t)(b-t)+\orient(a,b,t)(c-t)=0$, and (I1) turns this into (I2).
+
+Now let $Y$ and $t$ be as in the claim. If $a,b,c$ are as there, then $D=\orient(a,b,c)\ne0$ by general position and
+Lemma~\ref{lem:S-DEF.orient}(b). The numbers $\orient(b,c,t)/D$, $\orient(c,a,t)/D$ and $\orient(a,b,t)/D$ are
+positive, by (I1) they sum to $1$, and by (I2) they are the coefficients of a convex combination of $a$, $b$ and $c$
+that equals $t$; so $t\in\conv(\{a,b,c\})\subseteq\conv(Y\setminus\{t\})$. Conversely, let
+$t\in\conv(Y\setminus\{t\})$. By Carath\'eodory's theorem~\cite{Roc70}, in the plane, $t$ is a convex combination of
+at most three points of $Y\setminus\{t\}$; leaving out the points with coefficient $0$, $t=\sum_{y\in Z}\lambda_yy$
+for a nonempty set $Z\subseteq Y\setminus\{t\}$ with $|Z|\le3$, $\lambda_y>0$ and $\sum_{y\in Z}\lambda_y=1$. If
+$|Z|=1$, then $t\in Z\subseteq Y\setminus\{t\}$, which is impossible. If $Z=\{a,b\}$ with $a\ne b$, then
+$t=\lambda a+(1-\lambda)b$ with $0<\lambda<1$. Since $\orient(a,b,r)=\det(b-a,r-a)$ is linear in $r-a$, we get
+$\orient(a,b,t)=\lambda\orient(a,b,a)+(1-\lambda)\orient(a,b,b)=0$, although $a,b,t$ are pairwise distinct points of
+$Y$; this contradicts general position (Lemma~\ref{lem:S-DEF.orient}(b)). So $Z=\{a,b,c\}$ with $a,b,c$ pairwise
+distinct, and $t=\lambda_aa+\lambda_bb+\lambda_cc$. Again $D=\orient(a,b,c)\ne0$. Put $\mu_a=\orient(b,c,t)/D$,
+$\mu_b=\orient(c,a,t)/D$ and $\mu_c=\orient(a,b,t)/D$; by (I1) and (I2), $\mu_a+\mu_b+\mu_c=1$ and
+$t=\mu_aa+\mu_bb+\mu_cc$. Subtracting the two expressions for $t$ and using that both families of coefficients sum
+to~$1$ gives $(\lambda_a-\mu_a)(a-c)+(\lambda_b-\mu_b)(b-c)=0$. The vectors $a-c$ and $b-c$ are linearly independent,
+since $\det(a-c,b-c)=\orient(c,a,b)=D\ne0$; hence $\lambda_a=\mu_a$, $\lambda_b=\mu_b$ and then $\lambda_c=\mu_c$. So
+$\orient(b,c,t)=\lambda_aD$, $\orient(c,a,t)=\lambda_bD$ and $\orient(a,b,t)=\lambda_cD$ all have the sign of $D$.
+This proves the claim.
+
+Now let $S$ be in general position. Then $T$ is in general position, and so are all subsets of $S$ and of $T$. Let
+$X\subseteq S$ and $t\in X$. The map $f$ maps the triples of pairwise distinct points of $X\setminus\{t\}$ bijectively
+onto those of $f(X)\setminus\{f(t)\}$, and it multiplies the signs of the four orientations in the claim by the same
+$\varepsilon$, so that they are all equal for $(a,b,c,t)$ if and only if they are all equal for $(f(a),f(b),f(c),f(t))$.
+By the claim, applied to $Y=X$ and to $Y=f(X)$, $t\in\conv(X\setminus\{t\})$ if and only if
+$f(t)\in\conv(f(X)\setminus\{f(t)\})$. As $f$ maps $X$ onto $f(X)$, the set $X$ is in convex position if and only if
+$f(X)$ is (Definition~\ref{def:S-DEF.convex}). Finally, $X\mapsto f(X)$ is a bijection from the $k$-element subsets of
+$S$ onto those of $T$, and it maps the convex $k$-gons of $S$ onto those of $T$.
+\end{proof}
+
+\paragraph{Labels of section D.} The status lines of this paper quote the cells of rows D1--D11 of \dirn{RESULTS.md}
+(lines 154--164) as described in Section~\ref{sec:S-DEF.labels}. Several of these cells label parts of a row
+separately, for example the upper and the lower bounds of rows D1 and~D2, the three parts of row~D3, or, in row~D9, the
+lemma and the clause families generated from it. A statement of this paper that covers one part carries the label of
+that part. Not every result of this paper is Lean-checked: the upper bounds of rows D1 and~D2 and the statement of
+row~D11 are Lean-checked only modulo SAT verdicts and trust items, as their rows say
+(Section~\ref{sec:III-2.verdicts}); some parts of rows rest on exact computations; and some questions that the rows
+mention are open. Appendix~\ref{sec:III-C} tabulates the labels. Where this paper follows the exposition of the draft
+P1 on rows D1 and~D2, \dirn{RESULTS.md} is followed wherever the two differ, in labels (rule~(v) of
+Section~\ref{sec:S-DEF.labels}) or in statements.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{SAT verdicts and certificates in this paper}\label{sec:III-2.verdicts}
+
+\paragraph{Verdict hypotheses.} Three results of this paper are proved in Lean modulo verdict hypotheses
+(Definition~\ref{def:S-VERDICT.forms}; Table~\ref{tab:S-VERDICT.rows}). All three use encoder~B, or some of its clause
+families, which Section~\ref{sec:III-4} describes (Table~\ref{tab:S-ENCB.uses}).
+\begin{itemize}
+\item The sixfold upper bound of row~D1 (Section~\ref{sec:III-5}) takes $64$ verdicts, one for each cube formula
+  $F_B(6,8,11)\wedge C_i$, $0\le i\le63$, of Proposition~\ref{prop:S-VERDICT.links}(d): in clause-list form in one Lean
+  theorem and, equivalently, in text form in another.
+\item The sevenfold upper bound of row~D2 (Section~\ref{sec:III-6}) takes one verdict, on the formula
+  $F_B(7,8,10)$: in text form in one Lean theorem and in clause-list form in another.
+\item The statement of row~D11 on eightfold sets of $128$ points without a convex $9$-gon (Section~\ref{sec:III-10})
+  takes $38$ verdicts, on the printed texts of the $38$ cubes of a formula defined in the record OCT9LEAN20261201,
+  which RESULTS.md describes as built from ``encoder B's order, nesting and chain families and exact phase rules on
+  closed cells, no floating point'' (row~D11). They are in text form, on normalized renumberings
+  (Lemma~\ref{lem:S-VERDICT.normal}).
+\end{itemize}
+Their rows name the trust items of Definition~\ref{def:S-VERDICT.trust} as ``the trust items (E1)--(E6) of ENCBLEAN''
+(row~D1), ``ENCBLEAN's trust items E1, E3--E6'' (row~D2, whose item (E2) is its own verdict) and ``trust items E1--E6
+(E3 tested on all 38 texts, E1 on one text with Lean's interpreter)'' (row~D11). Accordingly, each of the three
+results carries a label that contains ``modulo'' (Definition~\ref{def:S-VERDICT.modulo} and
+Remark~\ref{rem:S-VERDICT.reading}), and it is never called Lean-checked without it. The Lean theorems of rows D3
+to~D10 take no verdict hypothesis.
+
+\paragraph{Other SAT verdicts.} Some rows of section~D report further SAT verdicts that are hypotheses of no Lean
+theorem. For these, by the legend's entry CERTIFIED (Section~\ref{sec:S-DEF.labels}), the step from the geometric
+statement to the formula is a written soundness argument unless the row says otherwise.
+\begin{itemize}
+\item Encoder~A, a cross-check for rows D1 and~D2 (Remark~\ref{rem:S-ENCB.encA}). For row~D1, its $32$ cube verdicts
+  under a symmetry-breaking unit are among the $96$ cube verdicts that the row calls CERTIFIED, and the row says:
+  ``Encoder A's soundness is a written proof, not refereed, with the gaps (G1)--(G4) listed in P1.'' For row~D2 the
+  row reports ``a CaDiCaL 3.0.1 proof accepted by the macOS cake\_lpr build only'', that is, by the build
+  \texttt{2fee767a\dots}, which in the words of the record RECERT20261125 was ``never reproduced from source''
+  (item~(d) of Section~\ref{sec:S-CERT.unsat}).
+\item Row~D3 reports ``two CERTIFIED SAT encodings'' for the mirror bound, whose label is ``Upper bound Lean-checked
+  from Baek's theorem without SAT input'' (Section~\ref{sec:III-7}).
+\item Row~D11 keeps, as earlier evidence for a different formula, ``the 68 cube verdicts of LBK9OCT20261111 on written
+  soundness arguments, CERTIFIED again since 1 Dec'' (Section~\ref{sec:III-10}).
+\end{itemize}
+
+\paragraph{A refutation checked by the Lean kernel.} The statement of row~D6 that one orbit of rotated tiny generic
+clusters cannot give $k=9$ rests on a refutation of a CNF formula that Lean's kernel checks itself (``the SAT proof
+checked by Lean's kernel'', row~D6; Section~\ref{sec:III-9}). Its Lean theorem has no verdict hypothesis, and its label
+is Lean-checked, as in Remark~\ref{rem:S-VERDICT.reading}(5).
+
+\paragraph{Where the certificates are listed.} Appendix~\ref{sec:III-A} lists, in the form of
+Section~\ref{sec:S-CERT.tables}, the certificates of the verdicts of rows D1, D2 and~D11: the $96$ cube proofs of
+row~D1 ($64$ for encoder~B and $32$ for encoder~A), the proof for the formula $F_B(7,8,10)$ of row~D2, and the $38$
+proofs of row~D11. These proofs are kept on the owner's storage, in the sense of item~(iii) of
+Section~\ref{sec:S-CERT.storage}, and none of them is public. Their second checks, by the streaming checker, are listed
+in Table~\ref{tab:S-VERDICT.trust}, with the caveats of Remark~\ref{rem:S-VERDICT.secondcaveats}; for row~D11 the second
+check is of a restriction (item~(5) there). A second check never replaces the \cakelpr{} verdict
+(Section~\ref{sec:S-CERT.second}). Exact computations, in the sense of Section~\ref{sec:S-CERT.exact}, are reported with
+rows D1--D3 and D7--D10, and the coordinates or generators of the point sets of rows D1, D2, D4 and D6--D8 are given in
+Appendix~\ref{sec:III-B}. The label EXACT TREE does not occur in this paper.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
+\toprule
+notion or result & Lean counterpart & file: line(s)\\
+\midrule
+Definition~\ref{def:III-2.case} (the cases of $\ES(8)=65$) & none & --\\
+Definition~\ref{def:III-2.ordertype}, same order type & none & --\\
+Definition~\ref{def:III-2.ordertype}, same order type up to reflection & \lean{SymSets.SameOrderType}; used in the
+statement of \lean{SymSets.fortyNine} (row~D8) &
+\dirn{archive/es7-2026-10-19/results/SYMSETSLEAN20261201/src/SymSets/Basic.lean}: 22;
+\dirn{archive/es7-2026-10-19/results/SYMSETSLEAN20261201/src/SymSets/Main.lean}: 65\\
+Lemmas~\ref{lem:III-2.case} and~\ref{lem:III-2.ordertype} & none (written proofs) & --\\
+row~D1, verdict hypotheses (Section~\ref{sec:III-2.verdicts}) & \lean{EncB.Geo.sixfold_es8},
+\lean{EncB.Geo.sixfold_es8_of_texts}, \lean{EncB.Geo.sixfold_es8_order6}, \lean{EncB.Geo.sixfold_es8_order6_of_texts};
+the equivalence of the two forms of the hypothesis, \lean{EncB.Geo.texts_iff_cubesUnsat64} &
+\dirn{archive/es7-2026-10-19/results/ENCBLEAN/geo/ES8Geo/Main.lean}: 95, 102, 113, 120;
+\dirn{archive/es7-2026-10-19/results/ENCBLEAN/geo/ES8Geo/Audit.lean}: 17\\
+row~D2, verdict hypothesis & \lean{EncB.Geo7.sevenfold_es8}, \lean{EncB.Geo7.sevenfold_es8_of_text},
+\lean{EncB.Geo7.sevenfold_es8_order7_of_text} &
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/sevenfold/src/Geo7/Main7.lean}: 56, 64, 103\\
+row~D11, verdict hypotheses & \lean{Oct9.oct9}, \lean{Oct9.oct9_order8}; their hypothesis \lean{Oct9.Verdicts} &
+\dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201/src/Oct9/Main.lean}: 110, 143; 24\\
+row~D6, refutation checked by the kernel & \lean{Cluster8.cluster8} &
+\dirn{archive/es7-2026-10-19/results/CLUSTER8LEAN20261201/src/Cluster8/Main.lean}: 38\\
+\bottomrule
+\end{tabular}
+\caption{Lean counterparts of the notions of Sections~\ref{sec:III-2.conv} and~\ref{sec:III-2.verdicts}, and the Lean
+end theorems of this paper that take verdict hypotheses (with their forms for a rotation of order $m$) or rest on a
+refutation checked by the kernel, with the lines of the declarations on branch \texttt{main}, commit
+\texttt{997b1f3c9}. The statements of these theorems are given in the sections named in the text.}
+\label{tab:III-2.map}
+\end{table}

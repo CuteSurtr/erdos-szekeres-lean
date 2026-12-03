@@ -1,0 +1,485 @@
+% II-A.tex -- Paper II, appendix II-A: the SAT verdicts of rows C1-C5 and C7 (2,345 + 387 + 1 + 1). The four families of
+% printed texts, which Lean end theorem takes which of them, the certificates with their hashes and the record files that
+% list them text by text, and where the proofs are kept. Writer draft of 4 December 2026.
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results):
+%   RESULTS.md:123-138 (section C header; rows C1-C5 and C7);
+%   R/THMA20261201: README.md sections 1-5, 8, 9; SHA256SUMS; data/halfturn/{list.txt, results.jsonl, unknown.jsonl,
+%     check2.jsonl, PLAN.md (Amendments 1-3), tools.sha256, cake14/summary.json}; data/threefold/{list1.txt, results.jsonl,
+%     results_five.jsonl, check2.jsonl, PLAN.md}; logs/{join.out, join_proofs.log, cake_outputs.out, reprint.json,
+%     executables.sha256, controls.out}; controls/CtlEnc.lean:17, CtlTri.lean:21; tools/join.py; src/Ang/Compose.lean:154-183;
+%     src/Ang/Half.lean:10-44; src/Ang/Checks.lean:23; src/Ang/Enc.lean:139-183; src/Ang/Enc2.lean:35; src/Ang/PrintMain.lean;
+%     src/HT/Text.lean:89-151; src/Tri/Texts.lean:13-54; src/Tri/Compose.lean:31-40; src/Tri/Inst.lean:10-46;
+%     src/Tri/Enc.lean:185-199; src/Tri/Five.lean:10-24; src/Tri/PrintMain.lean; src/Tri/FiveMain.lean;
+%     src/ThmA/Main.lean:20-43; src/ThmA/RowC1.lean:78, 107; src/ThmA/RowC2.lean:7, 22; src/ThmA/RowC4.lean:7;
+%     src/GeoAng/HalfSym.lean:14, 18; src/GeoTri/SymLink.lean:18; src/GeoTri/Five.lean:118;
+%   R/FIVELEAN20261201: README.md sections 1-4; src/Five/ThmA.lean:14-29; src/Five/RowC7.lean:13-18; src/Five/RowC4.lean:14;
+%     src/Five/Main.lean:99;
+%   R/ROWC7LEAN20261201: README.md section 1; src/RowC7/Main.lean:145;
+%   R/FORMAL20261122/fourfold: README.md head and sections 1-3, 7, 8; out/{certify.jsonl, cut478.cake.out,
+%     cut478.leanlrat.out, e3_check.out}; logs/exe_sha.txt; src/EncB4/CutCompose.lean:44, 104-111; src/EncB4/CutDefs.lean:157;
+%     src/Geo4/Main4.lean:51, 103, 137; R/ENCBLEAN/EncB/Coded.lean:281;
+%   R/CLEANUP20261130: README.md head and sections 1-4, 6, 8; data/folders.tsv (formalize-20261122/{halfturn, threefold,
+%     fourfold});
+%   R/RECERT20261125/README.md:13-17;
+%   inv/PLAN.md 4.1-4.5, 4.7, 4.12 and register R-C1 to R-C5, R-C12, R-S8; inv/CRITIC.md sections 7, 9.1 and 9.2 (N1, N6);
+%   inv/inv-C-heptagons.md 1.6, C1.4, C2.4, C3.4, C4.4, C5.4, C7.4.
+% Numbers are copied from the records' texts; a number read off the rows of a record's table is marked as such.
+% refs out (units of this paper): sec:II-3, sec:II-4, sec:II-5, sec:II-6, sec:II-7, sec:II-8, sec:II-C.
+% refs out (shared blocks, input by units II-2 and II-7): sec:S-VERDICT, def:S-VERDICT.forms, def:S-VERDICT.normal,
+%   lem:S-VERDICT.normal, def:S-VERDICT.trust, tab:S-VERDICT.rows, tab:S-VERDICT.trust, rem:S-VERDICT.e3,
+%   sec:S-VERDICT.second, rem:S-VERDICT.secondcaveats, sec:S-CERT, sec:S-CERT.top, sec:S-CERT.unsat, sec:S-CERT.storage,
+%   sec:S-CERT.tables, sec:S-ENCB.
+% Labels defined here: sec:II-A, sec:II-A.<name>, def:II-A.<name>, rem:II-A.<name>, tab:II-A.<name>.
+
+\section{The SAT verdicts: inventory, hashes and where the proofs are kept}\label{sec:II-A}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+The theorems of this paper that are Lean-checked modulo CERTIFIED verdicts, those of rows C1, C2, C3, C5 and C7 of
+\dirn{RESULTS.md}, take their verdicts from four families of printed texts: $2{,}345$ texts for the half-turn class,
+$387$ for the threefold class, one for the fivefold class and one for the fourfold class, $2{,}734$ texts in all. ``The
+reduction and the two mirror classes (C6) need no SAT input'' (RESULTS.md, row C1; Sections~\ref{sec:II-3}
+and~\ref{sec:II-4}). The fivefold text has a special place: the Lean kernel also checks a refutation of its clause list,
+so that row C4 takes no verdict (Section~\ref{sec:II-6}), while some forms of rows C1 and C7 still take its verdict as a
+hypothesis. This appendix lists the four families in the form of Section~\ref{sec:S-CERT.tables}: the texts and the
+programs that print them (Section~\ref{sec:II-A.families}); which theorem takes which texts
+(Section~\ref{sec:II-A.inventory}); the certificates, with their hashes and the record files that list them text by text
+(Section~\ref{sec:II-A.certs}); and where the proofs are kept (Section~\ref{sec:II-A.storage}).
+Section~\ref{sec:S-VERDICT} explains how a verdict enters a Lean theorem, how the label ``Lean-checked modulo $N$
+CERTIFIED verdicts'' is read and what the trust items (E1)--(E6) are; Section~\ref{sec:S-CERT} explains how certificates
+are described.
+
+This appendix reports what the records report and adds no check of its own. The records are THMA20261201
+(\dirn{archive/es7-2026-10-19/results/THMA20261201}) for the half-turn, threefold and fivefold texts, FIVELEAN20261201
+(\dirn{archive/es7-2026-10-19/results/FIVELEAN20261201}) for the kernel check of the fivefold refutation,
+FORMAL20261122\slash fourfold (\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold}) for the fourfold text,
+ROWC7LEAN20261201 (\dirn{archive/es7-2026-10-19/results/ROWC7LEAN20261201}) for one form of row C7, and CLEANUP20261130
+(\dirn{archive/es7-2026-10-19/results/CLEANUP20261130}) for the copies on the owner's storage. Numbers are copied from
+the texts of the records; where a number is read off the rows of a record's table instead, this is said. Times are
+those of the records (Korean Standard Time). A hash is a SHA-256 digest, printed as in Section~\ref{sec:S-CERT.top}:
+its initial eight hexadecimal digits followed by an ellipsis, or in full.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The four families of texts}\label{sec:II-A.families}
+
+Each family consists of \emph{members} $x$. Each member has a clause list $C_x$ defined in Lean and a text $s_x$, which a
+program compiled from the Lean definitions prints, its \emph{printer} (trust item (E4)). For the half-turn family, $s_x$
+is the printed text of the normalized renumbering of $C_x$ in which the codes are numbered in the order of their
+earliest occurrence (Definition~\ref{def:S-VERDICT.normal}); for the threefold and fivefold families, it is that of the
+list $C_x^{-}$ with the constant removed (the paragraph after Lemma~\ref{lem:S-VERDICT.normal}); the fourfold text is
+described in Definition~\ref{def:II-A.four}. The verdict hypothesis of a member $x$ is
+$\operatorname{UNSAT}_{\mathrm{text}}(s_x)$, in the text form of Definition~\ref{def:S-VERDICT.forms}.
+
+The clause lists of the half-turn, threefold and fivefold families are built from the angular encoders of
+Sections~\ref{sec:II-5} and~\ref{sec:II-6}, and that of the fourfold text from encoder~B (Section~\ref{sec:S-ENCB}) and
+the cuts of Section~\ref{sec:II-7}; those sections give the clauses and prove the encoders sound. Here the clause lists
+are only named, by the case of the proof that each of them excludes, in the following words, which are those of the
+records' definitions. In each angular encoder the points are labelled $0,1,\dots$ in the order of their angles about the
+centre, the symmetry acts on the labels as a shift, and an \emph{orbit} is an orbit of labels under this shift,
+indexed by its least label. A \emph{layer} is a short increasing tuple of orbits; it stands for the convex polygon whose
+vertices are the points of these orbits. For a list $U$ of orbits and a layer $L$ that avoids $U$, the \emph{units of
+$L$ after $U$} are unit clauses on orientations of triples which say that $L$ is the outer layer of the points outside
+the orbits of $U$, and the \emph{exclusion clause} of $L$ says that the convex hull of these points does not have
+exactly the edges of $L$. The \emph{hull-edge clauses after $U$} define the edge variables of that convex hull and say
+that it has an edge and that every edge is followed by another; the \emph{start clause} says that some edge of the
+convex hull of the whole set starts at the label $0$. The \emph{base clauses} are the remaining clauses of the encoder,
+which every text of a family contains.
+
+\begin{definition}[the half-turn family]\label{def:II-A.half}
+In the half-turn encoder there are $34$ labels, the half-turn acts as $q\mapsto q+17\pmod{34}$, and the orbits are the
+pairs $\{j,j+17\}$, $0\le j\le16$. Let $P=\{1,\dots,16\}$. For $a\in P$ let $\Sigma(a)$ be the list of the increasing
+tuples of two or three elements of $P\setminus\{a\}$, and let $\Sigma^{\mathrm c}(a)$ be the list of those $L$ in
+$\Sigma(a)$ that are lexicographically not larger than the increasing rearrangement of $\{(a+17-y)\bmod 17: y\in L\}$.
+Let $X^{\mathrm c}$ be the list of the tuples $(0,a,b)$ with $1\le a<b\le16$, $a\le b-a$ and $a<17-b$. The
+\emph{half-turn family} $\mathcal V_{\mathrm{half}}$ has the following members $x$, with these clause lists $C_x$.
+\begin{enumerate}[label=(\roman*)]
+\item $\mathrm{top}$: the base clauses, the hull-edge clauses after the empty list, the start clause, and the exclusion
+clauses of the $136$ layers $(0,a)$ and $(0,a,b)$ with $a,b\in P$ and $a<b$.
+\item $\mathrm{cover}(a)$ for $1\le a\le8$: the base clauses, the units of $(0,a)$ after the empty list, the hull-edge
+clauses after $(0,a)$, and the exclusion clauses of the layers in $\Sigma(a)$.
+\item $\mathrm{piece}(a,L)$ for $1\le a\le8$ and $L$ in $\Sigma^{\mathrm c}(a)$: the base clauses, the units of $(0,a)$
+after the empty list, and the units of $L$ after $(0,a)$.
+\item $\mathrm{hex}(L)$ for $L$ in $X^{\mathrm c}$: the base clauses and the units of $L$ after the empty list.
+\end{enumerate}
+The \emph{half-turn hypothesis} says that $\operatorname{UNSAT}_{\mathrm{text}}(s_x)$ holds for every member $x$ of
+$\mathcal V_{\mathrm{half}}$.
+\end{definition}
+
+In the proof of Section~\ref{sec:II-5}, the text of $\mathrm{top}$ places the outer layer of a counterexample among the
+$136$ layers of (i); the hexagons are reduced to $X^{\mathrm c}$ and the parallelograms to $(0,a)$ with $a\le8$ by a
+shift of the labels; the text of $\mathrm{cover}(a)$ places the next layer inside $(0,a)$ in $\Sigma(a)$, which a
+reflection reduces to $\Sigma^{\mathrm c}(a)$; and the texts of (iii) and (iv) exclude the remaining cases.
+
+\begin{definition}[the threefold family of depth $d$]\label{def:II-A.three}
+In the threefold encoder there are $33$ labels, the rotation acts as $q\mapsto q+11\pmod{33}$, and the orbits are the
+triples $\{j,j+11,j+22\}$, $0\le j\le10$. A layer is here a tuple of one orbit (a triangle) or of two orbits in
+increasing order (a hexagon). For a list $U$ of orbits let $\Lambda(U)$ be the list of the layers that avoid $U$. The
+\emph{canonical hulls} are $(0)$ and $(0,j)$ for $1\le j\le5$. For a canonical hull $L$ let $\alpha=j$ if $L=(0,j)$ and
+$\alpha=0$ if $L=(0)$, and let $\Sigma^{\mathrm c}(L)$ be the list of those $L_2$ in $\Lambda(L)$ that are
+lexicographically not larger than the increasing rearrangement of $\{(\alpha+11-y)\bmod 11: y\in L_2\}$. For a tuple
+$\mathbf L=(L_1,\dots,L_r)$ of layers let $U(\mathbf L)$ be the list of their orbits, and define lists $J_d(\mathbf L)$
+of members for $d\ge0$ by $J_0(\mathbf L)=(\mathrm{node}(\mathbf L))$ and, for $d\ge1$, as follows: if every $L_i$ is a
+single orbit and at least three labels lie outside the orbits of $U(\mathbf L)$, then $J_d(\mathbf L)$ is
+$\mathrm{cover}(\mathbf L)$ followed by the lists $J_{d-1}(L_1,\dots,L_r,L')$ for $L'$ in $\Lambda(U(\mathbf L))$, in
+the order of that list; otherwise $J_d(\mathbf L)=(\mathrm{node}(\mathbf L))$. The \emph{threefold family of depth
+$d$}, $\mathcal V_{\mathrm{three}}(d)$, has the members $\mathrm{top}$, $\mathrm{cover}(L)$ for the six canonical hulls
+$L$, and the members of $J_d(L,L_2)$ for each canonical hull $L$ and each $L_2$ in $\Sigma^{\mathrm c}(L)$. Their clause
+lists are the following.
+\begin{enumerate}[label=(\roman*)]
+\item $\mathrm{top}$: the base clauses, the hull-edge clauses after the empty list, the start clause, and the exclusion
+clauses of the $11$ layers $(0)$ and $(0,j)$, $1\le j\le10$.
+\item $\mathrm{cover}(\mathbf L)$: the base clauses, the units of $L_i$ after $L_1\cdots L_{i-1}$ (the concatenation of
+the earlier layers) for $i=1,\dots,r$, the hull-edge clauses after $U(\mathbf L)$, and the exclusion clauses of the
+layers in $\Lambda(U(\mathbf L))$.
+\item $\mathrm{node}(\mathbf L)$: the base clauses and the units of $L_i$ after $L_1\cdots L_{i-1}$ for $i=1,\dots,r$.
+\end{enumerate}
+The \emph{threefold hypothesis of depth $d$} says that $\operatorname{UNSAT}_{\mathrm{text}}(s_x)$ holds for every
+member $x$ of $\mathcal V_{\mathrm{three}}(d)$.
+\end{definition}
+
+The depth $d$ says how far the case split goes below two nested triangles: at depth $1$, the node of the outer triangle
+$(0)$ and a triangle $L_2$ inside it is replaced by the cover of the third layer and the nodes of the three layers. The
+end theorems hold for every $d$ for which the threefold hypothesis of depth $d$ holds; the records certify $d=1$, and
+all counts in this paper are at $d=1$ (Definition~\ref{def:S-VERDICT.forms}).
+
+\begin{definition}[the fivefold text]\label{def:II-A.five}
+In the fivefold encoder there are $35$ labels and the rotation acts as $q\mapsto q+7\pmod{35}$, with seven orbits. The
+\emph{fivefold family} $\mathcal V_{\mathrm{five}}$ has one member, $\mathrm{five}$, whose clause list consists of the
+base clauses, the hull-edge clauses after the empty list and the start clause; there is no case split. The
+\emph{fivefold hypothesis} is $\operatorname{UNSAT}_{\mathrm{text}}(s_{\mathrm{five}})$.
+\end{definition}
+
+\begin{definition}[the fourfold text]\label{def:II-A.four}
+The \emph{fourfold family} $\mathcal V_{\mathrm{four}}$ has one member, $\mathrm{four}$. Its clause list
+$C_{\mathrm{four}}$ is the clause list of encoder~B for $(m,K,t)=(4,7,8)$ in the coded form of the record ENCBLEAN
+(Section~\ref{sec:S-ENCB}), followed by one clause for each of the $1{,}479$ cuts of Section~\ref{sec:II-7}, which says
+that not all the orientations listed in the cut have the listed signs. Its text $s_{\mathrm{four}}$ is the printed text
+of the normalized renumbering of $C_{\mathrm{four}}$ in which the codes of encoder~B's phase-order and orientation
+variables are numbered before all others, in the order in which encoder~B's program allocates them, and the other codes
+follow in the order of their earliest occurrence (Definition~\ref{def:S-VERDICT.normal} and the paragraph after it). The \emph{fourfold hypothesis} is $\operatorname{UNSAT}_{\mathrm{text}}(s_{\mathrm{four}})$.
+\end{definition}
+
+\begin{definition}[the verdict sets]\label{def:II-A.sets}
+For $d\ge0$ let $\mathsf H(d)$ be the conjunction of the half-turn hypothesis and the threefold hypothesis of depth
+$d$. Let $\mathsf H^{+5}(d)$ be $\mathsf H(d)$ together with the fivefold hypothesis, $\mathsf H^{+4}(d)$ be $\mathsf
+H(d)$ together with the fourfold hypothesis, and $\mathsf H^{+4,5}(d)$ be $\mathsf H(d)$ together with both. At $d=1$
+they consist of $2{,}732$, $2{,}733$, $2{,}733$ and $2{,}734$ verdicts (Remark~\ref{rem:II-A.counts}).
+\end{definition}
+
+Table~\ref{tab:II-A.map} names the Lean definitions behind Definitions~\ref{def:II-A.half}--\ref{def:II-A.sets}.
+
+\begin{remark}[how the members are counted]\label{rem:II-A.counts}
+The end theorems quantify over the members of these lists and do not state how many there are; the numbers of verdicts
+are counted as the records count them (Definition~\ref{def:S-VERDICT.forms}), from the lists that the printers compute
+from the Lean definitions and print. The half-turn printer lists $1+8+2{,}296+40=2{,}345$ members: $\mathrm{top}$, the
+$8$ covers, $287$ pieces for each $a$ with $1\le a\le8$, and $40$ hexagonal hulls
+(\dirn{archive/es7-2026-10-19/results/THMA20261201/data/halfturn/list.txt}). The threefold printer lists, for $d=1$,
+$1+386=387$ members; the $386$ are the $6$ covers of the second layer, $150$ nodes of two layers, $5$ covers of the third
+layer inside two nested triangles and $225$ nodes of three layers
+(\dirn{archive/es7-2026-10-19/results/THMA20261201/data/threefold/list1.txt}; this breakdown is that of the record's plan,
+\dirn{archive/es7-2026-10-19/results/THMA20261201/data/threefold/PLAN.md}). The record's control files evaluate some of
+these lengths in the Lean kernel, as unnamed examples, and compiled as expected
+(\dirn{archive/es7-2026-10-19/results/THMA20261201/logs/controls.out}): the list of jobs other than $\mathrm{top}$ has
+$386$ entries at depth $1$ (and $161$ at depth $0$), $X^{\mathrm c}$ has $40$ members, $\Sigma^{\mathrm c}(3)$ has $287$,
+and the list of the layers of item (i) of Definition~\ref{def:II-A.half} has $136$
+(\dirn{archive/es7-2026-10-19/results/THMA20261201/controls/CtlTri.lean},
+\dirn{archive/es7-2026-10-19/results/THMA20261201/controls/CtlEnc.lean}). The count $287$ for the seven other values of
+$a$, and with it the total $2{,}345$, rests on the printer. The record's join program checked that every printed member
+has an accepted verdict and that no verdict lies outside the printed lists (Section~\ref{sec:II-A.certs}). The fivefold
+and fourfold families have one member each.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Which theorem takes which verdicts}\label{sec:II-A.inventory}
+
+Table~\ref{tab:II-A.inventory} lists the Lean end theorems of rows C1--C5 and C7 with their verdict hypotheses
+(Definition~\ref{def:II-A.sets}) and the numbers of verdicts. The statements and their proofs are in
+Sections~\ref{sec:II-3}--\ref{sec:II-8}; the forms of the hypotheses and the Lean theorems that link them to the texts
+are in Table~\ref{tab:S-VERDICT.rows}.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.05\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.08\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}@{}}
+\toprule
+row & Lean end theorem(s) & verdict hypotheses & verdicts ($d=1$) & label (RESULTS.md, verbatim; or as marked)\\
+\midrule
+C1 & \lean{Five.theoremA}, \lean{Five.theoremA_affine} & $\mathsf H(d)$ & $2{,}732$ & ``Lean-checked modulo 2,732
+CERTIFIED verdicts''\\
+C1 & \lean{ThmA.theoremA}, \lean{ThmA.theoremA_affine}; in Mathlib's Euclidean plane \lean{rowC1_isometry},
+\lean{rowC1_affine} & $\mathsf H^{+5}(d)$ & $2{,}733$ & RESULTS.md, row C1: ``with a fivefold verdict as well, 2,733, in
+THMA20261201''\\
+C2 & \lean{rowC2}, \lean{rowC2_iso}, \lean{Tri.Geo.symThreefold33_of_texts} & threefold, depth $d$ & $387$ &
+``Lean-checked modulo 387 CERTIFIED verdicts''\\
+C3 & \lean{Ang.Geo.halfTurn_heptagon_of_verdicts}, \lean{Ang.Geo.symHalfTurn34_of_verdicts} & half-turn & $2{,}345$ &
+``Lean-checked modulo 2,345 CERTIFIED verdicts''\\
+C4 & \lean{Five.rowC4}, \lean{Tri.Geo.fivefold35} & none & $0$ & ``Lean-checked'' \dots{} ``no hypotheses and no SAT
+verdict''\\
+-- & \lean{rowC4} (root namespace, record THMA20261201), \lean{Tri.Geo.fivefold35_of_text} & fivefold & $1$ & not the
+theorem of row C4; THMA20261201, \S1: ``from one text''\\
+C5 & \lean{EncB.Cut4.fourfold_heptagon_of_text}, \lean{EncB.Cut4.fourfold_heptagon_order4_of_text},
+\lean{EncB.Cut4.fourfold32_of_text} & fourfold & $1$ & ``Lean-checked modulo one CERTIFIED verdict''\\
+C7 & \lean{Five.rowC7} & $\mathsf H^{+4}(d)$ & $2{,}733$ & ``Lean-checked modulo 2,733 CERTIFIED verdicts''\\
+C7 & \lean{RowC7.rowC7} & $\mathsf H^{+4,5}(d)$ & $2{,}734$ & record's label (ROWC7LEAN20261201, \S1): ``Lean-checked''
+\dots{} ``modulo 2,734 CERTIFIED verdicts''\\
+\bottomrule
+\end{tabular}
+\caption{The Lean end theorems of rows C1--C5 and C7 of RESULTS.md, their verdict hypotheses
+(Definition~\ref{def:II-A.sets}) and the numbers of verdicts at depth $d=1$ (Remark~\ref{rem:II-A.counts}). Where a
+row has two lines, the label of RESULTS.md belongs to the theorems of the upper line, and the lower line gives another
+form from the records of the same row. The line marked -- is a theorem of THMA20261201 with the same short name as the theorem of row
+C4.}
+\label{tab:II-A.inventory}
+\end{table}
+
+\begin{remark}[two different sets of $2{,}733$ verdicts]\label{rem:II-A.twosets}
+The label of row C1 counts $2{,}732$ verdicts, those of $\mathsf H(1)$, and fits the theorems of FIVELEAN20261201 only.
+The theorems of THMA20261201 that the same row lists, among them the forms in Mathlib's Euclidean plane, take the
+fivefold verdict as well, $2{,}733$ in all; the records give no form in Mathlib's Euclidean plane with $2{,}732$
+verdicts. The label of row C7 also counts $2{,}733$ verdicts, but another set: those of $\mathsf H^{+4}(1)$, with the
+fourfold text in place of the fivefold one (RESULTS.md, row C7: ``the verdicts of C1 (2,732) and of C5 (1)''). The form
+of row C7 in ROWC7LEAN20261201 takes both texts, $2{,}734$ verdicts. Table~\ref{tab:II-A.inventory} names the set of
+each theorem.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The certificates}\label{sec:II-A.certs}
+
+Table~\ref{tab:II-A.certs} summarizes the certificates of the four families; the paragraphs after it add what the table
+leaves out. Every verdict is an LRAT proof written by CaDiCaL~2.1.3~\cite{CaDiCaL} and accepted by the \cakelpr{}
+build \texttt{c14ff498\dots}~\cite{CakeLPR} of the project's Linux workstation (Section~\ref{sec:S-CERT.unsat},
+item~(d)), with the output line exactly \texttt{s VERIFIED UNSAT}. Every proof was also accepted by Lean core's LRAT
+checker, run as compiled code through the driver of the record LEANLRAT20261125 (Section~\ref{sec:S-VERDICT.second}); a
+second check is not the certificate.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.11\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.1\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}@{}}
+\toprule
+family & printer (SHA-256) & texts & CaDiCaL time & verdict lines; second checks & proof bytes: as \cakelpr{}
+read them / as kept & solved (30 Nov 2026)\\
+\midrule
+half-turn & \texttt{ht34} (\texttt{30036472\dots}) & $2{,}345$ & $338{,}621$\,s & $2{,}345$; $2{,}345$ &
+$122{,}047{,}762{,}403$ / $32{,}138{,}549{,}727$ & 17:39--23:35\\
+threefold, $d=1$ & \texttt{tri33} (\texttt{66fbd7a0\dots}) & $387$ & $18{,}845$\,s & $387$; $387$ &
+$3{,}661{,}423{,}448$ / $966{,}170{,}189$ & 17:00--20:01\\
+fivefold & \texttt{five35} (\texttt{eac836c2\dots}) & $1$ & $33$\,s & $1$; $1$ & $3{,}883{,}286$ / $1{,}123{,}364$ &
+17:09\\
+fourfold & \texttt{cut478} (\texttt{28cc3878\dots}) & $1$ & $2$\,s & $1$; $1$ & $25{,}845{,}967$ / $7{,}732{,}698$ &
+11:22\\
+\bottomrule
+\end{tabular}
+\caption{The certificates of the four families. Printers: the hashes of the programs rebuilt on 1 December 2026, which
+are byte-identical to those of the second checks (THMA20261201, \S4), and of the fourfold printer
+(FORMAL20261122\slash fourfold, \S3). CaDiCaL time: the sum over the accepted runs. Verdict lines: accepted texts
+whose stored output of \cakelpr{} is exactly \texttt{s VERIFIED UNSAT}; second checks: proofs accepted by Lean core's
+LRAT checker. Proof bytes: the proofs as \cakelpr{} read them, uncompressed, and as kept, compressed with zstd
+(THMA20261201, \texttt{logs/join.out}; FORMAL20261122\slash fourfold, \S3). Solved: the times of the solver runs and
+verdicts on 30 November 2026, as the records give them; the second checks of the half-turn proofs ended on
+1~December.}
+\label{tab:II-A.certs}
+\end{table}
+
+\paragraph{The half-turn texts.} Each text was printed, solved by CaDiCaL with LRAT output under a wall-clock cap of
+$3{,}600$\,s, and its proof was trimmed by a program that is not trusted; \cakelpr{} checked the trimmed proof, and what
+is kept and hashed is what \cakelpr{} accepted (THMA20261201, \S3). The texts have between $52{,}388$ and $52{,}660$
+variables and between $538{,}912$ and $547{,}930$ clauses, and the largest proof as \cakelpr{} read it has
+$1{,}595{,}090{,}629$ bytes (read off the rows of the record's table). Besides the accepted rows the record's tables have
+rows of two other kinds, and each of them is followed by an accepted row for the same text. There are $12$ rows UNKNOWN: runs that
+reached the cap, $10$ of them while the CPU quota of the campaign was lowered; they were run again with a cap of
+$14{,}400$\,s and accepted, so no piece had to be split. There are $14$ rows REJECTED: at 19:36:58 the temporary copies
+of the texts of the jobs then running were deleted by a process that did not belong to the campaign, and \cakelpr{}
+found no file. Each of these $14$ texts was printed again, the hashes of the text and of the kept proof were compared
+with the recorded ones, and \cakelpr{} accepted the proof; on 1 December 2026 \cakelpr{} was run once more on these $14$
+and its outputs are kept (THMA20261201, \S3; Amendment~2 of the campaign plan,
+\dirn{archive/es7-2026-10-19/results/THMA20261201/data/halfturn/PLAN.md}). An earlier pass of $86$ verdicts, with a
+larger family of chains around the centre, was stopped for speed and does not count: the change of the encoder changed
+every text, and all $2{,}345$ verdicts were computed again (Amendment~1 of the same plan). The second check of each
+proof printed the text again and compared its hash, compared \cakelpr's own reading of the text with the text line by
+line (the test of (E3)), compared the hash of the decompressed kept proof, and ran Lean core's LRAT checker on a copy of
+the proof with consecutive clause numbers, made by a program that is not trusted; the last $18$ of these checks, on
+proofs of $0.8$ to $1.6$\,GB, ran on 1 December. The record states that the campaign plans were written after the runs
+had started.
+
+\paragraph{The threefold texts.} The campaign followed the same steps with the same cap. It has no REJECTED and no
+UNKNOWN rows. The texts have between $105{,}543$ and $105{,}774$ variables and between $1{,}022{,}600$ and
+$1{,}030{,}012$ clauses, and every row records a heap of $1{,}200$\,MB for \cakelpr{} (read off the rows). Each proof passed the same
+second check.
+
+\paragraph{The fivefold text.} The text $s_{\mathrm{five}}$ has $17{,}516{,}466$ bytes and the header
+\texttt{p cnf 90916 862675}. CaDiCaL refuted it in $33.41$\,s, and \cakelpr{} accepted the trimmed proof on 30 November
+2026 at 17:09:23; Lean core's LRAT checker accepted its renumbered copy the same day
+(\dirn{archive/es7-2026-10-19/results/THMA20261201/data/threefold/results_five.jsonl} and the file of second checks of
+the threefold texts). The record FIVELEAN20261201 renumbered the same kept proof, with programs that are not trusted,
+into Lean data: $44{,}273$ clauses of the formula, $19{,}258$ learned clauses and $340{,}927$ hints, with $14{,}141$ of
+the $90{,}916$ variables. A unit-propagation checker evaluated by the kernel accepts these data, so row C4 takes no
+verdict (Section~\ref{sec:II-6}). The CERTIFIED verdict remains the hypothesis of the theorems with $\mathsf H^{+5}$ and
+$\mathsf H^{+4,5}$ and of the theorem of THMA20261201 that Table~\ref{tab:II-A.inventory} lists without a row.
+
+\paragraph{The fourfold text.} The text $s_{\mathrm{four}}$ has $3{,}325{,}748$ bytes and the header
+\texttt{p cnf 10749 156166}. Its $156{,}166$ clauses are the $155{,}199$ clauses of encoder~B and the $1{,}479$ cut
+clauses after the normalization, which removed repeated literals and dropped $512$ tautologies (FORMAL20261122\slash
+fourfold, \S3). CaDiCaL refuted it in $2$\,s, and \cakelpr{} accepted the proof on 30 November 2026 in $1$\,s, with a
+heap of $4{,}000$\,MiB. The same day Lean core's LRAT checker (driver binary \texttt{c92230f0\dots}) accepted the same
+proof on the same text, after reading the text back byte for byte through the printer of Lean's core library
+($292{,}414$ proof actions). A proof of the same clause list printed without the normalization was accepted by
+\cakelpr{} but rejected by that checker because of the tautologies; it is not used. For the test of (E3), \cakelpr's
+reading of the text agrees with the text in all $156{,}166$ clause lines and in the counts of the header.
+
+The two single texts and their proofs have the following hashes (THMA20261201, file
+\dirn{archive/es7-2026-10-19/results/THMA20261201/data/threefold/results_five.jsonl}; FORMAL20261122\slash fourfold,
+\S3 and file \dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold/out/certify.jsonl}):
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+object & SHA-256\\
+\midrule
+text $s_{\mathrm{five}}$ & \texttt{6ebec82047672302a7965d8987da9734afbf013139c8049dcf467d8941b71c31}\\
+its proof, as \cakelpr{} read it ($3{,}883{,}286$ bytes) &
+\texttt{fafb6b524612cc67ffb4385b128a359b07f9a460ef1af24b9a888dad37dbea71}\\
+its proof, as kept ($1{,}123{,}364$ bytes) & \texttt{3343f8d1aed74dc6694198a1e04b01402be7dc1ca5d33c32e356c9e63f34974c}\\
+text $s_{\mathrm{four}}$ & \texttt{254f068643b407002f76237e880adae411ad3ae89702763c15828707947f8e2c}\\
+its proof, as \cakelpr{} read it ($25{,}845{,}967$ bytes) &
+\texttt{1b92068dde8b9e2416c32ff4526dae3f6d8c36504ac01f7f6597e8a351e78df9}\\
+its proof, as kept ($7{,}732{,}698$ bytes) & \texttt{95349557\dots}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Checks recorded by THMA20261201.} The record ties its three families to its tables with a join program, which
+reported no problem (\S3; \dirn{archive/es7-2026-10-19/results/THMA20261201/logs/join.out}): every member of the printed
+lists has an accepted row with the list's arguments; all rows of one member have the same text; every REJECTED or
+UNKNOWN row is followed by an accepted row for the same text; no row is satisfiable; every accepted row has a complete
+second check; and no row lies outside the lists. The $2{,}345$ half-turn texts are pairwise distinct, and so are the
+$387$ threefold texts; their hashes, sizes and headers equal those that separately written generators give (trust item
+(E1), Table~\ref{tab:S-VERDICT.trust}). Run on the kept proof files on 1 December, the same program found all $2{,}733$ of
+them equal in hash and size to the rows (\dirn{archive/es7-2026-10-19/results/THMA20261201/logs/join_proofs.log}). On 1 December
+the three printers, rebuilt from the sources, printed all $2{,}733$ texts again with the recorded hashes, and the lists they print
+equal the list files (\S4; \dirn{archive/es7-2026-10-19/results/THMA20261201/logs/reprint.json}). For all $2{,}733$
+accepted rows the stored output of \cakelpr{} is exactly the line \texttt{s VERIFIED UNSAT}
+(\dirn{archive/es7-2026-10-19/results/THMA20261201/logs/cake_outputs.out}). For the fourfold folder, a restore from the
+owner's archive was tested on 1 December: the restored \cakelpr{} accepted the restored proof (CLEANUP20261130, \S2).
+
+\paragraph{Record files.} The following files list the verdicts text by text. The SHA-256 hashes of those of
+THMA20261201 are in the record's file \texttt{SHA256SUMS}; the initial digits are given here.
+\begin{itemize}
+\item \dirn{archive/es7-2026-10-19/results/THMA20261201/data/halfturn/list.txt} (\texttt{4c9a9463\dots}): the $2{,}345$
+half-turn members, as the printer lists them.
+\item \dirn{archive/es7-2026-10-19/results/THMA20261201/data/halfturn/results.jsonl} (\texttt{502268cd\dots}): one row
+per run, the $2{,}345$ accepted ones and the $14$ REJECTED ones, with the member, the printer's arguments, the hash, size
+and header of the text, the hashes and sizes of the proof as \cakelpr{} read it and as kept, the size of the untrimmed
+proof, the times of CaDiCaL and \cakelpr{}, the heap given to \cakelpr{}, the verdict line and the time.
+\item \dirn{archive/es7-2026-10-19/results/THMA20261201/data/halfturn/unknown.jsonl} (\texttt{66c046bf\dots}): the $12$
+runs UNKNOWN; \dirn{archive/es7-2026-10-19/results/THMA20261201/data/halfturn/check2.jsonl} (\texttt{355a60d4\dots}): the
+second checks; \dirn{archive/es7-2026-10-19/results/THMA20261201/data/halfturn/cake14}: the outputs of the $14$ runs of
+1 December.
+\item The same for the threefold texts and the fivefold text, in the folder
+\dirn{archive/es7-2026-10-19/results/THMA20261201/data/threefold}: the files \texttt{list1.txt}
+(\texttt{e8d3bd2c\dots}), \texttt{results.jsonl} (\texttt{9acbfbf5\dots}), \texttt{results\_five.jsonl}
+(\texttt{c0271c30\dots}) and \texttt{check2.jsonl} (\texttt{54cf662b\dots}); the last file holds the second checks of both
+families.
+\item \dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold/out}: the files \texttt{certify.jsonl} (hashes of text
+and proof, verdict line, time), \texttt{cut478.cake.out}, \texttt{cut478.leanlrat.out} and \texttt{e3\_check.out}.
+\end{itemize}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Where the proofs are kept}\label{sec:II-A.storage}
+
+In the four ways of Section~\ref{sec:S-CERT.storage}, the $2{,}734$ proofs of this appendix are kept as follows.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{In Git}: none of the proof files. The fivefold proof is in Git only in the renumbered form of the Lean data
+of FIVELEAN20261201, which the kernel checks (Section~\ref{sec:S-CERT.storage}, item~(i)).
+\item \emph{In a release}: none.
+\item \emph{On the owner's storage}: all of them. The half-turn proofs are in the work directory of the half-turn
+campaign on the project's Linux workstation, the threefold and fivefold proofs in that of the threefold campaign, and
+the fourfold proof in the work directory of FORMAL20261122\slash fourfold (THMA20261201, \S8, and its join program, which
+reads the kept fivefold proof there; FORMAL20261122\slash fourfold, \S7). Copies of these work directories are in the
+owner's private Google Drive archive, as the folders \texttt{formalize-20261122/halfturn} ($16$ parts,
+$34{,}263{,}445{,}728$ bytes of archive), \texttt{formalize-20261122/threefold} ($1$ part, $1{,}008{,}333{,}710$ bytes)
+and \texttt{formalize-20261122/fourfold} ($1$ part, $26{,}433{,}547$ bytes). Each was uploaded on 1 December 2026,
+audited and read back in full, with the hash of every member equal to the manifest (CLEANUP20261130, \S\S1--2; file
+\dirn{archive/es7-2026-10-19/results/CLEANUP20261130/data/folders.tsv}). These folders were not among those deleted
+on 2 December 2026, so, as of that record, the proofs are on the workstation and in the archive (CLEANUP20261130, head
+and \S4).
+\item \emph{Deleted}: none. No label of rows C1--C5 and C7 rests on recorded verdicts.
+\end{enumerate}
+The texts are not stored in the repository: the printers print them again, and the recorded hashes identify them
+(THMA20261201, \S8; FORMAL20261122\slash fourfold, \S7). None of the proofs is public. RESULTS.md calls them ``proofs
+kept'' (rows C1--C3) and ``proof kept'' (row C5); a public deposit is an open item for the author~\cite{Supp}.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Other certified formulas named in rows C4 and C5}\label{sec:II-A.other}
+
+The Status cells of rows C4 and C5 of RESULTS.md also name certified formulas that the theorems of
+Sections~\ref{sec:II-3}--\ref{sec:II-8} do not use: for row C4, the formula \texttt{twin-base 5 7 7}
+(\texttt{326758c6\dots}) of FORMAL20261122\slash fivefold, the hypothesis of an earlier Lean theorem, and the layer-form
+formula \texttt{c5\_n35L} (\texttt{90dea1cf\dots}); for row C5, the layered formula with six cuts \texttt{c4\_n32L\_cuts}
+(\texttt{2aa18f1e\dots}). The last two were certified again on 25 November 2026 with the build
+\texttt{c14ff498\dots} (RECERT20261125), and their proofs are among the three proofs of that record that exist only in
+the owner's Drive archive since 2 December 2026 (Section~\ref{sec:S-CERT.storage}). Appendix~\ref{sec:II-C} describes
+these formulas with their labels.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{What this appendix does not show}\label{sec:II-A.limits}
+
+\begin{remark}[limits]\label{rem:II-A.limits}
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+\item The Lean kernel checks that the verdicts imply the theorems; it does not check the verdicts, with one exception:
+the refutation of the clause list of the fivefold text, which FIVELEAN20261201 checks in the kernel. The other verdicts
+rest on \cakelpr{}, trust item (E2); item (E3) was tested on all $2{,}733$ texts of THMA20261201 and on the fourfold text,
+and is not proved; item (E1) was checked by compiled code (Definition~\ref{def:S-VERDICT.trust},
+Table~\ref{tab:S-VERDICT.trust} and Remark~\ref{rem:S-VERDICT.e3}).
+\item The second checks are not the certificates. They ran as compiled code, and for THMA20261201 on copies of the
+proofs renumbered by a program that is not trusted (Section~\ref{sec:S-VERDICT.second} and
+Remark~\ref{rem:S-VERDICT.secondcaveats}).
+\item The numbers $2{,}345$ and $387$ are lengths of printed lists, in part evaluated in the kernel by control files
+(Remark~\ref{rem:II-A.counts}); the end theorems do not state them.
+\item The proofs are not public. The archive copy is, in the record's words, ``one copy at one provider; nothing checks
+the data again after today'' (CLEANUP20261130, \S8); the proofs of this appendix also have the workstation copies of
+item~(iii) of Section~\ref{sec:II-A.storage}. Of the three archive folders, only that of the fourfold text was restored
+and its proof checked again; the others were read back and compared by hash.
+\item No person has reviewed the campaigns, their programs or the Lean files that use their verdicts (THMA20261201,
+\S9; FORMAL20261122\slash fourfold, head; FIVELEAN20261201, head; ROWC7LEAN20261201, head).
+\end{enumerate}
+\end{remark}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.73\linewidth}@{}}
+\toprule
+notion & Lean counterpart\\
+\midrule
+Definition~\ref{def:II-A.half} (half-turn family) & the hypothesis \lean{Ang.HalfVerdicts}; the instance
+\lean{Ang.half}; the lists \lean{Ang.hullShapes}, \lean{Ang.secondLayers} ($\Sigma(a)$), \lean{Ang.canonSecond}
+($\Sigma^{\mathrm c}(a)$, with \lean{Ang.reflL}), \lean{Ang.canonHex} ($X^{\mathrm c}$), \lean{Ang.canonHull}; the clause
+lists \lean{Ang.topCover}, \lean{Ang.secondCover}, \lean{Ang.secondPiece}, \lean{Ang.hexPiece}, built from
+\lean{Ang.halfBase} (\lean{Ang.Par.baseCl2}), \lean{Ang.Par.layerUnits}, \lean{Ang.Par.notLayer}, \lean{Ang.Par.edgeCl},
+\lean{Ang.Par.startCl}; the texts \lean{HT.textOf} with \lean{Ang.halfBound}; the printer \texttt{ht34}
+(\dirn{archive/es7-2026-10-19/results/THMA20261201/src/Ang/PrintMain.lean})\\
+Definition~\ref{def:II-A.three} (threefold family) & the hypothesis \lean{Tri.TextsOk}; the job list \lean{Tri.triJobs},
+with \lean{Tri.needJobs} ($J_d$), \lean{Tri.deepTri}, \lean{Tri.jobCl}; the instance \lean{Tri.tri33}; the lists
+\lean{Tri.hullShapes}, \lean{Tri.canonHull}, \lean{Tri.canonSecond}, \lean{Tri.layersOf} ($\Lambda$); the clause lists
+\lean{Tri.topCover}, \lean{Tri.nextCover} (covers), \lean{Tri.node} (nodes), built from \lean{Tri.triBase},
+\lean{Tri.unitsOf}, \lean{Tri.Par.layerUnits}, \lean{Tri.Par.notLayer}, \lean{Tri.Par.edgeCl}, \lean{Tri.Par.startCl}; the
+texts \lean{Tri.textT} (with \lean{Tri.simpC}) and \lean{Tri.triBound}; the printer \texttt{tri33}
+(\dirn{archive/es7-2026-10-19/results/THMA20261201/src/Tri/PrintMain.lean})\\
+Definition~\ref{def:II-A.five} (fivefold text) & the clause list \lean{Tri.fiveAll} of the instance \lean{Tri.five35};
+the text \lean{Tri.textT} with \lean{Tri.fiveBound}; the hypothesis is the field \texttt{five} of \lean{ThmA.Verdicts}
+and the hypothesis of \lean{Tri.Geo.fivefold35_of_text}; the printer \texttt{five35}
+(\dirn{archive/es7-2026-10-19/results/THMA20261201/src/Tri/FiveMain.lean})\\
+Definition~\ref{def:II-A.four} (fourfold text) & the text \lean{EncB.Cut4.cutText} of \lean{EncB.Cut4.encCut}
+(\lean{EncB.Cut4.encodeOf}) of the clause list \lean{EncB.Cut4.genCut}, which is \lean{EncB.genCoded} followed by the
+clauses \lean{EncB.Cut4.Cut.clause} of \lean{EncB.Cut4.cuts}; the hypothesis is written out in
+\lean{EncB.Cut4.fourfold_heptagon_of_text}; the printer \texttt{cut478}\\
+Definition~\ref{def:II-A.sets} (verdict sets) & $\mathsf H(d)$: \lean{Five.Verdicts}; $\mathsf H^{+5}(d)$:
+\lean{ThmA.Verdicts}; $\mathsf H^{+4}(d)$ and $\mathsf H^{+4,5}(d)$: the two hypotheses of \lean{Five.rowC7} and of
+\lean{RowC7.rowC7}; the text form $\operatorname{UNSAT}_{\mathrm{text}}$: \lean{HT.TextUnsat}\\
+\bottomrule
+\end{tabular}
+\caption{Lean counterparts of Definitions~\ref{def:II-A.half}--\ref{def:II-A.sets}. The declarations are in the records
+THMA20261201 (namespaces \lean{Ang}, \lean{Tri}, \lean{HT}, \lean{ThmA}), FIVELEAN20261201 (\lean{Five}),
+ROWC7LEAN20261201 (\lean{RowC7}), FORMAL20261122\slash fourfold (\lean{EncB.Cut4}) and ENCBLEAN
+(\lean{EncB.genCoded}).}
+\label{tab:II-A.map}
+\end{table}

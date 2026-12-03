@@ -1,0 +1,595 @@
+% II-7.tex -- Paper II, unit II-7: the fourfold class (RESULTS.md row C5). Encoder B at (m,K,t) = (4,7,8), from the
+% shared block S-ENCB (included in this unit), plus the clauses of 1,479 realizability cuts whose validity the Lean
+% kernel checks, and one CERTIFIED verdict on the printed formula.
+% Sources (repository main @ 997b1f3c9; R = archive/es7-2026-10-19/results): RESULTS.md rows C1, C5 and C7 (lines
+% 132, 136, 138) and the status-label legend; R/FORMAL20261122/fourfold (README.md sections 1-9; src/Geo4/Main4.lean,
+% src/Geo4/CutSound.lean, src/Geo4/RealCut.lean, src/EncB4/CutDefs.lean, CutSat.lean, OlitSome.lean, CutCompose.lean,
+% CutOk.lean, CutData.lean, CutMain.lean); R/ENCBLEAN (EncB/Satisfiable.lean, EncB/Coded.lean,
+% geo/ES8Geo/Capstone2.lean, geo/ES8Geo/Labelling.lean); R/LAYERLEAN/README.md; R/LEANLB7_20261126/LeanLB/Main7.lean;
+% R/SYMMAX/README.md; R/C4CUT/README.md; R/STATUS20261201/README.md (sections 3-4); R/CLEANUP20261130 (README section
+% 2, data/RESTORE.md); R/SYMLEAN/mirror/ReductionThreeClasses.lean (root_cases); inv/PLAN.md section 4.5 and register
+% items R-C5, R-C11b, R-C12; inv/CRITIC.md.
+% refs out: sec:II-3, sec:II-8, sec:II-A, sec:II-B, sec:II-C; labels of the blocks that unit II-2 includes:
+%   def:S-DEF.orient, def:S-DEF.rotation, def:S-DEF.symmetric, def:S-DEF.symmax, lem:S-DEF.order, lem:S-DEF.orient,
+%   def:S-VERDICT.text, def:S-VERDICT.forms, def:S-VERDICT.normal, lem:S-VERDICT.normal, lem:S-VERDICT.roundtrip,
+%   lem:S-VERDICT.bridge, def:S-VERDICT.trust, tab:S-VERDICT.trust, def:S-VERDICT.certified, sec:S-VERDICT.second,
+%   rem:S-VERDICT.limits, tab:S-VERDICT.map, sec:S-CERT, sec:S-CERT.storage.
+% Labels defined here: sec:II-7, sec:II-7.<name>, thm:II-7.1, cor:II-7.<name>, def:II-7.<name>, lem:II-7.<name>,
+%   prop:II-7.<name>, rem:II-7.<name>, tab:II-7.<name>; and, through \blockinput{S-ENCB}, the labels of that block.
+
+\section{The fourfold class: encoder~B with realizability cuts}\label{sec:II-7}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, not yet reviewed. This section was written on 4 December 2026 from the Lean sources and the records, but it has not been through the adversarial review (mathematics and context) that the shared sections passed: the review was paused to conserve usage. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section treats row C5 of the index \dirn{RESULTS.md}: point sets with a fourfold rotational symmetry. We prove,
+in the form that is checked in Lean modulo one CERTIFIED verdict, that every set of at least $29$ points in general
+position that is invariant under the rotation by $\pi/2$ about some point contains $7$ points in convex position
+(Theorem~\ref{thm:II-7.1}). The same follows for every rotation of order~$4$ (Corollary~\ref{cor:II-7.order4}), and,
+with the $28$-point set of row~C7, $N_{\mathrm{rot}}(4,7)=28$ (Corollary~\ref{cor:II-7.value}). Here $\rho_{c,\theta}$
+is the rotation by $\theta$ about $c$ (Definition~\ref{def:S-DEF.rotation}), and the verdict hypothesis
+$\operatorname{UNSAT}_{\mathrm{text}}$ is that of Definition~\ref{def:S-VERDICT.forms}.
+
+The proof has three parts. First, a set as in the theorem without $7$ points in convex position would contain a set of
+exactly $32$ points with the same symmetry and without the centre, the union of its eight outermost convex layers
+(Lemmas~\ref{lem:II-7.centre} and~\ref{lem:II-7.reduction}). Second, such a $32$-point set would give a model of
+encoder~B at $(m,K,t)=(4,7,8)$ (Section~\ref{sec:S-ENCB}) in which all clauses of encoder~B are true. These clauses
+alone do not decide the case: a CaDiCaL run reports the formula $F_B(4,7,8)$ satisfiable (computational evidence,
+Section~\ref{sec:S-ENCB}), which the record of this row attributes to the fact that ``it has few chirotope axioms''
+(\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold}, \S2). The formula of row C5 therefore adds the clauses
+of $1{,}479$ \emph{realizability cuts}: sign conditions that no set of points satisfies, each justified by a
+three-term Grassmann--Pl\"ucker relation or by a biquadratic final polynomial, and each checked by the Lean kernel
+(Section~\ref{sec:II-7.cuts}). Third, this formula, printed as a DIMACS text by a program defined in Lean, is
+unsatisfiable. This last fact is the one verdict: it is CERTIFIED by \cakelpr{} and is a hypothesis of the Lean
+theorem (Sections~\ref{sec:II-7.formula} and~\ref{sec:II-7.cert}). Everything else is a Lean theorem of the record
+FORMAL20261122\slash fourfold or of the record ENCBLEAN, whose Lean development of encoder~B the former uses
+unchanged.
+
+\paragraph{Credit.} For $32$ points the statement is due to Subercaseaux, Mackey, Qian and Heule~\cite[\S6.2]{SMQH25}.
+In the words of RESULTS.md, row C5: ``The statement is due to Subercaseaux, Mackey, Qian and Heule (arXiv:2506.00224,
+\S6.2); this record adds its Lean check''. The record C4CUT, an earlier certificate of this case in the project, says that
+they ``state this and observe that all solutions of their model have one of six inner 12-point patterns. The statement
+and the six-pattern observation are theirs'', and that ``Their last step, that none of the six patterns is
+realizable, is stated without a method in arXiv v1''
+(\dirn{archive/es7-2026-10-19/results/C4CUT/README.md}). For the value $28$, the record SYMMAX writes ``the statement
+is theirs; our file is an explicit realization'' and notes that ``they also report realizable 28-point restrictions''
+(\dirn{archive/es7-2026-10-19/results/SYMMAX/README.md}). Biquadratic final polynomials are a method of Bokowski and
+Richter~\cite{BR90}. The record of this row says: ``The GP/biquadratic method is C4CUT's, the encoder is ENCBLEAN's.''
+(\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold}, \S6.) The origin of encoder~B and the credit for
+symmetric SAT encodings are given in Section~\ref{sec:S-ENCB}.
+
+\begin{theorem}[fourfold sets, from one verdict]\label{thm:II-7.1}
+Let $s_{\mathrm{C5}}$ be the printed text of Definition~\ref{def:II-7.formula} below, and assume
+$\operatorname{UNSAT}_{\mathrm{text}}(s_{\mathrm{C5}})$: every clause list that the reference parser reads from
+$s_{\mathrm{C5}}$ is unsatisfiable. Let $c$ be a point, and let $S$ be a finite set of at least $29$ points in general
+position that is invariant under the rotation $\rho_{c,\pi/2}$. Then $S$ contains $7$ points in convex position.
+\end{theorem}
+\statusline{\LeanCheckedModulo{one CERTIFIED verdict} since 30 Nov (RESULTS.md, row C5), with ``formula \texttt{cut478}
+(254f0686\ldots, CaDiCaL 2.1.3, \cakelpr{} \texttt{s VERIFIED UNSAT}, proof kept; the same proof accepted by Lean core's
+LRAT checker)'' (same row); trust items (E1)--(E6), (E3) tested, not proved
+(Definition~\ref{def:S-VERDICT.trust}); the proof is kept outside Git and is not public
+(Section~\ref{sec:II-7.cert})}{\lean{EncB.Cut4.fourfold_heptagon_of_text}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold}}
+
+The proof is given in Section~\ref{sec:II-7.proof}, after encoder~B, the cuts and the formula have been described.
+Row C1 (Theorem~A) does not use this theorem: its $2{,}732$ verdicts are those of rows C2 and C3, and row C7 counts
+``the verdicts of C1 (2,732) and of C5 (1)'' (RESULTS.md, rows C1 and C7). In the reduction of Theorem~A
+(Section~\ref{sec:II-3}) a rotation of even order is handled through the half-turn about the same centre, which is one
+of its powers.
+
+\blockinput{S-ENCB}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Realizability cuts}\label{sec:II-7.cuts}
+
+From now on $m=4$, $K=7$ and $t=8$ in the notation of Section~\ref{sec:S-ENCB}, so that $u=\pi/2$; for a point $c$ we
+write $\rho=\rho_{c,\pi/2}$. A cut lists the orientation signs of some triples of labels; its clause says that not all
+of these signs occur. The cuts are stated for numbers that stand for labels.
+
+\begin{definition}[codes, relations and cuts]\label{def:II-7.cuts}
+A \emph{code} is a natural number $x<32$; its \emph{label} is $\mathrm{lab}(x)=(\lfloor x/4\rfloor,\,x\bmod4)$, the
+label of layer $\lfloor x/4\rfloor$ and sector $x\bmod4$ (Definition~\ref{def:S-ENCB.config} with $m=4$ and $t=8$).
+The map $\mathrm{lab}$ is a bijection from the codes onto the labels. A \emph{bracket} is a set of three codes. A
+\emph{sign} is $+$ or $-$; signs are multiplied as the numbers $1$ and $-1$. A \emph{signed triple} $(x,y,z;\sigma)$
+consists of three natural numbers $x,y,z$ and a sign~$\sigma$.
+\begin{enumerate}[label=(\alph*)]
+\item For natural numbers $x_0,\dots,x_4$ and signs $\sigma_0,\dots,\sigma_5$, the \emph{relation anchored at $x_0$}
+has the six signed triples
+\[
+(x_0,x_1,x_2;\sigma_0),\ (x_0,x_3,x_4;\sigma_1),\ (x_0,x_1,x_3;\sigma_2),\ (x_0,x_2,x_4;\sigma_3),\
+(x_0,x_1,x_4;\sigma_4),\ (x_0,x_2,x_3;\sigma_5)
+\]
+and three \emph{products}: $\Pi_0$, formed by $\{x_0,x_1,x_2\}$ and $\{x_0,x_3,x_4\}$; $\Pi_1$, formed by $\{x_0,x_1,x_3\}$
+and $\{x_0,x_2,x_4\}$; and $\Pi_2$, formed by $\{x_0,x_1,x_4\}$ and $\{x_0,x_2,x_3\}$. Its \emph{product signs} are
+$\varepsilon_0=\sigma_0\sigma_1$, $\varepsilon_1=-\sigma_2\sigma_3$ and $\varepsilon_2=\sigma_4\sigma_5$.
+\item A \emph{Grassmann--Pl\"ucker cut} consists of natural numbers $x_0,\dots,x_4$ and signs
+$\sigma_0,\dots,\sigma_5$; its signed triples are the six of the relation in~(a). It is \emph{valid} if
+$x_0,\dots,x_4$ are pairwise distinct codes and $\varepsilon_0=\varepsilon_1=\varepsilon_2$.
+\item A \emph{row} consists of a natural number $w$, its \emph{weight}, natural numbers $x_0,\dots,x_4$, signs
+$\sigma_0,\dots,\sigma_5$, and natural numbers $\mu$ and $\mu'$; its signed triples are the six of the relation
+in~(a). It is \emph{valid} if $x_0,\dots,x_4$ are pairwise distinct codes, $w\ge1$, $\mu\le2$, $\mu'\le2$,
+$\mu\ne\mu'$, and $\varepsilon_\mu$ differs from each of the two other product signs. The \emph{bracket weights} of a
+valid row are $+w$ at each of the two brackets of $\Pi_\mu$ and $-w$ at each of the two brackets of $\Pi_{\mu'}$.
+\item A \emph{biquadratic cut} is a finite list of rows; its signed triples are those of its rows, row by row. It is
+\emph{valid} if it has at least one row, all its rows are valid, and for every bracket the sum of the bracket weights
+of all its rows at that bracket is~$0$.
+\end{enumerate}
+A \emph{cut} is a Grassmann--Pl\"ucker cut or a biquadratic cut.
+\end{definition}
+
+The record stores the six signs of a relation as the bits $0$ to $5$ of a natural number, bit value $1$ for $+$.
+Under the substitution of points $p_x$ for the codes and of $\orient(p_x,p_y,p_z)$ for a triple, the products are the
+terms of the three-term Grassmann--Pl\"ucker relation of Lemma~\ref{lem:II-7.real}(a), and $\varepsilon_i$ is the sign
+that the listed signs give to the $i$-th term, the middle one with its minus sign. A Grassmann--Pl\"ucker cut lists
+signs under which the three terms have one sign. A row lists signs under which the term $\mu$ has the sign that the
+two others do not have, so that it is larger in absolute value than each of them; a biquadratic cut is a weighted list
+of such rows in which every bracket occurs with total weight~$0$. These are biquadratic final polynomials in the sense
+of Bokowski and Richter~\cite{BR90}, written here in the additive form in which the Lean proof uses them.
+
+\begin{lemma}[real relations]\label{lem:II-7.real}
+Let $f$ map the natural numbers to points, and write $[xyz]=\orient(f(x),f(y),f(z))$.
+\begin{enumerate}[label=(\alph*)]
+\item For all $x_0,\dots,x_4$: $[x_0x_1x_2][x_0x_3x_4]-[x_0x_1x_3][x_0x_2x_4]+[x_0x_1x_4][x_0x_2x_3]=0$.
+\item Let $t_0,t_1,t_2$ be nonzero real numbers with $t_0+t_1+t_2=0$. They do not all have the same sign; and if the
+sign of $t_0$ differs from the signs of $t_1$ and $t_2$, then $|t_1|<|t_0|$ and $|t_2|<|t_0|$.
+\item Let a row have pairwise distinct codes $x_0,\dots,x_4$, indices $\mu\ne\mu'$ in $\{0,1,2\}$, and product sign
+$\varepsilon_\mu$ different from the two other product signs. If $[xyz]$ is nonzero and has the sign $\sigma$ for each
+of its six signed triples $(x,y,z;\sigma)$, then
+$\log|[\beta_1]|+\log|[\beta_2]|>\log|[\beta_3]|+\log|[\beta_4]|$, where $\beta_1,\beta_2$ are the brackets of $\Pi_\mu$,
+$\beta_3,\beta_4$ those of $\Pi_{\mu'}$, and $|[\beta]|=|[xyz]|$ for the bracket $\beta=\{x,y,z\}$.
+\item Let $g$ assign a real number to every bracket, and let $r_1,\dots,r_n$, $n\ge1$, be valid rows whose bracket
+weights sum to $0$ at every bracket. Then it is not the case that
+$w_i\bigl(g(\beta^i_1)+g(\beta^i_2)-g(\beta^i_3)-g(\beta^i_4)\bigr)>0$ for every $i$, where $w_i$ is the weight of
+$r_i$, $\beta^i_1,\beta^i_2$ are the brackets of its product $\Pi_\mu$ and $\beta^i_3,\beta^i_4$ those of its product
+$\Pi_{\mu'}$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{EncB.Cut4.fourfold_heptagon_of_text}, row C5); part~(b) is two
+declarations, part~(c) uses \lean{EncB.Cut4.absK_key3} for the fact that $|[xyz]|$ depends only on the bracket, and
+part~(d) is stated in Lean for any real function of the base-32 keys of the brackets}{(a) \lean{EncB.Cut4.oc_gp};
+(b) \lean{EncB.Cut4.three_same}, \lean{EncB.Cut4.three_min}; (c) \lean{EncB.Cut4.row_log_lt},
+\lean{EncB.Cut4.absK_key3}; (d) \lean{EncB.Cut4.bq_false}, \lean{EncB.Cut4.evalC_coeffs},
+\lean{EncB.Cut4.evalC_zero}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold}}
+
+\begin{proof}
+(a) For vectors $A,B,V$ of the plane, $\det(A,B)\,V=\det(V,B)\,A+\det(A,V)\,B$: in the first coordinate the right-hand
+side is $(V_xB_y-V_yB_x)A_x+(A_xV_y-A_yV_x)B_x=V_x(A_xB_y-A_yB_x)$, and in the second it is
+$(V_xB_y-V_yB_x)A_y+(A_xV_y-A_yV_x)B_y=V_y(A_xB_y-A_yB_x)$. Let $A=f(x_1)-f(x_0)$, $B=f(x_2)-f(x_0)$, $V=f(x_3)-f(x_0)$
+and $E=f(x_4)-f(x_0)$. Since $\det$ is linear in its first argument, applying $\det(\cdot,E)$ gives
+$\det(A,B)\det(V,E)=\det(V,B)\det(A,E)+\det(A,V)\det(B,E)$. As $\orient(p,q,r)=\det(q-p,r-p)$
+(Definition~\ref{def:S-DEF.orient}), this reads $[x_0x_1x_2][x_0x_3x_4]=-[x_0x_2x_3][x_0x_1x_4]+[x_0x_1x_3][x_0x_2x_4]$,
+which is the claim.
+
+(b) Three positive numbers have a positive sum, and three negative numbers a negative one. If $t_0<0<t_1,t_2$, then
+$|t_0|=-t_0=t_1+t_2$ exceeds $t_1=|t_1|$ and $t_2=|t_2|$; the case $t_0>0>t_1,t_2$ follows by replacing each $t_i$ by
+$-t_i$.
+
+(c) Put $t_0=[x_0x_1x_2][x_0x_3x_4]$, $t_1=-[x_0x_1x_3][x_0x_2x_4]$ and $t_2=[x_0x_1x_4][x_0x_2x_3]$. Each factor is
+nonzero with its listed sign, so $t_i$ is nonzero with the sign $\varepsilon_i$, and $t_0+t_1+t_2=0$ by~(a). The sign of
+$t_\mu$ differs from those of the other two terms, so by~(b), applied to the three terms with $t_\mu$ in the first place,
+$|t_{\mu'}|<|t_\mu|$. By Lemma~\ref{lem:S-DEF.orient}(a), $|[xyz]|$ does not change when $x,y,z$ are permuted, so
+$|[\beta]|$ is well defined, and $|t_\nu|$ is the product of the values $|[\beta]|$ of the two brackets of $\Pi_\nu$. The
+logarithm is strictly increasing on $(0,\infty)$ and maps products to sums, which gives the claim.
+
+(d) Every row $r_i$ contributes $w_ig(\beta)$ for each of the two brackets $\beta$ of its $\Pi_\mu$ and $-w_ig(\beta)$ for
+each of the two brackets of its $\Pi_{\mu'}$, that is, its bracket weight at $\beta$ times $g(\beta)$. Hence
+\[
+\sum_{i=1}^n w_i\bigl(g(\beta^i_1)+g(\beta^i_2)-g(\beta^i_3)-g(\beta^i_4)\bigr)=\sum_\beta\Bigl(\sum_{i=1}^n
+(\text{bracket weight of } r_i \text{ at } \beta)\Bigr)g(\beta)=0,
+\]
+where $\beta$ runs over the finitely many brackets that occur. If every summand on the left were positive, the sum
+would be positive, since $n\ge1$.
+\end{proof}
+
+\begin{definition}[the clause of a cut]\label{def:II-7.clause}
+Let $o(a,b,d)$ be the orientation literal of Definition~\ref{def:S-ENCB.formula} for $m=4$ and $t=8$, where it is
+defined; it is a literal over the code of an orientation variable. For a signed triple $(x,y,z;\sigma)$ such that
+$o(\mathrm{lab}(x),\mathrm{lab}(y),\mathrm{lab}(z))$ is defined, let $\lambda(x,y,z;\sigma)$ be the negation of this
+literal if $\sigma=+$, and the literal itself if $\sigma=-$. The \emph{clause} $\operatorname{cl}(Z)$ of a cut $Z$ is
+obtained from the list of the literals $\lambda(x,y,z;\sigma)$ of those signed triples of $Z$, in their order, for
+which the orientation literal is defined, by removing every occurrence of a literal except the last.
+\end{definition}
+
+Under the intended assignment of a model, $o(a,b,d)$ is true exactly when $\chi(a,b,d)$ holds
+(Lemma~\ref{lem:S-ENCB.olit}(b)). So $\lambda(x,y,z;\sigma)$ is true exactly when the truth value of
+$\chi(\mathrm{lab}(x),\mathrm{lab}(y),\mathrm{lab}(z))$ is not the one that $\sigma$ names ($+$ for true), and
+$\operatorname{cl}(Z)$ says that not all signed triples of $Z$ have their listed signs. A literal that is undefined
+would be missing from the clause, which would then exclude more; the next lemma shows that this does not happen for
+valid cuts.
+
+\begin{lemma}[a false cut clause forces the listed signs]\label{lem:II-7.forced}
+Let $Z$ be a valid cut.
+\begin{enumerate}[label=(\alph*)]
+\item For every signed triple $(x,y,z;\sigma)$ of $Z$, the numbers $x,y,z$ are pairwise distinct codes, the labels
+$\mathrm{lab}(x),\mathrm{lab}(y),\mathrm{lab}(z)$ are pairwise distinct, and
+$o(\mathrm{lab}(x),\mathrm{lab}(y),\mathrm{lab}(z))$ is defined; so $\lambda(x,y,z;\sigma)$ is a literal of
+$\operatorname{cl}(Z)$.
+\item Let $(\chi,\prec)$ be a model of type $(4,7,8)$ (Definition~\ref{def:S-ENCB.model}) with intended assignment
+$\tau$ (Definition~\ref{def:S-ENCB.assign}). If no literal of $\operatorname{cl}(Z)$ is true under $\tau$, then for
+every signed triple $(x,y,z;\sigma)$ of $Z$, $\chi(\mathrm{lab}(x),\mathrm{lab}(y),\mathrm{lab}(z))$ holds if
+$\sigma=+$ and fails if $\sigma=-$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{EncB.Cut4.fourfold_heptagon_of_text}, row C5). The step of~(a) that the
+orientation literal of three distinct labels is defined, which the proof of Lemma~\ref{lem:S-ENCB.olit}(b) gives as a
+written proof for general $(m,t)$, is Lean-checked here for $(m,t)=(4,8)$}{\lean{EncB.Cut4.trips_ok},
+\lean{EncB.Cut4.lab_inj}, \lean{EncB.Cut4.lab_ptOk}, \lean{EncB.Cut4.olit_isSome}, \lean{EncB.Cut4.litOf_eq},
+\lean{EncB.Cut4.chi_of_clause_false}; \lean{EncB.olitSpec} (ENCBLEAN)}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold};
+\dirn{archive/es7-2026-10-19/results/ENCBLEAN}}
+
+\begin{proof}
+(a) The signed triples of $Z$ are triples of the relation of a valid Grassmann--Pl\"ucker cut or of a valid row, whose
+numbers $x_0,\dots,x_4$ are pairwise distinct codes; every triple of the relation consists of three of them. Two
+different codes have different labels, since $x=4\lfloor x/4\rfloor+(x\bmod4)$. For three distinct labels the
+orientation literal is defined: the representative $\gamma$ of the set of the three labels is one of the sorted lists
+of their rotations, so a first entry as in Definition~\ref{def:S-ENCB.formula} exists, and $\gamma$ consists of three
+distinct labels and represents an orbit of $3$-element sets of labels, so that $v_\gamma$ is an orientation variable.
+Hence $\lambda(x,y,z;\sigma)$ is in the list of Definition~\ref{def:II-7.clause}, and removing repetitions keeps one
+occurrence of it.
+
+(b) Let $(x,y,z;\sigma)$ be a signed triple of $Z$ and $a=\mathrm{lab}(x)$, $b=\mathrm{lab}(y)$, $d=\mathrm{lab}(z)$.
+By~(a), $\lambda(x,y,z;\sigma)$ is a literal of $\operatorname{cl}(Z)$, so it is false under $\tau$. If $\sigma=-$, it
+is $o(a,b,d)$, and by Lemma~\ref{lem:S-ENCB.olit}(b) $\chi(a,b,d)$ fails. If $\sigma=+$, it is the negation of
+$o(a,b,d)$, so $o(a,b,d)$ is true under $\tau$ and $\chi(a,b,d)$ holds.
+\end{proof}
+
+\begin{lemma}[soundness of valid cuts]\label{lem:II-7.sound}
+Let $T$ be a finite set in general position and $c$ a point with $c\notin T$. Let $\mathcal L$ be a polar labelling of
+$8$ layers of $T$ about $c$ (Definition~\ref{def:S-ENCB.polar}, with $m=4$), and let $(\chi,\prec)$ be a model of type
+$(4,7,8)$ with $\chi=\chi_{\mathcal L}$ and intended assignment $\tau$. Then for every valid cut $Z$ some literal of
+$\operatorname{cl}(Z)$ is true under $\tau$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{EncB.Cut4.fourfold_heptagon_of_text}, row C5; the record pins its axioms,
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound})}{\lean{EncB.Cut4.cut_clause_holds},
+\lean{EncB.Cut4.posB_of_chi}, \lean{EncB.Cut4.oc_pL_ne_zero}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold}}
+
+\begin{proof}
+Suppose that no literal of $\operatorname{cl}(Z)$ is true under $\tau$. Let $P$ be the label map of $\mathcal L$, put
+$f(x)=P(\mathrm{lab}(x))$ for every natural number $x$, and write $[xyz]$ as in Lemma~\ref{lem:II-7.real}. Let
+$(x,y,z;\sigma)$ be a signed triple of $Z$. By Lemma~\ref{lem:II-7.forced}, the labels of $x,y,z$ are pairwise distinct,
+and $\chi_{\mathcal L}(\mathrm{lab}(x),\mathrm{lab}(y),\mathrm{lab}(z))$, which is the truth value of $[xyz]>0$
+(Definition~\ref{def:S-ENCB.polar}), holds if $\sigma=+$ and fails if $\sigma=-$. By
+Lemma~\ref{lem:S-ENCB.labelmap}(c), which applies as $m=4\ge3$, $c\notin T$ and $T$ is in general position,
+$[xyz]\ne0$. So $[xyz]$ is nonzero and has the sign~$\sigma$, for every signed triple $(x,y,z;\sigma)$ of~$Z$.
+
+If $Z$ is a Grassmann--Pl\"ucker cut with $x_0,\dots,x_4$ and $\sigma_0,\dots,\sigma_5$, the three terms
+$t_0=[x_0x_1x_2][x_0x_3x_4]$, $t_1=-[x_0x_1x_3][x_0x_2x_4]$ and $t_2=[x_0x_1x_4][x_0x_2x_3]$ are nonzero with the signs
+$\varepsilon_0$, $\varepsilon_1$, $\varepsilon_2$, which are equal because $Z$ is valid; and $t_0+t_1+t_2=0$ by
+Lemma~\ref{lem:II-7.real}(a). This contradicts Lemma~\ref{lem:II-7.real}(b).
+
+If $Z$ is a biquadratic cut with rows $r_1,\dots,r_n$, let $g(\beta)=\log|[\beta]|$ for every bracket $\beta$ with
+$[\beta]\ne0$, and $g(\beta)=0$ otherwise. Every row $r_i$ is valid, and its six signed triples are signed triples
+of~$Z$, so by Lemma~\ref{lem:II-7.real}(c) and $w_i\ge1$ the $i$-th summand of Lemma~\ref{lem:II-7.real}(d) is
+positive, for every~$i$. Since $Z$ is valid, $n\ge1$ and the bracket weights of its rows sum to $0$ at every bracket,
+which contradicts Lemma~\ref{lem:II-7.real}(d).
+\end{proof}
+
+\begin{lemma}[the cuts of the record are valid]\label{lem:II-7.valid}
+Let $\Gamma$ be the list of cuts of the record FORMAL20261122\slash fourfold: $1{,}473$ Grassmann--Pl\"ucker cuts
+followed by $6$ biquadratic cuts. Every cut of $\Gamma$ is valid.
+\end{lemma}
+\statusline{Lean-checked: \texttt{decide +kernel}, an evaluation by the Lean kernel; the record reports the axiom
+\lean{propext} only and $24$\,s of kernel time (FORMAL20261122\slash fourfold, \S2); as part of
+\lean{EncB.Cut4.fourfold_heptagon_of_text}, row C5. The evaluation shows that every entry of the list passes the
+check; the counts $1{,}473$ and $6$ (with $1{,}479$ in all) are those of RESULTS.md, row C5, and of the record}{\lean{EncB.Cut4.cuts_ok}; the data
+\lean{EncB.Cut4.gpData}, \lean{EncB.Cut4.bqData}, \lean{EncB.Cut4.cuts}; the checker
+\lean{EncB.Cut4.Cut.ok}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold}}
+
+\begin{proof}
+The record defines in Lean a Boolean function of a cut that implements Definition~\ref{def:II-7.cuts}(b)--(d): it
+checks that the five numbers of a relation are less than $32$ and pairwise distinct, computes the product signs from
+the bits of the stored sign word, compares them, checks the weight and the two indices of every row, and, for a
+biquadratic cut, adds up the bracket weights of all rows. For this it identifies a bracket $\{x,y,z\}$ with $x<y<z$ by
+the number $(32x+y)\cdot32+z$, which is injective on brackets, and it requires every sum to be $0$. The finite
+statement checked is that this function returns \emph{true} on every entry of the list $\Gamma$, which the record
+defines in a data module generated from the output of the search for the cuts (Remark~\ref{rem:II-7.search}); the
+Lean kernel evaluates it and confirms it. Lemma~\ref{lem:II-7.sound} is stated in Lean with exactly this Boolean
+function as its hypothesis of validity, so the evaluation is what that lemma needs. The record reports $880$ rows in
+the six biquadratic cuts, $143$ to $152$ per cut, with largest weight $346{,}124$
+(FORMAL20261122\slash fourfold, \S2); the data are not reproduced here.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The formula of row C5 and its text}\label{sec:II-7.formula}
+
+\begin{definition}[the formula of row C5]\label{def:II-7.formula}
+Let $C_B$ be the clause list of $F_B(4,7,8)$ written over the codes of the variables, that is, before the renumbering
+of Definition~\ref{def:S-ENCB.formula}, and let $C_\Gamma$ be the list of the clauses $\operatorname{cl}(Z)$ of the
+cuts $Z$ of $\Gamma$, in the order of $\Gamma$. Let $C$ be $C_B$ followed by $C_\Gamma$. Let $\kappa$ be the list of
+codes that consists of the codes of the variables $Y(i,j)$ and $v_\gamma$ in the order of
+Definition~\ref{def:S-ENCB.formula}, followed by the further codes of the clauses of $C$ in the order of their first
+occurrence in $C$; it contains every code of $C$. Let $\nu$ be the length of $\kappa$. The
+\emph{formula of row C5} is the normalized renumbering $\Phi_{\mathrm{C5}}=C^\kappa$ of $C$
+(Definition~\ref{def:S-VERDICT.normal}): repeated literals are removed, tautological clauses are dropped, and the codes
+are replaced by their positions in~$\kappa$. Its \emph{printed text} is
+$s_{\mathrm{C5}}=\mathrm{text}(\nu,\Phi_{\mathrm{C5}})$ (Definition~\ref{def:S-VERDICT.text}).
+\end{definition}
+
+The list $\kappa$ is the numbering of Definition~\ref{def:S-ENCB.formula}, computed for $C$ instead of for the
+clauses of $F_B(4,7,8)$; the numbers of the variables are taken before the normalization. In Lean, $s_{\mathrm{C5}}$ is
+defined as the string that the printer of the record ENCBLEAN computes from $\nu$, $\Phi_{\mathrm{C5}}$ and the empty
+list of cube literals; by theorems of that record this string equals $\mathrm{text}(\nu,\Phi_{\mathrm{C5}})$
+(Table~\ref{tab:S-VERDICT.map}). It is what the record's executable \texttt{cut478}, compiled from the Lean
+definitions, prints (Section~\ref{sec:II-7.cert}).
+
+\begin{lemma}[the text of row C5]\label{lem:II-7.text}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Every literal of $\Phi_{\mathrm{C5}}$ is nonzero and of absolute value at most $\nu$, and
+$\mathrm{parse}(s_{\mathrm{C5}})=(\nu,\Phi_{\mathrm{C5}})$.
+\item Let $\tau$ assign truth values to the variables of encoder~B, and read a literal over codes as the corresponding
+literal of the variable that the code stands for. If $\tau$ makes a literal true in every clause of $C$, then
+$\Phi_{\mathrm{C5}}$ is satisfiable. Hence, if $\operatorname{UNSAT}_{\mathrm{text}}(s_{\mathrm{C5}})$, no such
+$\tau$ exists.
+\item $\operatorname{UNSAT}_{\mathrm{text}}(s_{\mathrm{C5}})$ holds if and only if $\Phi_{\mathrm{C5}}$ is
+unsatisfiable.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked: (a) and (b) as part of \lean{EncB.Cut4.fourfold_heptagon_of_text}, row C5, (b) in the
+narrower Lean form of Lemma~\ref{lem:S-VERDICT.normal} for row C5, which is the form stated here; (c) as the separate
+theorem \lean{EncB.Cut4.text478_iff} of the same record, pinned with the standard axioms, which shows that the
+hypothesis of Theorem~\ref{thm:II-7.1} is not vacuous; the end theorem does not use
+it}{(a) \lean{EncB.Cut4.encodeOf_wf}, \lean{EncB.Cut4.parseDimacs_cutText}, through
+\lean{EncB.parseDimacs_renderCube_nil} (ENCBLEAN); (b) \lean{EncB.Cut4.dimacsSat_encodeOf},
+\lean{EncB.Cut4.dimacsSatisfiable_encodeOf}, \lean{EncB.Cut4.no_model_of_text}; (c)
+\lean{EncB.Cut4.text478_iff}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold}}
+
+\begin{proof}
+(a) $\kappa$ contains every code of $C$, so the bound is Lemma~\ref{lem:S-VERDICT.normal}, and the equation follows by
+Lemma~\ref{lem:S-VERDICT.roundtrip}(b). (b) The proof of Lemma~\ref{lem:S-VERDICT.normal}, applied to the predicate on
+codes that gives each code the value of its variable under $\tau$, yields an assignment that satisfies
+$C^\kappa=\Phi_{\mathrm{C5}}$; with~(a), $\operatorname{UNSAT}_{\mathrm{text}}(s_{\mathrm{C5}})$ excludes this.
+(c) is Lemma~\ref{lem:S-VERDICT.bridge}(c) with $L=G=\Phi_{\mathrm{C5}}$, by~(a).
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:II-7.1}, and two corollaries}\label{sec:II-7.proof}
+
+\begin{proposition}[the $32$-point form]\label{prop:II-7.32}
+Assume $\operatorname{UNSAT}_{\mathrm{text}}(s_{\mathrm{C5}})$. Let $c$ be a point and $T$ a set of $32$ points in
+general position with $c\notin T$ that is invariant under $\rho_{c,\pi/2}$. Then $T$ contains $7$ points in convex
+position.
+\end{proposition}
+\statusline{\LeanCheckedModulo{one CERTIFIED verdict}, the verdict of Theorem~\ref{thm:II-7.1} (as part of
+\lean{EncB.Cut4.fourfold_heptagon_of_text}, row C5; the record also pins it as a theorem of its own, with the standard
+axioms); trust items (E1)--(E6), (E3) tested, not proved; the proof of the verdict is kept outside Git and is not
+public}{\lean{EncB.Cut4.fourfold32_of_text}, of the proposition
+\lean{EncB.Cut4.Fourfold32}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold}}
+
+\begin{proof}
+Suppose not. Then $T$ is a $(4,7,8)$-configuration about $c$ (Definition~\ref{def:S-ENCB.config}): it is finite, in
+general position, $c\notin T$, $\rho(T)\subseteq T$, $|T|=32=4\cdot8$, and no $7$ of its points are in convex
+position. By Lemma~\ref{lem:S-ENCB.labelling} ($m=4$ is even and $K=7\le8$), $T$ has a polar labelling $\mathcal L$ of
+$8$ layers about $c$. By Lemma~\ref{lem:S-ENCB.model} ($m=4\ge3$ is even and $4\le7\le8$), $(\chi_{\mathcal
+L},\prec_{\mathcal L})$ is a model of type $(4,7,8)$; let $\tau$ be its intended assignment. By
+Lemmas~\ref{lem:S-ENCB.angular} and~\ref{lem:S-ENCB.families} ($m=4$ is even and at least $2$), every clause of $C_B$
+has a literal that is true under $\tau$. By Lemma~\ref{lem:II-7.valid} every cut of $\Gamma$ is valid, so by
+Lemma~\ref{lem:II-7.sound}, applied with $(\chi,\prec)=(\chi_{\mathcal L},\prec_{\mathcal L})$, every clause of
+$C_\Gamma$ has a literal that is true under $\tau$. Thus $\tau$ makes a literal true in every clause of $C$, which
+Lemma~\ref{lem:II-7.text}(b) excludes.
+\end{proof}
+
+\begin{lemma}[the centre]\label{lem:II-7.centre}
+Let $m\ge1$ be even, let $S$ be a finite set in general position that is invariant under $\rho_{c,2\pi/m}$, and let
+$p\in S$ with $p\ne c$. Then $c\notin S$. In particular, a finite set of at least two points in general position that
+is invariant under $\rho_{c,\pi/2}$ does not contain~$c$.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{EncB.Cut4.fourfold_heptagon_of_text}, row C5); the general declaration is
+also in the record LAYERLEAN, whose label is ``Lean-checked''}{\lean{EncB.Cut4.centre_not_mem_four},
+\lean{ErdosSzekeres.LayerLemma.centre_not_mem_of_even}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold};
+\dirn{archive/es7-2026-10-19/results/ENCBLEAN/geo/ES8Geo/Capstone2.lean}; \dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+Suppose $c\in S$, and let $\rho=\rho_{c,2\pi/m}$. Applying the invariance $m/2$ times gives $q=\rho^{m/2}(p)\in S$. By
+Lemma~\ref{lem:S-DEF.order}(a), $\rho^{m/2}=\rho_{c,\pi}$, the half-turn about $c$, so $q=2c-p$. Since $p\ne c$, also
+$q\ne c$ and $q\ne p$. Moreover $\orient(p,c,q)=\det(c-p,\,2(c-p))=0$, so the three distinct points $p,c,q$ of $S$ lie
+on one line (Lemma~\ref{lem:S-DEF.orient}(b)), contrary to general position. For the last sentence take $m=4$; a set
+of at least two points has a point $p\ne c$.
+\end{proof}
+
+\begin{lemma}[reduction to exactly $t$ layers]\label{lem:II-7.reduction}
+Let $m\ge1$, $K\le2m$ and $t$ be natural numbers, and suppose that every finite set $T$ in general position with
+$|T|=mt$ that is invariant under $\rho_{c',2\pi/m}$ for some point $c'\notin T$ contains $K$ points in convex position.
+Let $S$ be a finite set in general position that is invariant under $\rho_{c,2\pi/m}$, with
+$|S\setminus\{c\}|>m(t-1)$, where $t-1$ is read as $0$ if $t=0$. Then $S$ contains $K$ points in convex position.
+\end{lemma}
+\statusline{Lean-checked (as part of \lean{EncB.Cut4.fourfold_heptagon_of_text}, row C5); the same declaration is in the
+record LAYERLEAN, whose label is ``Lean-checked''}{\lean{ErdosSzekeres.LayerLemma.convexNGon_of_layers}, with
+\lean{ErdosSzekeres.LayerLemma.card_peel}, \lean{ErdosSzekeres.LayerLemma.invariant_peel},
+\lean{ErdosSzekeres.LayerLemma.invariant_erase_centre},
+\lean{ErdosSzekeres.LayerLemma.minimalPeriod_rotAbout}}{\dirn{archive/es7-2026-10-19/results/ENCBLEAN/geo/ES8Geo/Capstone2.lean};
+\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+Let $\rho=\rho_{c,2\pi/m}$ and suppose that $S$ has no $K$ points in convex position. Let $S'=S\setminus\{c\}$. Then
+$S'$ is $\rho$-invariant: for $p\in S'$ we have $\rho(p)\in S$, and $\rho(p)\ne c$ because $\rho(c)=c$ and $\rho$ is
+injective. Also $c\notin S'$, and $S'$ has no $K$ points in convex position. By Lemma~\ref{lem:S-ENCB.layers}(c),
+applied to $S'$, $|\operatorname{peel}(S',t)|+mt=|S'|$. Let $T=S'\setminus\operatorname{peel}(S',t)$; as
+$\operatorname{peel}(S',t)\subseteq S'$, $|T|=mt$. The set $T$ is in general position, being a subset of $S$, and
+$c\notin T$. It is $\rho$-invariant: let $y\in T$; then $\rho(y)\in S'$. If $\rho(y)$ were in
+$\operatorname{peel}(S',t)$, then, since this set is $\rho$-invariant (shown in the proof of
+Lemma~\ref{lem:S-ENCB.layers}, paragraph ``Invariance of the peels''), it would contain
+$\rho^{m-1}(\rho(y))=\rho^m(y)=y$ (Lemma~\ref{lem:S-DEF.order}(a)), which is not the case. By the hypothesis, applied
+with $c'=c$, $T$ contains $K$ points in convex position, and they lie in $S$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:II-7.1}]
+Let $S$ and $c$ be as in the theorem. Since $|S|\ge29\ge2$, Lemma~\ref{lem:II-7.centre} gives $c\notin S$, so
+$|S\setminus\{c\}|=|S|\ge29>28=4\cdot(8-1)$. By Proposition~\ref{prop:II-7.32}, every finite set of $32=4\cdot8$
+points in general position that is invariant under $\rho_{c',2\pi/4}$ for a point $c'$ outside it contains $7$ points in
+convex position. Lemma~\ref{lem:II-7.reduction} with $m=4$, $K=7\le8$ and $t=8$ shows that $S$ contains $7$ points in
+convex position.
+\end{proof}
+
+\begin{corollary}[any rotation of order~$4$]\label{cor:II-7.order4}
+Assume $\operatorname{UNSAT}_{\mathrm{text}}(s_{\mathrm{C5}})$. Let $c$ be a point, $j\in\{1,3\}$, and let $S$ be a
+finite set of at least $29$ points in general position that is invariant under $\rho_{c,2\pi j/4}$. Then $S$ contains
+$7$ points in convex position. Consequently every set of at least $29$ points in general position that is invariant
+under a rotation of order~$4$ about some point (Definition~\ref{def:S-DEF.rotation}) contains $7$ points in convex
+position.
+\end{corollary}
+\statusline{first sentence: \LeanCheckedModulo{one CERTIFIED verdict}, the verdict of Theorem~\ref{thm:II-7.1}; RESULTS.md,
+row C5, lists it as ``also the \texttt{order4} form for any rotation of order 4''; trust items (E1)--(E6), (E3) tested,
+not proved; the proof of the verdict is kept outside Git and is not public. Second sentence: \WrittenProof{} (from the first sentence and Lemma~\ref{lem:S-DEF.order}(a), one
+line)}{\lean{EncB.Cut4.fourfold_heptagon_order4_of_text}, with
+\lean{EncB.Cut4.invariant_fourth_of_order4}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold}}
+
+\begin{proof}
+For $j=1$ this is Theorem~\ref{thm:II-7.1}. For $j=3$, Lemma~\ref{lem:S-DEF.order}(a) gives
+$\rho_{c,3\pi/2}^{\,3}=\rho_{c,9\pi/2}=\rho_{c,\pi/2}$, so $S$, which is invariant under $\rho_{c,3\pi/2}$, is invariant
+under $\rho_{c,\pi/2}$ (apply the invariance three times), and Theorem~\ref{thm:II-7.1} applies. A rotation of order
+$4$ about $c$ is $\rho_{c,2\pi j/4}$ with $\gcd(j,4)=1$; by Lemma~\ref{lem:S-DEF.order}(a) it equals
+$\rho_{c,2\pi j'/4}$, where $0\le j'<4$ and $j'\equiv j\pmod4$, and $j'\in\{1,3\}$ since $j$ is odd. This gives the
+last sentence.
+\end{proof}
+
+\begin{corollary}[$N_{\mathrm{rot}}(4,7)=28$]\label{cor:II-7.value}
+Assume $\operatorname{UNSAT}_{\mathrm{text}}(s_{\mathrm{C5}})$. Then $N_{\mathrm{rot}}(4,7)=28$
+(Definition~\ref{def:S-DEF.symmax}): every fourfold symmetric set in general position (Definition~\ref{def:S-DEF.symmetric})
+without $7$ points in convex position has at most $28$ points, and there is such a set with $28$ points.
+\end{corollary}
+\statusline{upper bound: Corollary~\ref{cor:II-7.order4}, with its status; the $28$-point set: row C7's ``Lower bounds:
+EXACT point sets, each checked by two exact methods, and Lean-checked since 26 Nov (kernel evaluation, standard
+axioms)'' (RESULTS.md, row C7); the combination of the two: \WrittenProof{}. The Lean theorems of row C7, which state
+this value with the verdict of row C5 among their hypotheses, are described in
+Section~\ref{sec:II-8}}{\lean{EncB.Cut4.fourfold_heptagon_order4_of_text}; \lean{LeanLB.fourfold28}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold};
+\dirn{archive/es7-2026-10-19/results/LEANLB7_20261126}; \dirn{archive/es7-2026-10-19/results/SYMMAX}}
+
+\begin{proof}
+A fourfold symmetric set is invariant under a rotation of order $4$ about some point. If it is in general position and
+has at least $29$ points, it contains $7$ points in convex position by Corollary~\ref{cor:II-7.order4}; so a set
+without $7$ points in convex position has at most $28$ points. The record LEANLB7\_20261126 gives a set of $28$ points
+in general position, invariant under $\rho_{O,\pi/2}$ for the origin $O$ and without $7$ points in convex position;
+its coordinates are in Appendix~\ref{sec:II-B}, and it belongs to row C7 (Section~\ref{sec:II-8}).
+\end{proof}
+
+\begin{remark}[sizes and sharpness]\label{rem:II-7.sizes}
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+\item A set $S$ as in Theorem~\ref{thm:II-7.1} does not contain $c$ (Lemma~\ref{lem:II-7.centre}), so each of its
+points lies in a $\rho$-orbit of exactly four points (proof of Lemma~\ref{lem:S-ENCB.layers}), and $|S|$ is a multiple
+of $4$. For such sets ``at least $29$ points'' and ``at least $32$ points'' say the same; the Result cell of row C5
+says ``at least 29'' and notes that the statement was ``stated for 32 points by Subercaseaux, Mackey, Qian and
+Heule''.
+\item The bound $29$ cannot be lowered, by the $28$-point set of Corollary~\ref{cor:II-7.value}. As a control, the
+record reports that its main Lean file with $28$ in place of $29$ does not compile (FORMAL20261122\slash fourfold,
+\S4).
+\end{enumerate}
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The certificate}\label{sec:II-7.cert}
+
+The verdict hypothesis of Theorem~\ref{thm:II-7.1} is supported outside Lean by one CERTIFIED verdict
+(Definition~\ref{def:S-VERDICT.certified}). The step from the geometric statement to the formula, that is, the
+soundness of encoder~B with the cuts, is inside the Lean theorem (Proposition~\ref{prop:II-7.32} and the lemmas it
+uses); outside Lean remain the verdict and the trust items (E1)--(E6). We describe the verdict as
+Section~\ref{sec:S-CERT} prescribes, with the numbers of the record FORMAL20261122\slash fourfold, \S3.
+Appendix~\ref{sec:II-A} lists it with the other verdicts of this paper.
+\begin{itemize}
+\item \emph{The formula.} The text $s_{\mathrm{C5}}$, printed by the record's executable \texttt{cut478} (SHA-256
+\texttt{28cc3878\ldots}), which the Lean compiler built from the record's sources: header \texttt{p cnf 10749 156166},
+$3{,}325{,}748$ bytes, SHA-256 \texttt{254f0686\ldots}. Its clauses are the $155{,}199$ clauses of encoder~B and the
+$1{,}479$ cut clauses, normalized as in Definition~\ref{def:II-7.formula}: the record reports that the unnormalized text
+has ``128 repeated-literal clauses and 512 tautologies'' and that $512$ tautologies were dropped, which leaves
+$155{,}199+1{,}479-512=156{,}166$ clauses. As a cross-check, the record reports that the printed file equals a
+separately written normalization in Python of the unnormalized text, byte for byte.
+\item \emph{The solver and the proof.} CaDiCaL 2.1.3 with LRAT output reported the formula unsatisfiable (exit code
+$20$) in $2$\,s; the LRAT proof has $25{,}845{,}967$ bytes and SHA-256 \texttt{1b92068d\ldots}.
+\item \emph{The checker and the verdict line.} The \cakelpr{} build \texttt{c14ff498\ldots} printed \texttt{s VERIFIED
+UNSAT} in $1$\,s, with a heap of 4000 MiB.
+\item \emph{The second check.} On 30 November 2026 Lean core's LRAT checker, run natively, accepted the same proof on
+the same text (\texttt{s VERIFIED UNSAT}, $292{,}414$ actions), after its driver had printed the parsed formula back
+to the text byte for byte. A second check is not the certificate (Section~\ref{sec:S-VERDICT.second}).
+\item \emph{Why the formula is normalized.} The record reports that, for the earlier unnormalized text, \cakelpr{}
+accepted an LRAT proof that Lean core's checker rejected; on variants of the clause list, dropping the $512$
+tautologies alone was accepted and removing the repeated literals alone was rejected; the cause inside Lean core's
+checker was not investigated. The proof of the unnormalized text is not used. The Lean theorem reads the
+normalized text through Lemma~\ref{lem:II-7.text}, so the normalization is part of what is proved.
+\item \emph{Trust items.} How the record checks (E1) and tests (E3) for this text is in Table~\ref{tab:S-VERDICT.trust}:
+(E1) by running the compiled executable and comparing hashes, (E3) by comparing \cakelpr{}'s printout of what it read
+with the text, in all $156{,}166$ clause lines and the header counts.
+\item \emph{Where the proof is kept.} Compressed with zstd ($7{,}732{,}698$ bytes, SHA-256 \texttt{95349557\ldots}), in
+the record's work directory on the owner's workstation and in the owner's private Drive archive, not in Git and not
+public (Section~\ref{sec:S-CERT.storage}, way~(iii)). A restore test of 1 December 2026 restored the archived folder of
+this record, and the restored \cakelpr{} accepted the restored proof
+(\dirn{archive/es7-2026-10-19/results/CLEANUP20261130}, \S2).
+\end{itemize}
+
+\begin{remark}[controls]\label{rem:II-7.controls}
+The record reports the following controls; they are tests, computational evidence, and not part of the proof
+(FORMAL20261122\slash fourfold, \S4). Ten corrupted variants of the cut data (``a flipped sign bit, an invalid or
+repeated label, a changed weight, a rotated minority index, a dropped or an empty row list, \ldots'') are all rejected
+by the checker of Lemma~\ref{lem:II-7.valid}, and the real data are accepted. The base formula without the cuts is
+satisfiable (recorded on 25 November 2026), ``so the verdict is not an artefact of an always-unsatisfiable encoding''.
+On $300$ random fourfold sets of integer points ($8$ orbits under the rotation by $90^\circ$, in general position), the
+orientation literal of every ordered triple of labels has the sign of the exact orientation ($8{,}928{,}000$ triples,
+no mismatch), all $1{,}479$ cut clauses hold, and a clause that excludes the set's own sign pattern on a random relation
+is violated each time ($300$ of $300$); this test reads the search's list of clauses, which the record found equal, as
+sets of literals and in order, to the last $1{,}479$ clauses of the printed file.
+\end{remark}
+
+\begin{remark}[how the cuts were found]\label{rem:II-7.search}
+The record describes the search for the cuts as heuristic and not evidence (FORMAL20261122\slash fourfold, \S5): a loop
+that solves the current formula, turns every three-term relation violated by the solver's model into a
+Grassmann--Pl\"ucker clause, then looks for biquadratic final polynomials on the inner points with a linear-programming
+solver (HiGHS), makes them exact in rational arithmetic and checks them again from the signs, and finally shrinks the
+list with a core extraction by drat-trim. The record reports $33$ rounds of Grassmann--Pl\"ucker clauses ($60{,}020$
+clauses), then $26$ solver calls with biquadratic cuts, the last one unsatisfiable, and the reduction of $69{,}778$
+Grassmann--Pl\"ucker clauses and $6$ biquadratic cuts to the $1{,}479$ cuts of $\Gamma$. None of this is trusted: the
+record states that the statuses of the linear-programming solver and the core extraction ``are never used as
+evidence''; what enters the theorem is checked by the kernel (Lemma~\ref{lem:II-7.valid}) and by \cakelpr{}.
+\end{remark}
+
+\begin{remark}[earlier evidence]\label{rem:II-7.earlier}
+RESULTS.md, row C5, also lists a different formula for the same statement, CERTIFIED since 25 November 2026, built by
+another encoder (the layered encoder of the record SYM5) with six realizability cuts of its own; it has no Lean
+encoder and is not used by Theorem~\ref{thm:II-7.1}. In the record's words, ``The two verdicts are independent solver
+runs on unrelated formulas'' (FORMAL20261122\slash fourfold, \S6). It is described, with its label, in
+Appendix~\ref{sec:II-C}.
+\end{remark}
+
+\begin{remark}[what is not claimed]\label{rem:II-7.limits}
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+\item The Lean kernel does not check the verdict. It rests on \cakelpr{}, trust item (E2); (E3) is tested, not proved,
+and (E1) is checked by compiled code (Remark~\ref{rem:S-VERDICT.limits}). The proof is not public.
+\item The record SYMLEAN states the proposition of Proposition~\ref{prop:II-7.32} under the same name, with the
+hypotheses in another order, for a variant of the reduction of Theorem~A; the record of this row restates it because
+the definitions of the two Lean files clash in one environment. No Lean theorem connects the two statements, and only
+the statement of this section is proved here.
+\item The record STATUS20261201 on the branch \texttt{main} lists, among the owner's open decisions, ``a kernel check of C5's proof, which would
+remove C5's verdict hypothesis'', and adds that it is untested
+(\dirn{archive/es7-2026-10-19/results/STATUS20261201/README.md}, \S4).
+\end{enumerate}
+\end{remark}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.64\linewidth}@{}}
+\toprule
+notion & Lean counterpart\\
+\midrule
+Definition~\ref{def:II-7.cuts} (codes, relations, cuts, validity) & \lean{EncB.Cut4.lab}, \lean{EncB.Cut4.bit},
+\lean{EncB.Cut4.trips}, \lean{EncB.Cut4.termPos}, \lean{EncB.Cut4.codesOk}, \lean{EncB.Cut4.gpOk},
+\lean{EncB.Cut4.Row}, \lean{EncB.Cut4.Row.trip}, \lean{EncB.Cut4.Row.ok}, \lean{EncB.Cut4.key3},
+\lean{EncB.Cut4.rowEntries}, \lean{EncB.Cut4.coeffs}, \lean{EncB.Cut4.bqOk}, \lean{EncB.Cut4.Cut},
+\lean{EncB.Cut4.Cut.ok}, \lean{EncB.Cut4.Cut.trips}\\
+the orientations $[xyz]$ and the signs of Lemma~\ref{lem:II-7.real} & \lean{EncB.Cut4.oc}, \lean{EncB.Cut4.pL},
+\lean{EncB.Cut4.posB}; the values $|[\beta]|$ by key: \lean{EncB.Cut4.absK}; the summands of~(d):
+\lean{EncB.Cut4.rowVal}, \lean{EncB.Cut4.evalC}\\
+Definition~\ref{def:II-7.clause} (the clause of a cut) & \lean{EncB.Cut4.litOf}, \lean{EncB.Cut4.dedupI},
+\lean{EncB.Cut4.Cut.clause}; the orientation literal \lean{EncB.olit} with \lean{EncB.orbVarC} (ENCBLEAN)\\
+the list $\Gamma$ (Lemma~\ref{lem:II-7.valid}) & \lean{EncB.Cut4.gpData}, \lean{EncB.Cut4.bqData},
+\lean{EncB.Cut4.cuts}\\
+Definition~\ref{def:II-7.formula} (formula and text) & $C_B$: \lean{EncB.genCoded} (ENCBLEAN); $C$:
+\lean{EncB.Cut4.genCut}; $\kappa$: \lean{EncB.allCodesOf} (ENCBLEAN); the normalization: \lean{EncB.Cut4.isTaut},
+\lean{EncB.Cut4.normC}, \lean{EncB.Cut4.encodeOf}; $\Phi_{\mathrm{C5}}$ and $\nu$: \lean{EncB.Cut4.encCut};
+$s_{\mathrm{C5}}$: \lean{EncB.Cut4.cutText}, printed by the executable whose main module is in
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold/src/EncB4/CutMain.lean}\\
+Proposition~\ref{prop:II-7.32} (the statement) & \lean{EncB.Cut4.Fourfold32}\\
+\bottomrule
+\end{tabular}
+\caption{Lean counterparts of the notions of this section. The declarations of the namespace \lean{EncB.Cut4} are in
+\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold/src}; the statements are mapped in their status lines.}
+\label{tab:II-7.map}
+\end{table}

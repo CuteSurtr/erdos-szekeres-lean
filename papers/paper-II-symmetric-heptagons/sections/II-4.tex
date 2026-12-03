@@ -1,0 +1,852 @@
+% Unit II-4 of Paper II ("Symmetric point sets and convex heptagons"): mirror symmetry -- Baek's theorem, the mirror
+% lemma, N_refl(k) and the Erdos--Tuza--Valtr identities (RESULTS.md rows C6 and C8). Writer draft of 4 December 2026.
+% refs out:
+%   sec:II-3  (the reduction of Theorem A; its two mirror classes are Corollary cor:II-4.9 here)
+%   sec:II-8  (Theorem A assembled and row C7, which uses Theorem thm:II-4.1; the soundness of the kernel checker of the
+%              explicit lower-bound sets, record LEANLB20261111/LEANLB7_20261126)
+%   sec:II-9  (splits: the lemma on convex subsets of a split, Lean Split.cap_of_convex / Split.cup_of_convex, quoted as
+%              fact (S) in Section sec:II-4.farflat; its label is requested in build/requests/II-4.txt)
+%   sec:II-B  (coordinates of the 32-point mirror set)
+%   sec:II-C  (the earlier SAT routes of row C6)
+%   block S-DEF (included by unit II-2): def:S-DEF.reflection def:S-DEF.symmetric def:S-DEF.symmax def:S-DEF.config
+%              lem:S-DEF.orient
+% Labels defined here, for the assembler: thm:II-4.1 = row C6 (PLAN's Theorem II.6); thm:II-4.2 = row C8, the two
+%   identities, and thm:II-4.3 = row C8, the values (together PLAN's Theorem II.8); cor:II-4.9 = the two mirror classes
+%   of the reduction of Theorem A; thm:II-4.8 = the mirror reduction (Theorem A of the record MIRRORETV);
+%   prop:II-4.16 = the far-flat lower bounds; def:II-4.11 = deep pairs (the standard frame of the splits of II-9).
+% Overlap note: Definition def:II-4.11 (Lean Split.Deep) is the standard-frame notion that unit II-9 also needs; the
+%   assembler may keep one copy. Fact (S) is NOT proved here; it is quoted from II-9.
+% Block included: S-MIRROR (\blockinput, after the introduction).
+% Lean sources (branch main @ 997b1f3c9), all under archive/es7-2026-10-19/results/: SYMLEAN/mirror/ReductionThreeClasses.lean
+%   (MirrorOdd namespace, lines 1571-4219; integration part, lines 4249-4310); MIRRORGEN20261201/src/MirrorGen/{Theorem,Main}.lean;
+%   SPLITLEAN20261201/src/Split/{Frame,Std}.lean; MIRRORVALUES20261201/src/MirrorValues/Main.lean;
+%   LEANLB20261111/LeanLB/{Main,Checker,CheckerSound,Bridge,Geometry}.lean; LEANLB7_20261126/LeanLB/Main7.lean.
+%   Records: SYMLEAN/mirror/README.md; MIRRORGEN20261201/README.md and controls/Ctl.lean; MIRRORVALUES20261201/README.md;
+%   MIRRORETV/README.md (section 8) and PROOFS.md (sections 3-5); PROOFS20261108/sections/mm.tex; WRITEUP/SYMMETRIC.md
+%   (Theorem 2); WRITEUP/note/symmetric_extremal.tex (section 2); RESULTS.md rows C6, C8, D3 and lines 191-193.
+% Full table of declarations with file and line: Table tab:II-4.map at the end of the section.
+
+\section{Mirror symmetry}\label{sec:II-4}
+
+% DRAFT-MARKER 4 Dec 2026
+\unitwarning{Draft, possibly unfinished, not reviewed. The writing of this section was stopped on 4 December 2026 before its writer reported back, so the text may be unfinished; it has not been reviewed. Its statements, status labels, numbers and proofs may contain errors.}
+
+This section concerns point sets that are invariant under the reflection in a line, the mirror symmetric sets of
+Definition~\ref{def:S-DEF.symmetric}. It proves the two rows of the index that concern them. Row~C6 bounds the size of
+a mirror symmetric set in general position without a convex $7$-gon by $32$ (Theorem~\ref{thm:II-4.1}); the reduction
+of Theorem~A in Section~\ref{sec:II-3} uses it for its two mirror classes (Corollary~\ref{cor:II-4.9}), and
+Section~\ref{sec:II-8} uses it for the mirror entry of row~C7. Row~C8 expresses the largest mirror symmetric sets
+without a convex $k$-gon through the Erd\H{o}s--Tuza--Valtr function, for every $k\ge3$ (Theorem~\ref{thm:II-4.2}), and
+determines their sizes for $k=3,\dots,8$ (Theorem~\ref{thm:II-4.3}). Both rows rest on two tools, which the next
+subsection collects: Baek's theorem on the Erd\H{o}s--Tuza--Valtr problem for $4$-caps, which we cite, and the mirror
+lemma, which we prove. No SAT verdict enters this section: the three theorems that state the two rows are Lean-checked
+and take no hypothesis beyond their statements. The prose proofs below follow the Lean proofs and are expositions,
+written and not refereed.
+
+\blockinput{S-MIRROR}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The results of this section}\label{sec:II-4.results}
+
+A \emph{reflection} is a map $\sigma_\ell$ as in Definition~\ref{def:S-DEF.reflection}: for real numbers $n_0,n_1,d$
+with $n_0^2+n_1^2=1$, $\sigma_\ell$ is the reflection in the line $\ell=\{p:\ n_0p_x+n_1p_y=d\}$. The reflection
+$\mu(p)=(p_x,-p_y)$ in the $x$-axis (Definition~\ref{def:S-MIRROR.cap}(b)) is $\sigma_\ell$ for $(n_0,n_1,d)=(0,1,0)$,
+and the reflection $(x,y)\mapsto(-x,y)$ in the line $x=0$ is $\sigma_\ell$ for $(n_0,n_1,d)=(1,0,0)$. Caps and cups,
+of sequences and of sets, are those of Definition~\ref{def:S-MIRROR.cap}. Throughout, $k$ is the number of vertices of a
+convex polygon and $m$ the number of points of a cap.
+
+We use two shorthands. For $n\ge3$ and $a,b\ge2$, $\mathcal X(n,a,b)$ is the class of finite sets $X$ in general
+position, with pairwise distinct $x$-coordinates, that contain no convex $n$-gon, no $a$-cap and no $b$-cup; so the
+Erd\H{o}s--Tuza--Valtr number $N(n,a,b)$ of Definition~\ref{def:S-MIRROR.etv} is the largest size of a set of
+$\mathcal X(n,a,b)$. For $k\ge3$, $\mathcal M(k)$ is the class of finite sets in general position that are invariant
+under some reflection and contain no convex $k$-gon; so $N_{\mathrm{refl}}(k)$ (Definition~\ref{def:S-DEF.symmax}) is the
+largest size of a set of $\mathcal M(k)$; the quotations from \dirn{RESULTS.md} below write it N(mirror) or
+$N_{\mathrm{mirror}}(k)$ (see the text after Definition~\ref{def:S-DEF.symmax}).
+
+\begin{theorem}[the mirror bound for heptagons; row C6]\label{thm:II-4.1}
+Let $n_0,n_1,d$ be real numbers with $n_0^2+n_1^2=1$, and let $\sigma$ be the reflection in the line
+$\{p:\ n_0p_x+n_1p_y=d\}$. Let $S$ be a finite set of points in general position with $\sigma(S)\subseteq S$ that
+contains no convex $7$-gon. Then $|S|\le32$.
+\end{theorem}
+\statusline{Lean-checked without SAT input: it follows from Baek's theorem (Eur. J. Combin. 124 (2025) 104085; the
+repository's adapted formalization) through the mirror reduction}{\lean{MirrorOdd.mirror_seven_line}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror}}
+
+Equivalently, every mirror symmetric set of at least $33$ points in general position contains a convex $7$-gon, the
+form in which the index states row~C6. With the $32$-point set of Theorem~\ref{thm:II-4.3}(b) for $k=7$, this gives
+$N_{\mathrm{refl}}(7)=32$, the value ``N(mirror) = 32'' of row~C6. The proof is in \S\ref{sec:II-4.upper}.
+
+\begin{theorem}[mirror sets and the Erd\H{o}s--Tuza--Valtr function; row C8, the identities]\label{thm:II-4.2}
+Let $j\ge2$.
+\begin{enumerate}[label=(\alph*)]
+\item There is a natural number $v$ such that $v$ is the largest size of a set of $\mathcal X(2j,j,2j)$ and $2v+2$ is
+  the largest size of a set of $\mathcal M(2j)$. That is, both maxima exist and
+  \[
+    N_{\mathrm{refl}}(2j)=2\,N(2j,j,2j)+2.
+  \]
+\item There is a natural number $v$ such that $v$ is the largest size of a set of $\mathcal X(2j-1,j,2j-1)$ and $2v$ is
+  the largest size of a set of $\mathcal M(2j-1)$. That is, both maxima exist and
+  \[
+    N_{\mathrm{refl}}(2j-1)=2\,N(2j-1,j,2j-1).
+  \]
+\end{enumerate}
+\end{theorem}
+\statusline{Lean-checked since 1 Dec, no hypotheses, no SAT input: for every $j\ge2$ both maxima exist and satisfy the
+two identities (MIRRORGEN20261201), and the values for $k=3,\dots,8$ on both sides (MIRRORVALUES20261201). Not
+refereed}{(a) \lean{MirrorGen.mirror_even}; (b) \lean{MirrorGen.mirror_odd}}{\dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201}}
+
+The upper bounds (the inequalities $\le$) are proved in \S\ref{sec:II-4.reduction} and the lower bounds in
+\S\ref{sec:II-4.farflat}; \S\ref{sec:II-4.identities} combines them.\footnote{The record
+\dirn{archive/es7-2026-10-19/results/MIRRORVALUES20261201} (\S3), of the same day as the record of the identities, still
+says of the identities that ``their lower halves (Theorem B of MIRRORETV) are a written proof with Lean-checked
+orientation estimates''. The record \dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201} Lean-checks the lower
+halves, and \dirn{RESULTS.md} cites both records. The note \dirn{archive/es7-2026-10-19/results/WRITEUP/note/symmetric_extremal.tex}
+(draft of 6 November 2026) and the record \dirn{archive/es7-2026-10-19/results/MIRRORETV} describe the earlier written
+proof of the lower halves, with the label of that time; the README of \dirn{archive/es7-2026-10-19/results/MIRRORETV}
+says in its update box that its sentences calling the lower bounds a written proof describe November.}
+
+\begin{theorem}[the values for $k=3,\dots,8$; row C8]\label{thm:II-4.3}
+Let $3\le k\le8$, and let $v_k=2,4,8,12,32,46$ for $k=3,4,5,6,7,8$, respectively.
+\begin{enumerate}[label=(\alph*)]
+\item For all real numbers $n_0,n_1,d$ with $n_0^2+n_1^2=1$, every finite set in general position that is invariant
+  under the reflection in the line $\{p:\ n_0p_x+n_1p_y=d\}$ and contains no convex $k$-gon has at most $v_k$ points.
+\item There is a set of $v_k$ points in general position that is invariant under the reflection $(x,y)\mapsto(-x,y)$ in
+  the line $x=0$ and contains no convex $k$-gon.
+\end{enumerate}
+Consequently $N_{\mathrm{refl}}(k)=2,4,8,12,32,46$ for $k=3,\dots,8$.
+\end{theorem}
+\statusline{Lean-checked since 1 Dec, no hypotheses, no SAT input: for every $j\ge2$ both maxima exist and satisfy the
+two identities (MIRRORGEN20261201), and the values for $k=3,\dots,8$ on both sides (MIRRORVALUES20261201). Not
+refereed}{\lean{MirrorValues.values}}{\dirn{archive/es7-2026-10-19/results/MIRRORVALUES20261201}}
+
+The Lean proof of Theorem~\ref{thm:II-4.3} does not go through Theorem~\ref{thm:II-4.2}: the upper bounds are proved
+directly (\S\ref{sec:II-4.upper}) and the lower bounds by explicit sets (\S\ref{sec:II-4.values}).
+Remark~\ref{rem:II-4.18} compares the two theorems. The last sentence of Theorem~\ref{thm:II-4.3} restates (a) and~(b):
+by~(a) every set of $\mathcal M(k)$ has at most $v_k$ points, and by~(b) some set of $\mathcal M(k)$ has exactly $v_k$.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Moving the axis, and counting}\label{sec:II-4.tools}
+
+The proofs put the mirror line on the $x$-axis by a rigid motion and then count the points above, on and below the
+axis.
+
+\begin{lemma}[moving the axis]\label{lem:II-4.4}
+Let $n_0,n_1,d$ be real numbers with $n_0^2+n_1^2=1$, let $\sigma$ be the reflection in the line
+$\ell=\{p:\ n_0p_x+n_1p_y=d\}$, and define
+\[
+  F(p)=\bigl(n_1(p_x-dn_0)-n_0(p_y-dn_1),\ n_0(p_x-dn_0)+n_1(p_y-dn_1)\bigr).
+\]
+\begin{enumerate}[label=(\alph*)]
+\item $F$ is a bijection of the plane whose inverse
+  $G(q)=\bigl(n_1q_x+n_0q_y+dn_0,\ -n_0q_x+n_1q_y+dn_1\bigr)$ is affine. For all points $a,b,c,p$,
+  \[
+    \orient(F(a),F(b),F(c))=\orient(a,b,c)\qquad\text{and}\qquad F(\sigma(p))=\mu(F(p)).
+  \]
+\item Let $S$ be a finite set and $k\in\mathbb N$. Then $|F(S)|=|S|$; if $S$ is in general position, so is $F(S)$; if
+  $\sigma(S)\subseteq S$, then $\mu(F(S))\subseteq F(S)$; and if $S$ contains no convex $k$-gon, neither does $F(S)$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of row~C6, \lean{MirrorOdd.mirror_seven_line}, and of row~C8,
+\lean{MirrorGen.mirror_even} and \lean{MirrorGen.mirror_odd})}{(b) \lean{MirrorOdd.transport}; (a)
+\lean{MirrorOdd.unframe_frame}, \lean{MirrorOdd.frame_unframe}, \lean{MirrorOdd.orient_frame},
+\lean{MirrorOdd.frame_lineRefl}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror}}
+
+\begin{proof}
+(a) Put $n=(n_0,n_1)$ and let $Q$ be the linear map $Q(v)=(n_1v_x-n_0v_y,\ n_0v_x+n_1v_y)$, so that $F(p)=Q(p-dn)$. Its
+transpose $Q^{\mathsf T}(w)=(n_1w_x+n_0w_y,\ -n_0w_x+n_1w_y)$ satisfies $Q^{\mathsf T}Q=QQ^{\mathsf T}=(n_0^2+n_1^2)\,\mathrm{id}=\mathrm{id}$,
+and $G(q)=Q^{\mathsf T}q+dn$. Hence $G(F(p))=Q^{\mathsf T}Q(p-dn)+dn=p$ and $F(G(q))=QQ^{\mathsf T}q=q$, so $F$ is a
+bijection with the affine inverse $G$. For vectors $v,w$, $\det(Qv,Qw)=\det(Q)\det(v,w)$ with
+$\det(Q)=n_1^2+n_0^2=1$; therefore
+$\orient(F(a),F(b),F(c))=\det\bigl(Q(b-a),Q(c-a)\bigr)=\det(b-a,c-a)=\orient(a,b,c)$. Finally let
+$t=n_0p_x+n_1p_y-d$. Then $F(p)_y=n_0p_x+n_1p_y-d(n_0^2+n_1^2)=t$, and $\sigma(p)=p-2tn$
+(Definition~\ref{def:S-DEF.reflection}). Since $Qn=(n_1n_0-n_0n_1,\ n_0^2+n_1^2)=(0,1)$,
+\[
+  F(\sigma(p))=Q(p-dn)-2t\,Qn=\bigl(F(p)_x,\ t-2t\bigr)=\bigl(F(p)_x,\ -F(p)_y\bigr)=\mu(F(p)).
+\]
+
+(b) $F$ is injective, so $|F(S)|=|S|$. By Lemma~\ref{lem:S-DEF.orient}(b) a finite set is in general position if and
+only if every three of its distinct points have nonzero orientation; distinct points of $F(S)$ are images of distinct
+points of $S$, and $F$ preserves orientations, so $F(S)$ is in general position if $S$ is. If $\sigma(S)\subseteq S$ and
+$q=F(p)$ with $p\in S$, then $\mu(q)=F(\sigma(p))\in F(S)$ by~(a). Finally, let $T\subseteq F(S)$ be a $k$-element set
+in convex position. Then $G(T)\subseteq S$ has $k$ elements, and it is in convex position: if
+$G(t)=\sum_s\lambda_sG(s)$ were a convex combination of the points $G(s)$, $s\in T\setminus\{t\}$, then applying the
+affine map $F$ would give $t=\sum_s\lambda_ss\in\conv(T\setminus\{t\})$. So $S$ would contain a convex $k$-gon.
+\end{proof}
+
+\begin{lemma}[counting]\label{lem:II-4.5}
+Let $S$ be a finite set with $\mu(S)\subseteq S$, and put $R=\{p\in S:\ p_y>0\}$ and $A=\{p\in S:\ p_y=0\}$.
+\begin{enumerate}[label=(\alph*)]
+\item $|S|=2|R|+|A|$.
+\item If $S$ is in general position, then $|A|\le2$.
+\item Let $S$ be in general position, and let $T\subseteq S$ be a set with $p_y\ge0$ for every $p\in T$ such that at
+  most one point of $T$ lies on the $x$-axis. Then the points of $T$ have pairwise distinct $x$-coordinates.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of row~C6, \lean{MirrorOdd.mirror_seven_line}, and of row~C8,
+\lean{MirrorGen.mirror_even} and \lean{MirrorGen.mirror_odd})}{(a) \lean{MirrorOdd.card_split}; (b)
+\lean{MirrorOdd.card_A_le}; (c) \lean{MirrorOdd.injOn_x}; the sets $R$, $A$: \lean{MirrorOdd.Rset},
+\lean{MirrorOdd.Aset}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror}}
+
+\begin{proof}
+(a) Let $L=\{p\in S:\ p_y<0\}$, so that $S$ is the disjoint union of $R$, $A$ and $L$. If $q\in R$, then $\mu(q)\in S$
+and $\mu(q)_y=-q_y<0$, so $\mu(q)\in L$. If $p\in L$, then $\mu(p)\in S$ and $\mu(p)_y>0$, so $\mu(p)\in R$, and
+$p=\mu(\mu(p))$. Hence $\mu$ maps $R$ onto $L$; it is injective, so $|L|=|R|$ and $|S|=|R|+|A|+|L|=2|R|+|A|$.
+
+(b) Three distinct points of $A$ lie on the $x$-axis, which contradicts general position.
+
+(c) Let $p,q\in T$ with $p_x=q_x$, and suppose $p\ne q$. If $p_y>0$, the points $p$, $q$ and $\mu(p)$ of $S$ are
+pairwise distinct ($\mu(p)\ne p$ as $p_y\ne0$, and $\mu(p)\ne q$ as $\mu(p)_y<0\le q_y$) and lie on the vertical line
+$x=p_x$, which contradicts general position. The case $q_y>0$ is the same with $p$ and $q$ exchanged. Otherwise
+$p_y=q_y=0$, and $p=q$ because at most one point of $T$ lies on the axis.
+\end{proof}
+
+Under the hypotheses of Lemma~\ref{lem:II-4.5}(c), $T$ is in general position and its points have pairwise distinct
+$x$-coordinates. Listed by increasing $x$-coordinate, its points therefore form an ordered configuration whose point
+set is $T$ (Definition~\ref{def:S-DEF.config} and the text after it). An $m$-element subset of $T$ is a cap exactly when,
+listed by increasing $x$-coordinate, it is an $m$-cap of this configuration; so the configuration has an $m$-cap if and
+only if $T$ contains an $m$-cap. The Lean proofs construct this configuration by sorting $T$ (Table~\ref{tab:II-4.map}).
+
+The next lemma isolates the use of the mirror lemma in the reductions. In Lean the same argument is carried out
+inside the proofs of the reductions and of the individual bounds; it has no declaration of its own.
+
+\begin{lemma}[caps on or above the axis]\label{lem:II-4.6}
+Let $S$ be a finite set with $\mu(S)\subseteq S$, let $m\ge2$, and let $c_0,\dots,c_{m-1}$ be an $m$-cap of points of
+$S$ such that $(c_i)_y\ge0$ for all $i$ and at most one $c_i$ lies on the $x$-axis.
+\begin{enumerate}[label=(\alph*)]
+\item If $(c_i)_y>0$ for all $i$, then $S$ contains $2m$ points in convex position.
+\item If $m\ge3$, then $S$ contains $2m-1$ points in convex position.
+\end{enumerate}
+\end{lemma}
+\statusline{written proof, not refereed; the Lean proofs of Theorems~\ref{thm:II-4.1} and~\ref{thm:II-4.8} and of
+Proposition~\ref{prop:II-4.10} carry out the same argument inline, without a declaration for it}{none (inline in
+\lean{MirrorOdd.mirror_odd_general}, \lean{MirrorOdd.mirror_seven_of} and
+\lean{MirrorOdd.mirror_five})}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror}}
+
+\begin{proof}
+(a) The points $c_i$ and $\mu(c_i)$ lie in $S$, so Theorem~\ref{thm:S-MIRROR.mirror} applies with $P=S$.
+
+(b) If $(c_i)_y>0$ for all $i$, then (a) gives $2m$ points in convex position, and any $2m-1$ of them are in convex
+position. Otherwise exactly one index $i_0$ has $(c_{i_0})_y=0$, and $(c_i)_y>0$ for $i\ne i_0$. If $i_0=0$ or
+$i_0=m-1$, Theorem~\ref{thm:S-MIRROR.mirror-axis}(a) or~(b), with $P=S$, gives $2m-1$ points of $S$ in convex position.
+It remains to exclude $0<i_0<m-1$. Put $p=c_{i_0-1}$, $a=c_{i_0}$ and $q=c_{i_0+1}$; then $p_x<a_x<q_x$, $p_y\ge0$,
+$q_y\ge0$ and $a_y=0$, and expanding the definition of $\orient$,
+\[
+  \orient(p,a,q)=(a_x-p_x)(q_y-p_y)+p_y(q_x-p_x)=(a_x-p_x)\,q_y+p_y\,(q_x-a_x)\ \ge\ 0,
+\]
+which contradicts the cap condition $\orient(p,a,q)<0$. In words: an interior point of a cap lies strictly above the
+chord of its neighbours, so it cannot lie on the axis when they lie on or above it.
+\end{proof}
+
+\begin{lemma}[configurations without a $3$-cap]\label{lem:II-4.7}
+Let $K\ge4$, and let $p_0,\dots,p_{n-1}$ be an ordered configuration without a $3$-cap whose point set contains no
+convex $K$-gon. Then $n\le K-1$.
+\end{lemma}
+\statusline{Lean-checked (as part of row~C8, \lean{MirrorValues.values}, through the bounds for $k=5,6$ of
+Proposition~\ref{prop:II-4.10})}{\lean{MirrorOdd.capacity_cup}, with
+\lean{MirrorOdd.hasCap3_of}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror}}
+
+\begin{proof}
+Suppose $n\ge K$. For $0\le i<j<l\le K-1$ the orientation $\orient(p_i,p_j,p_l)$ is not $0$ (the configuration is in
+general position) and not negative (otherwise $p_i,p_j,p_l$ would be a $3$-cap), so it is positive. By
+Lemma~\ref{lem:S-MIRROR.cycle}, applied to the map $i\mapsto p_i$ and the inclusion of $\{0,\dots,K-1\}$ into
+$\{0,\dots,n-1\}$, the point set contains $K$ points in convex position, a contradiction.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{The mirror reduction}\label{sec:II-4.reduction}
+
+The next theorem is Theorem~A of the record \dirn{archive/es7-2026-10-19/results/MIRRORETV}, in its Lean form. It
+bounds a mirror symmetric set by twice a bound $M$ on ordered configurations without a cap of half the size.
+
+\begin{theorem}[the mirror reduction]\label{thm:II-4.8}
+Let $j\ge2$ and $M\in\mathbb N$, and let $\sigma$ be a reflection.
+\begin{enumerate}[label=(\alph*)]
+\item Suppose that every ordered configuration of $n$ points that has no $(j+1)$-cap, and whose point set contains no
+  convex $(2j+1)$-gon, has $n\le M$. Then every finite set in general position that is invariant under $\sigma$ and
+  contains no convex $(2j+1)$-gon has at most $2M$ points.
+\item Suppose that every ordered configuration of $n$ points that has no $j$-cap, and whose point set contains no
+  convex $2j$-gon, has $n\le M$. Then every finite set in general position that is invariant under $\sigma$ and
+  contains no convex $2j$-gon has at most $2M+2$ points.
+\end{enumerate}
+\end{theorem}
+\statusline{Lean-checked (as part of row~C8: \lean{MirrorGen.mirror_odd} uses (a), \lean{MirrorGen.mirror_even} uses
+(b))}{(a) \lean{MirrorOdd.mirror_odd_general_line}; (b) \lean{MirrorOdd.mirror_even_general_line}; for the $x$-axis:
+\lean{MirrorOdd.mirror_odd_general}, \lean{MirrorOdd.mirror_even_general}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror},
+\dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201}}
+
+The hypothesis on $M$ is part of the statement: the theorem is an implication for every pair $(j,M)$, and the proofs of
+Theorems~\ref{thm:II-4.1} and~\ref{thm:II-4.2} and of Proposition~\ref{prop:II-4.10} establish the hypothesis for the
+pairs they use. In~(a) the polygon has $k=2j+1\ge5$ vertices and the caps have $j+1$ points. The odd identity of
+Theorem~\ref{thm:II-4.2}(b) is written with $k=2j-1$ and $j$-caps, and uses~(a) with $j-1$ in place of~$j$; the case
+$k=3$ is not covered by~(a) and is treated directly.
+
+\begin{proof}
+We follow the Lean proof. Let $S$ be a set as in~(a) or~(b), and let $\sigma=\sigma_\ell$. By
+Lemma~\ref{lem:II-4.4}, $F(S)$ is a set of $|S|$ points in general position, invariant under $\mu$, without a convex
+$(2j+1)$-gon, respectively $2j$-gon. Replacing $S$ by $F(S)$, we may therefore assume that $\sigma=\mu$. Let $R$ and
+$A$ be as in Lemma~\ref{lem:II-4.5}.
+
+(a) \emph{Step~1.} Let $T\subseteq S$ be a set with $p_y\ge0$ for every $p\in T$ such that at most one point of $T$
+lies on the $x$-axis. Then $|T|\le M$. Indeed, by Lemma~\ref{lem:II-4.5}(c) and the paragraph after it, the points of
+$T$, listed by increasing $x$-coordinate, form an ordered configuration of $|T|$ points with point set $T$. If it had a
+$(j+1)$-cap, Lemma~\ref{lem:II-4.6}(b) with $m=j+1\ge3$ would give $2(j+1)-1=2j+1$ points of $S$ in convex position;
+so it has none. Its point set $T\subseteq S$ contains no convex $(2j+1)$-gon. By the hypothesis on $M$, $|T|\le M$.
+
+\emph{Step~2.} The set $R$ satisfies the assumptions of Step~1, since none of its points lies on the axis; so
+$|R|\le M$. If $A=\emptyset$, then $|S|=2|R|\le2M$ by Lemma~\ref{lem:II-4.5}(a). Otherwise choose $a\in A$. The set
+$T=R\cup\{a\}$ satisfies the assumptions of Step~1 and $a\notin R$, so $|R|+1\le M$. By Lemma~\ref{lem:II-4.5}(a)
+and~(b), $|S|=2|R|+|A|\le2(M-1)+2=2M$.
+
+(b) By Lemma~\ref{lem:II-4.5}(c), the points of $R$, listed by increasing $x$-coordinate, form an ordered configuration
+with point set $R$. It has no $j$-cap: all points of $R$ lie strictly above the axis, so Lemma~\ref{lem:II-4.6}(a) with
+$m=j\ge2$ would give $2j$ points of $S$ in convex position. Its point set $R\subseteq S$ contains no convex $2j$-gon. By
+the hypothesis on $M$, $|R|\le M$, and by Lemma~\ref{lem:II-4.5}(a) and~(b), $|S|=2|R|+|A|\le2M+2$.
+\end{proof}
+
+In the odd case an axis point is added to $R$ at no cost, because a $(j+1)$-cap through it still gives $2j+1$ points in
+convex position (Lemma~\ref{lem:II-4.6}(b)). In the even case a $j$-cap with an end point on the axis gives only $2j-1$
+points, and the at most two axis points are counted separately.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Upper bounds for \texorpdfstring{$k=4,\dots,8$}{k=4,...,8}; proof of Theorem~\ref{thm:II-4.1}}\label{sec:II-4.upper}
+
+\begin{proof}[Proof of Theorem~\ref{thm:II-4.1}]
+We apply Theorem~\ref{thm:II-4.8}(a) with $j=3$ and $M=16$; it gives $|S|\le2\cdot16=32$. Its hypothesis says that every
+ordered configuration of $n$ points without a $4$-cap, whose point set contains no convex $7$-gon, has $n\le16$. The
+point set $P$ of such a configuration has $n$ points, is in general position and has pairwise distinct $x$-coordinates
+(Definition~\ref{def:S-DEF.config} and the text after it). A $4$-element subset of $P$ that is a cap would be, listed by
+increasing $x$-coordinate, a $4$-cap of the configuration. So $P$ contains neither a $4$-cap nor $7$ points in convex
+position, and Baek's theorem with $n=7$ (Theorem~\ref{thm:S-MIRROR.baek}: every set of $\binom62+2=17$ points in general
+position with pairwise distinct $x$-coordinates contains a $4$-cap or $7$ points in convex position) gives $n\le16$.
+\end{proof}
+
+The Lean proof has the same structure. It moves the axis (Lemma~\ref{lem:II-4.4}) and then carries out Steps~1 and~2
+of the proof of Theorem~\ref{thm:II-4.8}(a) for $j=3$, with two differences. In Step~1 it excludes $4$-caps with the
+fixed-size forms of the mirror lemma for caps of four points of Remark~\ref{rem:S-MIRROR.uses}: for a $4$-cap
+$c_0,c_1,c_2,c_3$ strictly above the axis, the seven points $c_0,\mu(c_1),\mu(c_2),\mu(c_3),c_3,c_2,c_1$ are in convex
+position; for a $4$-cap with its left or its right end point on the axis, the cap together with the mirror images of
+its other three points is in convex position; and a $4$-cap with an interior point on the axis is excluded as in the
+proof of Lemma~\ref{lem:II-4.6}. And it takes the bound $16$ from the vendored Lean form of Baek's theorem through the
+link to points of Remark~\ref{rem:S-MIRROR.bridge}, not from the published statement. The derivation through
+Theorem~\ref{thm:II-4.8}(a), as written here, is also in the Lean file, as a consistency check
+(Table~\ref{tab:II-4.map}).
+
+The reduction of Theorem~A (Section~\ref{sec:II-3}) has two case classes for reflections, which describe a hypothetical
+counterexample with $33$ points and one point on the mirror, or with $34$ points and none. Its Lean form writes the
+reflection through a point of the mirror and a unit direction vector. For points $u,w$ let $\langle u,w\rangle=u_xw_x+u_yw_y$.
+
+\begin{corollary}[the two mirror classes of Theorem~A]\label{cor:II-4.9}
+Let $a$ and $u$ be points with $u_x^2+u_y^2=1$, and let $\rho(p)=a+2\langle p-a,u\rangle\,u-(p-a)$ be the reflection in
+the line through $a$ with direction $u$.
+\begin{enumerate}[label=(\alph*)]
+\item Every set of $33$ points in general position that is invariant under $\rho$, exactly one point of which is fixed
+  by $\rho$, contains a convex $7$-gon.
+\item Every set of $34$ points in general position that is invariant under $\rho$, no point of which is fixed by $\rho$,
+  contains a convex $7$-gon.
+\end{enumerate}
+\end{corollary}
+\statusline{Lean-checked without SAT input: it follows from Baek's theorem (Eur. J. Combin. 124 (2025) 104085; the
+repository's adapted formalization) through the mirror reduction}{(a)
+\lean{ErdosSzekeres.SymReduction.mirrorOneAxis33_proved}; (b)
+\lean{ErdosSzekeres.SymReduction.mirrorNoAxis34_proved}; both through
+\lean{ErdosSzekeres.SymReduction.card_le_32_of_reflLine} and
+\lean{ErdosSzekeres.SymReduction.reflLine_eq_lineRefl}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror}}
+
+\begin{proof}
+Put $n=(n_0,n_1)=(-u_y,u_x)$ and $d=n_0a_x+n_1a_y$. Then $n_0^2+n_1^2=1$, and $u,n$ is an orthonormal basis, so
+$p-a=\langle p-a,u\rangle u+\langle p-a,n\rangle n$ for every point $p$. Hence
+\[
+  \rho(p)=a+\langle p-a,u\rangle u-\langle p-a,n\rangle n=p-2\langle p-a,n\rangle n=p-2(n_0p_x+n_1p_y-d)\,n,
+\]
+which is the reflection $\sigma_\ell$ in the line $\ell=\{p:\ n_0p_x+n_1p_y=d\}$ (Definition~\ref{def:S-DEF.reflection}).
+Let $S$ be a set as in~(a) or~(b), and suppose that it contains no convex $7$-gon. By Theorem~\ref{thm:II-4.1},
+$|S|\le32$, which contradicts $|S|\in\{33,34\}$.
+\end{proof}
+
+The hypotheses on the fixed points, which the reduction of Theorem~A supplies, are not used. As in Lean, the proof
+gives more: every set of at least $33$ points in general position that is invariant under $\rho$ contains a convex
+$7$-gon.
+
+\begin{proposition}[the upper bounds for $k=4,5,6,8$]\label{prop:II-4.10}
+Let $\sigma$ be a reflection, and let $S$ be a finite set in general position with $\sigma(S)\subseteq S$. If $S$
+contains no convex $k$-gon, then $|S|\le4$, $8$, $12$ or $46$ for $k=4$, $5$, $6$ or~$8$, respectively.
+\end{proposition}
+\statusline{Lean-checked (as part of row~C8, \lean{MirrorValues.values}); for $k=8$ the same declaration is the upper
+bound of row~D3, whose status reads ``Upper bound Lean-checked from Baek's theorem without SAT input (also two CERTIFIED
+SAT encodings)''}{\lean{MirrorOdd.mirror_four_line}, \lean{MirrorOdd.mirror_five_line},
+\lean{MirrorOdd.mirror_six_line}, \lean{MirrorOdd.mirror_eight_line}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror}}
+
+\begin{proof}
+Each bound is an instance of Theorem~\ref{thm:II-4.8}; we check its hypothesis in each case.
+
+$k=4$: part~(b) with $j=2$ and $M=1$, which gives $|S|\le4$. Any two points $p_0,p_1$ of an ordered configuration form
+a $2$-cap, because the cap condition concerns triples only; so a configuration without a $2$-cap has at most one point.
+
+$k=5$: part~(a) with $j=2$ and $M=4$, which gives $|S|\le8$. By Lemma~\ref{lem:II-4.7} with $K=5$, an ordered
+configuration without a $3$-cap whose point set contains no convex $5$-gon has at most $4$ points.
+
+$k=6$: part~(b) with $j=3$ and $M=5$, which gives $|S|\le12$. This is Lemma~\ref{lem:II-4.7} with $K=6$.
+
+$k=8$: part~(b) with $j=4$ and $M=22$, which gives $|S|\le2\cdot22+2=46$. As in the proof of
+Theorem~\ref{thm:II-4.1}, the point set of an ordered configuration without a $4$-cap and without a convex $8$-gon is a
+set in general position with pairwise distinct $x$-coordinates that contains neither a $4$-cap nor $8$ points in convex
+position; by Baek's theorem with $n=8$ (Theorem~\ref{thm:S-MIRROR.baek}, with $\binom72+2=23$) it has at most $22$
+points.
+\end{proof}
+
+In Lean each of the four bounds is proved directly: the steps of the proof of Theorem~\ref{thm:II-4.8} are written out
+for the given $k$ with the fixed-size forms of the mirror lemma for caps of two, three and four points
+(Remark~\ref{rem:S-MIRROR.uses}). For $k=8$ the bound $22$ comes from the vendored form of Baek's theorem through the
+link of Remark~\ref{rem:S-MIRROR.bridge}, and the derivation through Theorem~\ref{thm:II-4.8}(b), as written here, is
+also in the Lean file as a consistency check. So Baek's theorem enters the upper bounds of Theorem~\ref{thm:II-4.3}
+only for $k=7$ and $k=8$; the bounds for $k=4,5,6$ use the elementary Lemma~\ref{lem:II-4.7} or nothing.\footnote{The
+record \dirn{archive/es7-2026-10-19/results/MIRRORVALUES20261201} (\S2) writes that the upper bounds for $k=4,\dots,8$
+come ``from Baek's theorem''; its Lean proofs use the theorem only for $k=7$ and $k=8$.}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Lower bounds: the far-flat construction}\label{sec:II-4.farflat}
+
+The lower bounds of Theorem~\ref{thm:II-4.2} put a set $X$ of $\mathcal X(k,j,k)$ far above the $x$-axis, add its mirror
+image and, for even $k$, two points of the axis to the right of both copies. The construction is Theorem~B of the record
+\dirn{archive/es7-2026-10-19/results/MIRRORETV}. The Lean proof, which we follow, chooses the height by a limit
+argument instead of an explicit inequality, and controls the convex subsets with the lemma on convex subsets of a split
+of Section~\ref{sec:II-9}.
+
+\begin{definition}[deep pairs]\label{def:II-4.11}
+Let $A$ and $B$ be finite sets of points. $A$ \emph{lies deep above} $B$ if
+\begin{enumerate}[label=(\roman*)]
+\item $\orient(a,a',b)<0$ for all $a,a'\in A$ with $a_x<a'_x$ and all $b\in B$, and
+\item $\orient(b,b',a)>0$ for all $b,b'\in B$ with $b_x<b'_x$ and all $a\in A$.
+\end{enumerate}
+\end{definition}
+
+For points $a,a'$ with $a_x<a'_x$, $\orient(a,a',b)<0$ says that $b$ lies strictly below the line through $a$ and $a'$.
+So $A$ lies deep above $B$ if every point of $B$ lies strictly below every line through two points of $A$ with different
+$x$-coordinates, and every point of $A$ strictly above every line through two points of $B$ with different
+$x$-coordinates. If $A$ lies deep above $B$, $A'\subseteq A$ and $B'\subseteq B$, then $A'$ lies deep above $B'$. For
+disjoint $A$ and $B$, each with pairwise distinct $x$-coordinates, $A$ lies deep above $B$ exactly when $A\cup B$ is split
+into the upper part $A$ and the lower part $B$ as seen from the direction $(0,-1)$, in the sense of
+Section~\ref{sec:II-9}. We use the following fact, proved in Section~\ref{sec:II-9}.
+
+\begin{itemize}
+\item[(S)] Let $A$ lie deep above $B$, and let $P$ be a finite set in convex position. If $A$ is in general position and
+  $P$ contains a point of $B$, then $\orient(p,q,r)<0$ for all $p,q,r\in P\cap A$ with $p_x<q_x<r_x$. If $B$ is in
+  general position and $P$ contains a point of $A$, then $\orient(p,q,r)>0$ for all $p,q,r\in P\cap B$ with
+  $p_x<q_x<r_x$.
+\end{itemize}
+So if the points of $A$ (of $B$) have pairwise distinct $x$-coordinates, $P\cap A$ is a cap ($P\cap B$ is a cup). The
+idea of the proof: if the statement on $P\cap A$ failed for $p,q,r$, then for a point $b\in P\cap B$ the signs that
+Definition~\ref{def:II-4.11}(i) gives would put $q$ inside the triangle with vertices $p$, $r$ and $b$.
+
+\begin{lemma}[general position of a deep pair]\label{lem:II-4.12}
+Let $A$ lie deep above $B$. If the points of $A$ have pairwise distinct $x$-coordinates, and so have the points of $B$,
+and if $A$ and $B$ are in general position, then $A\cup B$ is in general position.
+\end{lemma}
+\statusline{Lean-checked (as part of row~C8, \lean{MirrorGen.mirror_even} and
+\lean{MirrorGen.mirror_odd})}{\lean{MirrorGen.gp_union}, with \lean{MirrorGen.ne_AAB} and
+\lean{MirrorGen.ne_BBA}}{\dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201}}
+
+\begin{proof}
+Let $p,q,r\in A\cup B$ be pairwise distinct. If all three lie in $A$, or all three in $B$, then $\orient(p,q,r)\ne0$
+by general position (Lemma~\ref{lem:S-DEF.orient}(b)). Otherwise two of them lie in one of the sets and the third in the
+other. Suppose that $a\ne a'$ lie in $A$ and $b$ in $B$. Then $a_x\ne a'_x$; exchanging the names, $a_x<a'_x$, and
+$\orient(a,a',b)<0$ by Definition~\ref{def:II-4.11}(i). By Lemma~\ref{lem:S-DEF.orient}(a), $\orient(p,q,r)$ is
+$\pm\orient(a,a',b)$, so it is not $0$. If two of the points lie in $B$ and one in $A$, part~(ii) of the definition gives
+the same conclusion. By Lemma~\ref{lem:S-DEF.orient}(b), $A\cup B$ is in general position.
+\end{proof}
+
+\begin{definition}[the far-flat sets]\label{def:II-4.13}
+For a real number $H$ and a point $p$ put
+\[
+  u_H(p)=(p_x,\ p_y+H),\qquad d_H(p)=\bigl(p_x,\ -(p_y+H)\bigr)=\mu(u_H(p)),
+\]
+and for a real number $W$ put $z_0=(W+1,0)$ and $z_1=(W+2,0)$. For a finite set $X$ let $U=u_H(X)$, $D=d_H(X)$ and
+$Z=\{z_0,z_1\}$, and put
+\[
+  E(X,W,H)=U\cup D\cup Z,\qquad O(X,H)=U\cup D.
+\]
+\end{definition}
+
+\begin{lemma}[a large height]\label{lem:II-4.14}
+Let $X$ be a finite set and $W$ a real number with $p_x\le W$ for every $p\in X$. Then there is a real number $H$ such
+that $u_H(X)$ lies deep above $d_H(X)\cup\{z_0,z_1\}$.
+\end{lemma}
+\statusline{Lean-checked (as part of row~C8, \lean{MirrorGen.mirror_even} and
+\lean{MirrorGen.mirror_odd})}{\lean{MirrorGen.exists_height}}{\dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201}}
+
+\begin{proof}
+Write $w_i=W+1+i$ for the $x$-coordinate of $z_i$. Expanding the definition of $\orient$ gives five families of
+identities, for $p,p',q,q'\in X$ and $i\in\{0,1\}$:
+\begin{align*}
+  \orient\bigl(u_H(p),u_H(p'),d_H(q)\bigr)&=-\Bigl(2(p'_x-p_x)\,H+(p'_x-p_x)(q_y+p_y)+(p'_y-p_y)(q_x-p_x)\Bigr),\tag{F1}\\
+  \orient\bigl(u_H(p),u_H(p'),z_i\bigr)&=-\Bigl((p'_x-p_x)\,H+(p'_x-p_x)\,p_y+(p'_y-p_y)(w_i-p_x)\Bigr),\tag{F2}\\
+  \orient\bigl(d_H(q),d_H(q'),u_H(p)\bigr)&=2(q'_x-q_x)\,H+(q'_x-q_x)(p_y+q_y)+(q'_y-q_y)(p_x-q_x),\tag{F3}\\
+  \orient\bigl(d_H(q),z_i,u_H(p)\bigr)&=\bigl(2(w_i-q_x)-(p_x-q_x)\bigr)H+(w_i-q_x)(p_y+q_y)-q_y(p_x-q_x),\tag{F4}\\
+  \orient\bigl(z_0,z_1,u_H(p)\bigr)&=H+p_y.\tag{F5}
+\end{align*}
+Each right-hand side is an affine function $\alpha H+\beta$ or $-(\alpha H+\beta)$ of $H$. Its coefficient $\alpha$ is
+positive in~(F1) when $p_x<p'_x$, in~(F2) when $p_x<p'_x$, in~(F3) when $q_x<q'_x$, in~(F4) always, because
+$2(w_i-q_x)-(p_x-q_x)=(W-p_x)+(W-q_x)+2+2i\ge2$, and in~(F5). An affine function $\alpha H+\beta$ with $\alpha>0$ is
+positive for all $H>-\beta/\alpha$. There are finitely many such functions, so we can choose $H$ such that, for all
+$p,p',q,q'\in X$ and $i\in\{0,1\}$: (F1) and~(F2) are negative when $p_x<p'_x$, (F3) is positive when $q_x<q'_x$,
+and (F4) and~(F5) are positive.
+
+We check Definition~\ref{def:II-4.11} for $u_H(X)$ and $B=d_H(X)\cup\{z_0,z_1\}$. Part~(i): two points of $u_H(X)$ with
+increasing $x$-coordinates are $u_H(p),u_H(p')$ with $p_x<p'_x$, and a point of $B$ is $d_H(q)$ or $z_i$; (F1)
+and~(F2) are negative. Part~(ii): let $b,b'\in B$ with $b_x<b'_x$, and $u_H(p)$ a point of $u_H(X)$. If $b=d_H(q)$ and
+$b'=d_H(q')$, then $q_x<q'_x$ and (F3) is positive. If $b=d_H(q)$ and $b'=z_i$, (F4) is positive. The case $b=z_i$,
+$b'=d_H(q')$ does not occur, because $(z_i)_x\ge W+1>W\ge q'_x$. If $b=z_i$ and $b'=z_{i'}$, then $b_x<b'_x$ forces
+$i=0$ and $i'=1$, and (F5) is positive.
+\end{proof}
+
+\begin{lemma}[the far-flat sets]\label{lem:II-4.15}
+Let $X$ be a finite set in general position whose points have pairwise distinct $x$-coordinates, let $W$ be a real
+number with $p_x\le W$ for every $p\in X$, let $H$ be as in Lemma~\ref{lem:II-4.14}, and let $U$, $D$ and $Z$ be as in
+Definition~\ref{def:II-4.13}.
+\begin{enumerate}[label=(\alph*)]
+\item $\mu(U)=D$, $\mu(D)=U$ and $\mu(z_i)=z_i$; so $E(X,W,H)$ and $O(X,H)$ are invariant under $\mu$.
+\item Every point of $U$ has positive $y$-coordinate. The sets $U$, $D$ and $Z$ are pairwise disjoint, $|U|=|D|=|X|$ and
+  $|Z|=2$; so $|E(X,W,H)|=2|X|+2$ and $|O(X,H)|=2|X|$.
+\item The points of $U$ have pairwise distinct $x$-coordinates, and so have the points of $D\cup Z$. The sets $U$,
+  $D\cup Z$, $E(X,W,H)$ and $O(X,H)$ are in general position.
+\item $U\cup Z$ lies deep above $D$.
+\item Let $m\in\mathbb N$. If $U$ contains an $m$-cap, so does $X$. If $m\ge4$ and $U$ contains a convex $m$-gon, so
+  does $X$. If $C\subseteq D$ is a cup, then $\mu(C)\subseteq U$ is a cap with $|C|$ points; if $C\subseteq D$ is in
+  convex position, so is $\mu(C)$.
+\end{enumerate}
+\end{lemma}
+\statusline{Lean-checked (as part of row~C8, \lean{MirrorGen.mirror_even} and \lean{MirrorGen.mirror_odd}), except
+(d), which is a step inside the Lean proof of the even case without a declaration of its own (written proof here, not
+refereed)}{(a) \lean{MirrorGen.reflect_up}, \lean{MirrorGen.reflect_down}, \lean{MirrorGen.reflect_ax}; (b)
+\lean{MirrorGen.disj_up_low}, \lean{MirrorGen.card_up}, \lean{MirrorGen.card_down}, \lean{MirrorGen.ax_card}; (c)
+\lean{MirrorGen.x_up}, \lean{MirrorGen.x_low}, \lean{MirrorGen.gp_up}, \lean{MirrorGen.low_gp}; (d) none (inline in
+\lean{MirrorGen.even_noGon}); (e) \lean{MirrorGen.cap_up}, \lean{MirrorGen.noCap_up}, \lean{MirrorGen.noGon_up},
+\lean{Split.reflect_cap}, \lean{ErdosSzekeres.Suk.hasConvexNGon_of_reflectY}}{\dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201}}
+
+\begin{proof}
+(a) $\mu(u_H(p))=d_H(p)$ and $\mu(d_H(p))=u_H(p)$ by definition, and $\mu$ fixes the points of the $x$-axis.
+
+(e) The map $u_H$ is a translation, so it preserves $x$-coordinates and orientations (Lemma~\ref{lem:S-DEF.orient}(a));
+hence a subset of $X$ is a cap if and only if its image is, and an $m$-cap of $U$ is the image of an $m$-cap of $X$. The
+inverse of $u_H$ is a translation, hence an affine bijection, so it maps a set in convex position onto a set in convex
+position (as in the proof of Lemma~\ref{lem:II-4.4}(b)); this gives the statement on convex $m$-gons, for every $m$. The
+map $\mu$ preserves $x$-coordinates and changes the sign of every orientation (Lemma~\ref{lem:S-MIRROR.orient}(b)), so
+it maps cups onto caps; it is an injective linear map, so it maps sets in convex position onto sets in convex position.
+(The Lean statement on convex $m$-gons is proved through orientation signs and assumes $m\ge4$, which suffices below.)
+
+(b) By Lemma~\ref{lem:II-4.14} and Definition~\ref{def:II-4.11}(ii) for $b=z_0$, $b'=z_1$ and $a=u_H(p)$,
+\[
+  0<\orient\bigl(z_0,z_1,u_H(p)\bigr)=p_y+H=u_H(p)_y .
+\]
+So the points of $U$ lie above the $x$-axis, those of $D=\mu(U)$ below it and those of $Z$ on it, and the three sets
+are pairwise disjoint. The maps $u_H$ and $d_H$ are injective and $z_0\ne z_1$.
+
+(c) The points of $U$ and of $D$ have the $x$-coordinates of the points of $X$, which are pairwise distinct and at most
+$W$, while $(z_0)_x=W+1$ and $(z_1)_x=W+2$. The set $U$ is in general position, because $X$ is and the translation
+$u_H$ is injective and preserves orientations (Lemma~\ref{lem:S-DEF.orient}). By Lemma~\ref{lem:II-4.14}, $U$
+lies deep above $Z$, and the two points of $Z$ have distinct $x$-coordinates and are in general position; so $U\cup Z$
+is in general position by Lemma~\ref{lem:II-4.12}. By~(a), $D\cup Z=\mu(U\cup Z)$, and $\mu$ maps sets in general
+position onto sets in general position, because it is injective and changes only the sign of orientations. Finally
+$E(X,W,H)=U\cup(D\cup Z)$ and $O(X,H)=U\cup D$ are in general position by Lemma~\ref{lem:II-4.12}, since $U$ lies deep
+above $D\cup Z$ and hence above $D$.
+
+(d) Let $a,a'\in U\cup Z$ with $a_x<a'_x$ and $b\in D$. By~(a), $\mu(a),\mu(a')\in D\cup Z$ and $\mu(b)\in U$, and $\mu$
+preserves $x$-coordinates. So $\orient(\mu(a),\mu(a'),\mu(b))>0$ by Definition~\ref{def:II-4.11}(ii) for the deep pair
+of Lemma~\ref{lem:II-4.14}, and $\orient(a,a',b)=-\orient(\mu(a),\mu(a'),\mu(b))<0$ by
+Lemma~\ref{lem:S-MIRROR.orient}(b). Likewise, for $b,b'\in D$ with $b_x<b'_x$ and $a\in U\cup Z$, part~(i) of the
+definition gives $\orient(\mu(b),\mu(b'),\mu(a))<0$, hence $\orient(b,b',a)>0$.
+\end{proof}
+
+\begin{proposition}[the far-flat lower bounds]\label{prop:II-4.16}
+Let $j\ge2$.
+\begin{enumerate}[label=(\alph*)]
+\item If $X\in\mathcal X(2j,j,2j)$, there is a set of $2|X|+2$ points in general position that is invariant under $\mu$
+  and contains no convex $2j$-gon.
+\item If $X\in\mathcal X(2j-1,j,2j-1)$, there is a set of $2|X|$ points in general position that is invariant under
+  $\mu$ and contains no convex $(2j-1)$-gon.
+\end{enumerate}
+\end{proposition}
+\statusline{Lean-checked (as part of row~C8: (a) of \lean{MirrorGen.mirror_even}, (b) of
+\lean{MirrorGen.mirror_odd})}{(a) \lean{MirrorGen.even_lower}, with \lean{MirrorGen.even_noGon}; (b)
+\lean{MirrorGen.odd_lower}, with \lean{MirrorGen.odd_noGon}}{\dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201}}
+
+\begin{proof}
+In both parts $X$ is in general position, its points have pairwise distinct $x$-coordinates, and it contains no
+$j$-cap. Choose a real number $W$ with $p_x\le W$ for all $p\in X$, choose $H$ by Lemma~\ref{lem:II-4.14}, and let $U$,
+$D$ and $Z$ be as in Definition~\ref{def:II-4.13}. We use the following observations for a set $P$ in convex position.
+\begin{enumerate}[label=(\arabic*)]
+\item If $P\subseteq E(X,W,H)$ meets $D\cup Z$, then $|P\cap U|\le j-1$. Indeed, $U$ lies deep above $D\cup Z$ and is
+  in general position, so $P\cap U$ is a cap by~(S). A cap of at least $j$ points contains a $j$-cap, because a subset
+  of a cap is a cap; so $U$, and by Lemma~\ref{lem:II-4.15}(e) $X$, would contain a $j$-cap.
+\item If $P\subseteq E(X,W,H)$ meets $U\cup Z$, then $|P\cap D|\le j-1$. Indeed, $U\cup Z$ lies deep above $D$
+  (Lemma~\ref{lem:II-4.15}(d)) and $D$ is in general position (Lemma~\ref{lem:II-4.15}(c)), so $P\cap D$ is a cup
+  by~(S). By Lemma~\ref{lem:II-4.15}(e), $\mu(P\cap D)\subseteq U$ is a cap with $|P\cap D|$ points, and we conclude as
+  in~(1).
+\item The same two statements hold for $P\subseteq O(X,H)$ with $Z$ omitted: $U$ lies deep above $D$, and the same
+  arguments apply.
+\item If $|P|\ge4$ and $P\subseteq U$ or $P\subseteq D$, then $X$ contains a convex $|P|$-gon: for $P\subseteq U$ by
+  Lemma~\ref{lem:II-4.15}(e), and for $P\subseteq D$ because $\mu(P)\subseteq U$ is in convex position (same lemma).
+\end{enumerate}
+
+(a) Let $S=E(X,W,H)$. By Lemma~\ref{lem:II-4.15}(a)--(c), $S$ is invariant under $\mu$, in general position, and has
+$2|X|+2$ points. Suppose that $P\subseteq S$ is a set of $2j$ points in convex position. Put $P_U=P\cap U$,
+$P_D=P\cap D$ and $P_Z=P\cap Z$; then $|P|=|P_U|+|P_D|+|P_Z|$ and $|P_Z|\le2$. We distinguish cases.
+\begin{itemize}
+\item $P_U=P_D=\emptyset$: then $|P|\le2<2j$.
+\item Exactly one of $P_U$, $P_D$ is empty, and $P_Z=\emptyset$: then $P\subseteq U$ or $P\subseteq D$, and by~(4) $X$
+  contains a convex $2j$-gon, which $X\in\mathcal X(2j,j,2j)$ excludes.
+\item Exactly one of $P_U$, $P_D$ is empty, and $P_Z\ne\emptyset$: then $P$ meets $D\cup Z$ and $U\cup Z$, so by~(1)
+  or~(2) the nonempty one of $P_U$, $P_D$ has at most $j-1$ points, and $|P|\le(j-1)+2=j+1<2j$.
+\item $P_U\ne\emptyset$ and $P_D\ne\emptyset$: then $|P_U|\le j-1$ and $|P_D|\le j-1$ by~(1) and~(2). We show
+  $|P_Z|\le1$. Suppose $z_0,z_1\in P$. Choose $r\in P_U$ and $s\in P_D$, say $s=d_H(q)$ with $q\in X$. The set $U$ lies
+  deep above $D\cup Z$, the set $D\cup Z$ is in general position (Lemma~\ref{lem:II-4.15}(c)) and $P$ contains $r\in
+  U$, so by~(S), applied to the three points $s,z_0,z_1$ of $P\cap(D\cup Z)$, whose $x$-coordinates
+  $q_x\le W<W+1<W+2$ increase, $\orient(s,z_0,z_1)>0$. But
+  \[
+    \orient(s,z_0,z_1)=(W+1-q_x)(q_y+H)-(q_y+H)(W+2-q_x)=-(q_y+H)<0
+  \]
+  by Lemma~\ref{lem:II-4.15}(b), as $u_H(q)\in U$. So $|P_Z|\le1$ and $|P|\le2(j-1)+1=2j-1<2j$.
+\end{itemize}
+Every case is contradictory, so $S$ contains no convex $2j$-gon.
+
+(b) Let $S=O(X,H)$. By Lemma~\ref{lem:II-4.15}(a)--(c), $S$ is invariant under $\mu$, in general position, and has
+$2|X|$ points. If $j=2$, then $X$ has at most one point: any two points of $X$ form a $2$-element cap, since the cap
+condition concerns triples only, and $X$ contains no $2$-cap. So $|S|\le2$, and $S$ contains no convex $3$-gon. Let
+$j\ge3$, and suppose that $P\subseteq S$ is a set of $2j-1$ points in convex position; put $P_U=P\cap U$ and
+$P_D=P\cap D$, so $|P|=|P_U|+|P_D|$. If $P_U$ or $P_D$ is empty, then $P\subseteq D$ or $P\subseteq U$, and by~(4) $X$
+contains a convex $(2j-1)$-gon, which $X\in\mathcal X(2j-1,j,2j-1)$ excludes. Otherwise $P$ meets both $U$ and $D$, and
+by~(3) $|P_U|\le j-1$ and $|P_D|\le j-1$, so $|P|\le2j-2$, a contradiction.
+\end{proof}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:II-4.2}}\label{sec:II-4.identities}
+
+The upper bounds of the identities come from Theorem~\ref{thm:II-4.8} once its hypothesis is expressed through the
+classes $\mathcal X(k,j,k)$.
+
+\begin{lemma}[configurations as sets of $\mathcal X(k,j,k)$]\label{lem:II-4.17}
+Let $k\ge4$ and $j\ge2$. If an ordered configuration of $n$ points has no $j$-cap and its point set $P$ contains no
+convex $k$-gon, then $P\in\mathcal X(k,j,k)$ and $|P|=n$.
+\end{lemma}
+\statusline{Lean-checked (as part of row~C8, \lean{MirrorGen.mirror_even} and
+\lean{MirrorGen.mirror_odd})}{\lean{MirrorGen.cfg_etv}, with \lean{MirrorGen.cfg_card} and
+\lean{Split.cup_convex}}{\dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201}}
+
+\begin{proof}
+The point set of an ordered configuration of $n$ points has $n$ points, is in general position and has pairwise
+distinct $x$-coordinates (Definition~\ref{def:S-DEF.config} and the text after it), and $P$ contains no convex $k$-gon
+by assumption. A $j$-element subset of $P$ that is a cap would be, listed by increasing $x$-coordinate, a $j$-cap of the
+configuration; so $P$ contains no $j$-cap. Let $C\subseteq P$ be a $k$-element set that is a cup. List its points by
+increasing $x$-coordinate; every increasing triple of the list has positive orientation, and $k\ge4$, so by
+Lemma~\ref{lem:S-MIRROR.cycle} (with $M=k$, the list as the map and $e$ the identity) $C$ contains $k$ points in convex
+position, that is, $P$ contains a convex $k$-gon, which is excluded. So $P$ contains no $k$-cup either.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:II-4.2}]
+We follow the Lean proof. For $n\ge3$ and $a,b\ge2$ the class $\mathcal X(n,a,b)$ has a largest size: it contains the
+empty set, and its sets are bounded in size by the theorem of Erd\H{o}s and Szekeres (the text after
+Definition~\ref{def:S-MIRROR.etv}).
+
+(a) Let $v$ be the largest size of a set of $\mathcal X(2j,j,2j)$ (here $2j\ge4$ and $j\ge2$). Choose
+$X\in\mathcal X(2j,j,2j)$ with $|X|=v$. By Proposition~\ref{prop:II-4.16}(a) there is a set of $2v+2$ points in
+general position that is invariant under $\mu$, the reflection $\sigma_\ell$ for $(n_0,n_1,d)=(0,1,0)$, and contains no
+convex $2j$-gon; so $2v+2$ is the size of a set of $\mathcal M(2j)$. Conversely, let $S\in\mathcal M(2j)$, invariant under
+a reflection $\sigma$. The hypothesis of Theorem~\ref{thm:II-4.8}(b) holds with $M=v$: by Lemma~\ref{lem:II-4.17} with
+$k=2j\ge4$, the point set of an ordered configuration of $n$ points without a $j$-cap and without a convex $2j$-gon is a
+set of $\mathcal X(2j,j,2j)$ with $n$ points, so $n\le v$. Hence $|S|\le2v+2$, and $2v+2$ is the largest size of a set
+of $\mathcal M(2j)$.
+
+(b) Let $v$ be the largest size of a set of $\mathcal X(2j-1,j,2j-1)$ (here $2j-1\ge3$, $j\ge2$ and $2j-1\ge2$). As
+in~(a), Proposition~\ref{prop:II-4.16}(b) shows that $2v$ is the size of a set of $\mathcal M(2j-1)$. Conversely, let
+$S\in\mathcal M(2j-1)$, invariant under a reflection $\sigma$.
+
+If $j=2$, then $S$ contains no convex $3$-gon. Three distinct points in general position are in convex position, since
+none of them lies on the segment joining the other two; so $|S|\le2$. A set of one point belongs to $\mathcal X(3,2,3)$,
+since all conditions defining the class concern two or more points; so $v\ge1$ and $|S|\le2\le2v$.
+
+If $j\ge3$, apply Theorem~\ref{thm:II-4.8}(a) with $j-1\ge2$ in place of $j$, so that $2(j-1)+1=2j-1$ and $(j-1)+1=j$,
+and with $M=v$. Its hypothesis holds: by Lemma~\ref{lem:II-4.17} with $k=2j-1\ge5$, the point set of an ordered
+configuration of $n$ points without a $j$-cap and without a convex $(2j-1)$-gon is a set of $\mathcal X(2j-1,j,2j-1)$
+with $n$ points, so $n\le v$. Hence $|S|\le2v$.
+
+In both cases $2v$ is the largest size of a set of $\mathcal M(2j-1)$.
+\end{proof}
+
+The case $k=3$ ($j=2$ in~(b)) is treated separately because Lemma~\ref{lem:II-4.17} needs $k\ge4$ and
+Theorem~\ref{thm:II-4.8}(a) needs caps of at least three points. A greatest element of a set of numbers is unique, so
+Theorem~\ref{thm:II-4.2} determines $N_{\mathrm{refl}}(k)$ from $N(k,\lceil k/2\rceil,k)$ and conversely. The control
+file of the record \dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201} states the identities in this form, as
+equations between the two maxima, and the record reports that Lean accepts it.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:II-4.3}}\label{sec:II-4.values}
+
+\begin{proof}[Proof of Theorem~\ref{thm:II-4.3}]
+(a) For $k=3$: three distinct points in general position are in convex position, so a set without a convex $3$-gon has
+at most $2$ points. For $k=4,5,6,8$ the bounds $4,8,12,46$ are Proposition~\ref{prop:II-4.10}, and for $k=7$ the bound
+$32$ is Theorem~\ref{thm:II-4.1}.
+
+(b) For $k=3$ the set $\{(1,0),(-1,0)\}$ is invariant under $(x,y)\mapsto(-x,y)$ and has only two points. For
+$k=4,\dots,8$ the sets are explicit sets of points with integer coordinates.
+\begin{itemize}
+\item $k=4,5,6$: sets of $4$, $8$ and $12$ points, of which two, none and two lie on the line $x=0$. They are the sets of
+  the files \dirn{archive/es7-2026-10-19/results/MIRRORETV/sets/mirror_S_k*.txt} with the two coordinates exchanged, so
+  that the mirror is the line $x=0$; the Lean file lists their coordinates.
+\item $k=7$: the $32$-point set of the file \dirn{archive/es7-2026-10-19/results/SYMMAX/mirror_32points.txt}, which
+  consists of $16$ pairs of mirror images and has no point on the line $x=0$ (record
+  \dirn{archive/es7-2026-10-19/results/LEANLB7_20261126}; its coordinates are in Appendix~\ref{sec:II-B}).
+\item $k=8$: the $46$-point set of the file \dirn{archive/es7-2026-10-19/results/ES8SYM/sets/mirror_46points_k8.txt}
+  (record \dirn{archive/es7-2026-10-19/results/LEANLB20261111}).
+\end{itemize}
+For each of these five sets Lean checks four finite statements by evaluation in the kernel, on the list of the integer
+coordinate pairs of the set: (i)~the list is closed under $(x,y)\mapsto(-x,y)$; (ii)~it is obtained from a given list of
+$v_k$ pairs of natural numbers, the input of the checker, by subtracting one fixed integer vector from every pair; (iii)~the
+checker's general-position test accepts the input list: its points are pairwise distinct and no three of them have
+orientation $0$, computed in integers; (iv)~the checker's convex-position test accepts the input list with the bound
+$B=k-2$. The checker and its soundness theorem are those of the record
+\dirn{archive/es7-2026-10-19/results/LEANLB20261111}, which Section~\ref{sec:II-8} also uses for the explicit sets of
+row~C7. The soundness theorem says: if the convex-position test accepts a list with bound $B$, then no $B+2$ points of the
+list are in convex position; it is proved in Lean. A translation preserves orientations, general position and convex
+position (as in the proof of Lemma~\ref{lem:II-4.15}(e)), so (ii)--(iv) show that the set has $v_k$ points, is in general
+position and contains no convex $k$-gon, and~(i) shows that it is invariant under the reflection in the line $x=0$.
+
+The last sentence of the theorem follows from (a) and~(b), as explained after its statement.
+\end{proof}
+
+\begin{remark}[the values of the Erd\H{o}s--Tuza--Valtr function that follow]\label{rem:II-4.18}
+Theorems~\ref{thm:II-4.2} and~\ref{thm:II-4.3} have independent Lean proofs. Together, since a greatest element is
+unique, they give (written step, not refereed)
+\[
+  N(3,2,3)=N(4,2,4)=1,\quad N(5,3,5)=4,\quad N(6,3,6)=5,\quad N(7,4,7)=16,\quad N(8,4,8)=22.
+\]
+For example, $N_{\mathrm{refl}}(7)=32$ and $N_{\mathrm{refl}}(7)=2N(7,4,7)$ give $N(7,4,7)=16$. These are the values
+$E(k,\lceil k/2\rceil,k)$ of Definition~\ref{def:S-MIRROR.etv}, and they are known: for $k=7,8$ they are cases of Baek's
+theorem (Theorem~\ref{thm:S-MIRROR.baek}), and Balko and Valtr had reported them from SAT computations
+(Remark~\ref{rem:S-MIRROR.baek-credit}(3)); for $k=3,4$ any two points form a $2$-cap, and for $k=5,6$ a set in general
+position with pairwise distinct $x$-coordinates and without a $3$-cap is a cup, and a $k$-cup is a convex $k$-gon. The
+control file of the record \dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201} contains a Lean proof of
+$N(4,2,4)=1$ and derives $N_{\mathrm{refl}}(4)=4$ from Theorem~\ref{thm:II-4.2}(a); the record reports that Lean accepts
+it.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsection{Credits and earlier routes}\label{sec:II-4.credit}
+
+\begin{remark}[credits]\label{rem:II-4.19}
+(1) Theorem~\ref{thm:II-4.1} follows from Baek's theorem~\cite[Theorem~1.6]{Bae25} through the mirror reduction
+(Theorem~\ref{thm:II-4.8}). Baek's paper states no theorem about symmetric sets; the records call the bound an inference
+that combines the published theorem with the mirror argument (Remark~\ref{rem:S-MIRROR.baek-credit}(4)). Balko and
+Valtr had reported $N(7,4,7)=16$ and $N(8,4,8)=22$ from SAT computations~\cite{BV15,BV17}. The Lean proofs use the
+repository's adaptation of Baek's Lean development~\cite{BaeLean}, and the link to points uses files adapted from
+Schroeder's archive~\cite{Sch26} (Remark~\ref{rem:S-MIRROR.port}).
+
+(2) The $32$-point set of Theorem~\ref{thm:II-4.3}(b) for $k=7$ was found by search
+(\dirn{archive/es7-2026-10-19/results/WRITEUP/SYMMETRIC.md}, Theorem~2). A $32$-point mirror symmetric set without a
+convex $7$-gon also follows from the classical construction in Lov\'asz's form~\cite[Theorem~2.6]{MS00}, with the
+cluster at angle $-\theta$ chosen as the mirror image of the cluster at angle~$\theta$ (same record).
+
+(3) The record \dirn{archive/es7-2026-10-19/results/MIRRORETV} (\S8) reports that no matching prior result was found,
+in the sources it lists, for the identities of Theorem~\ref{thm:II-4.2}, the far-flat lower bound, the odd-$k$ reduction
+with axis points, the even construction with two axis points, and the derivation of $N_{\mathrm{refl}}(7)=32$ and
+$N_{\mathrm{refl}}(8)=46$ from Baek's theorem; it adds: ``This is not a novelty claim.'' The same record notes that the
+odd-$k$ lower bound $2^{k-2}$ is an instance of Valtr's construction for an arbitrary skeleton as described by Baek and
+Balko~\cite{BB25}. Its searches date from 1 November 2026, and it lists as not inspected ``the ETV paper, the journal
+texts of Baek 2025, Balko--Valtr 2017 and Baek--Balko 2026 (paywalled), and sources not in English'' (the
+Erd\H{o}s--Tuza--Valtr paper is~\cite{ETV96}). As \dirn{RESULTS.md} says for its section~C, ``no matching prior result
+was found'' means only that none was found in the sources listed.
+\end{remark}
+
+\begin{remark}[earlier routes, and $k\ge9$]\label{rem:II-4.20}
+Row~C6 of the index also lists earlier routes, superseded: ``two single formulas (33 points with one axis point, 34
+with none), CERTIFIED with retained proofs, and the Lean chain of 21 October, Lean-checked modulo about 75,000 recorded
+cake\_lpr verdicts''. Appendix~\ref{sec:II-C} describes them with their labels; none of them enters the proofs of this
+section. For $k\ge9$ the index lists only bounds, among its open problems: ``For mirror sets, 128~$\le$~N\_mirror(9)~$\le$~226
+and 188~$\le$~N\_mirror(10)~$\le$~316 (C8).'' (\dirn{RESULTS.md}, lines 192--193.) They are not part of the Lean statements of
+row~C8.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+{\small
+\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}@{}}
+\caption{Lean declarations of this section (branch \texttt{main}, commit \texttt{997b1f3c9}); the declarations of
+\S\ref{sec:S-MIRROR.main} are in Table~\ref{tab:S-MIRROR.map}. RTC is
+\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror/ReductionThreeClasses.lean}, as in \S\ref{sec:S-MIRROR.main}; MGT
+and MGM are \dirn{Theorem.lean} and \dirn{Main.lean} in
+\dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201/src/MirrorGen}; SPF and SPS are \dirn{Frame.lean} and
+\dirn{Std.lean} in \dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201/src/Split} (the directory
+\dirn{MIRRORGEN20261201/src/Split} is a symbolic link to it); MVM is
+\dirn{archive/es7-2026-10-19/results/MIRRORVALUES20261201/src/MirrorValues/Main.lean}; LB and LB7 are the directories
+\dirn{archive/es7-2026-10-19/results/LEANLB20261111/LeanLB} and
+\dirn{archive/es7-2026-10-19/results/LEANLB7_20261126/LeanLB}. ``Consistency check'' marks a declaration that derives a
+bound again by another route; the statements do not depend on it.}\label{tab:II-4.map}\\
+\toprule
+Statement & Lean declaration(s) & File: line\\
+\midrule
+\endfirsthead
+\toprule
+Statement & Lean declaration(s) & File: line\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Thm.~\ref{thm:II-4.1} & \lean{MirrorOdd.mirror_seven_line}, through \lean{MirrorOdd.mirror_seven},
+  \lean{MirrorOdd.mirror_seven_of} and \lean{MirrorOdd.capacity16}; consistency check \lean{MirrorOdd.mirror_seven'}
+  & RTC: 3528, 3362, 3235, 3088; 4190\\
+Thm.~\ref{thm:II-4.2} & (a) \lean{MirrorGen.mirror_even}; (b) \lean{MirrorGen.mirror_odd}; the classes:
+  \lean{MirrorGen.ETV}, \lean{MirrorGen.etvSizes}, \lean{MirrorGen.mirrorSizes}; the maximum:
+  \lean{MirrorGen.etv_greatest}
+  & MGT: 217, 228; 17, 25, 28; 36\\
+Thm.~\ref{thm:II-4.3} & \lean{MirrorValues.values}, with \lean{MirrorValues.MirrorMax}, \lean{MirrorValues.max3},
+  \dots, \lean{MirrorValues.max8} and \lean{MirrorValues.of_rows}; the sets for $k=7,8$: \lean{LeanLB.mirror32},
+  \lean{LeanLB.mirror46}; the checker: \lean{LeanLB.checkAll}, \lean{LeanLB.gpOK}, \lean{LeanLB.lowerBound_of_check}
+  & MVM: 90, 17, 41--86, 30; LB7: \dirn{Main7.lean}: 97; LB: \dirn{Main.lean}: 79; LB: \dirn{Checker.lean}: 79, 93;
+  \dirn{Bridge.lean}: 95\\
+Lem.~\ref{lem:II-4.4} & (b) \lean{MirrorOdd.transport}; (a) \lean{MirrorOdd.frame}, \lean{MirrorOdd.unframe},
+  \lean{MirrorOdd.unframe_frame}, \lean{MirrorOdd.frame_unframe}, \lean{MirrorOdd.orient_frame},
+  \lean{MirrorOdd.frame_lineRefl}; also \lean{MirrorOdd.hasConvexNGon_affineMap}
+  & RTC: 3496; 3442, 3451, 3459, 3466, 3479, 3473; 3418\\
+Lem.~\ref{lem:II-4.5} & \lean{MirrorOdd.card_split}, \lean{MirrorOdd.card_A_le}, \lean{MirrorOdd.injOn_x};
+  \lean{MirrorOdd.Rset}, \lean{MirrorOdd.Aset}; the sorted configuration: \lean{MirrorOdd.cfg}
+  & RTC: 3160, 3195, 3206; 3157, 3158; 3143\\
+Lem.~\ref{lem:II-4.6} & none; the argument is inline in \lean{MirrorOdd.mirror_odd_general},
+  \lean{MirrorOdd.mirror_seven_of} and \lean{MirrorOdd.mirror_five}
+  & RTC: 4057, 3235, 3599\\
+Lem.~\ref{lem:II-4.7} & \lean{MirrorOdd.capacity_cup}, \lean{MirrorOdd.hasCap3_of} & RTC: 3561, 3550\\
+Thm.~\ref{thm:II-4.8} & (a) \lean{MirrorOdd.mirror_odd_general_line}, \lean{MirrorOdd.mirror_odd_general}; (b)
+  \lean{MirrorOdd.mirror_even_general_line}, \lean{MirrorOdd.mirror_even_general}
+  & RTC: 4200, 4057; 4209, 4158\\
+Cor.~\ref{cor:II-4.9} & \lean{ErdosSzekeres.SymReduction.mirrorOneAxis33_proved},
+  \lean{ErdosSzekeres.SymReduction.mirrorNoAxis34_proved}, \lean{ErdosSzekeres.SymReduction.card_le_32_of_reflLine},
+  \lean{ErdosSzekeres.SymReduction.reflLine_eq_lineRefl}; the classes
+  \lean{ErdosSzekeres.SymReduction.MirrorOneAxis33}, \lean{ErdosSzekeres.SymReduction.MirrorNoAxis34}
+  & RTC: 4274, 4282, 4264, 4253; 508, 514\\
+Prop.~\ref{prop:II-4.10} & \lean{MirrorOdd.mirror_four_line}, \lean{MirrorOdd.mirror_five_line},
+  \lean{MirrorOdd.mirror_six_line}, \lean{MirrorOdd.mirror_eight_line}; for the $x$-axis \lean{MirrorOdd.mirror_four},
+  \lean{MirrorOdd.mirror_five}, \lean{MirrorOdd.mirror_six}, \lean{MirrorOdd.mirror_eight}; the bound $22$:
+  \lean{MirrorOdd.capacity22g}; consistency check \lean{MirrorOdd.mirror_eight'}
+  & RTC: 3718, 3724, 3730, 3536; 3578, 3599, 3688, 3379; 3371; 4195\\
+Def.~\ref{def:II-4.11}; fact~(S) & \lean{Split.Deep}; restriction: \lean{MirrorGen.Deep.mono}; (S), from
+  Section~\ref{sec:II-9}: \lean{Split.cap_of_convex}, \lean{Split.cup_of_convex}
+  & SPF: 92; MGM: 17; SPS: 147, 169\\
+Lem.~\ref{lem:II-4.12} & \lean{MirrorGen.gp_union}, \lean{MirrorGen.ne_AAB}, \lean{MirrorGen.ne_BBA} & MGM: 45, 26, 35\\
+Def.~\ref{def:II-4.13} & \lean{MirrorGen.up}, \lean{MirrorGen.down}, \lean{MirrorGen.ax}, \lean{MirrorGen.evenSet},
+  \lean{MirrorGen.oddSet} & MGM: 72, 75, 78, 274, 270\\
+Lem.~\ref{lem:II-4.14} & \lean{MirrorGen.exists_height} & MGM: 118\\
+Lem.~\ref{lem:II-4.15} & (a) \lean{MirrorGen.reflect_up}, \lean{MirrorGen.reflect_down}, \lean{MirrorGen.reflect_ax};
+  (b) \lean{MirrorGen.disj_up_low}, \lean{MirrorGen.card_up}, \lean{MirrorGen.card_down}, \lean{MirrorGen.ax_card};
+  (c) \lean{MirrorGen.x_up}, \lean{MirrorGen.x_low}, \lean{MirrorGen.gp_up}, \lean{MirrorGen.ax_gp},
+  \lean{MirrorGen.low_gp}; (d) none (inline in \lean{MirrorGen.even_noGon}); (e) \lean{MirrorGen.up_orient},
+  \lean{MirrorGen.cap_up}, \lean{MirrorGen.noCap_up}, \lean{MirrorGen.noGon_up}, \lean{Split.reflect_orient},
+  \lean{Split.reflect_cap}, \lean{ErdosSzekeres.Suk.hasConvexNGon_of_reflectY}
+  & MGM: 87, 88, 94; 347; MGT: 139, 141; MGM: 323; 277, 284, 246, 310, 332; 370; 84, 227, 240, 256; SPF: 189, 219;
+  \dirn{ErdosSzekeres/Suk/Reflection.lean}: 64\\
+Prop.~\ref{prop:II-4.16} & (a) \lean{MirrorGen.even_lower}, \lean{MirrorGen.even_noGon}; (b) \lean{MirrorGen.odd_lower},
+  \lean{MirrorGen.odd_noGon}; $|X|\le1$ for $j=2$: \lean{Split.exists_cap_two}
+  & MGT: 157; MGM: 370; MGT: 188; MGM: 509; SPS: 27\\
+Lem.~\ref{lem:II-4.17} & \lean{MirrorGen.cfg_etv}, \lean{MirrorGen.cfg_gp}, \lean{MirrorGen.cfg_x},
+  \lean{MirrorGen.cfg_card}, \lean{MirrorGen.cfg_noCap}; \lean{Split.cup_convex}, \lean{Split.positive_cup}
+  & MGT: 119, 62, 87, 94, 99; SPF: 249, 176\\
+Rem.~\ref{rem:II-4.18} & control file: \lean{n424} (the value $N(4,2,4)=1$)
+  & \dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201/controls/Ctl.lean}: 16\\
+\end{longtable}
+}
