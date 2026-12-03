@@ -1,0 +1,1037 @@
+% S-LAYER: the layer lemma (shared block; RESULTS.md row D5, main @ 997b1f3c9). Writer draft of 3 December 2026;
+% fixer rounds 1 and 2 of 4 December 2026 (build/S-LAYER/fix-r1.md, fix-r2.md). Also cited: LEANEXT (README, review),
+% ENCBLEAN (README, DESIGN) and FORMAL20261122/sevenfold (the two labellings; the copies of the layer lemma),
+% FORMAL20261122/fourfold and fivefold (orders 4 and 5), OCT9LEAN20261201 (order 8), WRITEUP/P1 and PROOFS20261108.
+% Notation: polar(c,r,theta) = c + r(cos theta, sin theta), as in S-ENCB (main-session decision, WRITING_RULES 9).
+% Lean source translated: archive/es7-2026-10-19/results/LAYERLEAN/LayerLemma.lean (namespace ErdosSzekeres.LayerLemma),
+% lines 1-1100. Its last lines (Sixfold66, Sevenfold70, sixfold_octagon, sevenfold_octagon, lines 1101-1148) are left to
+% the sixfold and sevenfold sections of Paper III (units III-5, III-6), which may cite lem:S-LAYER.reduction and
+% lem:S-LAYER.centre. Other LAYERLEAN files: README.md and logs/ (used in sec:S-LAYER.evidence).
+% refs out: none. The shared definitions block, the encoder-B block and the sixfold, sevenfold and k = 9 sections are
+%   referred to in words, not by label.
+% Labels defined here (frozen after this first draft):
+%   sec:S-LAYER.top sec:S-LAYER.setting sec:S-LAYER.statements sec:S-LAYER.hull sec:S-LAYER.rotations
+%   sec:S-LAYER.peeling sec:S-LAYER.nesting sec:S-LAYER.reduction sec:S-LAYER.chains sec:S-LAYER.evidence
+%   def:S-LAYER.orbit def:S-LAYER.rotation def:S-LAYER.layers def:S-LAYER.lin
+%   lem:S-LAYER.hull-orbit lem:S-LAYER.layers lem:S-LAYER.nesting lem:S-LAYER.decomposition
+%   lem:S-LAYER.orbits lem:S-LAYER.hull lem:S-LAYER.affine lem:S-LAYER.core lem:S-LAYER.rotations lem:S-LAYER.peel
+%   lem:S-LAYER.card lem:S-LAYER.regular lem:S-LAYER.centre lem:S-LAYER.reduction lem:S-LAYER.triples lem:S-LAYER.fan
+%   lem:S-LAYER.tangent lem:S-LAYER.chains lem:S-LAYER.radius lem:S-LAYER.polar
+%   rem:S-LAYER.labels rem:S-LAYER.scope rem:S-LAYER.example rem:S-LAYER.reduction rem:S-LAYER.encoders
+%   eq:S-LAYER.J eq:S-LAYER.cramer tab:S-LAYER.map
+% Entry points for other units: lem:S-LAYER.decomposition (the row-D5 statement), lem:S-LAYER.hull-orbit,
+%   lem:S-LAYER.layers, lem:S-LAYER.nesting (the Lean form), lem:S-LAYER.centre, lem:S-LAYER.reduction,
+%   lem:S-LAYER.chains, lem:S-LAYER.radius, lem:S-LAYER.polar.
+
+\subsection{The layer lemma}\label{sec:S-LAYER.top}
+
+The layer lemma is about a finite point set that is mapped into itself by a rotation of order $m$ about a point $c$
+and has no $K$ points in convex position for some $K\le 2m$. The centre $c$ may belong to the set. The lemma says that
+the nonempty convex layers of the set with $c$ removed are single orbits of the rotation, each contained in the convex hull of
+the one before; for $m\ge3$ they are regular $m$-gons centred at $c$; and if the set is in general position and
+$m\ge2$, they are strictly nested in the sense defined below (Lemma~\ref{lem:S-LAYER.decomposition}). This subsection
+states the lemma (row D5 of RESULTS.md) and proves it. It also proves the further facts about such layers that the layered SAT encodings of the later sections use: the
+reduction to sets of exactly $mt$ points, the exclusion of the centre for even $m$, the chain lemma, the radius order
+of the layers and two angular rules.
+
+\paragraph{Sources and status.} Every definition and lemma below that has a Lean counterpart is a declaration of the
+file \dirn{archive/es7-2026-10-19/results/LAYERLEAN/LayerLemma.lean}, except one lemma of the main library; the remarks
+also cite declarations of other records. Table~\ref{tab:S-LAYER.map} lists all of them with their lines. The Lean
+developments of the later sections take the declarations of this file from a copy that contains them line for line
+(\S\ref{sec:S-LAYER.evidence}). Under each statement a status line gives its label. The three
+declarations named in row D5 carry the row's label. The other declarations of the file carry the label of the
+record LAYERLEAN. The proofs are written proofs that follow the Lean proofs lemma by lemma; where a written proof argues
+differently, this is said. They are expositions and are not refereed; where a statement is Lean-checked, the Lean
+check, as recorded (\S\ref{sec:S-LAYER.evidence}), is the evidence. The step that combines the Lean-checked statements
+into the form in which RESULTS.md states the row is a written proof (Lemma~\ref{lem:S-LAYER.decomposition},
+Remark~\ref{rem:S-LAYER.labels}). The last lines of the Lean file apply the reduction lemma
+(Lemma~\ref{lem:S-LAYER.reduction}) with $(m,K,t)=(6,8,11)$ and $(7,8,10)$. They reduce the statements that every set
+in general position of at least $61$ points invariant under the rotation by $2\pi/6$, and every such set of at least
+$65$ points invariant under the rotation by $2\pi/7$, has $8$ points in convex position, to hypotheses about sets of
+exactly $66$ and $70$ points (Remark~\ref{rem:S-LAYER.reduction}). They are treated in the sections on the sixfold
+and the sevenfold case.
+
+%-----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Setting and definitions}\label{sec:S-LAYER.setting}
+
+\paragraph{Vectors and orientation.} Points are elements of $\mathbb{R}^2$. For vectors $X=(X_1,X_2)$ and
+$Y=(Y_1,Y_2)$ put
+\[
+  \det(X,Y)=X_1Y_2-X_2Y_1,\qquad \langle X,Y\rangle=X_1Y_1+X_2Y_2,\qquad |X|^2=\langle X,X\rangle,\qquad
+  JX=(-X_2,X_1).
+\]
+So $\det$ is bilinear and antisymmetric, $J$ is the counterclockwise quarter-turn, $\det(X,Y)=\langle JX,Y\rangle$,
+and
+\begin{equation}\label{eq:S-LAYER.J}
+  \det(X,JX)=|X|^2,\qquad \det(JX,X)=-|X|^2,\qquad \det(JX,JX)=0,\qquad \langle X,JX\rangle=0 .
+\end{equation}
+The orientation of three points is $\orient(a,b,d)=\det(b-a,\,d-a)$, as in the definitions block; it is positive for
+a counterclockwise triple. Expanding by bilinearity, $\orient(a,b,d)=\det(a,b)+\det(b,d)+\det(d,a)$. Hence:
+\begin{enumerate}[label=(O\arabic*)]
+\item $\orient$ is unchanged by a cyclic permutation of its three arguments and changes sign under a transposition of
+  two of them; in particular $\orient(a,b,o)=\orient(o,a,b)=\det(a-o,\,b-o)$ for all points $a,b,o$;
+\item $\orient(a,b,d)=0$ whenever two of $a,b,d$ coincide;
+\item for fixed $a,b$ the map $q\mapsto\orient(a,b,q)$ is affine: $\orient(a,b,\lambda q_1+\lambda'q_2)=\lambda
+  \orient(a,b,q_1)+\lambda'\orient(a,b,q_2)$ whenever $\lambda+\lambda'=1$.
+\end{enumerate}
+
+\paragraph{Convex hulls.} The convex hull $\conv(A)$ of $A\subseteq\mathbb{R}^2$ is the smallest convex set containing
+$A$. For a finite set $A$, $\conv(A)$ is the set $C_A$ of all convex combinations $\sum_{a\in A}\lambda_aa$ with
+$\lambda_a\ge0$ and $\sum_a\lambda_a=1$: the set $C_A$ contains $A$ and is convex (a convex combination of two convex
+combinations is one), and every convex set containing $A$ contains $C_A$ (by induction on the number of nonzero
+coefficients, writing $\sum_a\lambda_aa=\lambda_bb+(1-\lambda_b)\sum_{a\ne b}\frac{\lambda_a}{1-\lambda_b}a$ when
+$0<\lambda_b<1$). Hence $A\subseteq\conv(A)$; $A\subseteq B$
+implies $\conv(A)\subseteq\conv(B)$; $\conv(A)\subseteq C$ whenever $A\subseteq C$ and $C$ is convex; in particular
+$\conv(\conv(A))=\conv(A)$ and $\conv(\emptyset)=\emptyset$. An \emph{affine map} of the plane is a map
+$f(p)=Mp+b$ with $M$ linear. It satisfies $f(\sum_a\lambda_aa)=\sum_a\lambda_af(a)$ whenever $\sum_a\lambda_a=1$, so
+$\conv(f(A))\subseteq f(\conv(A))$ for every finite $A$.
+
+\paragraph{Point sets.} A finite set $T$ of points is in \emph{convex position} if $t\notin\conv(T\setminus\{t\})$ for
+every $t\in T$; this is the notion of the definitions block (the Lean definition is convex independence, which a
+Mathlib lemma shows to be equivalent). Every subset $T'$ of a set $T$ in convex position is in convex position, because
+$\conv(T'\setminus\{t\})\subseteq\conv(T\setminus\{t\})$. A finite set $S$ \emph{has $K$ points in convex position}
+if some $K$-element subset of $S$ is in convex position; otherwise we call $S$ \emph{$K$-free}. Subsets of $K$-free
+sets are $K$-free. (The empty set is in convex position, so no set is $0$-free.) $S$ is in \emph{general position} if
+no three distinct points of $S$ are collinear, equivalently if $\orient(a,b,d)\ne0$ for all pairwise distinct
+$a,b,d\in S$; subsets of sets in general position are in general position.
+
+\paragraph{Iterates and periods.} For a map $f$ of a set into itself, $f^0=\mathrm{id}$ and $f^{i+1}=f\circ f^i$; then
+$f^{i+j}=f^i\circ f^j$. The \emph{minimal period} $\operatorname{per}_f(x)$ of $x$ is the least $n\ge1$ with
+$f^n(x)=x$, and $0$ if there is none (Mathlib's convention). Directly from the definition:
+(P1) $f^{\operatorname{per}_f(x)}(x)=x$; (P2) if $n\ge1$ and $f^n(x)=x$, then $1\le\operatorname{per}_f(x)\le n$. A
+fixed point has minimal period $1$.
+
+\begin{definition}[orbit segments; invariance]\label{def:S-LAYER.orbit}
+For a map $f$ of a set into itself, $p\in\mathbb{N}$ and a point $x$, the \emph{orbit segment} is
+$\operatorname{orb}_p(f,x)=\{f^i(x):0\le i<p\}$; it is empty for $p=0$. A set $S$ is \emph{$f$-invariant} if
+$f(y)\in S$ for every $y\in S$, that is, $f$ maps $S$ into itself.
+\end{definition}
+
+For an injective $f$ and a finite $S$, $f$-invariance means $f(S)=S$.
+
+\begin{definition}[rotations]\label{def:S-LAYER.rotation}
+For a point $c$ and $\theta\in\mathbb{R}$, the rotation by $\theta$ about $c$ is
+\[
+  \rho_{c,\theta}(p)=c+R_\theta(p-c),\qquad R_\theta X=(\cos\theta\,X_1-\sin\theta\,X_2,\ \sin\theta\,X_1+\cos\theta\,X_2)
+  =\cos\theta\,X+\sin\theta\,JX ,
+\]
+the counterclockwise rotation. When $c$ and $m\ge1$ are given we write $\rho=\rho_{c,2\pi/m}$; the centre $c$ is a
+parameter, as in row D5 and in the Lean statements, and for $c=O$ this is the rotation $\rho_{O,2\pi/m}$ about the
+origin. For $m\ge1$, a \emph{rotation of order $m$ about $c$} is a map $\rho_{c,2\pi j/m}$ with $j\in\mathbb{Z}$ and
+$\gcd(j,m)=1$. For $m\ge3$ and a point
+$x\ne c$, the set $\operatorname{orb}_m(\rho,x)=\{\rho^k(x):0\le k<m\}$ is called a \emph{regular $m$-gon centred at
+$c$}; by Lemmas~\ref{lem:S-LAYER.rotations}(e) and~\ref{lem:S-LAYER.orbits}(d) it has exactly $m$ points.
+\end{definition}
+
+\begin{definition}[hull vertices and convex layers]\label{def:S-LAYER.layers}
+For a finite set $X$ let $\operatorname{hv}(X)=\{x\in X:\ x\notin\conv(X\setminus\{x\})\}$, the \emph{hull vertices}
+of $X$. For a finite set $S$ define $\operatorname{peel}(S,0)=S$ and
+$\operatorname{peel}(S,n+1)=\operatorname{peel}(S,n)\setminus\operatorname{hv}(\operatorname{peel}(S,n))$. The
+\emph{convex layers} of $S$ are $L_n=\operatorname{hv}(\operatorname{peel}(S,n))$, $n=0,1,\dots$; so $L_0$ is the set
+of hull vertices of $S$, and $\operatorname{peel}(S,n)$ is what remains of $S$ after $L_0,\dots,L_{n-1}$ are removed.
+\end{definition}
+
+\paragraph{Strict nesting.} A point $y$ lies \emph{strictly to the left} of the directed edge $x\to\rho(x)$ if
+$\orient(x,\rho(x),y)>0$. In this subsection ``strictly nested'' means that every point of a later layer lies strictly
+to the left of every directed edge $x\to\rho(x)$ with $x$ in an earlier layer; no statement about interiors is made.
+
+%-----------------------------------------------------------------------------------------------------------------------
+\subsubsection{The statements}\label{sec:S-LAYER.statements}
+
+In this subsubsection $m,K\in\mathbb{N}$, $c$ is a point, $\rho=\rho_{c,2\pi/m}$, $S$ is a finite set of points and
+$L_n=\operatorname{hv}(\operatorname{peel}(S,n))$ are its convex layers. The next three lemmas are the Lean
+declarations named in row D5; they are stated for the rotation by $2\pi/m$ and for a set that does not contain the
+centre.
+
+\begin{lemma}[the hull is one orbit]\label{lem:S-LAYER.hull-orbit}
+Let $m\ge1$ and $K\le2m$. Assume that $c\notin S$, that $S$ is $\rho$-invariant and that $S$ has no $K$ points in convex
+position. Then for every $x\in\operatorname{hv}(S)$,
+\[
+  \operatorname{hv}(S)=\operatorname{orb}_m(\rho,x)=\{x,\rho(x),\dots,\rho^{m-1}(x)\}.
+\]
+\end{lemma}
+\statusline{RESULTS.md, row D5: ``Lean-checked; extensions and an independent AI-model review (not a person) in
+LEANEXT. A special case is stated by Subercaseaux, Mackey, Qian and Heule (arXiv:2506.00224, \S3.2)''}{\lean{hullVerts_eq_orbitFS_rotAbout}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN},
+\dirn{archive/es7-2026-10-19/results/LEANEXT}}
+
+\begin{lemma}[every layer is one orbit]\label{lem:S-LAYER.layers}
+Let $m\ge1$ and $K\le2m$. Assume that $c\notin S$, that $S$ is $\rho$-invariant and that $S$ has no $K$ points in convex
+position. Let $n\in\mathbb{N}$ with $\operatorname{peel}(S,n)\ne\emptyset$. Then there is $x\in\operatorname{peel}(S,n)$
+such that
+\begin{enumerate}[label=(\alph*)]
+\item $L_n=\operatorname{orb}_m(\rho,x)$;
+\item $|\operatorname{orb}_m(\rho,x)|=m$;
+\item $\operatorname{peel}(S,n+1)\subseteq\conv(L_n)$.
+\end{enumerate}
+\end{lemma}
+\statusline{RESULTS.md, row D5: ``Lean-checked; extensions and an independent AI-model review (not a person) in
+LEANEXT. A special case is stated by Subercaseaux, Mackey, Qian and Heule (arXiv:2506.00224, \S3.2)''}{\lean{layers_are_orbits}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN},
+\dirn{archive/es7-2026-10-19/results/LEANEXT}}
+
+\begin{lemma}[strict nesting]\label{lem:S-LAYER.nesting}
+Let $m\ge2$ and $K\le2m$. Assume that $c\notin S$, that $S$ is $\rho$-invariant, that $S$ has no $K$ points in convex
+position and that $S$ is in general position. Let $n<n'$, $x\in L_n$ and $y\in\operatorname{peel}(S,n')$. Then
+\[
+  \orient\bigl(x,\rho(x),y\bigr)>0 .
+\]
+\end{lemma}
+\statusline{RESULTS.md, row D5: ``Lean-checked; extensions and an independent AI-model review (not a person) in
+LEANEXT. A special case is stated by Subercaseaux, Mackey, Qian and Heule (arXiv:2506.00224, \S3.2)''}{\lean{strict_nesting}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN},
+\dirn{archive/es7-2026-10-19/results/LEANEXT}}
+
+The next lemma states row D5 in its own words: a rotation of order $m$, the set without its centre, and the
+decomposition into layers. It combines the three lemmas above with Lemmas~\ref{lem:S-LAYER.rotations},
+\ref{lem:S-LAYER.peel} and~\ref{lem:S-LAYER.centre} by a written argument.
+
+\begin{lemma}[the layer lemma in the form of row D5]\label{lem:S-LAYER.decomposition}
+Let $m\ge1$ and $K\le2m$, let $c$ be a point, and let $S$ be a finite set that is invariant under a rotation
+$\sigma=\rho_{c,2\pi j/m}$ of order $m$ about $c$ ($j\in\mathbb{Z}$, $\gcd(j,m)=1$) and has no $K$ points in convex
+position. Put $S^\circ=S\setminus\{c\}$, $\rho=\rho_{c,2\pi/m}$, and let
+$L_n=\operatorname{hv}(\operatorname{peel}(S^\circ,n))$ be the convex layers of $S^\circ$. Then there is
+$t\in\mathbb{N}$ such that:
+\begin{enumerate}[label=(\alph*)]
+\item (single orbits) for every $n<t$ there is $x_n\in S^\circ$ with
+  $L_n=\operatorname{orb}_m(\rho,x_n)=\operatorname{orb}_m(\sigma,x_n)$ and $|L_n|=m$; so for $m\ge3$ each $L_n$ with
+  $n<t$ is a regular $m$-gon centred at $c$; and $L_n=\emptyset$ for $n\ge t$;
+\item (decomposition) $L_0,\dots,L_{t-1}$ are pairwise disjoint and $S^\circ=L_0\cup\dots\cup L_{t-1}$; in particular
+  $|S^\circ|=mt$;
+\item (nesting) $L_{n'}\subseteq\conv(L_n)$ for all $n<n'<t$;
+\item (strict nesting) if $S$ is in general position and $m\ge2$, then $\orient(x,\rho(x),y)>0$ for all $n<n'<t$,
+  $x\in L_n$ and $y\in L_{n'}$;
+\item (the centre) if $S$ is in general position, $m$ is even and $S\not\subseteq\{c\}$, then $c\notin S$, so
+  $S^\circ=S$.
+\end{enumerate}
+In particular, if $S$ is in general position and invariant under a rotation of order $m\ge3$ about $c$, and has no $K$
+points in convex position for some $K\le2m$, then the nonempty convex layers of $S\setminus\{c\}$, which are
+$L_0,\dots,L_{t-1}$, are single orbits, that is, strictly nested regular $m$-gons centred at $c$.
+\end{lemma}
+\statusline{\WrittenProof{}: the assembly of Lemmas~\ref{lem:S-LAYER.hull-orbit}--\ref{lem:S-LAYER.nesting} (row D5)
+with Lemmas~\ref{lem:S-LAYER.rotations}, \ref{lem:S-LAYER.peel} and~\ref{lem:S-LAYER.centre}; RESULTS.md labels row D5
+``Lean-checked'', see Remark~\ref{rem:S-LAYER.labels}}{none}{\dirn{archive/es7-2026-10-19/results/WRITEUP/P1},
+\dirn{archive/es7-2026-10-19/results/PROOFS20261108} (written assembly);
+\dirn{archive/es7-2026-10-19/results/LAYERLEAN} (the Lean lemmas)}
+
+The proof is given in \S\ref{sec:S-LAYER.nesting}.
+
+\begin{remark}[labels]\label{rem:S-LAYER.labels}
+RESULTS.md labels row D5 ``Lean-checked''. The Lean declarations that the row names are
+Lemmas~\ref{lem:S-LAYER.hull-orbit}, \ref{lem:S-LAYER.layers} and~\ref{lem:S-LAYER.nesting}. They are stated for the
+rotation by $2\pi/m$ and for a set without its centre, and Lemmas~\ref{lem:S-LAYER.hull-orbit}
+and~\ref{lem:S-LAYER.layers} need no general position. The passage to a
+rotation of order $m$, the removal of the centre and the assembly of the layers into a decomposition
+(Lemma~\ref{lem:S-LAYER.decomposition}) are not one Lean declaration. The draft P1 calls this assembly a written
+step,\footnote{``Combining these into the decomposition of $S\setminus\{O\}$ into layers $L_0,\dots,L_{t-1}$ is a short
+written step, not formalized as one theorem.''
+(\dirn{archive/es7-2026-10-19/results/WRITEUP/P1/p1.tex}, lines 372--374.) The written proofs of
+\dirn{archive/es7-2026-10-19/results/PROOFS20261108} treat the decomposition of a set of exactly $mt$ points in the
+same way, as a written step and not a Lean declaration.} and so does this subsection. This label is weaker than the
+row's label, not stronger; the two differ only in the assembly.
+
+For a finite set $T$ of exactly $mt$ points, the part of the assembly that the Lean routes through encoder~B use is a
+labelling of the peeled layers in polar coordinates: real numbers $\varphi$, $r_i$ and $\psi_i$ with $r_i>0$ and $r_j\le r_i$
+for $i\le j<t$, and $\psi_0=0$ and $0\le\psi_i<2\pi/m$ for $i<t$, such that for all $i<t$ and $k\in\mathbb{N}$ the
+point $c+r_i(\cos\theta,\sin\theta)$ with $\theta=\varphi+\psi_i+2\pi k/m$ is a hull vertex of
+$\operatorname{peel}(T,i)$, that is, a point of the layer $L_i$ of $T$. Two Lean theorems construct such a labelling when
+$m\ge2$, $K\le2m$, $c\notin T$, $T$ is $\rho$-invariant and has no $K$ points in convex position, and $|T|=mt$
+(Table~\ref{tab:S-LAYER.map}):
+\begin{itemize}
+\item for even $m$ and $T$ in general position, with phases that are moreover positive for $0<i<t$ and pairwise
+  distinct for $i<t$ (the polar labelling of the section on encoder~B): in
+  \dirn{archive/es7-2026-10-19/results/ENCBLEAN}, Lean-checked as part of the end theorem of row D1 (and of those of
+  rows C5 and D11);
+\item for every $m\ge2$, without general position and without the two conditions on the phases: in
+  \dirn{archive/es7-2026-10-19/results/FORMAL20261122/sevenfold}, Lean-checked as part of the end theorem of row D2.
+\end{itemize}
+See the section on encoder~B.
+\end{remark}
+
+\begin{remark}[scope]\label{rem:S-LAYER.scope}
+(1) The layer statements of the Lean file are for the rotation by $2\pi/m$. The passage from a rotation of order $m$ to
+the rotation by $2\pi/m$ (Step~1 of the proof of Lemma~\ref{lem:S-LAYER.decomposition}) is not in this file. Separate
+lemmas in other Lean developments make it for particular orders, for the end theorems that use them. Among these are
+the lemmas for the rotations by $2\pi j/6$ with $j\in\{1,5\}$ and by $2\pi j/7$ with $1\le j\le6$, for the
+octagon theorems of the sixfold and sevenfold sections (rows D1 and D2); by $2\pi j/8$ with $j\in\{1,3,5,7\}$, for the
+$k=9$ theorem on $8$-fold sets without $9$ points in convex position (row D11); by $2\pi j/4$ with $j\in\{1,3\}$, for
+the fourfold theorem of row C5; and by $2\pi j/5$ with $1\le j\le4$, for the route through encoder~B that row C4 lists
+as earlier evidence (\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fivefold}). Table~\ref{tab:S-LAYER.map}
+lists these lemmas and the end theorems that use them. (2)
+Lemmas~\ref{lem:S-LAYER.hull-orbit} and~\ref{lem:S-LAYER.layers} use neither general position nor any property of $K$
+beyond $K\le2m$. Their abstract form, Lemma~\ref{lem:S-LAYER.core}, holds for every injective affine map $f$ and every
+finite $f$-invariant set $X$ that has no $K$ points in convex position and all of whose points have the same minimal
+period $m\ge1$ under $f$, with $K\le2m$.
+(3) Row D5 assumes general position; parts (a)--(c) of Lemma~\ref{lem:S-LAYER.decomposition} do not need it.
+\end{remark}
+
+\paragraph{Credit.} A special case is stated by Subercaseaux, Mackey, Qian and Heule~\cite[\S3.2]{SMQH25}: sixteen
+points with fourfold symmetry and no convex hexagon form four layers of four points. This is the credit of row D5
+of RESULTS.md and of \dirn{archive/es7-2026-10-19/results/WRITEUP/SYMMETRIC.md}. The draft P1 credits rotational
+symmetry in SAT encodings of Erd\H{o}s--Szekeres-type problems, and this special case of the layer lemma, to
+Subercaseaux, Mackey, Qian and Heule~\cite{SMQH25} and to Mackey's thesis~\cite{Mac25}
+(\dirn{archive/es7-2026-10-19/results/WRITEUP/P1/p1.tex}, lines 263--265).
+
+%-----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Orbits and hull vertices}\label{sec:S-LAYER.hull}
+
+\begin{lemma}[orbit segments]\label{lem:S-LAYER.orbits}
+Let $f$ be a map of a set into itself, $x,y$ elements of that set and $p\in\mathbb{N}$.
+\begin{enumerate}[label=(\alph*)]
+\item If $S$ is a finite $f$-invariant set and $x\in S$, then $f^i(x)\in S$ for every $i\in\mathbb{N}$; hence
+  $\operatorname{orb}_p(f,x)\subseteq S$.
+\item If $p\ge1$, then $x\in\operatorname{orb}_p(f,x)$.
+\item If $p\ge1$ and $f^p(x)=x$, then $\operatorname{orb}_p(f,x)$ is $f$-invariant.
+\item If $\operatorname{per}_f(x)=p$, then $|\operatorname{orb}_p(f,x)|=p$.
+\item If $p\ge1$, $f^p(x)=x$, $f^p(y)=y$ and $\operatorname{orb}_p(f,x)\cap\operatorname{orb}_p(f,y)\ne\emptyset$, then
+  $y\in\operatorname{orb}_p(f,x)$.
+\end{enumerate}
+\end{lemma}
+\statusline{record's label: ``Lean-checked'' (LAYERLEAN)}{\lean{iterate_mem}, \lean{orbitFS_subset},
+\lean{mem_orbitFS_self}, \lean{orbitFS_invariant}, \lean{card_orbitFS_of_minimalPeriod},
+\lean{mem_orbitFS_of_not_disjoint}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+We follow the Lean proofs. (a) Induction on $i$: $f^0(x)=x\in S$, and $f^{i+1}(x)=f(f^i(x))\in S$ if $f^i(x)\in S$.
+(b) Take $i=0$. (c) Let $y=f^i(x)$ with $0\le i<p$. If $i+1<p$, then $f(y)=f^{i+1}(x)\in\operatorname{orb}_p(f,x)$;
+otherwise $i+1=p$ and $f(y)=f^p(x)=x\in\operatorname{orb}_p(f,x)$ by (b). (d) For $p=0$ both sides are $0$. Let
+$p\ge1$; by (P1), $f^p(x)=x$. It suffices that $f^0(x),\dots,f^{p-1}(x)$ are pairwise distinct. If $f^i(x)=f^j(x)$
+with $0\le i<j\le p-1$, applying $f^{p-j}$ gives $f^{p-j+i}(x)=f^p(x)=x$ with $1\le p-j+i\le p-1$, so
+$\operatorname{per}_f(x)\le p-j+i<p$ by (P2), a contradiction. (e) Let $z=f^j(y)$, $0\le j<p$, lie in both orbit
+segments. Then $f^{p-j}(z)=f^p(y)=y$. By (c) the set $\operatorname{orb}_p(f,x)$ is $f$-invariant and contains $z$, so
+$y=f^{p-j}(z)\in\operatorname{orb}_p(f,x)$ by (a).
+\end{proof}
+
+\begin{lemma}[hull vertices]\label{lem:S-LAYER.hull}
+Let $X$ be a finite set of points.
+\begin{enumerate}[label=(\alph*)]
+\item $\operatorname{hv}(X)\subseteq X$, and $\operatorname{hv}(X)$ is in convex position.
+\item $X\subseteq\conv(\operatorname{hv}(X))$.
+\item If $X\ne\emptyset$, then $\operatorname{hv}(X)\ne\emptyset$.
+\end{enumerate}
+\end{lemma}
+\statusline{record's label: ``Lean-checked'' (LAYERLEAN)}{\lean{hullVerts_subset}, \lean{convexPosition_hullVerts},
+\lean{subset_convexHull_hullVerts}, \lean{hullVerts_nonempty}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+(a) The inclusion is the definition. For $x\in\operatorname{hv}(X)$ we have
+$\conv(\operatorname{hv}(X)\setminus\{x\})\subseteq\conv(X\setminus\{x\})$, which does not contain $x$; so
+$\operatorname{hv}(X)$ is in convex position. This is the Lean proof.
+
+For (b) and (c) the Lean proofs use extreme points: every extreme point of $\conv(X)$ lies in $\operatorname{hv}(X)$,
+and the Krein--Milman theorem then gives (b), and the existence of an extreme point of a nonempty compact convex set
+gives (c). We give an elementary argument instead.
+
+(b) Induction on $|X|$. If $\operatorname{hv}(X)=X$, then $X\subseteq\conv(X)=\conv(\operatorname{hv}(X))$; this covers
+$X=\emptyset$. Otherwise choose $y\in X\setminus\operatorname{hv}(X)$, so $y\in\conv(X')$ for $X'=X\setminus\{y\}$. By the
+induction hypothesis $X'\subseteq\conv(\operatorname{hv}(X'))$. We claim $\operatorname{hv}(X')\subseteq
+\operatorname{hv}(X)$. Let $z\in\operatorname{hv}(X')$; then $z\in X$, $z\ne y$, and $z\notin\conv(A)$ for
+$A=X\setminus\{y,z\}$. Suppose $z\in\conv(X\setminus\{z\})=\conv(A\cup\{y\})$. Since also $y\in\conv(X')=\conv(A\cup
+\{z\})$, there are nonnegative coefficients with
+\[
+  z=\sum_{a\in A}\alpha_aa+\lambda y,\qquad y=\sum_{a\in A}\beta_aa+\mu z,\qquad
+  \sum_a\alpha_a+\lambda=1=\sum_a\beta_a+\mu .
+\]
+Substituting, $(1-\lambda\mu)z=\sum_a(\alpha_a+\lambda\beta_a)a$. If $\lambda\mu<1$, the coefficients
+$(\alpha_a+\lambda\beta_a)/(1-\lambda\mu)$ are nonnegative with sum $((1-\lambda)+\lambda(1-\mu))/(1-\lambda\mu)=1$, so
+$z\in\conv(A)$, a contradiction. If $\lambda\mu=1$, then $\lambda=\mu=1$, all $\alpha_a$ vanish and $z=y$, again a
+contradiction. This proves the claim. Hence $X'\subseteq\conv(\operatorname{hv}(X'))\subseteq\conv(\operatorname{hv}(X))$,
+and $y\in\conv(X')\subseteq\conv(\operatorname{hv}(X))$; so $X\subseteq\conv(\operatorname{hv}(X))$.
+
+(c) If $\operatorname{hv}(X)=\emptyset$, then $X\subseteq\conv(\emptyset)=\emptyset$ by (b).
+\end{proof}
+
+\begin{lemma}[injective affine maps]\label{lem:S-LAYER.affine}
+Let $f$ be an injective affine map of the plane and $X$ a finite $f$-invariant set.
+\begin{enumerate}[label=(\alph*)]
+\item $\operatorname{hv}(X)$ is $f$-invariant.
+\item If $m\ge1$ and $f^m(y)=y$ for every $y\in X$, then $X\setminus\operatorname{hv}(X)$ is $f$-invariant.
+\end{enumerate}
+\end{lemma}
+\statusline{record's label: ``Lean-checked'' (LAYERLEAN)}{\lean{map_mem_hullVerts},
+\lean{invariant_sdiff_hullVerts}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+We follow the Lean proofs. (a) As $f$ is injective and $f(X)\subseteq X$ with $X$ finite, $f(X)=X$; so $f$ restricts to
+a bijection of $X$ and $X\setminus\{f(x)\}=f(X\setminus\{x\})$ for every $x\in X$. Let $x\in\operatorname{hv}(X)$; then
+$f(x)\in X$. If $f(x)\in\conv(X\setminus\{f(x)\})=\conv(f(X\setminus\{x\}))\subseteq f(\conv(X\setminus\{x\}))$, then
+$f(x)=f(z)$ for some $z\in\conv(X\setminus\{x\})$, and injectivity of $f$ on the whole plane gives
+$x=z\in\conv(X\setminus\{x\})$, contradicting $x\in\operatorname{hv}(X)$. So $f(x)\in\operatorname{hv}(X)$.
+(b) Let $y\in X\setminus\operatorname{hv}(X)$. Then $f(y)\in X$. If $f(y)\in\operatorname{hv}(X)$, then by (a) and
+Lemma~\ref{lem:S-LAYER.orbits}(a) also $f^{m-1}(f(y))=f^m(y)=y$ lies in $\operatorname{hv}(X)$, a contradiction.
+\end{proof}
+
+\begin{lemma}[the core lemma, abstract form]\label{lem:S-LAYER.core}
+Let $f$ be an injective affine map of the plane, $X$ a finite set and $m,K\in\mathbb{N}$ with $m\ge1$ and $K\le2m$.
+Assume that $X$ is $f$-invariant, that $\operatorname{per}_f(y)=m$ for every $y\in X$, and that $X$ has no $K$ points in
+convex position. Then $\operatorname{hv}(X)=\operatorname{orb}_m(f,x)$ for every $x\in\operatorname{hv}(X)$.
+\end{lemma}
+\statusline{record's label: ``Lean-checked'' (LAYERLEAN)}{\lean{hullVerts_eq_orbitFS}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+We follow the Lean proof. Put $H=\operatorname{hv}(X)$. By Lemma~\ref{lem:S-LAYER.affine}(a), $H$ is $f$-invariant, and
+by (P1), $f^m(y)=y$ for every $y\in X$. Since $x\in H$, Lemma~\ref{lem:S-LAYER.orbits}(a) gives
+$\operatorname{orb}_m(f,x)\subseteq H$. Conversely, let $y\in H$ and suppose $y\notin\operatorname{orb}_m(f,x)$. Then the
+orbit segments $\operatorname{orb}_m(f,x)$ and $\operatorname{orb}_m(f,y)$ are disjoint by
+Lemma~\ref{lem:S-LAYER.orbits}(e), both lie in $H$ by Lemma~\ref{lem:S-LAYER.orbits}(a), and each has $m$ elements by
+Lemma~\ref{lem:S-LAYER.orbits}(d). So $|H|\ge2m\ge K$. A $K$-element subset of $H$ is in convex position, because $H$
+is (Lemma~\ref{lem:S-LAYER.hull}(a)), and it lies in $X$; this contradicts the hypothesis. Hence
+$H=\operatorname{orb}_m(f,x)$.
+\end{proof}
+
+%-----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Rotations; proof of Lemma~\ref{lem:S-LAYER.hull-orbit}}\label{sec:S-LAYER.rotations}
+
+We identify a point $p=(p_1,p_2)$ with the complex number $p_1+ip_2$ where convenient.
+
+\begin{lemma}[rotations]\label{lem:S-LAYER.rotations}
+Let $c$ be a point, $\theta,\alpha\in\mathbb{R}$, $m\ge1$ and $\rho=\rho_{c,2\pi/m}$.
+\begin{enumerate}[label=(\alph*)]
+\item In complex coordinates, $\rho_{c,\theta}(z)=c+e^{i\theta}(z-c)$.
+\item $\rho_{c,\theta}$ is an injective affine map.
+\item $(\rho_{c,\alpha})^j=\rho_{c,j\alpha}$ for every $j\in\mathbb{N}$.
+\item If a finite set $S$ is $\rho_{c,\theta}$-invariant, then so is $S\setminus\{c\}$.
+\item $\operatorname{per}_\rho(y)=m$ for every point $y\ne c$; hence, by (P1), $\rho^m(y)=y$ for every point $y\ne c$.
+\end{enumerate}
+\end{lemma}
+\statusline{record's label: ``Lean-checked'' (LAYERLEAN)}{\lean{rotAbout_eq_crot}, \lean{rotAff},
+\lean{rotAbout_injective}, \lean{rotAbout_iterate}, \lean{invariant_erase_centre},
+\lean{minimalPeriod_rotAbout}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+We follow the Lean proofs. (a) With $p=(p_1,p_2)$ and $c=(c_1,c_2)$, the product
+$(\cos\theta+i\sin\theta)\bigl((p_1-c_1)+i(p_2-c_2)\bigr)$ has real part $\cos\theta(p_1-c_1)-\sin\theta(p_2-c_2)$ and
+imaginary part $\sin\theta(p_1-c_1)+\cos\theta(p_2-c_2)$, which are the coordinates of $R_\theta(p-c)$. (b)
+$\rho_{c,\theta}(p)=R_\theta p+(c-R_\theta c)$ with $R_\theta$ linear, so $\rho_{c,\theta}$ is affine; by (a) it is
+injective, since $e^{i\theta}\ne0$. (c) By (a), the $j$-th iterate of $z\mapsto c+w(z-c)$ is $z\mapsto c+w^j(z-c)$
+(induction on $j$), and $(e^{i\alpha})^j=e^{ij\alpha}$. (d) $\rho_{c,\theta}(c)=c$ by the definition. If $p\in S$ and
+$p\ne c$, then $\rho_{c,\theta}(p)\in S$, and $\rho_{c,\theta}(p)\ne c=\rho_{c,\theta}(c)$ by injectivity.
+(e) Put $\omega=e^{2\pi i/m}$. By (a) and (c), $\rho^k(z)=c+\omega^k(z-c)$, and $\omega^k=e^{2\pi ik/m}$ equals $1$
+exactly when $m$ divides $k$ ($\omega$ is a primitive $m$-th root of unity). For $y\ne c$ and $k\ge1$, $\rho^k(y)=y$
+holds if and only if $(\omega^k-1)(y-c)=0$, that is, if and only if $m$ divides $k$; the least such $k\ge1$ is $m$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:S-LAYER.hull-orbit}]
+As in Lean, apply Lemma~\ref{lem:S-LAYER.core} to $X=S$ and $f=\rho$, which is an injective affine map by
+Lemma~\ref{lem:S-LAYER.rotations}(b). Every $y\in S$ differs from $c$ because $c\notin S$, so
+$\operatorname{per}_\rho(y)=m$ by Lemma~\ref{lem:S-LAYER.rotations}(e). The other hypotheses are those of
+Lemma~\ref{lem:S-LAYER.hull-orbit}.
+\end{proof}
+
+%-----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Peeling; proof of Lemma~\ref{lem:S-LAYER.layers}}\label{sec:S-LAYER.peeling}
+
+\begin{lemma}[peeling]\label{lem:S-LAYER.peel}
+Let $S$ be a finite set of points.
+\begin{enumerate}[label=(\alph*)]
+\item $L_n\subseteq\operatorname{peel}(S,n)$ and $\operatorname{peel}(S,n+1)=\operatorname{peel}(S,n)\setminus L_n$ for
+  every $n$; and $\operatorname{peel}(S,n')\subseteq\operatorname{peel}(S,n)\subseteq S$ whenever $n\le n'$.
+\item Every point of $S$ lies in some layer $L_n$.
+\item If $m\ge1$, $c\notin S$ and $S$ is $\rho$-invariant for $\rho=\rho_{c,2\pi/m}$, then every
+  $\operatorname{peel}(S,n)$ is $\rho$-invariant.
+\end{enumerate}
+\end{lemma}
+\statusline{record's label: ``Lean-checked'' (LAYERLEAN)}{\lean{hullVerts_subset}, \lean{peel_succ}, \lean{peel_subset},
+\lean{peel_antitone}, \lean{exists_layer}, \lean{invariant_peel}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+We follow the Lean proofs. (a) The equality is the definition, and $L_n\subseteq\operatorname{peel}(S,n)$ holds because
+$\operatorname{hv}(X)\subseteq X$ for every finite set $X$ (Lemma~\ref{lem:S-LAYER.hull}(a)); the inclusions
+$\operatorname{peel}(S,n')\subseteq\operatorname{peel}(S,n)\subseteq S$ follow by induction on $n'$.
+(b) Claim: for every $n$, (i) $|\operatorname{peel}(S,n)|+n\le|S|$ or (ii) $\operatorname{peel}(S,n)=\emptyset$. This
+holds for $n=0$. If (ii) holds for $n$, then $\operatorname{peel}(S,n+1)=\emptyset$. Otherwise (i) holds for $n$, and
+$L_n$ is a nonempty subset of $\operatorname{peel}(S,n)$ (Lemma~\ref{lem:S-LAYER.hull}(c)), so
+$|\operatorname{peel}(S,n+1)|\le|\operatorname{peel}(S,n)|-1$ and (i) holds for $n+1$. For $n=|S|+1$ alternative (i) is
+impossible, so $\operatorname{peel}(S,|S|+1)=\emptyset$. Let $y\in S$ and let $k$ be the least index with
+$y\notin\operatorname{peel}(S,k)$. Then $k\ge1$, because $\operatorname{peel}(S,0)=S$; and $y\in\operatorname{peel}(S,k-1)
+\setminus\operatorname{peel}(S,k)=L_{k-1}$. (c) Induction on $n$. Assume that $\operatorname{peel}(S,n)$ is
+$\rho$-invariant. Its points differ from $c$, so $\rho^m(y)=y$ for each of them (Lemma~\ref{lem:S-LAYER.rotations}(e)),
+and Lemma~\ref{lem:S-LAYER.affine}(b), applied to $X=\operatorname{peel}(S,n)$ and to $f=\rho$, an injective affine
+map by Lemma~\ref{lem:S-LAYER.rotations}(b), shows that
+$\operatorname{peel}(S,n+1)=\operatorname{peel}(S,n)\setminus L_n$ is $\rho$-invariant.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:S-LAYER.layers}]
+We follow the Lean proof. Put $U=\operatorname{peel}(S,n)$. By Lemma~\ref{lem:S-LAYER.hull}(c) there is
+$x\in\operatorname{hv}(U)=L_n$, and $x\in U$. The set $U$ satisfies the hypotheses of
+Lemma~\ref{lem:S-LAYER.hull-orbit}: $c\notin U$ as $U\subseteq S$; $U$ is $\rho$-invariant
+(Lemma~\ref{lem:S-LAYER.peel}(c)); and $U$ has no $K$ points in convex position, being a subset of $S$. This gives (a).
+Since $x\ne c$, $\operatorname{per}_\rho(x)=m$ (Lemma~\ref{lem:S-LAYER.rotations}(e)), and (b) follows from
+Lemma~\ref{lem:S-LAYER.orbits}(d). For (c), $\operatorname{peel}(S,n+1)\subseteq U\subseteq\conv(\operatorname{hv}(U))$
+by Lemma~\ref{lem:S-LAYER.hull}(b).
+\end{proof}
+
+\begin{lemma}[each peeling removes $m$ points]\label{lem:S-LAYER.card}
+Let $m\ge1$, $K\le2m$, $c$ a point and $\rho=\rho_{c,2\pi/m}$. Let $S$ be a finite set with $c\notin S$ that is
+$\rho$-invariant and has no $K$ points in convex position, and let $t\in\mathbb{N}$ with $m\cdot(t\mathbin{\dot-}1)<|S|$,
+where $t\mathbin{\dot-}1=\max(t-1,0)$. Then $|\operatorname{peel}(S,n)|+mn=|S|$ for every $n\le t$.
+\end{lemma}
+\statusline{record's label: ``Lean-checked'' (LAYERLEAN)}{\lean{card_peel}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+Induction on $n$, as in Lean. For $n=0$ there is nothing to prove. Let $n+1\le t$ and
+$|\operatorname{peel}(S,n)|+mn=|S|$. Then $n\le t\mathbin{\dot-}1$, so $mn<|S|$ and $\operatorname{peel}(S,n)\ne\emptyset$.
+By Lemma~\ref{lem:S-LAYER.layers}, $|L_n|=m$. As $L_n\subseteq\operatorname{peel}(S,n)$ and
+$\operatorname{peel}(S,n+1)=\operatorname{peel}(S,n)\setminus L_n$, we get
+$|\operatorname{peel}(S,n+1)|+m(n+1)=|\operatorname{peel}(S,n)|-m+m(n+1)=|S|$.
+\end{proof}
+
+%-----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Strict nesting and the centre; proof of Lemma~\ref{lem:S-LAYER.decomposition}}\label{sec:S-LAYER.nesting}
+
+\begin{lemma}[regular polygons]\label{lem:S-LAYER.regular}
+Let $c,x$ be points.
+\begin{enumerate}[label=(\alph*)]
+\item For all $\alpha,\beta\in\mathbb{R}$, $\orient\bigl(x,\rho_{c,\alpha}(x),\rho_{c,\beta}(x)\bigr)=|x-c|^2\bigl((\cos
+  \alpha-1)\sin\beta-\sin\alpha\,(\cos\beta-1)\bigr)$.
+\item For all $\varphi,\psi\in\mathbb{R}$, $(\cos2\psi-1)\sin2\varphi-\sin2\psi\,(\cos2\varphi-1)=4\sin\psi\,\sin\varphi\,
+  \sin(\varphi-\psi)$.
+\item If $m\ge1$, $\rho=\rho_{c,2\pi/m}$ and $0\le j\le m$, then $\orient\bigl(x,\rho(x),\rho^j(x)\bigr)\ge0$.
+\item For all points $a,b$ the set $\{q:\orient(a,b,q)\ge0\}$ is convex.
+\end{enumerate}
+\end{lemma}
+\statusline{record's label: ``Lean-checked'' (LAYERLEAN)}{\lean{orient_rotAbout}, \lean{trig_layer},
+\lean{orient_regular_nonneg}, \lean{convex_orient_nonneg}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+(a) Put $V=x-c$. Then $\rho_{c,\alpha}(x)-x=(\cos\alpha-1)V+\sin\alpha\,JV$ and
+$\rho_{c,\beta}(x)-x=(\cos\beta-1)V+\sin\beta\,JV$. By bilinearity of $\det$ and~\eqref{eq:S-LAYER.J},
+$\orient=\det\bigl(\rho_{c,\alpha}(x)-x,\ \rho_{c,\beta}(x)-x\bigr)=\bigl((\cos\alpha-1)\sin\beta-\sin\alpha(\cos\beta-1)
+\bigr)|V|^2$. (Lean proves this polynomial identity directly.)
+(b) By $\cos2\chi-1=-2\sin^2\chi$ and $\sin2\chi=2\sin\chi\cos\chi$ for $\chi=\varphi,\psi$, the left side is
+$-4\sin^2\psi\sin\varphi\cos\varphi+4\sin\psi\cos\psi\sin^2\varphi=4\sin\psi\sin\varphi(\sin\varphi\cos\psi-
+\cos\varphi\sin\psi)=4\sin\psi\sin\varphi\sin(\varphi-\psi)$.
+(c) By Lemma~\ref{lem:S-LAYER.rotations}(c), $\rho^j=\rho_{c,j\cdot2\pi/m}$. By (a) the orientation is $|x-c|^2F$ with
+$F=(\cos\alpha-1)\sin\beta-\sin\alpha(\cos\beta-1)$, $\alpha=2\pi/m$, $\beta=2\pi j/m$. If $j=0$, then $F=0$. If
+$1\le j\le m$, put $\tau=\pi/m$; by (b) with $\psi=\tau$ and $\varphi=j\tau$, $F=4\sin\tau\,\sin(j\tau)\,\sin((j-1)\tau)$,
+and
+$\tau$, $j\tau$ and $(j-1)\tau$ lie in $[0,\pi]$, where the sine is nonnegative. So $F\ge0$.
+(d) By (O3), $\orient(a,b,\lambda q_1+\lambda'q_2)=\lambda\orient(a,b,q_1)+\lambda'\orient(a,b,q_2)\ge0$ when $q_1,q_2$
+are in the set, $\lambda,\lambda'\ge0$ and $\lambda+\lambda'=1$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:S-LAYER.nesting}]
+We follow the Lean proof. Since $m\ge2$, Lemmas~\ref{lem:S-LAYER.hull-orbit} and~\ref{lem:S-LAYER.peel} apply. The set
+$\operatorname{peel}(S,n)$ satisfies the hypotheses of Lemma~\ref{lem:S-LAYER.hull-orbit} (as in the proof of
+Lemma~\ref{lem:S-LAYER.layers}), so $L_n=\operatorname{orb}_m(\rho,x)$. As $n'\ge n+1$, $y\in\operatorname{peel}(S,n')
+\subseteq\operatorname{peel}(S,n+1)=\operatorname{peel}(S,n)\setminus L_n$; so $y\notin L_n$, and
+$y\in\conv(L_n)$ by Lemma~\ref{lem:S-LAYER.hull}(b).
+
+\emph{Weak inequality.} Every point of $L_n$ is $\rho^j(x)$ with $0\le j<m$, so it lies in
+$H=\{q:\orient(x,\rho(x),q)\ge0\}$ by Lemma~\ref{lem:S-LAYER.regular}(c). $H$ is convex by
+Lemma~\ref{lem:S-LAYER.regular}(d), so $\conv(L_n)\subseteq H$ and $\orient(x,\rho(x),y)\ge0$.
+
+\emph{Strict inequality.} Since $1<m$, $\rho(x)\in L_n$. The points $x,\rho(x),y$ lie in $S$. They are pairwise
+distinct: $x\ne c$, so $\operatorname{per}_\rho(x)=m\ge2$ (Lemma~\ref{lem:S-LAYER.rotations}(e)), whereas $\rho(x)=x$
+would give minimal period $1$; and $y\ne x$, $y\ne\rho(x)$ because $y\notin L_n$. By general position,
+$\orient(x,\rho(x),y)\ne0$. With the weak inequality, $\orient(x,\rho(x),y)>0$.
+\end{proof}
+
+\begin{lemma}[even orders exclude the centre]\label{lem:S-LAYER.centre}
+Let $m\ge1$ be even, $c$ a point, $\rho=\rho_{c,2\pi/m}$, and $S$ a finite $\rho$-invariant set in general position.
+If $S$ has a point $p\ne c$, then $c\notin S$.
+\end{lemma}
+\statusline{record's label: ``Lean-checked'' (LAYERLEAN)}{\lean{centre_not_mem_of_even}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+We follow the Lean proof. Suppose $c\in S$. Write $m=2k$ with $k\ge1$ and put $q=\rho^k(p)$; then $q\in S$ by
+Lemma~\ref{lem:S-LAYER.orbits}(a). By Lemma~\ref{lem:S-LAYER.rotations}(c), $\rho^k=\rho_{c,k\cdot2\pi/m}=\rho_{c,\pi}$,
+and $\cos\pi=-1$, $\sin\pi=0$ give $q=2c-p$. Then $\orient(p,c,q)=\det(c-p,\,2(c-p))=0$. The points $p,c,q$ are pairwise
+distinct, since each of $q=c$ and $q=p$ would give $p=c$. This contradicts general position.
+\end{proof}
+
+The hypothesis $p\ne c$ cannot be dropped: $S=\{c\}$ is $\rho$-invariant, in general position, and contains $c$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:S-LAYER.decomposition}]
+This is a written proof; it assembles the Lean-checked lemmas named in its steps.
+
+\emph{Step 1 (from $\sigma$ to $\rho$).} As $\gcd(j,m)=1$, there is $j'\in\{1,\dots,m\}$ with $jj'\equiv1\pmod m$;
+write $jj'=1+m\ell$ with $\ell\in\mathbb{Z}$. By Lemma~\ref{lem:S-LAYER.rotations}(c),
+$\sigma^{j'}=\rho_{c,2\pi jj'/m}=\rho_{c,2\pi/m+2\pi\ell}=\rho$, the last equality because cosine and sine have period
+$2\pi$. Since $S$ is $\sigma$-invariant, it is invariant under every iterate of $\sigma$
+(Lemma~\ref{lem:S-LAYER.orbits}(a)); so $S$ is $\rho$-invariant. Likewise, for $0\le k<m$ let $e_k\in\{0,\dots,m-1\}$
+be the remainder of $jk$ modulo $m$; then $\sigma^k=\rho_{c,2\pi jk/m}=\rho_{c,2\pi e_k/m}=\rho^{e_k}$. The map
+$k\mapsto e_k$ is injective on $\{0,\dots,m-1\}$ (if $e_k=e_{k'}$, then $m$ divides $j(k-k')$, hence $k-k'$), so it is a
+bijection of this set, and $\operatorname{orb}_m(\sigma,x)=\operatorname{orb}_m(\rho,x)$ for every point $x$.
+
+\emph{Step 2 (the centre removed).} By Lemma~\ref{lem:S-LAYER.rotations}(d), $S^\circ$ is $\rho$-invariant; $c\notin
+S^\circ$; and $S^\circ$ has no $K$ points in convex position, being a subset of $S$.
+
+\emph{Step 3 (the number of layers).} Write $P_n=\operatorname{peel}(S^\circ,n)$. If $P_n\ne\emptyset$, then
+$L_n\ne\emptyset$ (Lemma~\ref{lem:S-LAYER.hull}(c)) and $|P_{n+1}|=|P_n|-|L_n|<|P_n|$
+(Lemma~\ref{lem:S-LAYER.peel}(a)); if $P_n=\emptyset$, then $P_{n+1}=\emptyset$. By induction on $n$, either
+$P_n=\emptyset$ or $|P_n|\le|S^\circ|-n$; hence $P_n=\emptyset$ for $n=|S^\circ|$. Let $t$ be the least index with
+$P_t=\emptyset$. Then $P_n\ne\emptyset$ for $n<t$, and $P_n=\emptyset$,
+$L_n=\operatorname{hv}(\emptyset)=\emptyset$ for $n\ge t$.
+
+\emph{Step 4: (a).} For $n<t$, Lemma~\ref{lem:S-LAYER.layers}, applied to $S^\circ$ (Step 2) and $n$, gives
+$x_n\in P_n\subseteq S^\circ$ with $L_n=\operatorname{orb}_m(\rho,x_n)$, $|L_n|=m$ and $P_{n+1}\subseteq\conv(L_n)$. By
+Step 1, $\operatorname{orb}_m(\rho,x_n)=\operatorname{orb}_m(\sigma,x_n)$. As $x_n\ne c$, for $m\ge3$ the set $L_n$ is a
+regular $m$-gon centred at $c$ (Definition~\ref{def:S-LAYER.rotation}).
+
+\emph{Step 5: (b).} By Lemma~\ref{lem:S-LAYER.peel}(a), $P_n$ is the disjoint union of $L_n$ and $P_{n+1}$. Downward
+induction from $P_t=\emptyset$ gives $P_n=L_n\cup\dots\cup L_{t-1}$ for $n\le t$; for $n=0$ this is
+$S^\circ=L_0\cup\dots\cup L_{t-1}$. For $n<n'$, $L_{n'}\subseteq P_{n'}\subseteq P_{n+1}=P_n\setminus L_n$, so $L_n$
+and $L_{n'}$ are disjoint. By (a), $|S^\circ|=mt$.
+
+\emph{Step 6: (c).} For $n<n'<t$, $L_{n'}\subseteq P_{n'}\subseteq P_{n+1}\subseteq\conv(L_n)$ by
+Lemma~\ref{lem:S-LAYER.peel}(a) and Step 4.
+
+\emph{Step 7: (d).} $S^\circ$ is in general position, being a subset of $S$. Lemma~\ref{lem:S-LAYER.nesting}, applied
+to $S^\circ$, $n<n'$, $x\in L_n$ and $y\in L_{n'}\subseteq P_{n'}$, gives $\orient(x,\rho(x),y)>0$.
+
+\emph{Step 8: (e).} $S$ is $\rho$-invariant (Step 1), in general position, and has a point $p\ne c$;
+Lemma~\ref{lem:S-LAYER.centre} gives $c\notin S$.
+
+The final sentence of the lemma collects (a), (b) and (d).
+\end{proof}
+
+\begin{remark}[an example]\label{rem:S-LAYER.example}
+The record LEANEXT applies Lemmas~\ref{lem:S-LAYER.hull-orbit}, \ref{lem:S-LAYER.layers}, \ref{lem:S-LAYER.nesting}
+and~\ref{lem:S-LAYER.chains} to one concrete set, as a test that their hypotheses can all hold. The set is
+$S_4=\{(\pm2,0),(0,\pm2),(\pm\frac12,\pm\frac12)\}$, with $c=(0,0)$, $m=4$ and $K=8$. The test proves in Lean that $c\notin
+S_4$, that $S_4$ is invariant under the quarter-turn about $c$, that $S_4$ is in general position and $8$-free, that
+$(2,0)\in L_0$ and that $(\frac12,\frac12)\in\operatorname{peel}(S_4,1)$
+(\dirn{archive/es7-2026-10-19/results/LEANEXT/review/REPORT.md}, item 6; the Lean statements are in
+\dirn{archive/es7-2026-10-19/results/LEANEXT/review/tests_tail.lean}). From these facts the layers follow: by
+Lemma~\ref{lem:S-LAYER.hull-orbit}, $L_0$ is the orbit of $(2,0)$, that is $\{(\pm2,0),(0,\pm2)\}$; so
+$\operatorname{peel}(S_4,1)=\{(\pm\frac12,\pm\frac12)\}$ has four points, and as $|L_1|=4$ by
+Lemma~\ref{lem:S-LAYER.layers}, $L_1=\operatorname{peel}(S_4,1)$.
+\end{remark}
+
+%-----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Reduction to sets of exactly \texorpdfstring{$mt$}{mt} points}\label{sec:S-LAYER.reduction}
+
+\begin{lemma}[reduction to exactly $mt$ points]\label{lem:S-LAYER.reduction}
+Let $m,K,t\in\mathbb{N}$ with $m\ge1$ and $K\le2m$, and assume:
+\begin{itemize}
+\item[(H)] for every finite set $T$ and every point $c'$: if $T$ is in general position, $c'\notin T$, $T$ is
+  $\rho_{c',2\pi/m}$-invariant and $|T|=mt$, then $T$ has $K$ points in convex position.
+\end{itemize}
+Then for every finite set $S$ and every point $c$: if $S$ is in general position, $S$ is $\rho_{c,2\pi/m}$-invariant and
+$m\cdot(t\mathbin{\dot-}1)<|S\setminus\{c\}|$, then $S$ has $K$ points in convex position.
+\end{lemma}
+\statusline{record's label: ``Lean-checked'' (LAYERLEAN)}{\lean{convexNGon_of_layers}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+We follow the Lean proof. Write $\rho=\rho_{c,2\pi/m}$ and suppose that $S$ is $K$-free. Put $S'=S\setminus\{c\}$. Then
+$c\notin S'$, $S'$ is $\rho$-invariant (Lemma~\ref{lem:S-LAYER.rotations}(d)) and $K$-free. By
+Lemma~\ref{lem:S-LAYER.card} with $n=t$, $|\operatorname{peel}(S',t)|+mt=|S'|$. Let
+$T=S'\setminus\operatorname{peel}(S',t)$; as $\operatorname{peel}(S',t)\subseteq S'$, $|T|=mt$.
+
+$T$ is $\rho$-invariant: let $y\in T$, so $y\in S'$, $y\ne c$ and $\rho(y)\in S'$. If $\rho(y)\in\operatorname{peel}(S',t)$, then, as this set is
+$\rho$-invariant (Lemma~\ref{lem:S-LAYER.peel}(c)), also $\rho^{m-1}(\rho(y))=\rho^m(y)=y$ lies in it
+(Lemmas~\ref{lem:S-LAYER.orbits}(a) and~\ref{lem:S-LAYER.rotations}(e)), contradicting $y\in T$. So $\rho(y)\in T$.
+
+Moreover $T\subseteq S$ is in general position and $c\notin T$. By (H) with $c'=c$, $T$ has $K$ points in convex
+position, and so has $S$, a contradiction.
+\end{proof}
+
+\begin{remark}[on the reduction]\label{rem:S-LAYER.reduction}
+By Lemma~\ref{lem:S-LAYER.peel}(a), the set $T$ of the proof is $L_0\cup\dots\cup L_{t-1}$, the $t$ outer layers of
+$S\setminus\{c\}$. The size condition is on $S\setminus\{c\}$, and $c\in S$ is allowed. The premise (H) is a
+hypothesis; no statement of the Lean file proves it. The sections on the sixfold and the sevenfold case apply the lemma
+with $(m,K,t)=(6,8,11)$ and $(7,8,10)$; there (H) is the statement about sets of $66$ and $70$ points that the SAT
+certificates and the encoder soundness are used to establish, and for $m=6$ Lemma~\ref{lem:S-LAYER.centre} removes the
+centre. The Lean theorem of row C5 applies the lemma with $(m,K,t)=(4,7,8)$, and Lemma~\ref{lem:S-LAYER.centre} with
+$m=4$ (\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold/src/Geo4/Main4.lean}); the route through encoder~B
+that row C4 lists as earlier evidence applies the lemma with $(m,K,t)=(5,7,7)$
+(\dirn{archive/es7-2026-10-19/results/FORMAL20261122/fivefold/src/Geo5/Main5.lean}).
+\end{remark}
+
+%-----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Chains, radii and the angular rules}\label{sec:S-LAYER.chains}
+
+The results of this subsubsection are the geometric facts behind the chain clauses and the angular rules of the layered
+encoders (Remark~\ref{rem:S-LAYER.encoders}).
+
+\begin{definition}[the tangent functional]\label{def:S-LAYER.lin}
+For points $w,a,y$ let $\operatorname{lin}(w,a,y)=\langle w,\,y-a\rangle$. For $w\ne0$ the set
+$\{y:\operatorname{lin}(w,a,y)>0\}$ is the open half-plane bounded by the line through $a$ orthogonal to $w$, on the
+side to which $w$ points.
+\end{definition}
+
+The proofs below use one identity: for all $X,Y,Z\in\mathbb{R}^2$,
+\begin{equation}\label{eq:S-LAYER.cramer}
+  \det(X,Y)\,Z+\det(Y,Z)\,X+\det(Z,X)\,Y=0 .
+\end{equation}
+Indeed, for $k\in\{1,2\}$ the $3\times3$ matrix with rows $(X_k,Y_k,Z_k)$, $(X_1,Y_1,Z_1)$, $(X_2,Y_2,Z_2)$ has two equal
+rows, so its determinant vanishes; expanding along its top row gives
+$X_k\det(Y,Z)-Y_k\det(X,Z)+Z_k\det(X,Y)=0$, the $k$-th coordinate of~\eqref{eq:S-LAYER.cramer}. Applying the linear maps
+$v\mapsto\langle w,v\rangle$ and $v\mapsto\det(V,v)$ to~\eqref{eq:S-LAYER.cramer} gives scalar identities. (Lean checks
+each of the three instances used below directly as a polynomial identity.)
+
+\begin{lemma}[positive triples]\label{lem:S-LAYER.triples}
+Let $I$ be a finite linearly ordered set with at least four elements and $i\mapsto x_i$ an injective map from $I$ to
+$\mathbb{R}^2$ with $\orient(x_i,x_j,x_k)>0$ for all $i<j<k$ in $I$. Then $\{x_i:i\in I\}$ is in convex position.
+\end{lemma}
+\statusline{RESULTS.md, row B1 (the repository's library, which contains this lemma): ``Lean-checked (library,
+CI)''; the lemma is used in the proof of Lemma~\ref{lem:S-LAYER.fan}(e)}{\lean{ErdosSzekeres.Suk.convexPosition_of_positive_triples}}{\dirn{ErdosSzekeres/Suk/OrientationClique.lean}}
+
+\begin{proof}
+Lean states the lemma for a finite subset of any linearly ordered index set, which is the same statement, and proves it
+by reduction to four-point subsets. We give a direct argument. Write the elements of $I$ in order as
+$i_0<\dots<i_n$ ($n\ge3$) and $y_l=x_{i_l}$. Fix $k$; we find points $a,b$ such that $g(z)=\orient(a,b,z)$ satisfies
+$g(y_l)\ge0$ for all $l\ne k$ and $g(y_k)<0$. By (O1):
+\begin{itemize}
+\item if $0<k<n$, take $(a,b)=(y_{k-1},y_{k+1})$: for $l<k-1$, $g(y_l)=\orient(y_l,y_{k-1},y_{k+1})>0$; for $l>k+1$,
+  $g(y_l)>0$ directly; $g(y_{k\pm1})=0$; and $g(y_k)=-\orient(y_{k-1},y_k,y_{k+1})<0$;
+\item if $k=0$, take $(a,b)=(y_n,y_1)$: for $1<l<n$, $g(y_l)=\orient(y_1,y_l,y_n)>0$; $g(y_1)=g(y_n)=0$; and
+  $g(y_0)=-\orient(y_0,y_1,y_n)<0$;
+\item if $k=n$, take $(a,b)=(y_{n-1},y_0)$: for $0<l<n-1$, $g(y_l)=\orient(y_0,y_l,y_{n-1})>0$;
+  $g(y_0)=g(y_{n-1})=0$; and $g(y_n)=-\orient(y_0,y_{n-1},y_n)<0$.
+\end{itemize}
+The set $\{g\ge0\}$ is convex (Lemma~\ref{lem:S-LAYER.regular}(d)) and contains $y_l$ for all $l\ne k$, hence
+$\conv(\{y_l:l\ne k\})$, but not $y_k$. By injectivity $\{y_l:l\ne k\}$ is the set of the other points, so $y_k$ is not
+in their convex hull.
+\end{proof}
+
+\begin{lemma}[fans]\label{lem:S-LAYER.fan}
+\begin{enumerate}[label=(\alph*)]
+\item (transitivity in a half-plane) For all points $a,b,d,e,w$: if $\operatorname{lin}(w,a,b)$,
+  $\operatorname{lin}(w,a,d)$, $\operatorname{lin}(w,a,e)$, $\orient(a,b,d)$ and $\orient(a,d,e)$ are positive, then
+  $\orient(a,b,e)>0$.
+\item (fan step) For all points $p,a,b,d,e$: if $\orient(b,d,e)$, $\orient(p,d,e)$, $\orient(p,b,d)$,
+  $\orient(a,b,d)$ and $\orient(p,a,d)$ are positive, then $\orient(a,d,e)>0$.
+\item $\orient(p,x,y)=\operatorname{lin}(J(x-p),x,y)$ for all points $p,x,y$.
+\item Let $p,w$ be points, $q_0,q_1,\dots$ a sequence of points and $n\in\mathbb{N}$, with
+  \textup{(H)} $\operatorname{lin}(w,p,q_s)>0$ for $s<n$; \textup{(F)} $\orient(p,q_s,q_{s+1})>0$ for $s+1<n$; and
+  \textup{(T)} $\orient(q_s,q_{s+1},q_{s+2})>0$ for $s+2<n$. Then $\orient(p,q_j,q_k)>0$ for all $j<k<n$, and
+  $\orient(q_i,q_j,q_k)>0$ for all $i<j<k<n$.
+\item If moreover $n\ge3$, $S$ is a finite set, $p\in S$ and $q_s\in S$ for all $s<n$, then $S$ has $n+1$ points in
+  convex position.
+\end{enumerate}
+\end{lemma}
+\statusline{record's label: ``Lean-checked'' (LAYERLEAN)}{\lean{orient_trans_halfplane}, \lean{fan_step},
+\lean{orient_eq_lin}, \lean{fan_positive}, \lean{fanPt}, \lean{hasConvexNGon_of_fan}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+(a) Put $B=b-a$, $D=d-a$, $E=e-a$. Applying $v\mapsto\langle w,v\rangle$ to~\eqref{eq:S-LAYER.cramer} with
+$(X,Y,Z)=(B,D,E)$ and using $\det(E,B)=-\det(B,E)$ gives
+\[
+  \orient(a,b,e)\operatorname{lin}(w,a,d)=\orient(a,b,d)\operatorname{lin}(w,a,e)+\orient(a,d,e)\operatorname{lin}(w,a,b).
+\]
+The right side is positive and $\operatorname{lin}(w,a,d)>0$, so $\orient(a,b,e)>0$.
+
+(b) Put $P=p-d$, $A=a-d$, $B=b-d$, $E=e-d$. By (O1), $\orient(p,b,d)=\det(P,B)$, $\orient(a,b,d)=\det(A,B)$,
+$\orient(p,a,d)=\det(P,A)$, $\orient(a,d,e)=\orient(e,a,d)=\det(E,A)$, $\orient(p,d,e)=\det(E,P)$ and
+$\orient(b,d,e)=\det(E,B)$. Applying $v\mapsto\det(E,v)$ to~\eqref{eq:S-LAYER.cramer} with $(X,Y,Z)=(P,B,A)$ gives
+\[
+  \orient(p,b,d)\orient(a,d,e)=\orient(p,d,e)\orient(a,b,d)+\orient(b,d,e)\orient(p,a,d).
+\]
+The right side is positive and $\orient(p,b,d)>0$, so $\orient(a,d,e)>0$.
+
+(c) $\orient(p,x,y)=\det(x-p,\,y-p)=\det(x-p,\,y-x)=\langle J(x-p),\,y-x\rangle$.
+
+(d) We follow the Lean proof, in three steps. (d1) Fix $j$ and induct on $k\ge j+1$: $\orient(p,q_j,q_{j+1})>0$ is
+(F), and (a) with $(a,b,d,e)=(p,q_j,q_k,q_{k+1})$, together with (H) and (F), carries $\orient(p,q_j,q_k)>0$ to
+$\orient(p,q_j,q_{k+1})>0$ when $k+1<n$. (d2) For $i<s$ with $s+1<n$ we show $\orient(q_i,q_s,q_{s+1})>0$, by induction
+on $s\ge i+1$: the case $s=i+1$ is (T); and (b) with $(p,a,b,d,e)=(p,q_i,q_s,q_{s+1},q_{s+2})$, whose five hypotheses
+are (T), (F) twice, the induction hypothesis and (d1), carries the claim from $s$ to $s+1$ when $s+2<n$. (d3) Fix $i<j$
+and induct on $k\ge j+1$: the case $k=j+1$ is (d2). For the step put $w'=J(q_i-p)$. By (c),
+$\operatorname{lin}(w',q_i,y)=\orient(p,q_i,y)$, which is positive for $y=q_l$, $i<l<n$, by (d1). Then (a) with
+$(a,b,d,e,w)=(q_i,q_j,q_k,q_{k+1},w')$, the induction hypothesis and (d2) give $\orient(q_i,q_j,q_{k+1})>0$ when
+$k+1<n$.
+
+(e) Put $x_0=p$ and $x_l=q_{l-1}$ for $1\le l\le n$. By (d), $\orient(x_i,x_j,x_k)>0$ for all $0\le i<j<k\le n$. The
+points $x_0,\dots,x_n$ are pairwise distinct: if $x_i=x_j$ with $i\ne j$, choose a third index (there are $n+1\ge4$);
+the increasing triple formed by the three indices has positive orientation and two equal points, contradicting (O2). By
+Lemma~\ref{lem:S-LAYER.triples}, $\{x_0,\dots,x_n\}$ is in convex position; it lies in $S$ and has $n+1$ points.
+\end{proof}
+
+\begin{lemma}[the tangent at a vertex]\label{lem:S-LAYER.tangent}
+Let $c,p$ be points, $m\ge1$ and $\rho=\rho_{c,2\pi/m}$.
+\begin{enumerate}[label=(\alph*)]
+\item $\operatorname{lin}(c-p,\,p,\,\rho_{c,\beta}(p))=|p-c|^2(1-\cos\beta)$ for every $\beta\in\mathbb{R}$.
+\item If $p\ne c$ and $0<j<m$, then $\operatorname{lin}(c-p,\,p,\,\rho^j(p))>0$.
+\item If $p\ne c$ and $m\ge3$, then $\orient(p,\rho(p),\rho^{m-1}(p))>0$.
+\item Let $m\ge3$ and $K\le2m$, and let $S$ be a finite set with $c\notin S$ that is $\rho$-invariant, has no $K$ points
+  in convex position and is in general position. If $p\in L_i$, $y\in\operatorname{peel}(S,i)$ and $y\ne p$, then
+  $\operatorname{lin}(c-p,p,y)>0$.
+\end{enumerate}
+\end{lemma}
+\statusline{record's label: ``Lean-checked'' (LAYERLEAN)}{\lean{lin_rotAbout}, \lean{lin_orbit_pos},
+\lean{orient_next_prev_pos}, \lean{lin_pos_of_peel}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+(a) With $V=p-c$, $\rho_{c,\beta}(p)-p=(\cos\beta-1)V+\sin\beta\,JV$, so by~\eqref{eq:S-LAYER.J} the value is
+$\langle-V,(\cos\beta-1)V+\sin\beta\,JV\rangle=(1-\cos\beta)|V|^2$.
+(b) By Lemma~\ref{lem:S-LAYER.rotations}(c) and (a), the value is $|p-c|^2(1-\cos\beta)$ with $\beta=2\pi j/m\in(0,2\pi)$;
+$|p-c|^2>0$, and $\cos\beta<1$ because $\beta\notin2\pi\mathbb{Z}$.
+(c) By Lemma~\ref{lem:S-LAYER.rotations}(c), $\rho^{m-1}=\rho_{c,(m-1)2\pi/m}$. By Lemma~\ref{lem:S-LAYER.regular}(a),
+and Lemma~\ref{lem:S-LAYER.regular}(b) with $\psi=\tau=\pi/m$ and $\varphi=(m-1)\tau$, the value is
+$4|p-c|^2\sin\tau\,\sin((m-1)\tau)\,\sin((m-2)\tau)=4|p-c|^2\sin\tau\,\sin(\pi-\tau)\,\sin(\pi-2\tau)$. For $m\ge3$,
+$0<\tau\le\pi/3$, so $\tau$, $\pi-\tau$ and $\pi-2\tau$ lie in $(0,\pi)$, where the sine is positive.
+
+(d) We follow the Lean proof. As in the proof of Lemma~\ref{lem:S-LAYER.layers}, $L_i=\operatorname{orb}_m(\rho,p)$ and
+$p\ne c$. If $y\in L_i$, then $y=\rho^j(p)$ with $0<j<m$ (as $y\ne p$), and (b) applies. Otherwise
+$y\in\operatorname{peel}(S,i)\setminus L_i=\operatorname{peel}(S,i+1)$. Let $p'=\rho^{m-1}(p)\in L_i$; then
+$\rho(p')=\rho^m(p)=p$ (Lemma~\ref{lem:S-LAYER.rotations}(e)). Lemma~\ref{lem:S-LAYER.nesting} (with $n=i<n'=i+1$) gives
+$\nu_1=\orient(p,\rho(p),y)>0$ and $\nu_2=\orient(p',\rho(p'),y)=\orient(p',p,y)>0$; (b) gives
+$\mu_1=\operatorname{lin}(c-p,p,\rho(p))>0$ and $\mu_2=\operatorname{lin}(c-p,p,p')>0$; and (c) gives
+$\nu_0=\orient(p,\rho(p),p')>0$. With $B=\rho(p)-p$, $C=p'-p$, $E=y-p$, applying $v\mapsto\langle c-p,v\rangle$
+to~\eqref{eq:S-LAYER.cramer} for $(X,Y,Z)=(B,C,E)$ gives, by (O1),
+\[
+  \nu_0\cdot\operatorname{lin}(c-p,p,y)=\nu_2\,\mu_1+\nu_1\,\mu_2 ,
+\]
+since $\orient(p,\rho(p),p')=\det(B,C)$, $\orient(p,\rho(p),y)=\det(B,E)$ and $\orient(p',p,y)=\orient(p,y,p')=
+\det(E,C)$. The right side is positive and $\nu_0>0$, so $\operatorname{lin}(c-p,p,y)>0$.
+\end{proof}
+
+\begin{lemma}[no chains]\label{lem:S-LAYER.chains}
+Let $m\ge3$ and $4\le K\le2m$, let $c$ be a point and $\rho=\rho_{c,2\pi/m}$, and let $S$ be a finite set with
+$c\notin S$ that is $\rho$-invariant, has no $K$ points in convex position and is in general position. Let $i\in\mathbb{N}$
+and $p\in L_i$. Then there is no sequence $q_0,q_1,\dots$ of points with $q_s\in\operatorname{peel}(S,i)$ and $q_s\ne p$
+for all $s<K-1$, $\orient(p,q_s,q_{s+1})>0$ whenever $s+1<K-1$, and $\orient(q_s,q_{s+1},q_{s+2})>0$ whenever
+$s+2<K-1$.
+\end{lemma}
+\statusline{record's label: ``Lean-checked'' (LAYERLEAN)}{\lean{chain_clauses_sound}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+We follow the Lean proof. Suppose such a sequence exists, and put $n=K-1\ge3$. By
+Lemma~\ref{lem:S-LAYER.tangent}(d), $\operatorname{lin}(c-p,p,q_s)>0$ for all $s<n$. So
+Lemma~\ref{lem:S-LAYER.fan}(e), applied to the finite set $\operatorname{peel}(S,i)$, the pivot $p\in L_i\subseteq
+\operatorname{peel}(S,i)$ and $w=c-p$, shows that $\operatorname{peel}(S,i)$, and hence $S$, has $K$ points in convex
+position, a contradiction.
+\end{proof}
+
+\begin{lemma}[radius order]\label{lem:S-LAYER.radius}
+\begin{enumerate}[label=(\alph*)]
+\item For every point $c$ and every $s\in\mathbb{R}$, the set $\{y:|y-c|^2\le s\}$ is convex.
+\item Let $m\ge1$, $K\le2m$, $c$ a point, $\rho=\rho_{c,2\pi/m}$, and $S$ a finite set with $c\notin S$ that is
+  $\rho$-invariant and has no $K$ points in convex position. If $n\le n'$, $x\in L_n$ and
+  $y\in\operatorname{peel}(S,n')$, then $|y-c|^2\le|x-c|^2$.
+\end{enumerate}
+\end{lemma}
+\statusline{record's label: ``Lean-checked'' (LAYERLEAN)}{\lean{dist2}, \lean{convex_disk},
+\lean{dist2_le_of_later}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+(a) Let $|y_1-c|^2,|y_2-c|^2\le s$, $\lambda,\lambda'\ge0$, $\lambda+\lambda'=1$, and put $A=y_1-c$, $B=y_2-c$. Then
+$\lambda|A|^2+\lambda'|B|^2-|\lambda A+\lambda'B|^2=\lambda\lambda'|A-B|^2\ge0$, so
+$|\lambda y_1+\lambda'y_2-c|^2=|\lambda A+\lambda'B|^2\le\lambda s+\lambda's=s$.
+(b) We follow the Lean proof. As in the proof of Lemma~\ref{lem:S-LAYER.layers}, $L_n=\operatorname{orb}_m(\rho,x)$.
+Each $\rho^j(x)=c+R_{2\pi j/m}(x-c)$ satisfies $|\rho^j(x)-c|^2=|x-c|^2$, because $R_\theta$ preserves $|\cdot|$
+($\cos^2\theta+\sin^2\theta=1$). So $L_n$ lies in the convex set $\{z:|z-c|^2\le|x-c|^2\}$, and so does
+$\conv(L_n)$, which contains $\operatorname{peel}(S,n')\subseteq\operatorname{peel}(S,n)$ by
+Lemma~\ref{lem:S-LAYER.hull}(b).
+\end{proof}
+
+For a point $c$ and $r,\theta\in\mathbb{R}$ let $\operatorname{polar}(c,r,\theta)=c+r(\cos\theta,\sin\theta)$.
+
+\begin{lemma}[polar form and the angular rules]\label{lem:S-LAYER.polar}
+Let $c$ be a point and $r_a,r_b,r_d,\alpha,\beta,\delta\in\mathbb{R}$; put $a=\operatorname{polar}(c,r_a,\alpha)$,
+$b=\operatorname{polar}(c,r_b,\beta)$ and $d=\operatorname{polar}(c,r_d,\delta)$.
+\begin{enumerate}[label=(\alph*)]
+\item $\orient(a,b,d)=r_ar_b\sin(\beta-\alpha)+r_br_d\sin(\delta-\beta)+r_dr_a\sin(\alpha-\delta)$.
+\item (rule A, gap form) If $r_a,r_b,r_d>0$, $0<\beta-\alpha<\pi$, $0<\delta-\beta<\pi$ and $0<\alpha-\delta+2\pi<\pi$, then
+  $\orient(a,b,d)>0$.
+\item If $0<\xi<\pi$ and $0<\eta<\pi$, then $\sin(\xi+\eta)<\sin\xi+\sin\eta$.
+\item (rule B, gap form) If $r_a>0$, $r_d>0$, $r_a\le r_b$, $r_d\le r_b$, $\beta-\alpha>0$, $\delta-\beta>0$ and $\delta-\alpha<\pi$,
+  then $\orient(a,b,d)>0$.
+\end{enumerate}
+\end{lemma}
+\statusline{record's label: ``Lean-checked'' (LAYERLEAN)}{\lean{polar}, \lean{orient_polar},
+\lean{orient_polar_centre_inside}, \lean{sin_add_lt}, \lean{orient_polar_halfplane}}{\dirn{archive/es7-2026-10-19/results/LAYERLEAN}}
+
+\begin{proof}
+(a) Put $A=a-c$, $B=b-c$, $D=d-c$. By the definition of $\orient$ and the bilinearity and antisymmetry of $\det$
+(\S\ref{sec:S-LAYER.setting}), $\orient(a,b,d)=\det(B-A,D-A)=\det(A,B)+\det(B,D)+\det(D,A)$, and
+$\det\bigl(r(\cos\varphi,\sin\varphi),\,s(\cos\psi,\sin\psi)\bigr)=rs\sin(\psi-\varphi)$.
+(b) By (a); the three sines are positive, the third because $\sin(\alpha-\delta)=\sin(\alpha-\delta+2\pi)$.
+(c) $\sin\xi,\sin\eta>0$ and $\cos\xi,\cos\eta<1$, so $\sin(\xi+\eta)=\sin\xi\cos\eta+\cos\xi\sin\eta<\sin\xi+\sin\eta$.
+(d) Put $\xi=\beta-\alpha$ and $\eta=\delta-\beta$; then $\xi,\eta>0$ and $\xi+\eta<\pi$, so $\xi,\eta<\pi$. By (a) and
+$\sin(-\chi)=-\sin\chi$,
+\[
+  \orient(a,b,d)=r_a(r_b-r_d)\sin\xi+r_d(r_b-r_a)\sin\eta+r_ar_d\bigl(\sin\xi+\sin\eta-\sin(\xi+\eta)\bigr),
+\]
+where the terms with the factors $r_b-r_d\ge0$ and $r_b-r_a\ge0$ are nonnegative and the last term is positive by (c).
+\end{proof}
+
+\begin{remark}[what the encoders use, and what is not in this Lean file]\label{rem:S-LAYER.encoders}
+Lemma~\ref{lem:S-LAYER.nesting} is the orientation form of the nesting clauses of the layered encoders,
+Lemma~\ref{lem:S-LAYER.chains} is the statement that the true orientations satisfy their chain clauses (``no pivot of
+layer $i$ with $K-1$ chain points whose consecutive fan and turn orientations are positive'',
+\dirn{archive/es7-2026-10-19/results/PROOFS20261108/sections/lg.tex}, lines 791--792), and
+Lemma~\ref{lem:S-LAYER.polar}, with the weak radius order of Lemma~\ref{lem:S-LAYER.radius} that rule~B needs, is
+behind their angular rules. The following steps are not in the Lean file of the record LAYERLEAN; the list describes
+that one file. Items one to three are from that record of 4 November 2026
+(\dirn{archive/es7-2026-10-19/results/LAYERLEAN/README.md}, ``What is not in Lean''; the third was found by the
+independent AI-model review (not a person) in LEANEXT, \S\ref{sec:S-LAYER.evidence}, its finding F1), the fourth is
+that review's finding F2 (\dirn{archive/es7-2026-10-19/results/LEANEXT/review/REPORT.md}), and the last is from the
+draft P1 (Remark~\ref{rem:S-LAYER.labels}):
+\begin{itemize}
+\item which of rules A and B applies to which ordered triple, read from the discrete phase pattern; the perturbation to
+  generic phases; and the consistency of one variable per orbit of triples;
+\item the correspondence between the generating programs and the clause families;
+\item the symmetry-breaking units, the cube covers and the normalisation $\theta_0=0$ of the phase of the outer layer,
+  with the labels $(i,k)$;
+\item a description of the layers in the polar form that rules A and B take: no statement of the file writes the
+  points of a layer as $\operatorname{polar}(c,r,\theta+2\pi k/m)$;
+\item the assembly of Lemma~\ref{lem:S-LAYER.decomposition}.
+\end{itemize}
+Several of these steps are proved in Lean in other files. The record LEANEXT (4 November 2026; standalone files,
+\S\ref{sec:S-LAYER.evidence}) proves the consistency of one variable per orbit of triples, the classification of phase
+patterns and its connection to rules A and B, and, for even $m$, that distinct layers have distinct phases, so that no
+perturbation is needed. For encoder~B, the layers in polar form are given by the labellings of
+Remark~\ref{rem:S-LAYER.labels}, and the Lean developments of rows D1, D2 and D11 contain the encoder steps that their
+end theorems need, among them, for odd $m$, a perturbation lemma (see the section on encoder~B). The end theorems of
+the sixfold and sevenfold sections go through encoder~B. The $k=9$ theorem uses its own formula: encoder~B's order,
+nesting and chain families with exact phase rules, on encoder~B's polar labelling and model. What remains outside Lean
+on these routes is stated in the rows of RESULTS.md:
+\begin{itemize}
+\item row D1, for the upper bound: ``Via encoder B the bound is Lean-checked end to end modulo the 64 verdicts [\dots]
+  and the trust items (E1)--(E6) of ENCBLEAN'';
+\item row D2, for the upper bound: ``encoder B's formula CERTIFIED'' since 25 November 2026, ``and via encoder B
+  Lean-checked modulo this \cakelpr{} verdict and ENCBLEAN's trust items E1, E3--E6'';
+\item row D11: ``Lean-checked modulo 38 CERTIFIED verdicts'' since 2 December 2026, ``not refereed and not reviewed by
+  anyone'', with ``trust items E1--E6 (E3 tested on all 38 texts, E1 on one text with Lean's interpreter)''.
+\end{itemize}
+On the soundness of the encoders, row D1 says ``Encoder A's soundness is a written proof, not refereed, with the gaps
+(G1)--(G4) listed in P1'', and row D2 says ``encoder soundness: written proof, reviewed, not refereed, with the gaps
+(G1)--(G4) of P1''. In RESULTS.md, ``reviewed'' means read by a separate internal reviewer, that is, by AI models, not
+by a person.
+\end{remark}
+
+%-----------------------------------------------------------------------------------------------------------------------
+\subsubsection{The Lean evidence}\label{sec:S-LAYER.evidence}
+
+\paragraph{The check.} The record \dirn{archive/es7-2026-10-19/results/LAYERLEAN} (4 November 2026) labels the file
+``Lean-checked''. It reports that the file was checked with Lean 4.24.0 and Mathlib (commit \texttt{f897ebcf}), the
+repository's pins, from the repository root; that the check exits with code $0$ and no messages; that every theorem it
+lists depends only on the three standard axioms of the status labels; that the file contains no unproved step and adds
+no axiom; and that copies with one proof step broken, in the core lemma and in strict nesting, fail to compile. The
+build log of that record names no file hash. Two documents identify the file by its hash: the review report in
+\dirn{archive/es7-2026-10-19/results/LEANEXT/review} (4 November 2026) and the note of the axiom re-check of 6 November
+2026 in \dirn{archive/es7-2026-10-19/results/LAYERLEAN/logs/axioms_recheck_20261106}. The review report gives SHA-256
+\texttt{afb8542d}\dots{} and $1{,}148$ lines; it reports exit code $0$ with no messages, and, for the $59$ theorem
+declarations in its list, the three standard axioms for $58$ and two of them for the remaining one, a part of
+Lemma~\ref{lem:S-LAYER.orbits}(a).\footnote{The file has $66$ theorem declarations. The review's list leaves out the
+seven declarations marked as simplification lemmas, all among the helpers for complex coordinates in the row of
+helpers of Table~\ref{tab:S-LAYER.map}; the report itself says that the file has $59$ theorems in all
+(\dirn{archive/es7-2026-10-19/results/LEANEXT/review/REPORT.md}, finding F6). The record's label for the whole file rests
+on the build without messages, on the absence of unproved steps and added axioms in the file, and on the axiom checks
+of the theorems it lists (\dirn{archive/es7-2026-10-19/results/LAYERLEAN/README.md}).} The axiom re-check ran a file that consists of the
+$1{,}148$ lines of the Lean file, byte for byte as its note states, followed by $19$ axiom queries; it records exit
+status $0$ and the three standard axioms for all $19$, among them the declarations of Lemmas~\ref{lem:S-LAYER.core},
+\ref{lem:S-LAYER.hull-orbit}, \ref{lem:S-LAYER.layers}, \ref{lem:S-LAYER.card}, \ref{lem:S-LAYER.nesting},
+\ref{lem:S-LAYER.centre}, \ref{lem:S-LAYER.reduction} and~\ref{lem:S-LAYER.chains}. The Lean file on branch
+\texttt{main} at commit \texttt{997b1f3c9} has SHA-256 \texttt{afb8542dceb0}\dots, the hash named in both documents.
+The file is not part of the default build of the repository's library; row D5 gives the command that checks it.
+
+\paragraph{Extensions and review.} Row D5 names \dirn{archive/es7-2026-10-19/results/LEANEXT} for ``extensions and an
+independent AI-model review (not a person)''. That record (4 November 2026) labels its Lean files ``Lean-checked''; they
+are standalone files, not importable modules (\dirn{archive/es7-2026-10-19/results/LEANEXT/README.md}). As listed
+there, they prove in Lean: that orientations are invariant under the rotation, and the consistency of the signs of one
+SAT variable per rotation orbit of triples, for the literal rule of one of the generating programs; for even $m$, that no two points of the set lie on one ray from $c$, so that distinct layers have
+distinct, nonzero phases; the classification of the phase pattern of three directions and its connection to rules A and
+B, also with the layer indices and with the radii of the layers; that integer keys (cell, rank) sort as the directions;
+and, from hypotheses about sets of exactly $35$ and $32$ points without the centre, that every set in general position
+of at least $32$ points invariant under the rotation by $2\pi/5$, and every such set of at least $29$ points invariant
+under the rotation by $2\pi/4$, has $7$ points in convex position (two applications of
+Lemma~\ref{lem:S-LAYER.reduction}). The same README lists as still outside Lean on that date: the integer keys versus
+the true circular order, the perturbation to generic phases for odd $m$, the floating-point sampling of encoder~A, the
+correspondence between code and clauses, and the symmetry-breaking units and the cube cover. For encoder~B, later Lean
+developments cover steps of this list (Remark~\ref{rem:S-LAYER.encoders} and the section on encoder~B). Three of the
+files are copied byte for byte into the Lean development of encoder~B
+(\dirn{archive/es7-2026-10-19/results/ENCBLEAN/README.md}): the orbit consistency, the integer keys, and a file that
+begins with the declarations of the Lean file of LAYERLEAN and adds the even-$m$ phase results, the phase
+classification and the phase rules with the layer indices and the radii. Its lines $18$--$1155$ are lines $10$--$1147$
+of the Lean file of LAYERLEAN, that is, all of that file but the imports and the closing line
+(\dirn{archive/es7-2026-10-19/results/ENCBLEAN/DESIGN.md}, \S3.6). The Lean developments of the end theorems listed in
+Remark~\ref{rem:S-LAYER.scope} take the layer lemma from this file of ENCBLEAN or from verbatim copies of it
+(\dirn{archive/es7-2026-10-19/results/FORMAL20261122/sevenfold/README.md},
+\dirn{archive/es7-2026-10-19/results/ROWC7LEAN20261201/README.md}); so the declarations of the layer lemma that they
+use have the text of the file checked in LAYERLEAN.
+
+The review reports no error in the Lean statements of the file of LAYERLEAN. Its main test set is the example of
+Remark~\ref{rem:S-LAYER.example}; it also checks that the rotation by $2\pi/6$ maps a regular hexagon to itself. By its
+own account it did not review the phase classification, the perturbation, the code-to-clause step or the symmetry
+breaking, and it did not prove general position for a two-layer hexagon instance
+(\dirn{archive/es7-2026-10-19/results/LEANEXT/review/REPORT.md}, ``Open issues''). This subsection is not refereed.
+
+\paragraph{Map.} Table~\ref{tab:S-LAYER.map} lists the Lean counterpart of each definition and statement of this
+subsection.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.53\linewidth}
+  >{\raggedright\arraybackslash}p{0.14\linewidth}@{}}
+\caption{Statements of this subsection and their Lean declarations. Unless another file is named, the declarations
+are in \dirn{archive/es7-2026-10-19/results/LAYERLEAN/LayerLemma.lean}, namespace \lean{ErdosSzekeres.LayerLemma}; the
+last column gives the line of the declaration.}\label{tab:S-LAYER.map}\\
+\toprule
+statement & Lean declaration(s) & line(s)\\
+\midrule
+\endfirsthead
+\toprule
+statement & Lean declaration(s) & line(s)\\
+\midrule
+\endhead
+Def.~\ref{def:S-LAYER.orbit} & \lean{orbitFS}, \lean{Invariant} & 48, 105\\
+Def.~\ref{def:S-LAYER.rotation} & \lean{rotAbout} & 298\\
+Def.~\ref{def:S-LAYER.layers} & \lean{hullVerts}, \lean{peel} & 111, 374\\
+Lemma~\ref{lem:S-LAYER.hull-orbit} (row D5) & \lean{hullVerts_eq_orbitFS_rotAbout} & 364\\
+Lemma~\ref{lem:S-LAYER.layers} (row D5) & \lean{layers_are_orbits} & 402\\
+Lemma~\ref{lem:S-LAYER.nesting} (row D5) & \lean{strict_nesting} & 529\\
+Lemma~\ref{lem:S-LAYER.decomposition} & none (written assembly) & --\\
+Lemma~\ref{lem:S-LAYER.orbits} & \lean{iterate_mem}, \lean{orbitFS_subset}, \lean{mem_orbitFS_self},
+  \lean{orbitFS_invariant}, \lean{card_orbitFS_of_minimalPeriod}, \lean{mem_orbitFS_of_not_disjoint}
+  & 52, 62, 59, 68, 80, 91\\
+Lemma~\ref{lem:S-LAYER.hull} & \lean{hullVerts_subset}, \lean{convexPosition_hullVerts},
+  \lean{subset_convexHull_hullVerts}, \lean{hullVerts_nonempty} & 118, 121, 146, 139\\
+Lemma~\ref{lem:S-LAYER.affine} & \lean{map_mem_hullVerts}, \lean{invariant_sdiff_hullVerts} & 162, 217\\
+Lemma~\ref{lem:S-LAYER.core} & \lean{hullVerts_eq_orbitFS} & 189\\
+Lemma~\ref{lem:S-LAYER.rotations} & \lean{rotAbout_eq_crot}, \lean{rotAff}, \lean{rotAbout_injective},
+  \lean{rotAbout_iterate}, \lean{invariant_erase_centre}, \lean{minimalPeriod_rotAbout} & 302, 311, 319, 465, 325,
+  336\\
+Lemma~\ref{lem:S-LAYER.peel} & \lean{hullVerts_subset}, \lean{peel_succ}, \lean{peel_subset}, \lean{peel_antitone},
+  \lean{exists_layer}, \lean{invariant_peel} & 118, 378, 381, 460, 419, 386\\
+Lemma~\ref{lem:S-LAYER.card} & \lean{card_peel} & 1037\\
+Lemma~\ref{lem:S-LAYER.regular} & \lean{orient_rotAbout}, \lean{trig_layer}, \lean{orient_regular_nonneg},
+  \lean{convex_orient_nonneg} & 472, 480, 488, 516\\
+Lemma~\ref{lem:S-LAYER.centre} & \lean{centre_not_mem_of_even} & 582\\
+Lemma~\ref{lem:S-LAYER.reduction} & \lean{convexNGon_of_layers} & 1066\\
+Def.~\ref{def:S-LAYER.lin} & \lean{lin} & 625\\
+Lemma~\ref{lem:S-LAYER.triples} & \lean{ErdosSzekeres.Suk.convexPosition_of_positive_triples}, in
+  \dirn{ErdosSzekeres/Suk/OrientationClique.lean} & 9\\
+Lemma~\ref{lem:S-LAYER.fan} & \lean{orient_trans_halfplane}, \lean{fan_step}, \lean{orient_eq_lin},
+  \lean{fan_positive}, \lean{fanPt}, \lean{hasConvexNGon_of_fan} & 629, 641, 653, 658, 694, 700\\
+Lemma~\ref{lem:S-LAYER.tangent} & \lean{lin_rotAbout}, \lean{lin_orbit_pos}, \lean{orient_next_prev_pos},
+  \lean{lin_pos_of_peel} & 794, 801, 830, 864\\
+Lemma~\ref{lem:S-LAYER.chains} & \lean{chain_clauses_sound} & 914\\
+Lemma~\ref{lem:S-LAYER.radius} & \lean{dist2}, \lean{convex_disk}, \lean{dist2_le_of_later} & 999, 1002, 1012\\
+Lemma~\ref{lem:S-LAYER.polar} & \lean{polar}, \lean{orient_polar}, \lean{orient_polar_centre_inside},
+  \lean{sin_add_lt}, \lean{orient_polar_halfplane} & 932, 935, 943, 956, 974\\
+Proofs of Lemmas~\ref{lem:S-LAYER.hull} and~\ref{lem:S-LAYER.rotations} (helpers used inside the Lean proofs) &
+  \lean{mem_hullVerts}, \lean{extreme_mem_hullVerts}; \lean{toC}, \lean{ofC}, \lean{toC_re}, \lean{toC_im},
+  \lean{ofC_zero}, \lean{ofC_one}, \lean{toC_ofC}, \lean{ofC_toC}, \lean{toC_injective}, \lean{crot}, \lean{toC_crot},
+  \lean{crot_one}, \lean{crot_comp}, \lean{crot_iterate}, \lean{crot_eq_self_iff}, \lean{crot_injective}
+  & 114, 130; 231, 234, 236, 237, 238, 239, 241, 244, 248, 252, 254, 257, 262, 267, 273, 287\\
+\midrule
+Rem.~\ref{rem:S-LAYER.labels} (labelling in polar coordinates, even $m$, general position, exactly $mt$ points;
+  row D1) &
+  \lean{EncB.Geo.labelling_of_counterexample}, in \dirn{archive/es7-2026-10-19/results/ENCBLEAN/geo/ES8Geo/Labelling.lean}
+  & 76\\
+Rem.~\ref{rem:S-LAYER.labels} (labelling in polar coordinates, every $m\ge2$, exactly $mt$ points; row D2) &
+  \lean{EncB.Geo7.layerLab_of_counterexample}, in
+  \dirn{archive/es7-2026-10-19/results/FORMAL20261122/sevenfold/src/Geo7/LayerLab.lean} & 39\\
+Rem.~\ref{rem:S-LAYER.scope} (from order $m\in\{4,5,6,7,8\}$ to the rotation by $2\pi/m$) &
+  \lean{EncB.Geo.invariant_sixth_of_order6}, in \dirn{archive/es7-2026-10-19/results/ENCBLEAN/geo/ES8Geo/Main.lean};
+  \lean{EncB.Geo7.invariant_seventh_of_order7}, in
+  \dirn{archive/es7-2026-10-19/results/FORMAL20261122/sevenfold/src/Geo7/Main7.lean}; \lean{Oct9.invariant_of_order8},
+  in \dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201/src/Oct9/Main.lean};
+  \lean{EncB.Cut4.invariant_fourth_of_order4}, in
+  \dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold/src/Geo4/Main4.lean};
+  \lean{EncB.Geo5.invariant_fifth_of_order5}, in
+  \dirn{archive/es7-2026-10-19/results/FORMAL20261122/fivefold/src/Geo5/Main5.lean} & 72; 91; 124; 130; 174\\
+Rem.~\ref{rem:S-LAYER.scope} (end theorems for these orders; rows D1, D2, D11 and C5, and the earlier evidence of row
+  C4) &
+  \lean{EncB.Geo.sixfold_es8_order6_of_texts}, in \dirn{archive/es7-2026-10-19/results/ENCBLEAN/geo/ES8Geo/Main.lean};
+  \lean{EncB.Geo7.sevenfold_es8_order7_of_text}, in
+  \dirn{archive/es7-2026-10-19/results/FORMAL20261122/sevenfold/src/Geo7/Main7.lean}; \lean{Oct9.oct9_order8}, in
+  \dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201/src/Oct9/Main.lean};
+  \lean{EncB.Cut4.fourfold_heptagon_order4_of_text}, in
+  \dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold/src/Geo4/Main4.lean};
+  \lean{EncB.Geo5.fivefold_heptagon_order5_of_text}, in
+  \dirn{archive/es7-2026-10-19/results/FORMAL20261122/fivefold/src/Geo5/Main5.lean} & 120; 103; 143; 137; 184\\
+Rem.~\ref{rem:S-LAYER.reduction} (treated in the sixfold and sevenfold sections) & \lean{Sixfold66},
+  \lean{Sevenfold70}, \lean{sixfold_octagon}, \lean{sevenfold_octagon} & 1102, 1107, 1113, 1136\\
+\bottomrule
+\end{longtable}}

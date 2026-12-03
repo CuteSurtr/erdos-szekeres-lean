@@ -1,0 +1,680 @@
+% Shared block S-MIRROR (papers/common/blocks/S-MIRROR.tex): Baek's theorem on the Erdos--Tuza--Valtr problem (cited, and in
+% the vendored Lean form) and the mirror lemma, with a written proof that follows the Lean proof.
+% Included with \blockinput{S-MIRROR} by Paper II (unit II-4; unit II-9 refers to it) and Paper III (unit III-7).
+% Hand-off to the consumer units (II-4, II-9, III-7): this block does NOT give written proofs of the two bridge facts
+%   (i), (ii) of Remark rem:S-MIRROR.bridge (from configurations to points). A unit that needs the bounds
+%   N(7,4,7) <= 16 and N(8,4,8) <= 22 as written mathematics cites Theorem thm:S-MIRROR.baek (Baek's published geometric
+%   theorem), or the record archive/es7-2026-10-19/results/PROOFS20261108 (sections/mb.tex), which proves the bridge.
+% refs out: none
+% Lean sources (branch main @ 997b1f3c9): ErdosSzekeres/Vendor/ETV/Main/Main.lean:87;
+%   archive/es7-2026-10-19/results/SYMLEAN/mirror/ReductionThreeClasses.lean:3763, 3792, 3868, 3962;
+%   ErdosSzekeres/ConvexCycleCuts.lean:11; ErdosSzekeres/Suk/SupportingLines.lean:47. Full list: Table tab:S-MIRROR.map.
+
+\subsection{Baek's theorem and the mirror lemma}\label{sec:S-MIRROR.main}
+
+This subsection collects two tools for point sets that are symmetric under a reflection. One is a theorem of J.~Baek
+on the Erd\H{o}s--Tuza--Valtr problem for $4$-caps~\cite{Bae25}. We cite it as published
+(Theorem~\ref{thm:S-MIRROR.baek}), and we state separately the abstract form in which the repository's Lean code
+contains it, a port of Baek's own Lean development (Theorem~\ref{thm:S-MIRROR.baek-lean} and
+Remark~\ref{rem:S-MIRROR.port}). The other is the \emph{mirror lemma}: a cap above the $x$-axis together with its
+mirror image is in convex position (Theorems~\ref{thm:S-MIRROR.mirror} and~\ref{thm:S-MIRROR.mirror-axis},
+Corollary~\ref{cor:S-MIRROR.mirror-set}). We prove the mirror lemma in full; the proof follows the Lean proof step by
+step. The mirror bound for heptagons (RESULTS row C6), the mirror sets and the Erd\H{o}s--Tuza--Valtr function (row
+C8), the splits of heptagon-free sets (row C9) and the mirror bound for octagons (row D3) rest on these tools.
+Table~\ref{tab:S-MIRROR.map} at the end of the subsection lists the Lean declarations with file and line. Repository
+paths are relative to the root of the repository (branch \texttt{main}, commit \texttt{997b1f3c9}). We write RTC for
+the Lean file \dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror/ReductionThreeClasses.lean}, which holds the mirror
+lemma.
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Conventions}\label{sec:S-MIRROR.conv}
+
+Points are $p=(p_x,p_y)\in\mathbb{R}^2$. For vectors $v,w$ put $\det(v,w)=v_xw_y-v_yw_x$; it is bilinear and
+$\det(v,v)=0$. For points $p,q,r$,
+\[
+  \orient(p,q,r)=(q_x-p_x)(r_y-p_y)-(q_y-p_y)(r_x-p_x)=\det(q-p,\,r-p),
+\]
+which is positive if and only if $p,q,r$ are in counterclockwise order. A finite set $S\subset\mathbb{R}^2$ is in
+\emph{general position} if no three distinct points of $S$ are collinear. A finite set $T$ is in \emph{convex
+position} if no point of $T$ lies in the convex hull of the other points of $T$. A subset of a set in convex position
+is in convex position, because $\conv A\subseteq\conv B$ whenever $A\subseteq B$. A finite set $P$ \emph{contains $k$
+points in convex position} (has a convex $k$-gon) if some $k$-element subset of $P$ is in convex position; other points
+of $P$ may lie inside its convex hull. In this subsection, as in the Lean statements, $m$ is the number of points of a
+cap; the letter has another meaning only in the symbol $N_{\mathrm{rot}}(m,k)$ (a rotation of order $m$) and in the
+function $m(n,k,l)$ of a survey, both below. All other letters, such as $r$, are bound where they occur.
+
+\begin{definition}[caps, cups and the reflection in the $x$-axis]\label{def:S-MIRROR.cap}
+\begin{enumerate}[label=(\alph*)]
+\item Let $m\in\mathbb{N}$. A sequence $c_0,\dots,c_{m-1}$ of points with strictly increasing $x$-coordinates is an
+  \emph{$m$-cap} if $\orient(c_i,c_j,c_l)<0$ for all $0\le i<j<l\le m-1$, and an \emph{$m$-cup} if
+  $\orient(c_i,c_j,c_l)>0$ for all such $i,j,l$. The condition concerns every triple, not only consecutive triples, as
+  in the Lean statements. A finite set with pairwise distinct $x$-coordinates is a \emph{cap} (a \emph{cup}) if it is
+  one when its points are listed by increasing $x$-coordinate, and a set \emph{contains an $a$-cap} (an
+  \emph{$a$-cup}) if it has an $a$-element subset that is a cap (a cup).
+\item $\mu(p)=(p_x,-p_y)$ is the reflection in the $x$-axis. It preserves $x$-coordinates, $\mu(\mu(p))=p$, and
+  $\mu(p)=p$ if and only if $p_y=0$. For a vector $v$ we also write $\mu(v)=(v_x,-v_y)$; $\mu$ is linear.
+\end{enumerate}
+\end{definition}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{Baek's theorem}\label{sec:S-MIRROR.baek-sec}
+
+\begin{definition}[the Erd\H{o}s--Tuza--Valtr function]\label{def:S-MIRROR.etv}
+Let $n\ge3$ and $a,b\ge2$. $N(n,a,b)$ is the largest size of a finite set $X\subset\mathbb{R}^2$ in general position,
+with pairwise distinct $x$-coordinates, that contains no $n$ points in convex position, no $a$-cap and no $b$-cup. Put
+\[
+  E(n,a,b)=\sum_{i=n-b}^{a-2}\binom{n-2}{i},
+\]
+and let $P(n,a,b)$ be the statement $N(n,a,b)=E(n,a,b)$.
+\end{definition}
+
+The maximum exists: the empty set satisfies all these conditions, and by the theorem of Erd\H{o}s and
+Szekeres~\cite{ES35} every set in general position with more than $\binom{2n-4}{n-2}$ points contains $n$ points in
+convex position. The function is due to Erd\H{o}s, Tuza and Valtr~\cite{ETV96}, who conjectured that $P(n,a,b)$ holds
+whenever $2\le a,b\le n\le a+b-2$. We use Baek's notation~\cite{Bae25}; in his definition, general position includes
+pairwise distinct $x$-coordinates. The journal version~\cite{ETV96} was not read by the project; the records take its
+content from the technical report of 1993~\cite{ETV93} and from~\cite{Bae25}, \cite{BV15} and~\cite{BB25}.\footnote{The
+survey~\cite[p.~443]{MS00} prints an inequality for this problem in a form that is false as printed. There $m(n,k,l)$ is
+the least number such that every set of that many points in general position contains $n$ points in convex position, a
+$k$-cup or an $l$-cap. An $n$-cup or an $n$-cap is in convex position, so with all three parameters equal to $n$ the
+printed inequality would give $\ES(n)\le2^{n-2}$, against the lower bound $\ES(n)\ge2^{n-2}+1$ of Erd\H{o}s and
+Szekeres~\cite{ES61}. The records therefore do not cite the inequality from the survey
+(\dirn{archive/es7-2026-10-19/results/LIT/RELATED.md}; \dirn{archive/es7-2026-10-19/results/MIRRORETV/README.md},
+\S8).} The function $N(n,a,b)$, with three arguments, is not one of the symmetric maxima $N_{\mathrm{refl}}(k)$ and
+$N_{\mathrm{rot}}(m,k)$.
+
+For $a=4$ and $b=n$ the sum has three terms, and Pascal's rule $\binom{n-2}{1}+\binom{n-2}{2}=\binom{n-1}{2}$ gives
+\[
+  E(n,4,n)=1+\binom{n-2}{1}+\binom{n-2}{2}=\binom{n-1}{2}+1\qquad(n\ge3);
+\]
+for example $E(7,4,7)=16$ and $E(8,4,8)=22$.
+
+\begin{theorem}[Baek~{\cite[Theorem~1.6]{Bae25}}; cited]\label{thm:S-MIRROR.baek}
+For every integer $n\ge3$ the statement $P(n,4,n)$ holds. That is, every set of $\binom{n-1}{2}+2$ points in the plane
+in general position with pairwise distinct $x$-coordinates contains a $4$-cap or $n$ points in convex position, and
+$N(n,4,n)=E(n,4,n)=\binom{n-1}{2}+1$. In particular $N(7,4,7)=16$ and $N(8,4,8)=22$.
+\end{theorem}
+\statusline{cited, not reproved here; published in a peer-reviewed journal~\cite{Bae25}. Record's label
+(\dirn{archive/es7-2026-10-19/results/MIRRORETV/README.md}, \S0) for ``Baek's theorem P(n,4,n), used for k = 7, 8'':
+``[\dots]; Lean-checked in the repository's adaptation of Baek's formalization'' (the omitted clause concerns the
+journal's peer review, stated above). Only the upper bound $N(n,4,n)\le\binom{n-1}{2}+1$ is in Lean: for every $n$ in
+the abstract form of Theorem~\ref{thm:S-MIRROR.baek-lean}, and for $n=7,8$ in geometric form, through the link to
+points of Remark~\ref{rem:S-MIRROR.bridge}. The lower bound is not in Lean
+(Remark~\ref{rem:S-MIRROR.baek-credit}(2))}{none for the statement as cited; the vendored abstract form is
+Theorem~\ref{thm:S-MIRROR.baek-lean}}{\dirn{archive/es7-2026-10-19/results/MIRRORETV}}
+
+\begin{remark}[source and credit]\label{rem:S-MIRROR.baek-credit}
+(1) The theorem number is that of arXiv version~2 of~\cite{Bae25}. The record
+\dirn{archive/es7-2026-10-19/results/MIRRORETV/PROOFS.md} (proof of its Corollary~7.2) quotes the statement; there an
+$n$-gon is a set of $n$ points in convex position. Caps defined by consecutive triples, as in the records' sources, are
+the caps of Definition~\ref{def:S-MIRROR.cap} for points in general position with increasing $x$-coordinates
+(Remark~\ref{rem:S-MIRROR.bridge}(i)). The theorem number in the journal version was not checked
+(\dirn{archive/es7-2026-10-19/results/MIRRORETV/README.md}, \S9).
+
+(2) The direction used by the mirror bounds is the upper bound $N(n,4,n)\le\binom{n-1}{2}+1$, for $n=7$ and $n=8$.
+The matching lower bound $N(n,a,b)\ge E(n,a,b)$, for $2\le a,b\le n\le a+b-2$, comes from the block construction of
+Erd\H{o}s and Szekeres~\cite{ES61} as extended by Erd\H{o}s, Tuza and Valtr~\cite{ETV96}; the record
+\dirn{archive/es7-2026-10-19/results/MIRRORETV/PROOFS.md} (\S6, its Theorem~C) writes it out
+(written proof, not refereed).
+
+(3) Balko and Valtr had reported $N(7,4,7)=16$ and $N(8,4,8)=22$ (in their notation $N(4,7,7)$ and $N(4,8,8)$) from SAT
+computations over pseudolinear colourings~\cite{BV15,BV17}.
+
+(4) Baek's paper states no theorem about symmetric sets. The mirror bounds of rows C6 and D3, and the values of row C8
+for $k=7$ and $k=8$, combine the published theorem with the mirror lemma below. For the reflection case of row C1
+(see also row C6), the record \dirn{archive/es7-2026-10-19/results/C6C7REVIEW/LITERATURE.md} calls this an inference
+that combines the published theorem with the mirror argument, not a quotation of a mirror theorem from Baek.
+\end{remark}
+
+The Lean code contains Baek's theorem in a combinatorial form, for an arbitrary ternary relation on a linearly ordered
+set.
+
+\begin{definition}[Baek's configurations]\label{def:S-MIRROR.config}
+Let $(\Gamma,<)$ be a linearly ordered set. A \emph{configuration} $C$ on $\Gamma$ is a ternary relation
+$\mathrm{Cup}_C$ on $\Gamma$, which may be arbitrary; write $\mathrm{Cap}_C(a,b,d)$ for $\neg\,\mathrm{Cup}_C(a,b,d)$.
+Let $l=(l_0,\dots,l_{r-1})$ be a finite list of elements of $\Gamma$.
+\begin{enumerate}[label=(\alph*)]
+\item $l$ is a \emph{$C$-cap} if $l_0<l_1<\dots<l_{r-1}$ and $\mathrm{Cap}_C(l_i,l_{i+1},l_{i+2})$ for every $i$ with
+  $i+2<r$; it is a \emph{$C$-cup} if $l_0<l_1<\dots<l_{r-1}$ and $\mathrm{Cup}_C(l_i,l_{i+1},l_{i+2})$ for every such
+  $i$. Only consecutive triples are constrained.
+\item For $K\in\mathbb{N}$, a \emph{$K$-gon of $C$} is a pair $(l,l')$ of lists such that $l$ is a $C$-cap with at
+  least two entries, $l'$ is a $C$-cup with at least two entries, $l$ and $l'$ have the same initial entry and the same
+  final entry, and $|l|+|l'|=K+2$.
+\item Let $S\subseteq\Gamma$ be finite. $S$ \emph{contains a $C$-cap of length $4$} if some $C$-cap of length $4$ has
+  all its entries in $S$, and $S$ \emph{contains a $K$-gon of $C$} if some $K$-gon $(l,l')$ of $C$ has all entries of
+  $l$ and of $l'$ in $S$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[the vendored Lean form of Baek's theorem]\label{thm:S-MIRROR.baek-lean}
+Let $(\Gamma,<)$ be a linearly ordered set, $C$ a configuration on $\Gamma$, $t\in\mathbb{N}$, and $S\subseteq\Gamma$ a
+finite set with $|S|\ge\binom{t+2}{2}+2$. Then $S$ contains a $C$-cap of length $4$ or a $(t+3)$-gon of $C$.
+\end{theorem}
+\statusline{Lean-checked (library, CI), as part of row~B5 (the omission rows use it through
+Corollary~\ref{cor:S-MIRROR.baek23}(b)); the CI axiom audit prints its axioms}{\lean{main}}{\dirn{ErdosSzekeres/Vendor/ETV},
+\dirn{docs/THIRD_PARTY.md}, \dirn{scripts/AxiomAudit.lean}}
+
+We do not reproduce the proof: it is Baek's proof~\cite{Bae25}, in the Lean formalization by
+Baek~\cite{BaeLean} that the repository adapts (Remark~\ref{rem:S-MIRROR.port}).
+
+\begin{remark}[reading the Lean form]\label{rem:S-MIRROR.reading}
+(1) \emph{Index shift.} With $K=t+3$ the threshold is $\binom{t+2}{2}+2=\binom{K-1}{2}+2$, the threshold of
+Theorem~\ref{thm:S-MIRROR.baek} for $K$ points in convex position. The values used are $t=4$ ($K=7$, threshold $17$)
+and $t=5$ ($K=8$, threshold $23$).
+
+(2) \emph{No geometry by itself.} The relation $\mathrm{Cup}_C$ is arbitrary, caps and cups are defined by
+consecutive triples, and a gon is a cap list and a cup list with common end entries; nothing else is required of it.
+For an arbitrary relation the statement therefore says nothing about points; it acquires geometric content through a
+choice of $C$ (Remark~\ref{rem:S-MIRROR.bridge}). The record \dirn{archive/es7-2026-10-19/results/MIRRORETV/README.md}
+(\S8) states that Baek's Theorem~2.7 holds for all colourings with such weak gons. The record
+\dirn{archive/es7-2026-10-19/results/PROOFS20261108} leaves the comparison of the wording of the Lean statement with
+that theorem open, and we do not identify the Lean statement with a numbered theorem of~\cite{Bae25}.
+
+(3) In Lean a configuration also carries a decision procedure for $\mathrm{Cup}_C$; it plays no mathematical role.
+\end{remark}
+
+\begin{corollary}[the instances $17$ and $23$]\label{cor:S-MIRROR.baek23}
+Let $C$ be a configuration on a linearly ordered set $\Gamma$, and let $S\subseteq\Gamma$ be finite.
+\begin{enumerate}[label=(\alph*)]
+\item If $|S|\ge17$, then $S$ contains a $C$-cap of length $4$ or a $7$-gon of $C$.
+\item If $|S|\ge23$, then $S$ contains a $C$-cap of length $4$ or an $8$-gon of $C$.
+\item If $S$ contains neither a $C$-cap of length $4$ nor an $8$-gon of $C$, then $|S|\le22$.
+\end{enumerate}
+\end{corollary}
+\statusline{(a): record's label: ``Lean-checked (abstract form only)''
+(\dirn{archive/es7-2026-10-19/results/ES7SPLIT/review/README.md}); the proof of \lean{MirrorOdd.capacity16} uses the
+instance $t=4$ of \lean{main} directly. (b), (c): Lean-checked (library, CI), row~B5; the file is adapted from
+Schroeder's archive (Remark~\ref{rem:S-MIRROR.port})}{(a) \lean{baek_seven}; (b)
+\lean{ErdosSzekeres.Omission.Baek.four_cap_or_eight_gon}; (c)
+\lean{ErdosSzekeres.Omission.Baek.capacity22}}{\dirn{archive/es7-2026-10-19/results/ES7SPLIT/review/equivalence/BaekSeven.lean};
+\dirn{ErdosSzekeres/Omission/Baek.lean}}
+
+\begin{proof}
+(a) and (b) are Theorem~\ref{thm:S-MIRROR.baek-lean} with $t=4$ and $t=5$, since $\binom62+2=17$ and
+$\binom72+2=23$. (c) If $|S|\ge23$, then (b) contradicts the hypothesis; hence $|S|\le22$.
+\end{proof}
+
+Part~(b) is the $23$-point case of Baek's theorem that the ES(8) bounds use (row B5).
+
+\begin{remark}[the port, its licence and its credit]\label{rem:S-MIRROR.port}
+The theorem and its proof are Baek's~\cite{Bae25}, and so is the Lean development of the proof~\cite{BaeLean}. The
+repository holds an adaptation of it in the directory \dirn{ErdosSzekeres/Vendor/ETV}, in two layers
+(\dirn{docs/THIRD_PARTY.md}). The list, configuration and cups--caps modules are adapted from Baek's repository at a
+pinned revision (\texttt{a5ad53ef}\dots). The modules of the proof itself, among them the file of
+Theorem~\ref{thm:S-MIRROR.baek-lean}, port Baek's proof as distributed in Schroeder's version-1
+archive~\cite{Sch26}. The whole directory is under the Apache License~2.0, with Jineon Baek's attribution in the
+source headers and in the provenance ledger (\dirn{docs/LICENSING.md}). The recorded changes are redirected imports,
+compatibility with Lean and Mathlib~4.24 (renamed deprecated names, repaired proof scripts, adapted interfaces for
+sorted lists), lemmas about reversing the order removed from the older layer and restored in a separate module, and
+suppressed lint warnings; for the older layer the ledger adds that kernel checking is unchanged. The ledger also
+states that the general theorem, its $23$-point specialization and the real geometric interpretation all build and
+pass the axiom audit.
+
+The Lean files that connect the abstract theorem to points of the plane (Remark~\ref{rem:S-MIRROR.bridge}) have two
+origins, both recorded in the ledger. Six files are adapted from Schroeder's archive~\cite{Sch26} under the MIT licence
+(copyright 2026 M.~Schroeder), with an attribution in each source header:
+\begin{itemize}
+\item \dirn{ErdosSzekeres/Omission/ActualRanks.lean},
+\item \dirn{ErdosSzekeres/Omission/PlanarChains.lean},
+\item \dirn{ErdosSzekeres/Omission/ListGeometry.lean},
+\item \dirn{ErdosSzekeres/Omission/BoundaryGeometry.lean},
+\item \dirn{ErdosSzekeres/Omission/BaekGeometry.lean},
+\item \dirn{ErdosSzekeres/Omission/Baek.lean}.
+\end{itemize}
+The last of them contains parts~(b) and~(c) of Corollary~\ref{cor:S-MIRROR.baek23}, a specialization of the
+Apache-licensed port of Baek's theorem. According to the ledger, the adapted file
+\dirn{ErdosSzekeres/Omission/ListGeometry.lean} adds both directions of the bridge to the project's caps and cups
+defined by all triples. The file
+\dirn{ErdosSzekeres/Omission/Realization.lean}, which defines the ordered configurations of points from which the
+configuration $C_c$ of Remark~\ref{rem:S-MIRROR.bridge} is built, is the project's own code: it has no adaptation
+header, and the ledger says that its connections were added in the project using the archive's strategy and are not
+claimed as an independently discovered geometric method. The heptagon case of the bridge and the bound $16$
+(Table~\ref{tab:S-MIRROR.map}) are proved in RTC, a record of the project, by means of these files. No endorsement by
+Baek or by Schroeder is implied.
+\end{remark}
+
+\begin{remark}[from configurations to points]\label{rem:S-MIRROR.bridge}
+For points $c_0,\dots,c_{n-1}$ with strictly increasing $x$-coordinates and no three collinear, the repository takes
+$\Gamma=\mathbb{N}$, $S=\{0,\dots,n-1\}$ and the configuration $C_c$ with $\mathrm{Cup}_{C_c}(i,j,k)$ if and only if
+$i,j,k<n$ and $\orient(c_i,c_j,c_k)>0$. Two facts connect $C_c$ to the points; their Lean proofs lie in the files
+adapted from Schroeder's archive~\cite{Sch26} and in the project's additions described in
+Remark~\ref{rem:S-MIRROR.port}. (i) A $C_c$-cap with entries less than $n$, a condition on consecutive triples only,
+gives a cap in the sense of Definition~\ref{def:S-MIRROR.cap}: for four points with increasing $x$-coordinates, two
+consecutive clockwise triples force the two other triples to be clockwise. (ii) A $K$-gon of $C_c$ with entries less
+than $n$ gives $K$ of the points $c_i$ in convex position: a cup and a cap with the same two end points together form a
+set in convex position.
+With Corollary~\ref{cor:S-MIRROR.baek23}(a) and~(c), these facts give the two bounds that the mirror theorems use:
+\emph{points with strictly increasing $x$-coordinates, no three collinear, without a $4$-cap and without $7$
+(respectively~$8$) points in convex position, number at most $16$ (respectively~$22$)}. These are the upper bounds
+$N(7,4,7)\le16$ and $N(8,4,8)\le22$ of Theorem~\ref{thm:S-MIRROR.baek}. In Lean these steps are the bridge declarations
+of Table~\ref{tab:S-MIRROR.map}; they lie on the Lean proof paths of rows C6, C8 (the values for $k=7$ and $k=8$), C9
+and D3.
+Their written proofs are not given in this subsection. A written proof that follows the Lean route is in the record
+\dirn{archive/es7-2026-10-19/results/PROOFS20261108} (its section on mirror bounds via Baek's theorem; written proofs,
+not refereed). A text that needs the two bounds as written mathematics can instead cite
+Theorem~\ref{thm:S-MIRROR.baek}, whose geometric statement gives them directly.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+\subsubsection{The mirror lemma}\label{sec:S-MIRROR.mirror-sec}
+
+As in Lean, the mirror lemma is stated for the reflection $\mu$ in the $x$-axis and for a finite set $P$ that contains
+the points of a cap and their mirror images; the conclusion is that $P$ contains $2m$ (or $2m-1$) points in convex
+position. Corollary~\ref{cor:S-MIRROR.mirror-set} gives the form ``$A\cup\mu(A)$ is in convex position''. General
+position is not assumed. Where the lemma is applied to an arbitrary mirror line, that line is moved to the $x$-axis
+by a rigid motion beforehand. We begin with the orientation identities and with the criterion by which the Lean proofs conclude convex
+position.
+
+\begin{lemma}[orientation identities]\label{lem:S-MIRROR.orient}
+For all points $a,b,d,p,r,u,w$ and every $\lambda\in\mathbb{R}$:
+\begin{enumerate}[label=(\alph*)]
+\item $\orient(a,b,d)=\orient(b,d,a)$, $\orient(a,d,b)=-\orient(a,b,d)$, $\orient(b,a,d)=-\orient(a,b,d)$ and
+  $\orient(d,b,a)=-\orient(a,b,d)$;
+\item $\orient(\mu(a),\mu(b),\mu(d))=-\orient(a,b,d)$;
+\item $\orient(\mu(a),\mu(b),d)=-\orient(a,b,\mu(d))$;
+\item $\orient(a,b,d)=0$ if two of $a,b,d$ are equal, and $\orient(a,b,\mu(d))=\orient(a,b,d)-2d_y\,(b_x-a_x)$;
+\item $\orient(a,b,(1-\lambda)r+\lambda w)=(1-\lambda)\orient(a,b,r)+\lambda\orient(a,b,w)$;
+\item $\orient(p,\,p+w-u,\,r)=\orient(u,p,r)+\orient(p,w,r)$.
+\end{enumerate}
+\end{lemma}
+\statusline{(a)--(c): Lean-checked (as part of row~C8) for the declarations in RTC, and Lean-checked (library, CI) for
+the two library identities of~(a); (e), (f): Lean-checked (library, CI), in the Suk development (row~B1,
+\dirn{docs/SUK.md}) and used by row~B5; (d): written proof, not refereed (in Lean these facts are parts of arithmetic
+steps). Declarations in Table~\ref{tab:S-MIRROR.map}}{\lean{MirrorOdd.orient_cycl}, \lean{MirrorOdd.orient_swap12},
+\lean{MirrorOdd.orient_rev}, \lean{ErdosSzekeres.orient_swap}, \lean{ErdosSzekeres.orient_cycle},
+\lean{MirrorOdd.orient_mir3}, \lean{MirrorOdd.orient_mir2}, \lean{ErdosSzekeres.Suk.orient_affine_combination},
+\lean{ErdosSzekeres.Suk.orient_support_sum}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror},
+\dirn{ErdosSzekeres/Orientation.lean}, \dirn{ErdosSzekeres/Suk/SupportingLines.lean}}
+
+\begin{proof}
+All parts follow from $\orient(a,b,d)=\det(b-a,d-a)$, the bilinearity of $\det$ and $\det(v,v)=0$, which together
+give $\det(w,v)=-\det(v,w)$.
+
+(a) $\orient(b,d,a)=\det\bigl((d-a)-(b-a),\,-(b-a)\bigr)=-\det(d-a,b-a)=\det(b-a,d-a)=\orient(a,b,d)$, and
+$\orient(a,d,b)=\det(d-a,b-a)=-\orient(a,b,d)$. By the cyclic identity, $\orient(b,a,d)=\orient(a,d,b)$ and
+$\orient(d,b,a)=\orient(b,a,d)$; both equal $-\orient(a,b,d)$.
+
+(b) For vectors $v,w$, $\det(\mu(v),\mu(w))=v_x(-w_y)-(-v_y)w_x=-\det(v,w)$. Since $\mu$ is linear,
+$\orient(\mu(a),\mu(b),\mu(d))=\det(\mu(b-a),\mu(d-a))=-\orient(a,b,d)$.
+
+(c) Apply (b) to $a$, $b$, $\mu(d)$ and use $\mu(\mu(d))=d$.
+
+(d) If $a=b$ or $a=d$, one argument of $\det$ is $0$; if $b=d$, the two arguments are equal. For the identity,
+$\mu(d)-a=(d-a)-(0,2d_y)$ and $\det(b-a,(0,2d_y))=2d_y\,(b_x-a_x)$.
+
+(e) $(1-\lambda)r+\lambda w-a=(1-\lambda)(r-a)+\lambda(w-a)$; use linearity in the second argument of $\det$.
+
+(f) $\orient(p,p+v,r)=\det(v,r-p)$ is linear in $v$. With $v=w-u=(p-u)+(w-p)$ it equals
+$\det(p-u,r-p)+\orient(p,w,r)$, and $\orient(u,p,r)=\det\bigl(p-u,(r-p)+(p-u)\bigr)=\det(p-u,r-p)$.
+\end{proof}
+
+\begin{lemma}[four counterclockwise points]\label{lem:S-MIRROR.four}
+Let $a,b,c,d$ be points with
+\[
+  \orient(a,b,c)>0,\qquad\orient(a,b,d)>0,\qquad\orient(a,c,d)>0,\qquad\orient(b,c,d)>0.
+\]
+Then the set $\{a,b,c,d\}$ is in convex position.
+\end{lemma}
+\statusline{Lean-checked (library, CI), in the Suk development (row~B1, \dirn{docs/SUK.md}) and used by
+row~B5}{\lean{ErdosSzekeres.Suk.convexPosition_four_of_positive}}{\dirn{ErdosSzekeres/Suk/SupportingLines.lean}}
+
+\begin{proof}
+We follow the Lean proof. Every two of the four points occur together in one of the four triples, so they are pairwise
+distinct by Lemma~\ref{lem:S-MIRROR.orient}(d); let $T=\{a,b,c,d\}$.
+
+\emph{Supporting lines suffice.} Suppose that for every $v\in T$ there is a point $w$ with $\orient(v,w,r)>0$ for all
+$r\in T\setminus\{v\}$. The set $H=\{r:\orient(v,w,r)>0\}$ is convex: if $r,r'\in H$ and $0\le\lambda\le1$, then by
+Lemma~\ref{lem:S-MIRROR.orient}(e) the value of $\orient(v,w,\cdot)$ at $(1-\lambda)r+\lambda r'$ is
+$(1-\lambda)\orient(v,w,r)+\lambda\orient(v,w,r')>0$. So $H$ contains $T\setminus\{v\}$ and hence also
+$\conv(T\setminus\{v\})$. But $\orient(v,w,v)=0$, so $v\notin H$ and $v\notin\conv(T\setminus\{v\})$. So $T$ is in
+convex position.
+
+\emph{The supporting lines.} List the points cyclically as $a,b,c,d$. For $v\in T$ with cyclic predecessor $v^-$ and
+cyclic successor $v^+$ put $w=v+v^+-v^-$. By Lemma~\ref{lem:S-MIRROR.orient}(f),
+$\orient(v,w,r)=\orient(v^-,v,r)+\orient(v,v^+,r)$. Write $o_1=\orient(a,b,c)$, $o_2=\orient(a,b,d)$,
+$o_3=\orient(a,c,d)$ and $o_4=\orient(b,c,d)$, all positive. By Lemma~\ref{lem:S-MIRROR.orient}(a) (cyclic invariance)
+and~(d) (vanishing for a repeated point), the twelve values are:
+\begin{itemize}
+\item $v=a$ ($v^-=d$, $v^+=b$): $r=b$: $o_2+0$; $r=c$: $\orient(d,a,c)+o_1=o_3+o_1$; $r=d$: $0+o_2$;
+\item $v=b$ ($v^-=a$, $v^+=c$): $r=a$: $0+\orient(b,c,a)=o_1$; $r=c$: $o_1+0$; $r=d$: $o_2+o_4$;
+\item $v=c$ ($v^-=b$, $v^+=d$): $r=a$: $\orient(b,c,a)+\orient(c,d,a)=o_1+o_3$; $r=b$: $0+\orient(c,d,b)=o_4$;
+  $r=d$: $o_4+0$;
+\item $v=d$ ($v^-=c$, $v^+=a$): $r=a$: $\orient(c,d,a)+0=o_3$; $r=b$: $\orient(c,d,b)+\orient(d,a,b)=o_4+o_2$;
+  $r=c$: $0+\orient(d,a,c)=o_3$.
+\end{itemize}
+All are positive, which proves the claim and the lemma.
+\end{proof}
+
+\begin{lemma}[positive cycles]\label{lem:S-MIRROR.cycle}
+Let $M,k\in\mathbb{N}$ with $k\ge4$, let $p\colon\{0,\dots,M-1\}\to\mathbb{R}^2$ and
+$e\colon\{0,\dots,k-1\}\to\{0,\dots,M-1\}$ be injective maps, and let $P\subset\mathbb{R}^2$ be a finite set with
+$p(e(i))\in P$ for every $i$. If
+\[
+  \orient\bigl(p(e(i)),\,p(e(j)),\,p(e(l))\bigr)>0\qquad\text{for all }0\le i<j<l\le k-1,
+\]
+then $P$ contains $k$ points in convex position.
+\end{lemma}
+\statusline{Lean-checked (library, CI), used by
+row~B5}{\lean{ErdosSzekeres.hasConvexNGon_of_positive_cycle}}{\dirn{ErdosSzekeres/ConvexCycleCuts.lean}}
+
+\begin{proof}
+We follow the Lean proof. The points $q_i=p(e(i))$, $0\le i\le k-1$, are pairwise distinct, since $p$ and $e$ are
+injective. So $T=\{q_0,\dots,q_{k-1}\}$ is a $k$-element subset of $P$, and it suffices to show that $T$ is in convex
+position.
+
+Every $4$-element subset of $T$ is in convex position. Indeed, it is $\{q_{i_0},q_{i_1},q_{i_2},q_{i_3}\}$ with
+$i_0<i_1<i_2<i_3$, and the hypothesis for the increasing triples $(i_0,i_1,i_2)$, $(i_0,i_1,i_3)$, $(i_0,i_2,i_3)$ and
+$(i_1,i_2,i_3)$ gives the four hypotheses of Lemma~\ref{lem:S-MIRROR.four} for
+$(a,b,c,d)=(q_{i_0},q_{i_1},q_{i_2},q_{i_3})$.
+
+Suppose that some $v\in T$ lies in $\conv(T\setminus\{v\})$. By Carath\'eodory's theorem in the
+plane~\cite{Roc70}, $v$ lies in the convex hull of a set $Y\subseteq T\setminus\{v\}$ with at most three
+elements. Since $|T|=k\ge4$, there is a $4$-element set $U$ with $Y\cup\{v\}\subseteq U\subseteq T$. Then
+$Y\subseteq U\setminus\{v\}$, so $v\in\conv(U\setminus\{v\})$ and $U$ is not in convex position, which contradicts the
+previous paragraph. Hence $T$ is in convex position.
+\end{proof}
+
+\begin{lemma}[reflected cap points lie below the chords]\label{lem:S-MIRROR.below}
+Let $m\in\mathbb{N}$ and let $c_0,\dots,c_{m-1}$ be an $m$-cap with $(c_i)_y\ge0$ for all $i$. Then
+$\orient(c_i,c_j,\mu(c_l))<0$ for all $i<j$ and every $l$ with $(c_l)_y>0$.
+\end{lemma}
+\statusline{Lean-checked (as part of row~C8, through Theorems~\ref{thm:S-MIRROR.mirror}
+and~\ref{thm:S-MIRROR.mirror-axis})}{\lean{MirrorOdd.cap_below_lines}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror}}
+
+In words: since $(c_i)_x<(c_j)_x$, the point $\mu(c_l)$ lies strictly below the line through $c_i$ and $c_j$.
+
+\begin{proof}
+Write $x_k=(c_k)_x$ and $y_k=(c_k)_y$, and fix $i<j$ and $l$ with $y_l>0$. Then $x_i<x_j$, so $2y_l(x_j-x_i)>0$, and by
+Lemma~\ref{lem:S-MIRROR.orient}(d)
+\[
+  \orient(c_i,c_j,\mu(c_l))=\orient(c_i,c_j,c_l)-2y_l\,(x_j-x_i).\tag{$*$}
+\]
+We distinguish the position of $l$, as the Lean proof does.
+\begin{itemize}
+\item $l<i$: $\orient(c_i,c_j,c_l)=\orient(c_l,c_i,c_j)<0$ by Lemma~\ref{lem:S-MIRROR.orient}(a) and the cap
+  condition for $l<i<j$, so $(*)$ is negative.
+\item $l=i$ or $l=j$: $\orient(c_i,c_j,c_l)=0$ by Lemma~\ref{lem:S-MIRROR.orient}(d), so $(*)$ equals
+  $-2y_l(x_j-x_i)<0$.
+\item $l>j$: $\orient(c_i,c_j,c_l)<0$ by the cap condition for $i<j<l$, so $(*)$ is negative.
+\item $i<l<j$: expanding the definition,
+  \[
+    \orient(c_i,c_j,\mu(c_l))=(x_j-x_i)(-y_l-y_i)-(y_j-y_i)(x_l-x_i)=-(x_j-x_i)\,y_l-y_i\,(x_j-x_l)-y_j\,(x_l-x_i).
+  \]
+  The term $-(x_j-x_i)\,y_l$ is negative, and the other two are at most $0$ because $y_i,y_j\ge0$ and $x_i<x_l<x_j$. (The cap
+  condition is not used in this case.)\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[mirror lemma, no point on the axis]\label{thm:S-MIRROR.mirror}
+Let $m\ge2$, let $c_0,\dots,c_{m-1}$ be an $m$-cap with $(c_i)_y>0$ for all $i$, and let $P\subset\mathbb{R}^2$ be a
+finite set that contains $c_i$ and $\mu(c_i)$ for every $i$. Then $P$ contains $2m$ points in convex position.
+\end{theorem}
+\statusline{Lean-checked (as part of row~C8: \lean{MirrorGen.mirror_even} and \lean{MirrorGen.mirror_odd}, through
+\lean{MirrorOdd.mirror_even_general} and
+\lean{MirrorOdd.mirror_odd_general})}{\lean{MirrorOdd.cap_mirror_polygon}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror},
+\dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201}}
+
+\begin{proof}
+We follow the Lean proof. Write $x_i=(c_i)_x$ and $y_i=(c_i)_y>0$, and define points $q_0,\dots,q_{2m-1}$ by
+\[
+  q_r=\mu(c_r)\quad(0\le r\le m-1),\qquad q_r=c_{2m-1-r}\quad(m\le r\le 2m-1).
+\]
+So the list is the reflected cap from left to right, $\mu(c_0),\dots,\mu(c_{m-1})$, followed by the cap from right to
+left, $c_{m-1},\dots,c_0$. All $q_r$ lie in $P$, and Lemma~\ref{lem:S-MIRROR.below} applies to $c_0,\dots,c_{m-1}$.
+
+\emph{Step~1: $\orient(q_r,q_s,q_t)>0$ for all $0\le r<s<t\le 2m-1$.} We distinguish how many of $r,s,t$ are less
+than $m$.
+\begin{itemize}
+\item $t<m$. By Lemma~\ref{lem:S-MIRROR.orient}(b),
+  $\orient(\mu(c_r),\mu(c_s),\mu(c_t))=-\orient(c_r,c_s,c_t)$, which is positive by the cap condition for $r<s<t$.
+\item $s<m\le t$. Put $u=2m-1-t$, so that $q_t=c_u$. By Lemma~\ref{lem:S-MIRROR.orient}(c),
+  $\orient(\mu(c_r),\mu(c_s),c_u)=-\orient(c_r,c_s,\mu(c_u))$, which is positive by Lemma~\ref{lem:S-MIRROR.below}
+  for $r<s$ and $l=u$, since $y_u>0$.
+\item $r<m\le s$. Put $u'=2m-1-s$ and $u=2m-1-t$; then $u<u'$ (because $s<t$), $q_s=c_{u'}$ and $q_t=c_u$. By
+  Lemma~\ref{lem:S-MIRROR.orient}(a),
+  $\orient(\mu(c_r),c_{u'},c_u)=\orient(c_{u'},c_u,\mu(c_r))=-\orient(c_u,c_{u'},\mu(c_r))$, which is positive by
+  Lemma~\ref{lem:S-MIRROR.below} for $u<u'$ and $l=r$, since $y_r>0$.
+\item $m\le r$. Put $\alpha=2m-1-r$, $\beta=2m-1-s$ and $\delta=2m-1-t$; then $\delta<\beta<\alpha$, and by
+  Lemma~\ref{lem:S-MIRROR.orient}(a), $\orient(c_\alpha,c_\beta,c_\delta)=-\orient(c_\delta,c_\beta,c_\alpha)$, which
+  is positive by the cap condition for $\delta<\beta<\alpha$.
+\end{itemize}
+
+\emph{Step~2: the points $q_r$ are pairwise distinct.} Let $r\ne s$. If $r,s<m$, then $q_r$ and $q_s$ have the
+different $x$-coordinates $x_r$ and $x_s$, since $\mu$ preserves $x$-coordinates. If $r,s\ge m$, their $x$-coordinates
+are $x_{2m-1-r}\ne x_{2m-1-s}$. If $r<m\le s$, then $(q_r)_y=-y_r<0<y_{2m-1-s}=(q_s)_y$; the case $s<m\le r$ is the
+same with $r$ and $s$ exchanged.
+
+\emph{Step~3.} By Steps~1 and~2, Lemma~\ref{lem:S-MIRROR.cycle} applies with $M=k=2m\ge4$, the injective map
+$r\mapsto q_r$ and $e$ the identity. Hence $P$ contains $2m$ points in convex position.
+\end{proof}
+
+\begin{theorem}[mirror lemma, one end point on the axis]\label{thm:S-MIRROR.mirror-axis}
+Let $m\ge3$, let $c_0,\dots,c_{m-1}$ be an $m$-cap, and let $P\subset\mathbb{R}^2$ be a finite set that contains $c_i$
+and $\mu(c_i)$ for every $i$.
+\begin{enumerate}[label=(\alph*)]
+\item If $(c_0)_y=0$ and $(c_i)_y>0$ for $1\le i\le m-1$, then $P$ contains $2m-1$ points in convex position.
+\item If $(c_{m-1})_y=0$ and $(c_i)_y>0$ for $0\le i\le m-2$, then $P$ contains $2m-1$ points in convex position.
+\end{enumerate}
+\end{theorem}
+\statusline{Lean-checked (as part of row~C8: \lean{MirrorGen.mirror_odd}, through
+\lean{MirrorOdd.mirror_odd_general})}{(a) \lean{MirrorOdd.axis_left_polygon}; (b)
+\lean{MirrorOdd.axis_right_polygon}}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror},
+\dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201}}
+
+\begin{proof}
+We follow the Lean proofs, which repeat the proof of Theorem~\ref{thm:S-MIRROR.mirror} with one point less. Write
+$x_i=(c_i)_x$ and $y_i=(c_i)_y$. In both parts $y_i\ge0$ for all $i$, so Lemma~\ref{lem:S-MIRROR.below} applies to
+$c_0,\dots,c_{m-1}$; and $2m-1\ge5$.
+
+(a) Here $\mu(c_0)=c_0$ because $y_0=0$. Define
+\[
+  q_r=\mu(c_r)\quad(0\le r\le m-1),\qquad q_r=c_{2m-1-r}\quad(m\le r\le 2m-2),
+\]
+so that the list is $c_0=\mu(c_0),\mu(c_1),\dots,\mu(c_{m-1}),c_{m-1},\dots,c_1$. For $m\le r\le 2m-2$ the index
+$2m-1-r$ lies in $\{1,\dots,m-1\}$, so $y_{2m-1-r}>0$. All $q_r$ lie in $P$.
+
+\emph{Step~1: $\orient(q_r,q_s,q_t)>0$ for all $0\le r<s<t\le 2m-2$.}
+\begin{itemize}
+\item $t<m$, and $m\le r$: as in Step~1 of the proof of Theorem~\ref{thm:S-MIRROR.mirror}; these two cases use only
+  the cap condition (for $m\le r$ the indices are $2m-1-r>2m-1-s>2m-1-t$).
+\item $s<m\le t$: as there, with $u=2m-1-t\ge1$, so that $y_u>0$.
+\item $r<m\le s$: put $u'=2m-1-s$ and $u=2m-1-t$, so $1\le u<u'\le m-1$, $q_s=c_{u'}$ and $q_t=c_u$. If $r=0$, then
+  $q_0=c_0$, and $\orient(c_0,c_{u'},c_u)=-\orient(c_0,c_u,c_{u'})$ by Lemma~\ref{lem:S-MIRROR.orient}(a), which is
+  positive by the cap condition for $0<u<u'$. If $r\ge1$, then $y_r>0$ and the argument of
+  Theorem~\ref{thm:S-MIRROR.mirror} applies: $\orient(\mu(c_r),c_{u'},c_u)=-\orient(c_u,c_{u'},\mu(c_r))>0$.
+\end{itemize}
+
+\emph{Step~2: the points $q_r$ are pairwise distinct.} Two indices that are both less than $m$, or both at least $m$,
+give points with different $x$-coordinates, as before. If $r<m\le s$, then $(q_r)_y=-y_r\le0<y_{2m-1-s}=(q_s)_y$,
+since $2m-1-s\ge1$; the case $s<m\le r$ is symmetric.
+
+\emph{Step~3.} Lemma~\ref{lem:S-MIRROR.cycle} with $M=k=2m-1\ge4$, the map $r\mapsto q_r$ and $e$ the identity gives
+$2m-1$ points of $P$ in convex position.
+
+(b) Here $\mu(c_{m-1})=c_{m-1}$. Define
+\[
+  q_r=\mu(c_r)\quad(0\le r\le m-1),\qquad q_r=c_{2m-2-r}\quad(m\le r\le 2m-2),
+\]
+so that the list is $\mu(c_0),\dots,\mu(c_{m-2}),\mu(c_{m-1})=c_{m-1},c_{m-2},\dots,c_0$. For $m\le r\le 2m-2$ the
+index $2m-2-r$ lies in $\{0,\dots,m-2\}$, so $y_{2m-2-r}>0$. All $q_r$ lie in $P$.
+
+\emph{Step~1.} The cases $t<m$ and $m\le r$ are as in (a); for $m\le r$ the indices are now
+$2m-2-r>2m-2-s>2m-2-t$. If $s<m\le t$, then $u=2m-2-t\le m-2$, so $y_u>0$, and the argument of
+Theorem~\ref{thm:S-MIRROR.mirror} applies. If $r<m\le s$, put $u'=2m-2-s$ and $u=2m-2-t$, so $0\le u<u'\le m-2$,
+$q_s=c_{u'}$ and $q_t=c_u$. If $r=m-1$, then $q_r=c_{m-1}$, and $\orient(c_{m-1},c_{u'},c_u)=-\orient(c_u,c_{u'},c_{m-1})$
+by Lemma~\ref{lem:S-MIRROR.orient}(a), which is positive by the cap condition for $u<u'<m-1$. If $r<m-1$, then $y_r>0$
+and $\orient(\mu(c_r),c_{u'},c_u)=-\orient(c_u,c_{u'},\mu(c_r))>0$ as before.
+
+\emph{Step~2.} As in (a); if $r<m\le s$, then $(q_r)_y=-y_r\le0<y_{2m-2-s}=(q_s)_y$, since $2m-2-s\le m-2$.
+
+\emph{Step~3.} As in (a).
+\end{proof}
+
+\begin{corollary}[the mirror lemma for the set $A\cup\mu(A)$]\label{cor:S-MIRROR.mirror-set}
+Let $A=\{c_0,\dots,c_{m-1}\}$ be the set of points of an $m$-cap $c_0,\dots,c_{m-1}$.
+\begin{enumerate}[label=(\alph*)]
+\item If $m\ge2$ and $(c_i)_y>0$ for all $i$, then $A\cup\mu(A)$ is a set of $2m$ points in convex position.
+\item If $m\ge3$, one end point ($c_0$ or $c_{m-1}$) lies on the $x$-axis and the other points of $A$ lie strictly above
+  it, then $A\cup\mu(A)$ is a set of $2m-1$ points in convex position.
+\end{enumerate}
+\end{corollary}
+\statusline{written proof, not refereed (a one-line consequence of Theorems~\ref{thm:S-MIRROR.mirror}
+and~\ref{thm:S-MIRROR.mirror-axis})}{none}{\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror}}
+
+\begin{proof}
+Let $P=A\cup\mu(A)$. In (a), $|P|\le2m$. In (b), $|P|\le2m-1$, because $\mu$ fixes the end point on the axis. By
+Theorem~\ref{thm:S-MIRROR.mirror} in case (a), and by Theorem~\ref{thm:S-MIRROR.mirror-axis} in case (b), $P$ has a
+subset of $2m$, respectively $2m-1$, points in convex position. This subset has at least as many points as $P$, so it is
+$P$ itself, and $|P|$ is $2m$, respectively $2m-1$.
+\end{proof}
+
+\begin{remark}[why every triple is checked]\label{rem:S-MIRROR.triples}
+Step~1 of the proofs checks the sign of every triple of the list $q$, taken in list order, which is what
+Lemma~\ref{lem:S-MIRROR.cycle} needs. It would not suffice to check that the closed polygon $q_0q_1q_2\cdots$ turns
+the same way at every vertex: such a polygon can wind around twice, and then one of its vertices can lie inside the
+convex hull of the others. For example, the closed polygon with vertices $(-18,-62)$, $(1,66)$, $(-88,-82)$,
+$(37,-76)$, $(-7,49)$, in this order, turns left at every vertex, and its vertex $(-18,-62)$ lies inside the triangle
+with vertices $(-88,-82)$, $(37,-76)$, $(1,66)$. The record \dirn{archive/es7-2026-10-19/results/MIRRORETV/PROOFS.md}
+gives this example (remark after its Lemma~3.1) and notes that the earlier written proof of the mirror lemma in
+\dirn{archive/es7-2026-10-19/results/WRITEUP/note/symmetric_es7.tex}, which argued by the turning direction only, needs
+in addition that the polygon winds once; the lemma itself is true. The same record also proves the lemma by a
+different method, a region argument, for caps defined by consecutive triples.
+\end{remark}
+
+\begin{remark}[where the Lean proofs use the mirror lemma]\label{rem:S-MIRROR.uses}
+In Lean, Theorems~\ref{thm:S-MIRROR.mirror} and~\ref{thm:S-MIRROR.mirror-axis} are used by the general mirror
+reductions for convex $2j$-gons ($j\ge2$) and convex $(2j-1)$-gons ($j\ge3$), which give the upper halves of the
+identities of row C8. The case $k=3$ of the odd identity ($j=2$) is proved directly, without them: three points in
+general position are in convex position. Through these reductions the two theorems enter the identities of row C8 and
+two alternative Lean proofs, for sets invariant under the reflection in the $x$-axis, of the bounds of rows C6 and D3:
+such a set in general position without $7$ (respectively~$8$) points in convex position has at most $32$
+(respectively~$46$) points. The Lean proofs of these two bounds as stated in rows C6 and D3 do not call them. They use
+four fixed-size versions for caps of four points, each proved in Lean directly by checking every orientation
+inequality of an explicit list of its vertices:
+\begin{itemize}
+\item an $8$-gon from a $4$-cap strictly above the axis: the case $m=4$ of Theorem~\ref{thm:S-MIRROR.mirror};
+\item a $7$-gon from a $4$-cap with its left or its right end point on the axis: the case $m=4$ of
+  Theorem~\ref{thm:S-MIRROR.mirror-axis}(a) or~(b);
+\item a $7$-gon from a $4$-cap $c_0,c_1,c_2,c_3$ strictly above the axis, formed by
+  $c_0,c_1,c_2,c_3,\mu(c_1),\mu(c_2),\mu(c_3)$; this is a $7$-element subset of the set of
+  Corollary~\ref{cor:S-MIRROR.mirror-set}(a) for $m=4$, hence in convex position (a written step).
+\end{itemize}
+The values $N_{\mathrm{refl}}(k)=2,4,8,12,32,46$ for $k=3,\dots,8$ of row C8 do not call the two theorems either.
+Their upper bounds for $k=7$ and $k=8$ are the bounds of rows C6 and D3 above, and the case $k=3$ is elementary. For
+$k=4,5,6$ the Lean proofs use fixed-size versions for caps of two and three points, proved in the same way: a $4$-gon
+from a $2$-cap strictly above the axis and a $6$-gon from a $3$-cap strictly above the axis (the cases $m=2$ and $m=3$
+of Theorem~\ref{thm:S-MIRROR.mirror}); a $5$-gon from a $3$-cap with its left or its right end point on the axis (the
+case $m=3$ of Theorem~\ref{thm:S-MIRROR.mirror-axis}); and a $5$-gon from a $3$-cap $c_0,c_1,c_2$ strictly above the
+axis, formed by $\mu(c_0),\mu(c_1),\mu(c_2),c_2,c_1$, a $5$-element subset of the set of
+Corollary~\ref{cor:S-MIRROR.mirror-set}(a) for $m=3$.
+
+So the Lean-checked form of the mirror lemma is the fixed-size form with $m=4$ for rows C6 and D3, the fixed-size
+forms with $m=2,3,4$ for the values of row C8, and the general form of Theorems~\ref{thm:S-MIRROR.mirror}
+and~\ref{thm:S-MIRROR.mirror-axis} for the identities of row C8. Table~\ref{tab:S-MIRROR.map} names these
+declarations.
+\end{remark}
+
+%----------------------------------------------------------------------------------------------------------------------
+{\small
+\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.43\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}@{}}
+\caption{Lean declarations of this subsection (branch \texttt{main}, commit \texttt{997b1f3c9}). RTC is
+\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror/ReductionThreeClasses.lean}. The file
+\dirn{archive/es7-2026-10-19/results/THMA20261201/src/SymAll/ReductionThreeClasses.lean} has the same SHA-256
+(\texttt{0cc83994}\dots); \dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201/src/SymAll} is a symbolic link to
+its directory, not a second copy. Lines 1562--4236 of RTC are lines 3--2677 of
+\dirn{archive/es7-2026-10-19/results/MIRRORETV/lean/MirrorMain.lean}. The record
+\dirn{archive/es7-2026-10-19/results/SYMLEAN/mirror/axioms.out} lists, for \lean{MirrorOdd.mirror_odd_general},
+\lean{MirrorOdd.mirror_even_general} and the mirror bounds, only the three standard axioms of the label
+``Lean-checked'', and \dirn{archive/es7-2026-10-19/results/ES7SPLIT/review/equivalence/BaekSeven.out} lists the same
+three for \lean{baek_seven}. The library declarations of the table are in the default build. The CI axiom audit
+\dirn{scripts/AxiomAudit.lean} prints the axioms of \lean{main}, of the two library instances~(b) and~(c) of
+Corollary~\ref{cor:S-MIRROR.baek23}, of the bridge theorems of Remark~\ref{rem:S-MIRROR.bridge} that lie in the library,
+and of the declarations of Lemmas~\ref{lem:S-MIRROR.four} and~\ref{lem:S-MIRROR.cycle} other than
+\lean{ErdosSzekeres.Suk.convex_orient_positive} and \lean{ErdosSzekeres.Suk.convexPosition_of_subsets_card_le_four}.
+The remaining library declarations of the table are not printed separately; each is used by a printed theorem.}\label{tab:S-MIRROR.map}\\
+\toprule
+Statement & Lean declaration(s) & File: line\\
+\midrule
+\endfirsthead
+\toprule
+Statement & Lean declaration(s) & File: line\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Conventions & \lean{ErdosSzekeres.orient}; \lean{ErdosSzekeres.GeneralPosition}, \lean{ErdosSzekeres.ConvexPosition},
+  \lean{ErdosSzekeres.HasConvexNGon}; \lean{ErdosSzekeres.convexPosition_iff}
+  & \dirn{ErdosSzekeres/Orientation.lean}: 9; \dirn{ErdosSzekeres/Definitions.lean}: 12, 17, 21;
+  \dirn{ErdosSzekeres/Basic.lean}: 15\\
+Def.~\ref{def:S-MIRROR.cap}(a) & caps of a sequence: a hypothesis of each theorem (no separate declaration); caps and
+  cups of a set: \lean{Split.Cap}, \lean{Split.Cup}
+  & \dirn{archive/es7-2026-10-19/results/SPLITLEAN20261201/src/Split/Frame.lean}: 80, 83\\
+Def.~\ref{def:S-MIRROR.cap}(b) & \lean{MirrorOdd.mir}, \lean{MirrorOdd.mir_mir} & RTC: 1575, 3102\\
+Def.~\ref{def:S-MIRROR.etv} & \lean{MirrorGen.ETV}, \lean{MirrorGen.etvSizes}; the maximum exists:
+  \lean{MirrorGen.etv_greatest}
+  & \dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201/src/MirrorGen/Theorem.lean}: 17, 25, 36\\
+Thm.~\ref{thm:S-MIRROR.baek} & none (cited) & --\\
+Def.~\ref{def:S-MIRROR.config} & \lean{Config}, \lean{Config.Cap3}, \lean{Config.Cap}, \lean{Config.Cup},
+  \lean{Config.Gon}, \lean{Config.NGon}, \lean{Config.HasNCap}, \lean{Config.HasNGon}
+  & \dirn{ErdosSzekeres/Vendor/ETV/Config/Defs.lean}: 20, 30, 38, 41, 45, 57, 60, 66\\
+Thm.~\ref{thm:S-MIRROR.baek-lean} & \lean{main} & \dirn{ErdosSzekeres/Vendor/ETV/Main/Main.lean}: 87\\
+Cor.~\ref{cor:S-MIRROR.baek23}(a) & \lean{baek_seven}
+  & \dirn{archive/es7-2026-10-19/results/ES7SPLIT/review/equivalence/BaekSeven.lean}: 6\\
+Cor.~\ref{cor:S-MIRROR.baek23}(b), (c) & \lean{ErdosSzekeres.Omission.Baek.four_cap_or_eight_gon},
+  \lean{ErdosSzekeres.Omission.Baek.capacity22} & \dirn{ErdosSzekeres/Omission/Baek.lean}: 12, 16\\
+Rem.~\ref{rem:S-MIRROR.bridge}, the configuration $C_c$ & \lean{ErdosSzekeres.Omission.Configuration.cup},
+  \lean{ErdosSzekeres.Omission.ActualRanks.colorConfig}
+  & \dirn{ErdosSzekeres/Omission/Realization.lean}: 33; \dirn{ErdosSzekeres/Omission/ActualRanks.lean}: 28\\
+Rem.~\ref{rem:S-MIRROR.bridge}(i) & \lean{ErdosSzekeres.Omission.PlanarChains.chain3_all},
+  \lean{ErdosSzekeres.Omission.ListGeometry.hasCap_of_list}
+  & \dirn{ErdosSzekeres/Omission/PlanarChains.lean}: 58; \dirn{ErdosSzekeres/Omission/ListGeometry.lean}: 85\\
+Rem.~\ref{rem:S-MIRROR.bridge}(ii) & \lean{ErdosSzekeres.Omission.BoundaryGeometry.boundary_polygon};
+  \lean{MirrorOdd.hasNGon_heptagon}; \lean{ErdosSzekeres.Omission.BaekGeometry.hasNGon_octagon}
+  & \dirn{ErdosSzekeres/Omission/BoundaryGeometry.lean}: 403; RTC: 3071;
+  \dirn{ErdosSzekeres/Omission/BaekGeometry.lean}: 94\\
+Rem.~\ref{rem:S-MIRROR.bridge}, the bounds $16$ and $22$ & \lean{MirrorOdd.capacity16}; \lean{MirrorOdd.capacity22g},
+  \lean{ErdosSzekeres.Omission.BaekGeometry.geometric_capacity22}
+  & RTC: 3088, 3371; \dirn{ErdosSzekeres/Omission/BaekGeometry.lean}: 111\\
+Lem.~\ref{lem:S-MIRROR.orient} & (a) \lean{MirrorOdd.orient_cycl}, \lean{MirrorOdd.orient_swap12},
+  \lean{MirrorOdd.orient_rev}, \lean{ErdosSzekeres.orient_swap}, \lean{ErdosSzekeres.orient_cycle};
+  (b) \lean{MirrorOdd.orient_mir3}; (c) \lean{MirrorOdd.orient_mir2}; (d) none;
+  (e) \lean{ErdosSzekeres.Suk.orient_affine_combination}; (f) \lean{ErdosSzekeres.Suk.orient_support_sum}
+  & RTC: 3752, 3755, 3758; \dirn{ErdosSzekeres/Orientation.lean}: 12, 15; RTC: 3746, 3749;
+  \dirn{ErdosSzekeres/Suk/SupportingLines.lean}: 6, 40\\
+Lem.~\ref{lem:S-MIRROR.four} & \lean{ErdosSzekeres.Suk.convexPosition_four_of_positive}, with
+  \lean{ErdosSzekeres.Suk.convexPosition_of_strict_supports} and \lean{ErdosSzekeres.Suk.convex_orient_positive}
+  & \dirn{ErdosSzekeres/Suk/SupportingLines.lean}: 47, 28, 11\\
+Lem.~\ref{lem:S-MIRROR.cycle} & \lean{ErdosSzekeres.hasConvexNGon_of_positive_cycle}, with
+  \lean{ErdosSzekeres.Suk.convexPosition_of_positive_triples},
+  \lean{ErdosSzekeres.Suk.convexPosition_of_four_subsets} and
+  \lean{ErdosSzekeres.Suk.convexPosition_of_subsets_card_le_four}
+  & \dirn{ErdosSzekeres/ConvexCycleCuts.lean}: 11; \dirn{ErdosSzekeres/Suk/OrientationClique.lean}: 9;
+  \dirn{ErdosSzekeres/Suk/FourPoint.lean}: 40, 10\\
+Lem.~\ref{lem:S-MIRROR.below} & \lean{MirrorOdd.cap_below_lines} & RTC: 3763\\
+Thm.~\ref{thm:S-MIRROR.mirror} & \lean{MirrorOdd.cap_mirror_polygon} & RTC: 3792\\
+Thm.~\ref{thm:S-MIRROR.mirror-axis} & (a) \lean{MirrorOdd.axis_left_polygon}; (b) \lean{MirrorOdd.axis_right_polygon}
+  & RTC: 3868, 3962\\
+Cor.~\ref{cor:S-MIRROR.mirror-set} & none (written step) & --\\
+Rem.~\ref{rem:S-MIRROR.uses}, fixed-size versions, $m=4$ & \lean{MirrorOdd.cap_mirror_octagon};
+  \lean{MirrorOdd.axis_left_heptagon}, \lean{MirrorOdd.axis_right_heptagon}; \lean{MirrorOdd.cap_mirror_heptagon}
+  & RTC: 1951; 2198, 2375; 1771\\
+Rem.~\ref{rem:S-MIRROR.uses}, fixed-size versions, $m=2,3$ & \lean{MirrorOdd.cap_mirror_quadrilateral},
+  \lean{MirrorOdd.cap_mirror_hexagon}; \lean{MirrorOdd.axis_left_pentagon}, \lean{MirrorOdd.axis_right_pentagon};
+  \lean{MirrorOdd.cap_mirror_pentagon}
+  & RTC: 2685, 2727; 2917, 2992; 2841\\
+Rem.~\ref{rem:S-MIRROR.uses}, users of the fixed-size versions & row C6: \lean{MirrorOdd.mirror_seven},
+  \lean{MirrorOdd.mirror_seven_line}; row D3: \lean{MirrorOdd.mirror_eight}, \lean{MirrorOdd.mirror_eight_line};
+  row C8, the values: \lean{MirrorValues.values}, which uses \lean{MirrorOdd.mirror_four_line},
+  \lean{MirrorOdd.mirror_five_line}, \lean{MirrorOdd.mirror_six_line} and the two bounds of rows C6 and D3
+  & RTC: 3362, 3528; 3379, 3536;
+  \dirn{archive/es7-2026-10-19/results/MIRRORVALUES20261201/src/MirrorValues/Main.lean}: 90; RTC: 3718, 3724, 3730\\
+Rem.~\ref{rem:S-MIRROR.uses}, users of Thms.~\ref{thm:S-MIRROR.mirror} and~\ref{thm:S-MIRROR.mirror-axis} & row C8,
+  upper halves of the identities: \lean{MirrorOdd.mirror_odd_general}, \lean{MirrorOdd.mirror_even_general}, used
+  through \lean{MirrorOdd.mirror_odd_general_line}, \lean{MirrorOdd.mirror_even_general_line} by
+  \lean{MirrorGen.mirror_odd}, \lean{MirrorGen.mirror_even}; the two alternative proofs for rows C6 and D3 (consistency
+  checks): \lean{MirrorOdd.mirror_seven'}, \lean{MirrorOdd.mirror_eight'}
+  & RTC: 4057, 4158; 4200, 4209;
+  \dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201/src/MirrorGen/Theorem.lean}: 228, 217; RTC: 4190, 4195\\
+\end{longtable}
+}
