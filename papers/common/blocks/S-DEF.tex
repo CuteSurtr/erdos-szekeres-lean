@@ -1,11 +1,3 @@
-\unitwarning{Subsections~\ref{sec:S-DEF.points}--\ref{sec:S-DEF.notation} did not pass review: one blocking finding
-and one major finding are unresolved. CTX3-1 (blocking) is that the paragraph on the label ``Lean-checked modulo $N$
-CERTIFIED verdicts'' in Subsection~\ref{sec:S-DEF.labels} places the verdicts of the superseded route of row~C6, which
-\dirn{RESULTS.md} calls ``recorded cake\_lpr verdicts'', in the legend's class of recorded verdicts, a class that
-their records do not support; CTX3-2 (major) is that the status line of Lemma~\ref{lem:S-DEF.order} gives the label
-``Lean-checked (as part of \dots)'' to the step from a primitive root of unity to~$\rho$, which the theorems of rows C4
-and~C2 carry out inline, without a declaration of its own, and that the label rule in
-Subsection~\ref{sec:S-DEF.labels}, unlike the label convention of these papers, does not require such a declaration.}
 % Shared block S-DEF (papers/common/blocks/S-DEF.tex): the definitions that the three papers share, their Lean forms,
 % the status labels of RESULTS.md (quoted verbatim) and the notation. Writer draft of 4 December 2026.
 % Included with \blockinput{S-DEF} by the sections on definitions of the three papers (units I-2, II-2, III-2); the
@@ -42,6 +34,12 @@ Subsection~\ref{sec:S-DEF.labels}, unlike the label convention of these papers, 
 %   OCT9LEAN20261201/src/Oct9/Main.lean:124-146; RESULTS.md:27, 132-137, 141, 155, 158, 162, 164 (words about review;
 %   row C6's recorded verdicts). The detailed reading of "Lean-checked modulo N CERTIFIED verdicts" is left to S-VERDICT
 %   (def:S-VERDICT.modulo, rem:S-VERDICT.reading), referred to in words.
+%   Fix round 3 (4 Dec): RESULTS.md:38-44, 133, 137; V2-L2/README.md:89, 107-111 (row C6's superseded chain);
+%   LAYERLEAN/LayerLemma.lean:999 (dist2). No declaration states the step from a primitive root of unity to rho:
+%   FIVELEAN20261201/src/Five/RowC4.lean:22-25, THMA20261201/src/ThmA/RowC2.lean:15-18 and
+%   SYMLEAN/mirror/ReductionThreeClasses.lean:772-784 carry it out inline. THMA20261201 stays in the Record field of
+%   lem:S-DEF.order: FIVELEAN20261201/src/SymAll is a symlink to THMA20261201/src/SymAll, whose
+%   ReductionThreeClasses.lean (byte-identical to SYMLEAN's) gives Five.rowC4 its rotAbout_eq_crot (line 430).
 % On the unit's instruction, each definition is followed by one small-print line "In Lean" that names the Lean
 %   definition and states the differences; this departs from WRITING_RULES section 4, which keeps Lean names to status
 %   lines and tables. Mathlib names are set with \nolinkurl, not \lean (they are not declarations of the repository).
@@ -96,8 +94,10 @@ $\sum_{a\in A}\lambda_aa$ with $\lambda_a\ge0$ and $\sum_{a\in A}\lambda_a=1$.
 of real-valued functions on a two-element index set; coordinate~$0$ is the $x$-coordinate and coordinate~$1$ the
 $y$-coordinate. Point sets are finite sets of this type (\nolinkurl{Finset}), and the convex hull is Mathlib's
 \nolinkurl{convexHull}. Difference: Mathlib's distance on this type is the sup metric, the larger of $|p_x-q_x|$ and
-$|p_y-q_y|$, not the Euclidean distance, so the Lean statements about Euclidean distances use the squared Euclidean
-distance \lean{ErdosSzekeres.SymReduction.eDist2} (Definition~\ref{def:S-DEF.isometry}).}\par\smallskip
+$|p_y-q_y|$, not the Euclidean distance, so Lean statements on this type that concern Euclidean distances write the
+squared Euclidean distance out, for example as \lean{ErdosSzekeres.SymReduction.eDist2}
+(Definition~\ref{def:S-DEF.isometry}) or, in the files of the layer lemma, as \lean{ErdosSzekeres.LayerLemma.dist2},
+by the same formula.}\par\smallskip
 
 \begin{definition}[orientation]\label{def:S-DEF.orient}
 For vectors $v,w$ put $\det(v,w)=v_xw_y-v_yw_x$. For points $p,q,r$,
@@ -443,9 +443,10 @@ set. A $2$-fold symmetric set is also called \emph{centrally symmetric}: it is i
 centre. A point set is \emph{mirror symmetric} if it is invariant under the reflection in some line, an \emph{axis} of
 the set.
 \end{definition}
-\par\nopagebreak\smallskip\noindent{\small\textit{In Lean.} There is no separate definition. Most statements
-quantify over the centre, or over the line, and state the invariance with \lean{ErdosSzekeres.SymReduction.Invariant}
-(or a copy) and with \lean{ErdosSzekeres.SymReduction.rotAbout}, \lean{ErdosSzekeres.SymReduction.crot},
+\par\nopagebreak\smallskip\noindent{\small\textit{In Lean.} No declaration in Table~\ref{tab:S-DEF.map} is a
+separate definition of symmetric sets. Most statements quantify over the centre, or over the line, and state the
+invariance with \lean{ErdosSzekeres.SymReduction.Invariant} (or a copy) and with
+\lean{ErdosSzekeres.SymReduction.rotAbout}, \lean{ErdosSzekeres.SymReduction.crot},
 \lean{ErdosSzekeres.SymReduction.halfTurn}, \lean{MirrorOdd.lineRefl} or \lean{ErdosSzekeres.SymReduction.reflLine}
 (or their copies); some fix the centre at the origin or the line $x=0$, and some write the condition out
 (Definitions~\ref{def:S-DEF.rotation} and~\ref{def:S-DEF.reflection}).}\par\smallskip
@@ -473,17 +474,13 @@ Let $c$ be a point, $m\ge1$, $\rho=\rho_{c,2\pi/m}$, and let $S$ be a point set.
 \end{enumerate}
 \end{lemma}
 \statusline{written proof, not refereed; the direction of~(b) from $\rho_{c,2\pi j/m}$ to $\rho$, for $m=4,6,7,8$ and
-$1\le j<m$: Lean-checked (as part of \lean{EncB.Cut4.fourfold_heptagon_order4_of_text},
+$1\le j<m$ with $\gcd(j,m)=1$: Lean-checked (as part of \lean{EncB.Cut4.fourfold_heptagon_order4_of_text},
 \lean{EncB.Geo.sixfold_es8_order6}, \lean{EncB.Geo7.sevenfold_es8_order7_of_text} and \lean{Oct9.oct9_order8}), and
 for $m=5$ and $1\le j<5$ as part of the earlier evidence for row~C4
 (\lean{EncB.Geo5.fivefold_heptagon_order5_of_text}); the identity $\rho_{c,\theta}(z)=c+e^{i\theta}(z-c)$ used in~(a):
-Lean-checked (as part of \lean{Five.rowC4}, row~C4); the step from invariance under $z\mapsto c+w(z-c)$, with $w$ a
-primitive $m$-th root of unity, to invariance under~$\rho$: Lean-checked for $m=5$ (as part of \lean{Five.rowC4},
-row~C4) and for $m=3$ (as part of \lean{rowC2}, row~C2)}{(b) \lean{EncB.Cut4.invariant_fourth_of_order4}, \lean{EncB.Geo5.invariant_fifth_of_order5},
+Lean-checked (as part of \lean{Five.rowC4}, row~C4)}{(b) \lean{EncB.Cut4.invariant_fourth_of_order4}, \lean{EncB.Geo5.invariant_fifth_of_order5},
 \lean{EncB.Geo.invariant_sixth_of_order6}, \lean{EncB.Geo7.invariant_seventh_of_order7},
-\lean{Oct9.invariant_of_order8}; the identity used in~(a): \lean{ErdosSzekeres.SymReduction.rotAbout_eq_crot}; the
-step from a primitive root of unity to~$\rho$, for $m=5$ and $m=3$: inline in the proofs of \lean{Five.rowC4} and
-\lean{rowC2}, through the fact that $e^{2\pi i/m}$ is a power of~$w$, not through~(c)}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122},
+\lean{Oct9.invariant_of_order8}; the identity used in~(a): \lean{ErdosSzekeres.SymReduction.rotAbout_eq_crot}}{\dirn{archive/es7-2026-10-19/results/FORMAL20261122},
 \dirn{archive/es7-2026-10-19/results/ENCBLEAN}, \dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201},
 \dirn{archive/es7-2026-10-19/results/FIVELEAN20261201}, \dirn{archive/es7-2026-10-19/results/THMA20261201}}
 
@@ -518,12 +515,13 @@ The theorems that the label of Lemma~\ref{lem:S-DEF.order} names for~(b) are in 
 and~D11 and, for $m=5$, of the earlier evidence for row~C4. They assume invariance under $\rho_{c,2\pi j/m}$ for one
 $j$ of a list: $j\in\{1,3\}$ for $m=4$, $1\le j\le4$ for $m=5$, $j\in\{1,5\}$ for $m=6$, $1\le j\le6$ for $m=7$ and
 $j\in\{1,3,5,7\}$ for $m=8$, that is, the integers $j$ with $1\le j<m$ and $\gcd(j,m)=1$. From it they derive
-invariance under~$\rho$ by iterating $\rho_{c,2\pi j/m}$, as in the proof of~(b). The theorems of rows C4 and~C2 that
-the label names assume invariance under $z\mapsto c+w(z-c)$, with $w$ a primitive fifth or third root of unity,
-respectively. In their proofs the step to invariance under~$\rho$ has no declaration of its own; it is applied to a
-subset of the given set, and it does not go through~(c). It uses instead that $e^{2\pi i/m}$ is a power of~$w$, so
-that $\rho$ is an iterate of $z\mapsto c+w(z-c)$. In the theorem of row~C2 this step does not use the verdicts that
-the theorem takes as hypotheses.
+invariance under~$\rho$ by iterating $\rho_{c,2\pi j/m}$, as in the proof of~(b). The theorem of row~C4 and the
+theorem of row~C2 that is stated with a primitive cube root of unity assume invariance under $z\mapsto c+w(z-c)$, with
+$w$ a primitive fifth or third root of unity, respectively. In their proofs the step to invariance under~$\rho$ has no
+declaration of its own, so it carries the lemma's label ``written proof, not refereed'' (\S\ref{sec:S-DEF.labels});
+it is applied to a subset of the given set, and it does not go through~(c). It uses instead that $e^{2\pi i/m}$ is a
+power of~$w$, so that $\rho$ is an iterate of $z\mapsto c+w(z-c)$. In that theorem of row~C2 this step does not use
+the verdicts that the theorem takes as hypotheses.
 
 \begin{remark}[moving the centre]\label{rem:S-DEF.centre}
 Some Lean statements fix the centre at the origin $O$. For a vector $v$ let $\tau_v(p)=p+v$. By
@@ -597,13 +595,16 @@ Every theorem, lemma, proposition and corollary ends with a status line of the f
   {\small\textit{Status:}~\emph{label}.\quad\textit{Lean:}~\emph{declarations}.\quad\textit{Record:}~\emph{directories or files}.}
 \end{center}
 The label is the status that the index \dirn{RESULTS.md} of the repository~\cite{Repo} gives to the result, copied
-word for word and never strengthened: the status cell of its row or, for the bound $\ES(8)\le302$, which is not a
-numbered row, its entry in the list of the two upper bounds on $\ES(8)$ at the head of the index (\dirn{RESULTS.md},
-lines 24--27). For a result that is not in the index, it is the label of the record that documents the result, marked
-``record's label''. A step that is proved in Lean inside the proof of a larger Lean theorem is labelled
-``Lean-checked (as part of \dots)'', with that theorem named, and a statement or step of these papers that is proved
-only in writing is labelled ``written proof, not refereed''. The Lean field names the Lean declarations, or says
-``none''; the Record field names directories or files of the repository, relative to its root. RESULTS.md defines
+word for word and never strengthened: the status cell of its row, or the part of it that concerns the result stated,
+with every qualifier of that part, or, for the bound $\ES(8)\le302$, which is not a numbered row, its entry in the list
+of the two upper bounds on $\ES(8)$ at the head of the index (\dirn{RESULTS.md}, lines 24--27). For a result that is
+not in the index, it is the label of the record that documents the result, marked ``record's label''. A lemma or step
+that is proved in Lean inside the proof of a larger Lean theorem is labelled ``Lean-checked (as part of \dots)'', with
+that theorem named, only if the declaration exists: a Lean declaration of its own that states the lemma or step, named
+in the Lean field. Otherwise, for example when the Lean proof carries the step out inline, it is labelled ``written
+proof, not refereed'', as is every statement or step of these papers that is proved only in writing. The Lean field
+names the Lean declarations, or says ``none''; the Record field names directories or files of the repository,
+relative to its root. RESULTS.md defines
 its labels in the list ``Status labels'', which we quote in full (\dirn{RESULTS.md}, lines 33--58; ``this file'' there
 means RESULTS.md):
 
@@ -653,9 +654,21 @@ $N$ is counted, and how each certified file is linked to a hypothesis, in some c
 formula. That description also lists the trust items on which the link rests. For $\ES(8)\le302$ the repository lists
 these items as E1--E6 (\dirn{REVIEW.md}, lines 55--64), among them E3: ``cake\_lpr reads each file the way Lean's
 parser does. Tested on all 2,759 texts, not proved.'' (line~61). Some rows name the trust items in the label, for
-example ``trust items E1--E6 (E3 tested, not proved)'' (row~C1). A label ``modulo'' recorded verdicts, as in the
-superseded route of row~C6 (``Lean-checked modulo about 75,000 recorded cake\_lpr verdicts''), rests on recorded
-verdicts in the sense of the legend, not on CERTIFIED ones.
+example ``trust items E1--E6 (E3 tested, not proved)'' (row~C1).
+
+The superseded route of row~C6 has a label ``modulo'' verdicts of another kind: ``the Lean chain of 21 October,
+Lean-checked modulo about 75,000 recorded cake\_lpr verdicts'' (\dirn{RESULTS.md}, line~137), while the same row calls
+its two single formulas ``CERTIFIED with retained proofs''. The record of that chain names as hypotheses the cake\_lpr
+facts for ``V1-L's 1,198 hull leaves'', for ``the root and 121 up obligations'' and, ``for the 74,000 tree leaves, the
+UNSAT of the files that \texttt{v3\_check.py} wrote''; for its sha256 check a script ``took one VERIFIED leaf record
+with a \texttt{cnf\_sha256} per case''; and the record adds: ``That every tree leaf has a VERIFIED V3 record. This was
+not checked here'' (\dirn{archive/es7-2026-10-19/results/V2-L2/README.md}, lines 89 and 107--111). Neither the row nor
+this record says that the hashes of the proofs were recorded, which CERTIFIED and the legend's class ``Recorded
+verdicts'' (pieces ``certified in this way'') both require. RESULTS.md's correction of 25 November, made for the
+earlier evidence of row~C2, calls pieces that ``keep only the verdict strings and a CNF hash'' ``weaker than recorded
+verdicts'' (\dirn{RESULTS.md}, line~133). We therefore describe the verdicts of this route only in RESULTS.md's
+words, ``recorded cake\_lpr verdicts'', and place them neither among CERTIFIED verdicts nor in the legend's class of
+recorded verdicts; in particular, a label ``modulo'' these verdicts does not rest on CERTIFIED verdicts.
 
 \paragraph{How the labels are used.} Also not part of the legend.
 \begin{enumerate}[label=(\roman*)]
@@ -668,7 +681,10 @@ verdicts in the sense of the legend, not on CERTIFIED ones.
   part of a row or entry of RESULTS.md that it quotes: ``Reviewed by AI models, not by a person'' (row~C1), ``an
   independent AI-model review (not a person) in LEANEXT'' (row~D5), ``not reviewed by anyone'' (row~D11), ``Not
   reviewed by any person'' (the entry for $\ES(8)\le302$), and the words ``reviewed'' and ``reviewer'' of rows C2, C3,
-  C5, C10, D2 and~D9, which by the legend above mean a review by AI models, never by a person. One addition is made.
+  C5, C10, D2 and~D9, which by the legend above mean a review by AI models, never by a person. The words quoted here
+  for rows C1, D5 and~D11 and for the entry for $\ES(8)\le302$ are kept in every status line that quotes that row or
+  entry, whichever part of it is quoted; those of rows C2, C3, C5, C10, D2 and~D9 are kept whenever the part of the
+  row that they qualify is quoted. One addition is made.
   In row~C1 the review covered the record THMA20261201 only: it says ``two AI models (not persons) reviewed the Lean
   statements, the encoders and samples of the proofs on 30 Nov'', while the record FIVELEAN20261201, which states
   Theorem~A modulo 2,732 verdicts and is the record of row~C4, says ``Not refereed; not reviewed by anyone.''
@@ -745,8 +761,8 @@ rotation & $\rho_{c,\theta}$; for given $c$ and $m$, $\rho=\rho_{c,2\pi/m}$, the
 radius ratio of a two-layer model in the records; that ratio is written $r$\\
 \midrule
 layers & $L_0$ (outer layer), $L_1,\dots$ (Definition~\ref{def:S-DEF.layers}) &
-\lean{ErdosSzekeres.LayerLemma.peel}, \lean{ErdosSzekeres.LayerLemma.hullVerts} & ``layer 0 is the outer hull'' &
-none\\
+\lean{ErdosSzekeres.LayerLemma.peel}, \lean{ErdosSzekeres.LayerLemma.hullVerts} & ``Layer 0 is the outer hull''
+(row~D11) & none\\
 \midrule
 polar coordinates & $\operatorname{polar}(c,r,\theta)=c+r(\cos\theta,\sin\theta)$ &
 \lean{ErdosSzekeres.LayerLemma.polar} & -- & one symbol for this map throughout\\
@@ -773,8 +789,9 @@ statement & Lean declaration(s) & file: line(s)\\
 \endhead
 \bottomrule
 \endfoot
-Def.~\ref{def:S-DEF.point} & \lean{ErdosSzekeres.Point}; \lean{ErdosSzekeres.SymReduction.eDist2} &
-\dirn{ErdosSzekeres/Definitions.lean}: 9; RTC: 291\\
+Def.~\ref{def:S-DEF.point} & \lean{ErdosSzekeres.Point}; \lean{ErdosSzekeres.SymReduction.eDist2};
+\lean{ErdosSzekeres.LayerLemma.dist2} & \dirn{ErdosSzekeres/Definitions.lean}: 9; RTC: 291;
+\dirn{archive/es7-2026-10-19/results/LAYERLEAN/LayerLemma.lean}: 999\\
 Def.~\ref{def:S-DEF.orient} & \lean{ErdosSzekeres.orient} & \dirn{ErdosSzekeres/Orientation.lean}: 9\\
 Def.~\ref{def:S-DEF.gp} & \lean{ErdosSzekeres.GeneralPosition}; \lean{ErdosSzekeres.generalPosition_iff_orient_ne_zero}
 & \dirn{ErdosSzekeres/Definitions.lean}: 12; \dirn{ErdosSzekeres/OrientationGeometry.lean}: 66\\
@@ -835,14 +852,13 @@ Lemma~\ref{lem:S-DEF.order} & \lean{EncB.Cut4.invariant_fourth_of_order4}; \lean
 \lean{Oct9.invariant_of_order8}; used by \lean{EncB.Cut4.fourfold_heptagon_order4_of_text},
 \lean{EncB.Geo5.fivefold_heptagon_order5_of_text}, \lean{EncB.Geo.sixfold_es8_order6},
 \lean{EncB.Geo7.sevenfold_es8_order7_of_text}, \lean{Oct9.oct9_order8};
-\lean{ErdosSzekeres.SymReduction.rotAbout_eq_crot}, used by \lean{Five.rowC4}; \lean{rowC2} &
+\lean{ErdosSzekeres.SymReduction.rotAbout_eq_crot}, used by \lean{Five.rowC4} &
 \dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold/src/Geo4/Main4.lean}: 130; \dirn{archive/es7-2026-10-19/results/FORMAL20261122/fivefold/src/Geo5/Main5.lean}: 174;
 \dirn{archive/es7-2026-10-19/results/ENCBLEAN/geo/ES8Geo/Main.lean}: 72; \dirn{archive/es7-2026-10-19/results/FORMAL20261122/sevenfold/src/Geo7/Main7.lean}: 91;
 \dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201/src/Oct9/Main.lean}: 124; \dirn{archive/es7-2026-10-19/results/FORMAL20261122/fourfold/src/Geo4/Main4.lean}: 137;
 \dirn{archive/es7-2026-10-19/results/FORMAL20261122/fivefold/src/Geo5/Main5.lean}: 184; \dirn{archive/es7-2026-10-19/results/ENCBLEAN/geo/ES8Geo/Main.lean}: 113;
 \dirn{archive/es7-2026-10-19/results/FORMAL20261122/sevenfold/src/Geo7/Main7.lean}: 103; \dirn{archive/es7-2026-10-19/results/OCT9LEAN20261201/src/Oct9/Main.lean}: 143;
-RTC: 430; \dirn{archive/es7-2026-10-19/results/FIVELEAN20261201/src/Five/RowC4.lean}: 14;
-\dirn{archive/es7-2026-10-19/results/THMA20261201/src/ThmA/RowC2.lean}: 7\\
+RTC: 430; \dirn{archive/es7-2026-10-19/results/FIVELEAN20261201/src/Five/RowC4.lean}: 14\\
 Def.~\ref{def:S-DEF.symmax} & \lean{RowC7.rotSizes}, \lean{RowC7.mirSizes}; \lean{MirrorGen.mirrorSizes};
 \lean{MirrorValues.MirrorMax} & \dirn{archive/es7-2026-10-19/results/ROWC7LEAN20261201/src/RowC7/Main.lean}: 17, 20;
 \dirn{archive/es7-2026-10-19/results/MIRRORGEN20261201/src/MirrorGen/Theorem.lean}: 28; \dirn{archive/es7-2026-10-19/results/MIRRORVALUES20261201/src/MirrorValues/Main.lean}: 17\\
