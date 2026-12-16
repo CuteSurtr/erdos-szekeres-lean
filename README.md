@@ -11,20 +11,28 @@ three on a line) contain n points in convex position; the convex polygon may con
   (10 November 2026, with a compact reflective checker; [record](experiments/omission-compact-checker-2026-11-05/README.md#10-november-2026-es8--310-is-lean-checked-compact-checker-unrefereed)).
   Octagon-free sets have at most 1 + 187 + 121 = 309 points. The proof builds on Michael Schroeder's omission method
   and catalogs ([attribution](#attribution-and-licence)); earlier Lean checks gave 317 down to 311.
-- **ES(8) ≤ 301.** `Res117.forces_301` (16 December 2026;
+- **ES(8) ≤ 301.** `N857Geo.forces_301_of_verdicts` / `Res117.forces_301` (16 December 2026;
   [ES301N20261216](archive/es7-2026-10-19/results/ES301N20261216/README.md),
   [ES301ROWS20261216](archive/es7-2026-10-19/results/ES301ROWS20261216/README.md),
-  [RES117LEAN20261216](archive/es7-2026-10-19/results/RES117LEAN20261216/README.md)), superseding **ES(8) ≤ 302**.
-  Computer-assisted and unrefereed: Lean-checked `Res117.forces_301` (all 208,118 leaves of the budget-36 residual tree,
-  10 new elementary omission rows, and `F(19)` from `N(8,5,7) ≤ 43` + Baek's `22`; **zero residual coupled-row SAT verdicts**)
-  + Lean-checked `Base2650Valid` (`OmissionResidual32Bridge2650`) + Lean-checked `BalancedBound 182` (`E302ZZ.Final`,
-  modulo `N66Bound 54`), modulo **CERTIFIED** `N66Bound 54` (`FORMAL20261122`: 105 `cake_lpr` cubes + 629 row certificates)
-  and **CERTIFIED** `N857Bound 43` (`ES301N20261216`: 96 `cake_lpr` cubes + 2,364 `cake_lpr` coupled rows; written soundness
-  of `lazymono_diag.cpp`/`sub_diag.cpp`, not Lean-formalized at the SAT encoding layer).
+  [RES117LEAN20261216](archive/es7-2026-10-19/results/RES117LEAN20261216/README.md),
+  [N857LEAN20261216](archive/es7-2026-10-19/results/N857LEAN20261216/README.md)), superseding **ES(8) ≤ 302**.
+  Computer-assisted and unrefereed: **Lean-checked modulo SAT verdicts** — Lean-checked `Res117.forces_301` (all
+  208,118 leaves of the budget-36 residual tree, 10 new elementary omission rows, and `F(19)` from `N(8,5,7) ≤ 43` +
+  Baek's `22`; **zero residual coupled-row SAT verdicts**), Lean-checked SAT-encoder geometric soundness & 100%
+  byte-exact SHA-256 hash binding (`N857LEAN20261216`: 2,364/2,364 coupled-row CNFs + 96/96 cube CNFs matching
+  `cake_lpr`-certified `ES301N20261216`), Lean-checked `Base2650Valid` (`OmissionResidual32Bridge2650`), and
+  Lean-checked `BalancedBound 182` (`E302ZZ.Final`, modulo `N66Bound 54`), modulo **CERTIFIED** `N66Bound 54`
+  (`FORMAL20261122`: 105 `cake_lpr` cubes + 629 row certificates) and **CERTIFIED** `N857Bound 43` verdicts
+  (`ES301N20261216`: 96 `cake_lpr` cubes + 2,364 `cake_lpr` coupled rows). Also prepared: unconditional Lean-checked
+  521,403-leaf `Res116.excludes_2656_zero` and conditional `Res116.residual_bound_116` / `Res116.forces_300` modulo
+  `N857Bound 42` / `L = 13` verdicts ([RES116LEAN20261216](archive/es7-2026-10-19/results/RES116LEAN20261216/README.md);
+  `N(8,5,7) ≤ 42` is **not** yet certified in this commit, so ES(8) ≤ 300 is not claimed).
 - **ES(8) ≤ 302** (superseded by 301). `Combined.es302_verdicts` (26 November 2026; [record](archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md),
   [how to review it](REVIEW.md)). Lean-checked modulo 2,759 SAT verdicts certified by cake_lpr (each proof also
   accepted by a second checker: 2,654 by Lean core's LRAT checker, the 105 N66 cubes, since 30 November, by a streaming
-  checker proved sound in Lean). Not reviewed by any person.
+  checker proved sound in Lean; on 16 December, [E3LEAN20261216](archive/es7-2026-10-19/results/E3LEAN20261216/README.md)
+  proved trust item E3 in Lean for Lean core's `Std.Tactic.BVDecide.LRAT.check` via both strict `LeanLrat` and
+  header-tolerant `LeanLrat2`, not the external CakeML `cake_lpr` binary). Not reviewed by any person.
 - **ES(n) ≥ 2^(n−2) + 1** for n ≥ 3, by the Erdős–Szekeres construction; hence **65 ≤ ES(8) ≤ 310**.
 - **Suk's bound** ES(n) ≤ 2^(n + 6n^(2/3) log₂ n) and the **Holmsen–Nassajian Mojarrad–Pach–Tardos bound**
   ES(n) ≤ 2^(n + (8√2/3 + ε)√(n log₂ n)) for all large n, for ordinary real point sets (formalized, not improved).

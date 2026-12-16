@@ -1,0 +1,8 @@
+archive/es7-2026-10-19/results/N857LEAN20261216/controls/Bad2.lean:11:2: error: Type mismatch
+  N857Geo.forces_301_of_verdicts
+has type
+  Partition.BalancedBound 182 →
+    Res117.Base2650Valid → ES301Rows.N66Bound 54 → N857Enc.CubesUnsat96 → N857Enc.RowsUnsat2364 → ForcesConvexNGon 301 8
+but is expected to have type
+  Partition.BalancedBound 182 →
+    Res117.Base2650Valid → ES301Rows.N66Bound 54 → N857Enc.CubesUnsat96 → N857Enc.RowsUnsat2364 → ForcesConvexNGon 300 8

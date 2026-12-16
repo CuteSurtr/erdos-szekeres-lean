@@ -20,23 +20,40 @@ CERTIFIED verdicts of a new formula (OCT9LEAN20261201). On 16 December row C5 be
 (FOURLEAN20261216, dropping row C7 to 2,732 verdicts), zero-SAT omission upper bounds improved N_mirror(9) ≤ 206,
 N_mirror(10) ≤ 292 and four open Erdős–Tuza–Valtr cases as unconditional Lean-checked theorems (MIRROR910LEAN20261216),
 and **ES(8) ≤ 301** superseded ES(8) ≤ 302 via `cake_lpr`-certified N(8,5,7) ≤ 43 (`ES301N20261216`), 10 new Lean-checked
-elementary omission rows (`ES301ROWS20261216`), and a Lean-checked 208,118-leaf `ResidualBound 117` proof with zero
-residual coupled-row SAT verdicts (`RES117LEAN20261216`).
+elementary omission rows (`ES301ROWS20261216`), a Lean-checked 208,118-leaf `ResidualBound 117` proof with zero
+residual coupled-row SAT verdicts (`RES117LEAN20261216`), and full Lean-checked SAT-encoder soundness + 100% byte-exact
+SHA-256 hash binding on all 2,364 coupled rows and 96 cubes (`N857LEAN20261216`). Also on 16 December: `E3LEAN20261216`
+proved trust item E3 in Lean (Std-only) for Lean core's `Std.Tactic.BVDecide.LRAT.check` (both strict `LeanLrat` and
+header-tolerant `LeanLrat2`), and `RES116LEAN20261216` unconditionally Lean-checked the 521,403-leaf budget-37 residual
+tree (`Res116.excludes_2656_zero`) and conditional `Res116.residual_bound_116` / `Res116.forces_300` modulo `N857Bound 42`
+(where `N(8,5,7) ≤ 42` is not yet certified in this commit).
 Results after 12 November (ES(8) ≤ 309 to 301) are in the ES30xN records and the STATUS pages, not yet in this table.
 
 **The ES(8) upper bounds (status of 16 December 2026; nothing is refereed):**
 - **ES(8) ≤ 310** (row A1): unconditional Lean-checked, standard axioms only, no hypotheses.
-- **ES(8) ≤ 301** (`Res117.forces_301`, [ES301N20261216](archive/es7-2026-10-19/results/ES301N20261216/README.md),
+- **ES(8) ≤ 301** (`N857Geo.forces_301_of_verdicts` / `Res117.forces_301`,
+  [ES301N20261216](archive/es7-2026-10-19/results/ES301N20261216/README.md),
   [ES301ROWS20261216](archive/es7-2026-10-19/results/ES301ROWS20261216/README.md),
-  [RES117LEAN20261216](archive/es7-2026-10-19/results/RES117LEAN20261216/README.md)): computer-assisted, unrefereed,
-  superseding ES(8) ≤ 302. Lean-checked `Res117.forces_301` (all 208,118 leaves of `ResidualBound 117`, zero residual
-  coupled-row SAT verdicts) + Lean-checked `Base2650Valid` (`OmissionResidual32Bridge2650`) + Lean-checked `BalancedBound 182`
-  (`E302ZZ.Final`, modulo `N66Bound 54`), modulo **CERTIFIED** `N66Bound 54` (`FORMAL20261122`, 105 `cake_lpr` cubes + 629
-  row certificates) and **CERTIFIED** `N857Bound 43` (`ES301N20261216`, 96 `cake_lpr` cubes + 2,364 `cake_lpr` coupled rows;
-  written soundness of `lazymono_diag.cpp`/`sub_diag.cpp`, not Lean-formalized at the SAT encoding layer).
+  [RES117LEAN20261216](archive/es7-2026-10-19/results/RES117LEAN20261216/README.md),
+  [N857LEAN20261216](archive/es7-2026-10-19/results/N857LEAN20261216/README.md)): computer-assisted, unrefereed,
+  superseding ES(8) ≤ 302. **Lean-checked modulo SAT verdicts**: Lean-checked `Res117.forces_301` (all 208,118 leaves of
+  `ResidualBound 117`, zero residual coupled-row SAT verdicts) + Lean-checked SAT-encoder geometric soundness & 100%
+  byte-exact SHA-256 hash binding (`N857LEAN20261216`: 2,364/2,364 coupled rows + 96/96 cubes) + Lean-checked
+  `Base2650Valid` (`OmissionResidual32Bridge2650`) + Lean-checked `BalancedBound 182` (`E302ZZ.Final`, modulo
+  `N66Bound 54`), modulo **CERTIFIED** `N66Bound 54` (`FORMAL20261122`, 105 `cake_lpr` cubes + 629 row certificates) and
+  **CERTIFIED** `N857Bound 43` verdicts (`ES301N20261216`, 96 `cake_lpr` cubes + 2,364 `cake_lpr` coupled rows).
+- **Conditional `ResidualBound 116` & `ES(8) ≤ 300` bridge** (`Res116.residual_bound_116` / `Res116.forces_300` /
+  `Res116.forces_300_of_verdicts`, [RES116LEAN20261216](archive/es7-2026-10-19/results/RES116LEAN20261216/README.md)):
+  unconditional Lean-checked 521,403-leaf budget-37 residual exclusion (`Res116.excludes_2656_zero`, 365/365 modules
+  `trustLevel := 0` kernel-replayed, zero residual coupled rows), proving `ResidualBound 116` and `ForcesConvexNGon 300 8`
+  modulo `BalancedBound 182`, `Base2650Valid`, `N66Bound 54`, and **`N857Bound 42` (`L = 13` verdicts, NOT yet certified in
+  this commit — ES(8) ≤ 300 is not claimed here)**.
 - **ES(8) ≤ 302** (superseded by 301; `Combined.es302_verdicts`, [FORMAL20261122/combined](archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md)):
   Lean-checked modulo 2,759 SAT verdicts certified by cake_lpr. Each proof was also accepted by a second checker: 2,654 by
-  Lean core's LRAT checker, and the 105 N66 cubes (since 30 November) by a streaming checker proved sound in Lean
+  Lean core's LRAT checker (parser/semantics trust item **E3** formally proved in Lean by
+  [E3LEAN20261216](archive/es7-2026-10-19/results/E3LEAN20261216/README.md) for both strict `LeanLrat` and header-tolerant
+  `LeanLrat2`; honest scope: does not model the external CakeML `cake_lpr` binary, and native execution remains under E4),
+  and the 105 N66 cubes (since 30 November) by a streaming checker proved sound in Lean
   ([LEANLRAT20261125/stream](archive/es7-2026-10-19/results/LEANLRAT20261125/stream/README.md)). Not reviewed by any person.
 
 All statements concern finite sets of points in the real plane in general position (no three on a line). A convex
