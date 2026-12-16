@@ -1,0 +1,8 @@
+Bad3.lean:7:96: error: Tactic `decide` proved that the proposition
+  (match
+      descCl (dg (dsAt 101) 6) (dg (dsAt 101) 5) (dg (dsAt 101) 4) (dg (dsAt 101) 3) (dg (dsAt 101) 2) (dg (dsAt 101) 1)
+        (dg (dsAt 101) 0) with
+    | none => false
+    | some cls => allI (fun x => anyL (isLit x) (digs bb bmask 512 (fcAt 100))) cls) =
+    true
+is false

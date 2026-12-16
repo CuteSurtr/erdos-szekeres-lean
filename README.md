@@ -20,10 +20,17 @@ three on a line) contain n points in convex position; the convex polygon may con
   ES(n) ≤ 2^(n + (8√2/3 + ε)√(n log₂ n)) for all large n, for ordinary real point sets (formalized, not improved).
 - **Symmetric sets.** Every set of at least 33 points with a nontrivial isometry or affine symmetry contains a convex
   7-gon (Lean-checked modulo 2,732 SAT verdicts certified by cake_lpr, each proof also accepted by Lean core's LRAT checker;
-  [record](archive/es7-2026-10-19/results/THMA20261201/README.md); not reviewed by any person). For octagons, the 6- and 7-fold cases of ES(8) = 65 hold
-  with attainment: the largest 6- and 7-fold octagon-free sets have 60 and 64 points (computer-assisted), and the
-  largest mirror-symmetric one has 46 points (Lean-checked). Earlier and concurrent symmetric results are
-  credited in [RESULTS.md](RESULTS.md).
+  [THMA20261201](archive/es7-2026-10-19/results/THMA20261201/README.md),
+  [FIVELEAN20261201](archive/es7-2026-10-19/results/FIVELEAN20261201/README.md); not reviewed by any person). Both the
+  fivefold (N(5-fold) = 31) and fourfold (N(4-fold) = 28, `Four.rowC5_isometry`,
+  [FOURLEAN20261216](archive/es7-2026-10-19/results/FOURLEAN20261216/README.md)) heptagon bounds are unconditionally
+  Lean-checked without SAT verdicts, reducing the full symmetric-maxima theorem (`Four.rowC7`) to the same 2,732 verdicts.
+  For octagons, the 6- and 7-fold cases of ES(8) = 65 hold with attainment: the largest 6- and 7-fold octagon-free sets
+  have 60 and 64 points (computer-assisted), and the largest mirror-symmetric one has 46 points (Lean-checked). For 9- and
+  10-gons, unconditional Lean-checked zero-SAT omission proofs give N_mirror(9) ≤ 206, N_mirror(10) ≤ 292, and
+  N(9,5,8) ≤ 79, N(10,5,9) ≤ 114, N(9,5,9) ≤ 103, N(10,5,10) ≤ 145
+  ([MIRROR910LEAN20261216](archive/es7-2026-10-19/results/MIRROR910LEAN20261216/README.md)). Earlier and concurrent
+  symmetric results are credited in [RESULTS.md](RESULTS.md).
 
 [RESULTS.md](RESULTS.md) lists each result with its status, Lean name or certificate, record and reproduction command,
 and the [open problems](RESULTS.md#open-problems). The [exposition](math.md) gives the definitions and proofs.

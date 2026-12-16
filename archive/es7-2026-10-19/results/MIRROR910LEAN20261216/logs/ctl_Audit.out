@@ -1,0 +1,14 @@
+Mirror910.etv_9_5_8 : ∀ (X : Finset ErdosSzekeres.Point), MirrorGen.ETV 9 5 8 X → X.card ≤ 79
+Mirror910.etv_10_5_9 : ∀ (X : Finset ErdosSzekeres.Point), MirrorGen.ETV 10 5 9 X → X.card ≤ 114
+Mirror910.etv_9_5_9 : ∀ (X : Finset ErdosSzekeres.Point), MirrorGen.ETV 9 5 9 X → X.card ≤ 103
+Mirror910.etv_10_5_10 : ∀ (X : Finset ErdosSzekeres.Point), MirrorGen.ETV 10 5 10 X → X.card ≤ 145
+Mirror910.mirror_9_le_206 : ∀ m ∈ MirrorGen.mirrorSizes 9, m ≤ 206
+Mirror910.mirror_10_le_292 : ∀ m ∈ MirrorGen.mirrorSizes 10, m ≤ 292
+Mirror910.mirror_9 : ∀ (S : Finset ErdosSzekeres.Point) (n0 n1 c : ℝ),
+  n0 ^ 2 + n1 ^ 2 = 1 →
+    ErdosSzekeres.GeneralPosition S →
+      (∀ p ∈ S, MirrorOdd.lineRefl n0 n1 c p ∈ S) → 207 ≤ S.card → ErdosSzekeres.HasConvexNGon 9 S
+Mirror910.mirror_10 : ∀ (S : Finset ErdosSzekeres.Point) (n0 n1 c : ℝ),
+  n0 ^ 2 + n1 ^ 2 = 1 →
+    ErdosSzekeres.GeneralPosition S →
+      (∀ p ∈ S, MirrorOdd.lineRefl n0 n1 c p ∈ S) → 293 ≤ S.card → ErdosSzekeres.HasConvexNGon 10 S

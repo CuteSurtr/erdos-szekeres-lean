@@ -1,0 +1,57 @@
+Four.no_model : ∀ (M : EncB.Model 4 7 8),
+  (∀ (C : EncB.Cut4.Cut), C.ok = true → ∃ x ∈ C.clause, EncB.CodeLitHolds M.τc x) → False
+Four.fourfold32 : EncB.Cut4.Fourfold32
+Four.fourfold_heptagon : ∀ (S : Finset ErdosSzekeres.Point) (c : ErdosSzekeres.Point),
+  ErdosSzekeres.GeneralPosition S →
+    ErdosSzekeres.LayerLemma.Invariant (ErdosSzekeres.LayerLemma.rotAbout c (2 * Real.pi / 4)) S →
+      29 ≤ S.card → ErdosSzekeres.HasConvexNGon 7 S
+Four.fourfold_heptagon_order4 : ∀ (S : Finset ErdosSzekeres.Point) (c : ErdosSzekeres.Point),
+  ErdosSzekeres.GeneralPosition S →
+    ∀ (j : ℕ),
+      j = 1 ∨ j = 3 →
+        ErdosSzekeres.LayerLemma.Invariant (ErdosSzekeres.LayerLemma.rotAbout c (2 * Real.pi * ↑j / 4)) S →
+          29 ≤ S.card → ErdosSzekeres.HasConvexNGon 7 S
+@Four.rowC5 : ∀ {S : Finset ErdosSzekeres.Point} {c w : ℂ},
+  ErdosSzekeres.GeneralPosition S →
+    29 ≤ S.card →
+      IsPrimitiveRoot w 4 →
+        ErdosSzekeres.SymReduction.Invariant (ErdosSzekeres.SymReduction.crot c w) S → ErdosSzekeres.HasConvexNGon 7 S
+@Four.rowC5_iso : ∀ {S : Finset ErdosSzekeres.Point} {g : ErdosSzekeres.Point → ErdosSzekeres.Point},
+  ErdosSzekeres.GeneralPosition S →
+    29 ≤ S.card →
+      ErdosSzekeres.SymReduction.IsEucIsometry g →
+        g^[4] = id → g^[2] ≠ id → ErdosSzekeres.SymReduction.Invariant g S → ErdosSzekeres.HasConvexNGon 7 S
+Four.rowC5_isometry : ∀ (S : Finset (EuclideanSpace ℝ (Fin 2))),
+  (∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, a ≠ b → a ≠ c → b ≠ c → ¬Collinear ℝ {a, b, c}) →
+    29 ≤ S.card →
+      ∀ (g : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)),
+        Isometry g →
+          g^[4] = id → g^[2] ≠ id → (∀ p ∈ S, g p ∈ S) → ∃ T ⊆ S, T.card = 7 ∧ ConvexIndependent ℝ fun p => ↑p
+@Four.rowC7 : ∀ {d : ℕ},
+  Five.Verdicts d →
+    IsGreatest (RowC7.rotSizes (2 * Real.pi / 3)) 31 ∧
+      IsGreatest (RowC7.rotSizes (2 * Real.pi / 4)) 28 ∧
+        IsGreatest (RowC7.rotSizes (2 * Real.pi / 5)) 31 ∧
+          IsGreatest (RowC7.rotSizes (2 * Real.pi / 6)) 30 ∧
+            IsGreatest (RowC7.rotSizes (2 * Real.pi / 2)) 32 ∧
+              IsGreatest RowC7.mirSizes 32 ∧
+                ∀ (n : ℕ),
+                  7 ≤ n →
+                    ∀ (c : ErdosSzekeres.Point) (S : Finset ErdosSzekeres.Point),
+                      LeanLB.Invariant (LeanLB.rotAbout c (2 * Real.pi / ↑n)) S →
+                        ¬ErdosSzekeres.HasConvexNGon 7 S → S ⊆ {c}
+def EncB.Cut4.Fourfold32 : Prop :=
+∀ (T : Finset ErdosSzekeres.Point) (c : ErdosSzekeres.Point),
+  ErdosSzekeres.GeneralPosition T →
+    c ∉ T →
+      ErdosSzekeres.LayerLemma.Invariant (ErdosSzekeres.LayerLemma.rotAbout c (2 * Real.pi / 4)) T →
+        T.card = 32 → ErdosSzekeres.HasConvexNGon 7 T
+structure Five.Verdicts (d : ℕ) : Prop
+number of parameters: 1
+fields:
+  Five.Verdicts.half : Ang.HalfVerdicts
+  Five.Verdicts.three : Tri.TextsOk d
+constructor:
+  Five.Verdicts.mk {d : ℕ} (half : Ang.HalfVerdicts) (three : Tri.TextsOk d) : Five.Verdicts d
+def ErdosSzekeres.SymReduction.crot : ℂ → ℂ → ErdosSzekeres.Point → ErdosSzekeres.Point :=
+fun c w p => ErdosSzekeres.SymReduction.ofC (c + w * (ErdosSzekeres.SymReduction.toC p - c))
