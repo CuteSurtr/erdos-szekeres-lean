@@ -17,13 +17,24 @@ and D10 Lean-checked (MIRRORGEN20261201, SPLITLEAN20261201, MIN12LEAN20261201, S
 TWOLAYERLEAN20261201, MODEL56LEAN20261201, MIRRORVALUES20261201, CENTRALLEAN20261201,
 CATALANLEAN20261201, CLUSTER8LEAN20261201, SIZERULELEAN20261201). On 2 December row D11 became Lean-checked modulo 38
 CERTIFIED verdicts of a new formula (OCT9LEAN20261201). On 16 December row C5 became Lean-checked without a SAT verdict
-(FOURLEAN20261216, dropping row C7 to 2,732 verdicts), and zero-SAT omission upper bounds improved N_mirror(9) ≤ 206,
-N_mirror(10) ≤ 292 and four open Erdős–Tuza–Valtr cases as unconditional Lean-checked theorems (MIRROR910LEAN20261216).
-Results after 12 November (ES(8) ≤ 309 to 302) are in the ES30xN records and the STATUS pages, not yet in this index.
+(FOURLEAN20261216, dropping row C7 to 2,732 verdicts), zero-SAT omission upper bounds improved N_mirror(9) ≤ 206,
+N_mirror(10) ≤ 292 and four open Erdős–Tuza–Valtr cases as unconditional Lean-checked theorems (MIRROR910LEAN20261216),
+and **ES(8) ≤ 301** superseded ES(8) ≤ 302 via `cake_lpr`-certified N(8,5,7) ≤ 43 (`ES301N20261216`), 10 new Lean-checked
+elementary omission rows (`ES301ROWS20261216`), and a Lean-checked 208,118-leaf `ResidualBound 117` proof with zero
+residual coupled-row SAT verdicts (`RES117LEAN20261216`).
+Results after 12 November (ES(8) ≤ 309 to 301) are in the ES30xN records and the STATUS pages, not yet in this table.
 
-**The two ES(8) upper bounds (status of 26 November 2026; nothing is refereed):**
-- **ES(8) ≤ 310** (row A1): Lean-checked, standard axioms only, no hypotheses.
-- **ES(8) ≤ 302** (`Combined.es302_verdicts`, [FORMAL20261122/combined](archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md)):
+**The ES(8) upper bounds (status of 16 December 2026; nothing is refereed):**
+- **ES(8) ≤ 310** (row A1): unconditional Lean-checked, standard axioms only, no hypotheses.
+- **ES(8) ≤ 301** (`Res117.forces_301`, [ES301N20261216](archive/es7-2026-10-19/results/ES301N20261216/README.md),
+  [ES301ROWS20261216](archive/es7-2026-10-19/results/ES301ROWS20261216/README.md),
+  [RES117LEAN20261216](archive/es7-2026-10-19/results/RES117LEAN20261216/README.md)): computer-assisted, unrefereed,
+  superseding ES(8) ≤ 302. Lean-checked `Res117.forces_301` (all 208,118 leaves of `ResidualBound 117`, zero residual
+  coupled-row SAT verdicts) + Lean-checked `Base2650Valid` (`OmissionResidual32Bridge2650`) + Lean-checked `BalancedBound 182`
+  (`E302ZZ.Final`, modulo `N66Bound 54`), modulo **CERTIFIED** `N66Bound 54` (`FORMAL20261122`, 105 `cake_lpr` cubes + 629
+  row certificates) and **CERTIFIED** `N857Bound 43` (`ES301N20261216`, 96 `cake_lpr` cubes + 2,364 `cake_lpr` coupled rows;
+  written soundness of `lazymono_diag.cpp`/`sub_diag.cpp`, not Lean-formalized at the SAT encoding layer).
+- **ES(8) ≤ 302** (superseded by 301; `Combined.es302_verdicts`, [FORMAL20261122/combined](archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md)):
   Lean-checked modulo 2,759 SAT verdicts certified by cake_lpr. Each proof was also accepted by a second checker: 2,654 by
   Lean core's LRAT checker, and the 105 N66 cubes (since 30 November) by a streaming checker proved sound in Lean
   ([LEANLRAT20261125/stream](archive/es7-2026-10-19/results/LEANLRAT20261125/stream/README.md)). Not reviewed by any person.
@@ -167,8 +178,10 @@ octagon-free rotationally symmetric sets; it is a dated search, not a priority c
 
 ## Open problems
 
-- **ES(8).** 65 ≤ ES(8) ≤ 310 (B3, A1); ES(8) ≤ 302 is Lean-checked modulo 2,759 SAT verdicts (see the top of this
-  file). Within the omission method:
+- **ES(8).** 65 ≤ ES(8) ≤ 310 (unconditional Lean-checked; B3, A1); **ES(8) ≤ 301** (computer-assisted, unrefereed;
+  [ES301N20261216](archive/es7-2026-10-19/results/ES301N20261216/README.md),
+  [RES117LEAN20261216](archive/es7-2026-10-19/results/RES117LEAN20261216/README.md), superseding ES(8) ≤ 302; see the top
+  of this file). Within the omission method:
   - balanced budget 65 has not been attempted;
   - an exact 71-hole vector satisfies all 3,131 balanced rows, so these rows cannot give better than ES(8) ≤ 304
     ([ES8UPPER20261105](archive/es7-2026-10-19/results/ES8UPPER20261105/README.md));
@@ -183,8 +196,8 @@ octagon-free rotationally symmetric sets; it is a dated search, not a priority c
 - **ES(7).** Whether ES(7) = 33 is open. Symmetric counterexamples are excluded (C1). Whether N(7, 5, 7) = 26, the
   Erdős–Tuza–Valtr case (7, 5, 7), is open; C9 connects it with splits of heptagon-free sets.
 - **Octagons, other symmetry types.** The 3-, 4- and 5-fold maxima are open: the known sets have 61, 52 and 56
-  points (D4), the next possible sizes are 63 or 64, 56, and 60 or 61, and the only upper bounds are ES(8) ≤ 310 and,
-  modulo 2,759 SAT verdicts, ES(8) ≤ 302.
+  points (D4), the next possible sizes are 63 or 64, 56, and 60 or 61, and the only upper bounds are ES(8) ≤ 310
+  (unconditional Lean-checked) and ES(8) ≤ 301 (computer-assisted, see the top of this file).
   Searches for larger sets found none
   ([LBK8SYM20261111](archive/es7-2026-10-19/results/LBK8SYM20261111/README.md), computational evidence), and the
   solver runs on the 5- and 4-fold threshold formulas closed no cube

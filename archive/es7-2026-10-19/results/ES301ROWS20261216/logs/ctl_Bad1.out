@@ -1,0 +1,6 @@
+archive/es7-2026-10-19/results/ES301ROWS20261216/controls/Bad1.lean:8:2: error: Type mismatch
+  ES301Rows.composition_301
+has type
+  Partition.BalancedBound 182 → Partition.ResidualBound 117 → ForcesConvexNGon 301 8
+but is expected to have type
+  Partition.BalancedBound 182 → Partition.ResidualBound 117 → ForcesConvexNGon 300 8

@@ -1,0 +1,45 @@
+ES301Rows.loStar_row_54 {n : ℕ} (n66 : ES301Rows.N66Bound 54) (c : ErdosSzekeres.Omission.Configuration n)
+  (noCap : ¬c.HasCap 6) (noOct : ¬ErdosSzekeres.HasConvexNGon 8 (Finset.image c.point Finset.univ))
+  (noJunc : ErdosSzekeres.Omission.Subsets.NoJunctionOn c.cup (Finset.range n)) :
+  16 ≤ (ES301Rows.LoStar \ c.residualOccupied noCap noOct noJunc).card
+ES301Rows.r5a_row_43 {n : ℕ} (n857 : ES301Rows.N857Bound 43) (c : ErdosSzekeres.Omission.Configuration n)
+  (noCap : ¬c.HasCap 6) (noOct : ¬ErdosSzekeres.HasConvexNGon 8 (Finset.image c.point Finset.univ))
+  (noJunc : ErdosSzekeres.Omission.Subsets.NoJunctionOn c.cup (Finset.range n)) :
+  13 ≤ (ES301Rows.R5a \ c.residualOccupied noCap noOct noJunc).card
+ES301Rows.r5b_row_43 {n : ℕ} (n857 : ES301Rows.N857Bound 43) (c : ErdosSzekeres.Omission.Configuration n)
+  (noCap : ¬c.HasCap 6) (noOct : ¬ErdosSzekeres.HasConvexNGon 8 (Finset.image c.point Finset.univ))
+  (noJunc : ErdosSzekeres.Omission.Subsets.NoJunctionOn c.cup (Finset.range n)) :
+  13 ≤ (ES301Rows.R5b \ c.residualOccupied noCap noOct noJunc).card
+ES301Rows.r5c_row_43 {n : ℕ} (n857 : ES301Rows.N857Bound 43) (c : ErdosSzekeres.Omission.Configuration n)
+  (noCap : ¬c.HasCap 6) (noOct : ¬ErdosSzekeres.HasConvexNGon 8 (Finset.image c.point Finset.univ))
+  (noJunc : ErdosSzekeres.Omission.Subsets.NoJunctionOn c.cup (Finset.range n)) :
+  13 ≤ (ES301Rows.R5c \ c.residualOccupied noCap noOct noJunc).card
+ES301Rows.w1_row_43 {n : ℕ} (n857 : ES301Rows.N857Bound 43) (c : ErdosSzekeres.Omission.Configuration n)
+  (noCap : ¬c.HasCap 7) (noCup : ¬c.HasCup 7)
+  (noOct : ¬ErdosSzekeres.HasConvexNGon 8 (Finset.image c.point Finset.univ)) :
+  13 ≤ (ES301Rows.W1 \ c.occupied noCap noCup).card
+ES301Rows.w2_row_43 {n : ℕ} (n857 : ES301Rows.N857Bound 43) (c : ErdosSzekeres.Omission.Configuration n)
+  (noCap : ¬c.HasCap 7) (noCup : ¬c.HasCup 7)
+  (noOct : ¬ErdosSzekeres.HasConvexNGon 8 (Finset.image c.point Finset.univ)) :
+  13 ≤ (ES301Rows.W2 \ c.occupied noCap noCup).card
+ES301Rows.f1_row_43 {n : ℕ} (n857 : ES301Rows.N857Bound 43) (c : ErdosSzekeres.Omission.Configuration n)
+  (noCap : ¬c.HasCap 7) (noCup : ¬c.HasCup 7)
+  (noOct : ¬ErdosSzekeres.HasConvexNGon 8 (Finset.image c.point Finset.univ)) :
+  13 ≤ (ES301Rows.F1 \ c.occupied noCap noCup).card
+ES301Rows.f2_row_43 {n : ℕ} (n857 : ES301Rows.N857Bound 43) (c : ErdosSzekeres.Omission.Configuration n)
+  (noCap : ¬c.HasCap 7) (noCup : ¬c.HasCup 7)
+  (noOct : ¬ErdosSzekeres.HasConvexNGon 8 (Finset.image c.point Finset.univ)) :
+  13 ≤ (ES301Rows.F2 \ c.occupied noCap noCup).card
+ES301Rows.f3_row_43 {n : ℕ} (n857 : ES301Rows.N857Bound 43) (c : ErdosSzekeres.Omission.Configuration n)
+  (noCap : ¬c.HasCap 7) (noCup : ¬c.HasCup 7)
+  (noOct : ¬ErdosSzekeres.HasConvexNGon 8 (Finset.image c.point Finset.univ)) :
+  13 ≤ (ES301Rows.F3 \ c.occupied noCap noCup).card
+ES301Rows.f4_row_43 {n : ℕ} (n857 : ES301Rows.N857Bound 43) (c : ErdosSzekeres.Omission.Configuration n)
+  (noCap : ¬c.HasCap 7) (noCup : ¬c.HasCup 7)
+  (noOct : ¬ErdosSzekeres.HasConvexNGon 8 (Finset.image c.point Finset.univ)) :
+  13 ≤ (ES301Rows.F4 \ c.occupied noCap noCup).card
+ES301Rows.composition_301 (hB : ErdosSzekeres.Omission.Partition.BalancedBound 182)
+  (hR : ErdosSzekeres.Omission.Partition.ResidualBound 117) : ErdosSzekeres.ForcesConvexNGon 301 8
+ES301Rows.avoiding_300 (hB : ErdosSzekeres.Omission.Partition.BalancedBound 182)
+  (hR : ErdosSzekeres.Omission.Partition.ResidualBound 117) (S : Finset ErdosSzekeres.Point)
+  (gp : ErdosSzekeres.GeneralPosition S) (avoid : ¬ErdosSzekeres.HasConvexNGon 8 S) : S.card ≤ 300

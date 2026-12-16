@@ -11,7 +11,17 @@ three on a line) contain n points in convex position; the convex polygon may con
   (10 November 2026, with a compact reflective checker; [record](experiments/omission-compact-checker-2026-11-05/README.md#10-november-2026-es8--310-is-lean-checked-compact-checker-unrefereed)).
   Octagon-free sets have at most 1 + 187 + 121 = 309 points. The proof builds on Michael Schroeder's omission method
   and catalogs ([attribution](#attribution-and-licence)); earlier Lean checks gave 317 down to 311.
-- **ES(8) ≤ 302.** `Combined.es302_verdicts` (26 November 2026; [record](archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md),
+- **ES(8) ≤ 301.** `Res117.forces_301` (16 December 2026;
+  [ES301N20261216](archive/es7-2026-10-19/results/ES301N20261216/README.md),
+  [ES301ROWS20261216](archive/es7-2026-10-19/results/ES301ROWS20261216/README.md),
+  [RES117LEAN20261216](archive/es7-2026-10-19/results/RES117LEAN20261216/README.md)), superseding **ES(8) ≤ 302**.
+  Computer-assisted and unrefereed: Lean-checked `Res117.forces_301` (all 208,118 leaves of the budget-36 residual tree,
+  10 new elementary omission rows, and `F(19)` from `N(8,5,7) ≤ 43` + Baek's `22`; **zero residual coupled-row SAT verdicts**)
+  + Lean-checked `Base2650Valid` (`OmissionResidual32Bridge2650`) + Lean-checked `BalancedBound 182` (`E302ZZ.Final`,
+  modulo `N66Bound 54`), modulo **CERTIFIED** `N66Bound 54` (`FORMAL20261122`: 105 `cake_lpr` cubes + 629 row certificates)
+  and **CERTIFIED** `N857Bound 43` (`ES301N20261216`: 96 `cake_lpr` cubes + 2,364 `cake_lpr` coupled rows; written soundness
+  of `lazymono_diag.cpp`/`sub_diag.cpp`, not Lean-formalized at the SAT encoding layer).
+- **ES(8) ≤ 302** (superseded by 301). `Combined.es302_verdicts` (26 November 2026; [record](archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md),
   [how to review it](REVIEW.md)). Lean-checked modulo 2,759 SAT verdicts certified by cake_lpr (each proof also
   accepted by a second checker: 2,654 by Lean core's LRAT checker, the 105 N66 cubes, since 30 November, by a streaming
   checker proved sound in Lean). Not reviewed by any person.

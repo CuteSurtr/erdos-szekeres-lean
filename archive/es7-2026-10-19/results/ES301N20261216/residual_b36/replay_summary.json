@@ -1,0 +1,50 @@
+{
+  "status": "EXACT TREE (scripts/omission_tree.check_tree)",
+  "catalog": "source-2650.json.gz",
+  "catalog_sha256": "8c7fe9ef5264182524095d46ef50ed6bc691cab425efa965756d1870112241aa",
+  "states": 154,
+  "budget_excluded": 36,
+  "residual_bound": 117,
+  "c_857_used": 43,
+  "n5_bound_used": 65,
+  "rows_total": 2656,
+  "extra_rows": [
+    {
+      "name": "Lo",
+      "size": 70,
+      "rhs": 16
+    },
+    {
+      "name": "Lo*",
+      "size": 70,
+      "rhs": 16
+    },
+    {
+      "name": "F",
+      "size": 84,
+      "rhs": 19
+    },
+    {
+      "name": "R5a",
+      "size": 56,
+      "rhs": 13
+    },
+    {
+      "name": "R5b",
+      "size": 56,
+      "rhs": 13
+    },
+    {
+      "name": "R5c",
+      "size": 56,
+      "rhs": 13
+    }
+  ],
+  "master_nodes": 255,
+  "contexts_replayed": 128,
+  "total_leaves": 208118,
+  "total_nodes": 416108,
+  "minimum_margin": 1,
+  "pending_lemma_path": "0:1 (state 0 missing, discharged by Lean zero_mem_residualOccupied)",
+  "replay_sec": 4.81
+}

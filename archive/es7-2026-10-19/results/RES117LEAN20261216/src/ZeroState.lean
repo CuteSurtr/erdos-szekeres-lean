@@ -1,0 +1,1 @@
+../../../../../experiments/omission-residual32-context-certificates-2026-10-10/ZeroState.lean

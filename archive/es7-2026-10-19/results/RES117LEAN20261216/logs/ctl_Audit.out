@@ -1,0 +1,20 @@
+Res117.lo_row_54 {n : ℕ} (n66 : ES301Rows.N66Bound 54) (c : ErdosSzekeres.Omission.Configuration n)
+  (noCap : ¬c.HasCap 6) (noOct : ¬ErdosSzekeres.HasConvexNGon 8 (Finset.image c.point Finset.univ))
+  (noJunc : ErdosSzekeres.Omission.Subsets.NoJunctionOn c.cup (Finset.range n)) :
+  16 ≤ (Res117.Lo \ c.residualOccupied noCap noOct noJunc).card
+Res117.f_row_43 {n : ℕ} (n857 : ES301Rows.N857Bound 43) (c : ErdosSzekeres.Omission.Configuration n)
+  (noCap : ¬c.HasCap 6) (noOct : ¬ErdosSzekeres.HasConvexNGon 8 (Finset.image c.point Finset.univ))
+  (noJunc : ErdosSzekeres.Omission.Subsets.NoJunctionOn c.cup (Finset.range n)) :
+  19 ≤ (Res117.F \ c.residualOccupied noCap noOct noJunc).card
+Res117.root :
+  ¬∃ holes,
+      CompactChecker.FFeas CompactChecker.fcatRes117 2656 154 36
+        (CompactChecker.pmask (CompactChecker.zerosF 154) [(0, 2)]) holes
+Res117.excludes_2656_zero : Res117.Excludes2656Zero
+Res117.residual_bound_117 (h2650 : Res117.Base2650Valid) (n66 : ES301Rows.N66Bound 54) (n857 : ES301Rows.N857Bound 43) :
+  ErdosSzekeres.Omission.Partition.ResidualBound 117
+Res117.forces_301 (hB : ErdosSzekeres.Omission.Partition.BalancedBound 182) (h2650 : Res117.Base2650Valid)
+  (n66 : ES301Rows.N66Bound 54) (n857 : ES301Rows.N857Bound 43) : ErdosSzekeres.ForcesConvexNGon 301 8
+Res117.avoiding_300 (hB : ErdosSzekeres.Omission.Partition.BalancedBound 182) (h2650 : Res117.Base2650Valid)
+  (n66 : ES301Rows.N66Bound 54) (n857 : ES301Rows.N857Bound 43) (S : Finset ErdosSzekeres.Point)
+  (gp : ErdosSzekeres.GeneralPosition S) (avoid : ¬ErdosSzekeres.HasConvexNGon 8 S) : S.card ≤ 300
