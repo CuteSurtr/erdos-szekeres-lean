@@ -306,6 +306,7 @@ are research diagnostics, not new bounds attributed to any paper.
 ## Counting argument of ES(8) ≤ 287
 
 The [ES(8) ≤ 287 record](../experiments/es8-287-lean-2026-12-21/README.md) follows the shifted rows, sector budget, lock
-augmentation and exchange step of the public [math-rsi](https://github.com/lisresearchgroup/math-rsi) repository (MIT;
+augmentation, exchange step and one-direction packing of lock intervals of the public
+[math-rsi](https://github.com/lisresearchgroup/math-rsi) repository (MIT;
 `plugins/happy-ending/archive/nmrs-20261120`, commit `cf63f01219cbc120ca07ae186f7c301f57c5d5e9`). This is a mathematical
 attribution. No file of that repository is included; the Lean proofs were written for this project.

@@ -39,12 +39,14 @@ than 310). This route uses no balanced search tree and not Baek's theorem.
 
 ## Credit
 
-The 126 shifted rows, the sector budget, the augmentation by locks and the exchange step follow the public
+The 126 shifted rows, the sector budget, the augmentation by locks, the exchange step and the packing of the lock
+intervals in one direction (at least five points for each lock) follow the public
 [math-rsi](https://github.com/lisresearchgroup/math-rsi) repository (`plugins/happy-ending`, archive of 20 November
 2026, read at commit `cf63f01219cbc120ca07ae186f7c301f57c5d5e9`). It uses them for a working bound ES(8) ≤ 294, which its
-authors mark as unreviewed. That archive has no Lean files, and none of its files is included here. This record adds the
-planar capacities 54 and 94, the packing over both directions, for which we found no counterpart there, and the Lean
-proofs. The projective reduction and the state words come from Michael Schroeder's omission method; see
+authors mark as unreviewed. That archive has no Lean files, and none of its files is included here. This record adds
+the planar capacities 54 and 94, the reflection together with the disjointness of the lock intervals of the two
+directions, and the Lean proofs. A keyword search of that archive found no counterpart of the reflection step; we did not
+read all of it. The projective reduction and the state words come from Michael Schroeder's omission method; see
 [THIRD_PARTY.md](../../docs/THIRD_PARTY.md).
 
 ## Checks
