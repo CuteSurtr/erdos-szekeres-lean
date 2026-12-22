@@ -1,0 +1,13 @@
+L13.Boundary constants 24 axioms #[] not-added(safe) [] unsafe/partial []
+L13.WordOwners constants 42 axioms #[] not-added(safe) [] unsafe/partial []
+L13.WordSections constants 23 axioms #[] not-added(safe) [] unsafe/partial []
+L13.Crossed constants 27 axioms #[] not-added(safe) [] unsafe/partial []
+L13.WordOwners.Residual.crossed_residual visited 19361 constants and depends on [propext, Classical.choice, Quot.sound].
+L13.WordOwners.Residual.residual_115 visited 19363 constants and depends on [propext, Classical.choice, Quot.sound].
+L13.WordOwners.Residual.rigid_116 visited 19360 constants and depends on [propext, Classical.choice, Quot.sound].
+experiments/l13-formal-2026-12-17/controls/BadCrossed.lean:3:56: error: Type mismatch
+  L13.WordOwners.Residual.residual_113
+has type
+  N857Bound 41 → Partition.ResidualBound 113
+but is expected to have type
+  N857Bound 41 → Partition.ResidualBound 112

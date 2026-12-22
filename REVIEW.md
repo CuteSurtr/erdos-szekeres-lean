@@ -1,6 +1,9 @@
 # Reviewing the ES(8) bounds (for readers who do not use Lean)
 
-Status on 26 November 2026, second checks updated on 30 November. **Nothing is refereed.**
+Status on 26 November 2026, second checks updated on 30 November. **Nothing is refereed.** This guide covers 310 and 302.
+The newer bound **ES(8) ≤ 287** (21 December 2026, Lean-checked modulo 5,185 SAT verdicts) has its own
+[record](experiments/es8-287-lean-2026-12-21/README.md). It needs the same kinds of trust as 302, but the counts and
+files in §3 are those of 302.
 
 - **ES(8) ≤ 310**: Lean-checked, standard axioms only, no hypotheses.
 - **ES(8) ≤ 302**: Lean-checked modulo 2,759 SAT verdicts certified by cake_lpr. Each proof was also accepted

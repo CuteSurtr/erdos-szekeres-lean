@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Run inside the full resource scope after L13.Final and L13.NumericBridge exist.
+set -euo pipefail
+P=$(cd "$(dirname "$0")/.." && pwd)
+source "$P/tools/formal-env"
+ulimit -s 65536
+out="$L13_WORK/olean/L13/Number.olean"
+tmp="$out.tmp"
+targets=(
+  L13.esNumber_eight_le_300_short_of_texts
+  L13.esNumber_eight_le_300_short_of_leanLrat
+  L13.esNumber_eight_le_300_of_texts
+  L13.esNumber_eight_le_300_of_leanLrat
+  L13.forces_300_of_texts
+  L13.forces_300_of_leanLrat
+)
+mkdir -p "$L13_WORK/logs"
+/usr/bin/time -f 'RSS_KiB %M wall_s %e exit %x' \
+  lean -j1 -s65536 --run "$P/tools/ReplayAudit.lean" \
+  L13.Number "$P/L13/Number.lean" "$tmp" L13.Final "${targets[@]}" \
+  > "$L13_WORK/logs/End.log" 2>&1
+test "$(rg -c 'axioms #\[\] not-added\(safe\) \[\] unsafe/partial \[\]' "$L13_WORK/logs/End.log")" = 2
+for t in "${targets[@]}"; do
+  rg -F "Through $t:" "$L13_WORK/logs/End.log" | rg -F 'propext' | rg -F 'Classical.choice' | rg -F 'Quot.sound'
+done
+mv "$tmp" "$out"

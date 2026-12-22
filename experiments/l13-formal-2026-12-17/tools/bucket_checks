@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+P=$(cd "$(dirname "$0")/.." && pwd)
+mode=${1:?build or replay}
+source "$P/tools/formal-env"
+for src in "$P/L13/MaskBucket.lean" "$P"/L13/MaskGroup*.lean "$P/L13/MaskBuckets.lean" "$P/L13/Distinct.lean"; do
+  name=$(basename "$src" .lean)
+  if [[ $mode == build ]]; then
+    "$P/tools/build_formal" "$name"
+  elif [[ $mode == replay ]]; then
+    "$P/tools/replay" "L13.$name"
+  else
+    exit 2
+  fi
+done

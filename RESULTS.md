@@ -26,17 +26,29 @@ SHA-256 hash binding on all 2,364 coupled rows and 96 cubes (`N857LEAN20261216`)
 proved trust item E3 in Lean (Std-only) for Lean core's `Std.Tactic.BVDecide.LRAT.check` (both strict `LeanLrat` and
 header-tolerant `LeanLrat2`), and `RES116LEAN20261216` unconditionally Lean-checked the 521,403-leaf budget-37 residual
 tree (`Res116.excludes_2656_zero`) and conditional `Res116.residual_bound_116` / `Res116.forces_300` modulo `N857Bound 42`
-(where `N(8,5,7) ≤ 42` is not yet certified in this commit).
-Results after 12 November (ES(8) ≤ 309 to 301) are in the ES30xN records and the STATUS pages, not yet in this table.
+(where `N(8,5,7) ≤ 42` was not yet certified). On 17 December the L = 13 verdicts for N(8,5,7) ≤ 42 were certified and gave
+**ES(8) ≤ 300**, and on 21 December a counting argument gave **ES(8) ≤ 287** from the same verdicts, both Lean-checked modulo
+5,185 CERTIFIED verdicts.
+Results after 12 November (ES(8) ≤ 309 to 287) are in the ES30xN records and the STATUS pages, not yet in this table.
 
-**The ES(8) upper bounds (status of 16 December 2026; nothing is refereed):**
+**The ES(8) upper bounds (status of 23 December 2026; nothing is refereed):**
 - **ES(8) ≤ 310** (row A1): unconditional Lean-checked, standard axioms only, no hypotheses.
-- **ES(8) ≤ 301** (`N857Geo.forces_301_of_verdicts` / `Res117.forces_301`,
+- **ES(8) ≤ 287** (`ES8H3.esNumber_287_of_texts` / `ES8H3.forces_287_of_texts`,
+  [es8-287-lean-2026-12-21](experiments/es8-287-lean-2026-12-21/README.md)): **Lean-checked modulo 5,185 CERTIFIED SAT
+  verdicts**, the 734 of `N66Bound 54` (105 cubes + 629 rows) and the 4,451 of `N857Bound 42` (416 cubes + 4,035 rows). Every
+  proof was accepted by cake_lpr and by a second checker, on the exact text of the Lean printer
+  ([verdicts.tsv](experiments/l13-formal-2026-12-17/evidence/verdicts.tsv)); no verdict is discharged inside Lean. It uses
+  neither the balanced trees nor Baek's theorem. The counting argument builds on the public math-rsi repository, whose
+  unreviewed working bound is ES(8) ≤ 294 ([credit](experiments/es8-287-lean-2026-12-21/README.md#credit)). Not reviewed by
+  any person.
+- **ES(8) ≤ 300** (superseded by 287; `L13.esNumber_eight_le_300_short_of_texts`,
+  [l13-formal-2026-12-17](experiments/l13-formal-2026-12-17/README.md)): Lean-checked modulo the same 5,185 CERTIFIED
+  verdicts, by the omission method with `BalancedBound 182` and a residual bound of 116.
+- **ES(8) ≤ 301** (superseded; `N857Geo.forces_301_of_verdicts` / `Res117.forces_301`,
   [ES301N20261216](archive/es7-2026-10-19/results/ES301N20261216/README.md),
   [ES301ROWS20261216](archive/es7-2026-10-19/results/ES301ROWS20261216/README.md),
   [RES117LEAN20261216](archive/es7-2026-10-19/results/RES117LEAN20261216/README.md),
-  [N857LEAN20261216](archive/es7-2026-10-19/results/N857LEAN20261216/README.md)): computer-assisted, unrefereed,
-  superseding ES(8) ≤ 302. **Lean-checked modulo SAT verdicts**: Lean-checked `Res117.forces_301` (all 208,118 leaves of
+  [N857LEAN20261216](archive/es7-2026-10-19/results/N857LEAN20261216/README.md)): computer-assisted, unrefereed. **Lean-checked modulo SAT verdicts**: Lean-checked `Res117.forces_301` (all 208,118 leaves of
   `ResidualBound 117`, zero residual coupled-row SAT verdicts) + Lean-checked SAT-encoder geometric soundness & 100%
   byte-exact SHA-256 hash binding (`N857LEAN20261216`: 2,364/2,364 coupled rows + 96/96 cubes) + Lean-checked
   `Base2650Valid` (`OmissionResidual32Bridge2650`) + Lean-checked `BalancedBound 182` (`E302ZZ.Final`, modulo
@@ -46,9 +58,9 @@ Results after 12 November (ES(8) ≤ 309 to 301) are in the ES30xN records and t
   `Res116.forces_300_of_verdicts`, [RES116LEAN20261216](archive/es7-2026-10-19/results/RES116LEAN20261216/README.md)):
   unconditional Lean-checked 521,403-leaf budget-37 residual exclusion (`Res116.excludes_2656_zero`, 365/365 modules
   `trustLevel := 0` kernel-replayed, zero residual coupled rows), proving `ResidualBound 116` and `ForcesConvexNGon 300 8`
-  modulo `BalancedBound 182`, `Base2650Valid`, `N66Bound 54`, and **`N857Bound 42` (`L = 13` verdicts, NOT yet certified in
-  this commit — ES(8) ≤ 300 is not claimed here)**.
-- **ES(8) ≤ 302** (superseded by 301; `Combined.es302_verdicts`, [FORMAL20261122/combined](archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md)):
+  modulo `BalancedBound 182`, `Base2650Valid`, `N66Bound 54`, and `N857Bound 42` (its `L = 13` verdicts were certified on
+  17 December; see ES(8) ≤ 300 above).
+- **ES(8) ≤ 302** (superseded; `Combined.es302_verdicts`, [FORMAL20261122/combined](archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md)):
   Lean-checked modulo 2,759 SAT verdicts certified by cake_lpr. Each proof was also accepted by a second checker: 2,654 by
   Lean core's LRAT checker (parser/semantics trust item **E3** formally proved in Lean by
   [E3LEAN20261216](archive/es7-2026-10-19/results/E3LEAN20261216/README.md) for both strict `LeanLrat` and header-tolerant
@@ -195,10 +207,9 @@ octagon-free rotationally symmetric sets; it is a dated search, not a priority c
 
 ## Open problems
 
-- **ES(8).** 65 ≤ ES(8) ≤ 310 (unconditional Lean-checked; B3, A1); **ES(8) ≤ 301** (computer-assisted, unrefereed;
-  [ES301N20261216](archive/es7-2026-10-19/results/ES301N20261216/README.md),
-  [RES117LEAN20261216](archive/es7-2026-10-19/results/RES117LEAN20261216/README.md), superseding ES(8) ≤ 302; see the top
-  of this file). Within the omission method:
+- **ES(8).** 65 ≤ ES(8) ≤ 310 (unconditional Lean-checked; B3, A1); **ES(8) ≤ 287** (Lean-checked modulo
+  5,185 CERTIFIED SAT verdicts, unrefereed; [record](experiments/es8-287-lean-2026-12-21/README.md); see the top of this
+  file). Within the omission method:
   - balanced budget 65 has not been attempted;
   - an exact 71-hole vector satisfies all 3,131 balanced rows, so these rows cannot give better than ES(8) ≤ 304
     ([ES8UPPER20261105](archive/es7-2026-10-19/results/ES8UPPER20261105/README.md));
@@ -214,7 +225,7 @@ octagon-free rotationally symmetric sets; it is a dated search, not a priority c
   Erdős–Tuza–Valtr case (7, 5, 7), is open; C9 connects it with splits of heptagon-free sets.
 - **Octagons, other symmetry types.** The 3-, 4- and 5-fold maxima are open: the known sets have 61, 52 and 56
   points (D4), the next possible sizes are 63 or 64, 56, and 60 or 61, and the only upper bounds are ES(8) ≤ 310
-  (unconditional Lean-checked) and ES(8) ≤ 301 (computer-assisted, see the top of this file).
+  (unconditional Lean-checked) and ES(8) ≤ 287 (modulo SAT verdicts, see the top of this file).
   Searches for larger sets found none
   ([LBK8SYM20261111](archive/es7-2026-10-19/results/LBK8SYM20261111/README.md), computational evidence), and the
   solver runs on the 5- and 4-fold threshold formulas closed no cube

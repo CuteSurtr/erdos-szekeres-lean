@@ -1,0 +1,10 @@
+experiments/l13-formal-2026-12-17/controls/BadForces.lean:7:2: error: Type mismatch
+  forces_of_budget69 fun x h => h
+has type
+  OmissionBalancedZZsN.ExcludesHoleBudgetZZsN 16 69 →
+    N66R15Enc.CubesUnsat105R →
+      N66R15Geo.RowCertsUnsat → CubeVerdicts TextUnsat → RowVerdicts TextUnsat → ForcesConvexNGon 300 8
+but is expected to have type
+  OmissionBalancedZZsN.ExcludesHoleBudgetZZsN 16 69 →
+    N66R15Enc.CubesUnsat105R →
+      N66R15Geo.RowCertsUnsat → CubeVerdicts TextUnsat → RowVerdicts TextUnsat → ForcesConvexNGon 299 8

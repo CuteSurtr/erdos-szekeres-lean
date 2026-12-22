@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Single concurrent heavy job per lane; the lanes share a 12 GiB ceiling.
+work=${L13_WORK:?set L13_WORK to the private artifact directory}
+lane=${1:?use build, light, tiny, cubes, rows, join, link or whole}
+shift
+case "$lane" in
+  build) cap=3; cpus=6-7; locks=(build) ;;
+  light) cap=3; cpus=8; locks=(cubes) ;;
+  tiny) cap=1; cpus=9; locks=(tiny) ;;
+  cubes) cap=4; cpus=8; locks=(cubes tiny) ;;
+  rows) cap=2; cpus=9; locks=(rows) ;;
+  join) cap=5; cpus=6-7; locks=(build rows) ;;
+  link) cap=8; cpus=6-7; locks=(build rows) ;;
+  whole) cap=12; cpus=6-9; locks=(build cubes rows tiny) ;;
+  *) exit 2 ;;
+esac
+mkdir -p "$work"
+for name in "${locks[@]}"; do
+  exec {lock_fd}>"$work/$name.lock"
+  flock -n "$lock_fd" || { echo "Lane $name already active" >&2; exit 75; }
+done
+ram_kib=$(awk '/MemAvailable:/ {print $2}' /proc/meminfo)
+disk_bytes=$(df -PB1 "$work" | awk 'NR==2 {print $4}')
+parent=$(systemctl --user show -p ControlGroup --value research20261217.slice)
+parent_stat=/sys/fs/cgroup$parent/memory.stat
+occupied=$(awk '$1 == "anon" || $1 == "kernel" || $1 == "shmem" {n+=$2} END {printf "%.0f", n}' "$parent_stat")
+if (( ram_kib < 28*1024*1024 || occupied >= 22*1024*1024*1024 || disk_bytes < 105*1024*1024*1024 )); then
+  echo "Admission paused at the memory or disk reserve" >&2
+  exit 75
+fi
+exec systemd-run --user --scope --quiet --expand-environment=no --slice=research20261217.slice \
+  -p "AllowedCPUs=$cpus" -p "MemoryMax=${cap}G" -p MemorySwapMax=0 \
+  -- taskset -c "$cpus" nice -n 10 ionice -c 3 "$@"

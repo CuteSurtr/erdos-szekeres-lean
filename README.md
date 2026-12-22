@@ -11,11 +11,20 @@ three on a line) contain n points in convex position; the convex polygon may con
   (10 November 2026, with a compact reflective checker; [record](experiments/omission-compact-checker-2026-11-05/README.md#10-november-2026-es8--310-is-lean-checked-compact-checker-unrefereed)).
   Octagon-free sets have at most 1 + 187 + 121 = 309 points. The proof builds on Michael Schroeder's omission method
   and catalogs ([attribution](#attribution-and-licence)); earlier Lean checks gave 317 down to 311.
-- **ES(8) ≤ 301.** `N857Geo.forces_301_of_verdicts` / `Res117.forces_301` (16 December 2026;
+- **ES(8) ≤ 287.** `ES8H3.esNumber_287_of_texts` (21 December 2026;
+  [record](experiments/es8-287-lean-2026-12-21/README.md)). **Lean-checked modulo 5,185 SAT verdicts**, all CERTIFIED: each formula has an LRAT proof accepted by cake_lpr and by a second checker
+  ([table](experiments/l13-formal-2026-12-17/evidence/verdicts.tsv)), and none is discharged inside Lean. The verdicts give
+  N(8,6,6) ≤ 54 and N(8,5,7) ≤ 42. The counting argument builds on the public
+  [math-rsi](https://github.com/lisresearchgroup/math-rsi) repository ([credit](experiments/es8-287-lean-2026-12-21/README.md#credit)).
+  Not reviewed by any person.
+- **ES(8) ≤ 300** (superseded by 287). `L13.esNumber_eight_le_300_short_of_texts` (17 December 2026;
+  [record](experiments/l13-formal-2026-12-17/README.md)). Lean-checked modulo the same 5,185 SAT verdicts, by the omission
+  method.
+- **ES(8) ≤ 301** (superseded by 300 and 287). `N857Geo.forces_301_of_verdicts` / `Res117.forces_301` (16 December 2026;
   [ES301N20261216](archive/es7-2026-10-19/results/ES301N20261216/README.md),
   [ES301ROWS20261216](archive/es7-2026-10-19/results/ES301ROWS20261216/README.md),
   [RES117LEAN20261216](archive/es7-2026-10-19/results/RES117LEAN20261216/README.md),
-  [N857LEAN20261216](archive/es7-2026-10-19/results/N857LEAN20261216/README.md)), superseding **ES(8) ≤ 302**.
+  [N857LEAN20261216](archive/es7-2026-10-19/results/N857LEAN20261216/README.md)), which superseded **ES(8) ≤ 302**.
   Computer-assisted and unrefereed: **Lean-checked modulo SAT verdicts** — Lean-checked `Res117.forces_301` (all
   208,118 leaves of the budget-36 residual tree, 10 new elementary omission rows, and `F(19)` from `N(8,5,7) ≤ 43` +
   Baek's `22`; **zero residual coupled-row SAT verdicts**), Lean-checked SAT-encoder geometric soundness & 100%
@@ -23,11 +32,8 @@ three on a line) contain n points in convex position; the convex polygon may con
   `cake_lpr`-certified `ES301N20261216`), Lean-checked `Base2650Valid` (`OmissionResidual32Bridge2650`), and
   Lean-checked `BalancedBound 182` (`E302ZZ.Final`, modulo `N66Bound 54`), modulo **CERTIFIED** `N66Bound 54`
   (`FORMAL20261122`: 105 `cake_lpr` cubes + 629 row certificates) and **CERTIFIED** `N857Bound 43` verdicts
-  (`ES301N20261216`: 96 `cake_lpr` cubes + 2,364 `cake_lpr` coupled rows). Also prepared: unconditional Lean-checked
-  521,403-leaf `Res116.excludes_2656_zero` and conditional `Res116.residual_bound_116` / `Res116.forces_300` modulo
-  `N857Bound 42` / `L = 13` verdicts ([RES116LEAN20261216](archive/es7-2026-10-19/results/RES116LEAN20261216/README.md);
-  `N(8,5,7) ≤ 42` is **not** yet certified in this commit, so ES(8) ≤ 300 is not claimed).
-- **ES(8) ≤ 302** (superseded by 301). `Combined.es302_verdicts` (26 November 2026; [record](archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md),
+  (`ES301N20261216`: 96 `cake_lpr` cubes + 2,364 `cake_lpr` coupled rows).
+- **ES(8) ≤ 302** (superseded). `Combined.es302_verdicts` (26 November 2026; [record](archive/es7-2026-10-19/results/FORMAL20261122/combined/REMAINS.md),
   [how to review it](REVIEW.md)). Lean-checked modulo 2,759 SAT verdicts certified by cake_lpr (each proof also
   accepted by a second checker: 2,654 by Lean core's LRAT checker, the 105 N66 cubes, since 30 November, by a streaming
   checker proved sound in Lean; on 16 December, [E3LEAN20261216](archive/es7-2026-10-19/results/E3LEAN20261216/README.md)
@@ -113,6 +119,9 @@ statements rest on dated literature searches ([14 October 2026](docs/RELATED_WOR
 [6 November 2026](archive/es7-2026-10-19/results/NOVELTY20261106/README.md)), not on a claim of priority. Baek and
 Balko's [*The Erdős–Szekeres Conjecture Revisited*](https://doi.org/10.1016/j.jcta.2026.106195) proves the
 conjectured threshold for split octagons and for decomposable sets, not for arbitrary point sets ([math.md §1.2](math.md#12-literature-comparison)).
+
+The public [math-rsi](https://github.com/lisresearchgroup/math-rsi) repository (archive of 20 November 2026) states a
+working bound **ES(8) ≤ 294**, which its authors mark as unreviewed. The ES(8) ≤ 287 argument here builds on its method.
 
 ## Attribution and licence
 
