@@ -1,6 +1,6 @@
 # SAT receipts and cube printer checks for ES(8)
 
-The receipt table binds all **5,185 ledger rows** to a cake_lpr success and a second-checker success. The rows identify **5,178 distinct CNF/LRAT pairs**. Eight N66 leaves share one pair. The native Lean printers reproduced the certified DIMACS byte count and SHA-256 for **all 97 N66 and 416 L13 descriptors** in the external archive, which is held by the author.
+The receipt table binds all **5,185 ledger rows** to a cake_lpr success and a second-checker success. The rows identify **5,178 distinct CNF/LRAT pairs**. Eight N66 leaves share one pair. The native Lean printers reproduced the certified DIMACS byte count and SHA-256 for **all 97 N66 and 416 L13 descriptors** in the accompanying external archive.
 
 | Ledger family | Verdict rows | Second checker | Cube descriptors in the external archive |
 |---|---:|---|---:|
