@@ -230,7 +230,7 @@ Bound & Checked by the Lean~4.24.0 kernel & External evidence and trust assumpti
 \endhead
 $\ES(8) \le 310$ &
 Core definitions; projective transfer; minimum-slope partition; balanced ($3{,}131$ rows) \& residual ($2{,}650$ rows) geometric row proofs; \lean{CompactChecker.checkF2\_sound}; all $7{,}048{,}218$ balanced + $437{,}579$ residual leaves ($7{,}485{,}797$ leaves total); standard axioms only. &
-Lean~4.24.0 kernel, Mathlib \texttt{f897ebcf}, definition fidelity (E5); SHA-256 (E6) pinning $9{,}384$ imported \texttt{.olean}s across a single-machine build (no separate \texttt{lean4checker} replay); budget-$64$ search trees not yet publicly deposited. \\
+Lean~4.24.0 kernel, Mathlib \texttt{f897ebcf}, definition fidelity (E5); SHA-256 (E6) pinning $9{,}384$ imported \texttt{.olean}s across a single-machine build (no separate \texttt{lean4checker} replay); budget-$64$ search trees held by the author, outside Git. \\
 \hline
 $\ES(8) \le 300$ &
 All geometric reductions; SAT encoder soundness for $N(8;6,6)$ and $N(8;5,7)$; exact cube covers ($105$ and $416$ leaves) and row distinctness ($4{,}035$); DIMACS render--parse round trip; E3 bridge for Lean core LRAT; Ferrers word deletion \& short residual ($\lfloor 9C/4\rfloor + 22$) and $521{,}403$-leaf \texttt{Res116} tree; $43{,}967{,}444$-leaf budget-$69$ balanced tree (\texttt{E302ZZ}); standard axioms only. &
@@ -251,7 +251,7 @@ For $\ES(8) \le 300$ and $\ES(8) \le 287$, the conditional Lean theorems reduce 
     (\texttt{n66-\allowbreak{}l15-\allowbreak{}rows/\allowbreak{}review/\allowbreak{}README.\allowbreak{}md}, lines 14--15) and the $416$ L13 cubes (\texttt{tools/\allowbreak{}bind\_\allowbreak{}cubes.\allowbreak{}py}).
     For the $4{,}035$ L13 rows, the public binding script compares digests. Section~\ref{sat:trust} reports
     a later direct comparison against the checker inputs from per-row logs in the research archive.
-    The N66 cube review includes five negative controls T1--T5. The $27$ I/O tests cover L12 and L13
+    The N66 cube binding records five negative controls T1--T5 (\texttt{archive/\allowbreak{}FORMAL20261122/\allowbreak{}n66-\allowbreak{}l15-\allowbreak{}rows/\allowbreak{}README.\allowbreak{}md}, line 59), and the review adds five more. The $27$ I/O tests cover L12 and L13
     golden inputs and malformed inputs.
   \item[E2 (External UNSAT verdicts).] Every formula has an LRAT proof accepted by \cakelpr{} (\texttt{s VERIFIED UNSAT}, verified in CakeML/HOL4) and by a second checker proved sound in Lean (\texttt{lrats} for the $105$ N66 cubes, \texttt{leanlrat}/\texttt{leanlrat2} for the $629$ N66 rows, and a streaming Lean-verified checker for the $4{,}451$ L13 formulas), all executed on the same Linux workstation. None of the $5{,}185$ refutations is replayed inside the Lean kernel.
   \item[E3 (Parser and semantic agreement).] That the external checker parses DIMACS text identically to \lean{EncB.parseDimacs} and uses equivalent satisfiability semantics to \lean{EncB.DimacsSatisfiable}. For Lean core's \texttt{leanlrat}/\texttt{leanlrat2}, E3 is \textbf{formally proved in Lean} (\texttt{archive/\allowbreak{}E3\allowbreak{}LEAN20261216}); for \texttt{lrats}, \lean{EncB.parseDimacs} is called directly inside the verified checker. For \cakelpr, E3 is \textbf{tested but not proved}, because \cakelpr's HOL4 parser source is outside this repository.

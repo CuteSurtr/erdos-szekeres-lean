@@ -77,17 +77,17 @@ The Ferrers boundary word of this profile is the \emph{outgoing word} of $v$.
 \begin{enumerate}
 \item \emph{Rows and sectors.} There are $126$ shifted rows, each consisting of $11$ words. At most $7$ points can
   have words in a given row. The four sectors distinguish points that start only a $7$-cup, only a $6$-cap,
-  both, or neither.
+  both, or neither. Counting incidences between points and rows, with coefficients that depend on the sector of each point, gives one equation; item 2 turns it into the \emph{budget identity}.
 \item \emph{Locks.} Points that end a $6$-cup and start both a $7$-cup and a $6$-cap are rigid: all their $7$-cups end
   at one point, the \emph{lock}, which is also the second point of all their $6$-caps. Locks let us compare the sector
-  sizes with $u$ and $T$ exactly.
+  sizes with $u$ and $T$ exactly, which gives the budget identity.
 \item \emph{Exchange.} A second count, over the $70$ incoming rows of a balanced subconfiguration built with the help
-  of the minimum-slope partition, trades lock points against the sectors.
+  of the minimum-slope partition, trades lock points against the sectors. This gives the \emph{exchange inequality}.
 \item \emph{Packing and reflection.} Every lock is preceded by five points of one sector, and the lock intervals of the
-  configuration and of its mirror image are disjoint. This gives a third inequality.
+  configuration and of its mirror image are disjoint. This gives the \emph{packing inequality}.
 \end{enumerate}
 
-Use weight $59$ on each budget identity, $12$ on each exchange inequality, and $1$ on the packing inequality.
+The budget identity and the exchange inequality hold for the configuration and for its mirror image. Use weight $59$ on each budget identity, $12$ on each exchange inequality, and $1$ on the packing inequality.
 Dropping the remaining nonnegative terms and dividing by $4$ gives
 \[
   177n\le 28{,}959+195u+118T .
