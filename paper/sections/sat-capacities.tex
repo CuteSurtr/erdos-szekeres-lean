@@ -1,0 +1,1043 @@
+\section{The finite SAT bounds \texorpdfstring{$N(8;6,6) \le 54$}{N(8;6,6) <= 54} and \texorpdfstring{$N(8;5,7) \le 42$}{N(8;5,7) <= 42}}\label{sat:sec}\label{sec:sat-inputs}
+
+The common geometric inputs for $\ES(8)\le287$ (Section~\ref{sec:h287}) and $\ES(8)\le300$ (Section~\ref{sec:composition}) are
+\[
+  N(8;6,6) \le 54 \qquad\text{and}\qquad N(8;5,7) \le 42.
+\]
+The first bound is Lean-checked modulo $734$ CERTIFIED verdicts ($105$ cube formulas and $629$
+row-certificate formulas). The second is Lean-checked modulo $4{,}451$ CERTIFIED verdicts ($416$ cube
+formulas and $4{,}035$ coupled-row formulas). The $5{,}185$ verdicts cover $5{,}178$ distinct CNF texts.
+A SAT solver tries to assign truth values so that all clauses hold. An UNSAT certificate proves that
+there is no such assignment. Here a \emph{row} proof shows that certain states cannot all occur.
+The \emph{cubes} split the remaining occupation choices into cases. Any configuration exceeding the
+claimed bound would satisfy all the rows and enter one of those cases. The refutations exclude them all.
+For a small version of the case split, see Section~\ref{sat:toy}.
+
+\subsection{State spaces and the four SAT families}\label{sat:defs}
+
+Use the conventions of Section~\ref{geo:sec}. An ordered configuration $p_0,\ldots,p_{n-1}$ has strictly
+increasing $x$-coordinates. For $i<j<k$, the nonzero determinant $\det(p_j-p_i,p_k-p_i)$ has sign
+$\chi(i,j,k)=+$ for a cup triple and $-$ for a cap triple. The $k-2$ consecutive triples determine a
+$k$-cup or $k$-cap by Lemma~\ref{geo:consecutive}.
+
+The bound $N(8;6,6)\le u$ means that every ordered octagon-free configuration with no $6$-cap and no
+$6$-cup has at most $u$ points. Likewise $N(8;5,7)\le C$ means that when the forbidden chains are
+a $5$-cap and a $7$-cup the bound is $C$. By Proposition~\ref{geo:symmetry}, vertical reflection
+$(x,y)\mapsto(x,-y)$ exchanges the chains, giving the equivalent bound $N(8;7,5)\le C$.
+
+For $0\le u<v<n$, write $d(u,v)$ for the pair label formed from the ending ranks of
+Definition~\ref{geo:def-config}. This is the label $\delta_B$ of Definition~\ref{omission:def-labels}, namely
+\[
+  d(u,v) = \bigl(E_-(u,v) - 1,\; E_+(u,v) - 1\bigr) \in \mathbb{Z}_{\ge 1}^2.
+\]
+Extending an attaining path by one vertex gives the strict growth law (\lean{ActualRanks.labels\_increasing}): for
+$0 \le u < v < w < n$,
+\begin{equation}\label{sat:growth}
+  \chi(u,v,w) = - \implies d_1(u,v) < d_1(v,w), \qquad
+  \chi(u,v,w) = + \implies d_2(u,v) < d_2(v,w).
+\end{equation}
+If the configuration avoids $a$-caps and $b$-cups, shortening an attained chain shows that $d(u,v)$ lies in the finite
+grid
+\[
+  G_{A,B} = \{1,\dots,A\} \times \{1,\dots,B\}, \qquad A = a - 2,\quad B = b - 2,
+\]
+namely $(A,B) = (4,4)$ for $N(8;6,6)$ (\lean{N66G15.label\_bounds6}) and $(A,B) = (3,5)$ for $N(8;5,7)$
+(\lean{N857Geo.label\_bounds57}).
+
+\begin{definition}[incoming states, profiles, and refined domains]\label{sat:states}
+The \emph{incoming state} of a vertex $v\in\{0,\dots,n-1\}$ is the down-set of Definition~\ref{omission:def-incoming} in $G_{A,B}$,
+\[
+  I(v) = \bigl\{(x,y) \in G_{A,B} : \exists u < v,\; x \le d_1(u,v) \text{ and } y \le d_2(u,v)\bigr\}.
+\]
+Equivalently, $I(v)$ is a Ferrers diagram inside $G_{A,B}$, specified by its nonincreasing tuple of column heights
+$f(v) = (f_1(v), \dots, f_A(v))$ with $B \ge f_1(v) \ge \dots \ge f_A(v) \ge 0$, where
+\[
+  f_x(v) = \max\bigl(\{0\} \cup \{d_2(u,v) : u < v,\; d_1(u,v) \ge x\}\bigr) \qquad (1 \le x \le A).
+\]
+There are $\binom{A+B}{A}$ such profiles:
+\begin{itemize}
+  \item for $(A,B) = (4,4)$, $V_{66}$ has $\binom{8}{4} = 70$ states indexed $0,\dots,69$ in increasing
+  $(\sum_x f_x,\, f)$ order (\lean{N66E15.stateList}, \lean{N66E15.stateListOk\_true});
+  \item for $(A,B) = (3,5)$, $V_{57}$ has $\binom{8}{3} = 56$ states indexed $0,\dots,55$ in increasing
+  $(\sum_x f_x,\, f)$ order (\lean{N857Enc.stateList}, \lean{N857Enc.stateList\_length}).
+\end{itemize}
+In both orderings, state $0$ is the empty diagram $(0,\dots,0)$ and state $1$ is the single-cell diagram
+$(1,0,\dots,0)$. For a profile $f$, write $\mathrm{cells}(f) = \{(x,y) \in G_{A,B} : y \le f_x\}$,
+$\mathrm{capH}(f) = |\{x : f_x > 0\}|$ (the number of nonempty columns), and $\mathrm{cupH}(f) = f_1$ (the height of
+the first column). For two states $s, t$, define the plain and refined directed domains by
+\begin{align*}
+  D(s \to t)  &= \mathrm{cells}(t) \setminus \mathrm{cells}(s), \\
+  D'(s \to t) &= \bigl\{(x,y) \in D(s \to t) : x \le \mathrm{capH}(s) + 1 \text{ and } y \le \mathrm{cupH}(s) + 1\bigr\},
+\end{align*}
+and write $\mathrm{can}(s,t)$ if $s \ne t$ and $D'(s \to t) \ne \emptyset$ (note that $D'(s \to s) = \emptyset$
+automatically).
+\end{definition}
+
+For $(A,B) = (4,4)$, the grid $G_{4,4}$ is square and transposition of Ferrers diagrams $f \mapsto f^{\mathsf T}$
+(where $(f^{\mathsf T})_y = |\{x : f_x \ge y\}|$) induces an involution $\tau \colon \{0,\dots,69\} \to \{0,\dots,69\}$
+with $16$ fixed points and $27$ disjoint $2$-cycles (\lean{N66E15.tauList}, \lean{N66E15.tauList\_spec}).
+
+\begin{lemma}[state separation, owner injectivity, and forced initial states]\label{sat:owners}
+Let $p_0, \dots, p_{n-1}$ be an ordered configuration avoiding $a$-caps and $b$-cups, and let $\iota(v)$ be the index
+of $f(v)$ in $V_{66}$ (for $(a,b)=(6,6)$) or $V_{57}$ (for $(a,b)=(5,7)$).
+\begin{enumerate}
+  \item For every $0 \le u < v < n$, $d(u,v) \in I(v) \setminus I(u)$. Hence $\iota$ is injective: distinct points
+  have distinct incoming states (\lean{N66G15.idxOf\_injective}, \lean{N857Geo.idxOf\_injective}).
+  \item If $n \ge 1$ then $\iota(0) = 0$; if $n \ge 2$ then $\iota(1) = 1$
+  (\lean{N66G15.idxOf\_zero}, \lean{N66G15.idxOf\_one}; \lean{N857Geo.idxOf\_zero}, \lean{N857Geo.idxOf\_one}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Membership $d(u,v) \in I(v)$ holds by definition. If $d(u,v) \in I(u)$, there exists $t < u$ with
+$d_1(t,u) \ge d_1(u,v)$ and $d_2(t,u) \ge d_2(u,v)$, contradicting~\eqref{sat:growth} regardless of the sign
+$\chi(t,u,v) \in \{-,+\}$. Thus $I(u) \ne I(v)$ for all $u < v$, giving injectivity of $\iota$ (proved in Lean via
+\lean{ActualRanks.balancedState\_injective}).
+
+(2) Vertex $0$ has no predecessor, so $I(0) = \emptyset$ and $\iota(0) = 0$. For vertex $1$, the only predecessor is
+$0$; the pair $(0,1)$ has no earlier vertex, so $E_-(0,1) = E_+(0,1) = 2$, $d(0,1) = (1,1)$, $f(1) = (1,0,\dots,0)$,
+and $\iota(1) = 1$.
+\end{proof}
+
+A state $s$ is \emph{occupied} if $s = \iota(v)$ for some $v < n$ (its unique \emph{owner}), and a \emph{hole}
+otherwise. By Lemma~\ref{sat:owners}, an $n$-point configuration occupies exactly $n$ states and leaves $|V| - n$
+holes, all in $\{2,\dots,|V|-1\}$ whenever $n \ge 2$. Table~\ref{sat:families} summarizes the four UNSAT formula
+families that close the two bounds.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}P{.15\linewidth}P{.11\linewidth}P{.23\linewidth}YP{.15\linewidth}@{}}
+\hline
+Bound & Family & What the formula tests & Role & Formulas (distinct texts) \\
+\hline
+$N(8;6,6)\le54$ & Cubes & $105$ branch cases & Exclude at most $15$ holes & $105$ ($98$) \\
+$N(8;6,6)\le54$ & Rows & $421$ templates and $208$ cores & Justify $10{,}859$ local restrictions & $629$ ($629$) \\
+$N(8;5,7)\le42$ & Cubes & $416$ branch cases & Exclude at most $13$ holes & $416$ ($416$) \\
+$N(8;5,7)\le42$ & Rows & One support per formula & Exclude simultaneous occupation of its states & $4{,}035$ ($4{,}035$) \\
+\hline
+Total & & & & $5{,}185$ ($5{,}178$) \\
+\hline
+\end{tabularx}
+\caption{Each row formula forbids a local occupation pattern. The cube formulas exclude all cases with
+at most $70-55=15$ or $56-43=13$ holes, respectively. Eight of the $105$ first-family leaves share a
+trimmed text, giving $105-7=98$ distinct texts.}
+\label{sat:families}
+\end{table}
+\noindent The repeated text comes from symmetry breaking.\footnote{The eight leaves
+\texttt{c15\_h??o?h} set $\mathrm{sel}[25]=\mathrm F$, $\mathrm{sel}[29]=\mathrm T$ and
+$\mathrm{sel}[37]=\mathrm F$. The ordering clause for $(32,37)$ forces $\mathrm{sel}[32]=\mathrm F$.
+Both members of this pair are now false, so its agreement clause forces $\mathrm{sbe}(0)$.
+The ordering clause for $(29,25)$ then contradicts the given truth values. These are the three reverse unit propagation steps. Trimming gives the same $112$-byte CNF text
+in each case.}
+
+\subsection{Variables and clause families}\label{sat:vars}
+
+In DIMACS a formula is a finite list of clauses, each a finite list of nonzero integers.
+A positive integer names a variable, and a negative integer names its negation. An assignment satisfies
+a clause if it makes at least one of its literals true. It satisfies the formula if it satisfies every clause.
+Each encoder assigns distinct consecutive numbers $1,\dots,\nu_{\max}$ to its allocated atoms in a fixed order.
+For the $N(8;6,6)$ cube encoder and both $N(8;5,7)$ encoders, unallocated atoms receive numbers above
+the header range, and decoding recovers the assigned truth values. For the $N(8;6,6)$ row certificates,
+injectivity on well-formed atoms requires $t.n\le32$. All $629$ certificates meet the size and
+well-formedness conditions. Thus a truth assignment satisfying each structured clause gives a satisfying
+DIMACS assignment.\footnote{The allocation function is \lean{EncB.numberMap}. The decoding facts are
+\lean{N66E15.decodeNum\_num}, \lean{N857Enc.decodeNum\_num} and \lean{N857Enc.subDecodeNum\_num}.
+For row certificates use \lean{N66R15Enc.code\_inj} and \lean{N66R15Enc.dimacsSat\_of\_meaning}.}
+
+A unit clause has one literal. In a displayed disjunction, $[\ell]_{\mathcal P}$ includes the literal
+$\ell$ when the condition $\mathcal P$ holds and omits it otherwise. A selector $\mathrm{sel}[s]$
+says that state $s$ has an owner. A guard $\neg\mathrm{sel}[s]$ makes a geometric clause hold
+automatically when that owner does not exist. We use the following shorthand in all four encoders.
+\begin{itemize}
+  \item For distinct indices $u, v$, write $\mathrm{bef}(u,v)$ for $+\mathrm{before}(u,v)$ when $u < v$ and
+  $-\mathrm{before}(v,u)$ when $u > v$. Its geometric meaning is ``the owner of $u$ lies strictly left of the owner of
+  $v$.''
+  \item For distinct indices $a, b, c$, let $(i,j,k)$ be $(a,b,c)$ sorted in ascending order and let $\pi$ be the
+  parity of the sorting permutation. Write $\mathrm{ori}(a,b,c)$ for $+\mathrm{orient}(i,j,k)$ if $\pi$ is even and
+  $-\mathrm{orient}(i,j,k)$ if $\pi$ is odd. Its geometric meaning is ``the owners of $(a,b,c)$, in that order, have
+  positive orientation determinant.''
+  \item For $u \ne v$ and threshold $k$, write $\mathrm{cap}_{\ge}(u,v,k)$ and $\mathrm{cup}_{\ge}(u,v,k)$ for the
+  variables indexed by $(\min(u,v),\max(u,v),k)$ (order-symmetric in $u,v$). Their geometric meaning is ``the cap
+  (respectively, cup) label coordinate of the $x$-sorted pair of owners of $\{u,v\}$ is at least $k$.''
+  \item Given a Boolean pattern $b = (b_0,b_1,b_2,b_3)$ and literal $\ell$, write $\mathrm{flip}(b_r,\ell)$ for
+  $\neg\ell$ if $b_r = \mathrm{true}$ and $\ell$ if $b_r = \mathrm{false}$. Let $\mathsf{BAD}_4$ be the eight $4$-bit
+  patterns in $\{\mathrm{false},\mathrm{true}\}^4$ having at least two sign changes:
+  $(\mathrm{F},\mathrm{F},\mathrm{T},\mathrm{F})$, $(\mathrm{F},\mathrm{T},\mathrm{F},\mathrm{F})$,
+  $(\mathrm{F},\mathrm{T},\mathrm{F},\mathrm{T})$, $(\mathrm{F},\mathrm{T},\mathrm{T},\mathrm{F})$,
+  $(\mathrm{T},\mathrm{F},\mathrm{F},\mathrm{T})$, $(\mathrm{T},\mathrm{F},\mathrm{T},\mathrm{F})$,
+  $(\mathrm{T},\mathrm{F},\mathrm{T},\mathrm{T})$, $(\mathrm{T},\mathrm{T},\mathrm{F},\mathrm{T})$.
+  \item For a triple of distinct states $(a,b,c)$, let $\mathrm{TT}_{\mathrm{plain}}(a,b,c)$ (for $N(8;6,6)$,
+  \lean{N66E15.ttF}) and $\mathrm{TT}_{\mathrm{ref}}(a,b,c)$ (for $N(8;5,7)$, \lean{N857Enc.ttF}) denote the six-order
+  forced-positive test: for each of the six permutations $(p,q,r)$ of $(a,b,c)$ with parity $\pi$, if the three
+  directed domains $(p\to q)$, $(q\to r)$, $(p\to r)$ are all nonempty (using $D$ for $\mathrm{TT}_{\mathrm{plain}}$
+  and $D'$ for $\mathrm{TT}_{\mathrm{ref}}$), then
+  \[
+    \max d_c(q \to r) \le \min d_c(p \to q),
+  \]
+  where the subscript $c$ in this display indexes a coordinate of a cell in the indicated domain.
+  Take the maximum or minimum over all cells in that domain. Use coordinate $1$ (cap) when $\pi$ is even
+  and coordinate $2$ (cup) when $\pi$ is odd. The later subscripts in $\mathrm{mx}_0$ and $\mathrm{mx}_1$ refer to the cap and cup coordinates, respectively.
+\end{itemize}
+
+\subsubsection{The \texorpdfstring{$N(8;6,6) \le 54$}{N(8;6,6) <= 54} cube encoder}\label{sat:n66cube}
+
+The cube encoder operates on the $70$ states $V_{66} = \{0,\dots,69\}$ and allocates $1{,}647{,}847$ header variables
+across the $12$ constructors of \lean{N66E15.Atom} (\lean{N66E15.nvHeader}):
+\begin{enumerate}
+  \item Selectors $\mathrm{sel}[s]$ ($0 \le s < 70$): state $s$ is occupied. Every geometric clause over states
+  $s_1,\dots,s_m$ carries the occupancy guards $\neg\mathrm{sel}[s_1],\dots,\neg\mathrm{sel}[s_m]$, so the clause is
+  vacuously satisfied whenever any participating state is a hole.
+  \item Order $\mathrm{before}(i,j)$ ($0 \le i < j < 70$): owner of $i$ precedes owner of $j$.
+  \item Label thresholds $\mathrm{capGe}(i,j,k)$, $\mathrm{cupGe}(i,j,k)$ ($0 \le i < j < 70$, $k \in \{2,3,4\}$):
+  unary thermometer encoding of $d(u,v) \in \{1,2,3,4\}^2$.
+  \item Orientations $\mathrm{orient}(i,j,k)$ ($0 \le i < j < k < 70$): positive orientation of owners in state-index
+  order. (Variables $\mathrm{convex}(i,j,k,l)$ are also allocated to preserve numbering parity with the generator, but
+  occur in no cube clause.)
+  \item Chain witnesses $\mathrm{chC}(k,a,b,c)$, $\mathrm{chU}(k,a,b,c)$ ($k \in \{3,4,5\}$,
+  $\mathrm{can}(a,b) \land \mathrm{can}(b,c) \land \mathrm{can}(a,c)$): a $k$-cap (respectively, $k$-cup) starts at
+  the owner of $a$ and ends with the pair of owners $(b,c)$.
+  \item Endpoint flags $\mathrm{ce}(p,q)$, $\mathrm{ue}(p,q)$: a $5$-cap (respectively, $5$-cup) runs from the owner
+  of $p$ to the owner of $q$.
+  \item Hole counter auxiliaries $\mathrm{cnt}(a,j)$ ($1 \le a \le 67$, $1 \le j \le 15$, restricted to the reachable
+  diamond $j \le a$ and $15 - j \le 67 - a$; $795$ variables): at least $j$ of the states $\{2,\dots,a+1\}$ are holes.
+  \item Symmetry-breaking prefixes $\mathrm{sbe}(j)$ ($0 \le j \le 25$): the first $j + 1$ pairs in the fixed ordered
+  list of $27$ disjoint $\tau$-pairs \lean{N66E15.sbPairs} $= ((s_0,t_0),\dots,(s_{26},t_{26}))$ (with
+  $t_r = \tau(s_r) \ne s_r$) agree in occupancy.
+\end{enumerate}
+
+The universal clause list \lean{N66E15.fullS R c} for a row list $R$ and leaf cube $c$ consists of eleven clause
+families (\lean{N66E15.Clauses}):
+\begin{enumerate}
+  \item Fixed states (\lean{fixedUnits}): unit clauses $+\mathrm{sel}[0]$ and $+\mathrm{sel}[1]$.
+  \item Cube units (\lean{cubeUnit}): for each $(s,b) \in c$, the unit $+\mathrm{sel}[s]$ if $b = \mathrm{true}$ and
+  $-\mathrm{sel}[s]$ if $b = \mathrm{false}$.
+  \item Directed pair domains (\lean{pairClauses}): for each ordered pair $u \ne v$, if $\neg\mathrm{can}(u,v)$ then
+  $(\neg\mathrm{bef}(u,v) \lor \neg\mathrm{sel}[u] \lor \neg\mathrm{sel}[v])$; otherwise, for each cell
+  $(a,b) \in \{1,\dots,4\}^2 \setminus D'(u \to v)$, the clause forbidding $d(u,v) = (a,b)$ whenever $u$ precedes $v$:
+  \[
+\begin{aligned}
+ &\neg\mathrm{bef}(u,v)
+    \lor \underbrace{[\neg\mathrm{cap}_{\ge}(u,v,a)]_{a\ge 2} \lor [\mathrm{cap}_{\ge}(u,v,a+1)]_{a\le 3}}_{\text{cap coord} \ne a}
+    \\ &\quad{}\lor \underbrace{[\neg\mathrm{cup}_{\ge}(u,v,b)]_{b\ge 2} \lor [\mathrm{cup}_{\ge}(u,v,b+1)]_{b\le 3}}_{\text{cup coord} \ne b}
+    \lor \neg\mathrm{sel}[u] \lor \neg\mathrm{sel}[v].
+\end{aligned}
+\]
+  \item Forced orientations (\lean{posClauses}): for $i < j < k$, if $\mathrm{TT}_{\mathrm{plain}}(i,j,k)$ then
+  $(+\mathrm{orient}(i,j,k) \lor \neg\mathrm{sel}[i] \lor \neg\mathrm{sel}[j] \lor \neg\mathrm{sel}[k])$; else if
+  $\mathrm{TT}_{\mathrm{plain}}(i,k,j)$ then
+  $(-\mathrm{orient}(i,j,k) \lor \neg\mathrm{sel}[i] \lor \neg\mathrm{sel}[k] \lor \neg\mathrm{sel}[j])$.
+  \item Threshold monotonicity (\lean{threshClauses}): for $i < j$ and $k \in \{2,3\}$,
+  $(\neg\mathrm{cap}_{\ge}(i,j,k+1) \lor \mathrm{cap}_{\ge}(i,j,k) \lor \neg\mathrm{sel}[i] \lor \neg\mathrm{sel}[j])$
+  and the analogous cup clause.
+  \item Transitivity, growth with ceiling, and $3$-chain starts (\lean{tripleClauses}): for distinct $(a,b,c)$ with
+  $\mathrm{can}(a,b) \land \mathrm{can}(b,c)$ and guard $G_{abc} = \neg\mathrm{sel}[a] \lor \neg\mathrm{sel}[b] \lor \neg\mathrm{sel}[c]$:
+  \begin{itemize}
+    \item transitivity: $\neg\mathrm{bef}(a,b) \lor \neg\mathrm{bef}(b,c) \lor \mathrm{bef}(a,c) \lor G_{abc}$;
+    \item if also $\mathrm{can}(a,c)$: for each $k \in \{1,2,3,4\}$, the cap-growth clause
+    $\neg\mathrm{bef}(a,b) \lor \neg\mathrm{bef}(b,c) \lor \mathrm{ori}(a,b,c) \lor [\neg\mathrm{cap}_{\ge}(a,b,k)]_{k \ge 2} \lor [\mathrm{cap}_{\ge}(b,c,k+1)]_{k \le 3} \lor G_{abc}$
+    (at $k = 4$, no upper literal is emitted, forbidding $d_1(a,b) = 4$ with a cap triple $(a,b,c)$ and thus excluding
+    $6$-caps) and the symmetric cup-growth clause with $\neg\mathrm{ori}(a,b,c)$ (excluding $6$-cups at $k = 4$);
+    \item $3$-chain starts: $\neg\mathrm{bef}(a,b) \lor \neg\mathrm{bef}(b,c) \lor \mathrm{ori}(a,b,c) \lor \mathrm{chC}(3,a,b,c) \lor G_{abc}$
+    and $\neg\mathrm{bef}(a,b) \lor \neg\mathrm{bef}(b,c) \lor \neg\mathrm{ori}(a,b,c) \lor \mathrm{chU}(3,a,b,c) \lor G_{abc}$.
+  \end{itemize}
+  \item Endpoint links and octagon exclusion (\lean{ceueClauses}): for every $\mathrm{can}$-triple $(p,u,q)$,
+  $(\neg\mathrm{chC}(5,p,u,q) \lor \mathrm{ce}(p,q) \lor G_{puq})$ and
+  $(\neg\mathrm{chU}(5,p,u,q) \lor \mathrm{ue}(p,q) \lor G_{puq})$, and once per pair $(p,q)$ having such a midpoint,
+  $(\neg\mathrm{ce}(p,q) \lor \neg\mathrm{ue}(p,q) \lor \neg\mathrm{sel}[p] \lor \neg\mathrm{sel}[q])$ (forbidding
+  a $5$-cap and a $5$-cup sharing endpoints $(p,q)$).
+  \item Quadruple packets and chain steps (\lean{quadStream}, lazily activated in runtime CNFs): for each distinct
+  quadruple $(a,b,c,d)$ with $\mathrm{can}(x,y)$ for all $6$ forward pairs (\lean{okQuad}) and guard
+  $G_{abcd} = \neg\mathrm{sel}[a] \lor \neg\mathrm{sel}[b] \lor \neg\mathrm{sel}[c] \lor \neg\mathrm{sel}[d]$:
+  \begin{itemize}
+    \item Signotope packets ($8$ clauses, one per $b\in\mathsf{BAD}_4$). Here $b_0,\ldots,b_3$
+    are bits of the forbidden pattern. The unindexed $b$ in an orientation or order literal is the second state of the quadruple. The clause is
+    $\neg\mathrm{bef}(a,b) \lor \neg\mathrm{bef}(b,c) \lor \neg\mathrm{bef}(c,d) \lor \mathrm{flip}(b_0,\mathrm{ori}(a,b,c)) \lor \mathrm{flip}(b_1,\mathrm{ori}(a,b,d)) \lor \mathrm{flip}(b_2,\mathrm{ori}(a,c,d)) \lor \mathrm{flip}(b_3,\mathrm{ori}(b,c,d)) \lor G_{abcd}$;
+    \item chain extensions ($4$ clauses, $k \in \{3,4\}$):
+    $\neg\mathrm{chC}(k,a,b,c) \lor \neg\mathrm{bef}(c,d) \lor \mathrm{ori}(b,c,d) \lor \mathrm{chC}(k+1,a,c,d) \lor G_{abcd}$
+    and the symmetric cup step with $\neg\mathrm{ori}(b,c,d)$ and $\mathrm{chU}$.
+  \end{itemize}
+  \item Demand-one rows (\lean{rowClause}): for each $T \in R$, the clause $\bigvee_{s \in T} \neg\mathrm{sel}[s]$.
+  \item Sequential hole counter at bound $15$ (\lean{cardClauses}, $1{,}628$ clauses): setting
+  $x_i = \neg\mathrm{sel}[i+1]$ for $1 \le i \le 68$, the PySAT sequential counter emits base clauses
+  $(\neg x_a \lor \mathrm{cnt}(a,1))$ ($1 \le a \le 53$), transfer clauses $(\neg\mathrm{cnt}(a,j) \lor \mathrm{cnt}(a+1,j))$,
+  increment clauses $(\neg x_{a+1} \lor \neg\mathrm{cnt}(a,j) \lor \mathrm{cnt}(a+1,j+1))$ for $j < 15$, and overflow
+  clauses $(\neg x_{a+1} \lor \neg\mathrm{cnt}(a,15))$ ($15 \le a \le 67$), asserting that at most $15$ of the states
+  $\{2,\dots,69\}$ are holes.
+  \item Lex-leader symmetry breaking (\lean{sbClauses}, $79$ clauses): for $j = 0,\dots,26$ and pair
+  $(s_j, t_j) = \text{\lean{N66E15.sbPairs}}[j]$ with prefix guard $g_j = [\neg\mathrm{sbe}(j-1)]_{j > 0}$, the ordering
+  clause $(g_j \lor \neg\mathrm{sel}[s_j] \lor \mathrm{sel}[t_j])$ and (for $j < 26$) the two agreement clauses
+  $(g_j \lor \neg\mathrm{sel}[s_j] \lor \neg\mathrm{sel}[t_j] \lor \mathrm{sbe}(j))$ and
+  $(g_j \lor \mathrm{sel}[s_j] \lor \mathrm{sel}[t_j] \lor \mathrm{sbe}(j))$.
+\end{enumerate}
+
+\subsubsection{The \texorpdfstring{$N(8;6,6) \le 54$}{N(8;6,6) <= 54} row-certificate encoder}\label{sat:n66row}
+
+A row certificate (\lean{N66R15Enc.Cert}) tests whether $n \le 32$ occupied positions $\{0,\dots,n-1\}$ can
+simultaneously appear in an $N(8;6,6)$ configuration. Because every position is occupied, there are no $\mathrm{sel}$
+variables or occupancy guards. The encoder allocates four atom families (\lean{N66R15Enc.Atom}):
+$\mathrm{bef}(i,j)$ ($i < j$), $\mathrm{ge}(\mathrm{cup},i,j,k)$ ($i < j$, $k \in \{2,3,4\}$), $\mathrm{ori}(i,j,k)$
+($i < j < k$), and $\mathrm{cvx}(i,j,k,l)$ ($i < j < k < l$: ``the four owners at positions $i,j,k,l$ are in convex
+position''). Constant thresholds ($k \le 1$ true, $k \ge 5$ false) are folded away by \lean{N66R15Enc.finClause}.
+
+The formula \lean{N66R15Enc.certCnf t} has six static (state-independent) clause families (S1)--(S6) and three
+state-dependent test families (T1)--(T3) (\lean{N66R15Enc.cls3}):
+\begin{itemize}
+  \item (S1) Thresholds (\lean{N66R15Enc.threshCls}): $\neg\mathrm{ge}(c,i,j,k+1) \lor \mathrm{ge}(c,i,j,k)$ for
+  $k \in \{2,3\}$.
+  \item (S2)--(S3) Transitivity and growth with ceiling (\lean{N66R15Enc.tripCls}): over all ordered triples of
+  distinct positions $(a,b,c)$, transitivity of $\mathrm{bef}$ and cap/cup growth for $k \in \{1,2,3,4\}$ (folding
+  $\mathrm{ge}(k+1)$ to $\mathrm{false}$ at $k=4$, excluding $6$-caps and $6$-cups).
+  \item (S4) Signotope packets (\lean{N66R15Enc.packetCls}). For each permutation $(q_0,q_1,q_2,q_3)$
+  of a $4$-subset, eight clauses exclude $\mathsf{BAD}_4$ when the owners satisfy
+  $\mathrm{bef}(q_0,q_1)\land\mathrm{bef}(q_1,q_2)\land\mathrm{bef}(q_2,q_3)$. Each clause contains the
+  negations of these three order literals.
+  \item (S5) Four-point convexity definition (\lean{N66R15Enc.cvxDefCls}): for each sorted $4$-tuple $a < b < c < d$,
+  define the Boolean predicate $\mathrm{convexFrom}(x,y,z,w)$ to hold iff exactly two of $x, \neg y, z, \neg w$ are
+  true. The $16$ truth-table clauses force
+  \[
+    \mathrm{cvx}(a,b,c,d) \iff
+    \mathrm{convexFrom}\bigl(\mathrm{ori}(a,b,c),\,\mathrm{ori}(a,b,d),\,\mathrm{ori}(a,c,d),\,\mathrm{ori}(b,c,d)\bigr).
+  \]
+  \item (S6) No-octagon clauses (\lean{N66R15Enc.octCls}): for each listed $8$-subset $e$ (or every $8$-subset of
+  $\{0,\dots,n-1\}$ when the list is \lean{none}), the $70$-literal clause
+  \[
+    \bigvee_{\substack{\{a,b,c,d\} \subset e \\ a < b < c < d}} \neg\mathrm{cvx}(a,b,c,d),
+  \]
+  asserting that not all $4$-subsets of $e$ are convex.
+  \item (T1)--(T3) Tests (\lean{N66R15Enc.Test.E}, \lean{Test.D}, \lean{Test.P}):
+  \begin{itemize}
+    \item $E(u,v)$ emits the unit clause $\neg\mathrm{bef}(u,v)$;
+    \item $D(u,v,a,b)$ (with $a, b \in \{1,\dots,4\}$) emits
+    $\neg\mathrm{bef}(u,v) \lor [\neg\mathrm{cap}_{\ge}(u,v,a)]_{a\ge 2} \lor [\mathrm{cap}_{\ge}(u,v,a+1)]_{a\le 3} \lor [\neg\mathrm{cup}_{\ge}(u,v,b)]_{b\ge 2} \lor [\mathrm{cup}_{\ge}(u,v,b+1)]_{b\le 3}$;
+    \item $P(p,q,r)$ emits the unit clause $+\mathrm{ori}(p,q,r)$.
+  \end{itemize}
+\end{itemize}
+A \emph{core} certificate (\lean{N66R15Enc.Cert.core S octs}) fixes a concrete state list $S$ and emits
+\lean{N66R15Enc.allTests S} (all valid $E, D$ from $D'$ and all valid $P$ from $\mathrm{TT}_{\mathrm{plain}}$). A
+\emph{template} certificate (\lean{N66R15Enc.Cert.tmpl n tests octs}) omits the state list and retains only a small
+subset of tests, allowing one UNSAT formula to be transported to many state supports.
+
+\subsubsection{The \texorpdfstring{$N(8;5,7) \le 42$}{N(8;5,7) <= 42} cube encoder}\label{sat:n857cube}
+
+The cube encoder operates on the $56$ states $V_{57} = \{0,\dots,55\}$ with hole budget $L_{\mathrm{stop}} = 13$
+and uses $85{,}749$ variables, compared with
+$85{,}708$ at $L_{\mathrm{stop}}=12$. Since $5\ne7$, vertical reflection changes the forbidden chains,
+so this encoder has no symmetry-breaking clauses. It adds variables for outer-corner attainment and
+for exact-level chains, in which successive edge labels on the relevant coordinate are $1,2,\ldots$.
+A reachability calculation selects the chain variables to include.
+
+For each state $t \in V_{57}$ with profile $f = (f_1,f_2,f_3)$, an \emph{outer corner} of $t$ is a cell
+$(a+1, b) \in G_{3,5}$ ($a \in \{0,1,2\}$) with $b = f_{a+1} > 0$ such that either $a = 2$ or $f_{a+2} < b$. A state
+$p$ satisfies \lean{N857Enc.isStart} if $f_1(p) < 5$ and $f_3(p) = 0$; a state $q$ satisfies \lean{N857Enc.isEnd} if
+$f_1(q)=5$ and $f_3(q)\ge1$. Working forwards and backwards from the possible endpoints gives flags
+$\mathrm{capOk}(p,k,u)$ ($1\le k\le4$), $\mathrm{cupOk}(p,k,u)$ ($1\le k\le6$), and $\mathrm{jointPair}(p,q)$.
+These record possible intermediate states and common endpoints for exact-level $4$-caps and $6$-cups.
+The flags control which clauses are written. Omitting a clause can only make a formula easier to satisfy,
+as the soundness proof in Section~\ref{sat:sound} explains. The $11$ types of Boolean atoms are as follows.
+\begin{enumerate}
+  \item $\mathrm{sel}[s]$ ($0 \le s < 56$), $\mathrm{bef}(i,j)$ ($i < j$), $\mathrm{ori}(a,b,c)$ ($a < b < c$);
+  \item $\mathrm{capGe}(i,j,k)$ ($k \in \{2,3\}$) and $\mathrm{cupGe}(i,j,k)$ ($k \in \{2,3,4,5\}$) for $i < j$;
+  \item Outer-corner witnesses $\mathrm{cw}(t, c_a, c_b, s)$ for each outer corner $(c_a,c_b)$ of $t \ge 1$ and state
+  $s \ne t$ with $\mathrm{can}(s,t)$ and $(c_a,c_b) \in D'(s \to t)$: ``the owner $u$ of $s$ precedes the owner $v$ of
+  $t$ and attains $d(u,v) = (c_a,c_b)$'';
+  \item Exact-level chains $\mathrm{chC}(k,a,b,c)$ ($k \in \{3,4\}$, guarded by \lean{N857Enc.hasCvar}) and
+  $\mathrm{chU}(k,a,b,c)$ ($k \in \{3,4,5,6\}$, guarded by \lean{N857Enc.hasUvar}): there is a $k$-cap (respectively,
+  $k$-cup) from the owner of $a$ ending at the owners of $(b,c)$ whose consecutive edges have exact cap (respectively,
+  cup) label coordinates $1, 2, \dots, k - 1$ (\lean{N857Geo.ExactSEPath});
+  \item Exact-level endpoint flags $\mathrm{ce}(p,q)$, $\mathrm{ue}(p,q)$ (allocated when $\mathrm{jointPair}(p,q)$
+  holds and a matching final chain variable exists): an exact-level $4$-cap (respectively, $6$-cup) runs from the owner
+  of $p$ to the owner of $q$;
+  \item Sinz sequential counter $\mathrm{sc}(i,j)$ ($0 \le i \le 53$, $1 \le j \le \min(i+1, L_{\mathrm{stop}}+1)$):
+  at least $j$ of the states $\{2,\dots,i+2\}$ are holes.
+\end{enumerate}
+
+For a hole budget $L_{\mathrm{stop}}$, row list $R$, and cube $c$, the universal clause list \lean{N857Enc.fullS Lstop R c}
+has the eleven families below. Pair, triple, quadruple and endpoint clauses carry occupancy guards for their
+participating states. A corner-witness implication is guarded by $\neg\mathrm{cw}(t,c_a,c_b,s)$, and the
+disjunction requiring a witness is guarded by $\neg\mathrm{sel}[t]$.
+\begin{enumerate}
+  \item Fixed states (\lean{fixedClauses}): $+\mathrm{sel}[0]$, $+\mathrm{sel}[1]$.
+  \item Cube units (\lean{cubeClauses}): signed selector units of $c$.
+  \item Refined pair domains (\lean{pairClauses}): for $u \ne v$, if $\neg\mathrm{can}(u,v)$ then forbid
+  $\mathrm{bef}(u,v)$; otherwise, let $[\mathrm{mn}_0,\mathrm{mx}_0] \times [\mathrm{mn}_1,\mathrm{mx}_1]$ be the
+  bounding box of $D'(u \to v)$, emit bounding-box inequalities forcing $d_1(u,v) \in [\mathrm{mn}_0,\mathrm{mx}_0]$
+  and $d_2(u,v) \in [\mathrm{mn}_1,\mathrm{mx}_1]$ whenever $\mathrm{bef}(u,v)$, and emit one exclusion clause for
+  each interior hole $(a,b) \in ([\mathrm{mn}_0,\mathrm{mx}_0] \times [\mathrm{mn}_1,\mathrm{mx}_1]) \setminus D'(u \to v)$.
+  \item Threshold monotonicity (\lean{monoClauses}): $\mathrm{cap}_{\ge}(i,j,3) \to \mathrm{cap}_{\ge}(i,j,2)$ and
+  $\mathrm{cup}_{\ge}(i,j,k+1) \to \mathrm{cup}_{\ge}(i,j,k)$ ($k \in \{2,3,4\}$).
+  \item Outer-corner attainment (\lean{cornerClauses}): for each state $t \ge 1$ and each outer corner $(c_a,c_b)$ of
+  $t$, let $W$ be the list of states $s \ne t$ with $\mathrm{can}(s,t)$ and $(c_a,c_b) \in D'(s \to t)$. Emit the
+  disjunction $(\neg\mathrm{sel}[t] \lor \bigvee_{s \in W} \mathrm{cw}(t,c_a,c_b,s))$, together with implication
+  clauses (\lean{cornerWitClauses}) stating that $\mathrm{cw}(t,c_a,c_b,s)$ implies $\mathrm{sel}[s]$,
+  $\mathrm{bef}(s,t)$, and $d(s,t) = (c_a,c_b)$ (omitting any bound already implied by $\mathrm{mn}/\mathrm{mx}$).
+  \item Forced orientations (\lean{ttClauses}): for $a < b < c$, if $\mathrm{TT}_{\mathrm{ref}}(a,b,c)$ then force
+  $+\mathrm{ori}(a,b,c)$; if $\mathrm{TT}_{\mathrm{ref}}(a,c,b)$ then force $-\mathrm{ori}(a,b,c)$.
+  \item Triples, growth with ceiling, exact-level bounds, and $k = 3$ bases (\lean{tripleClauses}): for
+  $\mathrm{can}(a,b) \land c \ne a \land \mathrm{can}(b,c)$:
+  \begin{itemize}
+    \item transitivity of $\mathrm{bef}$;
+    \item if also $\mathrm{can}(a,c)$: cap growth ($k \in \{1,2,3\}$, ceiling at $k = 3$ excluding $5$-caps) and cup
+    growth ($k \in \{1,\dots,5\}$, ceiling at $k = 5$ excluding $7$-cups), skipping clauses made redundant by
+    $\mathrm{mn}/\mathrm{mx}$;
+    \item when $\mathrm{can}(a,c)$ and \lean{N857Enc.isStart}$(a)$ also hold, the encoder adds bounds and bases
+    for each chain variable admitted by \lean{hasCvar} or \lean{hasUvar}. The bounds make
+    $\mathrm{chC}(k,a,b,c)$ imply $d_1(b,c)=k-1$ for $k\in\{3,4\}$, and $\mathrm{chU}(k,a,b,c)$ imply
+    $d_2(b,c)=k-1$ for $k\in\{3,4,5,6\}$. The $k=3$ cap base is
+    \[
+\begin{aligned}
+ &\neg\mathrm{bef}(a,b) \lor \neg\mathrm{bef}(b,c) \lor \mathrm{ori}(a,b,c) \lor \mathrm{chC}(3,a,b,c)
+      \\ &\quad{}\lor [\mathrm{cap}_{\ge}(a,b,2)]_{\mathrm{mx}_0(a,b)\ge 2} \lor [\mathrm{cap}_{\ge}(b,c,3)]_{\mathrm{mx}_0(b,c)\ge 3} \lor G_{abc}
+\end{aligned}
+\]
+    (meaning: if $(a,b,c)$ is a cap triple with $d_1(a,b) = 1$ and $d_1(b,c) = 2$, then $\mathrm{chC}(3,a,b,c)$ holds),
+    and the analogous base clause for $\mathrm{chU}(3,a,b,c)$.
+  \end{itemize}
+  \item Endpoint links and octagon exclusion (\lean{endpointClauses}). For a feasible ordered triple $(p,u,q)$
+  with $\mathrm{jointPair}(p,q)$, the encoder links each available final chain variable to its endpoint flag. The links are
+  $\mathrm{chC}(4,p,u,q)\to\mathrm{ce}(p,q)$ and $\mathrm{chU}(6,p,u,q)\to\mathrm{ue}(p,q)$, with occupancy
+  guards on $p,u,q$. When \lean{hasCE} and \lean{hasUE} both hold, it emits
+  $\neg\mathrm{sel}[p]\lor\neg\mathrm{sel}[q]\lor\neg\mathrm{ce}(p,q)\lor\neg\mathrm{ue}(p,q)$.
+  \item Coupled rows (\lean{rowClauses}): $\bigvee_{s \in T} \neg\mathrm{sel}[s]$ for each $T \in R$.
+  \item Sinz hole counter and budget unit (\lean{sinzClauses}, \lean{cardLimitClauses}): on the hole literals
+  $\neg\mathrm{sel}[2],\dots,\neg\mathrm{sel}[55]$ up to $k_{\max} = \min(54, L_{\mathrm{stop}} + 1)$, the encoder
+  emits base clauses $\mathrm{sel}[i+2] \lor \mathrm{sc}(i,1)$ for all $0 \le i \le 53$, carry clauses
+  $\neg\mathrm{sc}(i-1,j) \lor \mathrm{sc}(i,j)$ for $1 \le i \le 53$ and $1 \le j \le \min(i, k_{\max})$, and
+  increment clauses $\mathrm{sel}[i+2] \lor \neg\mathrm{sc}(i-1,j-1) \lor \mathrm{sc}(i,j)$ for $1 \le i \le 53$ and
+  $2 \le j \le \min(i+1, k_{\max})$, together with the single unit clause $[\neg\mathrm{sc}(53, L_{\mathrm{stop}} + 1)]$
+  asserting at most $L_{\mathrm{stop}}$ holes.
+  \item Lazy signotope packets and exact-level chain steps (\lean{allSigClauses}, \lean{allChStepClauses}).
+  For distinct $a,b,c,d$, eight packet clauses exclude $\mathsf{BAD}_4$ when the four states are occupied and
+  $\mathrm{bef}(a,b)\land\mathrm{bef}(b,c)\land\mathrm{bef}(c,d)$. The cap and cup extension clauses below
+  are emitted only when both displayed chain variables pass \lean{hasCvar} or \lean{hasUvar}, respectively.
+  The cap step $3 \to 4$ is
+  \[
+    G_{abcd} \lor \neg\mathrm{chC}(3,a,b,c) \lor \neg\mathrm{bef}(c,d) \lor \mathrm{ori}(b,c,d) \lor \mathrm{chC}(4,a,c,d)
+  \]
+  (no upper disjunct is needed because $d_1(b,c)=2$ and $d_1(c,d) \le 3$ force $d_1(c,d)=3$); and for each
+  $k \in \{3,4,5\}$, the cup step $k \to k + 1$,
+  \[
+\begin{aligned}
+ &G_{abcd} \lor \neg\mathrm{chU}(k,a,b,c) \lor \neg\mathrm{bef}(c,d) \lor \neg\mathrm{ori}(b,c,d)
+    \\ &\quad{}\lor \mathrm{chU}(k+1,a,c,d) \lor [\mathrm{cup}_{\ge}(c,d,k+1)]_{k+1\le 5 \land \mathrm{mx}_1(c,d)\ge k+1}.
+\end{aligned}
+\]
+\end{enumerate}
+
+\subsubsection{The \texorpdfstring{$N(8;5,7) \le 42$}{N(8;5,7) <= 42} coupled-row encoder}\label{sat:n857row}
+
+For a duplicate-free support $S = [s_0,\dots,s_{m-1}]$ of states in $V_{57}$, the sub-diagonal encoder
+\lean{N857Enc.subCnf S} (\lean{N857Enc.SubDiag}) asserts that all $m$ states of $S$ are simultaneously occupied in an
+$N(8;5,7)$ configuration. Its atoms are indexed by local vertices $0,\dots,m-1$ ($m \le 56$): $\mathrm{bef}$,
+$\mathrm{capGe}$, $\mathrm{cupGe}$, $\mathrm{ori}$, exact-level $\mathrm{chC}/\mathrm{chU}$ (pruned by
+\lean{computeReach} restricted to $S$), and $\mathrm{ce}/\mathrm{ue}$. There are no $\mathrm{sel}$, $\mathrm{cw}$,
+or $\mathrm{sc}$ variables, and all six clause groups (seven families)—pair domains, threshold monotonicity, forced
+$\mathrm{TT}_{\mathrm{ref}}$ units, triple transitivity/growth/exact-level bases, eager quadruple signotope packets
+and exact-level chain steps (\lean{subQuadClausesAt}), and endpoint exclusion (\lean{subEndpointClauses})—are emitted
+without occupancy guards.
+
+\subsection{Soundness of the four encodings}\label{sat:sound}
+
+Soundness asserts the contrapositive direction: if an ordered planar configuration avoiding the forbidden caps, cups,
+and convex octagons exists with the required occupancy (and hole bound), then the corresponding CNF formula is
+satisfiable. Both Lean formalizations factor the proof through a combinatorial model (\lean{N66G15.Model},
+\lean{N857Geo.Model}) carrying $n$, the triple-orientation map $\chi$, avoidance of the forbidden cap/cup lengths,
+the four-point signotope packet property, and the common-endpoint octagon exclusion.
+
+\subsubsection{Geometric and combinatorial primitives}\label{sat:primitives}
+
+\begin{lemma}[Refined directed domains]\label{sat:lemmaR}
+Let $p_0, \dots, p_{n-1}$ be an ordered configuration avoiding $a$-caps and $b$-cups, and let $0 \le X < Y < n$. Then
+$d(X,Y) \in D'(\iota(X) \to \iota(Y))$ (\lean{N66G15.label\_domRef}, \lean{N857Geo.label\_domRef}).
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{sat:owners}(1), $d(X,Y) \in I(Y) \setminus I(X) = D(\iota(X) \to \iota(Y))$. It remains to check
+$d_1(X,Y) \le \mathrm{capH}(f(X)) + 1$ and $d_2(X,Y) \le \mathrm{cupH}(f(X)) + 1$.
+\begin{itemize}
+  \item For the cup coordinate (\lean{lemmaR\_cup}): if $d_2(X,Y) = 1$, then $1 \le f_1(X) + 1$ trivially. If
+  $d_2(X,Y) \ge 2$, then $E_+(X,Y) \ge 3$, so an attaining cup ending with $(X,Y)$ has a predecessor $t < X$ with a
+  cup of length $E_+(X,Y) - 1$ ending with $(t,X)$. Thus $d_2(t,X) \ge E_+(X,Y) - 2 = d_2(X,Y) - 1$, and since
+  $d_1(t,X) \ge 1$, the definition of the first column height gives $f_1(X) \ge d_2(t,X) \ge d_2(X,Y) - 1$.
+  \item For the cap coordinate (\lean{lemmaR\_cap}, \lean{capH\_profOf\_ge}): if $d_1(X,Y) = 1$, then
+  $1 \le \mathrm{capH}(f(X)) + 1$ trivially. If $d_1(X,Y) \ge 2$, then $E_-(X,Y) \ge 3$, so an attaining cap ending
+  with $(X,Y)$ has a predecessor $t < X$ with $d_1(t,X) \ge d_1(X,Y) - 1$. Because $d_2(t,X) \ge 1$, column
+  $c = d_1(X,Y) - 1$ of $f(X)$ satisfies $f_c(X) \ge 1$. Since $f(X)$ is nonincreasing, columns $1,\dots,c$ are all
+  nonempty, hence $\mathrm{capH}(f(X)) \ge d_1(X,Y) - 1$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[six-order orientation test $\mathrm{TT}$]\label{sat:tt}
+Let $X, Y, Z < n$ be distinct vertices with state indices $a = \iota(X)$, $b = \iota(Y)$, $c = \iota(Z)$. If
+$\mathrm{TT}_{\mathrm{plain}}(a,b,c)$ holds (in the $N(8;6,6)$ class) or $\mathrm{TT}_{\mathrm{ref}}(a,b,c)$ holds
+(in the $N(8;5,7)$ class), then $\orient(p_X, p_Y, p_Z) > 0$ (\lean{N66G15.tt\_sound}, \lean{N857Geo.ori3\_of\_tt}).
+\end{lemma}
+
+\begin{proof}
+Sort $\{X,Y,Z\}$ as $P < Q < R$ with state indices $(p,q,r)$ and permutation parity $\pi$. By
+Lemma~\ref{sat:owners}(1) and Lemma~\ref{sat:lemmaR}, the three directed domains $(p\to q)$, $(q\to r)$, $(p\to r)$
+(plain or refined) are all nonempty and contain $d(P,Q)$, $d(Q,R)$, $d(P,R)$ respectively. Therefore the $\mathrm{TT}$
+condition gives $d_c(Q,R) \le \max d_c(q\to r) \le \min d_c(p\to q) \le d_c(P,Q)$, where $c = 1$ if $\pi$ is even and
+$c = 2$ if $\pi$ is odd. By~\eqref{sat:growth}, $\chi(P,Q,R)$ cannot be $-$ when $\pi$ is even (else
+$d_1(P,Q) < d_1(Q,R)$) and cannot be $+$ when $\pi$ is odd (else $d_2(P,Q) < d_2(Q,R)$). Thus $\chi(P,Q,R) = +$ for
+even $\pi$ and $-$ for odd $\pi$, which in all six permutations yields $\orient(p_X,p_Y,p_Z) > 0$.
+\end{proof}
+
+\begin{lemma}[signotope packet condition]\label{sat:signotope}
+For four points $a,b,c,d$ in general position with $a_x<b_x<c_x<d_x$, the four orientation signs
+$\bigl(\chi(a,b,c),\,\chi(a,b,d),\,\chi(a,c,d),\,\chi(b,c,d)\bigr)$ have at most one sign change; equivalently, they
+never match any of the eight patterns in $\mathsf{BAD}_4$ (\lean{ErdosSzekeres.packetValid\_of\_xordered},
+\lean{N66G15.signotope\_of\_config}, \lean{N857Geo.signotope\_of\_config}).
+\end{lemma}
+
+\begin{proof}
+This is the sign-packet criterion of Lemma~\ref{omission:fourpoint}(1). Expanding the determinants gives
+\begin{align*}
+  (c_x - a_x)\,\orient(a,b,d) &= (d_x - a_x)\,\orient(a,b,c) + (b_x - a_x)\,\orient(a,c,d), \\
+  (d_x - b_x)\,\orient(a,c,d) &= (d_x - c_x)\,\orient(a,b,d) + (d_x - a_x)\,\orient(b,c,d), \\
+  (c_x - b_x)\,\orient(a,b,d) &= (d_x - b_x)\,\orient(a,b,c) + (b_x - a_x)\,\orient(b,c,d).
+\end{align*}
+Since every $x$-difference is positive, the first identity forces $\orient(a,b,d)$ to share the common sign of
+$\orient(a,b,c)$ and $\orient(a,c,d)$ whenever they agree; the second forces $\orient(a,c,d)$ to share the common sign
+of $\orient(a,b,d)$ and $\orient(b,c,d)$; and the third forces $\orient(a,b,d)$ (and hence $\orient(a,c,d)$) to share
+the common sign of $\orient(a,b,c)$ and $\orient(b,c,d)$. These three implications define \lean{ErdosSzekeres.PacketValid}
+and exclude precisely the eight patterns in $\mathsf{BAD}_4$.
+\end{proof}
+
+For common-endpoint chains, the cup--cap boundary criterion of Section~\ref{geo:sec} (Proposition~\ref{geo:cupcap})
+gives directly that an octagon-free ordered configuration contains neither a $5$-cap and a $5$-cup sharing endpoints
+$(x,y)$ (\lean{N66G15.capCup55\_holds}) nor a $4$-cap and a $6$-cup sharing endpoints $(x,y)$
+(\lean{N857Geo.capCup46\_holds}).
+
+\begin{lemma}[outer-corner attainment]\label{sat:corner}
+Let $p_0, \dots, p_{n-1}$ be an ordered configuration avoiding $5$-caps and $7$-cups, and let $v < n$. For every outer
+corner $(a+1, b)$ of $f(v)$ (where $a \in \{0,1,2\}$, $b = f_{a+1}(v) > 0$, and either $a = 2$ or $f_{a+2}(v) < b$),
+there exists $u < v$ such that $d(u,v) = (a+1, b)$ (\lean{N857Geo.outer\_corner\_attained}).
+\end{lemma}
+
+\begin{proof}
+By definition, $b = f_{a+1}(v) = \max\bigl(\{0\} \cup \{d_2(u,v) : u < v,\, d_1(u,v) \ge a+1\}\bigr) > 0$. Since the
+range $\{0,\dots,v-1\}$ is finite, the maximum is attained at some $u < v$ with $d_1(u,v) \ge a + 1$ and
+$d_2(u,v) = b$. If $d_1(u,v) \ge a + 2$, then $a + 1 < 3$ (since $d_1(u,v) \le 3$) and $u$ also contributes $b$ to
+column $a + 2$, forcing $b \le f_{a+2}(v) \le f_{a+1}(v) = b$, contradicting the outer-corner condition. Hence
+$d_1(u,v) = a + 1$ and $d(u,v) = (a+1, b)$.
+\end{proof}
+
+\begin{lemma}[vertical mirror and lex-leader choice for $N(8;6,6)$]\label{sat:mirror}
+Let $p = (p_0,\dots,p_{n-1})$ be an ordered configuration with no $6$-cap, no $6$-cup, and no convex octagon.
+\begin{enumerate}
+  \item Its vertical reflection $p'_i = (p_{i,x}, -p_{i,y})$ lies in the same class, and for every state
+  $s \in V_{66}$, state $s$ is occupied in $p'$ if and only if $\tau(s)$ is occupied in $p$
+  (\lean{N66G15.mirror\_holds}).
+  \item At least one of $p$ and $p'$ satisfies the lex-leader condition \lean{N66G15.LexOcc} on the $27$ $\tau$-pairs
+  \lean{N66E15.sbPairs}: at the first pair $(s_j, t_j)$ where occupancy differs, $s_j$ is a hole and $t_j$ is
+  occupied (\lean{N66G15.lexChoice}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By Proposition~\ref{geo:symmetry}, vertical reflection preserves $x$-order and convex octagons while exchanging
+$k$-caps with $k$-cups, hence swapping $d_1(u,v)$ with $d_2(u,v)$ (\lean{N66G15.MirrorA}). For each vertex $v$, the
+incoming down-set $I'(v)$ is therefore the transpose of $I(v)$, so its profile is $f(v)^{\mathsf T}$ and its state
+index is $\tau(\iota(v))$ (\lean{N66G15.profOf\_swap}, \lean{N66G15.idxOf\_swap}). Since $\tau$ is an involution
+(\lean{N66G15.tau\_tau}), $s$ is occupied in $p'$ iff $\tau(s)$ is occupied in $p$.
+
+(2) Each listed pair $(s_j, t_j)$ satisfies $t_j = \tau(s_j)$ and $s_j = \tau(t_j)$ (kernel-checked in
+\lean{N66G15.sbPairs\_tau\_check}). If every listed pair agrees in occupancy in $p$, then $p$ satisfies
+\lean{N66G15.LexOcc} vacuously. Otherwise let $j_0$ be the least index where occupancy differs. If $s_{j_0}$ is a hole
+and $t_{j_0}$ is occupied in $p$, then $p$ satisfies \lean{N66G15.LexOcc}; if $s_{j_0}$ is occupied and $t_{j_0}$ is a
+hole in $p$, then in $p'$ all pairs $t < j_0$ still agree while $s_{j_0}$ is a hole and $t_{j_0}$ is occupied, so $p'$
+satisfies \lean{N66G15.LexOcc}.
+\end{proof}
+
+\subsubsection{Soundness of the two \texorpdfstring{$N(8;6,6) \le 54$}{N(8;6,6) <= 54} encoders}\label{sat:sound66}
+
+\begin{proposition}[soundness of the $N(8;6,6)$ cube encoder]\label{sat:sound66cube}
+Let $p = (p_0,\dots,p_{n-1})$ be an ordered configuration of size $n \ge 55$ with no $6$-cap, no $6$-cup, and no convex
+octagon, and let $R$ be a list of state subsets $T \subseteq V_{66}$ such that every configuration in this class leaves
+at least one state of each $T \in R$ unoccupied (\lean{N66G15.RowsValid R}). Then the cube-free formula
+\lean{N66E15.baseCnf R} is satisfiable.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{sat:mirror}, replace $p$ by $p'$ if necessary so that $p$ stays in the same class and satisfies
+\lean{N66G15.LexOcc}. Lemma~\ref{sat:signotope} and Proposition~\ref{geo:cupcap} (\lean{N66G15.capCup55\_holds}) lift $p$ to
+a combinatorial model $M$ (\lean{N66G15.modelOf}). Define the intended atom assignment \lean{N66G15.Model.meaning}:
+\begin{itemize}
+  \item $\mathrm{sel}[s]$ is true iff $s$ is occupied;
+  \item $\mathrm{before}(i,j)$ is true iff $i, j$ have owners $u < v$;
+  \item $\mathrm{capGe}(i,j,k)$ (respectively, $\mathrm{cupGe}(i,j,k)$) is true iff $i, j$ have owners with $x$-sorted
+  pair label coordinate $\ge k$;
+  \item $\mathrm{orient}(i,j,k)$ is true iff $i,j,k$ have owners with positive orientation in state-index order;
+  \item $\mathrm{chC}(k,a,b,c)$ (respectively, $\mathrm{chU}(k,a,b,c)$) is true iff a $k$-cap (respectively, $k$-cup)
+  starts at the owner of $a$ and ends at the owners of $(b,c)$;
+  \item $\mathrm{ce}(p,q)$ (respectively, $\mathrm{ue}(p,q)$) is true iff a $5$-cap (respectively, $5$-cup) runs from
+  the owner of $p$ to the owner of $q$;
+  \item $\mathrm{cnt}(a,j)$ is true iff at least $j$ states among $\{2,\dots,a+1\}$ are holes;
+  \item $\mathrm{sbe}(j)$ is true iff the first $j + 1$ pairs in \lean{N66E15.sbPairs} agree in occupancy.
+\end{itemize}
+By owner injectivity (Lemma~\ref{sat:owners}(1)), the shorthands $\mathrm{bef}$, $\mathrm{ori}$, $\mathrm{cap}_{\ge}$,
+$\mathrm{cup}_{\ge}$ agree with $x$-order, signed triple orientation, and label inequalities whenever the participating
+states are occupied (\lean{N66G15.Sem}). We check every clause family of \lean{N66E15.baseS R}:
+\begin{itemize}
+  \item \lean{fixedUnits}: holds by Lemma~\ref{sat:owners}(2) since $n \ge 55 \ge 2$ (\lean{N66G15.holds\_fixed}).
+  \item \lean{pairClauses}: if any participating state is unoccupied, its $\neg\mathrm{sel}$ guard holds; if owners
+  $X, Y$ exist with $X \not< Y$, $\neg\mathrm{bef}$ holds; if $X < Y$, Lemma~\ref{sat:lemmaR} gives
+  $d(X,Y) \in D'(u\to v)$, so $\mathrm{can}(u,v)$ holds and $d(X,Y)$ cannot equal any forbidden cell $(a,b) \notin D'(u\to v)$
+  (\lean{N66G15.holds\_pair}).
+  \item \lean{posClauses}: holds by Lemma~\ref{sat:tt} (\lean{N66G15.holds\_pos}).
+  \item \lean{threshClauses}: immediate from $k + 1 \le d \implies k \le d$ (\lean{N66G15.holds\_thresh}).
+  \item \lean{tripleClauses}: for occupied $X < Y < Z$, transitivity $X < Z$ is immediate; strict growth~\eqref{sat:growth}
+  and $d_1, d_2 \le 4$ justify all growth clauses including the $k = 4$ ceilings; and if $\chi(X,Y,Z) = -$
+  (respectively, $+$), $(X,Y,Z)$ is itself a $3$-cap (respectively, $3$-cup), satisfying the $3$-chain start clause
+  (\lean{N66G15.holds\_triple}).
+  \item \lean{ceueClauses}: forgetting the penultimate vertex maps $\mathrm{chC}(5,p,u,q) \to \mathrm{ce}(p,q)$ and
+  $\mathrm{chU}(5,p,u,q) \to \mathrm{ue}(p,q)$; Proposition~\ref{geo:cupcap} (\lean{N66G15.capCup55\_holds}) forbids
+  $\mathrm{ce}(p,q) \land \mathrm{ue}(p,q)$ (\lean{N66G15.holds\_ceue}).
+  \item \lean{quadStream}: for occupied $X < Y < Z < W$, Lemma~\ref{sat:signotope} satisfies all $8$ packet clauses;
+  extending an attained $k$-path ending with $(Y,Z)$ by $W$ when $\chi(Y,Z,W)$ matches its color satisfies the four
+  chain-step clauses (\lean{N66G15.holds\_quad}).
+  \item Demand-one row clauses (\lean{rowClause}): by \lean{N66G15.RowsValid R}, each $T \in R$ has an unoccupied state
+  $s \in T$, satisfying $\neg\mathrm{sel}[s]$.
+  \item \lean{cardClauses}: by Lemma~\ref{sat:owners}(1), the $n \ge 55$ owners occupy $n$ distinct states in $V_{66}$,
+  leaving $70 - n \le 15$ holes in $\{2,\dots,69\}$ (\lean{N66G15.holes\_le}). Thus every base, transfer, increment, and
+  $j = 15$ overflow clause of the sequential counter holds (\lean{N66G15.holds\_card}).
+  \item \lean{sbClauses}: holds directly from \lean{N66G15.LexOcc} (\lean{N66G15.holds\_sb}).
+\end{itemize}
+By \lean{N66E15.dimacsSat\_of\_holds}, the induced DIMACS assignment satisfies \lean{N66E15.baseCnf R}.
+\end{proof}
+
+\begin{proposition}[soundness of the $N(8;6,6)$ row-certificate encoder]\label{sat:sound66row}
+Let $t$ be a well-formed certificate (\lean{N66R15Enc.certOk t = true}) of size $n \le 32$, and let
+$\sigma = [\sigma_0,\dots,\sigma_{n-1}]$ be a duplicate-free list of states in $V_{66}$ for which every test of $t$ is
+\emph{good}: $E(u,v) \implies \neg\mathrm{can}(\sigma_u,\sigma_v)$,
+$D(u,v,a,b) \implies (a,b) \notin D'(\sigma_u \to \sigma_v)$, and
+$P(p,q,r) \implies \mathrm{TT}_{\mathrm{plain}}(\sigma_p,\sigma_q,\sigma_r)$. If some $N(8;6,6)$ configuration $p$
+occupies all $n$ states of $\sigma$, then \lean{N66R15Enc.certCnf t} is satisfiable (\lean{N66R15Geo.certCnf\_sat}).
+\end{proposition}
+
+\begin{proof}
+Let $o(0),\dots,o(n-1)$ be the distinct owners of $\sigma_0,\dots,\sigma_{n-1}$ in $p$ (\lean{N66R15Geo.owners\_of\_occ}),
+and define \lean{N66R15Geo.meaning} on the four atom types by setting $\mathrm{bef}(i,j) \leftrightarrow o(i) < o(j)$,
+$\mathrm{ge}(\mathrm{cup},i,j,k) \leftrightarrow k \le d_{\mathrm{cup}}(\min(o(i),o(j)),\max(o(i),o(j)))$,
+$\mathrm{ori}(i,j,k)$ to the signed orientation of $(o(i),o(j),o(k))$, and $\mathrm{cvx}(i,j,k,l)$ to
+$\mathrm{convexFrom}(\mathrm{ori}(i,j,k),\mathrm{ori}(i,j,l),\mathrm{ori}(i,k,l),\mathrm{ori}(j,k,l))$.
+Families (S1)--(S4) hold exactly as in Proposition~\ref{sat:sound66cube} (\lean{N66R15Geo.sat\_thresh}, \lean{sat\_trip},
+\lean{sat\_quad}), family (S5) holds by the definition of $\mathrm{cvx}$ (\lean{sat\_cvxDef}), and the test clauses
+(T1)--(T3) hold by Lemma~\ref{sat:lemmaR} and Lemma~\ref{sat:tt} because every test is good (\lean{sat\_test}).
+
+It remains to verify the no-octagon clauses (S6) (\lean{N66R15Geo.sat\_oct}). Suppose for contradiction that an
+$8$-subset $e \subseteq \{0,\dots,n-1\}$ has $\mathrm{cvx}(a,b,c,d) = \mathrm{true}$ for every $4$-subset
+$\{a,b,c,d\} \subset e$. By Lemma~\ref{omission:fourpoint}(2), $\mathrm{convexFrom}$ holds for four noncollinear points if and only if the
+unordered $4$-element set is in convex position, so $\mathrm{convexFrom}$ is automatically invariant under permuting the
+four points (verified directly in Lean as \lean{N66R15Geo.cf\_arr}). Sort the eight owners $\{o(i) : i \in e\}$ in
+$x$-order as $q_0 < q_1 < \dots < q_7$. Every $x$-sorted quadruple $(q_i,q_j,q_k,q_l)$ satisfies both
+\lean{ErdosSzekeres.PacketValid} (at most one sign change; Lemma~\ref{sat:signotope}) and
+$\mathrm{convexFrom}(x,y,z,w) = \mathrm{true}$ (exactly two true entries in $(x,\neg y,z,\neg w)$); among the eight
+\lean{PacketValid} patterns, the four satisfying $\mathrm{convexFrom}=\mathrm{true}$ are
+$(\mathrm{F},\mathrm{F},\mathrm{F},\mathrm{F})$, $(\mathrm{F},\mathrm{F},\mathrm{T},\mathrm{T})$,
+$(\mathrm{T},\mathrm{T},\mathrm{T},\mathrm{T})$, and $(\mathrm{T},\mathrm{T},\mathrm{F},\mathrm{F})$, all of which
+obey $\chi(q_i,q_j,q_k) = \chi(q_i,q_j,q_l)$ and $\chi(q_i,q_k,q_l) = \chi(q_j,q_k,q_l)$
+(\lean{N66R15Geo.convex\_sorted}). Consequently, for every $0 \le i < j < k \le 7$,
+\[
+  \chi(q_i,q_j,q_k) = \chi(q_0,q_j,q_k) = \chi(q_0,q_j,q_7)
+\]
+(\lean{N66R15Geo.rule8}): every triple's sign depends only on whether its middle vertex $q_j$ lies above or below
+the line $q_0 q_7$. Partition the six interior vertices $\{q_1,\dots,q_6\}$ into those with $\chi(q_0,q_j,q_7) = -$
+(upper chain) and those with $\chi(q_0,q_j,q_7) = +$ (lower chain). If either side has at least $4$ vertices, adjoining
+$q_0$ and $q_7$ produces a $6$-cap or a $6$-cup; otherwise each side has exactly $3$ vertices, producing a $5$-cap and
+a $5$-cup sharing endpoints $(q_0,q_7)$. By Proposition~\ref{geo:cupcap}(1), their union is a convex octagon, contrary to the avoidance hypothesis (\lean{N66R15Geo.no\_eight}). Thus every
+clause of (S6) is satisfied.
+\end{proof}
+
+\subsubsection{Soundness of the two \texorpdfstring{$N(8;5,7) \le 42$}{N(8;5,7) <= 42} encoders}\label{sat:sound857}
+
+\begin{proposition}[soundness of the $N(8;5,7)$ cube encoder]\label{sat:sound857cube}
+Let $L_{\mathrm{stop}} \le 53$, let $R$ be a list of duplicate-free supports $T \subseteq V_{57}$ such that
+\lean{N857Enc.subCnf T} is unsatisfiable for every $T \in R$ (\lean{N857Enc.RowsUnsat R}), and let
+$p = (p_0,\dots,p_{n-1})$ be an ordered configuration of size $n \ge 56 - L_{\mathrm{stop}}$ with no $5$-cap, no
+$7$-cup, and no convex octagon. Then the cube-free formula \lean{N857Enc.baseCnf Lstop R} is satisfiable
+(\lean{N857Geo.holds\_baseS}).
+\end{proposition}
+
+\begin{proof}
+Since $L_{\mathrm{stop}} \le 53$, we have $n \ge 3 \ge 2$. Lemma~\ref{sat:signotope} and Proposition~\ref{geo:cupcap}
+(\lean{N857Geo.capCup46\_holds}) lift $p$ to a model $M$ (\lean{N857Geo.modelOf}). Define \lean{N857Geo.Model.meaning}:
+$\mathrm{sel}, \mathrm{bef}, \mathrm{capGe}, \mathrm{cupGe}, \mathrm{ori}$ have the same geometric meanings as in
+Proposition~\ref{sat:sound66cube}; $\mathrm{cw}(t,c_a,c_b,s)$ holds iff $s, t$ have owners $u < v$ with
+$d(u,v) = (c_a,c_b)$; $\mathrm{chC}(k,a,b,c)$ (respectively, $\mathrm{chU}(k,a,b,c)$) holds iff there is an exact-level
+$k$-cap (respectively, $k$-cup) from the owner of $a$ ending at the owners of $(b,c)$ whose consecutive edge labels are
+$1,2,\dots,k-1$ (\lean{N857Geo.ExactSEPath}); $\mathrm{ce}(p,q)$ and $\mathrm{ue}(p,q)$ assert the existence of an
+exact-level $4$-cap (respectively, $6$-cup) from $p$ to $q$; and $\mathrm{sc}(i,j)$ holds iff at least $j$ states among
+$\{2,\dots,i+2\}$ are holes.
+
+We verify all clause families of \lean{N857Enc.baseS Lstop R}:
+\begin{itemize}
+  \item \lean{fixedClauses}, \lean{pairClauses}, \lean{monoClauses}, \lean{ttClauses}, and \lean{allSigClauses}:
+  verified by Lemma~\ref{sat:owners}(2), Lemma~\ref{sat:lemmaR}, Lemma~\ref{sat:tt}, and Lemma~\ref{sat:signotope}
+  (\lean{N857Geo.holds\_fixedClauses}, \lean{holds\_pairClauses}, \lean{holds\_monoClauses}, \lean{holds\_ttClauses},
+  \lean{holds\_allSigClauses}).
+  \item \lean{cornerClauses}: every witness implication clause holds directly from the definition of $\mathrm{cw}$
+  (\lean{holds\_cornerWitClauses}). For each occupied state $t \ge 1$ with owner $v$ and outer corner $(c_a,c_b)$,
+  Lemma~\ref{sat:corner} supplies $u < v$ with $d(u,v) = (c_a,c_b)$; by Lemma~\ref{sat:lemmaR}, state $s = \iota(u)$
+  satisfies $s \ne t$, $\mathrm{can}(s,t)$, and $(c_a,c_b) \in D'(s \to t)$, so $\mathrm{cw}(t,c_a,c_b,s)$ appears in
+  the disjunction and is true (\lean{holds\_cornerClauses}).
+  \item \lean{tripleClauses} and \lean{allChStepClauses}: transitivity and cap/cup growth (with ceilings $3$ for caps
+  and $5$ for cups) follow from~\eqref{sat:growth} and $d \in G_{3,5}$. For exact-level chains:
+  \begin{itemize}
+    \item By definition of \lean{N857Geo.ExactSEPath}, an exact-level $k$-chain ending at $(u,v)$ has last edge label
+    $k - 1$ (\lean{ExactSEPath.last\_label}), justifying all exact-level bound clauses inside
+    \lean{N857Enc.tripleClausesAt}.
+    \item In the $k = 3$ base clause for a cap triple $X < Y < Z$: if $d_1(X,Y) \ge 2$ or $d_1(Y,Z) \ge 3$, then the
+    corresponding bounding-box threshold literal ($\mathrm{mx}_0 \ge 2$ or $\ge 3$) is emitted and true; otherwise
+    $d_1(X,Y) = 1$, and strict growth $1 < d_1(Y,Z) < 3$ forces $d_1(Y,Z) = 2$, witnessing \lean{ExactSEPath.base}
+    and making $\mathrm{chC}(3,a,b,c)$ true. For a cup triple use $d_2$ on the two edges. If neither
+    threshold literal is true, the successive cup coordinates must be $1,2$, so $\mathrm{chU}(3,a,b,c)$ is true.
+    \item In the cap step $3 \to 4$: if $\mathrm{chC}(3,a,b,c)$ holds, its final edge $(u,v)$ has $d_1(u,v) = 2$;
+    if $v < W$ and $(u,v,W)$ is a cap, then $2 < d_1(v,W) \le 3$ forces $d_1(v,W) = 3$, witnessing
+    \lean{ExactSEPath.step} and making $\mathrm{chC}(4,a,c,d)$ true.
+    \item In the cup step $k \to k + 1$ ($k \in \{3,4,5\}$): if $\mathrm{chU}(k,a,b,c)$ holds, $d_2(u,v) = k - 1$;
+    if $v < W$ and $(u,v,W)$ is a cup, then $d_2(v,W) \ge k$. Either $d_2(v,W) = k$ (making $\mathrm{chU}(k+1,a,c,d)$
+    true) or $d_2(v,W) \ge k + 1$ (forcing $k + 1 \le 5$ and $\mathrm{mx}_1(c,d) \ge k + 1$, so the extra positive
+    literal $\mathrm{cup}_{\ge}(c,d,k+1)$ is emitted and true).
+  \end{itemize}
+  Note that \lean{N857Enc.isStart}, \lean{isEnd}, and \lean{reach56} only restrict which chain clauses are generated;
+  omitting clauses only weakens the formula, so soundness never requires reachability completeness
+  (\lean{holds\_tripleClauses}, \lean{holds\_allChStepClauses}).
+  \item \lean{endpointClauses}: forgetting the penultimate vertex links $\mathrm{chC}(4) \to \mathrm{ce}$ and
+  $\mathrm{chU}(6) \to \mathrm{ue}$. Every \lean{ExactSEPath} is an ordinary \lean{N857Geo.SEPath}
+  (\lean{ExactSEPath.toSEPath}), so Proposition~\ref{geo:cupcap} (\lean{N857Geo.capCup46\_holds}) forbids
+  $\mathrm{ce}(p,q) \land \mathrm{ue}(p,q)$ (\lean{holds\_endpointClauses}).
+  \item \lean{rowClauses}: holds by Proposition~\ref{sat:sound857row} below (\lean{holds\_rowClauses}).
+  \item \lean{sinzClauses} and \lean{cardLimitClauses}: the recursive count $\mathrm{holesUpTo}(m)$ of holes in
+  $\{2,\dots,m+1\}$ satisfies every base, carry, and increment clause (\lean{holds\_sinzClauses}). Because states $0$
+  and $1$ are occupied (Lemma~\ref{sat:owners}(2)) and $\iota$ is injective, $\mathrm{holesUpTo}(54) = 56 - n \le L_{\mathrm{stop}}$
+  (\lean{N857Geo.holesUpTo\_54\_le}), so $\mathrm{sc}(53, L_{\mathrm{stop}} + 1)$ is false and the unit clause
+  $[\neg\mathrm{sc}(53, L_{\mathrm{stop}} + 1)]$ holds (\lean{holds\_cardLimitClauses}).
+\end{itemize}
+By \lean{N857Enc.dimacsSat\_of\_holds}, \lean{N857Enc.baseCnf Lstop R} is satisfiable.
+\end{proof}
+
+\begin{proposition}[soundness of the $N(8;5,7)$ coupled-row encoder]\label{sat:sound857row}
+Let $S \subseteq V_{57}$ be a duplicate-free list of states. If an $N(8;5,7)$ configuration $p$ occupies every state
+of $S$, then \lean{N857Enc.subCnf S} is satisfiable. Equivalently, if \lean{N857Enc.subCnf S} is unsatisfiable, then
+every $N(8;5,7)$ configuration leaves at least one state of $S$ unoccupied (\lean{N857Geo.sub\_row\_valid}).
+\end{proposition}
+
+\begin{proof}
+Give local index $i$ the owner of the global state $S[i]$ and use the truth values of
+Proposition~\ref{sat:sound857cube} on these owners. Set the unused counter values to false.
+Distinct local indices have distinct owners because $S$ has no duplicates. All these owners exist,
+so the geometric clauses apply with their occupancy conditions already satisfied. Under this substitution,
+all six groups of local clauses, including the pair, triple, quadruple and endpoint conditions, follow by the geometric checks in Proposition~\ref{sat:sound857cube}. Thus this assignment satisfies the coupled-row formula.
+\end{proof}
+
+\subsection{Row formulas and inequalities on occupied states}\label{sat:rows}
+
+In the omission framework~\cite{Sch26}, an omission row consists of a support $S \subseteq V$ and a demand
+$d \in \mathbb{N}$ asserting that at least $d$ states in $S$ are holes:
+\[
+  \sum_{s \in S} h_s \ge d, \qquad\text{where } h_s = \mathbf{1}_{\{s \text{ unoccupied}\}}.
+\]
+Every SAT row entering the cube encoders for $N(8;6,6) \le 54$ and $N(8;5,7) \le 42$ has demand $1$: it asserts that
+no configuration of the class can simultaneously occupy all states in $S$, i.e., $\sum_{s \in S} h_s \ge 1$. In
+propositional logic, this inequality is the single negative clause
+\[
+  \mathrm{rowClause}(S) \;=\; \bigvee_{s \in S} \neg\mathrm{sel}[s].
+\]
+The two bounds obtain their demand-one row lists by two different architectures.
+
+\paragraph{Direct coupled rows for $N(8;5,7) \le 42$ ($4{,}035$ formulas $\to 4{,}035$ rows).}
+In the $L_{\mathrm{stop}} = 13$ campaign, \lean{L13.rows} is an explicit list of $4{,}035$ supports in $V_{57}$ decoded
+from $56$-bit masks (\lean{L13.rows\_length}), with support lengths ranging from $8$ to $31$. Lean checks in the kernel
+that every individual support is duplicate-free (\lean{L13.rows\_nodup}) and that all $4{,}035$ supports are pairwise
+distinct (\lean{L13.distinct\_rows}, checked across $61$ residue buckets modulo $61$ plus bit-length bounds $< 2^{56}$).
+Each support $S$ in the list has its own formula. If every state in $S$ were occupied, Proposition~\ref{sat:sound857row}
+would give a satisfying assignment to that formula. Its refutation therefore forces at least one hole in $S$.
+This proves $\sum_{s\in S}h_s\ge1$ for each of the $4{,}035$ supports.
+
+\paragraph{Compressed row justification for $N(8;6,6) \le 54$ ($629$ formulas $\to 10{,}859$ rows).}
+The level-$15$ cube formulas for $N(8;6,6) \le 54$ use $10{,}859$ demand-one rows \lean{N66R15Enc.R1\_15} (stored in
+$109$ kernel-checked chunks). Rather than certifying one CNF per row, the formalization derives all $10{,}859$ rows
+from $629$ UNSAT row-certificate formulas—$421$ templates and $208$ cores (\lean{N66R15Geo.RowCertsUnsat})—via five
+Lean-proved inference rules (\lean{N66R15Geo.chkRow\_sound}):
+
+\begin{proposition}[row justification from $629$ certificates]\label{sat:n66rows}
+Assume \lean{N66R15Geo.RowCertsUnsat}, i.e., \lean{N66R15Enc.certCnf t} is unsatisfiable for each of the $421$
+templates and $208$ cores. Then every support $T \in \text{\lean{N66R15Enc.R1\_15}}$ satisfies $\sum_{s \in T} h_s \ge 1$
+in every $N(8;6,6)$ configuration (\lean{N66R15Geo.rowsValid\_R15}).
+\end{proposition}
+
+\begin{proof}
+Each row $T \in \text{\lean{N66R15Enc.R1\_15}}$ carries a justification tag checked by the kernel evaluator
+\lean{N66R15Chk.chkRow} across all $109$ chunks (\lean{N66R15Chk.chkAll}), using bitmask tables verified by the kernel
+against \lean{N66E15.ttF}, \lean{N66E15.domRef}, and \lean{N66E15.canF} (\lean{N66R15Geo.ttB\_sound},
+\lean{drB\_sound}, \lean{canB\_sound}):
+\begin{enumerate}
+  \item Transport ($5{,}318$ rows): a template $t$ and a duplicate-free list $\sigma \subseteq T$ of length $t.n$ such
+  that every test of $t$ is good for $\sigma$. By Proposition~\ref{sat:sound66row} and UNSAT of \lean{certCnf t},
+  $\sigma$ is demand-one valid (\lean{N66R15Geo.rowValid\_of\_cert}); by monotonicity (\lean{rowValid\_mono}), so is $T$.
+  \item Mirror of transport ($5{,}098$ rows): as above, with $\tau(\sigma) \subseteq T$. Applying
+  Lemma~\ref{sat:mirror}(1) gives demand-one validity of $\tau(\sigma)$ (\lean{N66R15Geo.rowValid\_tau}), hence of $T$.
+  \item Core ($197$ rows): a core certificate $k$ whose state list $S$ satisfies $S \subseteq T$. Every generated test
+  in \lean{N66R15Enc.allTests S} is good for $S$ by construction (\lean{N66R15Geo.allTests\_good}), so
+  Proposition~\ref{sat:sound66row} and monotonicity yield validity of $T$ (\lean{rowValid\_core}).
+  \item Mirror of core ($194$ rows): as above, with $\tau(S) \subseteq T$, applying \lean{rowValid\_tau} and
+  monotonicity.
+  \item Positive $8$-cycle ($52$ rows, requiring no SAT verdict): a duplicate-free list $L \subseteq T$ of length $8$
+  such that $\mathrm{TT}_{\mathrm{plain}}(L_i, L_j, L_k)$ holds for all $0 \le i < j < k < 8$. If all $8$ states of $L$
+  were occupied, Lemma~\ref{sat:tt} would make all $\binom{8}{3} = 56$ list-order triples positively oriented, forming
+  a convex octagon by Lemma~\ref{geo:lem-poscycle} (\lean{N66R15Geo.rowValid\_cycle}).
+\end{enumerate}
+Summing the five classes accounts for all $5{,}318 + 5{,}098 + 197 + 194 + 52 = 10{,}859$ rows.
+\end{proof}
+
+\subsection{Cube covers, hole counts, and the main bounds}\label{sat:cubes}
+
+Both cube campaigns partition the search space by a finite binary decision tree on state selectors $\mathrm{sel}[s]$
+and certify each leaf separately, using a proper subset of clauses (a row prefix plus lazily activated quadruple/chain
+clauses, or an LRAT-trimmed sub-CNF). Two elementary lemmas link the printed leaf texts to the unsatisfiability of the
+cube-free universal formula.
+
+\begin{lemma}[DIMACS round-trip and clause subsetting]\label{sat:bridge}
+Let $\nu \in \mathbb{N}$, let $L$ and $G$ be DIMACS clause lists such that every clause of $L$ occurs in $G$, and
+suppose every literal $z$ appearing in $L$ satisfies $z \ne 0$ and $|z| \le \nu$. Let $\mathrm{render}(\nu, L)$ be
+the standard plain DIMACS text (\lean{EncB.render}) and $\mathrm{parseDimacs}$ the Lean reference parser
+(\lean{EncB.parseDimacs}).
+\begin{enumerate}
+  \item $\mathrm{parseDimacs}(\mathrm{render}(\nu, L)) = \mathrm{some}(\nu, L)$ (\lean{EncB.parseDimacs\_render}).
+  \item If \lean{N857Enc.TextUnsat}$(\mathrm{render}(\nu, L))$ holds—meaning every $(\nu', F)$ with
+  $\mathrm{parseDimacs}(\mathrm{render}(\nu, L)) = \mathrm{some}(\nu', F)$ satisfies
+  $\neg\mathrm{DimacsSatisfiable}(F)$—then $\neg\mathrm{DimacsSatisfiable}(G)$ (\lean{N66E15.unsat\_of\_sub},
+  \lean{N857Enc.unsat\_of\_subset}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) is proved by character-level induction over the deterministic parser automaton in \lean{EncB.Render}. For
+part~(2), applying \lean{TextUnsat} to the pair $(\nu, L)$ from~(1) yields $\neg\mathrm{DimacsSatisfiable}(L)$. Since
+every clause of $L$ lies in $G$, any satisfying assignment of $G$ would also satisfy $L$, so $G$ is unsatisfiable.
+\end{proof}
+
+Both cube encoders instantiate Lemma~\ref{sat:bridge} with structural membership theorems that hold for any runtime
+descriptor list $ds$:
+\begin{itemize}
+  \item For $N(8;5,7) \le 42$: each runtime leaf CNF is built from a row prefix of length $k$ ($k = 3{,}896$ on $153$
+  leaves and $k = 4{,}035$ on $263$ leaves) and a list $ds$ of lazy signotope and chain-step descriptors. Every clause
+  of \lean{N857Enc.renderCubeCnf 13 (rows.take k) c ds} lies in \lean{N857Enc.fullCnf 13 rows c}
+  (\lean{N857Enc.renderCubeCnf\_take\_subset\_fullCnf}), so \lean{L13.cube\_unsat\_of\_print} (calling
+  \lean{N857Enc.fullUnsat\_of\_text\_take}) lifts a \lean{TextUnsat} verdict on the printed leaf text to
+  $\neg\mathrm{DimacsSatisfiable}(\text{\lean{N857Enc.fullCnf 13 rows c}})$. Similarly, \lean{L13.row\_unsat\_of\_print}
+  (calling \lean{N857Enc.subUnsat\_of\_text}) lifts each row text verdict to
+  $\neg\mathrm{DimacsSatisfiable}(\text{\lean{N857Enc.subCnf}}~s)$.
+  \item For $N(8;6,6) \le 54$: each certified leaf file \texttt{trim.cnf} is a trimmed sub-list selected by descriptors
+  $ds$ from the eager stream, \lean{N66E15.okQuad} quadruples, units, \lean{N66R15Enc.R1\_15} rows, counter clauses,
+  and symmetry-breaking clauses. Every clause emitted by \lean{N66R15Enc.printClauses} lies in
+  \lean{N66E15.fullCnf R1\_15 c} (\lean{N66R15Enc.printClauses\_mem}), so \lean{N66R15Enc.fullUnsat\_of\_text} (and
+  \lean{N66R15.cubesUnsat105R\_of\_texts}) lifts the $105$ printed-text verdicts to \lean{N66R15Enc.CubesUnsat105R}.
+  For the $629$ row certificates, $628$ use the full text via \lean{N66R15Geo.certUnsat\_of\_text}, while template~$208$
+  ($n = 29$) uses a trimmed sub-list checked by \lean{N66R15Enc.subCnfChecked} via \lean{N66R15Geo.subUnsat\_of\_text}
+  (\lean{N66R15.rowCertsUnsat\_of\_texts}).
+\end{itemize}
+
+\begin{lemma}[exhaustiveness of binary split trees]\label{sat:cover}
+Let $V$ be a finite state set and let $T$ be a finite binary tree whose internal nodes are labeled by states
+$s \in V$, where the two child branches append $(s, b)$ and $(s, \neg b)$ (for a fixed $b \in \{\mathrm{false},\mathrm{true}\}$)
+to the path cube. Let $\mathrm{leaves}(T)$ be the list of root-to-leaf cubes. Then for every Boolean assignment
+$\sigma \colon V \to \{\mathrm{false},\mathrm{true}\}$, there exists a leaf cube $c \in \mathrm{leaves}(T)$ such
+that $\sigma(s) = b'$ for every $(s, b') \in c$. In particular:
+\begin{enumerate}
+  \item The $416$ leaves of \lean{L13.tree} (\lean{L13.leaves\_length}, depths $5$ to $25$) cover every assignment
+  $\sigma \colon V_{57} \to \{\mathrm{false},\mathrm{true}\}$ (\lean{N857Enc.CubeTree.covers}, \lean{L13.covers}).
+  \item The $105$ leaves of \lean{N66E15.tree15} (\lean{N66G15.leaves105\_length}: $64$ base cubes splitting on
+  states $25, 12, 16, 29, 17, 37$ plus $41$ re-splits, depths $6$ to $12$) cover every assignment
+  $\sigma \colon V_{66} \to \{\mathrm{false},\mathrm{true}\}$ (\lean{N66E15.leavesFrom\_cover},
+  \lean{N66E15.covers\_leaves}).
+\end{enumerate}
+Consequently, if the cube-augmented formula \lean{fullCnf} is unsatisfiable for every leaf $c \in \mathrm{leaves}(T)$,
+then the cube-free formula \lean{baseCnf} is unsatisfiable (\lean{N857Enc.base\_unsat\_of\_cubes},
+\lean{N66E15.no\_base\_model}).
+\end{lemma}
+
+\begin{proof}
+By structural induction on $T$ with accumulated prefix cube $\mathrm{pre}$ satisfied by $\sigma$: at a leaf,
+$\mathrm{pre}$ is the required cube; at an internal node branching on $s$, either $\sigma(s) = b$ or
+$\sigma(s) = \neg b$, so $\sigma$ satisfies the extended prefix of the corresponding child, and the induction
+hypothesis yields a matching leaf cube. For the consequence, suppose $\nu$ satisfies \lean{baseCnf}. Define
+$\sigma(s) = \nu(\mathrm{num}(\mathrm{sel}[s]))$ and pick $c \in \mathrm{leaves}(T)$ satisfied by $\sigma$. Then
+$\nu$ satisfies every unit clause of $c$ as well as every clause of \lean{baseCnf}, hence satisfies \lean{fullCnf}
+at leaf $c$, contradicting unsatisfiability.
+\end{proof}
+
+Putting together soundness, row validity, cube covers, and hole counting yields both main planar capacity bounds.
+
+\begin{theorem}[$N(8;5,7) \le 42$ from $4{,}451$ UNSAT verdicts]\label{sat:n857}
+Assume \lean{L13.CubeVerdicts TextUnsat} ($416$ leaves) and \lean{L13.RowVerdicts TextUnsat} ($4{,}035$ rows). Then
+every ordered configuration of size $n$ with no $5$-cap, no $7$-cup, and no convex octagon satisfies $n \le 42$
+(\lean{N857Geo.n857\_bound\_of\_verdicts}, \lean{L13.n857\_of\_verdicts}).
+\end{theorem}
+
+\begin{proof}
+By \lean{L13.cubes\_of\_verdicts} and \lean{L13.rows\_of\_verdicts} (using Lemma~\ref{sat:bridge}), we obtain
+\lean{N857Enc.CubesUnsat 13 L13.rows L13.leaves} and \lean{N857Enc.RowsUnsat L13.rows}. By Lemma~\ref{sat:cover}(1)
+(\lean{L13.covers}), \lean{N857Enc.base\_unsat\_of\_cubes} implies that \lean{N857Enc.baseCnf 13 L13.rows} is
+unsatisfiable.
+
+Now suppose for contradiction that an $N(8;5,7)$ configuration has size $n \ge 43$. Since $|V_{57}| = 56$ and
+$L_{\mathrm{stop}} = 13$, we have $n \ge 56 - 13 = 43 \ge 2$, so by Lemma~\ref{sat:owners}, it occupies $n$ distinct
+states of $V_{57}$ including states $0$ and $1$, leaving $56 - n \le 13$ holes among $\{2,\dots,55\}$. By
+Proposition~\ref{sat:sound857cube} (\lean{N857Geo.holds\_baseS}), \lean{N857Enc.baseCnf 13 L13.rows} is satisfiable, a
+contradiction. Hence $n \le 56 - 13 - 1 = 42$.
+\end{proof}
+
+\begin{theorem}[$N(8;6,6) \le 54$ from $734$ UNSAT verdicts]\label{sat:n66}
+Assume \lean{N66R15Enc.CubesUnsat105R} ($105$ leaves, $98$ distinct texts) and \lean{N66R15Geo.RowCertsUnsat} ($629$
+row certificates: $421$ templates and $208$ cores). The $734$ recorded text verdicts give these hypotheses through
+\lean{N66R15.cubesUnsat105R\_of\_texts} and \lean{N66R15.rowCertsUnsat\_of\_texts}, using the checked
+descriptor selection and literal bounds for each cube trim and the sublist of template T208 described above. Then every ordered
+configuration of size $n$ with no $6$-cap, no $6$-cup, and no convex octagon satisfies $n \le 54$
+(\lean{N66R15.n66\_bound\_54}, \lean{N66R15Geo.n66\_bound\_54\_of\_rows}).
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{sat:n66rows} (\lean{N66R15Geo.rowsValid\_R15}), \lean{N66R15Geo.RowCertsUnsat} yields
+\lean{N66G15.RowsValid R1\_15} for all $10{,}859$ rows. By Lemma~\ref{sat:cover}(2) (\lean{N66E15.covers\_leaves}),
+\lean{N66E15.no\_base\_model} yields that \lean{N66E15.baseCnf R1\_15} is unsatisfiable.
+
+Suppose for contradiction that an $N(8;6,6)$ configuration $p$ has size $n \ge 55$. Since $|V_{66}| = 70$ and
+$k_{\mathrm{bound}} = 15$, we have $n \ge 70 - 15 = 55 \ge 2$. By Lemma~\ref{sat:mirror}, either $p$ or its vertical
+reflection $p'$ lies in the same class, has size $n \ge 55$, and satisfies \lean{N66G15.LexOcc}; by
+Lemma~\ref{sat:owners}, it occupies $n$ distinct states of $V_{66}$ including states $0$ and $1$, leaving at most
+$70 - n \le 15$ holes among $\{2,\dots,69\}$. By Proposition~\ref{sat:sound66cube}, \lean{N66E15.baseCnf R1\_15} is
+satisfiable, a contradiction. Hence $n \le 70 - 15 - 1 = 54$.
+\end{proof}
+
+\begin{remark}[SAT premises of the two octagon bounds]\label{sat:end}
+The only SAT premises of \lean{ES8H3.esNumber\_287\_of\_texts} ($\ES(8)\le287$, Section~\ref{sec:h287})
+and \lean{L13.esNumber\_eight\_le\_300\_short\_of\_texts} ($\ES(8)\le300$, Section~\ref{sec:composition})
+are the four families in Theorems~\ref{sat:n66} and~\ref{sat:n857}. The two N66 families assert
+unsatisfiability of clause lists. The two L13 families use \lean{TextUnsat}. The capacity theorems
+give \lean{ES301Rows.N66Bound 54} and \lean{ES301Rows.N857Bound 42}. Lean checks the rest of both arguments.
+\end{remark}
+
+\subsection{The trust boundary}\label{sat:trust}
+
+The Lean~4.24.0 kernel~\cite{Lean4} checks both final implications using only \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}. The proofs contain no \lean{sorry}, \lean{admit} or
+\lean{native\_decide}. Section~\ref{lean:subsec:trust} relates the following checks to the final bounds.
+
+\paragraph{Kernel checks.}
+\begin{enumerate}
+  \item Geometric and encoding soundness: state separation, owner injectivity, Lemma~\ref{sat:lemmaR}, the six-order test
+  $\mathrm{TT}$, the signotope packet condition, the common-endpoint octagon lemmas (\lean{N66G15.capCup55\_holds},
+  \lean{N857Geo.capCup46\_holds}), outer-corner attainment, the $\tau$-mirror and lex-leader choice, and the soundness
+  of every clause family of all four encoders (Propositions~\ref{sat:sound66cube}--\ref{sat:sound857row}).
+  \item Numbering, subsetting, and DIMACS round-trip: injective atom coding and symbolic model transfer
+  (\lean{N66E15.decodeNum\_num}, \lean{N857Enc.decodeNum\_num}, \lean{N857Enc.subDecodeNum\_num},
+  \lean{N66R15Enc.dimacsSat\_of\_meaning}), inclusion of every runtime or trimmed clause list in the universal formula
+  (\lean{N857Enc.renderCubeCnf\_take\_subset\_fullCnf}, \lean{N66R15Enc.printClauses\_mem},
+  \lean{N66R15Geo.subCnf\_mem}), and the character-level DIMACS round-trip \lean{EncB.parseDimacs\_render}.
+  \item Covers, row justifications, and hole arithmetic: completeness of the $70$-state and $56$-state tables,
+  exhaustiveness of both split trees (\lean{L13.covers}, \lean{N66E15.covers\_leaves}), duplicate-freeness and
+  distinctness of the $4{,}035$ L13 row supports (\lean{L13.rows\_nodup}, \lean{L13.distinct\_rows}), all $109$
+  kernel-checked row-justification chunks turning the $629$ N66 row certificates into $10{,}859$ valid rows
+  (\lean{N66R15Geo.rowsValid\_R15}), and the hole-budget arithmetic yielding $N(8;5,7) \le 42$ and $N(8;6,6) \le 54$.
+  \item Parser bridge for Lean core's LRAT checker: \lean{E3.textUnsat\_of\_lrat\_strict} and
+  \lean{E3.textUnsat\_of\_leanlrat2} (composed into \lean{L13.leanLrat\_sound}) prove inside Lean that a passing run
+  of Lean core's verified LRAT checker \lean{Std.Tactic.BVDecide.LRAT.check} together with a strict or header-tolerant
+  DIMACS round-trip implies \lean{TextUnsat}.
+\end{enumerate}
+
+\paragraph{External verdicts and trust items (E1)--(E6).}
+The $5{,}185$ unsatisfiability verdicts come from external checks. Section~\ref{lean:subsec:trust}
+describes the six trust items involved in passing from those verdicts to the four Lean hypotheses.
+\begin{enumerate}
+  \item[(E1)] The compiled native Lean printers (\texttt{n66r15print}, \texttt{r15rowprint},
+  \texttt{n857print}) produced the certified DIMACS bytes. The public evidence binds the printed CNF digest on
+  every one of the $5{,}185$ verdicts. The N66 review records direct byte comparisons for all $105$ trimmed cubes
+  and all $629$ row certificates, including the trimmed template $208$. The public L13 records document direct
+  comparisons for $416$ cubes and digest comparisons for $4{,}035$ rows. A later set of per-row logs in the
+  research archive records direct byte comparisons against the checker inputs for all $4{,}035$ rows as well.
+  Additional controls include two full N66 cube prints, the negative tests T1--T5, and $27$ passing I/O tests
+  covering L12 and L13 golden inputs and malformed inputs. The CNF and uncompressed LRAT digests are recorded
+  in \texttt{experiments/\allowbreak{}l13-\allowbreak{}formal-\allowbreak{}2026-\allowbreak{}12-\allowbreak{}17/\allowbreak{}evidence/\allowbreak{}verdicts.\allowbreak{}tsv}.
+  \item[(E2)] For each of the $5{,}185$ formulas, the CakeML/HOL4 checker \cakelpr{}~\cite{CakeLPR}
+  accepted a CaDiCaL~\cite{CaDiCaL} LRAT proof~\cite{LRAT17} and printed the exact line \texttt{s VERIFIED UNSAT}.
+  On the $629$ N66 row certificates, Lean core's \lean{Std.Tactic.BVDecide.LRAT.check} ran as compiled code.
+  \texttt{LEANLRAT20261125/\allowbreak{}data/\allowbreak{}results.\allowbreak{}jsonl} records the $628$ ordinary \texttt{leanlrat} acceptances.
+  The trimmed template $208$ has its \texttt{leanlrat2} acceptance and both digests in the companion
+  \texttt{special\_\allowbreak{}t208.\allowbreak{}json}. The streaming RUP checker \texttt{lrats} (\lean{LratS.St.unsat}, with
+  \lean{EncB.parseDimacs}) accepted all $105$ N66 cube proofs and all $4{,}451$ L13 proofs. The public N66 cube
+  receipts are in \texttt{LEANLRAT20261125/\allowbreak{}stream/\allowbreak{}data/\allowbreak{}second.\allowbreak{}jsonl}. The author retains the raw L13 checker logs. The receipt table cited below records the streaming checker's executable digest for every L13 job. The $112$-byte CNF and the $68$-byte proof shared by eight N66 leaves
+  are in \texttt{paper/\allowbreak{}supplement/\allowbreak{}} and in the public Git history (commit \texttt{1f084cc62}).
+  The author holds the full set of proof files (Section~\ref{lean:subsec:availability}). The receipt table \texttt{paper/\allowbreak{}supplement/\allowbreak{}sat-\allowbreak{}receipts/\allowbreak{}receipts.\allowbreak{}tsv} lists both digests and both checker results for every verdict. 
+  Replaying the historical checks requires the proof and formula bytes. The public printer inputs determine all $4{,}664$ row formulas and the eight repeated N66 cube formulas. 
+  Reprinting the exact formulas of the $416$ L13 cubes and of the other $97$ N66 cubes also requires their descriptor files, which are held by the author with the original formulas; the public tables give the descriptor digests. 
+  Solving these formulas again and checking the new proofs would supply fresh witnesses for the formal hypotheses.
+  \item[(E3)] Parser agreement for \cakelpr{}: that \cakelpr{} parses every printed DIMACS text identically to
+  \lean{EncB.parseDimacs} and assigns it equivalent satisfiability semantics. Because \cakelpr{}'s HOL4/CakeML parser
+  source is not formalized in this repository, (E3) for \cakelpr{} is supported by empirical parse-print comparisons
+  rather than a Lean proof. (For the Lean-core LRAT path, (E3) is proved in \texttt{E3\allowbreak{}LEAN20261216}; for \texttt{lrats},
+  it holds by construction since \texttt{lrats} calls \lean{EncB.parseDimacs}.)
+  \item[(E4)] Compiler and runtime: the Lean~4.24.0 compiler and C runtime executing the native printers and native
+  second checkers. (As a concrete illustration of (E4), an early version of \texttt{lrats} suffered a $2^{60}$
+  header-allocation overflow bug; it was fixed by capping headers at $10^8$ variables and all $105$ N66 cube proofs
+  were re-checked with the fixed binary, though the fixed binary was not re-fuzzed.)
+  \item[(E5)] Kernel, library, and definitions: the Lean~4.24.0 kernel, Mathlib~\cite{Mathlib} (pinned at
+  \texttt{f897ebcf}), and the fidelity of the formal definitions to the mathematical statements.
+  \item[(E6)] SHA-256: collision resistance of SHA-256 when binding files by digest.
+\end{enumerate}
+Neither the Lean formalization nor the archived records have yet undergone external peer review.
+
+\subsection{Worked illustration: the classical five-point case}\label{sat:toy}
+
+To see the main ingredients of both SAT encoders (state domains, growth with ceiling, lex-leader symmetry breaking,
+outer-corner attainment, endpoint exclusion, and binary cube splitting) operate together on a hand-checkable example,
+we instantiate the method on the classical five-point Happy Ending bound $\ES(4) \le 5$~\cite{ES35}, equivalently
+$N(4;4,4) \le 4$ (extending the notation $N(8;a,b)$ to convex $4$-gons): every ordered configuration of $5$ points contains a $4$-cap, a $4$-cup, or a convex quadrilateral.
+
+Here $(a,b) = (4,4)$, so attained pair labels lie in the $2 \times 2$ grid $G_{2,2} = \{1,2\}^2$, and there are
+$\binom{4}{2} = 6$ incoming states ordered by $(\sum f_i, f)$:
+\[
+  s_0 = (0,0),\quad s_1 = (1,0),\quad s_2 = (1,1),\quad s_3 = (2,0),\quad s_4 = (2,1),\quad s_5 = (2,2).
+\]
+The transposition $\tau$ swaps $s_2 \leftrightarrow s_3$ and fixes $s_0, s_1, s_4, s_5$, giving the single lex-leader
+pair $(s_3, s_2)$ and symmetry-breaking clause $(\neg\mathrm{sel}[s_3] \lor \mathrm{sel}[s_2])$. A $3$-cap
+$(x,a_1,y)$ and a $3$-cup $(x,b_1,y)$ sharing endpoints $(x,y)$ form a convex quadrilateral, giving the endpoint
+exclusion $(\neg\mathrm{ce}(p,q) \lor \neg\mathrm{ue}(p,q) \lor \neg\mathrm{sel}[p] \lor \neg\mathrm{sel}[q])$.
+For example, $s_2=(1,1)$ and $s_4=(2,1)$ differ by the single cell $(1,2)$, which satisfies the source
+bounds in Definition~\ref{sat:states}. Thus $D'(s_2\to s_4)=\{(1,2)\}$. Every diagram lies in $s_5$,
+and $s_0,s_1,s_2,s_3$ all lie in $s_4$. Their directed differences give $D'(s_5\to t)=\emptyset$
+for all $t$ and $D'(s_4\to t)=\emptyset$ for $t\in\{s_0,s_1,s_2,s_3\}$.
+
+Suppose an ordered configuration $p_0,\dots,p_{n-1}$ of size $n \ge 5$ avoids $4$-caps, $4$-cups, and convex
+quadrilaterals. After vertical reflection if needed, it satisfies $\neg\mathrm{sel}[s_3] \lor \mathrm{sel}[s_2]$, fixes
+$\mathrm{sel}[s_0] = \mathrm{sel}[s_1] = \mathrm{true}$, and leaves at most $L_{\mathrm{stop}} = 6 - 5 = 1$ hole
+among $\{s_2, s_3, s_4, s_5\}$. Branch on a two-leaf split tree over $\mathrm{sel}[s_3]$:
+
+\begin{itemize}
+  \item Leaf~1 ($\mathrm{sel}[s_3] = \mathrm{false}$). With at most $1$ hole allowed, the counter forces
+  $\mathrm{sel}[s_2] = \mathrm{sel}[s_4] = \mathrm{sel}[s_5] = \mathrm{true}$. By the empty-domain clauses, the owners
+  appear in the unique $x$-order $p_0 < p_1 < p_2 < p_3 < p_4$ with states $s_0, s_1, s_2, s_4, s_5$. Since $p_2$ owns
+  $s_2 = (1,1)$ and $d(0,2) = (1,1)$, we have $d(1,2) = (2,1)$ and $\chi(0,1,2) = -$. The domain clause for
+  $D'(s_2 \to s_4) = \{(1,2)\}$ forces $d(2,3) = (1,2)$; because $d_1(0,2) = 1$ and $d_1(2,3) = 1$, cap growth forbids
+  $\chi(0,2,3) = -$, so $\chi(0,2,3) = +$ (a $3$-cup giving $\mathrm{ue}(s_0, s_4)$). Meanwhile, outer-corner
+  attainment for the corner $(2,1)$ of $s_4$ requires some $u < 3$ with $d(u,3) = (2,1)$; since $d(0,3) = (1,1)$ and
+  $d(2,3) = (1,2)$, necessarily $u = 1$ and $\chi(0,1,3) = -$ (a $3$-cap giving $\mathrm{ce}(s_0, s_4)$). Now
+  $\mathrm{ce}(s_0,s_4)$ and $\mathrm{ue}(s_0,s_4)$ both hold, refuting Leaf~1.
+
+  \item Leaf~2 ($\mathrm{sel}[s_3] = \mathrm{true}$). The lex-leader clause forces $\mathrm{sel}[s_2] = \mathrm{true}$,
+  and the hole counter forces at least one of $s_4, s_5$ to be occupied. By the empty-domain clauses, $\{s_2, s_3\}$
+  occupy $\{p_2, p_3\}$ in either order and the fifth point $p_4$ owns $s_4$ or $s_5$. If $\mathrm{bef}(s_2, s_3)$
+  holds ($\iota(p_2) = s_2$, $\iota(p_3) = s_3$), then $\iota(p_2) = s_2$ forces $d(1,2) = (2,1)$ and $\chi(0,1,2) = -$,
+  while $\iota(p_3) = s_3 = (2,0)$ has $f_2(p_3) = 0$, so every incoming edge to $p_3$ has $d_1 = 1$. Since
+  $d(0,1) = (1,1)$, cap growth on $(0,1,3)$ forbids $\chi(0,1,3) = -$ (which would force $d_1(1,3) \ge 2$), so
+  $\chi(0,1,3) = +$, and cup growth then forces $d_2(1,3) = 2$. At $p_4$, the cup-growth ceiling ($k = 2$, forbidding
+  a $4$-cup) forces $\chi(1,3,4) = -$ (a $3$-cap giving $\mathrm{ce}(s_1, \iota(p_4))$), while the cap-growth ceiling
+  ($k = 2$, forbidding a $4$-cap) forces $\chi(1,2,4) = +$ (a $3$-cup giving $\mathrm{ue}(s_1, \iota(p_4))$),
+  contradicting endpoint exclusion. If $\mathrm{bef}(s_3,s_2)$ holds instead, vertical reflection transposes
+  $s_2$ and $s_3$ and exchanges the cap and cup endpoint flags. The contradiction again uses both
+  flags at $(s_1,\iota(p_4))$.
+\end{itemize}
+Both leaves are unsatisfiable, so $n \le 6 - 1 - 1 = 4$, proving $\ES(4) \le 5$.

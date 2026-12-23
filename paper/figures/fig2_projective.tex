@@ -1,0 +1,67 @@
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+  >=Stealth,
+  pt/.style={circle, fill=black, inner sep=1.7pt},
+  lbl/.style={font=\footnotesize}
+]
+
+\begin{scope}[xshift=0cm, yshift=0cm, x=0.52cm, y=0.36cm]
+  \draw[->, gray!65] (-0.9,0) -- (9.3,0) node[right, lbl, black] {$x$};
+  \draw[->, gray!65] (0,-5.4) -- (0,7.2) node[above, lbl, black] {$y$};
+
+  \coordinate (a)  at (0,0);
+  \coordinate (p1) at (2,-4);
+  \coordinate (p2) at (4,-4);
+  \coordinate (p3) at (8,0);
+  \coordinate (p4) at (6,6);
+  \coordinate (p5) at (3,6);
+
+\fill[blue!7] (a) -- (p1) -- (p2) -- (p3) -- (p4) -- (p5) -- cycle;
+
+\draw[gray!65, densely dotted] (a) -- (2.6,-5.2);
+  \draw[gray!65, densely dotted] (a) -- (5.0,-5.0);
+  \draw[gray!65, densely dotted] (a) -- (8.8,0);
+  \draw[gray!65, densely dotted] (a) -- (6.8,6.8);
+  \draw[gray!65, densely dotted] (a) -- (3.4,6.8);
+
+\draw[thick, blue!75!black] (a) -- (p1) -- (p2) -- (p3) -- (p4) -- (p5) -- cycle;
+
+  \node[pt, fill=red!80!black] at (a) {};
+  \node[lbl, above left=1.5pt, red!80!black] at (a) {$a$};
+
+  \foreach \i/\pos in {1/below left, 2/below right, 3/above right, 4/right, 5/above left}{
+    \node[pt, fill=blue!75!black] at (p\i) {};
+    \node[lbl, \pos=1pt] at (p\i) {$p_{\i}$};
+  }
+  \node[lbl, gray!70!black] at (7.3,-3.6) {$D_a = \{x>a_x\}$};
+  \node[lbl] at (4.2,-6.8) {(a) Original plane: convex $6$-gon with root $a$};
+\end{scope}
+
+\draw[->, very thick, black!75] (5.3,0.4) -- node[above, lbl] {$\Phi_a$} (6.9,0.4);
+
+\begin{scope}[xshift=9.9cm, yshift=1.55cm, x=1.08cm, y=4.6cm]
+  \draw[->, gray!65] (-2.6,0) -- (2.7,0) node[right, lbl, black] {$u = \frac{y-a_y}{x-a_x}$};
+  \draw[->, gray!65] (0,-0.64) -- (0,0.14) node[above, lbl, black] {$v = -\frac{1}{x-a_x}$};
+
+\foreach \s in {-2,-1,1,2}{
+    \draw[gray!65] (\s,0.015) -- (\s,-0.015) node[above=2pt, font=\scriptsize, black] {$\s$};
+  }
+
+  \coordinate (q1) at (-2,-0.5);
+  \coordinate (q2) at (-1,-0.25);
+  \coordinate (q3) at (0,-0.125);
+  \coordinate (q4) at (1,{-1/6});
+  \coordinate (q5) at (2,{-1/3});
+
+  \draw[thick, red!75!black] (q1) -- (q2) -- (q3) -- (q4) -- (q5);
+  \foreach \i/\pos in {1/below, 2/below right, 3/above left, 4/above right, 5/below}{
+    \draw[densely dotted, gray!50] (\i-3,0) -- (q\i);
+    \node[pt, fill=red!75!black] at (q\i) {};
+    \node[lbl, \pos=2pt] at (q\i) {$\Phi_a(p_{\i})$};
+  }
+  \node[lbl, red!75!black] at (0,-0.46) {$5$-cap ($\orient<0$)};
+  \node[lbl] at (0,-0.87) {(b) Chart $\Phi_a(D_a)$: $5$-cap sorted by ray slope};
+\end{scope}
+
+\end{tikzpicture}
+\end{adjustbox}

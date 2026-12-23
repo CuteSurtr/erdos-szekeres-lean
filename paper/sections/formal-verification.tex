@@ -1,0 +1,348 @@
+\section{Formal verification and trust assumptions}\label{sec:lean}
+
+The bound $\ES(8)\le310$ is Lean-checked. The bounds $\ES(8)\le300$ and $\ES(8)\le287$ are each
+Lean-checked modulo the same $5{,}185$ CERTIFIED SAT verdicts. The counting proof of $287$ uses
+neither the omission search trees nor Baek's theorem~\cite{Bae25}. Counts in this section come
+from the public repository on branch \texttt{es8-\allowbreak{}300-\allowbreak{}287-\allowbreak{}20261223}. The formalization uses
+Lean~4 and Mathlib~\cite{Lean4,Mathlib}. The project has had no external human review or refereeing.
+
+Throughout this section, repository path prefixes are abbreviated as \texttt{ES/} for \texttt{Erdos\allowbreak{}Szekeres/\allowbreak{}}, \texttt{exp/} for \texttt{experiments/}, and \texttt{archive/} for \texttt{archive/\allowbreak{}es7-\allowbreak{}2026-\allowbreak{}10-\allowbreak{}19/\allowbreak{}results/\allowbreak{}}.
+
+\subsection{Toolchain, core definitions, and status vocabulary}\label{lean:subsec:defs}
+
+The kernel is the part of Lean that checks each proof step. In particular, it can check a proof that deduces a conclusion \emph{if} certain hypotheses hold. Establishing those hypotheses is a separate part of the argument. Table~\ref{lean:tab:trust} shows where this distinction enters each bound.
+
+The formalization uses Lean~\texttt{4.24.0} (\texttt{leanprover/\allowbreak{}lean4:v4.\allowbreak{}24.\allowbreak{}0}, commit
+\texttt{797c613e}) and Mathlib~\texttt{v4.24.0} (commit \texttt{f897ebcf} in
+\texttt{lake-\allowbreak{}manifest.\allowbreak{}json}). The status labels used here and in the repository have the following meanings.
+\begin{itemize}
+  \item \textbf{Lean-checked} means that the Lean~4.24.0 kernel accepted the proof using only
+    \texttt{propext}, \texttt{Classical.\allowbreak{}choice} and \texttt{Quot.sound}, without \texttt{sorry},
+    \texttt{admit}, custom axioms or \texttt{native\_\allowbreak{}decide}. In a theorem \textbf{Lean-checked modulo $X$},
+    $X$ is an explicit hypothesis discharged outside Lean as stated.
+  \item A \textbf{CERTIFIED} verdict meets the conditions in Section~\ref{sec:intro-results}. The digests
+    identify the DIMACS CNF and the uncompressed LRAT proof~\cite{LRAT17} accepted by \cakelpr{}~\cite{CakeLPR}.
+  \item \textbf{EXACT TREE} means that every leaf margin of a branch-and-bound certificate was recomputed
+    using exact unbounded integers, outside Lean unless specified. \textbf{EXACT} denotes an exact
+    integer or algebraic computation on explicit objects.
+  \item A \textbf{written proof} is a human-readable proof without a Lean formalization.
+\end{itemize}
+
+The following five definitions specify the planar forcing problem in Lean using Mathlib's \lean{Collinear}
+and \lean{ConvexIndependent}. They are reproduced from \texttt{ES/\allowbreak{}Definitions.\allowbreak{}lean}
+(lines 9, 12--14, 17--18, 21--22 and 25--26), with docstrings omitted. Here \texttt{Fin 2} supplies the two coordinate indices, so a function from \texttt{Fin 2} to $\R$ represents a point of the plane. A \texttt{Finset} is a finite set, \texttt{card} counts its elements, and an arrow between propositions means implication.
+\begin{verbatim}
+abbrev Point := Fin 2 → ℝ
+
+def GeneralPosition (s : Finset Point) : Prop :=
+  ∀ a ∈ s, ∀ b ∈ s, ∀ c ∈ s,
+    a ≠ b → a ≠ c → b ≠ c → ¬ Collinear ℝ ({a, b, c} : Set Point)
+
+def ConvexPosition (s : Finset Point) : Prop :=
+  ConvexIndependent ℝ (fun p : (s : Set Point) => (p : Point))
+
+def HasConvexNGon (n : ℕ) (s : Finset Point) : Prop :=
+  ∃ t : Finset Point, t ⊆ s ∧ t.card = n ∧ ConvexPosition t
+
+def ForcesConvexNGon (N n : ℕ) : Prop :=
+  ∀ s : Finset Point, GeneralPosition s → N ≤ s.card → HasConvexNGon n s
+\end{verbatim}
+Here \lean{HasConvexNGon n s} asks for an $n$-element subset of $s$ in convex position; other points of $s$ may lie in its interior. The Erd\H{o}s--Szekeres number is defined verbatim in \texttt{ES/\allowbreak{}Lower\allowbreak{}Bound/\allowbreak{}Number.\allowbreak{}lean} (line 10) as
+\begin{verbatim}
+noncomputable def esNumber (n : ℕ) : ℕ := sInf {N : ℕ | ForcesConvexNGon N n}
+\end{verbatim}
+For $n \ge 3$, the defining set is nonempty by the formalized Erd\H{o}s--Szekeres upper bound \lean{ErdosSzekeres.Suk.classical\_upper\_bound}, giving the equivalence \lean{forcesConvexNGon\_iff\_esNumber\_le} ($N$ forces a convex $n$-gon iff $\ES(n) \le N$) and the implication \lean{esNumber\_le\_of\_forces}.
+
+The intermediate bounds on ordered configurations \lean{c : ErdosSzekeres.Omission.Configuration n} (pairs of real numbers with strictly increasing $x$-coordinates and no three collinear) are defined as follows:
+\begin{itemize}
+  \item \lean{ErdosSzekeres.Omission.AsymmetricBound Q} (\texttt{ES/\allowbreak{}Omission/\allowbreak{}Projective\allowbreak{}Transfer.\allowbreak{}lean:176}): every ordered configuration with no $7$-cap and no convex octagon has $n \le Q$. By root deletion (\lean{forces\_of\_asymmetric\_bound}, line 191), this implies \lean{ForcesConvexNGon (Q + 2) 8}.
+  \item \lean{ErdosSzekeres.Omission.Partition.BalancedBound B} (\texttt{ES/\allowbreak{}Omission/\allowbreak{}Partition.\allowbreak{}lean:179}): no $7$-cap, no $7$-cup, and no convex octagon implies $n \le B$.
+  \item \lean{ErdosSzekeres.Omission.Partition.ResidualBound B} (\texttt{ES/\allowbreak{}Omission/\allowbreak{}Partition.\allowbreak{}lean:186}): no $6$-cap, no convex octagon, and no incoming $6$-cup / outgoing $5$-cap junction (\lean{NoJunctionOn}) implies $n \le B$.
+  \item \lean{ES301Rows.N66Bound u} (\texttt{archive/\allowbreak{}ES301\allowbreak{}ROWS20261216/\allowbreak{}src/\allowbreak{}ES301\allowbreak{}Rows/\allowbreak{}Defs.\allowbreak{}lean:17}, definitionally identical to \lean{OmissionZRow.N66Bound u}): no $6$-cap, no $6$-cup, and no convex octagon implies $n \le u$.
+  \item \lean{ES301Rows.N857Bound C} (\texttt{archive/\allowbreak{}ES301\allowbreak{}ROWS20261216/\allowbreak{}src/\allowbreak{}ES301\allowbreak{}Rows/\allowbreak{}Defs.\allowbreak{}lean:22}): no $5$-cap (\lean{¬ c.HasCap 5}), no $7$-cup (\lean{¬ c.HasCup 7}), and no convex octagon implies $n \le C$. Notice the explicit cap/cup order: the first parameter forbids $5$-caps and the second forbids $7$-cups. Vertical reflection $(x,y) \mapsto (x,-y)$ proves the exact equivalence \lean{ES301Rows.n875\_of\_n857} and \lean{ES301Rows.n857\_of\_n875} between \lean{N857Bound C} and \lean{N875Bound C} (no $7$-cap, no $5$-cup).
+  \item \lean{ES8H3.N67Bound T} (\texttt{exp/\allowbreak{}es8-\allowbreak{}287-\allowbreak{}lean-\allowbreak{}2026-\allowbreak{}12-\allowbreak{}21/\allowbreak{}ES8\allowbreak{}H3/\allowbreak{}N67.\allowbreak{}lean:20}): no $6$-cap, no $7$-cup, and no convex octagon implies $n \le T$.
+\end{itemize}
+
+\subsection{Verbatim final theorem signatures, hypotheses, and axioms}\label{lean:subsec:theorems}
+
+We record verbatim the final Lean declarations for $\ES(8) \le 310$ and the verbatim theorem signatures (proof terms omitted; line breaks formatted for display) for $\ES(8) \le 300$ and $\ES(8) \le 287$, together with their hypotheses and recorded axiom footprints. In a theorem signature the parenthesized arguments before the final top-level colon list inputs and hypotheses. The expression after that colon is the conclusion. For each bound the paragraph headed \emph{Meaning in words} translates the declaration.
+
+\paragraph{1. $\ES(8) \le 310$ (unconditional, Lean-checked).}
+In \texttt{exp/\allowbreak{}omission-\allowbreak{}compact-\allowbreak{}checker-\allowbreak{}2026-\allowbreak{}11-\allowbreak{}05/\allowbreak{}assembly/\allowbreak{}Final310\allowbreak{}Compact.\allowbreak{}lean} (lines 6--11, namespace \lean{ErdosSzekeres.Omission.Compact310}, verbatim):
+\begin{verbatim}
+theorem balanced_population_187 : Partition.BalancedBound 187 :=
+  OmissionBalanced.balanced_bound_of_hole_budget (budget := 64)
+    E310.balanced_excludes_64
+theorem residual_population_121 : Partition.ResidualBound 121 :=
+  OmissionResidual32Bridge2650.residual_bound_121_of_excludes
+    E310.residual_excludes_32
+theorem forces_convex_octagon_310 : ForcesConvexNGon 310 8 :=
+  Partition.forces_of_population_bounds (by omega)
+    balanced_population_187 residual_population_121
+\end{verbatim}
+\emph{Meaning in words.} Every set of at least $310$ points in $\realplane{}$ in general position contains $8$ points in convex position. Thus an octagon-free set in general position has at most $1+187+121=309$ points. The numerical conclusion $\ES(8)\le310$ follows by \lean{ErdosSzekeres.esNumber\_le\_of\_forces}.
+\emph{Hypotheses.} None.
+\emph{Axioms and check record.} On 10~November~2026, on one Linux workstation, \texttt{assemble\_\allowbreak{}final310.\allowbreak{}sh} (mode \texttt{real}, route \texttt{same}) compiled \texttt{Final310\allowbreak{}Compact.\allowbreak{}lean} and its audit file, recording \texttt{"verified": true}, \texttt{"problems": []}, and the exact axiom report (\texttt{logs/\allowbreak{}es310/\allowbreak{}final310-\allowbreak{}compact.\allowbreak{}log}, line 2):
+\begin{verbatim}
+'ErdosSzekeres.Omission.Compact310.forces_convex_octagon_310'
+  depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+The environment imported $9{,}384$ modules ($4{,}952$ library modules, $196$ geometric-chain modules, $4{,}235$ compact-checker and tree modules, and $1$ result module). Inside the kernel, \lean{CompactChecker.checkF2\_sound} verified $7{,}048{,}218$ balanced leaves across $4{,}096$ contexts (budget $64$, $3{,}131$ balanced rows) and $437{,}579$ residual leaves (budget $32$, $2{,}650$ residual rows, reused from \texttt{E311R}), for $7{,}485{,}797$ leaves in total. The command \lean{lrat\_raw} in \texttt{ES/\allowbreak{}Omission/\allowbreak{}Coupled\allowbreak{}Lrat.\allowbreak{}lean}, reached by the residual rows through \texttt{Rank\allowbreak{}Core\allowbreak{}Four.\allowbreak{}lean}, uses \texttt{unsafe evalTerm} to read two strings during elaboration and passes them to Mathlib's LRAT proof builder; the resulting declarations are checked by the kernel. This remains the strongest bound in the project with no external SAT hypothesis.
+
+\paragraph{2. $\ES(8) \le 300$ (Lean-checked modulo $5{,}185$ CERTIFIED SAT verdicts).}
+In namespace \lean{L13} (with \lean{ErdosSzekeres} and \lean{N857Enc} open), \texttt{exp/\allowbreak{}l13-\allowbreak{}formal-\allowbreak{}2026-\allowbreak{}12-\allowbreak{}17/\allowbreak{}L13/\allowbreak{}Number.\allowbreak{}lean} (lines 10--12, 19--25) and \texttt{L13/\allowbreak{}Final.\allowbreak{}lean} (lines 10--11) expose the exact four SAT verdict families as explicit hypotheses (signatures verbatim, proof terms omitted):
+\begin{verbatim}
+-- L13/Number.lean (lines 19-21, 23-25, 10-12)
+theorem esNumber_eight_le_300_short_of_texts (c : N66R15Enc.CubesUnsat105R)
+    (r : N66R15Geo.RowCertsUnsat) (hc : CubeVerdicts TextUnsat)
+    (hr : RowVerdicts TextUnsat) : esNumber 8 ≤ 300
+
+theorem esNumber_eight_le_300_short_of_leanLrat (c : N66R15Enc.CubesUnsat105R)
+    (r : N66R15Geo.RowCertsUnsat) (hc : CubeVerdicts LeanLratVerdict)
+    (hr : RowVerdicts LeanLratVerdict) : esNumber 8 ≤ 300
+
+theorem esNumber_eight_le_300_of_texts (c : N66R15Enc.CubesUnsat105R)
+    (r : N66R15Geo.RowCertsUnsat) (hc : CubeVerdicts TextUnsat)
+    (hr : RowVerdicts TextUnsat) : esNumber 8 ≤ 300
+
+-- L13/Final.lean (lines 10-11)
+theorem forces_300_of_texts (c : N66R15Enc.CubesUnsat105R)
+    (r : N66R15Geo.RowCertsUnsat) (hc : CubeVerdicts TextUnsat)
+    (hr : RowVerdicts TextUnsat) : ForcesConvexNGon 300 8
+\end{verbatim}
+(Analogous \lean{esNumber\_eight\_le\_300\_of\_leanLrat} at \texttt{L13/\allowbreak{}Number.\allowbreak{}lean:14-\allowbreak{}-\allowbreak{}16} and \lean{forces\_300\_of\_leanLrat} at \texttt{L13/\allowbreak{}Final.\allowbreak{}lean:14-\allowbreak{}-\allowbreak{}15} accept \lean{L13.LeanLratVerdict} in place of \lean{N857Enc.TextUnsat}.)
+\emph{Meaning in words.} Assuming the four families of unsatisfiability statements (which inside Lean imply $N(8;6,6) \le 54$ and $N(8;5,7) \le 42$), the balanced budget-$69$ exclusion \lean{E302ZZ.Final.excludes\_69} yields \lean{BalancedBound 182}, and either the Ferrers word-deletion proof (\lean{L13.ShortResidual.residual\_116}) or the $521{,}403$-leaf kernel-checked budget-$37$ residual tree (\lean{Res116.residual\_bound\_116}) yields \lean{ResidualBound 116}; together they give $\ES(8) \le 182 + 116 + 2 = 300$.
+\emph{Explicit hypotheses.} Only the four SAT verdict families ($105 + 629 + 416 + 4{,}035 = 5{,}185$ formulas). The budget-$69$ balanced exclusion \lean{E302ZZ.Final.excludes\_69} ($43{,}967{,}444$ leaves across $32{,}953$ compiled chunk modules) is discharged inside Lean by import; \texttt{tools/\allowbreak{}Endpoint\allowbreak{}Types.\allowbreak{}lean} verified on the serialized \texttt{.olean} files (\texttt{evidence/\allowbreak{}number-\allowbreak{}types.\allowbreak{}txt}, \texttt{evidence/\allowbreak{}forcing-\allowbreak{}types.\allowbreak{}txt}) that no hidden hypothesis remains.
+\emph{Axioms and check record.} On 17~December~2026, on one Linux workstation, \texttt{tools/\allowbreak{}check\_\allowbreak{}end} imported $38{,}753$ precompiled modules at \texttt{trustLevel := 0}, elaborated \texttt{L13.Number}, replayed all declarations of \texttt{L13.Number} and \texttt{L13.Final}, and audited the cumulative transitive axiom union across all six end theorems (\texttt{evidence/\allowbreak{}end-\allowbreak{}replay.\allowbreak{}txt}): $6{,}582{,}118$ constants visited, axiom union \texttt{[propext, Quot.sound, Classical.choice]}. All $37$ new \texttt{L13.*} modules ($548$ declarations) passed \texttt{trustLevel := 0} kernel replay with zero newly declared axioms (\texttt{axioms \#[]}), zero unsafe/partial declarations, and passing negative controls (\texttt{BadN857}, \texttt{BadForces}, \texttt{BadResidual}, \texttt{BadCrossed}). Separately, on 19~December~2026, $38{,}683$ of $38{,}754$ modules in the December $300$ endpoint closure were replayed on the same machine, leaving $71$ modules un-replayed separately.
+
+\paragraph{3. $\ES(8) \le 287$ (Lean-checked modulo the same $5{,}185$ CERTIFIED SAT verdicts).}
+In namespace \lean{ES8H3} (with \lean{ErdosSzekeres}, \lean{ES301Rows}, and \lean{N857Enc} open), \texttt{exp/\allowbreak{}es8-\allowbreak{}287-\allowbreak{}lean-\allowbreak{}2026-\allowbreak{}12-\allowbreak{}21/\allowbreak{}ES8\allowbreak{}H3/\allowbreak{}Verdicts287.\allowbreak{}lean} (lines 344--350, 364--366, 374--381) states (signatures verbatim, proof terms omitted):
+\begin{verbatim}
+theorem esNumber_eight_le_287_of_bounds (h66 : N66Bound 54)
+    (h857 : N857Bound 42) : ForcesConvexNGon 287 8
+
+theorem esNumber_eight_le_287 (h66 : N66Bound 54)
+    (h857 : N857Bound 42) : esNumber 8 ≤ 287
+
+theorem forces_287_of_texts (c : N66R15Enc.CubesUnsat105R)
+    (r : N66R15Geo.RowCertsUnsat) (hc : L13.CubeVerdicts TextUnsat)
+    (hr : L13.RowVerdicts TextUnsat) : ForcesConvexNGon 287 8
+
+theorem esNumber_287_of_texts (c : N66R15Enc.CubesUnsat105R)
+    (r : N66R15Geo.RowCertsUnsat) (hc : L13.CubeVerdicts TextUnsat)
+    (hr : L13.RowVerdicts TextUnsat) : esNumber 8 ≤ 287
+
+theorem esNumber_287_of_leanLrat (c : N66R15Enc.CubesUnsat105R)
+    (r : N66R15Geo.RowCertsUnsat)
+    (hc : L13.CubeVerdicts L13.LeanLratVerdict)
+    (hr : L13.RowVerdicts L13.LeanLratVerdict) : esNumber 8 ≤ 287
+\end{verbatim}
+(A matching \lean{ES8H3.forces\_287\_of\_leanLrat} at lines 369--371 states \lean{ForcesConvexNGon 287 8} under \lean{L13.LeanLratVerdict}.)
+\emph{Meaning in words.} From the exact same four SAT verdict families—with no new SAT runs, no balanced search tree (\texttt{E302ZZ}), no residual search tree, and no use of Baek's theorem~\cite{Bae25}—Lean proves $N(8;6,6)\le u$ and $N(8;5,7)\le C$ for $u=54$ and $C=42$. It obtains $N(8;6,7)\le T$ with $T=\lfloor 9C/4\rfloor=94$ (\lean{ES8H3.n67\_of\_n857}), and then applies the reversal-lock counting inequality $177n \le 28{,}959 + 195u + 118T$ (\lean{ES8H3.reversal\_lock\_asymmetric}) to obtain \lean{AsymmetricBound 285} and hence $\ES(8) \le 287$.
+\emph{Axioms and check record.} On 23~December~2026 a fresh clone on one Linux workstation rebuilt all $352$ project modules from source. After the maintained library build, the $245$ experimental modules took 26~min 10~s, and the largest compiler process used $16{,}502{,}680$~KiB RSS. Two conditional corollaries that are not results were then removed from \texttt{Verdicts287.\allowbreak{}lean}. Against the fresh build, a cold single-threaded build of the seven \texttt{ES8H3.*} modules of the published commit took $42.30\,\mathrm{s}$ wall time and $3{,}706{,}648\,\mathrm{KiB}$ ($3.53\,\mathrm{GiB}$) peak RSS (\texttt{evidence/\allowbreak{}build.\allowbreak{}txt}). All seven modules ($845$ declarations, $760$ theorems) passed \texttt{trustLevel := 0} kernel replay (\texttt{evidence/\allowbreak{}replay.\allowbreak{}txt}, $0$ skipped, $0$ unsafe/partial, $0$ newly declared axioms), and \texttt{Audit287.\allowbreak{}lean} recorded (\texttt{evidence/\allowbreak{}audit287.\allowbreak{}txt}) that every listed theorem depends only on \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\subsection{The four SAT verdict families and formula-text binding}\label{lean:subsec:verdicts}
+
+Both $\ES(8) \le 300$ and $\ES(8) \le 287$ depend on the same four SAT verdict families, consolidated in \texttt{exp/\allowbreak{}l13-\allowbreak{}formal-\allowbreak{}2026-\allowbreak{}12-\allowbreak{}17/\allowbreak{}evidence/\allowbreak{}verdicts.\allowbreak{}tsv}. Here a row of the evidence file records one refutation obligation. Such a record may concern either a branch case (a cube) or a local geometric restriction (a row of the encoding). Counting records and then distinct files gives the following totals.
+\begin{itemize}
+  \item $5{,}185$ rows total ($105 + 629 + 416 + 4{,}035$), zero malformed SHA-256 digests, and zero cross-family hash overlap;
+  \item $5{,}178$ distinct formula SHA-256 digests (\texttt{cnf\_sha256}) and $5{,}178$ distinct uncompressed LRAT proof SHA-256 digests (\texttt{lrat\_sha256}).
+\end{itemize}
+The difference $5{,}185 - 5{,}178 = 7$ arises solely inside the $105$ $N(8;6,6)$ cube leaves: eight leaves (\texttt{c15\_hooooh}, \texttt{c15\_hooohh}, \texttt{c15\_hohooh}, \texttt{c15\_hohohh}, \texttt{c15\_hhoooh}, \texttt{c15\_hhoohh}, \texttt{c15\_hhhooh}, \texttt{c15\_hhhohh}) trim to the exact same $112$-byte CNF (\texttt{93548e48...}) with the same $3$-step LRAT proof (\texttt{4abc9091...}), giving $98$ distinct formulas for those $105$ leaves. Table~\ref{lean:tab:verdicts} summarizes the four families and how each Lean hypothesis is bound to the bytes of its certified DIMACS file.
+
+\begin{table}[t]
+\centering
+\caption{Lean hypotheses, native printers and public records that identify the certified DIMACS files
+for $\ES(8)\le300$ and $\ES(8)\le287$. Counts come from
+\texttt{exp/\allowbreak{}l13-\allowbreak{}formal-\allowbreak{}2026-\allowbreak{}12-\allowbreak{}17/\allowbreak{}evidence/\allowbreak{}verdicts.\allowbreak{}tsv}.}
+\label{lean:tab:verdicts}
+\small
+\setlength{\tabcolsep}{2pt}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}P{.14\linewidth}P{.22\linewidth}rrP{.15\linewidth}Y@{}}
+\hline
+Family & Lean hypothesis & Verdicts & Texts & Lean printer & File comparison \\
+\hline
+$N(8;6,6)$ cubes & \lean{N66R15Enc.CubesUnsat105R} & $105$ & $98$ & \texttt{n66r15print} & \texttt{m9\_\allowbreak{}hash\_\allowbreak{}binding.\allowbreak{}tsv} ($105/105$) \\
+$N(8;6,6)$ rows & \lean{N66R15Geo.RowCertsUnsat} & $629$ & $629$ & \texttt{r15rowprint} & \texttt{m9rows.tsv} ($629/629$) \\
+$N(8;5,7)$ cubes & \lean{L13.CubeVerdicts} & $416$ & $416$ & \texttt{n857print} & \texttt{evidence/\allowbreak{}cubes.\allowbreak{}tsv} ($416/416$) \\
+$N(8;5,7)$ rows & \lean{L13.RowVerdicts} & $4{,}035$ & $4{,}035$ & \texttt{n857print} & \texttt{evidence/\allowbreak{}rows.\allowbreak{}tsv} ($4{,}035/4{,}035$) \\
+\hline
+Total & Four hypotheses & $5{,}185$ & $5{,}178$ & Three native exes & $5{,}185/5{,}185$ in \texttt{verdicts.tsv} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\paragraph{How each family is bound to its formula text.}
+The question is whether the formula derived from geometry is the one whose refutation was checked. A printer writes a formula as text, and a parser reads that text back as a list of clauses. The argument below connects these operations to the files named in the certificate records.
+In all four families, unsatisfiability is stated in Lean via \lean{EncB.DimacsSatisfiable} (\texttt{archive/\allowbreak{}ENCBLEAN/\allowbreak{}Enc\allowbreak{}B/\allowbreak{}Dimacs.\allowbreak{}lean:27}) and connected to ASCII DIMACS text via \lean{EncB.parseDimacs\_render} (\texttt{archive/\allowbreak{}ENCBLEAN/\allowbreak{}Enc\allowbreak{}B/\allowbreak{}Render.\allowbreak{}lean:585}), which proves inside Lean that parsing the rendered text of any well-formed clause list recovers that exact clause list. The shared text-level predicate (\texttt{archive/\allowbreak{}N857\allowbreak{}LEAN20261216/\allowbreak{}src/\allowbreak{}N857\allowbreak{}Enc/\allowbreak{}Bridge.\allowbreak{}lean:29-\allowbreak{}-\allowbreak{}30}) is
+\begin{verbatim}
+def N857Enc.TextUnsat (text : String) : Prop :=
+  ∀ nv F, EncB.parseDimacs text = some (nv, F) → ¬ EncB.DimacsSatisfiable F
+\end{verbatim}
+(definitionally identical to \lean{E3.TextUnsat} and \lean{HT.TextUnsat}). In words, whenever parsing this text returns a formula, that formula has no satisfying assignment. For a well-formed clause list, the round-trip result just cited ensures that parsing the rendered text returns that list.
+\begin{enumerate}
+  \item \textbf{$N(8;6,6)$ cubes ($105$ leaves, $98$ distinct texts).}
+    \lean{N66R15Enc.CubesUnsat105R} (\texttt{archive/\allowbreak{}FORMAL20261122/\allowbreak{}n66-\allowbreak{}l15-\allowbreak{}rows/\allowbreak{}lean/\allowbreak{}N66\allowbreak{}R15\allowbreak{}Enc/\allowbreak{}Bridge.\allowbreak{}lean:109}) states $\forall c \in \lean{leaves105},\, \neg \lean{EncB.DimacsSatisfiable (fullCnf R1\_15 c)}$, where \lean{R1\_15} is the $10{,}859$-row list of kernel-checked Std-only chunk constants (eliminating any string-parsing hypothesis). \lean{N66R15Enc.fullUnsat\_of\_text} and \lean{N66R15.cubesUnsat105R\_of\_texts} (\texttt{N66\allowbreak{}R15\allowbreak{}Geo/\allowbreak{}Final.\allowbreak{}lean:37}) prove that for each leaf, refuting any printed sub-clause list \lean{printClauses c ds = some L} with \lean{litsBounded nvHeader L = true} implies refutation of \lean{fullCnf R1\_15 c}. The compiled native printer \texttt{n66r15print} (SHA-256 \texttt{65865b1e...}) matched all $105/105$ certified \texttt{trim.cnf} SHA-256 digests via \texttt{sha256sum} (\texttt{trim\_\allowbreak{}all.\allowbreak{}tsv}) and \texttt{hash\_\allowbreak{}binding.\allowbreak{}py} (\texttt{n66-\allowbreak{}l15-\allowbreak{}rows/\allowbreak{}logs/\allowbreak{}m9\_\allowbreak{}hash\_\allowbreak{}binding.\allowbreak{}tsv}, with five negative controls T1--T5 and two full-CNF SHA-256 controls), and cross-checking against \texttt{verdicts.tsv} and \texttt{archive/\allowbreak{}N66\allowbreak{}N20261113/\allowbreak{}receipts/\allowbreak{}resolve-\allowbreak{}20261126/\allowbreak{}certify\_\allowbreak{}all.\allowbreak{}jsonl} confirms $105/105$ exact \texttt{(id, cnf\_sha256, lrat\_sha256)} agreement.
+  \item \textbf{$N(8;6,6)$ row certificates ($629$ formulas: $421$ templates, $208$ cores).}
+    \lean{N66R15Geo.RowCertsUnsat} (\texttt{archive/\allowbreak{}FORMAL20261122/\allowbreak{}n66-\allowbreak{}l15-\allowbreak{}rows/\allowbreak{}lean/\allowbreak{}N66\allowbreak{}R15\allowbreak{}Geo/\allowbreak{}Assembly.\allowbreak{}lean:144}) states unsatisfiability of \lean{certCnf} for all $421$ templates and $208$ cores, from which \lean{N66R15Geo.rowsValid\_R15} certifies all $10{,}859$ level-$15$ rows via $109$ \texttt{decide +kernel} chunks. \lean{N66R15.rowCertsUnsat\_of\_texts} (\texttt{N66\allowbreak{}R15\allowbreak{}Geo/\allowbreak{}Final.\allowbreak{}lean:48}) connects \lean{RowCertsUnsat} to the printed texts: $628$ full CNFs via \lean{certUnsat\_of\_text}, and one trimmed sub-CNF for template~\texttt{T208} (\texttt{T\_\allowbreak{}849f8a5e23a1fc77}, SHA-256 \texttt{349b6c6c...}, $30{,}247$ header variables) via \lean{subUnsat\_of\_text}. The native printer \texttt{r15rowprint} (SHA-256 \texttt{6b9af2c6...}) matched $629/629$ certified CNF digests (\texttt{m9rows.tsv}), and cross-checking against \texttt{verdicts.tsv}, \texttt{n66-\allowbreak{}rowsvalid/\allowbreak{}logs/\allowbreak{}cake.\allowbreak{}tsv}, and \texttt{archive/\allowbreak{}LEANLRAT20261125} confirms $629/629$ exact \texttt{(cnf\_sha256, lrat\_sha256)} agreement.
+  \item \textbf{$N(8;5,7)$ cubes ($416$ leaves, $L=13$).}
+    \lean{L13.CubeVerdicts accept} (\texttt{exp/\allowbreak{}l13-\allowbreak{}formal-\allowbreak{}2026-\allowbreak{}12-\allowbreak{}17/\allowbreak{}L13/\allowbreak{}Verdicts.\allowbreak{}lean:13}) requires, for every $c \in \lean{L13.leaves}$ (proven in Lean to be an exact $416$-leaf cover of $\{0,1\}^{56}$ by \lean{L13.leaves\_length} and \lean{L13.covers}), a row prefix $k$, lazy descriptor list \lean{ds}, and rendered string $t$ such that \lean{L13.cubeText 13 rows c k ds = some t} and \lean{accept t}. \lean{L13.cubeText} checks \lean{cnfWf} before calling \lean{EncB.render}, and \lean{L13.cube\_unsat\_of\_print} applies \lean{N857Enc.fullUnsat\_of\_text\_take} (proved sound for any row prefix $k$ and validated lazy descriptors). The script \texttt{tools/\allowbreak{}bind\_\allowbreak{}cubes.\allowbreak{}py} extracted binary descriptors with \texttt{tools/\allowbreak{}extract.\allowbreak{}cpp}, streamed the output of the compiled Lean printer \texttt{n857print} against each of the $416$ original cube CNFs byte-for-byte until EOF ($510{,}819{,}697$ clauses, $40{,}958{,}770$ signotope packets, $48{,}609{,}541$ lazy chain clauses, $25.89\,\mathrm{GB}$ total CNF text), and matched $416/416$ SHA-256 digests in \texttt{evidence/\allowbreak{}cubes.\allowbreak{}tsv} and \texttt{evidence/\allowbreak{}verdicts.\allowbreak{}tsv}.
+  \item \textbf{$N(8;5,7)$ coupled rows ($4{,}035$ supports).}
+    \lean{L13.RowVerdicts accept} (\texttt{exp/\allowbreak{}l13-\allowbreak{}formal-\allowbreak{}2026-\allowbreak{}12-\allowbreak{}17/\allowbreak{}L13/\allowbreak{}Verdicts.\allowbreak{}lean:17}) requires, for every support $s \in \lean{L13.rows}$ (decoded from $4{,}035$ $56$-bit masks; distinctness across all $4{,}035$ supports proved in Lean by \lean{L13.distinct\_rows} via $61$ residue buckets), a string $t$ with \lean{L13.rowText s = some t} and \lean{accept t}. \lean{L13.row\_unsat\_of\_print} invokes \lean{N857Enc.subUnsat\_of\_text}. At the time of the public binding the original row CNFs had not been retained, so \texttt{tools/\allowbreak{}bind\_\allowbreak{}rows.\allowbreak{}py} streamed all $4{,}035$ outputs of \texttt{n857print} ($14.13\,\mathrm{GB}$ total) and verified $4{,}035/4{,}035$ ordered SHA-256 matches against the frozen campaign receipts, \texttt{evidence/\allowbreak{}rows.\allowbreak{}tsv}, and \texttt{evidence/\allowbreak{}verdicts.\allowbreak{}tsv}.
+\end{enumerate}
+A known example tests whether the encoding allows a configuration that actually exists. For this check, \texttt{tools/etv.py} (\texttt{evidence/\allowbreak{}etv.\allowbreak{}json}) verified on an exact $41$-point integer configuration avoiding $5$-caps, $7$-cups, and convex octagons that $0/4{,}035$ coupled rows are violated and that CaDiCaL finds a verified satisfying assignment (\texttt{exit 10}) for its occupied-support subdiagonal CNF ($16{,}400$ variables, $3{,}161{,}531$ clauses).
+
+\subsection{External certificate checks}\label{lean:subsec:pipeline}
+
+Two checkers ran on the same Linux workstation for each of the $5{,}185$ verdicts
+($5{,}178$ distinct formulas). The solver produced the proofs, and the checkers ran outside the Lean kernel.
+\begin{enumerate}
+  \item \textbf{SAT solving (untrusted producer).} Each DIMACS CNF is solved by CaDiCaL~2.1.3~\cite{CaDiCaL} with \texttt{--lrat --no-binary}, producing an LRAT unsatisfiability proof~\cite{LRAT17}. Because CaDiCaL is only a proof producer, bugs in the solver cannot cause a false acceptance unless both downstream checkers are unsound.
+  \item \textbf{Primary checker (\cakelpr).} Each formula--proof pair is verified by \cakelpr~\cite{CakeLPR} (Linux build \texttt{c14ff498}, formally verified in CakeML/HOL4). A verdict counts as \textbf{CERTIFIED} only when \cakelpr{} outputs the exact line \texttt{s VERIFIED UNSAT} on input bytes matching the SHA-256 digests of the printed CNF and the uncompressed LRAT proof.
+  \item \textbf{Second checkers (proved sound in Lean~4.24.0, executed natively on the same workstation).} To avoid relying on a single checker implementation (CakeML/HOL4), every proof is also checked by a Lean-verified LRAT checker compiled to native code via \texttt{lean -c} and \texttt{leanc}:
+  \begin{itemize}
+    \item \emph{Lean core's \lean{Std.Tactic.BVDecide.LRAT.check}} (\texttt{archive/\allowbreak{}LEANLRAT20261125}): proved sound in Lean core (\lean{LRAT.check\_sound}). Wrapper \texttt{leanlrat} (binary \texttt{c92230f0...}) enforces byte-for-byte round-trip equality with \lean{Std.Sat.CNF.dimacs} and accepted $628/629$ $N(8;6,6)$ row certificates; header-tolerant wrapper \texttt{leanlrat2} (binary \texttt{43465533...}) permits unused variables in the DIMACS header and accepted the trimmed template \texttt{T208} (\texttt{349b6c6c...}), giving $629/629$ exact matches against \texttt{verdicts.tsv}. Moreover, \texttt{archive/\allowbreak{}E3\allowbreak{}LEAN20261216} (Std-only, zero Mathlib) formally proved in Lean that both strict and header-tolerant checks imply \lean{TextUnsat} (\lean{E3.textUnsat\_of\_lrat\_strict} and \lean{E3.textUnsat\_of\_leanlrat2}), establishing parser and semantics agreement for this checker path. The alternative \lean{L13.LeanLratVerdict} endpoints require a successful in-memory core check for each L13 witness. The public L13 summary records a streaming checker run. Its verdicts support the text-unsatisfiability premises under the external assumptions below.
+    \item \emph{Streaming RUP checker \texttt{lrats}} (\texttt{archive/\allowbreak{}LEANLRAT20261125/\allowbreak{}stream}, binary \texttt{79f0aa02...}): handles multi-gigabyte proofs (up to $14.90\,\mathrm{GB}$ raw per $N(8;6,6)$ cube) in $8\,\mathrm{MiB}$ chunks. The $105$ cube checks took $9{,}215\,\mathrm{s}$ of summed elapsed time and peaked at $0.97\,\mathrm{GiB}$ RSS. Its state invariant \lean{LratS.St.unsat} (axioms \texttt{[propext, Quot.sound]}) directly proves $\neg \lean{EncB.DimacsSatisfiable}$, and \lean{LratS.report} prints \texttt{s VERIFIED UNSAT} only when given a term of type \lean{TextUnsat text} parsed via \lean{EncB.parseDimacs}. An internal review on 30~November~2026 exposed an allocation-size overflow in the initial binary \texttt{lrats\_v1} for a crafted header with $2^{60}$ variables; a hard cap of $10^8$ variables was added (the largest checked header is $1{,}647{,}847$), the fixed binary \texttt{79f0aa02...} was rebuilt cleanly and tested against $16$ positive/negative controls (the $16{,}000$-test fuzzing ran on \texttt{lrats\_v1} and was not re-run after the one-line fix), and all $105/105$ $N(8;6,6)$ cubes were re-checked (\texttt{second.jsonl}, $105/105$ exact match with \texttt{verdicts.tsv}).
+    \item \emph{L13 $N(8;5,7)$ second checker}: \texttt{exp/\allowbreak{}l13-\allowbreak{}formal-\allowbreak{}2026-\allowbreak{}12-\allowbreak{}17/\allowbreak{}README.\allowbreak{}md} (lines 15--19) reports that all $4{,}451$ L13 proofs ($416$ cubes, $4{,}035$ rows) were accepted by \cakelpr{} and by a streaming checker proved sound in Lean and run as compiled native code, without naming the checker binary or committing per-job logs. The accompanying receipt table identifies the streaming checker for every L13 job as \texttt{lrats} (also written \texttt{LratS}) and gives its executable digest.
+  \end{itemize}
+\end{enumerate}
+
+\noindent\textbf{Audit note on public checker receipts.} The $734$ $N(8;6,6)$ verdicts have full per-job \cakelpr{} and second-checker JSONL/TSV logs committed in \texttt{archive/} (matching \texttt{verdicts.tsv} $105/105$ for cubes via \texttt{lrats} and $629/629$ for rows via \texttt{leanlrat}/\texttt{leanlrat2}). For the $4{,}451$ $N(8;5,7)$ verdicts ($416$ cubes, $4{,}035$ rows) the repository has the consolidated hash table \texttt{exp/\allowbreak{}l13-\allowbreak{}formal-\allowbreak{}2026-\allowbreak{}12-\allowbreak{}17/\allowbreak{}evidence/\allowbreak{}verdicts.\allowbreak{}tsv}, the printer binding tables \texttt{evidence/\allowbreak{}cubes.\allowbreak{}tsv} and \texttt{evidence/\allowbreak{}rows.\allowbreak{}tsv}, and the receipt table \texttt{paper/\allowbreak{}supplement/\allowbreak{}sat-\allowbreak{}receipts/\allowbreak{}receipts.\allowbreak{}tsv}, which records both input digests, both checker verdicts and their recorded UTC dates for every job. For streaming checks the table gives the verdict portion of the second checker's output. The companion \texttt{second-\allowbreak{}line-\allowbreak{}details.\allowbreak{}tsv} records the digest of the complete line and the reported CNF byte and proof-step counts. The raw per-job checker outputs, the timing logs and the script that generated \texttt{verdicts.tsv} are held by the author. \emph{Erratum.} In \texttt{verdicts.tsv} the eight $N(8;6,6)$ cube rows whose leaves print the same $112$-byte formula carry \texttt{checked\_utc = 2026-12-23}, the date on which these rows were written. A batch transcript records both checkers accepting that formula and its $68$-byte proof on 17~December~2026 (UTC). The first recorded \cakelpr{} acceptance was on 20~November. The receipt table gives 17~December for all primary checks and for the L13 second checks. Its N66 second-checker records are dated 25~November for rows and 30~November for cubes.
+
+\subsection{Kernel checks and external assumptions}\label{lean:subsec:trust}
+
+Table~\ref{lean:tab:trust} gives the evidence for each bound and the assumptions that connect it
+to the mathematical statement. A module is a unit of Lean declarations. Its import closure consists of that module and the modules on which it depends. A separate replay asks Lean to check previously compiled declarations again. In the table, the middle column records the mathematical deductions, and the last column records the assumptions and external evidence used to connect them to the claimed bound. The labels E1--E6 refer to the six items listed below the table.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.15\linewidth}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}p{.42\linewidth}@{}}
+\caption{Geometric and computational checks for each octagon bound. The last column identifies the external evidence and trust assumptions.}\label{lean:tab:trust}\\
+\toprule
+Bound & Checked by the Lean~4.24.0 kernel & External evidence and trust assumptions \\
+\midrule
+\endfirsthead
+\toprule
+Bound & Checked by the Lean~4.24.0 kernel & External evidence and trust assumptions \\
+\midrule
+\endhead
+$\ES(8) \le 310$ &
+Core definitions; projective transfer; minimum-slope partition; balanced ($3{,}131$ rows) \& residual ($2{,}650$ rows) geometric row proofs; \lean{CompactChecker.checkF2\_sound}; all $7{,}048{,}218$ balanced + $437{,}579$ residual leaves ($7{,}485{,}797$ leaves total); standard axioms only. &
+Lean~4.24.0 kernel, Mathlib \texttt{f897ebcf}, definition fidelity (E5); SHA-256 (E6) pinning $9{,}384$ imported \texttt{.olean}s across a single-machine build (no separate \texttt{lean4checker} replay); budget-$64$ search trees not yet publicly deposited. \\
+\hline
+$\ES(8) \le 300$ &
+All geometric reductions; SAT encoder soundness for $N(8;6,6)$ and $N(8;5,7)$; exact cube covers ($105$ and $416$ leaves) and row distinctness ($4{,}035$); DIMACS render--parse round trip; E3 bridge for Lean core LRAT; Ferrers word deletion \& short residual ($\lfloor 9C/4\rfloor + 22$) and $521{,}403$-leaf \texttt{Res116} tree; $43{,}967{,}444$-leaf budget-$69$ balanced tree (\texttt{E302ZZ}); standard axioms only. &
+$5{,}185$ SAT verdicts ($5{,}178$ distinct CNFs) run on one workstation: E1 (native printer hash/byte equality), E2 (\cakelpr{} + Lean-verified second checker), E3 for \cakelpr{} (tested, not proved), E4 (Lean compiler/runtime for printers and native checkers), E5, E6; $71$ of $38{,}754$ modules in the December $300$ endpoint closure still awaited separate replay on 19~Dec; the complete proof collection, L13 per-job logs and budget-$69$ trees are unavailable from Git. \\
+\hline
+$\ES(8) \le 287$ &
+Core definitions; projective transfer; SAT encoder soundness, cube covers, row distinctness, DIMACS round trip, and E3 bridge as for $300$; Ferrers word deletion for $N(8;6,7) \le \lfloor 9C/4 \rfloor$; outgoing diagram, sector budget, horizontal reflection, lock-interval disjointness, universal exchange, and $708$-reversal-lock identity ($7$ modules, $845$ declarations replayed at \texttt{trustLevel := 0}); standard axioms only. &
+Same $5{,}185$ SAT verdicts (E1--E6 as for $300$, run on one workstation); fresh same-workstation build of all $352$ project modules with the pinned third-party cache, followed by kernel replay of all $845$ \texttt{ES8H3} declarations; the complete LRAT collection and the per-job L13 checker logs are unavailable from Git. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\paragraph{Explicit external trust items (E1--E6).}
+For $\ES(8) \le 300$ and $\ES(8) \le 287$, the conditional Lean theorems reduce the geometric claim to explicit SAT hypotheses whose discharge outside the kernel rests on six trust items (following \texttt{archive/\allowbreak{}FORMAL20261122/\allowbreak{}combined/\allowbreak{}REMAINS.\allowbreak{}md}):
+\begin{description}
+  \item[E1 (Printer byte identity).] The public records match the printed CNF digests for all $5{,}185$ jobs.
+    They also record direct byte comparisons for the $105$ N66 cubes and $629$ N66 rows
+    (\texttt{n66-\allowbreak{}l15-\allowbreak{}rows/\allowbreak{}review/\allowbreak{}README.\allowbreak{}md}, lines 14--15) and the $416$ L13 cubes (\texttt{tools/\allowbreak{}bind\_\allowbreak{}cubes.\allowbreak{}py}).
+    For the $4{,}035$ L13 rows, the public binding script compares digests. Section~\ref{sat:trust} reports
+    a later direct comparison against the checker inputs from per-row logs in the research archive.
+    The N66 cube review includes five negative controls T1--T5. The $27$ I/O tests cover L12 and L13
+    golden inputs and malformed inputs.
+  \item[E2 (External UNSAT verdicts).] Every formula has an LRAT proof accepted by \cakelpr{} (\texttt{s VERIFIED UNSAT}, verified in CakeML/HOL4) and by a second checker proved sound in Lean (\texttt{lrats} for the $105$ N66 cubes, \texttt{leanlrat}/\texttt{leanlrat2} for the $629$ N66 rows, and a streaming Lean-verified checker for the $4{,}451$ L13 formulas), all executed on the same Linux workstation. None of the $5{,}185$ refutations is replayed inside the Lean kernel.
+  \item[E3 (Parser and semantic agreement).] That the external checker parses DIMACS text identically to \lean{EncB.parseDimacs} and uses equivalent satisfiability semantics to \lean{EncB.DimacsSatisfiable}. For Lean core's \texttt{leanlrat}/\texttt{leanlrat2}, E3 is \textbf{formally proved in Lean} (\texttt{archive/\allowbreak{}E3\allowbreak{}LEAN20261216}); for \texttt{lrats}, \lean{EncB.parseDimacs} is called directly inside the verified checker. For \cakelpr, E3 is \textbf{tested but not proved}, because \cakelpr's HOL4 parser source is outside this repository.
+  \item[E4 (Native compilation and runtime).] Both the three DIMACS printers and the Lean-verified second checkers execute as compiled C/native binaries (\texttt{lean -c}, \texttt{leanc}, Lean runtime, OS, hardware), not inside the kernel. The 30~November \texttt{lrats\_v1} header-overflow bug illustrates why E4 is a genuine trust boundary distinct from kernel verification.
+  \item[E5 (Kernel, Mathlib, and definitions).] Soundness of the Lean~4.24.0 kernel, Mathlib~\texttt{v4.24.0} (\texttt{f897ebcf}), and mathematical fidelity of the definitions in Section~\ref{lean:subsec:defs}.
+  \item[E6 (Cryptographic hashing and \texttt{.olean} pinning).] Collision resistance of SHA-256, used to bind printed texts, CNF files, LRAT proofs, and precompiled \texttt{.olean} files. Lean does not re-derive imported \texttt{.olean} files from source during an endpoint compile; consistency across build stages relies on recorded SHA-256 pins and \texttt{trustLevel := 0} kernel replay scripts.
+\end{description}
+Finally, no proof in this repository has been refereed or independently audited by an outside human; project records that mention ``review'' or ``advisor'' refer to automated AI-model checks, never to human refereeing.
+
+\subsection{Theorem-to-source correspondence table}\label{lean:subsec:correspondence}
+
+Table~\ref{lean:tab:correspondence} maps each principal statement in the paper to its Lean declaration and source file in the public repository (using the prefixes \texttt{ES/}, \texttt{exp/}, and \texttt{archive/} defined at the start of Section~\ref{sec:lean}).
+
+\par\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.28\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}>{\raggedright\arraybackslash}p{.35\linewidth}@{}}
+\caption{Lean declarations and source files for the three octagon bounds and their supporting results.}\label{lean:tab:correspondence}\\
+\toprule
+Mathematical statement & Lean declaration & Source file \\
+\midrule
+\endfirsthead
+\toprule
+Mathematical statement & Lean declaration & Source file \\
+\midrule
+\endhead
+Core definitions ($N$ forces $n$-gon; $\ES(n)$) & \lean{ForcesConvexNGon}, \lean{esNumber} & \nolinkurl{ES/Definitions.lean}, \nolinkurl{ES/LowerBound/Number.lean} \\
+Classical lower bound $\ES(8) \ge 65$ & \lean{ErdosSzekeres.sixtyFive\_le\_esNumber\_eight} & \nolinkurl{ES/LowerBound/Number.lean} \\
+Root deletion ($\mathrm{Asym}(Q) \Rightarrow \ES(8) \le Q+2$) & \lean{Omission.forces\_of\_asymmetric\_bound} & \nolinkurl{ES/Omission/ProjectiveTransfer.lean} \\
+Minimum-slope partition ($B + R + 2$) & \lean{Partition.forces\_of\_population\_bounds} & \nolinkurl{ES/Omission/PopulationBounds.lean} \\
+Baek's bound $N(8;4,8) \le 22$ & \lean{BaekGeometry.geometric\_capacity22} & \nolinkurl{ES/Omission/BaekGeometry.lean} \\
+Compact omission checker soundness & \lean{CompactChecker.checkF2\_sound} & \nolinkurl{exp/omission-compact-checker-2026-11-05/CompactChecker/Fast2.lean} \\
+Balanced $\le 187$, residual $\le 121$ (uncond.) & \lean{Compact310.balanced\_population\_187}, \lean{residual\_population\_121} & \nolinkurl{exp/omission-compact-checker-2026-11-05/assembly/Final310Compact.lean} \\
+\textbf{$\ES(8) \le 310$ (unconditional)} & \lean{Compact310.forces\_convex\_octagon\_310} & \nolinkurl{exp/omission-compact-checker-2026-11-05/assembly/Final310Compact.lean} \\
+Base $2{,}650$ residual omission rows & \lean{OmissionResidual32Bridge2650.all\_rows\_2650} & \nolinkurl{exp/omission-residual32-bridge2650-2026-10-11/Residual32Bridge2650/Rows.lean} \\
+$N(8;5,7) \le C \iff N(8;7,5) \le C$ & \lean{ES301Rows.n875\_of\_n857}, \lean{n857\_of\_n875} & \nolinkurl{archive/ES301ROWS20261216/src/ES301Rows/Defs.lean} \\
+$N(8;6,6) \le 54$ modulo $105+629$ verdicts & \lean{N66R15.n66\_bound\_54} & \nolinkurl{archive/FORMAL20261122/n66-l15-rows/lean/N66R15Geo/Final.lean} \\
+$N(8;5,7) \le 55-L$ encoder soundness & \lean{N857Geo.n857\_bound\_of\_verdicts} & \nolinkurl{archive/N857LEAN20261216/src/N857Geo/Main.lean} \\
+$N(8;5,7) \le 42$ modulo $416+4{,}035$ verdicts & \lean{L13.n857\_of\_verdicts} & \nolinkurl{exp/l13-formal-2026-12-17/L13/Composition.lean} \\
+Uniqueness of all $4{,}035$ L13 supports & \lean{L13.distinct\_rows} & \nolinkurl{exp/l13-formal-2026-12-17/L13/Distinct.lean} \\
+E3 DIMACS bridge for Lean core LRAT & \lean{E3.textUnsat\_of\_leanlrat2}, \lean{L13.leanLrat\_sound} & \nolinkurl{archive/E3LEAN20261216/src/E3/LeanLrat2Bridge.lean}, \nolinkurl{exp/l13-formal-2026-12-17/L13/Verdicts.lean} \\
+Streaming LRAT checker soundness & \lean{LratS.St.unsat} & \nolinkurl{archive/LEANLRAT20261125/stream/src/LratS/Check.lean} \\
+Simultaneous Ferrers word deletion & \lean{L13.WordDeletion.delete\_prescribed} & \nolinkurl{exp/l13-formal-2026-12-17/L13/WordDeletion.lean} \\
+Ferrers diagonal membership rule & \lean{L13.Boundary.path}, \lean{L13.Boundary.cell} & \nolinkurl{exp/l13-formal-2026-12-17/L13/Boundary.lean} \\
+Short residual $\le \lfloor 9C/4 \rfloor + 22$ & \lean{L13.ShortResidual.residual\_of\_n857} & \nolinkurl{exp/l13-formal-2026-12-17/L13/ShortResidual.lean} \\
+Crossed residual $\le \lfloor (12C+77)/5 \rfloor$, rigidity & \lean{L13.WordOwners.Residual.crossed\_residual}, \lean{rigid\_116} & \nolinkurl{exp/l13-formal-2026-12-17/L13/Crossed.lean} \\
+$521{,}403$-leaf budget-$37$ residual bound $116$ & \lean{Res116.excludes\_2656\_zero}, \lean{Res116.residual\_bound\_116} & \nolinkurl{archive/RES116LEAN20261216/src/Res116/Main.lean} \\
+Budget-$69$ balanced exclusion $\Rightarrow B \le 182$ & \lean{E302ZZ.Final.excludes\_69}, \lean{L13.balanced\_of\_budget69} & \nolinkurl{archive/FORMAL20261122/fv302/joins/Final.lean}, \nolinkurl{exp/l13-formal-2026-12-17/L13/Legacy.lean} \\
+\textbf{$\ES(8) \le 300$ (short \& tree routes)} & \lean{L13.esNumber\_eight\_le\_300\_short\_of\_texts}, \lean{forces\_300\_of\_texts} & \nolinkurl{exp/l13-formal-2026-12-17/L13/Number.lean}, \nolinkurl{L13/Final.lean} \\
+$N(8;6,7) \le \lfloor 9C/4 \rfloor$ ($94$ at $C=42$) & \lean{ES8H3.n67\_of\_n857}, \lean{ES8H3.n67\_94} & \nolinkurl{exp/es8-287-lean-2026-12-21/ES8H3/N67.lean} \\
+Sector-deficit budget ($6n+\rho+\varepsilon+5\delta$) & \lean{ES8H3.exact\_budget\_identity} & \nolinkurl{exp/es8-287-lean-2026-12-21/ES8H3/SectorDeficit.lean} \\
+Universal exchange ($10T \le 490+8u+\ell+5\varepsilon+5\delta$) & \lean{ES8H3.universal\_exchange\_bound} & \nolinkurl{exp/es8-287-lean-2026-12-21/ES8H3/BalancedException.lean} \\
+Horizontal reflection \& lock packing & \lean{ES8H3.horizReflect}, \lean{ES8H3.reversal\_lock\_collision\_bound} & \nolinkurl{exp/es8-287-lean-2026-12-21/ES8H3/HorizReflect.lean}, \nolinkurl{LockDisjoint.lean} \\
+$708$-identity \& $177n \le 28{,}959+195u+118T$ & \lean{ES8H3.exact\_708\_reversal\_lock\_identity}, \lean{reversal\_lock\_asymmetric} & \nolinkurl{exp/es8-287-lean-2026-12-21/ES8H3/Verdicts287.lean} \\
+\textbf{$\ES(8) \le 287$ (modulo $5{,}185$ verdicts)} & \lean{ES8H3.esNumber\_287\_of\_texts}, \lean{forces\_287\_of\_texts} & \nolinkurl{exp/es8-287-lean-2026-12-21/ES8H3/Verdicts287.lean} \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{Public availability of artifacts and reproduction limits}\label{lean:subsec:availability}
+
+For $310$, a fresh check of the balanced omission argument needs the budget-$64$ search data or a new search. For $300$, the balanced argument uses the budget-$69$ tree. Both $300$ and $287$ also require the external refutations to establish their shared SAT hypotheses. For $287$, the public sources suffice to rebuild the Lean theorem \emph{assuming} those hypotheses. The inventories below give the details for the public repository on branch \texttt{es8-\allowbreak{}300-\allowbreak{}287-\allowbreak{}20261223}.
+
+\paragraph{Sources and checks available in a fresh clone.}
+\begin{enumerate}
+\item[(i)] The maintained Lean library \texttt{Erdos\allowbreak{}Szekeres}, including $3{,}308$ Lake jobs, a
+  $587$-theorem standard-axiom audit, the Python unit suite and hosted CI checks.
+\item[(ii)] All $352$ non-Mathlib source modules needed for the $\ES(8)\le287$ theorem
+  \lean{ES8H3.esNumber\_287\_of\_texts} and \texttt{Audit287.\allowbreak{}lean}. The inventory spans $12$ source roots and includes
+  \texttt{rows\_\allowbreak{}used15.\allowbreak{}txt}, \texttt{EncB}, \texttt{E3}, \texttt{ES301Rows}, \texttt{Compact\allowbreak{}Checker},
+  \texttt{Res117}, \texttt{N857Enc}, \texttt{N857Geo}, \texttt{LemmaZ}, \texttt{N66*}, \texttt{L13}
+  and \texttt{ES8H3}. The inventory found all source and \texttt{include\_str} files. The Ferrers
+  word-deletion, short-residual and crossed-residual modules are also available.
+\item[(iii)] The $521{,}403$-leaf budget-$37$ residual exclusion (\texttt{archive/\allowbreak{}RES116\allowbreak{}LEAN20261216},
+  $365$ modules) and the $208{,}118$-leaf budget-$36$ residual exclusion
+  (\texttt{archive/\allowbreak{}RES117\allowbreak{}LEAN20261216}).
+\item[(iv)] The Lean source for the streaming checker \texttt{lrats} (\texttt{archive/\allowbreak{}LEANLRAT20261125/\allowbreak{}stream})
+  and the E3 bridge (\texttt{archive/\allowbreak{}E3\allowbreak{}LEAN20261216}).
+\item[(v)] All digest tables, frozen script SHA-256 manifests and cross-check scripts, including
+  \texttt{verdicts.tsv}, \texttt{cubes.tsv}, \texttt{rows.tsv}, \texttt{modules.tsv},
+  \texttt{final310-\allowbreak{}compact.\allowbreak{}json} and \texttt{n66\_\allowbreak{}records.\allowbreak{}py}.
+\end{enumerate}
+\paragraph{Artifacts outside the current snapshot.}
+The inventory distinguishes data held by the author from files recoverable in the repository history.
+Section~\ref{sat:trust} identifies the cube CNF and proof shared by eight $N(8;6,6)$ jobs. The supplement includes this pair, which is also preserved in the repository history.
+Item~(v) names the public tag for the superseded certificates.
+\begin{enumerate}
+\item[(i)] the budget-$64$ balanced search data for $\ES(8) \le 310$ ($4{,}096$ context trees, held by the author; without them the search must be re-run, and the frozen scripts reference an external data path);
+\item[(ii)] the budget-$69$ balanced certificate tree for $\ES(8) \le 300$ (held by the author in a non-public archive, the required \texttt{b69zs54.tar} occupies $34.34\,\mathrm{GB}$ in $18$ parts of the four-tar collection; the $32{,}953$ generated chunk sources, $78.06\,\mathrm{GiB}$, were deleted after acceptance);
+\item[(iii)] the complete collection of historical CNF and LRAT files for the $5{,}185$ jobs (for instance, the $105$ $N(8;6,6)$ cube proofs alone occupy $121\,\mathrm{GB}$ compressed as \texttt{.lrat.zst} in storage held by the author, and the $416$ L13 cube CNFs plus $4{,}035$ row CNFs total $40.02\,\mathrm{GB}$ uncompressed before LRAT proofs; re-verification requires matching formulas and proofs. Public data determine all $4{,}664$ row entries and eight repeated N66 cube entries. The other $513$ historical cube entries require their ordered descriptors or original CNFs. Freshly printed witnesses can be certified with new refutations);
+\item[(iv)] the L13 campaign directory and raw per-job L13 checker receipts. For the $416$ L13 cube texts the printer also requires the descriptor files used by \texttt{tools/\allowbreak{}bind\_\allowbreak{}cubes.\allowbreak{}py}. The public table records their digests. The original CNFs or the corresponding descriptor files are needed to reproduce those texts by the documented procedure.
+\item[(v)] $22$ superseded certificate files ($505.7\,\mathrm{MiB}$, listed in \texttt{archive/\allowbreak{}DROPPED.\allowbreak{}tsv}), which are absent from the snapshot but restorable from tag \texttt{history-\allowbreak{}2026-\allowbreak{}11-\allowbreak{}14}.
+\end{enumerate}
+Exact commands and measured hardware costs for every reproducible and external stage are documented in \texttt{docs/\allowbreak{}REPRODUCIBILITY.\allowbreak{}md}, and the claim-by-claim audit matrix is given in \texttt{docs/\allowbreak{}VERIFICATION\_\allowbreak{}STATUS.\allowbreak{}md}.

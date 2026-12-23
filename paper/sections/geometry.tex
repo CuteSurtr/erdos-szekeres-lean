@@ -1,0 +1,894 @@
+\section{Geometric preliminaries}\label{geo:sec}
+
+We work with finite subsets of $\realplane{}$. A convex polygon may contain other points of the configuration.
+The three proofs use the orientation criteria, root deletion, reflections and partition results below.
+
+\subsection{Point sets, orientation, forcing and ordered configurations}\label{geo:sec-basics}
+
+Write $p=(p_x,p_y)$ for the coordinates of a point and $\conv(A)$ for the convex hull of $A\subseteq\realplane{}$.
+
+\begin{definition}[General position, convex position, and convex $n$-gons]\label{geo:def-basic}
+Let $S\subset\realplane{}$ be a finite point set.
+\begin{enumerate}
+\item $S$ is in \emph{general position} if no three distinct points of $S$ are collinear.
+\item $S$ is in \emph{convex position} if $p\notin\conv(S\setminus\{p\})$ for every $p\in S$.
+\item For $n\in\mathbb{N}$, $S$ \emph{contains a convex $n$-gon} if there exists a subset $T\subseteq S$ with $|T|=n$
+  such that $T$ is in convex position. Other points of $S$ may lie in $\conv(T)$. A set without a convex $n$-gon is
+  called \emph{$n$-gon-free} (or \emph{octagon-free} when $n=8$).
+\end{enumerate}
+\end{definition}
+
+A subset of a set in general position is in general position, and a subset $T'\subseteq T$ of a set $T$ in convex
+position is in convex position, since $\conv(T'\setminus\{p\})\subseteq\conv(T\setminus\{p\})$ for every $p\in T'$.
+
+\begin{definition}[Forcing and the Erd\H{o}s--Szekeres number]\label{geo:def-forcing}
+For $N,n\in\mathbb{N}$, we write $\mathsf{F}(N,n)$ if every finite point set $S\subset\realplane{}$ in general position with
+$|S|\ge N$ contains a convex $n$-gon. For $n\ge3$, the \emph{Erd\H{o}s--Szekeres number} $\ES(n)$ is the least
+$N\in\mathbb{N}$ such that $\mathsf{F}(N,n)$ holds.
+\end{definition}
+
+The existence of $\ES(n)$ for every $n\ge3$ follows from the classical cups--caps theorem
+(Theorem~\ref{geo:cupscaps} and Corollary~\ref{geo:cor-es-upper}).
+
+\begin{lemma}[Basic properties of $\mathsf{F}(N,n)$ and $\ES(n)$]\label{geo:lem-es}
+Let $N,M,n\in\mathbb{N}$.
+\begin{enumerate}
+\item $\mathsf{F}(N,n)$ holds if and only if every finite set of \emph{exact} cardinality $N$ in general position
+  contains a convex $n$-gon.
+\item If $\mathsf{F}(N,n)$ and $N\le M$, then $\mathsf{F}(M,n)$.
+\item If $n\ge3$, then $\mathsf{F}(N,n)$ holds if and only if $\ES(n)\le N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The forward direction is immediate. Conversely, if $S$ is in general position with $|S|\ge N$, pick any subset
+$T\subseteq S$ with $|T|=N$; then $T$ is in general position and contains a convex $n$-gon, which is also a subset of
+$S$.
+
+(2) Any set of size at least $M$ has size at least $N$.
+
+(3) For $n\ge3$, the set $\{K\in\mathbb{N}:\mathsf{F}(K,n)\}$ is nonempty by Corollary~\ref{geo:cor-es-upper} (whose
+proof does not invoke~(3)). Since $\ES(n)$ is its least element, we have $\mathsf{F}(\ES(n),n)$ and $\ES(n)\le N$
+whenever $\mathsf{F}(N,n)$ holds. The converse follows from~(2).
+\end{proof}
+
+\begin{definition}[Orientation]\label{geo:def-orient}
+For $a,b,c\in\realplane{}$, the \emph{orientation} of the ordered triple $(a,b,c)$ is twice the signed area of the triangle
+$abc$:
+\[
+  \orient(a,b,c) = \det(b-a,\,c-a) = (b_x-a_x)(c_y-a_y) - (b_y-a_y)(c_x-a_x).
+\]
+\end{definition}
+
+For fixed $a,b\in\realplane{}$, the map $c\mapsto\orient(a,b,c)$ is affine in $c$: if $\sum_i\lambda_i=1$, then
+$\orient(a,b,\sum_i\lambda_i c_i)=\sum_i\lambda_i\orient(a,b,c_i)$.
+
+\begin{lemma}[Sign rules and collinearity]\label{geo:lem-orient}
+For all points $a,b,c\in\realplane{}$, every translation vector $v\in\realplane{}$, and every linear map $L\colon\realplane{}\to\realplane{}$:
+\begin{enumerate}
+\item $\orient(b,c,a)=\orient(a,b,c)$ and $\orient(a,c,b)=-\orient(a,b,c)$; in particular, $\orient(a,b,c)=0$ whenever
+  two of $a,b,c$ coincide.
+\item $\orient(a+v,b+v,c+v)=\orient(a,b,c)$ and $\orient(L(a),L(b),L(c))=(\det L)\,\orient(a,b,c)$.
+  In particular, rotations preserve $\orient$, while the reflections $(x,y)\mapsto(x,-y)$ and $(x,y)\mapsto(-x,y)$
+  negate $\orient$.
+\item $\orient(a,b,c)=0$ if and only if $a,b,c$ are collinear. Consequently, a finite set $S\subset\realplane{}$ is in general
+  position if and only if $\orient(a,b,c)\ne0$ for all pairwise distinct $a,b,c\in S$.
+\item Every invertible affine map preserves general position, convex position, and the existence of a convex $n$-gon.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Expanding the definition gives $\orient(a,b,c)=\det(a,b)+\det(b,c)+\det(c,a)$, which is invariant under cyclic
+shifts and negated by transposing $b$ and $c$.
+
+(2) Translation leaves $b-a$ and $c-a$ unchanged. For a linear map $L$, bilinearity and alternatingness of the
+$2\times2$ determinant give $\det(L(b-a),L(c-a))=(\det L)\det(b-a,c-a)$. A rotation has $\det L=1$, while the
+reflections $(x,y)\mapsto(x,-y)$ and $(x,y)\mapsto(-x,y)$ have $\det L=-1$.
+
+(3) If $a=b$, then $\orient(a,b,c)=0$ and $\{a,b,c\}=\{a,c\}$ is collinear. Suppose $b\ne a$ and set $u=b-a\ne0$. Then
+$\det(u,c-a)=0$ if and only if $c-a=tu$ for some $t\in\R$ (the reverse direction is immediate; conversely, if
+$u_x\ne0$, take $t=(c_x-a_x)/u_x$, and if $u_x=0$, then $u_y\ne0$ and $-u_y(c_x-a_x)=0$ forces $c_x-a_x=0$, so take
+$t=(c_y-a_y)/u_y$). That is, $\orient(a,b,c)=0$ if and only if $c$ lies on the unique line $\{a+tu:t\in\R\}$ through
+$a$ and $b$. The characterization of general position follows immediately.
+
+(4) An invertible affine map $T(p)=Lp+v$ is bijective and commutes with convex combinations, so
+$T(p)\in\conv(T(S)\setminus\{T(p)\})$ if and only if $p\in\conv(S\setminus\{p\})$, and $|T(U)|=|U|$ for every
+$U\subseteq S$. Thus $T$ preserves convex position and the existence of a convex $n$-gon. By~(2) and~(3), since
+$\det L\ne0$, $T$ also preserves nonvanishing of $\orient$, hence general position.
+\end{proof}
+
+We next record three elementary planar convexity criteria that underlie the proofs in the rest of this section.
+
+\begin{lemma}[Carath\'eodory four-point reduction]\label{geo:lem-fourpoint}
+Let $T\subset\realplane{}$ be a finite point set.
+\begin{enumerate}
+\item If every subset of $T$ of cardinality at most $4$ is in convex position, then $T$ is in convex position.
+\item If $|T|\ge4$ and every $4$-element subset of $T$ is in convex position, then $T$ is in convex position.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Suppose $p\in\conv(T\setminus\{p\})$ for some $p\in T$. Let $A\subseteq T\setminus\{p\}$ be a subset of minimum
+cardinality with $p\in\conv(A)$. By Carath\'eodory's theorem in $\realplane{}$, $A$ is affinely independent and hence
+$|A|\le 2+1=3$. Then $A\cup\{p\}\subseteq T$ has at most $4$ points and $p\in\conv(A)$, so $A\cup\{p\}$ is not in
+convex position.
+
+(2) Every subset of $T$ of size at most $4$ extends to a $4$-element subset of $T$, which is in convex position by
+hypothesis; hence its subsets are in convex position, and~(1) applies.
+\end{proof}
+
+\begin{lemma}[Triangle membership from orientations]\label{geo:lem-triangle}
+Let $x,y,z\in\realplane{}$ satisfy $D=\orient(x,y,z)\ne0$, and let $w\in\realplane{}$. Then $w\in\conv\{x,y,z\}$ if and only if
+\[
+  D\,\orient(x,y,w)\ge0,\qquad D\,\orient(y,z,w)\ge0,\qquad D\,\orient(z,x,w)\ge0.
+\]
+\end{lemma}
+
+\begin{proof}
+Direct expansion of the determinants yields the two algebraic identities
+\begin{gather*}
+  \orient(y,z,w)+\orient(z,x,w)+\orient(x,y,w)=D,\\
+  \orient(y,z,w)\,x+\orient(z,x,w)\,y+\orient(x,y,w)\,z=D\,w.
+\end{gather*}
+If the three products are nonnegative, then the barycentric weights $\lambda_x=\orient(y,z,w)/D$,
+$\lambda_y=\orient(z,x,w)/D$, and $\lambda_z=\orient(x,y,w)/D$ are nonnegative, sum to $1$, and satisfy
+$\lambda_x x+\lambda_y y+\lambda_z z=w$, so $w\in\conv\{x,y,z\}$. Conversely, if $w=\lambda_x x+\lambda_y y+\lambda_z z$
+with $\lambda_x,\lambda_y,\lambda_z\ge0$ and $\lambda_x+\lambda_y+\lambda_z=1$, then affinity of
+$r\mapsto\orient(x,y,r)$ gives $\orient(x,y,w)=\lambda_z D$, so $D\,\orient(x,y,w)=\lambda_z D^2\ge0$, and cyclically
+for the other two products.
+\end{proof}
+
+\begin{lemma}[Positive-cycle convexity criterion]\label{geo:lem-poscycle}
+Let $k\ge4$ and let $q_0,\dots,q_{k-1}\in\realplane{}$ be pairwise distinct points such that $\orient(q_i,q_j,q_l)>0$ for all
+$0\le i<j<l\le k-1$. Then $\{q_0,\dots,q_{k-1}\}$ is in convex position.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{geo:lem-fourpoint}(2), it suffices to show that any four points $a,b,c,d$ with
+$\orient(a,b,c)>0$, $\orient(a,b,d)>0$, $\orient(a,c,d)>0$, and $\orient(b,c,d)>0$ are in convex position. Define four
+affine functionals
+\begin{align*}
+  f_a(r)&=\orient(a,b,r)+\orient(d,a,r), & f_b(r)&=\orient(b,c,r)+\orient(a,b,r),\\
+  f_c(r)&=\orient(c,d,r)+\orient(b,c,r), & f_d(r)&=\orient(d,a,r)+\orient(c,d,r).
+\end{align*}
+Using Lemma~\ref{geo:lem-orient}(1), we have $f_x(x)=0$ for each $x\in\{a,b,c,d\}$, while the twelve remaining values
+are
+\begin{align*}
+  f_a(b)&=f_a(d)=\orient(a,b,d), & f_a(c)&=\orient(a,b,c)+\orient(a,c,d),\\
+  f_b(a)&=f_b(c)=\orient(a,b,c), & f_b(d)&=\orient(b,c,d)+\orient(a,b,d),\\
+  f_c(b)&=f_c(d)=\orient(b,c,d), & f_c(a)&=\orient(a,c,d)+\orient(a,b,c),\\
+  f_d(a)&=f_d(c)=\orient(a,c,d), & f_d(b)&=\orient(a,b,d)+\orient(b,c,d),
+\end{align*}
+all strictly positive. Since each $f_x$ is affine, $f_x>0$ on $\conv(\{a,b,c,d\}\setminus\{x\})$, whereas $f_x(x)=0$.
+Thus $x\notin\conv(\{a,b,c,d\}\setminus\{x\})$ for every $x\in\{a,b,c,d\}$.
+\end{proof}
+
+\begin{definition}[Ordered configurations, cups, caps, and $N(8;a,b)$]\label{geo:def-config}
+An \emph{ordered configuration} of size $n$ is a sequence $p=(p_0,\dots,p_{n-1})$ of points in $\realplane{}$ with strictly
+increasing $x$-coordinates, $(p_0)_x<\dots<(p_{n-1})_x$, such that $\orient(p_i,p_j,p_l)\ne0$ for all
+$0\le i<j<l\le n-1$. For $i<j<l$, we write
+\[
+  \chi(i,j,l) = \begin{cases} + & \text{if }\orient(p_i,p_j,p_l)>0 \text{ (a \emph{cup triple}),}\\
+    - & \text{if }\orient(p_i,p_j,p_l)<0 \text{ (a \emph{cap triple}).}\end{cases}
+\]
+A \emph{$k$-cup} (respectively, \emph{$k$-cap}) in $p$ is a sequence of indices $0\le i_1<\dots<i_k\le n-1$ such that
+$\chi(i_r,i_s,i_t)=+$ (respectively, $-$) for all $1\le r<s<t\le k$. We also call any sequence of $k$ points
+$q_0,\dots,q_{k-1}\in\realplane{}$ with strictly increasing $x$-coordinates and $\orient(q_r,q_s,q_t)>0$ (respectively, $<0$)
+for all $0\le r<s<t\le k-1$ a \emph{$k$-cup} (respectively, \emph{$k$-cap}); for $k\le2$ the triple condition is
+vacuous.
+
+For indices $0\le u<v\le n-1$, the \emph{ending pair ranks} $E_-(u,v)$ and $E_+(u,v)$ are the greatest
+lengths of a cap and a cup, respectively, ending with $(u,v)$. The \emph{starting pair ranks} $F_-(u,v)$
+and $F_+(u,v)$ are the corresponding maxima for chains starting with $(u,v)$. We write $E_\pm(u,v;p)$
+and $F_\pm(u,v;p)$ when we need to specify the configuration. The pair $(u,v)$ is itself a chain of length
+$2$, and every chain has length at most $n$, so the ranks exist and lie in $\{2,\dots,n\}$.
+
+For integers $a,b\ge3$, let $N(8;a,b)$ denote the largest size $n$ of an ordered configuration containing no $a$-cap,
+no $b$-cup, and no convex octagon (this maximum is finite by Theorem~\ref{geo:cupscaps} and attained since $n=0$ is
+admissible).
+\end{definition}
+
+Read the parameters of $N(8;a,b)$ in the order cap, cup. From left to right, the edge slopes of a cup
+increase and those of a cap decrease, as in Figure~\ref{geo:fig-cupcap}. Equation~\eqref{geo:eq-slope-orient}
+relates the slope test to the sign of the determinant.
+By Lemma~\ref{geo:lem-orient}(3), the point set $\{p_0,\dots,p_{n-1}\}$ of an ordered configuration is in general
+position with pairwise distinct $x$-coordinates, and conversely any finite general-position set with pairwise distinct
+$x$-coordinates becomes an ordered configuration when sorted by $x$-coordinate.
+
+\subsection{Cups, caps and convexity criteria}\label{geo:sec-criteria}
+
+In an ordered configuration, checking consecutive triples is sufficient to certify a cup or a cap. This rests on two
+algebraic four-point identities.
+
+\begin{lemma}[Consecutive-triple criterion]\label{geo:consecutive}
+Let $q_0,\dots,q_{k-1}\in\realplane{}$ have strictly increasing $x$-coordinates $(q_0)_x<\dots<(q_{k-1})_x$.
+\begin{enumerate}
+\item \textup{(Four-point identities.)} For any four points $a,b,c,d\in\realplane{}$,
+  \begin{align}
+    (c_x-b_x)\,\orient(a,b,d) &= (d_x-b_x)\,\orient(a,b,c) + (b_x-a_x)\,\orient(b,c,d),\label{geo:eq-four-left}\\
+    (c_x-b_x)\,\orient(a,c,d) &= (d_x-c_x)\,\orient(a,b,c) + (c_x-a_x)\,\orient(b,c,d).\label{geo:eq-four-right}
+  \end{align}
+  Consequently, if $a_x<b_x<c_x<d_x$ and $\orient(a,b,c),\orient(b,c,d)$ are both positive (respectively, both
+  negative), then $\orient(a,b,d)$ and $\orient(a,c,d)$ are both positive (respectively, both negative).
+\item If $\orient(q_r,q_{r+1},q_{r+2})>0$ for all $0\le r\le k-3$, then $\orient(q_i,q_j,q_l)>0$ for all
+  $0\le i<j<l\le k-1$ (so $q_0,\dots,q_{k-1}$ is a $k$-cup). Likewise, if $\orient(q_r,q_{r+1},q_{r+2})<0$ for all
+  $0\le r\le k-3$, then $\orient(q_i,q_j,q_l)<0$ for all $0\le i<j<l\le k-1$ (so $q_0,\dots,q_{k-1}$ is a $k$-cap).
+\item Every $k$-cup and every $k$-cap ($k\ge3$) is in convex position. In particular, an $8$-cup or $8$-cap in an
+  ordered configuration yields a convex octagon.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Both~\eqref{geo:eq-four-left} and~\eqref{geo:eq-four-right} are polynomial identities in the eight coordinates of
+$a,b,c,d$, verified by expanding both sides. When $a_x<b_x<c_x<d_x$, all five $x$-coordinate differences
+$c_x-b_x$, $d_x-b_x$, $b_x-a_x$, $d_x-c_x$, and $c_x-a_x$ are strictly positive; hence a common strict sign of
+$\orient(a,b,c)$ and $\orient(b,c,d)$ forces the same strict sign for $\orient(a,b,d)$ and $\orient(a,c,d)$.
+
+(2) Let $R(i,j,l)$ denote either $\orient(q_i,q_j,q_l)>0$ or $\orient(q_i,q_j,q_l)<0$. By~(1), $R$ satisfies the
+four-point transitivity property: whenever $i<j<l<m$, $R(i,j,l)$ and $R(j,l,m)$ imply both $R(i,j,m)$ and $R(i,l,m)$.
+We prove $R(i,j,l)$ for all $0\le i<j<l\le k-1$ by strong induction on the span $l-i\ge2$. If $l-i=2$, then
+$(i,j,l)=(i,i+1,i+2)$ and $R$ holds by hypothesis. Suppose $l-i\ge3$. If $j=i+1$, then $l\ge j+2$; set $m=l-1$, so
+$i<j<m<l$. Both spans $m-i$ and $l-j$ are strictly less than $l-i$, so $R(i,j,m)$ and $R(j,m,l)$ hold by induction,
+and transitivity yields $R(i,j,l)$. If $j\ge i+2$, set $m=j-1$, so $i<m<j<l$; again $j-i<l-i$ and $l-m<l-i$, so
+$R(i,m,j)$ and $R(m,j,l)$ hold by induction, and transitivity yields $R(i,j,l)$.
+
+(3) If $k=3$, three noncollinear points are affinely independent, hence in convex position. For $k\ge4$, a $k$-cup
+has pairwise distinct points (by strictly increasing $x$-coordinates) and $\orient(q_i,q_j,q_l)>0$ for all $i<j<l$, so
+it is in convex position by Lemma~\ref{geo:lem-poscycle}. For a $k$-cap, reversing the index order negates every
+triple orientation by Lemma~\ref{geo:lem-orient}(1), reducing to the cup case.
+\end{proof}
+
+As a consequence of Lemma~\ref{geo:consecutive}(2), any subsequence of a cup (cap) is again a cup (cap), and a cup
+(cap) can be extended by one vertex at either end by checking a single consecutive triple.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig1_cupcap.tex}
+  \caption{A $5$-cup, a $5$-cap, and a convex octagon formed by a $5$-cup and a $5$-cap with common endpoints $A,B$.}
+  \label{geo:fig-cupcap}
+\end{figure}
+
+\begin{proposition}[Cup--cap boundary and cup plus a point above its chord]\label{geo:cupcap}
+\begin{enumerate}
+\item Let $p_0,\dots,p_{k-1}$ be a $k$-cup ($k\ge2$) and let $q_0,\dots,q_{l-1}$ be an $l$-cap ($l\ge2$) sharing both
+  endpoints: $p_0=q_0$ and $p_{k-1}=q_{l-1}$. Then the interiors $\{p_1,\dots,p_{k-2}\}$ and $\{q_1,\dots,q_{l-2}\}$
+  are automatically disjoint, and the union $\{p_0,\dots,p_{k-1}\}\cup\{q_0,\dots,q_{l-1}\}$ is a set of $k+l-2$ points
+  in convex position.
+\item \textup{(Cup plus one point above its chord.)} Let $p_0,\dots,p_{k-1}$ be a $k$-cup ($k\ge3$), and let
+  $w\in\realplane{}$ satisfy $(p_0)_x\le w_x\le(p_{k-1})_x$ and $\orient(p_0,p_{k-1},w)>0$. Then $w\notin\{p_0,\dots,p_{k-1}\}$
+  and $\{p_0,\dots,p_{k-1},w\}$ is a convex $(k+1)$-gon (when $(p_0)_x<w_x<(p_{k-1})_x$, this is also the $l=3$ case
+  of~(1)). In particular, in an ordered configuration, a $7$-cup $s<a<b<d<v<u<t$ together with any index $q$ satisfying
+  $s<q<t$ and $\chi(s,q,t)=-$ forms a convex octagon.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We first record the algebraic \emph{chord identity}: for any five points $s,t,a,b,v\in\realplane{}$, direct expansion gives
+\begin{equation}\label{geo:eq-chord}
+  (t_x-s_x)\,\orient(a,b,v)
+  = (t_x-v_x)\,\orient(a,b,s) + (v_x-s_x)\,\orient(a,b,t) + (b_x-a_x)\,\orient(s,t,v).
+\end{equation}
+
+(1) Set $s=p_0=q_0$, $t=p_{k-1}=q_{l-1}$, and $B=\{p_0,\dots,p_{k-1}\}\cup\{q_0,\dots,q_{l-1}\}$. For every interior
+cup vertex $p_i$ ($0<i<k-1$), $\orient(s,p_i,t)>0$, so $\orient(s,t,p_i)<0$. For every interior cap vertex $q_j$
+($0<j<l-1$), $\orient(s,q_j,t)<0$, so $\orient(s,t,q_j)>0$. Since $\orient(s,t,s)=\orient(s,t,t)=0$, the interior sets
+$\{p_1,\dots,p_{k-2}\}$ and $\{q_1,\dots,q_{l-2}\}$ are disjoint and neither meets $\{s,t\}$, giving $|B|=k+l-2$.
+
+For any lower edge $(p_i,p_{i+1})$ ($0\le i\le k-2$) and any cup point $p_r$, we have $\orient(p_i,p_{i+1},p_r)\ge0$,
+with strict inequality unless $r\in\{i,i+1\}$ (by Lemma~\ref{geo:lem-orient}(1), since $\orient(p_r,p_i,p_{i+1})>0$ for
+$r<i$ and $\orient(p_i,p_{i+1},p_r)>0$ for $r>i+1$). For any interior cap point $v=q_j$ ($0<j<l-1$), we have
+$s_x<v_x<t_x$, $\orient(s,t,v)>0$, $t_x-s_x>0$, and $(p_{i+1})_x-(p_i)_x>0$, while $\orient(p_i,p_{i+1},s)\ge0$ and
+$\orient(p_i,p_{i+1},t)\ge0$ since $s=p_0$ and $t=p_{k-1}$ are cup points. Applying~\eqref{geo:eq-chord} to
+$(s,t,p_i,p_{i+1},v)$ therefore yields $\orient(p_i,p_{i+1},v)>0$. Thus every lower edge supports $B$:
+$\orient(p_i,p_{i+1},v)\ge0$ for all $v\in B$, strictly for $v\notin\{p_i,p_{i+1}\}$.
+
+For each interior cup vertex $p_i$ ($0<i<k-1$), consider the affine functional
+$f_i(v)=\orient(p_{i-1},p_i,v)+\orient(p_i,p_{i+1},v)$. Then $f_i(p_i)=0$, while for every $v\in B\setminus\{p_i\}$
+both summands are nonnegative and at least one is strictly positive (since $p_{i-1}\ne p_{i+1}$). Hence $f_i>0$ on
+$\conv(B\setminus\{p_i\})$, so $p_i\notin\conv(B\setminus\{p_i\})$. Reflecting vertically by $(x,y)\mapsto(x,-y)$
+exchanges the cup and cap, negates all orientations, and preserves convex hulls (Lemma~\ref{geo:lem-orient}(2),(4)), so
+the symmetric argument gives $q_j\notin\conv(B\setminus\{q_j\})$ for every interior cap vertex $q_j$ ($0<j<l-1$). Finally, $s$ has strictly
+smallest $x$-coordinate in $B$ and $t$ has strictly largest $x$-coordinate in $B$, so the affine functionals
+$v\mapsto v_x-s_x$ and $v\mapsto t_x-v_x$ strictly separate $s$ and $t$ from the convex hulls of the remaining points.
+Thus $B$ is in convex position.
+
+(2) For any $0\le i<j\le k-1$, we have $\orient(p_i,p_j,p_0)\ge0$ (zero if $i=0$, positive by cyclic symmetry if
+$i>0$) and $\orient(p_i,p_j,p_{k-1})\ge0$ (zero if $j=k-1$, positive if $j<k-1$). Applying~\eqref{geo:eq-chord} with
+$s=p_0$, $t=p_{k-1}$, $a=p_i$, $b=p_j$, and $v=w$, the first two terms on the right are nonnegative and the third is
+strictly positive; since $(p_{k-1})_x>(p_0)_x$, we obtain $\orient(p_i,p_j,w)>0$. In particular $w\ne p_i$ for all $i$
+(otherwise $\orient(p_0,p_1,w)=0$ if $i=0$, or $\orient(p_0,p_i,w)=0$ if $i>0$). Hence $p_0,\dots,p_{k-1},w$ are $k+1\ge4$
+pairwise distinct points whose increasing triples all have positive orientation, so $\{p_0,\dots,p_{k-1},w\}$ is in
+convex position by Lemma~\ref{geo:lem-poscycle}. For the octagon specialization, take $k=7$ and $w=p_q$; then
+$(p_s)_x<(p_q)_x<(p_t)_x$ and $\orient(p_s,p_t,p_q)=-\orient(p_s,p_q,p_t)>0$.
+\end{proof}
+
+The counting proofs of $\ES(8)\le287$ (Section~\ref{sec:h287}) certify that each of the $126$ shifted outgoing rows and $70$ shifted balanced
+rows contains at most $7$ vertices by showing that any $8$ vertices in a row satisfy the following convexity criterion.
+
+\begin{proposition}[Lower/upper middle-vertex convexity criterion]\label{geo:lowerupper}
+Let $m\ge4$, and let $q_0,\dots,q_{m-1}\in\realplane{}$ be pairwise distinct points (for instance, sorted by increasing
+$x$-coordinate). Suppose each interior index $j\in\{1,\dots,m-2\}$ is labeled either \emph{lower} or \emph{upper} so
+that for every increasing triple $0\le i<j<l\le m-1$:
+\begin{itemize}
+\item if $j$ is lower, then $\orient(q_i,q_j,q_l)>0$;
+\item if $j$ is upper, then $\orient(q_i,q_j,q_l)<0$.
+\end{itemize}
+Then $\{q_0,\dots,q_{m-1}\}$ is in convex position.
+\end{proposition}
+
+\begin{proof}
+Let $L=\{j\in\{1,\dots,m-2\}:j\text{ is lower}\}$ and $U=\{j\in\{1,\dots,m-2\}:j\text{ is upper}\}$, and form the
+cyclic permutation of $\{0,\dots,m-1\}$ given by
+\[
+  C = (0,\ \text{elements of }L\text{ in increasing order},\ m-1,\ \text{elements of }U\text{ in decreasing order}).
+\]
+Call the elements of $L^+= \{0\}\cup L\cup\{m-1\}$ \emph{bottom} indices and the elements of $U$ \emph{top} indices.
+Thus $C$ visits all bottom indices in strictly increasing numerical order, followed by all top indices in strictly
+decreasing numerical order. Since $m\ge4$ and the points $q_0,\dots,q_{m-1}$ are pairwise distinct, by
+Lemma~\ref{geo:lem-poscycle} it suffices to verify $\orient(q_a,q_b,q_d)>0$ whenever $a$ precedes $b$ and $b$ precedes
+$d$ in $C$.
+
+Since no top index precedes a bottom index in $C$, there are four cases for $(a,b,d)$:
+\begin{enumerate}
+\item \emph{$a,b,d\in L^+$.} Then $0\le a<b<d\le m-1$, so $b\in L$ is lower, and $\orient(q_a,q_b,q_d)>0$ directly.
+\item \emph{$a,b\in L^+$, $d\in U$.} Then $a<b$ and $0<d<m-1$ is upper. Since $d\notin L^+$, $d$ differs from both $a$
+  and $b$, leaving three subcases:
+  \begin{itemize}
+  \item $d<a<b$: then $0<a<m-1$ lies in $L$, so $a$ is lower; by cyclic symmetry,
+    $\orient(q_a,q_b,q_d)=\orient(q_d,q_a,q_b)>0$.
+  \item $a<d<b$: $d$ is upper, so $\orient(q_a,q_d,q_b)<0$, hence $\orient(q_a,q_b,q_d)=-\orient(q_a,q_d,q_b)>0$.
+  \item $a<b<d$: then $0<b<m-1$ lies in $L$, so $b$ is lower and $\orient(q_a,q_b,q_d)>0$.
+  \end{itemize}
+\item \emph{$a\in L^+$, $b,d\in U$.} Then $0<d<b<m-1$, both $b$ and $d$ are upper, and $a\notin\{b,d\}$, leaving three
+  subcases:
+  \begin{itemize}
+  \item $a<d<b$: $d$ is upper, so $\orient(q_a,q_d,q_b)<0$, hence $\orient(q_a,q_b,q_d)=-\orient(q_a,q_d,q_b)>0$.
+  \item $d<a<b$: then $0<a<m-1$ lies in $L$, so $a$ is lower and $\orient(q_a,q_b,q_d)=\orient(q_d,q_a,q_b)>0$.
+  \item $d<b<a$: $b$ is upper, so $\orient(q_d,q_b,q_a)<0$, hence $\orient(q_a,q_b,q_d)=-\orient(q_d,q_b,q_a)>0$.
+  \end{itemize}
+\item \emph{$a,b,d\in U$.} Then $0<d<b<a<m-1$, so $b$ is upper and $\orient(q_d,q_b,q_a)<0$; reversing gives
+  $\orient(q_a,q_b,q_d)=-\orient(q_d,q_b,q_a)>0$.
+\end{enumerate}
+Every triple in $C$-order has positive orientation, so $\{q_0,\dots,q_{m-1}\}$ is in convex position.
+\end{proof}
+
+The consecutive-triple criterion gives a short inductive proof of the classical cups--caps theorem
+of Erd\H{o}s and Szekeres~\cite{ES35}.
+
+\begin{theorem}[Classical cups--caps theorem~\cite{ES35}]\label{geo:cupscaps}
+For all integers $k,l\ge3$, put
+\[
+  f(k,l) = \binom{k+l-4}{k-2} + 1.
+\]
+Every ordered configuration of at least $f(k,l)$ points contains a $k$-cup or an $l$-cap.
+\end{theorem}
+
+\begin{proof}
+We proceed by induction on $k+l\ge6$.
+
+\emph{Base cases.} If $k=3$, then $f(3,l)=\binom{l-1}{1}+1=l$. Take the first $l$ points $p_0,\dots,p_{l-1}$ of the
+ordered configuration. If any consecutive triple $(p_i,p_{i+1},p_{i+2})$ has positive orientation, it forms a $3$-cup.
+Otherwise every consecutive triple has negative orientation (since no triple is collinear), so $p_0,\dots,p_{l-1}$ is
+an $l$-cap by Lemma~\ref{geo:consecutive}(2). The case $l=3$, where $f(k,3)=\binom{k-1}{k-2}+1=k$, is symmetric.
+
+\emph{Inductive step.} Suppose $k\ge4$ and $l\ge4$, and let $S$ be the point set of an ordered configuration with
+$|S|\ge f(k,l)$. Let $E\subseteq S$ be the set of points that occur as the rightmost endpoint of at least one
+$(k-1)$-cup in $S$. By Pascal's identity,
+\[
+  f(k,l) = \binom{k+l-5}{k-3} + \binom{k+l-5}{k-2} + 1 = f(k-1,l) + f(k,l-1) - 1.
+\]
+Hence either $|S\setminus E|\ge f(k-1,l)$ or $|E|\ge f(k,l-1)$.
+\begin{itemize}
+\item If $|S\setminus E|\ge f(k-1,l)$, the induction hypothesis applied to the subconfiguration $S\setminus E$ yields
+  either a $(k-1)$-cup or an $l$-cap in $S\setminus E$. A $(k-1)$-cup in $S\setminus E$ is impossible because its
+  rightmost point would belong to $E$. Thus $S\setminus E$ (and hence $S$) contains an $l$-cap.
+\item If $|E|\ge f(k,l-1)$, the induction hypothesis applied to $E$ yields either a $k$-cup in $E$ (done) or an
+  $(l-1)$-cap $e_1,\dots,e_{l-1}$ in $E$ with $(e_1)_x<\dots<(e_{l-1})_x$. Since $e_1\in E$, there is a $(k-1)$-cup
+  $u_1,\dots,u_{k-2},e_1$ in $S$ ending at $e_1$. Because $k,l\ge4$, both $u_{k-2}$ and $e_2$ exist and satisfy
+  $(u_{k-2})_x<(e_1)_x<(e_2)_x$; in particular these three points are distinct, so general position gives
+  $\orient(u_{k-2},e_1,e_2)\ne0$:
+  \begin{itemize}
+  \item if $\orient(u_{k-2},e_1,e_2)>0$, then appending $e_2$ extends $u_1,\dots,u_{k-2},e_1$ to a $k$-cup
+    $u_1,\dots,u_{k-2},e_1,e_2$ by Lemma~\ref{geo:consecutive}(2);
+  \item if $\orient(u_{k-2},e_1,e_2)<0$, then prepending $u_{k-2}$ extends $e_1,\dots,e_{l-1}$ to an $l$-cap
+    $u_{k-2},e_1,\dots,e_{l-1}$ by Lemma~\ref{geo:consecutive}(2).
+  \end{itemize}
+\end{itemize}
+In every case $S$ contains a $k$-cup or an $l$-cap.
+\end{proof}
+
+\begin{corollary}[Classical Erd\H{o}s--Szekeres upper bound]\label{geo:cor-es-upper}
+For every $n\ge3$, $\mathsf{F}\bigl(\binom{2n-4}{n-2}+1,\,n\bigr)$ holds, so $\ES(n)\le\binom{2n-4}{n-2}+1$.
+\end{corollary}
+
+\begin{proof}
+Given a finite general-position set $S$ with $|S|\ge\binom{2n-4}{n-2}+1$, choose a rotation $e$ of $\realplane{}$ so that the
+points of $e(S)$ have pairwise distinct $x$-coordinates (Lemma~\ref{geo:lem-rot} below). Sorting $e(S)$ by
+$x$-coordinate produces an ordered configuration of size $|S|\ge f(n,n)$, which by Theorem~\ref{geo:cupscaps} contains
+an $n$-cup or an $n$-cap. By Lemma~\ref{geo:consecutive}(3) this yields a convex $n$-gon in $e(S)$, and by
+Lemma~\ref{geo:lem-orient}(4) its preimage under $e$ is a convex $n$-gon in $S$.
+\end{proof}
+
+\subsection{Root deletion and reflections}\label{geo:sec-root-sym}
+
+The aim is to remove a point while gaining a forbidden chain. After rotating to distinct $x$-coordinates,
+take the leftmost point as the root and order the remaining points by the slopes of the rays from it.
+In Figure~\ref{geo:fig-projective} this becomes the horizontal order in a new chart. A cap there closes
+with the old root to give a convex polygon. Theorem~\ref{geo:rootdeletion} makes these steps precise.
+The two reflections are recorded at the end of the subsection.
+
+\begin{lemma}[Coordinate normalization]\label{geo:lem-rot}
+For every finite point set $S\subset\realplane{}$ in general position, there exists a rotation $e$ of $\realplane{}$ about the origin
+such that $e(S)$ is in general position, $|e(S)|=|S|$, and the points of $e(S)$ have pairwise distinct $x$-coordinates.
+\end{lemma}
+
+\begin{proof}
+For each $t\in\R$, set $\gamma=(1+t^2)^{-1/2}$ and $\sigma=t(1+t^2)^{-1/2}$, so $\gamma^2+\sigma^2=1$, and define the
+rotation $e_t(x,y)=(\gamma x-\sigma y,\,\sigma x+\gamma y)$. For any two distinct points $p,q\in S$,
+\[
+  e_t(p)_x - e_t(q)_x = \frac{(p_x-q_x) - t(p_y-q_y)}{\sqrt{1+t^2}}.
+\]
+If this vanishes, then $p_y\ne q_y$ (otherwise $p_x=q_x$ and $p=q$) and $t=(p_x-q_x)/(p_y-q_y)$. There are only
+finitely many such quotients as $\{p,q\}$ ranges over pairs in $S$; choosing $t\in\R$ outside this finite set yields a
+rotation $e=e_t$ whose image $e(S)$ has pairwise distinct $x$-coordinates. Since $e$ is a bijection with $\det e=1$,
+$|e(S)|=|S|$ and $e(S)$ is in general position by Lemma~\ref{geo:lem-orient}(4).
+\end{proof}
+
+The projective reduction follows T\'oth and Valtr~\cite{TV98,TV05} in the form used by Schroeder~\cite{Sch26}.
+\begin{theorem}[Root deletion via the projective chart]\label{geo:rootdeletion}
+Let $a\in\realplane{}$, let $D_a=\{p\in\realplane{}:p_x>a_x\}$ be the open half-plane to the right of $a$, and define the projective
+chart $\Phi_a\colon D_a\to\realplane{}$ by
+\begin{equation}\label{geo:eq-phi}
+  \Phi_a(x,y) = \left(\frac{y-a_y}{x-a_x},\ -\frac{1}{x-a_x}\right).
+\end{equation}
+Then:
+\begin{enumerate}
+\item \textup{(Inverse and injectivity.)} On $\{q\in\realplane{}:q_y<0\}$, the map $\Psi_a(u,v)=(a_x-1/v,\,a_y-u/v)$ satisfies
+  $\Psi_a(\Phi_a(p))=p$ for all $p\in D_a$; in particular $\Phi_a$ is injective on $D_a$.
+\item \textup{(Slope-order and orientation identities.)} For all $p,q,r\in D_a$,
+  \begin{align}
+    \Phi_a(q)_x - \Phi_a(p)_x &= \frac{\orient(a,p,q)}{(p_x-a_x)(q_x-a_x)},\label{geo:eq-phi-x}\\
+    \orient\bigl(\Phi_a(p),\Phi_a(q),\Phi_a(r)\bigr) &= -\frac{\orient(p,q,r)}{(p_x-a_x)(q_x-a_x)(r_x-a_x)}.\label{geo:eq-phi-orient}
+  \end{align}
+  In particular, $\Phi_a(p)_x<\Phi_a(q)_x$ iff $\orient(a,p,q)>0$, and $\orient(\Phi_a(p),\Phi_a(q),\Phi_a(r))<0$ iff
+  $\orient(p,q,r)>0$.
+\item \textup{(Pullback of convex polygons.)} If $R\subseteq D_a$ is a finite set in general position and $n\ge4$, then
+  $\Phi_a(R)$ is in general position, and whenever $\Phi_a(R)$ contains a convex $n$-gon, $R$ contains a convex $n$-gon.
+\item \textup{(Cap plus root.)} Let $k\ge3$ and let $p_1,\dots,p_k\in D_a$ satisfy
+  $\Phi_a(p_1)_x<\dots<\Phi_a(p_k)_x$ and $\orient(\Phi_a(p_i),\Phi_a(p_j),\Phi_a(p_l))<0$ for all $1\le i<j<l\le k$
+  (that is, $\Phi_a(p_1),\dots,\Phi_a(p_k)$ form a $k$-cap; see Figure~\ref{geo:fig-projective}). Then
+  $\{a,p_1,\dots,p_k\}$ is a convex $(k+1)$-gon. In particular, a $7$-cap in the chart together with the root $a$ yields
+  a convex octagon.
+\item \textup{(Root-deletion reduction.)} Every nonempty finite general-position set $S\subset\realplane{}$ without a convex
+  octagon gives an ordered configuration of size $|S|-1$ with no $7$-cap and no convex octagon.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $p-a=(\alpha,\alpha')$, $q-a=(\beta,\beta')$, and $r-a=(\gamma,\gamma')$, so $\alpha,\beta,\gamma>0$ and
+$\Phi_a(p)=(\alpha'/\alpha,-1/\alpha)$.
+
+(1) Direct substitution gives $\Psi_a(\alpha'/\alpha,-1/\alpha)=(a_x+\alpha,\,a_y+\alpha')=p$.
+
+(2) Since $\orient(a,p,q)=\alpha\beta'-\alpha'\beta$, we have
+\[
+  \Phi_a(q)_x - \Phi_a(p)_x = \frac{\beta'}{\beta}-\frac{\alpha'}{\alpha} = \frac{\alpha\beta'-\alpha'\beta}{\alpha\beta},
+\]
+proving~\eqref{geo:eq-phi-x}. Next,
+\[
+  \Phi_a(q)-\Phi_a(p) = \left(\frac{\orient(a,p,q)}{\alpha\beta},\ \frac{\beta-\alpha}{\alpha\beta}\right),\qquad
+  \Phi_a(r)-\Phi_a(p) = \left(\frac{\orient(a,p,r)}{\alpha\gamma},\ \frac{\gamma-\alpha}{\alpha\gamma}\right),
+\]
+so taking the $2\times2$ determinant yields
+\[
+  \orient\bigl(\Phi_a(p),\Phi_a(q),\Phi_a(r)\bigr)
+  = \frac{\orient(a,p,q)(\gamma-\alpha) - \orient(a,p,r)(\beta-\alpha)}{\alpha^2\beta\gamma}.
+\]
+Substituting $\orient(a,p,q)=\alpha\beta'-\alpha'\beta$, $\orient(a,p,r)=\alpha\gamma'-\alpha'\gamma$, and
+$\orient(p,q,r)=(\beta-\alpha)(\gamma'-\alpha')-(\beta'-\alpha')(\gamma-\alpha)$, the numerator simplifies identically
+to $-\alpha\,\orient(p,q,r)$. Cancelling $\alpha>0$ gives~\eqref{geo:eq-phi-orient}. The sign equivalences follow
+because $\alpha,\beta,\gamma>0$.
+
+(3) \emph{Pullback of convex polygons.} By~(1) and~\eqref{geo:eq-phi-orient}, $\Phi_a$ maps distinct
+triples to distinct triples and preserves nonzero orientation. Thus $\Phi_a(R)$ is in general position
+by Lemma~\ref{geo:lem-orient}(3).
+
+\emph{Claim.} Let $p,q,r,s\in D_a$ have all four triple orientations nonzero. Then $\{p,q,r,s\}$ is
+in convex position if and only if $\{\Phi_a(p),\Phi_a(q),\Phi_a(r),\Phi_a(s)\}$ is in convex position.
+Indeed, the four points are pairwise distinct, since a coincidence would give a zero triple orientation.
+They are in convex position precisely when each point lies outside the triangle of the other three.
+By Lemma~\ref{geo:lem-triangle}, $s\in\conv\{p,q,r\}$ holds if and only if
+$\orient(p,q,r)\orient(p,q,s)\ge0$, $\orient(p,q,r)\orient(q,r,s)\ge0$, and $\orient(p,q,r)\orient(r,p,s)\ge0$, and
+similarly for $p,q,r$. Thus convex position of $\{p,q,r,s\}$ depends only on the signs of products of pairs of triple
+orientations. By~\eqref{geo:eq-phi-orient}, $\Phi_a$ multiplies every triple orientation by a negative factor, so it
+multiplies every product of two triple orientations by a positive factor, preserving all signs. Now let $T'\subseteq\Phi_a(R)$ be a convex $n$-gon ($n\ge4$) and set $U=\{p\in R:\Phi_a(p)\in T'\}$. By injectivity of
+$\Phi_a$, $|U|=n\ge4$. Every $4$-element subset of $U$ has all four triple orientations nonzero (since $R$ is in general
+position) and maps to a $4$-element subset of $T'$, which is in convex position; hence every $4$-element subset of $U$
+is in convex position, and by Lemma~\ref{geo:lem-fourpoint}(2), $U$ is in convex position.
+
+(4) Set $q_0=a$ and $q_i=p_i$ for $1\le i\le k$. The points $p_1,\dots,p_k$ are pairwise distinct because their images
+under $\Phi_a$ have strictly increasing $x$-coordinates, and $a\ne p_i$ since $a\notin D_a$. Let $0\le i<j<l\le k$:
+\begin{itemize}
+\item if $i=0$, then $1\le j<l\le k$, so $\Phi_a(p_j)_x<\Phi_a(p_l)_x$ implies $\orient(a,p_j,p_l)>0$
+  by~\eqref{geo:eq-phi-x};
+\item if $i\ge1$, then $\orient(\Phi_a(p_i),\Phi_a(p_j),\Phi_a(p_l))<0$ implies $\orient(p_i,p_j,p_l)>0$
+  by~\eqref{geo:eq-phi-orient}.
+\end{itemize}
+Thus $q_0,\dots,q_k$ are $k+1\ge4$ pairwise distinct points whose increasing triples all have positive orientation, so
+$\{a,p_1,\dots,p_k\}$ is in convex position by Lemma~\ref{geo:lem-poscycle}. Taking $k=7$ gives a convex octagon.
+
+(5) Let $S\subset\realplane{}$ be nonempty, in general position, and octagon-free. By Lemma~\ref{geo:lem-rot}, choose a rotation
+$e$ so that $S'=e(S)$ is in general position with pairwise distinct $x$-coordinates; by Lemma~\ref{geo:lem-orient}(4),
+$S'$ is octagon-free and $|S'|=|S|$. Let $a\in S'$ be the unique point with minimum $x$-coordinate, and put
+$R=S'\setminus\{a\}\subseteq D_a$, so $|R|=|S|-1$. By~(1) and~(3), $\Phi_a(R)$ is a general-position set of size
+$|S|-1$. If two distinct points $p,q\in R$ satisfied $\Phi_a(p)_x=\Phi_a(q)_x$, then~\eqref{geo:eq-phi-x} would give
+$\orient(a,p,q)=0$, contradicting general position of $S'=R\cup\{a\}$. Hence $\Phi_a(R)$ has pairwise distinct
+$x$-coordinates; sorting $\Phi_a(R)$ by $x$-coordinate produces an ordered configuration $c$ of size $|S|-1$. By~(4)
+with $k=7$, $c$ has no $7$-cap (since $S'$ is octagon-free), and by~(3) with $n=8$, $\Phi_a(R)$ contains no convex
+octagon.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig2_projective.tex}
+  \caption{The projective chart $\Phi_a$ of root deletion: rays from the leftmost root $a$ order the points of $D_a$, and a convex $(k+1)$-gon containing $a$ maps to a $k$-cap in the chart.}
+  \label{geo:fig-projective}
+\end{figure}
+
+\begin{corollary}[Forcing bound from root deletion]\label{geo:cor-rootforcing}
+Let $Q\in\mathbb{N}$. If every ordered configuration with no $7$-cap and no convex octagon has at most $Q$ points, then
+every octagon-free general-position set has at most $Q+1$ points, so $\mathsf{F}(Q+2,8)$ holds and $\ES(8)\le Q+2$.
+\end{corollary}
+
+\begin{proof}
+Let $S$ be an octagon-free general-position set. If $S=\emptyset$, then $|S|=0\le Q+1$. Otherwise
+Theorem~\ref{geo:rootdeletion}(5) gives an ordered configuration of size $|S|-1$ with no $7$-cap and no convex octagon,
+so $|S|-1\le Q$, i.e.\ $|S|\le Q+1$. Therefore every general-position set of at least $Q+2$ points contains a convex
+octagon, giving $\mathsf{F}(Q+2,8)$ and $\ES(8)\le Q+2$ by Lemma~\ref{geo:lem-es}(3).
+\end{proof}
+
+We now record the two axis reflections acting on ordered configurations.
+
+\begin{proposition}[Vertical and horizontal reflections]\label{geo:symmetry}
+Let $p=(p_0,\dots,p_{n-1})$ be an ordered configuration of size $n$.
+\begin{enumerate}
+\item \textup{(Vertical reflection.)} Define $\tau_y(x,y)=(x,-y)$ and $p^{\downarrow}=(\tau_y(p_0),\dots,\tau_y(p_{n-1}))$.
+  Then $p^{\downarrow}$ is an ordered configuration of size $n$ with $\chi_{p^{\downarrow}}(i,j,l)=-\chi_p(i,j,l)$ for
+  all $0\le i<j<l\le n-1$. Consequently, $p^{\downarrow}$ contains a convex $k$-gon iff $p$ does, and $p^{\downarrow}$
+  has a $k$-cap (respectively, $k$-cup) iff $p$ has a $k$-cup (respectively, $k$-cap). In particular,
+  $N(8;a,b)=N(8;b,a)$ for all $a,b\ge3$.
+\item \textup{(Horizontal reflection with index reversal.)} Define $\tau_x(x,y)=(-x,y)$ and set
+  $p^{\leftrightarrow}_i=\tau_x(p_{n-1-i})$ for $0\le i\le n-1$, i.e.\
+  $p^{\leftrightarrow}=\bigl(\tau_x(p_{n-1}),\dots,\tau_x(p_0)\bigr)$.
+  Then $p^{\leftrightarrow}$ is an ordered configuration of size $n$ satisfying
+  \begin{equation}\label{geo:eq-hreflect}
+    \orient\bigl(p^{\leftrightarrow}_i,\,p^{\leftrightarrow}_j,\,p^{\leftrightarrow}_l\bigr)
+    = \orient\bigl(p_{n-1-l},\,p_{n-1-j},\,p_{n-1-i}\bigr)
+  \end{equation}
+  for all $0\le i<j<l\le n-1$. Consequently:
+  \begin{itemize}
+  \item $p^{\leftrightarrow}$ is an involution ($(p^{\leftrightarrow})^{\leftrightarrow}=p$) and preserves the existence
+    of a convex $k$-gon;
+  \item $i_1<\dots<i_k$ is a $k$-cup (respectively, $k$-cap) in $p^{\leftrightarrow}$ if and only if
+    $n-1-i_k<\dots<n-1-i_1$ is a $k$-cup (respectively, $k$-cap) in $p$;
+  \item for every pair $u<v$, the ending and starting pair ranks swap:
+    $E_-(u,v;p^{\leftrightarrow})=F_-(n-1-v,n-1-u;p)$ and $E_+(u,v;p^{\leftrightarrow})=F_+(n-1-v,n-1-u;p)$,
+    and similarly a vertex $v$ ends a $k$-cup (or $k$-cap) in $p^{\leftrightarrow}$ iff $n-1-v$ starts a $k$-cup (or
+    $k$-cap) in $p$.
+  \end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Clearly $\tau_y(p_i)_x=(p_i)_x$, so $x$-order is preserved. By Lemma~\ref{geo:lem-orient}(2),
+$\orient(\tau_y(a),\tau_y(b),\tau_y(c))=-\orient(a,b,c)$, which preserves nonvanishing (so $p^{\downarrow}$ is an
+ordered configuration), swaps positive and negative triples (hence $k$-cups and $k$-caps), and preserves convex
+$k$-gons by Lemma~\ref{geo:lem-orient}(4). Applying $\tau_y$ therefore bijectively converts any configuration avoiding
+$a$-caps, $b$-cups, and convex octagons into one avoiding $b$-caps, $a$-cups, and convex octagons, proving
+$N(8;a,b)=N(8;b,a)$.
+
+(2) For $i<j$, we have $n-1-j<n-1-i$, hence $(p_{n-1-j})_x<(p_{n-1-i})_x$ and therefore
+$(p^{\leftrightarrow}_i)_x=-(p_{n-1-i})_x<-(p_{n-1-j})_x=(p^{\leftrightarrow}_j)_x$. By
+Lemma~\ref{geo:lem-orient}(1)--(2), for any $a,b,c\in\realplane{}$,
+\[
+  \orient(\tau_x(a),\tau_x(b),\tau_x(c)) = -\orient(a,b,c) = \orient(c,b,a),
+\]
+which gives~\eqref{geo:eq-hreflect}. In particular, $p^{\leftrightarrow}$ has nonzero orientation on all increasing
+triples, so it is an ordered configuration; since $\tau_x^2=\mathrm{id}$ and $i\mapsto n-1-i$ is an involution,
+$(p^{\leftrightarrow})^{\leftrightarrow}=p$. The point set of $p^{\leftrightarrow}$ is $\tau_x(\{p_0,\dots,p_{n-1}\})$,
+so convex $k$-gons are preserved by Lemma~\ref{geo:lem-orient}(4). Finally,~\eqref{geo:eq-hreflect} shows that reversing an index sequence $i_1<\dots<i_k$ to
+$n-1-i_k<\dots<n-1-i_1$ preserves the sign of every triple, hence maps $k$-cups (respectively, $k$-caps) in
+$p^{\leftrightarrow}$ bijectively onto $k$-cups (respectively, $k$-caps) in $p$. Under this bijection, chains in
+$p^{\leftrightarrow}$ ending with $(u,v)$ correspond to chains of the same length in $p$ starting with
+$(n-1-v,n-1-u)$, giving $E_\pm(u,v;p^{\leftrightarrow})=F_\pm(n-1-v,n-1-u;p)$ (and similarly for chains ending at $v$
+versus starting at $n-1-v$).
+\end{proof}
+
+\subsection{Junctions, the three-chain lemma and the minimum-slope partition}\label{geo:sec-partition}
+
+Throughout this subsection, $p=(p_0,\dots,p_{n-1})$ is an ordered configuration of size $n$ with triple signs
+$\chi(i,j,l)\in\{+,-\}$ for $0\le i<j<l\le n-1$. For a subset $X\subseteq\{0,\dots,n-1\}$ with elements
+$x_0<\dots<x_{m-1}$, the \emph{restriction} $p|_X=(p_{x_0},\dots,p_{x_{m-1}})$ is an ordered configuration of size
+$|X|$ whose cups, caps, and convex polygons correspond directly to those of $p$ with all indices in $X$.
+
+\begin{definition}[Junctions, balanced and residual configurations]\label{geo:def-junction}
+Let $X\subseteq\{0,\dots,n-1\}$ and $u\in X$. A \emph{junction at $u$ within $X$} consists of a $6$-cup in $X$ whose
+last index is $u$ together with a $5$-cap in $X$ whose first index is $u$. We say that $p$ has \emph{no junction} if
+there is no junction at any vertex within $\{0,\dots,n-1\}$.
+\begin{itemize}
+\item $p$ is \emph{balanced} if it has no $7$-cap, no $7$-cup, and no convex octagon.
+\item $p$ is \emph{residual} if it has no $6$-cap, no convex octagon, and no junction.
+\end{itemize}
+\end{definition}
+
+The four-point identities of Lemma~\ref{geo:consecutive}(1) immediately yield two contrapositive replacement rules for
+quadruples of indices.
+
+\begin{lemma}[Replacement rules]\label{geo:lem-replace}
+Let $a<b<d<e$ be indices in an ordered configuration $p$.
+\begin{enumerate}
+\item \textup{(Left replacement.)} If $\chi(a,b,e)=+$ and $\chi(b,d,e)=-$, then $\chi(a,b,d)=+$.
+\item \textup{(Right replacement.)} If $\chi(a,b,d)=+$ and $\chi(a,d,e)=-$, then $\chi(b,d,e)=-$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $\chi(a,b,d)=-$, then $\chi(a,b,d)=\chi(b,d,e)=-$ would force $\chi(a,b,e)=-$ by Lemma~\ref{geo:consecutive}(1).
+(2) If $\chi(b,d,e)=+$, then $\chi(a,b,d)=\chi(b,d,e)=+$ would force $\chi(a,d,e)=+$ by Lemma~\ref{geo:consecutive}(1).
+\end{proof}
+
+The following three-chain lemma is Schroeder's specialization~\cite{Sch26} of a claim of Norin and Yuditsky~\cite{NY16}.
+\begin{lemma}[Three-chain lemma]\label{geo:threechain}
+Suppose an ordered configuration $p$ has no $7$-cap and no convex octagon. Then there do not exist indices
+\[
+  x_1<x_2<x_3<x_4<x_5<s,\qquad s<q<r_3<r_4<r_5<r_6,\qquad s<a<b<d<v<u<t
+\]
+with $q\ne t$ such that $(x_1,x_2,x_3,x_4,x_5,s)$ is a $6$-cup, $(s,q,r_3,r_4,r_5,r_6)$ is a $6$-cap, and
+$(s,a,b,d,v,u,t)$ is a $7$-cup.
+\end{lemma}
+
+Follow the two distinguished points to the right of $s$. The cap's first edge
+after $s$ reaches $q$, and the cup's last edge reaches $t$. The proof rules out both possible strict orders
+of these two points. Figure~\ref{geo:fig-lock} illustrates the surviving equality. The outgoing chains may meet elsewhere, so $q$ may coincide with one of $a,b,d,v,u$.
+
+\begin{proof}
+Suppose for contradiction that such indices exist. By Lemma~\ref{geo:consecutive}(2)--(3), any seven increasing indices
+with all five consecutive triples negative form a forbidden $7$-cap, and any eight increasing indices with all six
+consecutive triples positive form an $8$-cup, hence a forbidden convex octagon.
+
+\emph{Step~1: $\chi(x_5,s,q)=+$.} Otherwise $\chi(x_5,s,q)=-$, and $(x_5,s,q,r_3,r_4,r_5,r_6)$ has all five
+consecutive triples negative (namely $(x_5,s,q)$ and the four consecutive triples of the $6$-cap), forming a $7$-cap.
+
+\emph{Step~2: $\chi(s,u,t)=+$.} Since $s<u<t$ belong to the $7$-cup $(s,a,b,d,v,u,t)$, Lemma~\ref{geo:consecutive}(2)
+gives $\chi(s,u,t)=+$.
+
+Since $q\ne t$, either $q<t$ or $t<q$.
+
+\emph{Case 1: $q<t$.} Consider the sign of $\chi(s,q,t)$:
+\begin{itemize}
+\item Subcase 1a: $\chi(s,q,t)=-$. Then $s<q<t$ lies above the chord of the $7$-cup $(s,a,b,d,v,u,t)$, so
+  Proposition~\ref{geo:cupcap}(2) produces a convex octagon, contradiction.
+\item Subcase 1b: $\chi(s,q,t)=+$. Together with Step~1 ($\chi(x_5,s,q)=+$) and the four consecutive triples of the
+  $6$-cup, the eight indices $(x_1,x_2,x_3,x_4,x_5,s,q,t)$ have all six consecutive triples positive, forming an
+  $8$-cup, contradiction.
+\end{itemize}
+
+\emph{Case 2: $t<q$.} First test $\chi(u,t,q)$:
+\begin{itemize}
+\item Subcase 2a: $\chi(u,t,q)=+$. Appending $q$ to the $7$-cup gives the $8$-cup $(s,a,b,d,v,u,t,q)$, contradiction.
+\end{itemize}
+Hence $\chi(u,t,q)=-$. Next test $\chi(s,t,q)$:
+\begin{itemize}
+\item Subcase 2b: $\chi(s,t,q)=+$. Applying Lemma~\ref{geo:lem-replace}(2) (right replacement) to $s<t<q<r_3$ with
+  $\chi(s,t,q)=+$ and $\chi(s,q,r_3)=-$ yields $\chi(t,q,r_3)=-$. Combined with $\chi(u,t,q)=-$ and the last three
+  consecutive triples of the $6$-cap, $(u,t,q,r_3,r_4,r_5,r_6)$ is a $7$-cap, contradiction.
+\end{itemize}
+Hence $\chi(s,t,q)=-$. Next test $\chi(s,u,q)$:
+\begin{itemize}
+\item Subcase 2c: $\chi(s,u,q)=-$. Applying Lemma~\ref{geo:lem-replace}(1) (left replacement) to $x_5<s<u<q$ with
+  $\chi(x_5,s,q)=+$ (Step~1) and $\chi(s,u,q)=-$ yields $\chi(x_5,s,u)=+$. Combined with the $6$-cup and
+  $\chi(s,u,t)=+$ (Step~2), $(x_1,x_2,x_3,x_4,x_5,s,u,t)$ is an $8$-cup, contradiction.
+\end{itemize}
+Hence $\chi(s,u,q)=+$. Finally test $\chi(v,u,q)$:
+\begin{itemize}
+\item Subcase 2d: $\chi(v,u,q)=+$. Replacing $t$ by $q$ at the end of the $7$-cup gives a new $7$-cup
+  $(s,a,b,d,v,u,q)$ (since its first four consecutive triples are those of the original $7$-cup and its fifth is
+  $(v,u,q)$). Since $s<t<q$ and $\chi(s,t,q)=-$, Proposition~\ref{geo:cupcap}(2) applied to this $7$-cup and the vertex
+  $t$ yields a convex octagon, contradiction.
+\item Subcase 2e: $\chi(v,u,q)=-$. Applying Lemma~\ref{geo:lem-replace}(2) to $s<u<q<r_3$ with $\chi(s,u,q)=+$ and
+  $\chi(s,q,r_3)=-$ yields $\chi(u,q,r_3)=-$. Combined with $\chi(v,u,q)=-$ and the last three consecutive triples of
+  the $6$-cap, $(v,u,q,r_3,r_4,r_5,r_6)$ is a $7$-cap, contradiction.
+\end{itemize}
+Every branch ends in a contradiction, completing the proof.
+\end{proof}
+
+\begin{remark}[The lock exception $q=t$]\label{geo:rem-lock}
+The hypothesis $q\ne t$ in Lemma~\ref{geo:threechain} is essential. In an ordered configuration without a $7$-cap or
+convex octagon, if a vertex $s$ simultaneously ends a $6$-cup, starts a $6$-cap, and starts a $7$-cup, then
+Lemma~\ref{geo:threechain} forces $q=t$ for every pair of such outgoing chains: there is a \emph{unique} vertex $q>s$
+(the \emph{lock} of $s$) such that every $7$-cup starting at $s$ ends at $q$, and every $6$-cap starting at $s$ has
+$q$ as its second vertex (see Figure~\ref{geo:fig-lock}). This uniqueness is the starting point of the lock-interval
+disjointness argument in the $\ES(8)\le287$ route (Section~\ref{sec:h287}, Lemma~\ref{h287:twodir}).
+\end{remark}
+
+We now prove the minimum-slope partition theorem~\cite{Sch26}, which splits any configuration produced by root deletion
+into a balanced part and a residual part.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig5_lock.tex}
+  \caption{The lock configuration at $s$ with lock $q$: an incoming $6$-cup ending at $s$, a $7$-cup from $s$ to $q$, and a $6$-cap starting at $s$ with second vertex $q$.}
+  \label{geo:fig-lock}
+\end{figure}
+
+\begin{theorem}[Minimum-slope partition]\label{geo:partition}
+Let $p=(p_0,\dots,p_{n-1})$ be an ordered configuration of size $n\ge2$ with no $7$-cap and no convex octagon. Then
+there exists a partition $\{0,\dots,n-1\}=H\sqcup R$ into disjoint sets $H$ and $R$ (so $n=|H|+|R|$) such that $p|_H$
+is balanced and $p|_R$ is residual.
+\end{theorem}
+
+\begin{proof}
+For any two distinct indices $u\ne v$, define the slope $\mathrm{slope}(p_u,p_v)=((p_v)_y-(p_u)_y)/((p_v)_x-(p_u)_x)$,
+which is symmetric in $u$ and $v$. For any three points $a,b,c\in\realplane{}$ with $a_x<b_x<c_x$, expanding the determinant
+gives
+\begin{equation}\label{geo:eq-slope-orient}
+  \orient(a,b,c) = (b_x-a_x)(c_x-b_x)\bigl(\mathrm{slope}(b,c) - \mathrm{slope}(a,b)\bigr).
+\end{equation}
+
+Since $n\ge2$, for each $u\in\{0,\dots,n-1\}$ the finite set $\{v\in\{0,\dots,n-1\}:v\ne u\}$ is nonempty, so we may
+choose a neighbor $m(u)\ne u$ minimizing $\mathrm{slope}(p_u,p_v)$ over all $v\ne u$ (ties broken arbitrarily).
+Partition $\{0,\dots,n-1\}$ into
+\[
+  U = \{u : u < m(u)\},\qquad L = \{u : m(u) < u\}.
+\]
+The sets $U$ and $L$ are disjoint and cover $\{0,\dots,n-1\}$ because $m(u)\ne u$ for all $u$.
+
+\emph{Extension properties.}
+\begin{itemize}
+\item If $u<v$ and $v\in U$ (so $v<m(v)$), then $\mathrm{slope}(p_v,p_{m(v)})\le\mathrm{slope}(p_v,p_u)=\mathrm{slope}(p_u,p_v)$.
+  By~\eqref{geo:eq-slope-orient} and general position ($\orient\ne0$), $\orient(p_u,p_v,p_{m(v)})<0$, i.e.\
+  $\chi(u,v,m(v))=-$.
+\item If $u<v$ and $u\in L$ (so $m(u)<u$), then $\mathrm{slope}(p_{m(u)},p_u)=\mathrm{slope}(p_u,p_{m(u)})\le\mathrm{slope}(p_u,p_v)$.
+  By~\eqref{geo:eq-slope-orient} and general position, $\orient(p_{m(u)},p_u,p_v)>0$, i.e.\ $\chi(m(u),u,v)=+$.
+\end{itemize}
+It follows immediately that $U$ contains no $6$-cap: if $i_1<\dots<i_6$ were a $6$-cap in $U$, then $i_6\in U$ gives
+$\chi(i_5,i_6,m(i_6))=-$, extending it by Lemma~\ref{geo:consecutive}(2) to a $7$-cap $(i_1,\dots,i_6,m(i_6))$ in $p$,
+contradiction. Likewise, $L$ contains no $7$-cup: if $i_1<\dots<i_7$ were a $7$-cup in $L$, then $i_1\in L$ gives
+$\chi(m(i_1),i_1,i_2)=+$, extending it to an $8$-cup $(m(i_1),i_1,\dots,i_7)$ and hence a convex octagon in $p$.
+
+\emph{Moving junctions from $U$ to $L$.} Let $G\subseteq U$ be the set of indices $s\in U$ at which $p$ has a junction
+within $U$, and define
+\[
+  H = L\cup G,\qquad R = U\setminus G.
+\]
+Since $G\subseteq U$ and $U\cap L=\emptyset$, the sets $H$ and $R$ are disjoint with $H\cup R=\{0,\dots,n-1\}$, so
+$n=|H|+|R|$. Both $p|_H$ and $p|_R$ inherit octagon avoidance from $p$, and $p|_H$ inherits $7$-cap avoidance from $p$.
+Since $R\subseteq U$, $p|_R$ has no $6$-cap. Moreover $p|_R$ has no junction: a junction at $u$ within $R$ would in
+particular be a junction at $u$ within $U\supseteq R$, placing $u\in G$ and contradicting $u\in R=U\setminus G$. Thus
+$p|_R$ is residual.
+
+\emph{Proof that $p|_H$ has no $7$-cup.} First note that for every $s\in G$, the junction at $s$ within $U$ furnishes a
+$6$-cup $(x_1,x_2,x_3,x_4,x_5,s)$ in $U$ and a $5$-cap $(s,q,r_3,r_4,r_5)$ in $U$. Because $r_5\in U$, we have
+$r_5<m(r_5)$ and $\chi(r_4,r_5,m(r_5))=-$, so setting $r_6=m(r_5)$ yields a $6$-cap $(s,q,r_3,r_4,r_5,r_6)$ in $p$
+whose second vertex $q$ belongs to $U$.
+
+Now suppose for contradiction that $H$ contains a $7$-cup $(s,a,b,d,v,u,t)$.
+\begin{itemize}
+\item We cannot have $s\in L$: otherwise $m(s)<s$ and $\chi(m(s),s,a)=+$, giving the $8$-cup $(m(s),s,a,b,d,v,u,t)$ and
+  a convex octagon in $p$. Hence $s\in G$.
+\item We cannot have $t\in G$: otherwise $t$ starts an extended $6$-cap $(t,q',r'_3,r'_4,r'_5,r'_6)$ in $p$. If
+  $\chi(u,t,q')=+$, then $(s,a,b,d,v,u,t,q')$ is an $8$-cup; if $\chi(u,t,q')=-$, then $(u,t,q',r'_3,r'_4,r'_5,r'_6)$
+  is a $7$-cap. Both are impossible. Hence $t\in L$.
+\end{itemize}
+Since $s\in G$, $s$ ends a $6$-cup $(x_1,x_2,x_3,x_4,x_5,s)$ and starts a $6$-cap $(s,q,r_3,r_4,r_5,r_6)$ with
+$q\in U$. Because $t\in L$ and $U\cap L=\emptyset$, we have $q\ne t$. Lemma~\ref{geo:threechain} now yields a
+contradiction. Therefore $p|_H$ has no $7$-cup, so $p|_H$ is balanced.
+\end{proof}
+
+\begin{corollary}[Composition of balanced and residual bounds]\label{geo:cor-popcomp}
+Let $B,R\in\mathbb{N}$ satisfy $B+R\ge1$. If every balanced configuration has at most $B$ points and every residual
+configuration has at most $R$ points, then every ordered configuration with no $7$-cap and no convex octagon has at
+most $B+R$ points, every octagon-free general-position set has at most $B+R+1$ points, $\mathsf{F}(B+R+2,8)$ holds, and
+$\ES(8)\le B+R+2$.
+\end{corollary}
+
+\begin{proof}
+Let $p$ be an ordered configuration of size $n$ with no $7$-cap and no convex octagon. If $n\le1$, then $n\le B+R$ by
+assumption. If $n\ge2$, Theorem~\ref{geo:partition} gives a balanced part $H$ and a residual part $D$, with
+$n=|H|+|D|\le B+R$. Applying Corollary~\ref{geo:cor-rootforcing} with $Q=B+R$ finishes the
+proof.
+\end{proof}
+
+\subsection{Explicit worked examples}\label{geo:sec-examples}
+
+We conclude this section with two concrete integer-coordinate examples illustrating the lower-bound construction and
+the cup--cap convexity criteria.
+
+\begin{example}[The $2^{n-2}$ construction for $n=5$~\cite{ES61}]\label{geo:ex-lowerbound}
+Recall that for $\sigma\in\{+1,-1\}$, a \emph{$\sigma$-chain} in a set with distinct $x$-coordinates is a subset whose
+$x$-increasing triples $x,y,z$ satisfy $\sigma\,\orient(x,y,z)>0$ (thus $+1$-chains are cups, $-1$-chains are caps, and
+subsets of size at most $2$ are vacuously $\sigma$-chains). A block $B$ is \emph{stacked} on a block $A$ with sign
+$\sigma$ if every point of $B$ lies strictly to the right of $A$ and
+\[
+  \sigma\,\orient(a,a',b)>0,\qquad \sigma\,\orient(a,b,b')<0
+  \qquad(a,a'\in A,\ a_x<a'_x;\quad b,b'\in B,\ b_x<b'_x).
+\]
+Translating $B$ by $(t,\sigma M)$ with $t$ and then $M$ sufficiently large achieves this. Write $c_{+1}(X)$, $c_{-1}(X)$,
+and $c(X)$ for the maximum sizes of a cup, a cap, and a subset in convex position in $X$, respectively. When $B$ is
+stacked on $A$ with sign $\sigma$:
+\begin{itemize}
+\item any $\sigma$-chain meeting $A$ uses at most one point of $B$ (two points $b,b'\in B$ with $a\in A$ give
+  $\sigma\,\orient(a,b,b')<0$), and any $(-\sigma)$-chain meeting $B$ uses at most one point of $A$;
+\item any convex subset $P\subseteq A\cup B$ meeting both blocks is a $\sigma$-chain in $A$ and a $(-\sigma)$-chain in
+  $B$ (if $x,y,z\in P\cap A$ had $x_x<y_x<z_x$ and $\sigma\,\orient(x,y,z)<0$, then for any $b\in P\cap B$,
+  Lemma~\ref{geo:lem-triangle} places $y\in\conv\{x,z,b\}$, and symmetrically in $B$).
+\end{itemize}
+Hence
+\begin{align*}
+  c_\sigma(A\cup B) &\le \max\bigl(c_\sigma(A)+1,\ c_\sigma(B)\bigr),\qquad
+  c_{-\sigma}(A\cup B) \le \max\bigl(c_{-\sigma}(A),\ c_{-\sigma}(B)+1\bigr),\\
+  c(A\cup B) &\le \max\bigl(c(A),\ c(B),\ c_\sigma(A)+c_{-\sigma}(B)\bigr).
+\end{align*}
+For $k,l\ge2$, define $S(k,l)$ to be a single point when $k=2$ or $l=2$, and for $k,l\ge3$ obtain $S(k,l)$ by stacking
+$S(k,l-1)$ upward ($\sigma=+1$) on $S(k-1,l)$. The two block sizes add by Pascal's identity, while the three
+stacking inequalities above bound the three maxima at the induction step. Thus $|S(k,l)|=\binom{k+l-4}{k-2}$, $c_{+1}(S(k,l))\le k-1$,
+$c_{-1}(S(k,l))\le l-1$, and $c(S(k,l))\le k+l-3$. For $n=5$, we build four blocks $T_i=S(5-i,i+2)$ ($i=0,1,2,3$) of
+sizes $\binom{3}{i}=1,3,3,1$ with $c_{+1}(T_i)\le 4-i$, $c_{-1}(T_i)\le i+1$, and $c(T_i)\le 4$, and stack
+$T_0,T_1,T_2,T_3$ downward ($\sigma=-1$).
+The following $2^{5-2}=8$ integer points realize this construction:
+\begin{align*}
+  T_0 &= \{p_0=(0,0)\}, &
+  T_1 &= \{p_1=(1,-1),\ p_2=(2,0),\ p_3=(3,2)\},\\
+  T_2 &= \{p_4=(4,-10),\ p_5=(5,-8),\ p_6=(6,-7)\}, &
+  T_3 &= \{p_7=(7,-47)\}.
+\end{align*}
+Within the blocks, $\orient(p_1,p_2,p_3)=1>0$, so $T_1$ is a $3$-cup ($c_{+1}(T_1)=3$, $c_{-1}(T_1)=2$), and
+$\orient(p_4,p_5,p_6)=-1<0$, so $T_2$ is a $3$-cap ($c_{+1}(T_2)=2$, $c_{-1}(T_2)=3$). Writing
+$U_j=T_0\cup\dots\cup T_{j-1}$, exact integer arithmetic checks the downward stacking ($\sigma=-1$) at every step (the
+first condition is vacuous at $j=1$ since $|U_1|=1$, and the second is vacuous at $j=3$ since $|T_3|=1$):
+\begin{itemize}
+\item $U_1\to T_1$: $\min_{b<b'\in T_1}\orient(p_0,b,b')=\orient(p_0,p_1,p_2)=2>0$;
+\item $U_2\to T_2$: $\max_{a<a'\in U_2,\,b\in T_2}\orient(a,a',b)=\orient(p_0,p_1,p_6)=-1<0$,\\
+  and $\min_{a\in U_2,\,b<b'\in T_2}\orient(a,b,b')=\orient(p_1,p_5,p_6)=11>0$;
+\item $U_3\to T_3$: $\max_{a<a'\in U_3}\orient(a,a',p_7)=\orient(p_3,p_4,p_7)=-1<0$.
+\end{itemize}
+In particular all $\binom{8}{3}=56$ triples are noncollinear, so the set is in general position. Induction gives
+$c_{-1}(U_j)\le j$ and
+\[
+  c(U_{j+1}) \le \max\bigl(4,\, c_{-1}(U_j)+c_{+1}(T_j)\bigr) \le \max\bigl(4,\, j+(4-j)\bigr) = 4
+\]
+for $j=1,2,3$, so these $8$ points contain no convex pentagon. Meanwhile $\{p_0,p_1,p_2,p_3\}$ has triple orientations
+$\orient(p_0,p_1,p_2)=2$, $\orient(p_0,p_1,p_3)=5$, $\orient(p_0,p_2,p_3)=4$, and $\orient(p_1,p_2,p_3)=1$, forming a
+$4$-cup, so the largest convex subset has size exactly $4$. This shows $\ES(5)\ge9$ (and the same general
+construction gives $2^{n-2}$ points without a convex $n$-gon, hence $\ES(n)\ge 2^{n-2}+1$ and $\ES(8)\ge65$).
+\end{example}
+
+\begin{example}[An explicit integer cup--cap convex octagon]\label{geo:ex-cupcap}
+Consider the eight integer points with strictly increasing $x$-coordinates
+\begin{align*}
+  A&=(0,0), & U_1&=(1,2), & L_1&=(2,-3), & U_2&=(4,4),\\
+  L_2&=(5,-4), & U_3&=(7,3), & L_3&=(8,-3), & B&=(10,0),
+\end{align*}
+illustrated in Figure~\ref{geo:fig-cupcap}(c). Notice that the $x$-coordinates of the lower and upper interiors
+interleave ($0<1<2<4<5<7<8<10$).
+
+For the lower chain $(A,L_1,L_2,L_3,B)$, the three consecutive-triple orientations are
+\begin{align*}
+  \orient(A,L_1,L_2) &= (2-0)(-4-0) - (-3-0)(5-0) = -8 + 15 = 7 > 0,\\
+  \orient(L_1,L_2,L_3) &= (5-2)(-3-(-3)) - (-4-(-3))(8-2) = 0 + 6 = 6 > 0,\\
+  \orient(L_2,L_3,B) &= (8-5)(0-(-4)) - (-3-(-4))(10-5) = 12 - 5 = 7 > 0,
+\end{align*}
+so $(A,L_1,L_2,L_3,B)$ is a $5$-cup by Lemma~\ref{geo:consecutive}(2). For the upper chain $(A,U_1,U_2,U_3,B)$, the
+three consecutive-triple orientations are
+\begin{align*}
+  \orient(A,U_1,U_2) &= (1-0)(4-0) - (2-0)(4-0) = 4 - 8 = -4 < 0,\\
+  \orient(U_1,U_2,U_3) &= (4-1)(3-2) - (4-2)(7-1) = 3 - 12 = -9 < 0,\\
+  \orient(U_2,U_3,B) &= (7-4)(0-4) - (3-4)(10-4) = -12 + 6 = -6 < 0,
+\end{align*}
+so $(A,U_1,U_2,U_3,B)$ is a $5$-cap by Lemma~\ref{geo:consecutive}(2). The two chains share their endpoints $A$ and
+$B$, and the chord orientations are $\orient(A,B,L_i)\in\{-30,-40,-30\}$ (all negative) and
+$\orient(A,B,U_j)\in\{20,40,30\}$ (all positive). By Proposition~\ref{geo:cupcap}(1), these $5+5-2=8$ points form a
+convex octagon. Directly checking all $\binom{8}{3}=56$ triples in cyclic counterclockwise order
+$(A,L_1,L_2,L_3,B,U_3,U_2,U_1)$ confirms that every triple orientation is at least $4>0$ (so the set is also in
+general position).
+\end{example}

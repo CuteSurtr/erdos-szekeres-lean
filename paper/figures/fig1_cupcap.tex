@@ -1,0 +1,76 @@
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+  >=Stealth,
+  pt/.style={circle, fill=black, inner sep=1.6pt},
+  cupedge/.style={thick, blue!75!black},
+  capedge/.style={thick, red!75!black},
+  lbl/.style={font=\footnotesize}
+]
+
+\begin{scope}[xshift=0cm, yshift=0cm, x=0.66cm, y=0.50cm]
+  \draw[->, gray!70] (-0.9,-0.9) -- (4.8,-0.9) node[right, lbl, black] {$x$};
+  \draw[->, gray!70] (-0.9,-0.9) -- (-0.9,4.8) node[above, lbl, black] {$y$};
+  \coordinate (c0) at (0,4);
+  \coordinate (c1) at (1,1);
+  \coordinate (c2) at (2,0);
+  \coordinate (c3) at (3,1);
+  \coordinate (c4) at (4,4);
+  \draw[cupedge] (c0) -- (c1) -- (c2) -- (c3) -- (c4);
+  \foreach \i/\pos/\txt in {0/left/$p_0$, 1/below left/$p_1$, 2/below/$p_2$, 3/below right/$p_3$, 4/right/$p_4$}{
+    \node[pt, fill=blue!75!black] at (c\i) {};
+    \node[lbl, \pos=1.5pt] at (c\i) {\txt};
+  }
+  \node[lbl, blue!75!black] at (2,2.75) {$\orient>0$};
+  \node[lbl] at (2,-2.2) {(a) $5$-cup};
+\end{scope}
+
+\begin{scope}[xshift=4.55cm, yshift=0cm, x=0.66cm, y=0.50cm]
+  \draw[->, gray!70] (-0.9,-0.9) -- (4.8,-0.9) node[right, lbl, black] {$x$};
+  \draw[->, gray!70] (-0.9,-0.9) -- (-0.9,4.8) node[above, lbl, black] {$y$};
+  \coordinate (d0) at (0,0);
+  \coordinate (d1) at (1,3);
+  \coordinate (d2) at (2,4);
+  \coordinate (d3) at (3,3);
+  \coordinate (d4) at (4,0);
+  \draw[capedge] (d0) -- (d1) -- (d2) -- (d3) -- (d4);
+  \foreach \i/\pos/\txt in {0/left/$q_0$, 1/above left/$q_1$, 2/above/$q_2$, 3/above right/$q_3$, 4/right/$q_4$}{
+    \node[pt, fill=red!75!black] at (d\i) {};
+    \node[lbl, \pos=1.5pt] at (d\i) {\txt};
+  }
+  \node[lbl, red!75!black] at (2,1.25) {$\orient<0$};
+  \node[lbl] at (2,-2.2) {(b) $5$-cap};
+\end{scope}
+
+\begin{scope}[xshift=9.2cm, yshift=1.0cm, x=0.45cm, y=0.33cm]
+  \coordinate (A)  at (0,0);
+  \coordinate (U1) at (1,2);
+  \coordinate (L1) at (2,-3);
+  \coordinate (U2) at (4,4);
+  \coordinate (L2) at (5,-4);
+  \coordinate (U3) at (7,3);
+  \coordinate (L3) at (8,-3);
+  \coordinate (B)  at (10,0);
+
+  \fill[blue!6] (A) -- (L1) -- (L2) -- (L3) -- (B) -- (U3) -- (U2) -- (U1) -- cycle;
+  \draw[dashed, gray!75] (A) -- (B);
+  \draw[cupedge] (A) -- (L1) -- (L2) -- (L3) -- (B);
+  \draw[capedge] (A) -- (U1) -- (U2) -- (U3) -- (B);
+
+  \node[pt] at (A) {}; \node[lbl, left=2pt] at (A) {$A$};
+  \node[pt] at (B) {}; \node[lbl, right=2pt] at (B) {$B$};
+  \foreach \n/\col in {L1/blue!75!black, L2/blue!75!black, L3/blue!75!black,
+                       U1/red!75!black, U2/red!75!black, U3/red!75!black}{
+    \node[pt, fill=\col] at (\n) {};
+  }
+  \node[lbl, below left=1pt] at (L1) {$L_1$};
+  \node[lbl, below=1pt] at (L2) {$L_2$};
+  \node[lbl, below right=1pt] at (L3) {$L_3$};
+  \node[lbl, above left=1pt] at (U1) {$U_1$};
+  \node[lbl, above=1pt] at (U2) {$U_2$};
+  \node[lbl, above right=1pt] at (U3) {$U_3$};
+  \node[lbl, gray!75!black] at (5,0.65) {chord $AB$};
+  \node[lbl] at (5,-6.4) {(c) Convex octagon ($5$-cup $+$ $5$-cap)};
+\end{scope}
+
+\end{tikzpicture}
+\end{adjustbox}

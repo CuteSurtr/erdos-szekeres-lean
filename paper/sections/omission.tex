@@ -1,0 +1,753 @@
+\section{The omission method and the unconditional bound \texorpdfstring{$\ES(8)\le 310$}{ES(8) <= 310}}\label{sec:omission}
+
+This section gives a complete proof of the unconditional upper bound $\ES(8)\le 310$ for finite point sets in general position in $\realplane{}$.
+
+\begin{theorem}[unconditional octagon bound]\label{omission:main}
+Every set of $310$ points in general position in $\realplane{}$ contains $8$ points in convex position. Equivalently, $\ES(8)\le 310$, and every octagon-free set in general position has at most $309 = 1 + 187 + 121$ points.
+\end{theorem}
+
+Theorem~\ref{omission:main} is Lean-checked with the standard axioms and no unproved hypotheses. The proof
+first establishes forcing, which implies the stated upper bound on $\ES(8)$. Section~\ref{sec:lean} gives the
+verification record. The result has not been refereed.
+
+\subsection{Geometric inputs and attribution}\label{omission:imports}
+
+We use the consecutive-triple criterion for cups and caps (Lemma~\ref{geo:consecutive}) and the
+common-endpoint criterion (Proposition~\ref{geo:cupcap}(1)). For a nonempty octagon-free set, root
+deletion gives an ordered configuration (Theorem~\ref{geo:rootdeletion}). If at least two points remain,
+the minimum-slope partition (Theorem~\ref{geo:partition}, using Lemma~\ref{geo:threechain}) splits it
+into balanced and residual parts in the sense of Definition~\ref{geo:def-junction}. Corollary~\ref{geo:cor-popcomp}
+combines these results to give the population bound used here.
+
+\begin{proposition}[population-bound composition]\label{omission:composition}
+Let $B,R\in\mathbb{N}$ satisfy $B+R\ge 1$. Suppose every balanced ordered configuration has at most $B$ points and every residual ordered configuration has at most $R$ points. Then every finite general-position set $S\subset\realplane{}$ without a convex octagon satisfies $|S|\le B+R+1$, and consequently $\ES(8)\le B+R+2$.
+\end{proposition}
+
+\begin{proof}
+Let $S\subset\realplane{}$ be a finite general-position set with no convex octagon. If $S=\emptyset$, then $|S|=0\le B+R+1$. Otherwise Theorem~\ref{geo:rootdeletion} yields an ordered configuration $c$ of size $n=|S|-1$ with no $7$-cap and no convex octagon. If $n\le 1$, then $|S|=n+1\le 2\le B+R+1$. If $n\ge 2$, Theorem~\ref{geo:partition} partitions the indices of $c$ into disjoint sets $H$ and $R'$ with $|H|+|R'|=n$ such that $c|_H$ is balanced and $c|_{R'}$ is residual. By hypothesis $|H|\le B$ and $|R'|\le R$, so $|S|=1+n=1+|H|+|R'|\le B+R+1$. Thus every general-position set of at least $B+R+2$ points contains a convex octagon, giving $\ES(8)\le B+R+2$.
+\end{proof}
+
+\paragraph{Credit and provenance.}
+Projective root deletion goes back to T\'oth and Valtr~\cite{TV98}. We use the formulation and Lean
+implementation from Michael Schroeder's version-1 preprint and companion archive~\cite{Sch26}. These
+sources also supply the omission method, the two state catalogs ($252$ balanced and $154$ residual
+profiles), the minimum-slope partition, the cycle-row and Baek-block framework, and much of the Lean
+formalization of the geometry. Schroeder obtained $\ES(8)\le 319$ from the balanced bound $193$ and
+the residual bound $124$, using hole budgets $58$ and $29$. The combinatorial 22-point theorem behind the block rows is due to Jineon Baek~\cite{Bae25}, and its formalization is ported from Baek's Lean development as distributed with~\cite{Sch26}.
+
+We lower Schroeder's bound by nine, from $319$ to $310$. The proof has five additions to Schroeder's framework.
+\begin{itemize}
+\item We connect the combinatorial rows and Baek's boundary theorem to finite point sets in $\realplane{}$.
+  We compute the bounding boxes previously supplied by external tables.
+\item We prove $446$ balanced and $1{,}108+12$ residual rounded cover cuts in exact arithmetic.
+\item We extend the residual catalog from $1{,}187$ to $2{,}650$ rows. The additions include $20$ cycle rows,
+  $25$ block rows, and \emph{coupled geometric obstructions} proved by kernel-checked propositional
+  refutations, template transport and source-cup rank attainment.
+\item Exact branch-and-bound trees exclude balanced budget $64$ ($B=187$) and residual budget $32$ ($R=121$).
+\item A compact reflective checker in Lean verifies the $7{,}048{,}218$-leaf certificate for budget $64$.
+\end{itemize}
+Data derived from Schroeder's state catalogs and original row lists retain their attribution under CC~BY~4.0.
+
+\subsection{Pair ranks, incoming states, catalogs, and holes}\label{omission:states}
+
+Fix an ordered configuration $c=(p_0,\dots,p_{n-1})$ in $\realplane{}$. When $c$ is balanced or residual, the
+omission method assigns distinct states in a finite set $V$ to its vertices. Each unoccupied state is
+a \emph{hole}.
+
+\begin{definition}[Pair-rank notation]\label{omission:def-ranks}
+For $0\le u<v\le n-1$, we use the ending cap and cup ranks $E_-(u,v)$ and $E_+(u,v)$ and the starting
+cap rank $F_-(u,v)$ of Definition~\ref{geo:def-config}.
+\end{definition}
+
+Since the pair $(u,v)$ itself is both a $2$-cap and a $2$-cup and every chain has length at most $n$, these maxima exist, are attained, and satisfy $E_-(u,v), E_+(u,v), F_-(u,v)\ge 2$.
+
+\begin{lemma}[strict rank growth]\label{omission:rank-growth}
+For every triple $0\le u<v<w\le n-1$:
+\begin{enumerate}
+\item if $\chi(u,v,w)=-$ (a cap triple), then $E_-(u,v)<E_-(v,w)$ and $F_-(v,w)<F_-(u,v)$;
+\item if $\chi(u,v,w)=+$ (a cup triple), then $E_+(u,v)<E_+(v,w)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose $\chi(u,v,w)=-$. Let $i_1<\dots<i_{k-2}<u<v$ be a cap of length $k=E_-(u,v)$ ending with $(u,v)$. All consecutive triples of $i_1,\dots,i_{k-2},u,v,w$ are cap triples, so by Lemma~\ref{geo:consecutive} they form a $(k+1)$-cap ending with $(v,w)$; hence $E_-(v,w)\ge k+1>E_-(u,v)$. Similarly, prepending $u$ to an attaining $F_-(v,w)$-cap starting with $(v,w)$ yields a cap of length $F_-(v,w)+1$ starting with $(u,v)$, so $F_-(u,v)>F_-(v,w)$. The cup case is identical, appending $w$ to an attaining $E_+(u,v)$-cup.
+\end{proof}
+
+\begin{definition}[pair labels]\label{omission:def-labels}
+For $0\le u<v\le n-1$, define the balanced and residual pair labels by
+\[
+\delta_B(u,v) = \bigl(E_-(u,v)-1,\, E_+(u,v)-1\bigr), \qquad
+\delta_R(u,v) = \bigl(6-F_-(u,v),\, E_+(u,v)-1\bigr).
+\]
+When treating both systems uniformly we write $\delta=(\delta_1,\delta_2)$, calling $\delta_1$ the cap coordinate and $\delta_2$ the cup coordinate.
+\end{definition}
+
+\begin{lemma}[label domains and monotonicity]\label{omission:labels}
+Let $0\le u<v<w\le n-1$.
+\begin{enumerate}
+\item If $c$ has no $7$-cap and no $7$-cup, then $\delta_B(u,v)\in\{1,\dots,5\}^2$.
+\item If $c$ has no $6$-cap and no convex octagon, then $\delta_R(u,v)\in\{1,\dots,4\}\times\{1,\dots,6\}$.
+\item If $\chi(u,v,w)=-$, then $\delta_1(u,v)<\delta_1(v,w)$ (assuming no $6$-cap in the residual case); if $\chi(u,v,w)=+$, then $\delta_2(u,v)<\delta_2(v,w)$.
+\item If $c$ is residual, then $\delta_R(u,v)\ne(1,6)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) A cap (or cup) of length at least $7$ contains a $7$-cap (or $7$-cup) as a subsequence, so $2\le E_\pm(u,v)\le 6$, giving $1\le \delta_B(u,v)_1,\delta_B(u,v)_2\le 5$.
+
+(2) Avoiding $6$-caps gives $2\le F_-(u,v)\le 5$, hence $1\le 6-F_-(u,v)\le 4$. By Lemma~\ref{geo:consecutive}, an $8$-cup is a convex octagon, so avoiding convex octagons rules out $8$-cups; hence $2\le E_+(u,v)\le 7$ and $1\le E_+(u,v)-1\le 6$.
+
+(3) Immediate from Lemma~\ref{omission:rank-growth}; in the residual cap case, $F_-(v,w)<F_-(u,v)\le 5$ implies $6-F_-(u,v)<6-F_-(v,w)$ without truncation.
+
+(4) Suppose $\delta_R(u,v)=(1,6)$, so $F_-(u,v)=5$ and $E_+(u,v)=7$. Deleting the last vertex $v$ from an attaining $7$-cup ending with $(u,v)$ produces a $6$-cup ending at $u$, while an attaining $5$-cap starting with $(u,v)$ starts at $u$. Together they form a junction at $u$, contradicting that $c$ is residual.
+\end{proof}
+
+\begin{definition}[incoming state]\label{omission:def-incoming}
+For a pair-label function $\delta$ on pairs $u<v<n$, the \emph{incoming state} of vertex $v$ is the down-set of positive grid cells dominated by incoming labels:
+\[
+I(v) = \bigl\{(a,b)\in\mathbb{N}_{>0}^2 : \exists\, u<v,\ a\le\delta_1(u,v)\text{ and }b\le\delta_2(u,v)\bigr\}.
+\]
+\end{definition}
+
+In Figure~\ref{geo:fig-separation}, $d(u,v)$ denotes the pair label $\delta(u,v)$.
+
+\begin{lemma}[state separation]\label{omission:separation}
+Suppose $\delta$ satisfies Lemma~\ref{omission:labels}(3): $\delta_1(u,v)<\delta_1(v,w)$ on every cap triple and $\delta_2(u,v)<\delta_2(v,w)$ on every cup triple. Then for all $0\le u<v\le n-1$,
+\[
+\delta(u,v) \in I(v)\setminus I(u).
+\]
+Consequently, distinct vertices have distinct incoming states: $I(u)\ne I(v)$ whenever $u\ne v$.
+\end{lemma}
+
+\begin{proof}
+That $\delta(u,v)\in I(v)$ is witnessed by $u$ itself. Suppose for contradiction that $\delta(u,v)\in I(u)$. Then there exists $t<u$ with $\delta_1(u,v)\le\delta_1(t,u)$ and $\delta_2(u,v)\le\delta_2(t,u)$. Because $c$ is in general position, the triple $(t,u,v)$ is either a cap triple or a cup triple; the former contradicts $\delta_1(t,u)<\delta_1(u,v)$ and the latter contradicts $\delta_2(t,u)<\delta_2(u,v)$. Finally, if $u<v$ had $I(u)=I(v)$, then $\delta(u,v)\in I(v)=I(u)$, impossible.
+\end{proof}
+
+Figure~\ref{geo:fig-separation} illustrates the separating cell.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig4_separation.tex}
+  \caption{State separation for $u<v$: the pair label $d(u,v)$ belongs to $I(v)\setminus I(u)$, so distinct vertices have distinct incoming states.}
+  \label{geo:fig-separation}
+\end{figure}
+
+A down-set $I(v)$ inside $\{1,\dots,A\}\times\{1,\dots,B\}$ is uniquely determined by its \emph{column heights}
+\[
+f_a(v) = \max\bigl(\{0\}\cup\{\delta_2(u,v) : u<v,\ \delta_1(u,v)\ge a\}\bigr) \qquad (1\le a\le A),
+\]
+so that for $1\le a\le A$ and $b\ge 1$, we have $(a,b)\in I(v)$ if and only if $b\le f_a(v)$. Since the index set over which $f_a(v)$ is maximized shrinks as $a$ increases, $B\ge f_1(v)\ge f_2(v)\ge\dots\ge f_A(v)\ge 0$. Such a nonincreasing integer tuple $f=(f_1,\dots,f_A)$ is a \emph{Ferrers profile}, with cell set $\operatorname{cells}(f)=\{(a,b): 1\le a\le A,\,1\le b\le f_a\}$.
+
+\begin{proposition}[balanced and residual catalogs]\label{omission:catalogs}
+\begin{enumerate}
+\item \emph{Balanced catalog.} If $c$ is balanced, then $f(v)=(f_1(v),\dots,f_5(v))$ satisfies $5\ge f_1(v)\ge\cdots\ge f_5(v)\ge 0$. There are exactly $\binom{10}{5}=252$ such profiles, forming the balanced state set $V_B=\{0,\dots,251\}$.
+\item \emph{Residual catalog.} If $c$ is residual, then $f(v)=(f_1(v),\dots,f_4(v))$ satisfies
+\begin{equation}\label{omission:res-restriction}
+6\ge f_1(v)\ge f_2(v)\ge f_3(v)\ge f_4(v)\ge 0, \qquad\text{and}\qquad f_1(v)<6\ \text{or}\ f_2(v)=6.
+\end{equation}
+There are exactly $\binom{10}{4}-\binom{8}{3}=210-56=154$ such profiles, forming the residual state set $V_R=\{0,\dots,153\}$.
+\item \emph{State~$0$ occupancy.} In both catalogs, state $0$ is the all-zero profile $(0,\dots,0)$. If $n\ge 1$, then vertex $0$ has $I(0)=\emptyset$ and therefore maps to state~$0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Nonincreasing heights in $\{0,\dots,5\}$ follow from Lemma~\ref{omission:labels}(1). A nonincreasing $5$-tuple from $\{0,\dots,5\}$ corresponds bijectively to a $5$-element multiset from $6$ values, of which there are $\binom{6+5-1}{5}=\binom{10}{5}=252$.
+
+(2) Nonincreasing heights in $\{0,\dots,6\}$ follow from Lemma~\ref{omission:labels}(2). Suppose $f_1(v)=6$. Then $(1,6)\in I(v)$, so some $u<v$ has $\delta_R(u,v)_1\ge 1$ and $\delta_R(u,v)_2=6$. By Lemma~\ref{omission:labels}(4), $\delta_R(u,v)\ne(1,6)$, hence $\delta_R(u,v)_1\ge 2$; thus $(2,6)\in I(v)$ and $f_2(v)=6$, proving~\eqref{omission:res-restriction}. There are $\binom{7+4-1}{4}=\binom{10}{4}=210$ nonincreasing $4$-tuples in $\{0,\dots,6\}$. The excluded tuples are those with $f_1=6$ and $5\ge f_2\ge f_3\ge f_4\ge 0$, which correspond to $3$-element multisets from $\{0,\dots,5\}$; there are $\binom{6+3-1}{3}=\binom{8}{3}=56$ of them, leaving $210-56=154$ residual profiles. (In the formal catalog representation~\cite{Sch26}, each residual profile is stored with a trailing fifth coordinate $0$.)
+
+(3) Vertex $0$ has no predecessor $u<0$, so $I(0)=\emptyset$ and $f_a(0)=0$ for every $a$. In both fixed catalogs of~\cite{Sch26}, index $0$ is the zero profile.
+\end{proof}
+
+Fix once and for all the catalog enumerations $(P_i)_{i\in V_B}$ and $(P_i)_{i\in V_R}$ of Schroeder~\cite{Sch26}. For a balanced (respectively residual) configuration $c$ of size $n$, define its \emph{owner map} $\pi:\{0,\dots,n-1\}\to V$ (with $V=V_B$ or $V=V_R$) by $P_{\pi(v)}=f(v)$, its \emph{occupied set} $O(c)=\{\pi(v):0\le v<n\}\subseteq V$, and its \emph{hole vector} $h=h(c)\in\{0,1\}^V$ by $h_i=1$ if $i\notin O(c)$ and $h_i=0$ if $i\in O(c)$. For $S\subseteq V$ write $h(S)=\sum_{i\in S}h_i=|S\setminus O(c)|$. We call $v$ the \emph{owner} of its state $\pi(v)$. An occupied state has a unique owner by Lemma~\ref{omission:separation}.
+
+\begin{corollary}[hole counting identity]\label{omission:counting}
+For every balanced configuration $c$ of size $n$, the owner map $\pi$ is injective, so $|O(c)|=n$ and
+\begin{equation}\label{omission:count-bal}
+\sum_{i\in V_B} h_i + n = 252.
+\end{equation}
+For every residual configuration $c$ of size $n$, $\pi$ is injective, so $|O(c)|=n$ and
+\begin{equation}\label{omission:count-res}
+\sum_{i\in V_R} h_i + n = 154,
+\end{equation}
+with $h_0=0$ whenever $n\ge 1$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{omission:separation}, distinct vertices have distinct incoming states $I(u)\ne I(v)$, hence distinct profiles $f(u)\ne f(v)$, so $\pi$ is injective and $|O(c)|=n$. Since $\sum_{i\in V}h_i = |V\setminus O(c)| = |V|-|O(c)|$, identities~\eqref{omission:count-bal} and~\eqref{omission:count-res} follow immediately; Proposition~\ref{omission:catalogs}(3) gives $h_0=0$ when $n\ge 1$.
+\end{proof}
+
+Already, Corollary~\ref{omission:counting} reproduces the trivial upper bounds $n_B\le 252$ and $n_R\le 154$. To strengthen them to $n_B\le 187$ and $n_R\le 121$, we derive linear inequalities forcing holes on subsets of states, and prove that no binary hole vector satisfying those inequalities can have at most $64$ balanced holes (respectively, at most $32$ residual holes with $h_0=0$).
+
+\subsection{Geometric omission rows: cycles and blocks}\label{omission:geo-rows}
+
+An \emph{omission row} over $V$ (where $V=V_B$ or $V=V_R$) is a pair $(S,d)$ consisting of a \emph{support} $S\subseteq V$ and a \emph{demand} $d\in\mathbb{N}$. A binary vector $h\in\{0,1\}^V$ satisfies $(S,d)$ if
+\begin{equation}\label{omission:row-ineq}
+h(S) = \sum_{i\in S} h_i \ge d.
+\end{equation}
+A row $(S,d)$ is \emph{valid} for balanced (respectively residual) configurations if the hole vector
+of every such configuration satisfies~\eqref{omission:row-ineq}. In the equivalent \emph{capacity row}
+$|S\cap O(c)|\le |S|-d$, the capacity is $|S|-d$. Thus the same constraint bounds occupancy from above
+or requires $|S\setminus O(c)|\ge d$ holes. Satisfying all valid rows of a catalog is necessary for
+realizability by a point set and may be insufficient.
+
+Schroeder~\cite{Sch26} introduced two geometric families of omission rows: \emph{cycle rows} (for both balanced and residual systems) and \emph{block rows} (for the residual system, via Baek's theorem~\cite{Bae25}).
+
+\subsubsection*{Cycle rows and the six-order sign check}
+
+Let $G$ be the label grid $\{1,\dots,5\}^2$ (balanced) or $\{1,\dots,4\}\times\{1,\dots,6\}$ (residual). For two states $i,j\in V$, define their \emph{directed difference}
+\[
+\Delta(i,j) = \bigl(\operatorname{cells}(P_j)\setminus \operatorname{cells}(P_i)\bigr)\cap G.
+\]
+By Lemma~\ref{omission:separation} and Lemma~\ref{omission:labels}, whenever $u<v$ are indices of a configuration $c$, the actual pair label satisfies $\delta(u,v)\in \Delta(\pi(u),\pi(v))$. In particular, if $\Delta(i,j)=\emptyset$, then no owner of $i$ can precede an owner of $j$ in chronological ($x$-coordinate) order.
+
+When $\Delta(i,j)\ne\emptyset$, let its \emph{bounding box} $\beta(i,j)=[\underline{x},\overline{x}]\times[\underline{y},\overline{y}]$ be the smallest axis-aligned rectangle containing $\Delta(i,j)$, where $\underline{x}=\min_{(a,b)\in\Delta(i,j)} a$, $\overline{x}=\max_{(a,b)\in\Delta(i,j)} a$, and similarly for $\underline{y},\overline{y}$. If $\Delta(i,j)=\emptyset$, we call $\beta(i,j)$ \emph{absent}.
+
+\begin{definition}[safe separation and checked triples]\label{omission:def-check}
+For three boxes $\beta,\beta',\beta''$ and a target sign $\omega\in\{+,-\}$, the predicate $\operatorname{Safe}(\beta,\beta',\beta'';\omega)$ holds if at least one of $\beta,\beta',\beta''$ is absent, or if
+\[
+\overline{x}(\beta') \le \underline{x}(\beta)\quad (\text{when }\omega=+), \qquad
+\overline{y}(\beta') \le \underline{y}(\beta)\quad (\text{when }\omega=-).
+\]
+For three states $i,j,l\in V$, the predicate $\operatorname{Check}(i,j,l)$ is the conjunction of the six conditions
+\begin{align*}
+&\operatorname{Safe}\bigl(\beta(i,j),\beta(j,l),\beta(i,l);+\bigr),\qquad
+\operatorname{Safe}\bigl(\beta(i,l),\beta(l,j),\beta(i,j);-\bigr),\\
+&\operatorname{Safe}\bigl(\beta(j,i),\beta(i,l),\beta(j,l);-\bigr),\qquad
+\operatorname{Safe}\bigl(\beta(j,l),\beta(l,i),\beta(j,i);+\bigr),\\
+&\operatorname{Safe}\bigl(\beta(l,i),\beta(i,j),\beta(l,j);+\bigr),\qquad
+\operatorname{Safe}\bigl(\beta(l,j),\beta(j,i),\beta(l,i);-\bigr).
+\end{align*}
+\end{definition}
+
+\begin{lemma}[six-order sign forcing]\label{omission:sign-forcing}
+Let $c$ be a balanced (respectively residual) configuration, and let $u,v,w$ be pairwise distinct indices of $c$ such that $\operatorname{Check}(\pi(u),\pi(v),\pi(w))$ holds. Then $\orient(p_u,p_v,p_w)>0$.
+\end{lemma}
+
+\begin{proof}
+First consider any chronologically increasing triple $a<b<e$ of indices of $c$, and set $\beta=\beta(\pi(a),\pi(b))$, $\beta'=\beta(\pi(b),\pi(e))$, $\beta''=\beta(\pi(a),\pi(e))$. Because $\delta(a,b)\in\Delta(\pi(a),\pi(b))$ and likewise for $(b,e)$ and $(a,e)$, all three boxes are present and contain the corresponding actual pair labels. Suppose $\operatorname{Safe}(\beta,\beta',\beta'';+)$ holds. Then $\delta_1(b,e)\le \overline{x}(\beta')\le \underline{x}(\beta)\le \delta_1(a,b)$. By Lemma~\ref{omission:labels}(3), a cap triple would force $\delta_1(a,b)<\delta_1(b,e)$; hence $(a,b,e)$ must be a cup triple, i.e.\ $\orient(p_a,p_b,p_e)>0$. Symmetrically, if $\operatorname{Safe}(\beta,\beta',\beta'';-)$ holds, then $\delta_2(b,e)\le \delta_2(a,b)$, ruling out a cup triple and forcing $\orient(p_a,p_b,p_e)<0$.
+
+Now write $i=\pi(u)$, $j=\pi(v)$, $l=\pi(w)$. Since $u,v,w$ are pairwise distinct, exactly one of the six chronological orders of $(u,v,w)$ holds:
+\begin{itemize}
+\item $u<v<w$: the first conjunct gives $\orient(p_u,p_v,p_w)>0$;
+\item $u<w<v$: the second gives $\orient(p_u,p_w,p_v)<0$, so $\orient(p_u,p_v,p_w)=-\orient(p_u,p_w,p_v)>0$;
+\item $v<u<w$: the third gives $\orient(p_v,p_u,p_w)<0$, so $\orient(p_u,p_v,p_w)=-\orient(p_v,p_u,p_w)>0$;
+\item $v<w<u$: the fourth gives $\orient(p_v,p_w,p_u)>0$, and by cyclic invariance $\orient(p_u,p_v,p_w)=\orient(p_v,p_w,p_u)>0$;
+\item $w<u<v$: the fifth gives $\orient(p_w,p_u,p_v)>0$, hence $\orient(p_u,p_v,p_w)=\orient(p_w,p_u,p_v)>0$;
+\item $w<v<u$: the sixth gives $\orient(p_w,p_v,p_u)<0$, hence $\orient(p_u,p_v,p_w)=-\orient(p_w,p_v,p_u)>0$.
+\end{itemize}
+In all six cases $\orient(p_u,p_v,p_w)>0$.
+\end{proof}
+
+Notice that catalog order, list order, and chronological order of the owners are completely independent; checking all six permutations ensures that $\orient(p_u,p_v,p_w)>0$ holds purely from the state identities.
+
+\begin{proposition}[cycle rows]\label{omission:cycle-row}
+Let $(x_1,\dots,x_k)$ be a list of $k\ge 8$ pairwise distinct states in $V_B$ (respectively $V_R$) such that $\operatorname{Check}(x_r,x_s,x_t)$ holds for all $1\le r<s<t\le k$. Then every balanced (respectively residual) configuration occupies at most $7$ states of $S=\{x_1,\dots,x_k\}$, and therefore the cycle row $(S, k-7)$ is valid.
+\end{proposition}
+
+\begin{proof}
+Suppose for contradiction that some balanced (respectively residual) configuration $c$ occupies at least $8$ states in $S$, say $x_{r_1},\dots,x_{r_8}$ with $1\le r_1<\dots<r_8\le k$, owned by distinct vertices $u_1,\dots,u_8$. Set $q_m=p_{u_m}$ for $1\le m\le 8$. Since $r_a<r_b<r_e$ implies $\operatorname{Check}(x_{r_a},x_{r_b},x_{r_e})$, Lemma~\ref{omission:sign-forcing} gives $\orient(q_a,q_b,q_e)>0$ for all $1\le a<b<e\le 8$.
+
+Lemma~\ref{geo:lem-poscycle} gives convex position of $Q=\{q_1,\dots,q_8\}$. The separating functionals can also be written explicitly. View indices cyclically modulo $8$ (so $q_0=q_8$ and $q_9=q_1$). For any $m\in\{1,\dots,8\}$ and any $t\notin\{m,m+1\}$, cyclic invariance of $\orient$ gives $\orient(q_m,q_{m+1},q_t)>0$: if $m<m+1<t$ this is direct; if $t<m<m+1$ then $\orient(q_m,q_{m+1},q_t)=\orient(q_t,q_m,q_{m+1})>0$; and if $m=8$ (so $m+1\equiv 1$) and $1<t<8$, then $\orient(q_8,q_1,q_t)=\orient(q_1,q_t,q_8)>0$. Therefore, for each $m\in\{1,\dots,8\}$, the affine functional
+\[
+g_m(w) = \orient(q_{m-1},q_m,w) + \orient(q_m,q_{m+1},w)
+\]
+vanishes at $w=q_m$ and is strictly positive on $Q\setminus\{q_m\}$ (for $w=q_{m-1}$ the first term vanishes and the second is $\orient(q_m,q_{m+1},q_{m-1})>0$; for $w=q_{m+1}$ the first term is positive and the second vanishes; for all other $w\in Q$ both terms are positive). Hence $g_m>0$ on $\conv(Q\setminus\{q_m\})$, so $q_m\notin\conv(Q\setminus\{q_m\})$. Thus $Q$ is a convex octagon in $c$, contradicting octagon avoidance. Consequently $|S\cap O(c)|\le 7$ and $h(S)=|S|-|S\cap O(c)|\ge k-7$.
+\end{proof}
+
+\subsubsection*{Block rows via Baek's 22-point theorem}
+
+To obtain rows on larger supports in the residual system, Schroeder~\cite{Sch26} combined a finite label-compression test with a theorem of Baek~\cite{Bae25} on the Erd\H{o}s--Tuza--Valtr problem.
+
+\begin{theorem}[Baek's combinatorial 22-point bound~{\cite{Bae25}}]\label{omission:baek}
+Let $(\Gamma,<)$ be a linearly ordered set equipped with an arbitrary ternary predicate $\mathrm{Cup}$ on increasing triples, and write $\mathrm{Cap}(a,b,e)\iff\neg\mathrm{Cup}(a,b,e)$. Define a \emph{combinatorial $k$-cap} (respectively \emph{$k$-cup}) as a strictly increasing $k$-tuple whose consecutive triples satisfy $\mathrm{Cap}$ (respectively $\mathrm{Cup}$), and a \emph{combinatorial $K$-gon} as a pair $(A,B)$ of a combinatorial cup $A$ and a combinatorial cap $B$, each of length at least $2$, with the same first element, the same last element, and $|A|+|B|=K+2$. Then for every integer $t\ge 0$, every finite subset $X\subseteq\Gamma$ of cardinality at least $\binom{t+2}{2}+2$ contains either a combinatorial $4$-cap or a combinatorial $(t+3)$-gon. In particular, setting $t=5$ gives $\binom{7}{2}+2=23$: if $X$ contains neither a combinatorial $4$-cap nor a combinatorial $8$-gon, then $|X|\le 22$.
+\end{theorem}
+
+The combinatorial bound is Theorem~1.6 of~\cite{Bae25}. Theorem~2.7 there allows its proof to be used in the
+combinatorial model above. Baek's formalization, ported via~\cite{Sch26}, checks the induction on $t$ with the standard axioms. Here we use it at $t=5$.\footnote{The general induction is \lean{main} in \texttt{Erdos\allowbreak{}Szekeres/\allowbreak{}Vendor/\allowbreak{}ETV/\allowbreak{}Main/\allowbreak{}Main.\allowbreak{}lean}. The specialization is \lean{ErdosSzekeres.Omission.Baek.capacity22}.} For the geometric specialization,
+the two facts we need are the consecutive-triple criterion and the common-endpoint cup--cap boundary.
+
+\begin{corollary}[geometric capacity $22$]\label{omission:baek22}
+Let $c=(p_0,\dots,p_{n-1})$ be an ordered configuration in $\realplane{}$ with no convex octagon, and let $X\subseteq\{0,\dots,n-1\}$ be a set of indices containing no $4$-cap of $c$. Then $|X|\le 22$.
+\end{corollary}
+
+\begin{proof}
+Define $\mathrm{Cup}(a,b,e)$ for $a<b<e<n$ to mean $\chi(a,b,e)=+$. By Lemma~\ref{geo:consecutive}, a combinatorial $4$-cap in $X$ is a geometric $4$-cap in $X$, which is excluded by hypothesis. Similarly, a combinatorial $8$-gon $(A,B)$ in $X$ consists of a geometric cup $A$ and a geometric cap $B$ sharing both endpoints with $|A|+|B|=10$; by Proposition~\ref{geo:cupcap}, their union $A\cup B$ has $|A|+|B|-2=8$ points in convex position, a convex octagon in $c$, also impossible. Theorem~\ref{omission:baek} at $t=5$ therefore yields $|X|\le 22$.
+\end{proof}
+
+To exclude $4$-caps on a residual support $S\subseteq V_R$, it suffices to compress the residual cap coordinate into the two-element set $\{1,2\}$ while preserving strict growth along cap triples.
+
+\begin{definition}[block compression certificate]\label{omission:def-block}
+Let $S\subseteq V_R$ be a residual support. A \emph{block certificate} for $S$ consists of six integer thresholds $\theta_1,\dots,\theta_6\in\mathbb{N}$ (one for each cup coordinate $b\in\{1,\dots,6\}$) and a set $\mathcal{A}\subseteq\{1,\dots,4\}\times\{1,\dots,6\}$ of \emph{active cells}. Its \emph{compression map} $\kappa:\{1,\dots,4\}\times\{1,\dots,6\}\to\{1,2\}$ is defined by
+\[
+\kappa(a,b) = \begin{cases} 1 & \text{if } a\le \theta_b, \\ 2 & \text{if } a>\theta_b. \end{cases}
+\]
+The certificate \emph{passes} if:
+\begin{enumerate}
+\item[(i)] \emph{pair coverage:} for all $i,j\in S$, every label in $\Delta(i,j)$ belongs to $\mathcal{A}$; and
+\item[(ii)] \emph{compressed growth:} for every $i\in S$ and all active cells $\zeta,\eta\in\mathcal{A}$ with $\zeta\in\operatorname{cells}(P_i)$, $\eta\notin\operatorname{cells}(P_i)$, and $\zeta_1<\eta_1$, we have $\kappa(\zeta)<\kappa(\eta)$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[block rows]\label{omission:block-row}
+If a residual support $S\subseteq V_R$ admits a passing block certificate, then every residual configuration occupies at most $22$ states of $S$; hence the block row $(S, |S|-22)$ is valid for residual configurations.
+\end{proposition}
+
+\begin{proof}
+Let $c$ be a residual configuration and let $X=\{u<n : \pi(u)\in S\}$ be the set of owners of occupied states in $S$. By injectivity of $\pi$ (Corollary~\ref{omission:counting}), $|X|=|S\cap O(c)|$. For any $u<v$ in $X$, we have $\delta_R(u,v)\in\Delta(\pi(u),\pi(v))$, so $\delta_R(u,v)\in\mathcal{A}$ by condition~(i).
+
+Now suppose $u<v<w$ in $X$ is a cap triple ($\chi(u,v,w)=-$). By Lemma~\ref{omission:separation}, $\delta_R(u,v)\in\operatorname{cells}(P_{\pi(v)})$ and $\delta_R(v,w)\notin\operatorname{cells}(P_{\pi(v)})$, while Lemma~\ref{omission:labels}(3) gives $\delta_R(u,v)_1<\delta_R(v,w)_1$. Since $\pi(v)\in S$ and both labels are active, condition~(ii) implies
+\[
+\kappa\bigl(\delta_R(u,v)\bigr) < \kappa\bigl(\delta_R(v,w)\bigr).
+\]
+If $X$ contained a $4$-cap $u_1<u_2<u_3<u_4$, its two consecutive cap triples $(u_1,u_2,u_3)$ and $(u_2,u_3,u_4)$ would give $\kappa(\delta_R(u_1,u_2))<\kappa(\delta_R(u_2,u_3))<\kappa(\delta_R(u_3,u_4))$, three strictly increasing integers in $\{1,2\}$, which is impossible. Thus $c$ has no $4$-cap in $X$. By Corollary~\ref{omission:baek22}, $|S\cap O(c)|=|X|\le 22$, so $h(S)=|S|-|S\cap O(c)|\ge |S|-22$.
+\end{proof}
+
+Schroeder's original catalogs~\cite{Sch26} contain $2{,}685$ balanced cycle rows (of lengths $8$--$10$) and $1{,}187$ residual rows ($1{,}164$ cycle rows and $23$ block rows: row~$973$ and rows~$1{,}165$--$1{,}186$). Every single one of these $2{,}685$ balanced and $1{,}187$ residual rows has its finite preconditions ($\operatorname{Check}$ on all ordered triples, or passing block certificates) kernel-checked in Lean. On the residual side, this project later discovered and kernel-checked $20$ additional cycle rows and $1$ additional block row (rows~$2{,}295$--$2{,}315$), plus $24$ further block rows on supports of $24$--$26$ states (rows~$2{,}316$--$2{,}339$).\footnote{For the original catalogs see \lean{OmissionBalanced.all\_geometric\_rows} in \texttt{experiments/\allowbreak{}omission-\allowbreak{}balanced-\allowbreak{}geometry-\allowbreak{}2026-\allowbreak{}10-\allowbreak{}09/\allowbreak{}Balanced\allowbreak{}Geometry.\allowbreak{}lean} and \lean{OmissionResidual.all\_geometric\_rows} in \texttt{archive/\allowbreak{}es7-\allowbreak{}2026-\allowbreak{}10-\allowbreak{}19/\allowbreak{}results/\allowbreak{}FORMAL20261122/\allowbreak{}combined/\allowbreak{}closure-\allowbreak{}src/\allowbreak{}Residual\allowbreak{}All\allowbreak{}Geometry.\allowbreak{}lean}. The additional declarations are \lean{ErdosSzekeres.Omission.AdditionalResidualRows.all\_rows} and \lean{ErdosSzekeres.Omission.GeneralResidualBlocks.all\_rows}.}
+
+\subsection{Stronger residual inequalities: coupled obstructions, transport, and rank attainment}\label{omission:coupled}
+
+With Schroeder's original $1{,}187$ residual rows plus $1{,}108$ rounded cover cuts (Section~\ref{omission:certificates}), one can exclude $31$ holes and deduce $n_R\le 122$, which already lowered $\ES(8)$ to $314$. Reaching $n_R\le 121$ requires excluding $32$ holes (with $h_0=0$). However, even after adding the $45$ extra cycle/block rows of Section~\ref{omission:geo-rows}, $117$ initial coupled rows, and $12$ further cover cuts—forming a frozen $2{,}469$-row residual catalog—a $32$-hole bound is still impossible over those rows alone: the explicit $32$-element hole set
+\begin{align*}
+M_* = \{&7,12,33,39,44,47,50,51,52,54,55,56,69,71,73,75,\\
+        &76,77,78,90,97,99,101,109,115,117,118,119,124,127,132,133\}
+\end{align*}
+satisfies all $2{,}469$ rows with $h_0=0$ (\lean{OmissionResidual32Case4.allows\_thirty\_two\_holes}). Because $M_*$ is only a countermodel to the finite Boolean relaxation and need not correspond to any planar point set, closing budget $32$ requires stronger geometric omission rows—specifically, rows that couple the chronological order, pair labels, and four-point convexity of multiple simultaneously occupied states.
+
+\subsubsection*{Four-point sign packets and convexity}
+
+For four points $a,b,e,g\in\realplane{}$, write $\Omega_1=\orient(a,b,e)$, $\Omega_2=\orient(a,b,g)$, $\Omega_3=\orient(a,e,g)$, $\Omega_4=\orient(b,e,g)$, and let $\sigma_k=[\Omega_k>0]\in\{\mathrm{F},\mathrm{T}\}$ be their positivity indicators.
+
+\begin{lemma}[four-point packets and convexity]\label{omission:fourpoint}
+\begin{enumerate}
+\item If $x(a)<x(b)<x(e)<x(g)$, then $\sigma_1=\sigma_3\Rightarrow \sigma_2=\sigma_1$; $\sigma_2=\sigma_4\Rightarrow \sigma_3=\sigma_2$; and $\sigma_1=\sigma_4\Rightarrow \sigma_1=\sigma_2=\sigma_3$.
+\item If $\Omega_1,\Omega_2,\Omega_3,\Omega_4$ are all nonzero, then $\{a,b,e,g\}$ is in convex position if and only if exactly two of the four truth values $(\neg\sigma_4,\,\sigma_3,\,\neg\sigma_2,\,\sigma_1)$ are true.
+\item If $q_1,\dots,q_8$ are pairwise distinct points of a set containing no convex octagon, then some four-element subset $\{q_i,q_j,q_l,q_m\}$ ($1\le i<j<l<m\le 8$) is not in convex position.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Expanding determinants yields the three polynomial identities
+\begin{align*}
+(x(e)-x(a))\,\Omega_2 &= (x(g)-x(a))\,\Omega_1 + (x(b)-x(a))\,\Omega_3,\\
+(x(g)-x(b))\,\Omega_3 &= (x(g)-x(e))\,\Omega_2 + (x(g)-x(a))\,\Omega_4,\\
+(x(e)-x(b))\,\Omega_2 &= (x(g)-x(b))\,\Omega_1 + (x(b)-x(a))\,\Omega_4.
+\end{align*}
+When $x(a)<x(b)<x(e)<x(g)$, all six $x$-coordinate differences are strictly positive. Whenever $\mu X = \nu Y + \xi Z$ with $\mu,\nu,\xi>0$, having $[Y>0]=[Z>0]$ forces $[X>0]=[Y>0]$. The first two identities give the first two implications; if $\sigma_1=\sigma_4$, the third identity forces $\sigma_2=\sigma_1=\sigma_4$, and then the second forces $\sigma_3=\sigma_2$.
+
+(2) Since all four orientations are nonzero, the points $a,b,e,g$ are pairwise distinct. For a noncollinear triangle $xyz$ and point $w\in\realplane{}$, the triangle criterion of Lemma~\ref{geo:lem-triangle} follows from the barycentric identity
+\[
+\orient(x,y,z)\,w = \orient(y,z,w)\,x + \orient(z,x,w)\,y + \orient(x,y,w)\,z,
+\]
+with $\orient(y,z,w)+\orient(z,x,w)+\orient(x,y,w)=\orient(x,y,z)$. Thus $w\in\conv\{x,y,z\}$ if and only if $\orient(y,z,w)$, $\orient(z,x,w)$, and $\orient(x,y,w)$ all share the sign of $\orient(x,y,z)$. Applying the scalar identity to $w=g$ in triangle $abe$ yields $\Omega_4 - \Omega_3 + \Omega_2 - \Omega_1 = 0$, so the four nonzero reals $(\Omega_4,-\Omega_3,\Omega_2,-\Omega_1)$ cannot be all positive or all negative. Let $t=(\neg\sigma_4,\sigma_3,\neg\sigma_2,\sigma_1)$; its four entries record which of $(\Omega_4,-\Omega_3,\Omega_2,-\Omega_1)$ are negative, so $t$ has between $1$ and $3$ true entries. Checking each vertex against the triangle of the other three using alternating symmetry of $\orient$:
+\begin{itemize}
+\item $g\in\conv\{a,b,e\}$ iff $\Omega_4,-\Omega_3,\Omega_2$ match $\Omega_1$, i.e.\ $t\in\{(\mathrm{F},\mathrm{F},\mathrm{F},\mathrm{T}),(\mathrm{T},\mathrm{T},\mathrm{T},\mathrm{F})\}$;
+\item $e\in\conv\{a,b,g\}$ iff $-\Omega_4,\Omega_3,\Omega_1$ match $\Omega_2$, i.e.\ $t\in\{(\mathrm{T},\mathrm{T},\mathrm{F},\mathrm{T}),(\mathrm{F},\mathrm{F},\mathrm{T},\mathrm{F})\}$;
+\item $b\in\conv\{a,e,g\}$ iff $\Omega_4,\Omega_2,-\Omega_1$ match $\Omega_3$, i.e.\ $t\in\{(\mathrm{F},\mathrm{T},\mathrm{F},\mathrm{F}),(\mathrm{T},\mathrm{F},\mathrm{T},\mathrm{T})\}$;
+\item $a\in\conv\{b,e,g\}$ iff $\Omega_3,-\Omega_2,\Omega_1$ match $\Omega_4$, i.e.\ $t\in\{(\mathrm{F},\mathrm{T},\mathrm{T},\mathrm{T}),(\mathrm{T},\mathrm{F},\mathrm{F},\mathrm{F})\}$.
+\end{itemize}
+These eight patterns are precisely the tuples with $1$ or $3$ true entries. Hence $\{a,b,e,g\}$ is in convex position if and only if $t$ has exactly $2$ true entries.
+
+(3) This is the contrapositive of Lemma~\ref{geo:lem-fourpoint}(2). If $Q=\{q_1,\dots,q_8\}$ is not in convex position, some $q\in Q$ lies in $\conv(Q\setminus\{q\})$. By Carath\'eodory's theorem in $\realplane{}$, $q$ lies in the convex hull of a subset of $Q\setminus\{q\}$ of size at most $3$; since $|Q\setminus\{q\}|=7\ge 3$, enlarging that subset yields three distinct points $x,y,z\in Q\setminus\{q\}$ with $q\in\conv\{x,y,z\}$, so $\{q,x,y,z\}$ is a non-convex $4$-subset of $Q$.
+\end{proof}
+
+\subsubsection*{Coupled obstructions and propositional refutations}
+
+Let $\sigma=(\sigma_0,\dots,\sigma_{k-1})$ be a list of $k$ pairwise distinct residual states in $V_R$. A \emph{context} for $\sigma$ is a residual configuration $c$ in which all $k$ states are occupied, with distinct owners $o_0,\dots,o_{k-1}$ satisfying $\pi(o_i)=\sigma_i$. Write $y_i=p_{o_i}$, and for $i\ne j$ let $e_{ij}$ denote the residual pair label $\delta_R(\min(o_i,o_j),\max(o_i,o_j))$. For any two states $s,s'\in V_R$, write $\Delta^*(s,s')=\Delta(s,s')\setminus\{(1,6)\}$ for the set of admissible labels from $s$ to $s'$, and let $H(s)=f_1(s)$ be the first column height of profile $P_s$.
+
+Think of trying to realize all the states in the list at once. A context answers the following yes-or-no
+questions about their owners. Each question is a propositional \emph{atom}. A \emph{literal} is an atom
+or its negation, and a \emph{clause} is a disjunction of literals. We require all the clauses at once.
+The atoms below use sorted index tuples in $\{0,\dots,k-1\}$.
+\begin{itemize}
+\item $\mathrm{before}_0(i,j)$ ($i<j$): $o_i<o_j$;
+\item $\mathrm{capGe}_0(i,j,t)$ ($i<j$, $t\in\{2,3,4\}$) and $\mathrm{cupGe}_0(i,j,t)$ ($i<j$, $t\in\{2,\dots,6\}$): $t\le (e_{ij})_1$ and $t\le (e_{ij})_2$;
+\item $\mathrm{pos}_0(i,j,l)$ ($i<j<l$): $\orient(y_i,y_j,y_l)>0$;
+\item $\mathrm{convex}(i,j,l,m)$ ($i<j<l<m$): $\{y_i,y_j,y_l,y_m\}$ is in convex position.
+\end{itemize}
+To use the same atoms with indices in any order, write $+$ for the literal itself and $-$ for its negation.
+The following conventions encode order, label bounds and the alternating sign of orientation for arbitrary
+pairwise distinct $i,j,l\in\{0,\dots,k-1\}$ and $t\in\mathbb N$.
+\begin{itemize}
+\item $\mathrm{before}(i,j)$ denotes $+\mathrm{before}_0(i,j)$ if $i<j$ and $-\mathrm{before}_0(j,i)$ if $i>j$ (valid because $o_i\ne o_j$);
+\item $\mathrm{capGe}(i,j,t)$ denotes the constant $\mathrm{T}$ if $t\le 1$, the constant $\mathrm{F}$ if $t>4$, and $+\mathrm{capGe}_0(\min(i,j),\max(i,j),t)$ otherwise; analogously $\mathrm{cupGe}(i,j,t)$ folds to $\mathrm{T}$ for $t\le 1$ and $\mathrm{F}$ for $t>6$ (valid because $e_{ij}=e_{ji}\in\{1,\dots,4\}\times\{1,\dots,6\}$);
+\item $\mathrm{pos}(i,j,l)$ denotes $+\mathrm{pos}_0(a,b,e)$ if the sorting permutation from $(i,j,l)$ to $(a<b<e)$ is even and $-\mathrm{pos}_0(a,b,e)$ if it is odd (valid by Lemma~\ref{geo:lem-orient}(1) and general position).
+\end{itemize}
+When matching a propositional clause in $\Phi$ against an instance of (C1)--(C9) (\lean{Coupled.covers}), any literal that folds to the constant $\mathrm{F}$ is discarded (since $\alpha\lor\mathrm{F}$ is equivalent to $\alpha$), and any clause containing the constant $\mathrm{T}$ is tautological. In any context, owners and pair labels are fixed simultaneously across all atoms. Before stating the full clause list, we prove the \emph{source cup bound} (rank attainment), which supplies an additional clause family.
+
+\begin{lemma}[source cup bound]\label{omission:source-cup}
+In every ordered configuration $c$ with no $6$-cap, for all $0\le u<v<n$ the residual cup label satisfies
+\begin{equation}\label{omission:source-cup-ineq}
+\delta_R(u,v)_2 \le f_1(u) + 1.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $r=E_+(u,v)$, attained by a cup ending with $(u,v)$. If $r=2$, then $\delta_R(u,v)_2 = r-1 = 1 \le f_1(u)+1$. If $r\ge 3$, deleting $v$ gives an $(r-1)$-cup ending with $(t,u)$ for some $t<u$, so $E_+(t,u)\ge r-1$ and $\delta_R(t,u)_2 \ge r-2$. Since $c$ has no $6$-cap, $F_-(t,u)\le 5$, so $\delta_R(t,u)_1 = 6-F_-(t,u)\ge 1$. By definition of the first column height, $f_1(u)\ge \delta_R(t,u)_2 \ge r-2 = \delta_R(u,v)_2 - 1$.
+\end{proof}
+
+Notice that Lemma~\ref{omission:source-cup} requires neither $8$-cup avoidance nor the no-junction condition.
+
+\begin{lemma}[valid clauses in every context]\label{omission:coupled-clauses}
+In every context for $\sigma=(\sigma_0,\dots,\sigma_{k-1})$, the following clauses hold for pairwise distinct $i,j,l,m\in\{0,\dots,k-1\}$, all $a,b,t\in\mathbb{N}$, and all truth values $\tau_1,\dots,\tau_4\in\{\mathrm{F},\mathrm{T}\}$ (writing $[\alpha\ne\tau]$ for $\alpha$ if $\tau=\mathrm{F}$ and $\neg\alpha$ if $\tau=\mathrm{T}$):
+\begin{enumerate}
+\item[(C1)] \emph{Order transitivity:} $\neg\mathrm{before}(i,j)\lor\neg\mathrm{before}(j,l)\lor\mathrm{before}(i,l)$.
+\item[(C2)] \emph{Empty differences:} $\neg\mathrm{before}(i,j)$ whenever $\Delta^*(\sigma_i,\sigma_j)=\emptyset$.
+\item[(C3)] \emph{Excluded labels:} $\neg\mathrm{before}(i,j)\lor\neg\mathrm{capGe}(i,j,a)\lor\mathrm{capGe}(i,j,a+1)\lor\neg\mathrm{cupGe}(i,j,b)\lor\mathrm{cupGe}(i,j,b+1)$ whenever $(a,b)\notin\Delta^*(\sigma_i,\sigma_j)$.
+\item[(C4)] \emph{Rank growth:} $\neg\mathrm{before}(i,j)\lor\neg\mathrm{before}(j,l)\lor\mathrm{pos}(i,j,l)\lor\neg\mathrm{capGe}(i,j,t)\lor\mathrm{capGe}(j,l,t+1)$, and $\neg\mathrm{before}(i,j)\lor\neg\mathrm{before}(j,l)\lor\neg\mathrm{pos}(i,j,l)\lor\neg\mathrm{cupGe}(i,j,t)\lor\mathrm{cupGe}(j,l,t+1)$.
+\item[(C5)] \emph{Fixed signs:} $\mathrm{pos}(i,j,l)$ if $\operatorname{Check}(\sigma_i,\sigma_j,\sigma_l)$ holds, and $\neg\mathrm{pos}(i,j,l)$ if $\operatorname{Check}(\sigma_i,\sigma_l,\sigma_j)$ holds.
+\item[(C6)] \emph{Sign packets:} $\neg\mathrm{before}(i,j)\lor\neg\mathrm{before}(j,l)\lor\neg\mathrm{before}(l,m)\lor\bigvee_{r=1}^4[\alpha_r\ne\tau_r]$ (with $\alpha_1=\mathrm{pos}(i,j,l)$, $\alpha_2=\mathrm{pos}(i,j,m)$, $\alpha_3=\mathrm{pos}(i,l,m)$, $\alpha_4=\mathrm{pos}(j,l,m)$) whenever $(\tau_1,\tau_2,\tau_3,\tau_4)$ violates Lemma~\ref{omission:fourpoint}(1).
+\item[(C7)] \emph{Four-point convexity:} $\bigl(\bigvee_{r=1}^4[\alpha_r\ne\tau_r]\bigr)\lor \lambda$, where $\lambda=\mathrm{convex}(i,j,l,m)$ if exactly two of $(\neg\tau_4,\tau_3,\neg\tau_2,\tau_1)$ are true, and $\lambda=\neg\mathrm{convex}(i,j,l,m)$ otherwise.
+\item[(C8)] \emph{No convex octagon:} for any $8$-tuple $i_1<\dots<i_8$ in $\{0,\dots,k-1\}$, the disjunction $\bigvee_{\alpha<\beta<\gamma<\epsilon}\neg\mathrm{convex}(i_\alpha,i_\beta,i_\gamma,i_\epsilon)$.
+\item[(C9)] \emph{Source cup bound:} $\neg\mathrm{before}(i,j)\lor\neg\mathrm{cupGe}(i,j,H(\sigma_i)+2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(C1) is transitivity of $<$. If $o_i<o_j$, then $e_{ij}=\delta_R(o_i,o_j)\in\Delta(\sigma_i,\sigma_j)$ by Lemma~\ref{omission:separation} and $e_{ij}\ne(1,6)$ by Lemma~\ref{omission:labels}(4), so $e_{ij}\in\Delta^*(\sigma_i,\sigma_j)$, proving (C2) and (C3) (since the last four literals of (C3) express $e_{ij}\ne(a,b)$). (C4) follows from Lemma~\ref{omission:labels}(3), and (C5) from Lemma~\ref{omission:sign-forcing} (with antisymmetry of $\orient$ for the negative form). (C6), (C7), and (C8) are direct translations of parts (1), (2), and (3) of Lemma~\ref{omission:fourpoint}. Finally, (C9) follows from Lemma~\ref{omission:source-cup} since $f_1(o_i)=H(\sigma_i)$.
+\end{proof}
+
+A clause \emph{subsumes} another when its literals form a subset of the other's literals.
+A true literal witnessing the smaller clause then witnesses the larger one.
+
+\begin{proposition}[coupled refutation principle and template transport]\label{omission:coupled-refutation}
+\begin{enumerate}
+\item Let $\sigma=(\sigma_0,\dots,\sigma_{k-1})$ be pairwise distinct residual states, and let $\Phi$ be a finite list of propositional clauses over the atoms above such that every clause of $\Phi$ is subsumed by an instance of (C1)--(C9) for $\sigma$. If $\Phi$ is unsatisfiable, then every residual configuration leaves at least one state of $S=\{\sigma_0,\dots,\sigma_{k-1}\}$ unoccupied, so the row $(S,1)$ is valid.
+\item \emph{Template transport.} Suppose a fixed unsatisfiable clause list $\Phi$ on $k=13$ indices relies on state-dependent side conditions only through finite lists $E$ of empty-difference pairs $(i,j)$, $D$ of excluded-label tuples $(i,j,a,b)$, and $Q$ of positive-orientation triples $(i,j,l)$. Call an injection $\sigma:\{0,\dots,12\}\to V_R$ \emph{compatible} with the template if
+\[
+\begin{aligned}
+ &(i,j)\in E\Rightarrow \Delta^*(\sigma_i,\sigma_j)=\emptyset,\\
+ &(i,j,a,b)\in D\Rightarrow (a,b)\notin\Delta^*(\sigma_i,\sigma_j),\\
+ &(i,j,l)\in Q\Rightarrow \operatorname{Check}(\sigma_i,\sigma_j,\sigma_l).
+\end{aligned}
+\]
+Then for every compatible injection $\sigma$, the row $(\mathrm{image}(\sigma),1)$ is valid for residual configurations.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) If a residual configuration $c$ occupied all states in $S$, their distinct owners would form a context for $\sigma$ whose truth assignment satisfies every clause of $\Phi$ by Lemma~\ref{omission:coupled-clauses}, contradicting unsatisfiability of $\Phi$.
+
+(2) Compatibility verifies every state-dependent side condition in (C2), (C3), and (C5) for $\sigma$, while the remaining clauses of $\Phi$ come from the state-independent families (C1), (C4), (C6), (C7), (C8). Thus $\Phi$ satisfies part~(1) for $\sigma$.
+\end{proof}
+
+For this proof, every clause match and every propositional refutation is checked inside the Lean kernel.
+The refutations are converted to ordinary Lean proof terms~\cite{Lean4,Mathlib,LRAT17}. This is why
+the bound $\ES(8)\le310$ has no external SAT verdict among its hypotheses.\footnote{The \texttt{FromLRAT} builder translates the reverse unit propagation proof via the command \lean{lrat\_raw} in \texttt{Coupled\allowbreak{}Lrat.\allowbreak{}lean}.}
+
+One row in the residual catalog (row~$2{,}398$) has demand $2$ on the $14$-state support
+\[
+T = \{16,25,30,39,43,50,53,62,65,68,77,89,91,101\}.
+\]
+It is obtained from four valid rows (two cycle rows of demands $1$ and $2$ and two demand-$1$ coupled rows) by an elementary pigeonhole step: if for every $q\in T$ there is a valid row $(S',d')$ with $|S'\setminus(T\setminus\{q\})|<d'$, then every one-point deletion $T\setminus\{q\}$ contains a hole, and hence $T$ contains at least two holes (if $T$ had at most one hole, deleting it would leave a fully occupied deletion). The remaining $116$ coupled rows of the $2{,}469$-row prefix (rows~$2{,}340$--$2{,}456$ excluding row~$2{,}398$) comprise $112$ compatible template images and $4$ coupled cores. The $1{,}108$ and $12$ rounded cover cuts are verified by exact arithmetic as described in the next subsection.\footnote{The deletion step is \lean{ErdosSzekeres.Omission.CoupledDemandTwo.hole\_bound} via \lean{two\_holes\_of\_deletions} and \lean{hole\_of\_card\_deficit} in \texttt{Two\allowbreak{}Hole\allowbreak{}Assembly.\allowbreak{}lean}. The template images and cores are assembled in \lean{OmissionResidual32Transfer.geometric\_rows} in \texttt{experiments/\allowbreak{}omission-\allowbreak{}residual32-\allowbreak{}transfer-\allowbreak{}2026-\allowbreak{}10-\allowbreak{}10/\allowbreak{}Geometric\allowbreak{}Binding.\allowbreak{}lean}. The cut checks are \lean{ResidualCoverCutsV2.all\_rows} in \texttt{experiments/\allowbreak{}omission-\allowbreak{}cover-\allowbreak{}certificates-\allowbreak{}2026-\allowbreak{}10-\allowbreak{}10/\allowbreak{}Residual\allowbreak{}Cover\allowbreak{}Cuts\allowbreak{}V2.\allowbreak{}lean} and \lean{OmissionResidual32Transfer.new\_cut\_rows} in \texttt{NewCuts.lean}.}
+
+\subsubsection*{Completing the residual catalog of $2{,}650$ rows}
+
+Returning to the $32$-hole countermodel $M_*$ of the $2{,}469$-row catalog: the coupled core (\emph{Sixth obstruction}) on the $13$-state support
+\[
+S_* = \{25,43,53,65,74,85,89,91,96,107,110,111,125\}
+\]
+is refuted by Proposition~\ref{omission:coupled-refutation}(1), proving $|S_*\setminus O(c)|\ge 1$ (\lean{CoupledCoreSixth.hole\_bound}). Since $S_*\cap M_*=\emptyset$, this strictly strengthens the $2{,}469$-row catalog and proves that $V_R\setminus M_*$ is not realizable by any residual point configuration. Appending $S_*$ together with $128$ compatible images of the Fourth template (\lean{Residual32AddedRows.all\_rows}) yields $2{,}598$ rows; appending $48$ compatible images of a relaxed Sixth template (\lean{CoupledSixthRelaxedVariants.all\_rows}, whose compatibility predicate has $4$ empty-difference tests $E=\{(1,0),(10,6),(12,10),(12,11)\}$, $6$ excluded-label tests $D=\{(10,11,a,b): a\in\{2,3\},\,b\in\{4,5,6\}\}$, and $31$ positive-triple tests $Q$) yields $2{,}646$ rows.
+
+Finally, four coupled rows $W_1,W_2,W_3,W_4$ of sizes $13,13,13,12$,
+\begin{align*}
+W_1 &= \{33,43,53,65,74,77,85,89,91,96,107,110,125\},\\
+W_2 &= \{1,2,7,12,18,20,27,30,33,34,39,43,53\},\\
+W_3 &= \{33,43,53,65,75,77,87,89,91,99,110,111,118\},\\
+W_4 &= \{1,11,23,24,30,33,34,39,50,56,67,77\},
+\end{align*}
+are proved valid by Proposition~\ref{omission:coupled-refutation}(1) (\lean{CoupledCoreRankSearchOne.hole\_bound} through \lean{CoupledCoreRankSearchFour.hole\_bound}); the refutations of $W_2$ and $W_4$ retain $16$ and $3$ source-cup clauses of family~(C9) from Lemma~\ref{omission:source-cup}, respectively, while $W_1$ and $W_3$ use none. Appending $W_1,\dots,W_4$ produces the complete $2{,}650$-row residual catalog summarized in Table~\ref{omission:tab-residual}.
+
+\begin{remark}[scope of the source cup bound: clipping normalization]\label{omission:clipping}
+While source-cup clauses~(C9) shortened the refutations of $W_2$ and $W_4$ and guided discovery, Lemma~\ref{omission:source-cup} alone does not alter satisfiability of the \emph{abstract} coupled labeling model on a fixed support. Indeed, let $F$ fix an injective order $p(i)$, symmetric cap coordinates $a_{ij}\in\{1,\dots,4\}$, triple signs, and four-point convexity data satisfying any cup-independent condition $P(F)$, and let $b_{ij}\in\{1,\dots,6\}$ be a valid symmetric cup labeling: $(a_{ij},b_{ij})\in\Delta^*(\sigma_i,\sigma_j)$ for $p(i)<p(j)$, and cup/cap growth hold on increasing triples. Setting $\widehat{b}_{ij}=\min\{b_{ij}, H(\sigma_i)+1\}$ for $p(i)<p(j)$ (extended symmetrically) preserves validity (\lean{RankNormalization.exists\_frame\_iff\_sourceBound}):
+\begin{itemize}
+\item lowering a positive cup coordinate keeps $(a_{ij},\widehat{b}_{ij})\in\operatorname{cells}(P_{\sigma_j})$;
+\item if $\widehat{b}_{ij}<b_{ij}$, then $\widehat{b}_{ij}=H(\sigma_i)+1$ exceeds every column height of $P_{\sigma_i}$, so $(a_{ij},\widehat{b}_{ij})\notin\operatorname{cells}(P_{\sigma_i})$;
+\item $\widehat{b}_{ij}=6$ implies $b_{ij}=6$, so $(1,6)$ cannot be created; and
+\item on a positive triple $p(i)<p(j)<p(l)$, target membership gives $b_{ij}\le H(\sigma_j)$, so $\widehat{b}_{ij}\le b_{ij}<\min\{b_{jl}, H(\sigma_j)+1\}=\widehat{b}_{jl}$.
+\end{itemize}
+This equivalence concerns only the abstract labeling model (it does not assert that clipped labels are attained maxima or realizable by points); it clarifies that the role of~(C9) here is certificate economy rather than breaking an abstract satisfiability barrier.
+\end{remark}
+
+\begin{table}[ht]
+\centering\small
+\caption{Row types in the $2{,}650$-row residual catalog on the $154$ states of $V_R$, with index ranges, hole demands and sources. Row indices start at $0$.}\label{omission:tab-residual}
+\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}P{.23\linewidth}rYP{.16\linewidth}P{.16\linewidth}@{}}
+\toprule
+Row indices & Count & Type & Demand & Provenance \\
+\midrule
+$0$--$1{,}186$ (excl.\ $973$, $1{,}165$--$1{,}186$) & $1{,}164$ & Cycle rows & $|S|-7$ & Schroeder~\cite{Sch26} \\
+$973$, $1{,}165$--$1{,}186$ & $23$ & Block rows & $|S|-22$ & Schroeder~\cite{Sch26} \\
+$1{,}187$--$2{,}294$ & $1{,}108$ & Rounded cover cuts & derived & This project \\
+$2{,}295$--$2{,}315$ & $21$ & $20$ cycle + $1$ block row & $|S|-7$, $|S|-22$ & This project \\
+$2{,}316$--$2{,}339$ & $24$ & Block rows ($|S|\in\{24,25,26\}$) & $|S|-22$ & This project \\
+$2{,}340$--$2{,}456$ & $117$ & Coupled rows ($112$ template + $4$ cores + $1$ demand-$2$) & $1$ (one $2$) & This project \\
+$2{,}457$--$2{,}468$ & $12$ & Rounded cover cuts & derived & This project \\
+$2{,}469$ & $1$ & Sixth coupled core $S_*$ ($|S_*|=13$) & $1$ & This project \\
+$2{,}470$--$2{,}597$ & $128$ & Fourth-template images & $1$ & This project \\
+$2{,}598$--$2{,}645$ & $48$ & Relaxed Sixth-template images & $1$ & This project \\
+$2{,}646$--$2{,}649$ & $4$ & Coupled rank rows $W_1,\dots,W_4$ & $1$ & This project \\
+\midrule
+$0$--$2{,}649$ & $2{,}650$ & Complete residual catalog & & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Every one of the $2{,}650$ rows of Table~\ref{omission:tab-residual} is proved valid for the hole vector $h(c)$ of every residual configuration $c$ (\lean{OmissionResidual32Bridge2650.all\_rows\_2650}).
+
+\subsection{Exact arithmetic certificates, cover cuts, split trees, and the compact reflective checker}\label{omission:certificates}
+
+All geometry enters the proof of Theorem~\ref{omission:main} solely through the validity of the balanced and residual omission rows. What remains is purely finite integer arithmetic: showing that no binary hole vector within a given hole budget satisfies all rows of the catalog.
+
+Let $(V,\mathcal{R},(S_r,d_r)_{r\in\mathcal{R}})$ be a finite row system, where $V=\{0,\dots,n-1\}$ is the state set, $\mathcal{R}$ is a finite index set of rows, $S_r\subseteq V$ is the support of row~$r$, and $d_r\in\mathbb{N}$ is its demand. For a budget $b\in\mathbb{N}$ and subsets $V_1,V_0\subseteq V$ (states fixed as holes and non-holes, respectively), define
+\[
+\operatorname{Feas}(b;V_1,V_0) = \Bigl\{h\in\{0,1\}^V : \forall r\in\mathcal{R},\ h(S_r)\ge d_r;\ h(V)\le b;\ \forall i\in V_1,\ h_i=1;\ \forall i\in V_0,\ h_i=0\Bigr\},
+\]
+and write $\operatorname{Feas}(b)=\operatorname{Feas}(b;\emptyset,\emptyset)$ and $U=V\setminus(V_1\cup V_0)$ for the set of \emph{free} states. Given nonnegative integer weights $w:\mathcal{R}\to\mathbb{N}$, define the \emph{column load} of state $i\in V$ and the \emph{weighted demand} by
+\[
+\lambda_i = \sum_{r\in\mathcal{R}:\, i\in S_r} w_r, \qquad D = \sum_{r\in\mathcal{R}} w_r d_r.
+\]
+Throughout, we write $x_+ = \max(x,0)$ for integers $x$.
+
+\subsubsection*{Weighted capacity bound and rounded cover cuts}
+
+\begin{lemma}[weighted capacity bound]\label{omission:weighted-bound}
+Let $h\in\{0,1\}^V$ satisfy every row $r\in\mathcal{R}$. Then for all nonnegative integer weights $w$ and every integer capacity $\gamma\ge 0$,
+\begin{equation}\label{omission:cap-ineq}
+D \le \sum_{i\in V} \lambda_i h_i \le \gamma\, h(V) + \sum_{i\in V} (\lambda_i - \gamma)_+.
+\end{equation}
+In particular, if $\gamma b + \sum_{i\in V}(\lambda_i-\gamma)_+ < D$, then $\operatorname{Feas}(b)=\emptyset$.
+\end{lemma}
+
+\begin{proof}
+Multiplying each row inequality $d_r\le \sum_{i\in S_r}h_i$ by $w_r\ge 0$, summing over $r\in\mathcal{R}$, and exchanging sums gives
+\[
+D = \sum_{r\in\mathcal{R}} w_r d_r \le \sum_{r\in\mathcal{R}} w_r \sum_{i\in S_r} h_i = \sum_{i\in V} \lambda_i h_i.
+\]
+For each $i\in V$, because $h_i\in\{0,1\}$, we have $\lambda_i h_i \le \gamma h_i + (\lambda_i-\gamma)_+$: at $h_i=0$ this reads $0\le(\lambda_i-\gamma)_+$, and at $h_i=1$ it reads $\lambda_i\le\gamma+(\lambda_i-\gamma)_+$. Summing over $i\in V$ yields~\eqref{omission:cap-ineq}. If $h\in\operatorname{Feas}(b)$, then $h(V)\le b$, so $D\le \gamma b + \sum_i(\lambda_i-\gamma)_+$, proving the strict-margin exclusion.
+\end{proof}
+
+Applying the same bound selectively to a target subset $T\subseteq V$ derives new valid omission rows purely arithmetically, without additional geometric hypotheses.
+
+\begin{lemma}[rounded cover cut]\label{omission:cover-cut}
+Let $T\subseteq V$, let $w:\mathcal{R}\to\mathbb{N}$ be weights, and let $\gamma\ge 0$ be an integer capacity. Set
+\[
+E_T = \sum_{i\in T}(\lambda_i-\gamma)_+ + \sum_{i\in V\setminus T} \lambda_i.
+\]
+Then every $h\in\{0,1\}^V$ satisfying all rows in $\mathcal{R}$ obeys $D\le \gamma\,h(T)+E_T$. Consequently, for any $q\in\mathbb{N}$,
+\begin{equation}\label{omission:cut-test}
+\gamma\,(q-1)_+ + E_T < D \quad\Longrightarrow\quad h(T) \ge q.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+As in Lemma~\ref{omission:weighted-bound}, $D\le \sum_{i\in V}\lambda_i h_i$. Bound $\lambda_i h_i \le \gamma h_i + (\lambda_i-\gamma)_+$ for $i\in T$, and $\lambda_i h_i \le \lambda_i$ for $i\notin T$ (since $h_i\le 1$). Summing gives $D\le \gamma\,h(T)+E_T$. If $h(T)<q$, then $q\ge 1$ and $h(T)\le q-1=(q-1)_+$, whence $D\le \gamma\,(q-1)_+ + E_T$, contradicting the premise of~\eqref{omission:cut-test}.
+\end{proof}
+
+When $\gamma>0$, inequality~\eqref{omission:cut-test} expresses the exact integer ceiling $h(T)\ge \lceil(D-E_T)/\gamma\rceil$ without any floating-point rounding. For a simple illustration, consider three demand-$1$ rows whose union of supports is $T$, such that every state lies in at most two of the three supports. Taking unit weights and $\gamma=2$ gives $\lambda_i\le 2$ on $T$, $\lambda_i=0$ outside $T$, $E_T=0$, and $D=3$; since $2\cdot(2-1)+0 < 3$, Lemma~\ref{omission:cover-cut} derives the new row $h(T)\ge 2$.
+
+Cuts can be chained in a directed acyclic graph (topological order): each new cut uses only original geometric rows and previously proved cuts as premises, so induction on the cut index proves that every binary vector satisfying the original rows also satisfies all cuts. In this way, this project augmented the $2{,}685$ balanced geometric rows with $446$ kernel-checked rounded cover cuts (\lean{BalancedCoverCutsV2.all\_rows}), forming the $3{,}131$-row balanced catalog, and added $1{,}108+12$ residual rounded cover cuts inside the $2{,}650$-row residual catalog (Table~\ref{omission:tab-residual}).
+
+\subsubsection*{Conditioned leaves and split trees}
+
+A single global weighting rarely suffices to exclude a tight hole budget. Instead, one partitions $\{0,1\}^V$ by a finite binary decision tree (\emph{split tree}) whose internal nodes branch on whether a chosen state $v\in V$ is occupied ($h_v=0$) or missing ($h_v=1$), and whose leaves exclude the resulting conditioned subproblem $\operatorname{Feas}(b;V_1,V_0)$.
+
+\begin{lemma}[conditioned leaf tests]\label{omission:conditioned-leaf}
+Let $V_1,V_0\subseteq V$ with free set $U=V\setminus(V_1\cup V_0)$, weights $w:\mathcal{R}\to\mathbb{N}$, capacity $\gamma\ge 0$, and budget $b\in\mathbb{N}$.
+\begin{enumerate}
+\item \emph{Over-budget test:} if $|V_1|>b$, then $\operatorname{Feas}(b;V_1,V_0)=\emptyset$.
+\item \emph{Residual-demand test:} if
+\begin{equation}\label{omission:leaf-res}
+\gamma\,(b-|V_1|)_+ + \sum_{i\in U} (\lambda_i-\gamma)_+ < \sum_{r\in\mathcal{R}} w_r\,(d_r - |S_r\cap V_1|)_+,
+\end{equation}
+then $\operatorname{Feas}(b;V_1,V_0)=\emptyset$.
+\item \emph{Full-load test:} if
+\begin{equation}\label{omission:leaf-full}
+\gamma\,(b-|V_1|)_+ + \sum_{i\in U} (\lambda_i-\gamma)_+ + \sum_{i\in V_1} \lambda_i < D,
+\end{equation}
+then $\operatorname{Feas}(b;V_1,V_0)=\emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $V_1\cap V_0\ne\emptyset$, then $\operatorname{Feas}(b;V_1,V_0)=\emptyset$ trivially; assume $V_1\cap V_0=\emptyset$.
+
+(1) Every $h\in\operatorname{Feas}(b;V_1,V_0)$ has $h(V)\ge \sum_{i\in V_1} h_i = |V_1|>b$, contradiction.
+
+(2) Suppose $h\in\operatorname{Feas}(b;V_1,V_0)$. Define $\tilde{h}_i=h_i$ for $i\in U$ and $\tilde{h}_i=0$ for $i\in V_1\cup V_0$. Since $h_i=1$ on $V_1$ and $h_i=0$ on $V_0$, every row $r$ satisfies $d_r\le h(S_r) = |S_r\cap V_1| + \tilde{h}(S_r\cap U)$, hence $(d_r-|S_r\cap V_1|)_+ \le \tilde{h}(S_r\cap U)$. Likewise $\tilde{h}(V) = h(V)-|V_1|\le (b-|V_1|)_+$. Applying Lemma~\ref{omission:weighted-bound} to $\tilde{h}$ on the restricted supports $\tilde{S}_r = S_r\cap U$ (whose column loads are $\lambda_i$ for $i\in U$ and $0$ for $i\notin U$) and residual demands $\tilde{d}_r = (d_r-|S_r\cap V_1|)_+$ yields $\sum_r w_r \tilde{d}_r \le \gamma\,(b-|V_1|)_+ + \sum_{i\in U}(\lambda_i-\gamma)_+$, contradicting~\eqref{omission:leaf-res}.
+
+(3) For every $r\in\mathcal{R}$, $d_r \le (d_r - |S_r\cap V_1|)_+ + |S_r\cap V_1|$. Multiplying by $w_r$, summing over $r$, and exchanging sums via $\sum_r w_r |S_r\cap V_1| = \sum_{i\in V_1}\lambda_i$ gives
+\[
+D \le \sum_{r\in\mathcal{R}} w_r\,(d_r - |S_r\cap V_1|)_+ + \sum_{i\in V_1}\lambda_i.
+\]
+Hence~\eqref{omission:leaf-full} implies~\eqref{omission:leaf-res}, and part~(2) concludes.
+\end{proof}
+
+Comparing~\eqref{omission:leaf-res} and~\eqref{omission:leaf-full}: the full-load form~\eqref{omission:leaf-full} is slightly stronger as a hypothesis (it agrees with~\eqref{omission:leaf-res} whenever no positive-weight row already has $|S_r\cap V_1|>d_r$), but it has a major computational advantage: the column loads $\lambda_i$ and weighted demand $D$ depend only on the row weights and never on the fixed sets $V_1,V_0$.
+
+\begin{proposition}[completeness of split trees]\label{omission:split-tree}
+Define a \emph{certificate tree} inductively as either an over-budget leaf, a weighted leaf $(\gamma,w)$, or an internal split node $(v; T_0, T_1)$ with $v\in V$ and two subtrees $T_0,T_1$. Suppose that, starting from $(V_1,V_0)$ at the root and descending to $(V_1, V_0\cup\{v\})$ at $T_0$ and $(V_1\cup\{v\}, V_0)$ at $T_1$, every leaf passes the corresponding test of Lemma~\ref{omission:conditioned-leaf}. Then $\operatorname{Feas}(b;V_1,V_0)=\emptyset$.
+\end{proposition}
+
+\begin{proof}
+By structural induction on the tree. Base cases (leaves) are Lemma~\ref{omission:conditioned-leaf}. For a split node $(v; T_0, T_1)$, the induction hypothesis gives $\operatorname{Feas}(b;V_1, V_0\cup\{v\})=\emptyset$ and $\operatorname{Feas}(b;V_1\cup\{v\}, V_0)=\emptyset$. Any $h\in\operatorname{Feas}(b;V_1,V_0)$ satisfies $h_v\in\{0,1\}$; if $h_v=0$ it belongs to the former set, and if $h_v=1$ it belongs to the latter, a contradiction in either case.
+\end{proof}
+
+Every certificate tree is therefore a self-contained, exhaustive proof: there are no pending leaves and no approximate steps. During the search phase, linear programming solvers (using LP strong branching and LP duals) propose branching variables $v$ and integer row weights $w$, but those solvers are completely outside the proof; every leaf margin is an exact natural-number inequality checked independently of how the tree was found.
+
+\subsubsection*{Positional packing and the compact reflective checker}
+
+Proposition~\ref{omission:split-tree} explains why a tree whose leaves all pass their tests excludes a budget.
+The following details explain how the same tests can be evaluated on a packed tree. For the resulting
+population bounds, continue at Section~\ref{omission:deduction}.
+
+Computing all $n$ column loads $\lambda_0,\dots,\lambda_{n-1}$ individually at each leaf is slow inside a proof assistant. Positional encoding compresses all $n$ loads into a single integer addition. For any integer base $\beta>1$ and subset $S\subseteq\{0,\dots,n-1\}$, define its \emph{row code} $\rho_\beta(S)=\sum_{i\in S}\beta^i$.
+
+\begin{lemma}[positional load packing]\label{omission:packing}
+Let $\beta>1$, let $(S_t,w_t)_{t\in P}$ be a finite list of subsets of $\{0,\dots,n-1\}$ with weights $w_t\in\mathbb{N}$, and let $\lambda_i=\sum_{t\in P:\, i\in S_t} w_t$. If $\sum_{t\in P}w_t < \beta$ and integers $c_0,\dots,c_{n-1}\in\{0,\dots,\beta-1\}$ satisfy
+\[
+\sum_{i=0}^{n-1} c_i \beta^i = \sum_{t\in P} w_t\,\rho_\beta(S_t),
+\]
+then $c_i=\lambda_i$ for all $i=0,\dots,n-1$.
+\end{lemma}
+
+\begin{proof}
+Exchanging sums gives $\sum_{t\in P}w_t\,\rho_\beta(S_t) = \sum_{i=0}^{n-1}\lambda_i \beta^i$. For every $i$, $\lambda_i\le\sum_{t\in P}w_t<\beta$. Thus $(c_i)$ and $(\lambda_i)$ are two base-$\beta$ digit sequences representing the same integer; reducing modulo $\beta$ yields $c_0=\lambda_0$, and subtracting $c_0$ and dividing by $\beta>0$ gives $c_i=\lambda_i$ for all $i$ by induction on $n$.
+\end{proof}
+
+Earlier Lean checks in this project (bounds $317$ down to $311$) exported one Lean theorem per leaf using Lemma~\ref{omission:packing}. At budget $64$, however, the balanced certificate has $7{,}048{,}218$ leaves; per-leaf proof terms would have required $3.7$--$5$\,TB of compiled output. To check budget $64$ in Lean, this project built a \emph{compact reflective checker} (\lean{CompactChecker.checkF2} in \texttt{Compact\allowbreak{}Checker/\allowbreak{}Fast2.\allowbreak{}lean}).
+
+In \emph{proof by reflection}, rather than generating a separate proof term for each leaf, one defines an executable Boolean checker function inside Lean, proves a single mathematical \emph{soundness theorem} stating that whenever the checker returns \texttt{true} on a block of leaves no feasible hole vector exists, and then asks Lean's kernel to evaluate the checker to \texttt{true} on explicit literal data. The checker \lean{checkF2} operates on three objects:
+\begin{itemize}
+\item a \emph{packed catalog} stored as a binary trie keyed by row index $r\in\mathbb{N}$, returning a support list $L_r$ (checked once to have no duplicates and all entries below $n$) and a demand $d_r\in\mathbb{N}$, giving support $S_r=\{i<n : i\in L_r\}$;
+\item a \emph{mask} $\mu=(\mu_0,\dots,\mu_{n-1})\in\mathbb{N}^n$ encoding the fixed sets $V_1(\mu)=\{i<n:\mu_i=1\}$ (fixed holes) and $V_0(\mu)=\{i<n:\mu_i=2\}$ (fixed non-holes), with any other value meaning free; and
+\item a \emph{packed tree} $T$ whose nodes are over-budget leaves, weighted leaves $(\gamma; y_1,\dots,y_s)$, or splits $(v; T_0, T_1)$. In a weighted leaf, each word $y_j$ encodes $k$ base-$J$ digits ($k=16$ for the $310$ run), and each digit $e$ decodes to a row--weight pair $(r,w)=(\lfloor e/K\rfloor, e\bmod K)$. An entry is \emph{kept} if $r<m$ and $d_r\ge 1$; other entries contribute $0$.
+\end{itemize}
+Given a catalog with $m$ rows over $n$ states, budget $b$, leaf base $\beta$, and encoding parameters $(K,J,k)$, the checker verifies $\operatorname{len}(\mu)=n$ and recursively checks $T$ at $\mu$:
+\begin{enumerate}
+\item[(i)] At a weighted leaf $(\gamma; y_1,\dots,y_s)$, set $N=(n+1)\beta$ and compute in one fused integer sum
+\[
+Q = \sum_{\text{kept }(r,w)} w\cdot\Bigl(\sum_{i\in L_r}\beta^i + \beta^n d_r\Bigr).
+\]
+Extract the low $n$ base-$\beta$ digits $c_i = \lfloor Q/\beta^i\rfloor\bmod\beta$ ($0\le i<n$) and compute in a single pass over $\mu$ the fused column value
+\[
+X = \sum_{i=0}^{n-1} \operatorname{col}(\mu_i,c_i), \qquad
+\operatorname{col}(v,c) = \begin{cases} c+N & \text{if } v=1,\\ 0 & \text{if } v=2,\\ (c-\gamma)_+ & \text{otherwise.}\end{cases}
+\]
+Accept if and only if $\beta>1$, $\lfloor Q/\beta^n\rfloor < \beta$, and
+\begin{equation}\label{omission:checkf2-test}
+\gamma\,\bigl(b - \lfloor X/N\rfloor\bigr)_+ + (X\bmod N) < \lfloor Q/\beta^n\rfloor.
+\end{equation}
+\item[(ii)] At an over-budget leaf, compute $X_0$ as $X$ above with $\gamma=0$ and $Q=0$, and accept if $b < \lfloor X_0/N\rfloor$.
+\item[(iii)] At a split $(v; T_0, T_1)$, accept if $T_0$ is accepted at $\mu[v:=2]$ (fixing $v$ occupied) and $T_1$ is accepted at $\mu[v:=1]$ (fixing $v$ missing).
+\end{enumerate}
+
+\begin{theorem}[soundness of the compact reflective checker]\label{omission:checker-sound}
+Suppose the packed catalog is well-formed (every row list $L_r$ has distinct entries below $n$). If \lean{checkF2} returns \texttt{true} on parameters $(m,n,b,\beta,K,J,k)$, packed tree $T$, and mask $\mu$, then $\operatorname{Feas}(b;V_1(\mu),V_0(\mu))=\emptyset$ for the catalog's rows $0,\dots,m-1$.
+\end{theorem}
+
+\begin{proof}
+Acceptance requires $\operatorname{len}(\mu)=n$. We proceed by structural induction on $T$.
+
+\emph{Weighted leaf.} First recover the column loads. Let $E'$ be the multiset of kept entries $(r_t,w_t)$ of the leaf, and set $P=\sum_{t\in E'}w_t\rho_\beta(S_{r_t})$, $D'=\sum_{t\in E'}w_t d_{r_t}$, and $W=\sum_{t\in E'}w_t$. By well-formedness, $\sum_{i\in L_{r_t}}\beta^i=\rho_\beta(S_{r_t})$, so $Q=P+\beta^n D'$. Since $\beta>1$, $\beta^n\ge 1$, giving $D'\le \lfloor Q/\beta^n\rfloor < \beta$. Because every kept entry satisfies $d_{r_t}\ge 1$ (rows of demand $0$ are dropped precisely so this inequality holds without carries), we obtain $W\le D'<\beta$. Every column load $\lambda_i=\sum_{t\in E':i\in S_{r_t}}w_t$ therefore satisfies $\lambda_i\le W<\beta$, so $P=\sum_{i<n}\lambda_i\beta^i < \beta^n$. Consequently $Q\bmod\beta^n = P$ and $\lfloor Q/\beta^n\rfloor = D'$. Because $\sum_{i<n}c_i\beta^i = Q\bmod\beta^n = P$ with $c_i<\beta$, Lemma~\ref{omission:packing} gives $c_i=\lambda_i$ for every $i<n$.
+
+\emph{Recovery of the leaf test.} Let $y_i = \lambda_i$ if $\mu_i=1$, $y_i=0$ if $\mu_i=2$, and $y_i=(\lambda_i-\gamma)_+$ otherwise. Then $X = \sum_{i<n}y_i + N\cdot |V_1(\mu)|$. Since each $y_i\le \lambda_i \le \beta-1$, we have $\sum_{i<n}y_i \le n(\beta-1) < (n+1)\beta = N$, so $X\bmod N = \sum_{i<n}y_i = \sum_{i\in U}(\lambda_i-\gamma)_+ + \sum_{i\in V_1(\mu)}\lambda_i$ and $\lfloor X/N\rfloor = |V_1(\mu)|$. Thus~\eqref{omission:checkf2-test} is the full-load leaf test~\eqref{omission:leaf-full} for the kept rows $E'$. By Lemma~\ref{omission:conditioned-leaf}(3), no hole vector agreeing with $\mu$ and having at most $b$ holes satisfies all rows in $E'$. Since every kept entry has $r_t<m$, it follows that $\operatorname{Feas}(b;V_1(\mu),V_0(\mu))=\emptyset$.
+
+\emph{Over-budget leaf.} With $Q=0$ and $\gamma=0$, $X_0 = N\cdot|V_1(\mu)|$. Acceptance requires $b<\lfloor X_0/N\rfloor$, which fails if $\beta=0$ (under Lean's total natural-number division convention, where division by $0$ yields $0$) and gives $|V_1(\mu)|>b$ if $\beta\ge 1$; Lemma~\ref{omission:conditioned-leaf}(1) concludes.
+
+\emph{Split node.} Updating $\mu$ at $v$ preserves $\operatorname{len}(\mu)=n$. By the induction hypothesis both $\operatorname{Feas}(b;V_1(\mu[v:=2]),V_0(\mu[v:=2]))$ and $\operatorname{Feas}(b;V_1(\mu[v:=1]),V_0(\mu[v:=1]))$ are empty. If $v<n$, any $h\in\operatorname{Feas}(b;V_1(\mu),V_0(\mu))$ has $h_v=0$ (matching $\mu[v:=2]$) or $h_v=1$ (matching $\mu[v:=1]$); if $v\ge n$, $\mu[v:=2]$ fixes the same states as $\mu$. Either way $\operatorname{Feas}(b;V_1(\mu),V_0(\mu))=\emptyset$.
+\end{proof}
+
+For a mask $\mu\in\mathbb{N}^n$, write $\operatorname{Feas}(b;\mu):=\operatorname{Feas}(b;V_1(\mu),V_0(\mu))$, so that $\operatorname{Feas}(b;0^n)=\operatorname{Feas}(b)$ where $0^n$ is the all-zero mask. Given a finite list $p$ of decision pairs $(v,x)$ (stored innermost decision first), define the path mask $\operatorname{pm}(\mu,p)$ recursively by $\operatorname{pm}(\mu,[]):=\mu$ and $\operatorname{pm}(\mu,(v,x)\cdot p):=\operatorname{pm}(\mu,p)[v:=x]$ (\lean{CompactChecker.pmask} in \texttt{Compact\allowbreak{}Checker/\allowbreak{}Path.\allowbreak{}lean}). To verify trees with millions of leaves in parallel, a large tree is cut into blocks of at most $64$ leaves. Each block is verified by one kernel evaluation of \lean{checkF2} at the mask $\operatorname{pm}(0^n,p)$ produced by the path $p$ of decisions leading from the root to that block, turning it via Theorem~\ref{omission:checker-sound} into $\operatorname{Feas}(b;\operatorname{pm}(0^n,p))=\emptyset$. Blocks and modules are then joined up to the root by the propositional splitting lemma (\lean{CompactChecker.split\_pm}), which combines $\operatorname{Feas}(b;\operatorname{pm}(\mu,(v,2)\cdot p))=\emptyset$ and $\operatorname{Feas}(b;\operatorname{pm}(\mu,(v,1)\cdot p))=\emptyset$ into $\operatorname{Feas}(b;\operatorname{pm}(\mu,p))=\emptyset$ without re-evaluating any leaves. Finally, two catalog bridges (\lean{CompactChecker.Bridge311Bal.balanced\_of\_root} and \lean{CompactChecker.Bridge311Res.residual\_of\_root}) verify by kernel evaluation (comparing demands and base-$\beta_0$ row codes via Lemma~\ref{omission:packing}) that the $3{,}131$-row balanced packed catalog agrees with the $2{,}685$ geometric rows plus $446$ proved cuts, and that the $2{,}650$-row residual packed catalog agrees row-for-row with Table~\ref{omission:tab-residual}.
+
+\subsection{The bounds 187 and 121, deduction of \texorpdfstring{$\ES(8)\le 310$}{ES(8) <= 310}, and earlier bounds 317--311}\label{omission:deduction}
+
+Combining the geometric rows of Sections~\ref{omission:geo-rows}--\ref{omission:coupled} with the arithmetic machinery of Section~\ref{omission:certificates} yields the two population bounds needed for Theorem~\ref{omission:main}.
+
+\begin{theorem}[residual population bound $R=121$]\label{omission:residual121}
+\begin{enumerate}
+\item No hole vector $h\in\{0,1\}^{V_R}$ with $h_0=0$ and $\sum_{i\in V_R} h_i\le 32$ satisfies all $2{,}650$ residual rows of Table~\ref{omission:tab-residual}.
+\item Consequently, every residual ordered configuration has at most $121$ points.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) The hypothesis $h_0=0$ selects the state-$0$-occupied child of the root. In the search on the
+$2{,}650$ rows with budget $b_R=32$, this child has a complete tree of $437{,}579$ leaves. Each passes
+the exact integer weighted test with margin at least $1$. The stored tree has $875{,}159$ nodes and
+$437{,}580$ leaves including one unfinished leaf for $h_0=1$, outside the hypothesis of part~(1).
+The occupied subtree was kernel-checked directly and again by the compact reflective checker. By
+Proposition~\ref{omission:split-tree} and Theorem~\ref{omission:checker-sound}, no $h\in\{0,1\}^{V_R}$
+with $h_0=0$ and $h(V_R)\le32$ satisfies all $2{,}650$ rows.\footnote{The certificate in
+\texttt{experiments/\allowbreak{}omission-\allowbreak{}final313-\allowbreak{}2026-\allowbreak{}10-\allowbreak{}11/\allowbreak{}} was checked on 12~October~2026
+($10{,}325$ generated parts plus catalog and root) and again on 5--6~November~2026
+($126$ chunk modules and a root module) for use in the $310$ assembly.}
+
+(2) Let $c$ be a residual configuration of size $n$. If $n=0$, then $n\le 121$ trivially. If $n\ge 1$, then by Corollary~\ref{omission:counting} its hole vector $h=h(c)$ satisfies $h_0=0$ and $\sum_{i\in V_R} h_i + n = 154$, and by Section~\ref{omission:coupled} it satisfies all $2{,}650$ residual rows. Part~(1) forces $\sum_{i\in V_R} h_i \ge 33$, whence $n = 154 - \sum_{i\in V_R} h_i \le 121$ (\lean{ErdosSzekeres.Omission.Compact310.residual\_population\_121}).
+\end{proof}
+
+\begin{theorem}[balanced population bound $B=187$]\label{omission:balanced187}
+\begin{enumerate}
+\item No hole vector $h\in\{0,1\}^{V_B}$ with $\sum_{i\in V_B} h_i\le 64$ satisfies all $2{,}685$ geometric balanced rows (equivalently, all $3{,}131$ rows of the balanced catalog including the $446$ rounded cover cuts).
+\item Consequently, every balanced ordered configuration has at most $187$ points.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Extracting the $4{,}096$ nodes at depth $12$ of the earlier budget-$63$ balanced tree partitions $\{0,1\}^{V_B}$ into $4{,}096$ disjoint contexts, each fixing $12$ states. Running branch-and-bound with budget $b_B=64$ over the $3{,}131$-row balanced catalog closed all $4{,}096$ contexts ($1{,}982$ on a Linux workstation and $2{,}114$ on a second machine), producing $4{,}096$ complete context trees totaling $7{,}048{,}218$ leaves, every leaf with exact integer margin at least $1$. Each context tree was exported into blocks of at most $64$ leaves ($16$ entries per word) and verified by Lean's kernel via \lean{CompactChecker.checkF2} (Theorem~\ref{omission:checker-sound}); the root module \lean{E310B.Root} joins the $4{,}096$ context exclusions using $4{,}095$ applications of \lean{CompactChecker.split\_pm} to obtain $\operatorname{Feas}(64;0^{252})=\operatorname{Feas}(64)=\emptyset$ over the $3{,}131$-row packed catalog. Applying \lean{CompactChecker.Bridge311Bal.balanced\_of\_root} (which discharges the $446$ cuts from the $2{,}685$ geometric rows by Lemma~\ref{omission:cover-cut}) yields \lean{E310.balanced\_excludes\_64}. Compiling the $4{,}096$ context modules, root, and final module took $36.7$ CPU-hours of Lean and completed on 10~November~2026 in real mode with all six verification gates passed and standard axioms only.
+
+(2) Let $c$ be a balanced configuration of size $n$. By Corollary~\ref{omission:counting} and Section~\ref{omission:geo-rows}, its hole vector $h=h(c)$ satisfies all $2{,}685$ geometric balanced rows and $\sum_{i\in V_B} h_i + n = 252$. Part~(1) forces $\sum_{i\in V_B} h_i \ge 65$, hence $n = 252 - \sum_{i\in V_B} h_i \le 187$ (\lean{ErdosSzekeres.Omission.Compact310.balanced\_population\_187}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{omission:main}]
+By Theorems~\ref{omission:balanced187} and~\ref{omission:residual121}, every balanced ordered configuration has at most $B=187$ points and every residual ordered configuration has at most $R=121$ points. Since $B+R=308\ge 1$, Proposition~\ref{omission:composition} implies that every octagon-free set $S\subset\realplane{}$ in general position satisfies
+\[
+|S| \le 1 + 187 + 121 = 309,
+\]
+and therefore every set of $310$ points in general position contains a convex octagon, giving $\ES(8)\le 310$.
+\end{proof}
+
+In general, excluding hole budgets $b_B$ on the balanced side and $b_R$ on the residual side yields population bounds $B=251-b_B$ and $R=153-b_R$, and hence the forcing threshold
+\[
+\ES(8) \le (251-b_B) + (153-b_R) + 2 = 406 - b_B - b_R.
+\]
+Section~\ref{lean:subsec:availability} lists the inputs needed to repeat the checks for this bound.\footnote{The
+final assembly file \texttt{Final310\allowbreak{}Compact.\allowbreak{}lean} checks the three one-line derivations of
+Theorems~\ref{omission:balanced187}(2), \ref{omission:residual121}(2) and~\ref{omission:main} using only the standard
+axioms. SHA-256 hashes identify the compiled \texttt{.olean} modules from the $10$~November run.
+The $437{,}579$-leaf residual certificate is in Git. The $4{,}096$ budget-$64$ balanced context trees and
+the generated Lean modules are outside Git, and the repository records a planned public deposit.
+A fresh build requires the matching campaign records and trees or a new budget-$64$ search followed by
+export and checking.}
+
+\paragraph{Progression of earlier Lean-checked bounds ($317$ down to $311$).}
+Schroeder's version-1 archive~\cite{Sch26} established $\ES(8)\le 319$ via hole budgets $(b_B,b_R)=(58,29)$ ($B=193$, $R=124$, with $1{,}591$ balanced and $7{,}315$ residual leaves). Within the same framework, this project obtained a sequence of progressively sharper unconditional Lean-checked bounds, all now superseded by Theorem~\ref{omission:main} (Table~\ref{omission:tab-history}). On 10~October~2026, introducing rounded cover cuts ($220$ and then $446$ balanced cuts; $402$ and then $1{,}108$ residual cuts) yielded Lean-checked proofs of $\ES(8)\le 317$ at $(59,30)$, $\ES(8)\le 316$ at $(60,30)$, $\ES(8)\le 315$ at $(61,30)$, and $\ES(8)\le 314$ at $(61,31)$ ($B=190$, $R=122$). (Two unfinished alternative files \texttt{Final317.\allowbreak{}lean} and \texttt{Final318.\allowbreak{}lean} from an earlier direct route are not claimed as theorems.) On 12~October~2026, expanding the residual catalog to the $2{,}650$ rows of Table~\ref{omission:tab-residual} and conditioning on $h_0=0$ closed budget $b_R=32$ ($R=121$, $437{,}579$ leaves), proving $\ES(8)\le 313$. Holding $R=121$ fixed, stronger balanced trees over the $3{,}131$-row catalog closed $b_B=62$ ($93{,}988$ leaves, $2{,}169$ modules, $\approx 58$ CPU-hours) on 14~October~2026 for $\ES(8)\le 312$, and $b_B=63$ ($782{,}437$ leaves, $18{,}066$ parts, $\approx 175$ CPU-hours) on 19~October~2026 for $\ES(8)\le 311$. On 5--6~November~2026 the same budget-$(63,32)$ trees were re-checked with the new compact reflective checker in $\approx 10$ CPU-hours (a reproduction of $311$, not an independent proof), validating the pipeline that then closed $(64,32)$ for $\ES(8)\le 310$ on 10~November~2026.
+
+\begin{table}[ht]
+\centering\small
+\caption{Hole budgets, population bounds and certificate leaf counts for the unconditional omission bounds
+$\ES(8)\le 406-b_B-b_R$. All dates are in 2026. The Lean-checked bound $310$ supersedes
+$317$--$311$.}\label{omission:tab-history}
+\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}rYrrrrrr@{}}
+\toprule
+Bound & Source / date & Bal.\ rows & $b_B$ & $B$ & Bal.\ leaves & $b_R$ ($R$) & Res.\ leaves \\
+\midrule
+$319$ & Schroeder~\cite{Sch26} (19 Sep) & $2{,}685$ & $58$ & $193$ & $1{,}591$ & $29$ ($124$) & $7{,}315$ \\
+$317$ & Lean-checked (10 Oct) & $2{,}685+220$ & $59$ & $192$ & $711$ & $30$ ($123$) & $4{,}686$ \\
+$316$ & Lean-checked (10 Oct) & $2{,}685+220$ & $60$ & $191$ & $3{,}954$ & $30$ ($123$) & $4{,}686$ \\
+$315$ & Lean-checked (10 Oct) & $2{,}685+446$ & $61$ & $190$ & $22{,}318$ & $30$ ($123$) & $4{,}686$ \\
+$314$ & Lean-checked (10 Oct) & $2{,}685+446$ & $61$ & $190$ & $22{,}318$ & $31$ ($122$) & $50{,}945$ \\
+$313$ & Lean-checked (12 Oct) & $2{,}685+446$ & $61$ & $190$ & $22{,}318$ & $32$ ($121$)$^*$ & $437{,}579$ \\
+$312$ & Lean-checked (14 Oct) & $2{,}685+446$ & $62$ & $189$ & $93{,}988$ & $32$ ($121$)$^*$ & as $313$ \\
+$311$ & Lean-checked (19 Oct; rechecked 5--6 Nov) & $2{,}685+446$ & $63$ & $188$ & $782{,}437$ & $32$ ($121$)$^*$ & as $313$ \\
+\midrule
+$310$ & Lean-checked (10 Nov) & $2{,}685+446$ & $64$ & $187$ & $7{,}048{,}218$ & $32$ ($121$)$^*$ & as $313$ \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\footnotesize{$^*$Uses the $2{,}650$-row residual catalog conditioned on $h_0=0$; the $437{,}579$ leaves form the state-$0$-occupied branch of the stored $437{,}580$-leaf tree. At $310$, the $7{,}048{,}218$ leaves are distributed across $4{,}096$ depth-$12$ context trees.}
+\end{table}

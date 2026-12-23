@@ -1,0 +1,70 @@
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={rectangle, draw=black!75, rounded corners=3pt, align=center, font=\scriptsize, inner sep=3.5pt, minimum height=0.70cm},
+  geo/.style={box, fill=gray!10},
+  sat/.style={box, fill=orange!16, draw=orange!70!black},
+  fer/.style={box, fill=teal!12, draw=teal!65!black},
+  tree/.style={box, fill=blue!10, draw=blue!65!black},
+  res/.style={box, fill=green!14, draw=green!55!black, thick, font=\footnotesize\bfseries},
+  arr/.style={->, thick, black!75}
+]
+
+\node[geo, text width=2.40cm] (rootdel) at (0.0,8.35) {Root deletion\\($\Phi_a$, Thm.~\ref{geo:rootdeletion})};
+
+\node[geo, text width=2.45cm] (minslope) at (2.85,8.35) {Minimum-slope partition\\(Thm.~\ref{geo:partition})};
+
+\node[geo, text width=2.70cm] (baek) at (5.90,8.35) {Baek's theorem~\cite{Bae25}\\(no $4$-cap, no $8$-gon:\\at most $22$ points)};
+
+\node[sat, text width=2.85cm] (n66) at (9.15,8.35) {SAT: $N(8;6,6)\le 54$\\($u=54$; 734 \cakelpr\ verdicts)};
+
+\node[sat, text width=3.00cm] (n857) at (12.50,8.35) {SAT: $N(8;5,7)\le 42$\\($C=42$; 4{,}451 \cakelpr\ verdicts)};
+
+\node[tree, text width=2.75cm] (b310) at (0.10,5.85) {Balanced tree (budget 64)\\3{,}131 rows; 7.05M leaves\\$B \le 187$};
+
+\node[tree, text width=2.85cm] (r310) at (3.45,5.85) {Residual tree (budget 32)\\2{,}650 rows; 437{,}579 leaves\\$R \le 121$};
+
+\node[tree, text width=2.70cm] (composition) at (6.65,5.85) {Balanced tree (budget 69)\\with $N(8;6,6)\le 54$\\$B \le 182$};
+
+\node[fer, text width=3.85cm] (fer) at (12.10,5.85) {Ferrers word deletion\\$N(8;6,7)\le\lfloor 9C/4\rfloor=94$\\($T=94$)};
+
+\node[fer, text width=2.80cm] (r300) at (7.45,3.55) {Residual bound\\$R \le T + 22 = 116$};
+
+\node[fer, text width=4.65cm] (count) at (11.75,2.55) {Counting engine (no trees, no Baek):\\126 outgoing rows, 70 balanced rows,\\reflection $(x,y)\mapsto(-x,y)$ \& lock disjointness\\$177n\le 28{,}959 + 195u + 118T$\\$\implies n\le 285$};
+
+\node[res, text width=3.90cm] (es310) at (1.70,0.0) {Route 1: $\ES(8)\le 310$\\{\scriptsize $187+121+2=310$}\\{\scriptsize Lean-checked (unconditional)}};
+
+\node[res, text width=4.05cm] (es300) at (6.75,0.0) {Route 2: $\ES(8)\le 300$\\{\scriptsize $182+116+2=300$}\\{\scriptsize Lean-checked modulo}\\{\scriptsize $5{,}185$ CERTIFIED verdicts}};
+
+\node[res, text width=4.05cm] (es287) at (11.95,0.0) {Route 3: $\ES(8)\le 287$\\{\scriptsize $285+2=287$}\\{\scriptsize Lean-checked modulo}\\{\scriptsize $5{,}185$ CERTIFIED verdicts}};
+
+\draw[arr, gray!75] (minslope.south) -- (2.85,7.25) -- (1.75,7.25) -- (1.75,1.25) -| (es310.north);
+\draw[arr, gray!75] (2.85,7.25) -- (5.12,7.25) -- (5.12,1.25) -| ([xshift=-1.35cm]es300.north);
+\draw[arr, gray!75] (2.85,7.25) -- (8.85,7.25) -- (8.85,4.85) -- (9.35,4.85) -- (9.35,3.55) -- (9.42,3.55) |- ([yshift=0.35cm]count.west);
+
+\draw[arr, dashed, teal!65!black] (baek.south) -- (5.90,7.02) -- (3.45,7.02) -- (r310.north);
+\draw[arr, dashed, teal!65!black] (5.90,7.02) -- (8.55,7.02) -- (8.55,4.62) -| ([xshift=-0.45cm]r300.north);
+
+\draw[arr] (n66.south) -- (9.15,6.82) -| (composition.north);
+\draw[arr] (9.15,6.82) -- (9.65,6.82) -- (9.65,4.15) -| ([xshift=-1.35cm]count.north);
+
+\draw[arr] (n857.south) -- (12.50,6.82) -| ([xshift=0.40cm]fer.north);
+
+\draw[arr] ([xshift=-1.10cm]fer.south) -- (11.00,4.55) -| ([xshift=0.55cm]r300.north);
+\draw[arr] ([xshift=0.25cm]fer.south) -- ([xshift=0.60cm]count.north);
+
+\draw[arr] (b310.south) -- (0.10,1.25) -| ([xshift=-1.10cm]es310.north);
+\draw[arr] (r310.south) -- (3.45,1.25) -| ([xshift=1.10cm]es310.north);
+
+\draw[arr] ([xshift=-0.90cm]composition.south) -- (5.85,1.25) -| ([xshift=-0.50cm]es300.north);
+\draw[arr] (r300.south) -- (7.45,1.25) -| ([xshift=0.70cm]es300.north);
+
+\draw[arr] (count.south) -- ([xshift=-0.20cm]es287.north);
+
+\draw[arr, gray!75] (rootdel.west) -- (-1.65,8.35) -- (-1.65,-1.25) -- (11.95,-1.25) -- (es287.south);
+\draw[arr, gray!75] (1.70,-1.25) -- (es310.south);
+\draw[arr, gray!75] (6.75,-1.25) -- (es300.south);
+\node[font=\scriptsize, gray!75!black, fill=white, inner sep=1.5pt] at (4.20,-1.25) {Root deletion (Thm.~\ref{geo:rootdeletion})};
+
+\end{tikzpicture}
+\end{adjustbox}

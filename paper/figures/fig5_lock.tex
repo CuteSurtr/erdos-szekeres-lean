@@ -1,0 +1,66 @@
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+  >=Stealth,
+  x=0.78cm, y=0.145cm,
+  pt/.style={circle, fill=black, inner sep=1.7pt},
+  lbl/.style={font=\footnotesize},
+  tiny/.style={font=\scriptsize}
+]
+
+\coordinate (x1) at (-5,19);
+  \coordinate (x2) at (-4,13);
+  \coordinate (x3) at (-3,8);
+  \coordinate (x4) at (-2,4);
+  \coordinate (x5) at (-1,1);
+  \coordinate (s)  at (0,0);
+  \coordinate (a)  at (1,-10);
+  \coordinate (b)  at (2,-15);
+  \coordinate (d)  at (3,-18);
+  \coordinate (v)  at (4,-17);
+  \coordinate (u)  at (5,-11);
+  \coordinate (q)  at (6,0);
+  \coordinate (r3) at (7,-2);
+  \coordinate (r4) at (8,-5);
+  \coordinate (r5) at (9,-11);
+  \coordinate (r6) at (10,-18);
+
+\fill[blue!6] (0,-21) rectangle (6,3.5);
+  \draw[gray!50, densely dotted] (0,-21) -- (0,3.5);
+  \draw[gray!50, densely dotted] (6,-21) -- (6,3.5);
+
+\draw[dashed, gray!70] (-5.4,0) -- (10.5,0);
+
+\draw[very thick, teal!80!black] (x1) -- (x2) -- (x3) -- (x4) -- (x5) -- (s);
+
+\draw[very thick, blue!75!black] (s) -- (a) -- (b) -- (d) -- (v) -- (u) -- (q);
+
+\draw[very thick, red!75!black] (s) -- (q) -- (r3) -- (r4) -- (r5) -- (r6);
+
+\foreach \n/\pos/\txt in {x1/left/$x_1$, x2/left/$x_2$, x3/left/$x_3$, x4/below left/$x_4$, x5/above right/$x_5$}{
+    \node[pt, fill=teal!80!black] at (\n) {};
+    \node[tiny, \pos=1pt] at (\n) {\txt};
+  }
+
+\foreach \n/\pos/\txt in {a/left/$a$, b/below left/$b$, d/below/$d$, v/below right/$v$, u/right/$u$}{
+    \node[pt, fill=blue!75!black] at (\n) {};
+    \node[tiny, \pos=1pt] at (\n) {\txt};
+  }
+
+\foreach \n/\pos/\txt in {r3/below/$r_3$, r4/above right/$r_4$, r5/right/$r_5$, r6/right/$r_6$}{
+    \node[pt, fill=red!75!black] at (\n) {};
+    \node[tiny, \pos=1pt] at (\n) {\txt};
+  }
+
+\node[circle, fill=black, inner sep=2.2pt] at (s) {};
+  \node[lbl, below left=2pt] at (s) {$s$};
+  \node[circle, fill=black, inner sep=2.2pt] at (q) {};
+  \node[lbl, above=2pt] at (q) {$q$};
+
+\node[lbl, teal!70!black, align=left] at (-2.4,15.5) {incoming $6$-cup\\ending at $s$};
+  \node[tiny, blue!75!black, align=center] at (3,-5.8) {$7$-cup from $s$ to $q$\\open lock interval $(s,q)$};
+  \node[lbl, red!75!black, align=left] at (8.8,5.2) {$6$-cap starting at $s$\\with second vertex $q$};
+  \draw[->, red!75!black, thin] (8.3,2.0) -- (7.5,-2.9);
+
+\node[tiny, gray!75!black] at (3,-23.0) {Schematic lock configuration at $(s,q)$: $q=t$ is the unique exception to the three-chain lemma};
+\end{tikzpicture}
+\end{adjustbox}

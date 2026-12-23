@@ -1,0 +1,339 @@
+\section{The bound \texorpdfstring{$\ES(8)\le 300$}{ES(8) <= 300}}\label{sec:composition}
+
+The proof of $\ES(8)\le 300$ uses the same root deletion and minimum-slope partition
+(Theorems~\ref{geo:rootdeletion} and~\ref{geo:partition}) as the unconditional proof of
+$\ES(8)\le 310$ (Theorem~\ref{omission:main}). The capacity bound $N(8;6,6)\le 54$
+(Theorem~\ref{sat:n66}) strengthens the balanced omission system. We apply the tree checker of
+Section~\ref{sec:omission} to the resulting system. The bound $N(8;5,7)\le 42$ (Theorem~\ref{sat:n857}) gives the Ferrers
+residual bound (Theorem~\ref{fer:residual}).
+
+The resulting theorem, \lean{L13.esNumber\_eight\_le\_300\_short\_of\_texts}, is Lean-checked modulo
+$5{,}185$ CERTIFIED verdicts on $5{,}178$ distinct CNF texts. Section~\ref{sec:h287} uses the same
+verdicts to prove $\ES(8)\le 287$ without the balanced exclusion tree or Baek's theorem~\cite{Bae25}.
+These results have not been refereed.
+
+\subsection{Population composition and the forcing threshold}\label{composition:subsec-composition}
+
+We use the balanced and residual configurations of Definition~\ref{geo:def-junction} and the partition
+of Theorem~\ref{geo:partition}. The following notation records bounds on the two parts and on the
+root-deleted configuration.
+
+\begin{definition}[population bounds]\label{composition:def-popbounds}
+For $B,R,Q\in\mathbb{N}$, we write:
+\begin{enumerate}
+  \item $\mathrm{Bal}(B)$ if every balanced ordered configuration has at most $B$ points;
+  \item $\mathrm{Res}(R)$ if every residual ordered configuration has at most $R$ points;
+  \item $\mathrm{Asym}(Q)$ if every ordered configuration with no $7$-cap and no convex octagon has at most $Q$ points.
+\end{enumerate}
+\end{definition}
+
+Theorem~\ref{sat:n66} supplies $N(8;6,6)\le54$ for the balanced part, and Theorem~\ref{sat:n857}
+supplies $N(8;5,7)\le42$ for the residual part. In each capacity the cap length comes first. With
+the notation just introduced, the three steps of Proposition~\ref{omission:composition} read as follows.
+
+\begin{proposition}[population composition and forcing threshold]\label{composition:composition}
+Let $B,R\in\mathbb{N}$ satisfy $B+R\ge 1$. If $\mathrm{Bal}(B)$ and $\mathrm{Res}(R)$ hold, then:
+\begin{enumerate}
+  \item[(a)] $\mathrm{Asym}(B+R)$ holds;
+  \item[(b)] every finite set $X\subset\realplane{}$ in general position with no convex octagon satisfies $|X|\le 1+B+R$;
+  \item[(c)] every finite set of $B+R+2$ points in general position in $\realplane{}$ contains a convex octagon, and consequently $\ES(8)\le B+R+2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $c$ be an ordered configuration of $n$ points with no $7$-cap and no convex octagon.
+If $n\le 1$, then $n\le 1\le B+R$ by hypothesis.
+If $n\ge 2$, then by the minimum-slope partition (Theorem~\ref{geo:partition}), the index set $\{0,\dots,n-1\}$ partitions into two disjoint subsets $H$ and $D$ with $n=|H|+|D|$ such that the induced ordered subconfiguration on $H$ is balanced and the induced ordered subconfiguration on $D$ is residual.
+Applying $\mathrm{Bal}(B)$ to $H$ and $\mathrm{Res}(R)$ to $D$ gives $|H|\le B$ and $|D|\le R$, hence $n=|H|+|D|\le B+R$.
+
+(b) Let $X\subset\realplane{}$ be a finite set in general position with no convex octagon.
+If $X=\emptyset$, then $|X|=0\le 1+B+R$.
+If $X$ is nonempty, then by root deletion (Theorem~\ref{geo:rootdeletion}), deleting one extreme point after a linear normalization and projecting from it produces an ordered configuration $c$ of $n=|X|-1$ points with no $7$-cap and no convex octagon.
+By part~(a), $n\le B+R$, so $|X|=1+n\le 1+B+R$.
+
+(c) Let $X\subset\realplane{}$ be a set of at least $B+R+2$ points in general position.
+If $X$ contained no convex octagon, part~(b) would give $|X|\le 1+B+R<B+R+2$, a contradiction.
+Hence $X$ contains a convex octagon.
+Since $\ES(8)$ is the least forcing threshold, $\ES(8)\le B+R+2$.\footnote{The three steps are recorded as \lean{Partition.asymmetric\_of\_bounds}, \lean{Omission.avoiding\_card\_le\_of\_asymmetric\_bound} and \lean{Partition.avoiding\_card\_le\_of\_population\_bounds}, and finally \lean{Partition.forces\_of\_population\_bounds} and \lean{ErdosSzekeres.esNumber\_le\_of\_forces}.}
+\end{proof}
+
+Notice how the offset $+2$ in $B+R+2$ arises: one point is accounted for by the deleted root in $|X|\le 1+B+R$, and the second by passing from the maximum octagon-free size $1+B+R$ to the strict forcing threshold $(1+B+R)+1=B+R+2$.
+
+\subsection{The balanced bound \texorpdfstring{$B = 182$}{B = 182}}\label{composition:subsec-balanced}
+
+Let $c=(p_0,\dots,p_{n-1})$ be an ordered configuration with no $7$-cap and no $7$-cup.
+We use the balanced pair labels $\delta_B(u,v)\in\{1,\dots,5\}^2$ of
+Definition~\ref{omission:def-labels} (\lean{ActualRanks.labels}, \lean{ActualRanks.balanced\_label\_bounds})
+and the Ferrers profile $f(v)=(f_1(v),\dots,f_5(v))$ of the incoming state from
+Section~\ref{omission:states}, adapted from~\cite{Sch26}. In \lean{ActualRanks.column}, the five
+columns have indices $0,\dots,4$, corresponding to $f_1,\dots,f_5$ here.
+The $\binom{10}{5}=252$ antitone profiles form the balanced catalog $(P_0,\dots,P_{251})$ of Proposition~\ref{omission:catalogs} (\lean{BalancedCatalog.catalog}), ordered so that $P_0=(0,0,0,0,0)$ and $P_1=(1,0,0,0,0)$.
+
+The owner map $\pi:\{0,\dots,n-1\}\to\{0,\dots,251\}$ sending $v$ to the index of $f(v)$ (\lean{Configuration.balancedOwner}) is injective (Corollary~\ref{omission:counting}; \lean{ErdosSzekeres.Omission.Configuration.balancedOwner\_injective}, via \lean{ActualRanks.balancedState\_injective}), so the occupied set $O(c)=\{\pi(v):0\le v<n\}$ has cardinality $n$.
+The hole vector $h\in\{0,1\}^{252}$ defined by $h_i=0$ for $i\in O(c)$ and $h_i=1$ for $i\notin O(c)$ therefore satisfies
+\[
+  \sum_{i=0}^{251} h_i + n = 252,
+\]
+and for any set $S\subseteq\{0,\dots,251\}$ of states, $h(S):=\sum_{i\in S} h_i = |S\setminus O(c)| = |S| - |S\cap O(c)|$.
+When $c$ is also octagon-free, $h$ satisfies all $3{,}131$ rows of the balanced catalog of Section~\ref{sec:omission}: the $2{,}685$ geometric rows (\lean{OmissionBalanced.all\_geometric\_rows}) and the $446$ cut rows (\lean{BalancedCoverCutsV2.all\_rows}), each of which holds for every $0/1$ vector satisfying the geometric rows.
+
+To tighten the balanced bound from $B=187$ (Theorem~\ref{omission:balanced187}) to $B=182$, we add two structural facts: the first two vertices occupy fixed states, and $N(8;6,6)$ imposes two new capacity rows of support size $70$ each.
+
+\begin{lemma}[the first two states]\label{composition:first-two-states}
+Let $c=(p_0,\dots,p_{n-1})$ be an ordered configuration with no $7$-cap and no $7$-cup.
+If $n\ge 1$, then $\pi(0)=0$; if $n\ge 2$, then $\pi(1)=1$.
+In particular, whenever $n\ge 2$, the hole vector $h$ satisfies $h_0=h_1=0$.
+\end{lemma}
+
+\begin{proof}
+For $v=0$, there is no index $u<0$, so every column height $f_a(0)$ is the maximum of $\{0\}$, giving $f(0)=(0,0,0,0,0)=P_0$ (\lean{OmissionBalancedZF.column\_zero}).
+For $v=1$, the only earlier index is $u=0$.
+Every cap or cup ending with $(0,1)$ has length $2$ (there is no index before $0$), so $E_-(0,1)=E_+(0,1)=2$ and $\delta_B(0,1)=(1,1)$ (\lean{OmissionBalancedZF.labels\_zero\_one}).
+Consequently $f_1(1)=1$ (since $\delta_B(0,1)_1=1\ge 1$) and $f_a(1)=0$ for $a\in\{2,3,4,5\}$ (since $\delta_B(0,1)_1<a$), giving $f(1)=(1,0,0,0,0)=P_1$ (\lean{OmissionBalancedZF.column\_one}).
+Since $P_0$ and $P_1$ are the unique catalog entries with profiles $(0,0,0,0,0)$ and $(1,0,0,0,0)$ respectively (\lean{OmissionBalancedZF.catalog\_zero}, \lean{catalog\_one}), we obtain $\pi(0)=0$ when $n\ge 1$ and $\pi(1)=1$ when $n\ge 2$ (\lean{OmissionBalancedZF.owner\_zero}, \lean{owner\_one}).
+Thus $0,1\in O(c)$ and $h_0=h_1=0$ whenever $n\ge 2$ (\lean{zero\_mem\_occupied}, \lean{one\_mem\_occupied}).
+\end{proof}
+
+\begin{definition}[the sets $Z$ and $Z^*$]\label{composition:sets-z-zstar}
+Within the $252$-state balanced catalog, define
+\begin{align*}
+  Z   &= \bigl\{i\in\{0,\dots,251\} : f_1(P_i)\le 4 \text{ and } f_5(P_i)=0\bigr\}, \\
+  Z^* &= \bigl\{i\in\{0,\dots,251\} : f_1(P_i)=5 \text{ and } f_5(P_i)\ge 1\bigr\}
+\end{align*}
+(\lean{OmissionZRow.Z} and \lean{OmissionZStarRow.Zs}).
+\end{definition}
+
+The sets $Z$ and $Z^*$ are visibly disjoint, and each has cardinality $70$: a profile in $Z$ consists of an antitone sequence $(f_1,f_2,f_3,f_4)$ in $\{0,1,2,3,4\}$ followed by $f_5=0$, while a profile in $Z^*$ consists of $f_1=5$ followed by an antitone sequence $(f_2,f_3,f_4,f_5)$ in $\{1,2,3,4,5\}$; there are $\binom{4+4}{4}=\binom{8}{4}=70$ choices of each (\lean{OmissionZRow.Z\_card}, \lean{OmissionZStarRow.Zs\_card}).
+Geometrically, for any vertex $v$ of a balanced configuration, $f_1(v)\ge 5$ holds if and only if some $6$-cup ends at $v$, and $f_5(v)\ge 1$ holds if and only if some $6$-cap ends at $v$.
+Thus $\pi(v)\in Z$ precisely when neither a $6$-cup nor a $6$-cap ends at $v$, whereas $\pi(v)\in Z^*$ precisely when both a $6$-cup and a $6$-cap end at $v$.
+
+\begin{lemma}[Capacity of $Z$]\label{composition:lemma-z}
+Let $c=(p_0,\dots,p_{n-1})$ be an ordered configuration with no $7$-cap and no $7$-cup, and let $W=\{v\in\{0,\dots,n-1\} : \pi(v)\in Z\}$.
+\begin{enumerate}
+  \item[(a)] The induced subconfiguration on $W$ contains no $6$-cup and no $6$-cap.
+  \item[(b)] If moreover $c$ contains no convex octagon and $N(8;6,6)\le u$ for some $u\in\mathbb{N}$, then $h(Z)\ge 70-u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Suppose first that $v_1<\dots<v_6$ in $W$ form a $6$-cup.
+Then this $6$-cup ends with $(v_5,v_6)$, so $E_+(v_5,v_6)\ge 6$ and $\delta_B(v_5,v_6)_2\ge 5$.
+Since $\delta_B(v_5,v_6)_1=E_-(v_5,v_6)-1\ge 1$, the definition of $f_1(v_6)$ gives $f_1(v_6)\ge \delta_B(v_5,v_6)_2\ge 5$, contradicting $\pi(v_6)\in Z$ (which requires $f_1(v_6)\le 4$).
+Suppose next that $v_1<\dots<v_6$ in $W$ form a $6$-cap.
+Then $E_-(v_5,v_6)\ge 6$, so $\delta_B(v_5,v_6)_1\ge 5$, and since $\delta_B(v_5,v_6)_2\ge 1$, the definition of $f_5(v_6)$ gives $f_5(v_6)\ge 1$, contradicting $f_5(v_6)=0$.
+(Lean: \lean{OmissionZRow.zOwners\_no\_cup}, \lean{OmissionZRow.zOwners\_no\_cap}.)
+
+(b) The points $\{p_v : v\in W\}$, ordered by increasing index, form an ordered configuration with no $6$-cap and no $6$-cup by part~(a), and with no convex octagon because it is a subset of $c$.
+The bound $N(8;6,6)\le u$ therefore gives $|W|\le u$.
+Since $\pi$ restricts to a bijection from $W$ onto $Z\cap O(c)$ (\lean{OmissionZRow.Z\_inter\_occupied}), we have $|Z\cap O(c)|=|W|\le u$, and hence
+\[
+  h(Z) = |Z\setminus O(c)| = |Z| - |Z\cap O(c)| \ge 70 - u.
+\]
+(Lean: \lean{OmissionBalancedZZsN.z\_row\_of}.)
+\end{proof}
+
+\begin{lemma}[Capacity of $Z^*$]\label{composition:lemma-zstar}
+Let $c=(p_0,\dots,p_{n-1})$ be an ordered configuration with no $7$-cap and no $7$-cup, and let $W^*=\{v\in\{0,\dots,n-1\} : \pi(v)\in Z^*\}$.
+\begin{enumerate}
+  \item[(a)] The induced subconfiguration on $W^*$ contains no $6$-cap and no $6$-cup.
+  \item[(b)] If moreover $c$ contains no convex octagon and $N(8;6,6)\le u$ for some $u\in\mathbb{N}$, then $h(Z^*)\ge 70-u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Suppose first that $v_1<\dots<v_6$ in $W^*$ form a $6$-cap.
+Because $\pi(v_1)\in Z^*$, we have $f_1(v_1)=5\ge 1$, so the maximum defining $f_1(v_1)$ is attained at some earlier index $u<v_1$ with $\delta_B(u,v_1)_2\ge 5$, i.e., $E_+(u,v_1)\ge 6$.
+Since $c$ avoids $7$-cups, $E_+(u,v_1)=6$, and there is a $6$-cup $t_1<t_2<t_3<t_4<u<v_1$ in $c$ ending with $(u,v_1)$ (\lean{OmissionZStarRow.six\_cup\_into}).
+Consider the triple $(u,v_1,v_2)$:
+\begin{itemize}
+  \item if $\chi(u,v_1,v_2)=-$, then every consecutive triple of $u<v_1<v_2<\dots<v_6$ is a cap triple, so these seven points form a $7$-cap in $c$, a contradiction;
+  \item if $\chi(u,v_1,v_2)=+$, then every consecutive triple of $t_1<t_2<t_3<t_4<u<v_1<v_2$ is a cup triple, so these seven points form a $7$-cup in $c$, a contradiction.
+\end{itemize}
+Suppose next that $v_1<\dots<v_6$ in $W^*$ form a $6$-cup.
+Because $\pi(v_1)\in Z^*$, we have $f_5(v_1)\ge 1$, so the maximum defining $f_5(v_1)$ is attained at some $u<v_1$ with $\delta_B(u,v_1)_1\ge 5$, i.e., $E_-(u,v_1)\ge 6$.
+Since $c$ avoids $7$-caps, $E_-(u,v_1)=6$, giving a $6$-cap $t_1<t_2<t_3<t_4<u<v_1$ in $c$ ending with $(u,v_1)$ (\lean{OmissionZStarRow.six\_cap\_into}).
+Now the same case split on $\chi(u,v_1,v_2)$ yields a $7$-cap $t_1<\dots<t_4<u<v_1<v_2$ if $\chi(u,v_1,v_2)=-$, or a $7$-cup $u<v_1<\dots<v_6$ if $\chi(u,v_1,v_2)=+$, contradicting the hypotheses in both cases.
+(Lean: \lean{OmissionZStarRow.zsOwners\_no\_cap}, \lean{OmissionZStarRow.zsOwners\_no\_cup}.)
+
+(b) By part~(a), $W^*$ avoids both forbidden chains, and it inherits octagon avoidance from $c$.
+Thus $|W^*|\le u$. The owner map gives a bijection from $W^*$ onto $Z^*\cap O(c)$, so the
+$70$ states of $Z^*$ contain at least $70-u$ holes.
+\end{proof}
+
+There are two counts to keep apart. Each of $Z$ and $Z^*$ has $70$ states and needs at least
+$70-u$ holes. The tree tests a budget on the \emph{total} number of holes in the full catalog.
+Its arithmetic conclusion uses the two row demands as given. Applying that conclusion to points
+uses Lemmas~\ref{composition:lemma-z} and~\ref{composition:lemma-zstar} to justify those demands.
+
+\begin{definition}[balanced hole-budget exclusion]\label{composition:excl-def}
+For $r,b\in\mathbb{N}$, let $\mathrm{Excl}(r,b)$ (\lean{OmissionBalancedZZsN.ExcludesHoleBudgetZZsN r b}) denote the assertion that no vector $x\in\{0,1\}^{252}$ satisfies all of the following:
+\begin{enumerate}
+  \item $x_0=x_1=0$;
+  \item $x$ satisfies all $3{,}131$ rows of the balanced catalog (the $2{,}685$ geometric rows and $446$ cut rows of Section~\ref{sec:omission});
+  \item $x(Z)\ge r$ and $x(Z^*)\ge r$;
+  \item $\sum_{i=0}^{251} x_i \le b$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[balanced bound from hole-budget exclusion]\label{composition:bal-of-budget}
+Let $u,b\in\mathbb{N}$ with $b\le 249$ and $u\le 70$.
+If $N(8;6,6)\le u$ and $\mathrm{Excl}(70-u,b)$ hold, then $\mathrm{Bal}(251-b)$ holds.
+\end{proposition}
+
+\begin{proof}
+Let $c$ be a balanced ordered configuration of $n$ points.
+If $n\le 1$, then $n\le 1<2\le 251-b$ because $b\le 249$.
+Suppose therefore that $n\ge 2$, and let $h\in\{0,1\}^{252}$ be the hole vector of $c$.
+Then $h_0=h_1=0$ by Lemma~\ref{composition:first-two-states}; $h$ satisfies all $3{,}131$ rows of the balanced catalog (Section~\ref{sec:omission}); $h(Z)\ge 70-u$ and $h(Z^*)\ge 70-u$ by Lemmas~\ref{composition:lemma-z}(b) and~\ref{composition:lemma-zstar}(b); and $\sum_{i=0}^{251} h_i + n = 252$ (\lean{OmissionBalancedZZsN.feasible\_holes\_zzsn}).
+If $n > 251-b$, i.e., $n\ge 252-b$, then $\sum_{i=0}^{251} h_i = 252-n \le b$, contradicting $\mathrm{Excl}(70-u,b)$.
+Hence $n\le 251-b$.
+(Lean: \lean{OmissionBalancedZZsN.balanced\_bound\_of\_hole\_budget\_zzsn}.)
+\end{proof}
+
+Notice the exact offset arithmetic: excluding hole vectors with at most $b$ holes forces every balanced configuration of at least two points to have at least $b+1$ holes among the $252$ states, leaving at most $252-(b+1)=251-b$ occupied states.
+At $b=69$, this yields $251-69=182$.
+
+\begin{theorem}[budget-69 balanced exclusion]\label{composition:budget69-tree}
+$\mathrm{Excl}(16,69)$ holds: no vector $x\in\{0,1\}^{252}$ with $x_0=x_1=0$ satisfies the $3{,}131$ balanced catalog rows together with $x(Z)\ge 16$ and $x(Z^*)\ge 16$ while having at most $69$ ones.
+\end{theorem}
+
+\begin{proof}
+This finite combinatorial statement is proved in Lean (\lean{E302ZZ.Final.excludes\_69}, Lean-checked with standard axioms \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}; record \texttt{FORMAL20261122/\allowbreak{}fv302}, \texttt{ES302\allowbreak{}N20261124}) by a branch-and-bound exclusion tree verified with the compact reflective checker of Section~\ref{sec:omission} (Theorem~\ref{omission:checker-sound}).
+We summarize what the certificate checks, its size, and why it is exhaustive.
+
+\emph{Extended catalog.}
+The packed catalog \lean{CompactChecker.fcatZZs16} has $3{,}133$ rows over the $252$ balanced states.
+Rows $0$ through $3{,}130$ coincide with the $3{,}131$-row balanced packed catalog \lean{fcat62} of Section~\ref{sec:omission} (\lean{CompactChecker.BridgeZZs16.get\_eq}), so every $0/1$ vector satisfying the $2{,}685$ geometric balanced rows satisfies rows $0$ through $3{,}130$ (\lean{CompactChecker.Bridge311Bal.fcat62\_rows}).
+Rows $3{,}131$ and $3{,}132$ have supports $Z$ and $Z^*$ and demand $16$ each, verified by kernel evaluation (\lean{BridgeZZs16.zsupp}, \lean{zdem}, \lean{zssupp}, \lean{zsdem}).
+Thus every $0/1$ vector satisfying the geometric rows, $x(Z)\ge 16$, and $x(Z^*)\ge 16$ satisfies all $3{,}133$ rows of \lean{fcatZZs16} (\lean{BridgeZZs16.fcatZZs16\_rows}).
+
+\emph{Certificate structure and leaf checks.}
+The certificate is a finite binary decision tree whose root fixes state $0$ as occupied ($x_0=0$, represented by the path mask \lean{pmask (zerosF 252) [(0, 2)]}).
+Each internal node selects a state $v\in\{0,\dots,251\}$ and branches into two children: the zero branch ($x_v=0$, mask code $2$, occupied) and the one branch ($x_v=1$, mask code $1$, hole).
+Each leaf is closed in one of two ways checked by \lean{CompactChecker.checkF2} (Theorem~\ref{omission:checker-sound}): either the number of states already fixed to $1$ on the path from the root strictly exceeds the budget $69$, or the leaf carries a sparse nonnegative integer combination of rows from \lean{fcatZZs16} and a column cap $\gamma$ whose exact integer weighted demand strictly exceeds the maximum possible weighted contribution of any $0/1$ vector agreeing with the path mask and having at most $69$ ones (\lean{CompactChecker.leaf\_core2}).
+The certificate has $43{,}967{,}444$ leaves. The $32{,}618$ context subtrees contain $87{,}902{,}270$
+nodes. The binary trie joining them adds $32{,}617$ internal nodes, giving $87{,}934{,}887$ nodes in all.
+The minimum weighted-leaf margin is $1$.
+
+The trie has $12$ contexts at depth $13$, $114$ at depth $14$, and $32{,}492$ at depth $15$ below
+the root with state $0$ occupied. These contexts fix $14$, $15$ and $16$ states, respectively,
+including state $0$. The $32{,}618$ subtrees are exported in $32{,}953$ Lean chunk modules,
+with $3$ intermediate join modules (\lean{E302ZZ.P\_4116}, \lean{P\_12975}, \lean{P\_sib}),
+$32$ sub-roots (\lean{E302ZZ.S\_00000} through \lean{S\_11111}), \lean{E302ZZ.Root} and
+\lean{E302ZZ.Final}.
+
+\emph{Exhaustiveness and bridge.}
+Soundness of the compact checker (Theorem~\ref{omission:checker-sound}; \lean{CompactChecker.checkF2\_sound}) converts each chunk module's kernel evaluation into an exclusion of all feasible vectors matching that chunk's path mask.
+At every internal branch above the chunks (inside the context skeletons, the $3$ intermediate joins, the $32$ sub-roots, and \lean{E302ZZ.Root}), any vector $x\in\{0,1\}^{252}$ has either $x_v=0$ or $x_v=1$, so the lemma \lean{CompactChecker.split\_pm} combines the two child exclusions into an exclusion at the parent node.
+Induction up to the root yields \lean{E302ZZ.root}: no $x\in\{0,1\}^{252}$ with $x_0=0$ and $\sum_i x_i\le 69$ satisfies all $3{,}133$ rows of \lean{fcatZZs16}.
+Finally, \lean{CompactChecker.BridgeZZs16.zzsn16\_of\_root} maps this directly to \lean{OmissionBalancedZZsN.ExcludesHoleBudgetZZsN 16 69}, establishing $\mathrm{Excl}(16,69)$.
+(Note that the tree only requires $x_0=0$ at the root; the condition $x_1=0$ in Definition~\ref{composition:excl-def} is unused in the bridge.)
+\end{proof}
+
+\begin{remark}[storage and replay scope of the budget-69 tree]\label{composition:rem-fv302-replay}
+The $32{,}953$ generated chunk sources of \lean{E302ZZ.Final.excludes\_69} occupy $78.06\;\mathrm{GiB}$. Their sizes and hashes are recorded in \texttt{FORMAL20261122/\allowbreak{}fv302/\allowbreak{}receipts/\allowbreak{}}. Before removal, the regeneration test compared $137$ modules from $83$ contexts. Recompiling all chunks requires the $34.34\;\mathrm{GB}$ tree archive \texttt{b69zs54.tar}, whose $18$ part hashes are recorded in the repository, for byte-for-byte reproduction of the recorded sources.
+While \lean{E302ZZ.Final.excludes\_69} was compiled by Lean~4.24.0 with standard axioms only (import closure $37{,}972$ modules in \texttt{fv302}), not every module of the full December~2026 endpoint import closure has been replayed separately ($38{,}683$ of $38{,}754$ modules replayed on 19~December~2026; \texttt{experiments/\allowbreak{}l13-\allowbreak{}formal-\allowbreak{}2026-\allowbreak{}12-\allowbreak{}17/\allowbreak{}README.\allowbreak{}md}).
+\end{remark}
+
+\begin{corollary}[balanced bound $B=182$]\label{composition:balanced-182}
+Assuming $N(8;6,6)\le 54$ (Theorem~\ref{sat:n66}), the balanced population bound $\mathrm{Bal}(182)$ holds: every ordered configuration with no $7$-cap, no $7$-cup, and no convex octagon has at most $182$ points.
+\end{corollary}
+
+\begin{proof}
+Since $70-54=16$ and $69\le 249$, applying Proposition~\ref{composition:bal-of-budget} with $u=54$ and $b=69$ to Theorem~\ref{sat:n66} and Theorem~\ref{composition:budget69-tree} yields $\mathrm{Bal}(251-69)=\mathrm{Bal}(182)$.
+(Lean: \lean{L13.balanced\_of\_budget69}, Lean-checked modulo the $734$ CERTIFIED SAT verdicts of Theorem~\ref{sat:n66}.)
+\end{proof}
+
+\subsection{The residual bound \texorpdfstring{$R = 116$}{R = 116}}\label{composition:subsec-residual}
+
+On the residual side, the Ferrers word deletion method (Theorem~\ref{fer:residual}) improves the residual bound from $R=121$ (Theorem~\ref{omission:residual121}) to $R=116$ directly from $N(8;5,7)\le 42$ without any residual omission tree.
+
+\begin{corollary}[residual bound $R=116$]\label{composition:residual-116}
+Assuming $N(8;5,7)\le 42$ (Theorem~\ref{sat:n857}), the residual population bound $\mathrm{Res}(116)$ holds: every residual ordered configuration has at most $116$ points.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{fer:residual} (\lean{L13.ShortResidual.residual\_of\_n857}), whenever $N(8;5,7)\le C$, every residual ordered configuration has at most $\lfloor 9C/4\rfloor + 22$ points, where $\lfloor 9C/4\rfloor$ bounds the vertices of first-column height at most $5$ (matching Theorem~\ref{fer:n67}) and $22$ bounds the vertices of first-column height $6$ via Baek's theorem~\cite{Bae25} (Corollary~\ref{omission:baek22}).
+Substituting $C=42$ from Theorem~\ref{sat:n857} gives
+\[
+  \left\lfloor\frac{9\cdot 42}{4}\right\rfloor + 22
+  = \left\lfloor\frac{378}{4}\right\rfloor + 22
+  = 94 + 22 = 116.
+\]
+(Lean: \lean{L13.ShortResidual.residual\_116}, Lean-checked modulo the $4{,}451$ CERTIFIED SAT verdicts of Theorem~\ref{sat:n857}.)
+\end{proof}
+
+Corollaries~\ref{composition:balanced-182} and~\ref{composition:residual-116} now suffice for the assembly in
+Section~\ref{composition:subsec-assembly}. The next two remarks give alternative derivations of $\mathrm{Res}(116)$.
+
+\begin{remark}[refined Ferrers bound $(12C+77)/5$ and rigidity at $116$]\label{composition:rem-crossed}
+Remark~\ref{fer:crossed} derives the crossed-fiber bound by simultaneous Ferrers word deletion
+(\lean{L13.WordDeletion.delete\_prescribed} in the argument of \texttt{L13/\allowbreak{}Crossed.\allowbreak{}lean}).
+The two-letter prefixes partition the $n$ vertices into the classes $DD$, $DR$ and $RR$.
+The two incidence inequalities and Baek's bound used in the equality case below are
+\[
+  4(|DD|+|DR|)\le |DR|+8C,\qquad 5|DR|+6|RR|\le 8C,\qquad |RR|\le22.
+\]
+Their combination gives $20n\le48C+308$, hence
+$\mathrm{Res}\bigl(\lfloor(12C+77)/5\rfloor\bigr)$ (\lean{L13.WordOwners.Residual.crossed\_residual}).
+At $C=42$ the bound is $\lfloor581/5\rfloor=116$ (\lean{L13.WordOwners.Residual.residual\_116}).
+Moreover, equality $n=116$ at $C=42$ forces unique class populations $|DD|=54$, $|DR|=40$, and $|RR|=22$ (\lean{L13.WordOwners.Residual.rigid\_116}): indeed, $|RR|\le 21$ would give $20n\le 48\cdot 42 + 14\cdot 21 = 2{,}310 < 2{,}320$, so $|RR|=22$, whence $5|DR|\le 336-132=204$ gives $|DR|\le 40$, while $4(116-22)-|DR|\le 336$ gives $|DR|\ge 40$, forcing $|DR|=40$ and $|DD|=54$.
+\end{remark}
+
+\begin{remark}[archived \texttt{Res116} omission-tree proof]\label{composition:rem-res116-tree}
+Before the Ferrers argument, $\mathrm{Res}(116)$ was proved independently by an omission exclusion tree on the $154$-state residual catalog (record \texttt{RES116\allowbreak{}LEAN20261216}; \lean{Res116.excludes\_2656\_zero}, \lean{Res116.residual\_bound\_116}).
+That route augments the $2{,}650$ base residual rows of Section~\ref{sec:omission} (Table~\ref{omission:tab-residual}; \lean{OmissionResidual32Bridge2650.all\_rows\_2650}, imported as \lean{L13.base\_valid}) with six elementary capacity rows:
+$\mathrm{Lo}=\{f_1\le 4\}$ and $\mathrm{Lo}^*=\{f_1\le 5,\ f_4\ge 1\}$ ($70$ states each, demand $70-54=16$ from $N(8;6,6)\le 54$; \lean{Res117.lo\_row\_54}, \lean{ES301Rows.loStar\_row}),
+$F=\{f_1\ge 5\}$ ($84$ states, demand $84-(42+22)=20$ from $N(8;5,7)\le 42$ and Baek's bound $22$; \lean{Res116.f\_row\_42}),
+and $\mathrm{R5a}=\{f_1=5\}$, $\mathrm{R5b}=\{f_1\le 5,\ f_4=0\}$, $\mathrm{R5c}=\{f_1\ge 5,\ f_4\ge 1\}$ ($56$ states each, demand $56-42=14$ from $N(8;5,7)\le 42$; \lean{ES301Rows.r5a\_row}, \lean{r5b\_row}, \lean{r5c\_row}).
+With state $0$ fixed occupied, an unconditional Lean-checked exclusion tree at hole budget $37$ ($521{,}403$ leaves across $361$ chunk modules; $365$ modules total, all kernel-replayed at \lean{trustLevel := 0}, with zero residual coupled-row SAT verdicts) forces at least $38$ residual holes and hence $n\le 154-38=116$.
+By contrast, the Ferrers derivation of Corollary~\ref{composition:residual-116} uses only $N(8;5,7)\le 42$ and Baek's theorem on the residual side, dispensing with both $N(8;6,6)\le 54$ and the $2{,}650$-row residual catalog.
+\end{remark}
+
+\subsection{Assembly of \texorpdfstring{$\ES(8)\le 300$}{ES(8) <= 300} and superseded routes}\label{composition:subsec-assembly}
+
+Combining the balanced and residual bounds gives the main theorem of this section.
+
+\begin{theorem}[$\ES(8)\le 300$]\label{composition:main}
+Assuming $N(8;6,6)\le 54$ (Theorem~\ref{sat:n66}) and $N(8;5,7)\le 42$ (Theorem~\ref{sat:n857}), every finite set $X\subset\realplane{}$ in general position with no convex octagon satisfies $|X|\le 299$, and every set of $300$ points in general position in $\realplane{}$ contains a convex octagon.
+Equivalently, $\ES(8)\le 300$.
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{composition:balanced-182} we have $\mathrm{Bal}(182)$, and by Corollary~\ref{composition:residual-116} we have $\mathrm{Res}(116)$.
+Since $182+116=298\ge 1$, Proposition~\ref{composition:composition} gives
+\[
+  |X| \le 1 + 182 + 116 = 299
+\]
+for every octagon-free set $X\subset\realplane{}$ in general position, and forces a convex octagon in every general-position set of size
+\[
+  182 + 116 + 2 = 300,
+\]
+so $\ES(8)\le 300$.
+\end{proof}
+
+The formal development contains both the Ferrers proof and the archived residual-tree proof.
+Section~\ref{sec:lean} gives the endpoint declarations.
+The two \texttt{*\_of\_texts} declarations, one for each residual route, are Lean-checked modulo the same $5{,}185$
+CERTIFIED verdicts ($5{,}178$ distinct formula texts). Table~\ref{sat:families} gives their four hypotheses.
+The alternative \texttt{*\_of\_leanLrat} declarations keep the N66 premises and require in-memory Lean core LRAT
+witnesses for the L13 families. The reported L13 checks used a streaming checker. The kernel uses only
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+For each formula printed by Lean, both \cakelpr{}~\cite{CakeLPR} and a second checker
+proved sound in Lean accepted the LRAT refutation. For the trust assumptions see
+Section~\ref{lean:subsec:trust}. Remark~\ref{composition:rem-fv302-replay} describes replay of the balanced tree.
+
+We conclude with exact records of the two immediately superseded bounds on this same omission route, both of which used the same balanced bound $B=182$ from Corollary~\ref{composition:balanced-182}.
+
+\begin{remark}[superseded route $\ES(8)\le 302$ via six residual slices]\label{composition:rem-302}
+Records \texttt{ES302\allowbreak{}N20261124}, \texttt{FORMAL20261122/\allowbreak{}combined}, \texttt{FORMAL20261122/\allowbreak{}res118}, \texttt{FORMAL20261122/\allowbreak{}res118-\allowbreak{}rowblocks}, and \texttt{FORMAL20261122/\allowbreak{}res-\allowbreak{}slices-\allowbreak{}fv} established $\ES(8)\le 302$ by combining $\mathrm{Bal}(182)$ (from $N(8;6,6)\le54$ and \lean{E302ZZ.Final.excludes\_69} as in \lean{L13.balanced\_of\_budget69}) with $\mathrm{Res}(118)$, giving at most $1+182+118=301$ avoiding points and forcing threshold $182+118+2=302$ (\lean{Combined.es302\_verdicts}, Lean-checked modulo $2{,}759$ CERTIFIED SAT verdicts: the $734$ verdicts of $N(8;6,6)\le 54$ plus $2{,}025$ residual unit-row verdicts in four blocks \lean{rowsP} ($812$), \lean{rowsQ} ($208$), \lean{rowsU} ($35$), and \lean{rowsA} ($970$), covering $2{,}021$ distinct supports).
+On the $154$-state residual catalog, nine base rows of demand $6$ cover $F=\{f_1\ge 5\}$ with exact multiplicity $3$ and miss $\mathrm{Lo}=\{f_1\le 4\}$, giving $3h(F)\ge 54$ and hence $h(F)\ge 18$ (\lean{Res118.three\_hF}, \lean{Res118.hF18}), while $N(8;6,6)\le 55$ already yields $h(\mathrm{Lo})\ge 70-55=15$ (\lean{Res118.hLo}).
+Every residual hole vector with total holes at most $35$ therefore falls into one of six pairs $(b_{\mathrm{res}},t)\in\{(33,18),(34,18),(34,19),(35,18),(35,19),(35,20)\}$ satisfying $h(F)\ge t$ and $h(\mathrm{Lo})\ge b_{\mathrm{res}}-t$.
+Six Lean-checked slice exclusion trees (\lean{RS.s33\_18}, \lean{RS.s34\_18}, \lean{RS.s34\_19}, \lean{RS.s35\_18}, \lean{RS.s35\_19}, \lean{RS.s35\_20}; $127{,}875{,}205$ exported leaves across $23{,}099$ chunk modules) ruled out all six slices, forcing at least $36$ residual holes and hence $n\le 154-36=118$ (\lean{Res118.residual\_bound\_118\_of\_blocks}, \lean{Combined.residual\_bound\_118\_verdicts}).
+\end{remark}
+
+\begin{remark}[superseded route $\ES(8)\le 301$ via $N(8;5,7)\le 43$ and \texttt{Res117}]\label{composition:rem-301}
+Records \texttt{ES301\allowbreak{}N20261216}, \texttt{ES301\allowbreak{}ROWS20261216}, \texttt{RES117\allowbreak{}LEAN20261216}, and \texttt{N857\allowbreak{}LEAN20261216} superseded $302$ with $\ES(8)\le 301$ by combining $\mathrm{Bal}(182)$ with $\mathrm{Res}(117)$, giving at most $1+182+117=300$ avoiding points and forcing threshold $182+117+2=301$ (\lean{ES301Rows.composition\_301}, \lean{Res117.forces\_301}, \lean{N857Geo.forces\_301\_of\_verdicts}).
+At hole budget $L=12$, the bound $N(8;5,7)\le 43$ (\lean{N857Geo.n857\_bound\_43}, Lean-checked modulo $96$ CERTIFIED cube verdicts and $2{,}364$ CERTIFIED coupled-row verdicts), together with $N(8;6,6)\le 54$ and Baek's bound $N(8;4,8)\le 22$ (Corollary~\ref{omission:baek22}), supplied six elementary capacity rows on the $154$-state residual catalog---$\mathrm{Lo}(16)$ (\lean{Res117.lo\_row\_54}), $\mathrm{Lo}^*(16)$ (\lean{ES301Rows.loStar\_row}), $F(19)$ (from $84-(43+22)=19$; \lean{Res117.f\_row\_43}), $\mathrm{R5a}(13)$ (\lean{ES301Rows.r5a\_row}), $\mathrm{R5b}(13)$ (\lean{ES301Rows.r5b\_row}), and $\mathrm{R5c}(13)$ (\lean{ES301Rows.r5c\_row}).
+These eliminated all $2{,}025$ residual coupled-row verdicts and all six slice trees of the $302$ route, replacing them with a single unconditional Lean-checked budget-$36$ exclusion tree of $208{,}118$ leaves across $41$ chunk modules (\lean{Res117.excludes\_2656\_zero}, \lean{Res117.residual\_bound\_117}), forcing at least $37$ residual holes and hence $n\le 154-37=117$.
+\end{remark}

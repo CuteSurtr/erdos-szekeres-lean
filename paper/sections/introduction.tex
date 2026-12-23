@@ -1,0 +1,277 @@
+\section{Introduction}\label{sec:intro}
+
+A finite set of points in the plane is in \emph{general position} if no three of its points are collinear. It is in
+\emph{convex position} if no point of the set lies in the convex hull of the others. For $n\ge 3$, $n$ points in
+general and convex position are the vertices of a convex $n$-gon.
+
+In 1935 Erd\H{o}s and Szekeres~\cite{ES35} proved that for every $n\ge3$ there is a least integer $\ES(n)$ such that every
+set of $\ES(n)$ points in general position contains a convex $n$-gon. They showed
+\[
+  2^{n-2}+1\le \ES(n)\le \binom{2n-4}{n-2}+1 ,
+\]
+with the lower bound published in 1961~\cite{ES61}. They conjectured that equality holds in the lower bound.
+The conjecture holds for $n\le 6$, as the following cases show.
+\begin{itemize}
+\item $\ES(3)=3$;
+\item $\ES(4)=5$ (E.~Klein, see~\cite{ES35});
+\item $\ES(5)=9$ (Makai and Tur\'an, reported in~\cite{ES35}; a published proof is in~\cite{KKS70});
+\item $\ES(6)=17$ (Szekeres and Peters, by an exhaustive computer search~\cite{SP06}; formally verified by
+  Mari\'c~\cite{Mar19}).
+\end{itemize}
+For $n\ge 7$ no exact value is known. For $n=8$ the conjecture predicts $\ES(8)=65$. The lower bound $\ES(8)\ge 65$
+comes from the construction of~\cite{ES61}. The upper bounds have come down from $925$ to $408$ in the refereed
+literature (Section~\ref{sec:history}).
+
+We give three computer-assisted upper bounds for $\ES(8)$. The Lean kernel checks the first without
+additional hypotheses. The other two rely on externally checked unsatisfiability verdicts.
+
+\subsection{Main results}\label{sec:intro-results}
+
+\begin{theorem}\label{intro:main310}
+Every set of $310$ points in general position in the plane contains a convex octagon. That is, $\ES(8)\le 310$.
+\end{theorem}
+
+\noindent\emph{Status.} Lean-checked. The Lean~4 kernel, the program that checks formal proofs, verifies the argument
+with Mathlib and Lean's three standard axioms~\cite{Lean4,Mathlib}. This includes the finite searches, whose
+certificates are replayed by a checker proved correct in Lean. Section~\ref{sec:omission} gives the mathematics.
+
+\medskip
+Write $N(8;a,b)$ for the largest size of an ordered configuration with no $a$-cap, no $b$-cup and no convex
+octagon (Definition~\ref{geo:def-config}). In left-to-right order, successive edge slopes decrease along a cap
+and increase along a cup. To prove the next two results we use a finite list $\mathcal F$ of $5{,}185$
+propositional formulas, of which $5{,}178$ are distinct. A \emph{cube} fixes some occupation choices to describe
+a case. A \emph{row} restricts how many of a specified set of states can be occupied. Each family below consists
+of formulas in conjunctive normal form (CNF), a list of clauses that must all hold. Each clause gives alternatives, at least one of which must hold.
+\begin{itemize}
+\item $105$ cube formulas and $629$ row formulas for $N(8;6,6)\le 54$;
+\item $416$ cube formulas and $4{,}035$ row formulas for $N(8;5,7)\le 42$.
+\end{itemize}
+Section~\ref{sat:sec} constructs the formulas.
+
+\begin{theorem}\label{intro:main287}
+If every formula in $\mathcal F$ is unsatisfiable, then every set of $287$ points in general position in the plane
+contains a convex octagon. That is, $\ES(8)\le 287$.
+\end{theorem}
+
+\begin{theorem}\label{intro:main300}
+If every formula in $\mathcal F$ is unsatisfiable, then $\ES(8)\le 300$. The proof bounds the balanced and residual
+parts separately. Theorem~\ref{intro:main287} counts points in the root-deleted configuration.
+\end{theorem}
+
+\noindent\emph{Status.} The Lean kernel checks both implications.\footnote{For $N(8;6,6)$, Lean derives
+unsatisfiability of the generated clause lists from that of the printed formulas or selected subformulas.
+For $N(8;5,7)$ the hypotheses require an unsatisfiable printed formula for every row and every leaf of the
+case split. The cube printer uses a row prefix and descriptors selecting additional clauses. External
+printer comparisons match these inputs to the certified files.}
+For every formula in $\mathcal F$, a solver produced a refutation, a proof that no truth assignment
+satisfies the formula. A formally verified checker accepted each refutation, and the records identify each
+formula and proof by their hashes. Every verdict is therefore \emph{CERTIFIED}.\footnote{This status
+requires all three conditions. CaDiCaL~2.1.3~\cite{CaDiCaL} produced an LRAT refutation~\cite{LRAT17} of
+the formula. The formally verified checker \cakelpr{}~\cite{THM21,CakeLPR} accepted it and printed
+\texttt{s VERIFIED UNSAT}. The record includes the SHA-256 hashes of the formula and the refutation.}
+A second checker with a soundness proof in Lean also accepted every refutation. Both checks ran outside
+the Lean kernel. Theorems~\ref{intro:main287} and~\ref{intro:main300} are therefore \emph{Lean-checked
+modulo $5{,}185$ CERTIFIED verdicts}. Sections~\ref{lean:subsec:verdicts}--\ref{lean:subsec:trust} explain
+how the checked files correspond to the formal hypotheses and which assumptions this requires.
+
+\medskip
+Combining Theorem~\ref{intro:main287} with the Lean-checked lower bound, the verdicts give $65\le\ES(8)\le 287$.
+
+Part (b) below refers to the residual part of a minimum-slope partition. It has no $6$-cap, no convex octagon
+and no point that both ends a $6$-cup and starts a $5$-cap (Section~\ref{geo:sec-partition}).
+
+\begin{theorem}[finite inputs]\label{intro:inputs}
+\leavevmode
+\begin{enumerate}
+\item[(a)] $N(8;6,6)\le 54$ and $N(8;5,7)\le 42$, assuming the $734$ and $4{,}451$ CERTIFIED verdicts of the
+  respective families (Lean-checked modulo those verdicts; Theorems~\ref{sat:n66} and~\ref{sat:n857}).
+\item[(b)] For every natural number $C$, if $N(8;5,7)\le C$, then $N(8;6,7)\le\lfloor 9C/4\rfloor$, and every residual configuration
+  has at most $\lfloor 9C/4\rfloor+22$ points (Lean-checked; Section~\ref{fer:sec}). With $C=42$ these numbers
+  are $94$ and $116$.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:status} summarizes the status of each bound. Nothing in this paper has been refereed. The accompanying
+repository publishes the formal statements, formula and proof digests, and verification summaries~\cite{Repo}.
+Section~\ref{sec:limits} describes the inputs and per-run records still outside the repository.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.13\textwidth}p{0.36\textwidth}p{0.43\textwidth}@{}}
+\toprule
+bound & proof & verification status \\
+\midrule
+$\ES(8)\ge 65$ & construction of~\cite{ES61} & Lean-checked \\
+$\ES(8)\le 310$ & omission method: balanced bound $187$, residual bound $121$ (Section~\ref{sec:omission}) &
+  Lean-checked, no hypotheses \\
+$\ES(8)\le 300$ & balanced bound $182$ (omission tree with two rows from $N(8;6,6)\le 54$), residual bound $116$
+  (Ferrers word deletion from $N(8;5,7)\le 42$) (Section~\ref{sec:composition}) & Lean-checked modulo $5{,}185$ CERTIFIED
+  verdicts \\
+$\ES(8)\le 287$ & counting argument with $N(8;6,6)\le u=54$ and $N(8;6,7)\le T=94$ (Section~\ref{sec:h287}) &
+  Lean-checked modulo the same $5{,}185$ CERTIFIED verdicts \\
+\bottomrule
+\end{tabular}
+\caption{The bounds of this paper and their verification status. ``Lean-checked'' means checked by the Lean~4 kernel
+with only the standard axioms \texttt{propext}, \texttt{Classical.\allowbreak{}choice} and \texttt{Quot.sound}.}
+\label{tab:status}
+\end{table}
+
+\subsection{How the bounds are proved}\label{sec:intro-methods}
+
+All three upper bounds begin with \emph{root deletion}, a projective reduction due to T\'oth and
+Valtr~\cite{TV98}. We use Schroeder's formulation and Lean implementation~\cite{Sch26}. The reduction removes one point
+from a nonempty octagon-free set of $N$ points and gives an ordered configuration of
+$N-1$ points with no $7$-cap and no convex octagon. So $\ES(8)\le Q+2$ whenever every such configuration has at most
+$Q$ points (Theorem~\ref{geo:rootdeletion}). After that the routes differ.
+
+\begin{itemize}
+\item \emph{The omission method} ($310$ and $300$, Sections~\ref{sec:omission} and~\ref{sec:composition}).
+  Configurations with at most one point already satisfy the bound. For larger configurations,
+  Schroeder's minimum-slope partition~\cite{Sch26} splits the points into a \emph{balanced} part and
+  a \emph{residual} part. In each part, distinct points receive distinct states from a fixed finite catalog.
+  \begin{itemize}
+  \item Geometric facts give \emph{capacity rows}. For example, at most $7$ states of a cycle row can be occupied,
+    because any eight owners would form a convex octagon. Baek's theorem gives capacity $22$ for residual block rows.
+  \item A branch-and-bound search, checked leaf by leaf in exact arithmetic, shows that the rows force many
+    unoccupied states.
+  \end{itemize}
+  For $310$, Lean replays the certificates from both searches. For $300$, two additional balanced
+  rows follow from $N(8;6,6)\le54$. On the residual side, Ferrers word deletion
+  (Section~\ref{fer:sec}) reduces the bound to $N(8;5,7)\le42$ and Baek's theorem on configurations
+  without a $4$-cap~\cite{Bae25}.
+\item \emph{The counting argument} ($287$, Section~\ref{sec:h287}) uses the minimum-slope partition only in
+  the exchange step. It requires neither a tree search nor population bounds for the balanced and residual parts.
+  The cap and cup ranks of the outgoing pairs determine each point's $5\times6$ outgoing profile
+  (Definition~\ref{h287:outlabel}). Each of the $126$ shifted rows contains the boundary words of at most $7$ points. Counting these incidences relates $n$ to the sizes of four sectors.
+  Three further ingredients refine this inequality.
+  \begin{itemize}
+  \item a lock structure at points that end a $6$-cup and start both a $7$-cup and a $6$-cap;
+  \item an exchange step;
+  \item the same inequalities for the mirror image of the configuration.
+  \end{itemize}
+  A positive combination of these inequalities gives $177n\le 28{,}959+195u+118T$, where $u$ bounds $N(8;6,6)$ and
+  $T$ bounds $N(8;6,7)$.
+\end{itemize}
+
+Two further omission systems give the capacity bounds $N(8;6,6)\le 54$ and $N(8;5,7)\le 42$.
+Section~\ref{sat:sec} encodes the cases in CNF and proves that every geometric counterexample would
+satisfy at least one formula. A SAT solver produced a checked refutation for each case.
+
+\subsection{Credit}\label{sec:intro-credit}
+
+The omission method is due to Schroeder~\cite{Sch26}, who used it to prove $\ES(8)\le 319$ in an unrefereed preprint
+with a Lean formalization. Schroeder's original code is licensed under MIT, the manuscript and certificate data under CC BY~4.0, and the included Baek code under Apache~2.0. We use the following ingredients from Schroeder's preprint and archive.
+\begin{itemize}
+\item the balanced and residual state catalogs;
+\item the minimum-slope partition, whose three-chain step Schroeder credits to Norin and Yuditsky~\cite{NY16};
+\item the cycle rows and block rows;
+\item a substantial part of the Lean geometry we build on.
+\end{itemize}
+Baek proved that the largest ordered configuration with no $4$-cap and no convex octagon has $22$
+points~\cite{Bae25}. Our adaptation of Baek's formalization proves the upper bound used for the block rows~\cite{BaeLean}.
+
+The counting argument of Section~\ref{sec:h287} builds on working manuscripts in the public \texttt{math-rsi}
+repository of the SII MathRSI Team~\cite{MathRSI26}. Its archive of 20~November~2026 contains:
+\begin{itemize}
+\item the $126$ shifted rows and the four-sector budget;
+\item the augmentation by locks and the exchange step;
+\item the packing of lock intervals in one direction.
+\end{itemize}
+It uses them for a working bound $\ES(8)\le 294$, which its authors mark as unreviewed and which has no formal
+proof.
+
+Our contributions are:
+\begin{itemize}
+\item the exact cuts, new residual rows and larger certified trees that lower Schroeder's bound to $310$, with a
+  compact checker that replays them in Lean;
+\item the SAT encodings of $N(8;6,6)$ and $N(8;5,7)$, their soundness proofs in Lean, and their certified
+  refutations;
+\item the Ferrers word-deletion lemma and its two consequences;
+\item for the counting argument: the reflection step with the disjointness of lock intervals in both directions,
+  the final combination, and the capacities $54$ and $94$;
+\item the Lean proofs of the unconditional $310$ result and of the $300$ and $287$ implications from the four verdict families.
+\end{itemize}
+A keyword search of the \texttt{math-rsi} archive found no counterpart of the reflection step, but we did not read
+all of it.
+
+\subsection{Organization}\label{sec:intro-organization}
+
+Section~\ref{sec:history} surveys earlier work. Section~\ref{geo:sec} develops the geometry of cups and
+caps, including root deletion, reflections, the three-chain lemma and the minimum-slope partition.
+Section~\ref{sec:overview} shows how the three routes use these results.
+
+Section~\ref{sec:omission} proves the bound $310$ by the omission method. Sections~\ref{sat:sec}
+and~\ref{fer:sec} give the SAT inputs and the Ferrers word-deletion bounds.
+Sections~\ref{sec:composition} and~\ref{sec:h287} prove the bounds $300$ and $287$, respectively.
+
+Section~\ref{sec:lean} describes the Lean proofs, external certificate checks and trust assumptions.
+Section~\ref{lean:subsec:availability} identifies the public artifacts and explains how to reproduce the checks.
+Section~\ref{sec:limits} discusses limitations. Appendix~\ref{hist:sec-history} records the public milestones.
+Lean names in typewriter font identify the corresponding formal statements.
+
+\section{History and related work}\label{sec:history}
+
+\paragraph{The general problem.} Morris and Soltan~\cite{MS00} and Suk~\cite{Suk25} survey the
+Erd\H{o}s--Szekeres problem. The upper bound $\binom{2n-4}{n-2}+1$ of~\cite{ES35} follows from the
+cups--caps theorem (Theorem~\ref{geo:cupscaps}). Later work sharpened this bound in several steps.
+\begin{itemize}
+\item Chung and Graham~\cite{CG98} removed the $+1$ for $n\ge 4$;
+\item Kleitman and Pachter~\cite{KP98} reached $\binom{2n-4}{n-2}+7-2n$ for $n\ge 4$;
+\item T\'oth and Valtr obtained $\binom{2n-5}{n-2}+2$ for $n\ge 3$ in 1998~\cite{TV98} and $\binom{2n-5}{n-2}+1$ for $n\ge 5$ in 2005~\cite{TV05};
+\item Nassajian Mojarrad and Vlachos~\cite{MV16} reached $\binom{2n-5}{n-2}-\binom{2n-8}{n-3}+2$ for $n\ge 6$.
+\end{itemize}
+Norin and Yuditsky~\cite{NY16} gave a proof of the Erd\H{o}s--Szekeres theorem without induction; the three-chain
+step of Schroeder's partition comes from their paper.
+
+Suk~\cite{Suk17} proved $\ES(n)\le 2^{n+O(n^{2/3}\log n)}$, giving $\ES(n)=2^{n+o(n)}$. Holmsen,
+Nassajian Mojarrad, Pach and Tardos~\cite{HMPT20} improved the upper bound to
+$2^{n+O(\sqrt{n\log n})}$. An unrefereed preprint by Hu, Shao and Shen~\cite{HSS26} claims a further
+asymptotic improvement. These estimates leave the constants and range of $n$ unspecified, so they give no numerical entry at $n=8$ in the table below.
+
+\paragraph{The case $n=8$.} The table lists upper bounds for $\ES(8)$, their sources and
+their verification or publication status.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{.25\linewidth}p{.33\linewidth}p{.38\linewidth}@{}}
+\toprule
+upper bound & source & status \\
+\midrule
+$925=\binom{12}{6}+1$ & Erd\H{o}s--Szekeres 1935~\cite{ES35} & refereed \\
+$924$ & Chung--Graham 1998~\cite{CG98} & refereed \\
+$915$ & Kleitman--Pachter 1998~\cite{KP98} & refereed \\
+$464=\binom{11}{6}+2$ & T\'oth--Valtr 1998~\cite{TV98} & refereed \\
+$463=\binom{11}{6}+1$ & T\'oth--Valtr 2005~\cite{TV05} & refereed \\
+$408=\binom{11}{6}-\binom{8}{5}+2$ & Nassajian Mojarrad--Vlachos 2016~\cite{MV16} & refereed \\
+$319$ & Schroeder 2026~\cite{Sch26} & unrefereed preprint, with finite checks evaluated by native code in Lean \\
+$294$ & \texttt{math-rsi} archive 2026~\cite{MathRSI26} & unreviewed working manuscript; no formal proof \\
+$310$ & this paper, Theorem~\ref{intro:main310} & Lean-checked; unrefereed \\
+$300$, $287$ & this paper, Theorems~\ref{intro:main300}, \ref{intro:main287} & Lean-checked modulo $5{,}185$
+  CERTIFIED verdicts; unrefereed \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Schroeder's preprint also proves $\ES(7)\le 81$; we do not discuss $n=7$.
+
+\paragraph{Computer-assisted and formal work on related problems.}
+\begin{itemize}
+\item Szekeres and Peters established $\ES(6)=17$ by an exhaustive search over combinatorial
+  models~\cite{SP06}. Mari\'c later gave a fast formal proof~\cite{Mar19}.
+\item Heule and Scheucher used SAT with verified proof checking to show that every $30$ points in general
+  position contain a hexagon whose interior contains no other point of the set~\cite{HS24}. Subercaseaux, Nawrocki, Gallicchio, Codel, Carneiro
+  and Heule formalized the encoding of this empty-hexagon result in Lean~\cite{SNGCCH24}. Subercaseaux, Mackey, Qian and Heule
+  used SAT to construct symmetric point sets~\cite{SMQH25}. In the octagon problem studied here, other points may lie inside the polygon.
+\item Baek proved the case of the Erd\H{o}s--Tuza--Valtr conjecture~\cite{ETV96} for configurations without a $4$-cap
+  and formalized it in Lean~\cite{Bae25,BaeLean}.
+\end{itemize}
+Our proof likewise formalizes the reduction from geometry to propositional satisfiability. Here the two encodings
+bound the planar capacities $N(8;6,6)$ and $N(8;5,7)$, and Lean proves that refuting the four formula families
+suffices for those bounds (Section~\ref{sec:lean}).
+
+\paragraph{This project.} The bounds of this paper were obtained between October and December 2026 in a sequence of
+intermediate results, each with its own record in the repository. Appendix~\ref{hist:sec-history} lists the public
+milestones with their verification status at the time and today. The three routes were developed partly in parallel.
+Section~\ref{sec:overview} lists their shared inputs and shows where each proof uses them.

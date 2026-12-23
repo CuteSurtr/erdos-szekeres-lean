@@ -1,0 +1,95 @@
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{alltt}
+\usepackage{tikz,adjustbox,tabularx,ragged2e,pdflscape,fvextra,placeins}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\emergencystretch=7em
+\def\UrlBreaks{\do\.\do\/\do\_\do\-}
+\Urlmuskip=0mu plus 1mu
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\orient}{\operatorname{orient}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dirn}[1]{{\upshape\nolinkurl{#1}}}
+\ExplSyntaxOn
+\tl_new:N \l_es_paper_code_tl
+\cs_new_protected:Npn \es_paper_code:n #1
+  {
+    \group_begin:
+    \normalfont\ttfamily
+    \tl_set:Nn \l_es_paper_code_tl {#1}
+    \regex_replace_all:nnN { ([a-z0-9]) ([A-Z]) } { \1 \c{allowbreak} \2 } \l_es_paper_code_tl
+    \tl_replace_all:Nnn \l_es_paper_code_tl {.} {.\allowbreak}
+    \tl_replace_all:Nnn \l_es_paper_code_tl {/} {/\allowbreak}
+    \tl_replace_all:Nnn \l_es_paper_code_tl {-} {-\allowbreak}
+    \tl_replace_all:Nnn \l_es_paper_code_tl {\_} {\_\allowbreak}
+    \tl_use:N \l_es_paper_code_tl
+    \group_end:
+  }
+\DeclareRobustCommand{\lean}[1]{\ifmmode\text{\es_paper_code:n{#1}}\else\es_paper_code:n{#1}\fi}
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\def\lean#1{#1}\def\ES{ES}\def\cakelpr{cake\_lpr}}
+\newcommand{\Nrot}[2]{N_{#1}(#2)}
+\newcommand{\cakelpr}{\texttt{cake\_lpr}}
+\makeatletter\newcommand{\inputrows}[1]{\@@input #1 }\makeatother
+\newcommand{\lratcheck}{\texttt{lrat-check}}
+\newcommand{\ES}{\mathrm{ES}}
+\newcommand{\R}{\mathbb{R}}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\DefineVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\small,breaklines=true,breakanywhere=true}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathbb R}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb N}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\land}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\setcounter{tocdepth}{2}
+\raggedbottom
+\makeatletter
+\patchcmd{\LT@output}{\copy\LT@foot\vss}{\copy\LT@foot\vfil}{}{}
+\patchcmd{\LT@output}{\copy\LT@foot\vss}{\copy\LT@foot\vfil}{}{}
+\makeatother
+
+\newcommand{\statusline}[3]{\par\nopagebreak\smallskip\noindent
+  {\small\textit{Status:}~#1.\quad\textit{Lean:}~#2.\quad\textit{Record:}~#3.}\par\smallskip}
+\newcommand{\LeanChecked}{Lean-checked}
+\newcommand{\LeanCheckedModulo}[1]{Lean-checked modulo #1}
+\newcommand{\Certified}{CERTIFIED}
+\newcommand{\Exact}{EXACT}
+\newcommand{\ExactTree}{EXACT TREE}
+\newcommand{\WrittenProof}{written proof, not refereed}
+\newcommand{\AIReviewed}{reviewed by AI models, not by a person}
+
+\providecommand{\commondir}{../common}
+\newcommand{\blockinput}[1]{\input{\commondir/blocks/#1}}
+\newcommand{\unitwarning}[1]{\par\medskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+  \textbf{Review warning.} #1}}\par\medskip}
+\usepackage{accsupp}
+\newcommand{\mathalttext}[2]{\BeginAccSupp{method=hex,unicode,ActualText=#1}#2\EndAccSupp{}}
+\newcommand{\realplane}{\mathalttext{211D00B2}{\R^2}}

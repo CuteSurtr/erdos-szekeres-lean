@@ -1,0 +1,46 @@
+\section{Limitations}\label{sec:limits}
+
+\paragraph{Review status.} The paper has not been refereed. The audits of the Lean development and
+the computations took place within the project (Section~\ref{sec:lean}).
+The Lean kernel checks the formal inferences. To compare the formal definitions with the mathematical
+statements, see Section~\ref{lean:subsec:defs} for the Lean definitions of general position, convex position
+and $\ES$, and Section~\ref{geo:sec-basics} for their geometric counterparts.
+
+\paragraph{Conditional bounds.} Theorem~\ref{intro:main310} is unconditional.
+Theorems~\ref{intro:main287} and~\ref{intro:main300} are Lean-checked modulo $5{,}185$ CERTIFIED
+verdicts. Each refutation passed \cakelpr{} and a second checker proved sound in Lean, both running
+outside the kernel. Section~\ref{lean:subsec:trust} records the evidence and assumptions concerning
+the printed formulas, the external checks, parser agreement, native compilation and runtime,
+and SHA-256.
+
+\paragraph{Availability of the evidence.} The repository contains the Lean source closure for the conditional $287$
+theorem, SHA-256 digests for all four verdict families, and records of the printer comparisons. It records both
+checker results per job for the $734$ formulas for $N(8;6,6)$. For the $4{,}451$ formulas for $N(8;5,7)$ the original public campaign record contains a summary
+and digest tables. The accompanying receipt table also gives both checker results and dates for every job
+(Section~\ref{lean:subsec:pipeline}). Section~\ref{sat:trust} identifies the L13 streaming program as
+\texttt{lrats} from campaign receipts. The raw per-job L13 logs and a digest identifying that executable
+are absent from the original public record.
+Replaying all the original certificates requires LRAT files held outside Git. The repository history
+preserves a shared cube formula for $N(8;6,6)$ and its proof (Section~\ref{sat:trust}). The $105$ cube proofs for $N(8;6,6)$ alone occupy $121$\,GB compressed.
+Reprinting the historical cube CNFs also requires their clause-selection data or the original CNFs from which to
+extract those data. For the $416$ cubes for $N(8;5,7)$ the public table records the prefix, counts and descriptor
+digest per leaf. The printer takes the descriptors themselves. The $4{,}035$ row texts are generated from the
+committed supports. With the cube inputs and proofs a reader could recheck the original certificates. A new solve and
+check could supply fresh verdicts. Checking the conditional $287$ implication requires only the Lean sources and
+their dependencies. Rebuilding the $300$ proof also requires recovering or regenerating the budget-$69$ balanced tree and
+compiling its chunks. Rebuilding the $310$ proof requires the budget-$64$ balanced search contexts or a new search
+(Section~\ref{lean:subsec:availability}).
+
+\paragraph{Written and formal proofs.} Some Lean proofs use a different argument for the same statement.
+Section~\ref{h287:leanmap} identifies these differences for the counting proof. The accompanying Lean
+declarations give the formal proofs. We welcome reports of gaps in either account.
+
+\paragraph{Scope.} The new numerical bounds concern $n=8$. The Ferrers word-deletion theorem of
+Section~\ref{fer:sec} applies to admissible word assignments in boxes of arbitrary dimensions
+(Theorem~\ref{fer:word-deletion}). Section~\ref{geo:sec} gives general preliminaries, and
+Section~\ref{sat:sec} illustrates the encoding on the classical five-point problem. The gap between the lower bound $65$ and the upper bound $287$ remains
+large. Closing it by the methods of this paper would need much stronger capacity bounds than those proved here.
+
+\paragraph{Computational and AI assistance.} AI coding agents assisted extensively with the searches,
+SAT encodings and Lean development. The acknowledgments describe their role. Section~\ref{sec:lean}
+records the machine checks on which the correctness claims rest.
