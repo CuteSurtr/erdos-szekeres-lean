@@ -13,13 +13,16 @@ Not refereed and not reviewed by any person.
 | N(8,5,7) ≤ 42, rows | `L13.RowVerdicts TextUnsat` | 4,035 |
 
 - **CERTIFIED: all 5,185.** For each formula an LRAT proof was accepted by cake_lpr (`s VERIFIED UNSAT`) and by a
-  second checker, a streaming checker proved sound in Lean and run as compiled code. The accepted file has the SHA-256
+  second checker proved sound in Lean and run as compiled code: the streaming checker `lrats` for 4,556 formulas
+  (105 N66 cubes, 416 level-13 cubes, 4,035 level-13 rows) and the Lean-core checker `leanlrat` or `leanlrat2`
+  for the 629 N66 rows (`paper/supplement/sat-receipts/receipts.tsv`). The accepted file has the SHA-256
   of the text that the Lean printer writes. [evidence/verdicts.tsv](evidence/verdicts.tsv) has one row per formula:
   its hash, the hash of the uncompressed LRAT proof and the date (UTC) of the check. The table was recounted from the
   checker receipts on 23 December 2026: 5,185 of 5,185, 5,178 distinct formulas.
 - **Not discharged in Lean: all 5,185.** No verdict is proved inside the Lean kernel. The bound also trusts the two
   checkers, the native Lean printer and SHA-256.
-- **Proof files.** They are too large for Git and are not public yet. Without them the check has to be repeated by
+- **Proof files.** They are too large for Git and are held by the author. The formula and proof shared by eight N66 cube
+  leaves are in `paper/supplement/`. Without the others the check has to be repeated by
   solving the formulas again.
 - **Replay.** The balanced budget-69 tree that this bound uses was compiled by Lean, but not every module of its import
   closure has been replayed separately (38,683 of 38,754 on 19 December). The end module of the tree is
