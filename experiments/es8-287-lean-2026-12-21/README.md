@@ -59,7 +59,7 @@ read all of it. The projective reduction and the state words come from Michael S
 | sources | SHA-256 | [sources.sha256](evidence/sources.sha256) |
 
 Both runs were on one machine. The build and the replay import the compiled prerequisite modules of the fresh 23 December
-build of all 352 project modules and do not check those again.
+build of all 352 project modules (build record held by the author) and do not check those again.
 On 23 December 2026 we removed two conditional instantiations that lay outside the reported results.
 
 ## Build

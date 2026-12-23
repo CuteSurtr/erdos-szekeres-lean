@@ -16,7 +16,7 @@ Each SAT verdict states that a particular Boolean formula has no satisfying assi
 ## Status words
 
 - **Lean-checked**: checked by the Lean 4 kernel. The axiom audits list only `propext`, `Classical.choice` and `Quot.sound`.
-- **CERTIFIED**: CaDiCaL 2.1.3 produced an LRAT refutation of the stated CNF formula, `cake_lpr` accepted it and printed `s VERIFIED UNSAT`, and the record gives the SHA-256 digests of the formula and the refutation. *Lean-checked modulo CERTIFIED verdicts* means that the Lean theorem takes four families of unsatisfiability statements as hypotheses. For $N(8;6,6)$ they concern clause lists generated in Lean, and Lean derives them from the unsatisfiability of the printed formulas or selected subformulas. For $N(8;5,7)$ they require an unsatisfiable printed formula for every row and every leaf. Each printed formula has a CERTIFIED refutation.
+- **CERTIFIED**: CaDiCaL produced an LRAT refutation of the stated CNF formula, `cake_lpr` accepted it and printed `s VERIFIED UNSAT`, and the record gives the SHA-256 digests of the formula and the refutation. *Lean-checked modulo CERTIFIED verdicts* means that the Lean theorem takes four families of unsatisfiability statements as hypotheses. For $N(8;6,6)$ they concern clause lists generated in Lean, and Lean derives them from the unsatisfiability of the printed formulas or selected subformulas. For $N(8;5,7)$ they require an unsatisfiable printed formula for every row and every leaf. Each printed formula has a CERTIFIED refutation.
 - **EXACT TREE**: a branch-and-bound certificate whose every leaf margin was recomputed with exact integer arithmetic.
 - **Written proof**: not machine-checked.
 - **Advisor**: some archived records say that a step was checked by the "advisor". The word means an AI model consulted for review, never a person.
@@ -83,7 +83,7 @@ A fresh clone contains all 352 project modules that the theorem imports and the 
 )
 ```
 
-With the dependencies already compiled, the seven `ES8H3` modules took **42.30 seconds** in total on one thread and reached **3.53 GiB** peak RSS. On 23 December 2026 a fresh clone built all 352 project modules from source on one workstation. After the eight CI build steps (19 min 22 s), the 245 experimental modules took 26 min 10 s, and the largest compiler process (`Res117.C06`) used 15.7 GiB RSS (build record held by the author). Kernel replay of the seven `ES8H3` modules accepted all 845 declarations. [Build record](experiments/es8-287-lean-2026-12-21/evidence/build.txt) · [Endpoint audit](experiments/es8-287-lean-2026-12-21/evidence/audit287.txt)
+With the dependencies already compiled, the seven `ES8H3` modules took **42.30 seconds** in total on one thread and reached **3.53 GiB** peak RSS. On 23 December 2026 a fresh clone built all 352 project modules from source on one workstation. After the eight CI build steps (19 min 22 s), the 245 experimental modules took 26 min 10 s, and the largest compiler process (`Res117.C06`) used 15.7 GiB RSS (build record held by the author). Kernel replay of the seven `ES8H3` modules accepted all 845 declarations. [Seven-module build](experiments/es8-287-lean-2026-12-21/evidence/build.txt) · [Endpoint audit](experiments/es8-287-lean-2026-12-21/evidence/audit287.txt)
 
 ### Rechecking the certificates
 
@@ -148,7 +148,7 @@ Original project contributions are licensed under Apache-2.0. Adapted materials 
 
 ## AI assistance
 
-Jiho Lee directed the project, is the sole author and takes responsibility for the paper. Under the author's direction, Anthropic's Claude models through Claude Code, OpenAI's Codex and Google's Antigravity agents wrote most of the software, SAT encodings, Lean proofs and initial manuscript drafts. The same systems helped audit the drafts. The mathematical claims rest on the Lean kernel and the recorded LRAT checks; two trust items, the fidelity of the Lean definitions and the binding of the printed formulas to the Lean statements, also rest on code these systems wrote. [Acknowledgments](paper/sections/acknowledgments.tex)
+Jiho Lee directed the project, is the sole author and takes responsibility for the paper. Under the author's direction, Anthropic's Claude models through Claude Code, OpenAI's Codex and Google's Antigravity agents wrote most of the software, SAT encodings, Lean proofs and initial manuscript drafts. The same systems helped audit the drafts. The mathematical claims rest on the Lean kernel and the recorded LRAT checks; some trust items also rest on code these systems wrote, for example the fidelity of the Lean definitions and the binding of the printed formulas to the Lean statements. [Acknowledgments](paper/sections/acknowledgments.tex)
 
 ## Limitations
 
