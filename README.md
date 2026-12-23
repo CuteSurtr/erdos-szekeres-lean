@@ -16,7 +16,7 @@ Each SAT verdict states that a particular Boolean formula has no satisfying assi
 ## Status words
 
 - **Lean-checked**: checked by the Lean 4 kernel. The axiom audits list only `propext`, `Classical.choice` and `Quot.sound`.
-- **CERTIFIED**: `cake_lpr` accepted an LRAT refutation of the stated CNF formula and printed `s VERIFIED UNSAT`. *Lean-checked modulo CERTIFIED verdicts* means that the Lean theorem takes the unsatisfiability of specific printed formulas as hypotheses, and each of those formulas has a CERTIFIED refutation.
+- **CERTIFIED**: CaDiCaL 2.1.3 produced an LRAT refutation of the stated CNF formula, `cake_lpr` accepted it and printed `s VERIFIED UNSAT`, and the record gives the SHA-256 digests of the formula and the refutation. *Lean-checked modulo CERTIFIED verdicts* means that the Lean theorem takes four families of unsatisfiability statements as hypotheses. For $N(8;6,6)$ they concern clause lists generated in Lean, and Lean derives them from the unsatisfiability of the printed formulas or selected subformulas. For $N(8;5,7)$ they require an unsatisfiable printed formula for every row and every leaf. Each printed formula has a CERTIFIED refutation.
 - **EXACT TREE**: a branch-and-bound certificate whose every leaf margin was recomputed with exact integer arithmetic.
 - **Written proof**: not machine-checked.
 - **Advisor**: some archived records say that a step was checked by the "advisor". The word means an AI model consulted for review, never a person.

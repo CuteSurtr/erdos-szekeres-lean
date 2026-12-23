@@ -470,7 +470,7 @@ The projective reduction goes back to Tóth and Valtr. Schroeder adapted it and 
 
 **Compute.** 4,096 contexts, 7,048,218 balanced leaves and 36.7 CPU-hours of Lean for the balanced chunks, their root and `E310.Final`. **Status.** Lean-checked, strongest public unconditional bound here.
 
-**Limitations.** The budget-64 context trees, result records and search metadata are held by the author. The record describes a planned public deposit. The selected 437,579-leaf residual certificate can be reconstructed from the public tree.
+**Limitations.** The budget-64 context trees, result records and search metadata are held by the author. The selected 437,579-leaf residual certificate can be reconstructed from the public tree.
 
 **Evidence and public commits.** [omission-compact-checker-2026-11-05](../experiments/omission-compact-checker-2026-11-05/README.md), [Final310Compact.lean](../experiments/omission-compact-checker-2026-11-05/assembly/Final310Compact.lean), [final310-compact.json](../experiments/omission-compact-checker-2026-11-05/logs/es310/final310-compact.json), [RESULTS.md](../RESULTS.md). `408c08856`.
 
@@ -1294,7 +1294,7 @@ The arithmetic exclusion has no hypotheses. `Res116.forces_300` requires all fou
 
 **Compute.** 416 cubes and 4,035 coupled rows. Their CNF fingerprints appear in the public ledger. **Status.** Lean-checked modulo 4,451 certified verdicts. The record reports a streaming second check.
 
-**Limitations.** The level-13 LRAT payloads and individual second-check receipts are held by the author. Public binding records match all 4,451 CNF digests and compare the 416 cube texts directly. The paper identifies `lrats` and reports a later direct check of the 4,035 row texts from receipts held by the author.
+**Limitations.** The level-13 LRAT payloads and raw second-check logs are held by the author; the paper supplement has one receipt row per job. Public binding records match all 4,451 CNF digests and compare the 416 cube texts directly. The paper's receipt table identifies `lrats` and its digest for every job; the paper reports a later direct check of the 4,035 row texts from records held by the author.
 
 **Evidence and public commits.** [l13-formal-2026-12-17](../experiments/l13-formal-2026-12-17/README.md), [Verdicts.lean](../experiments/l13-formal-2026-12-17/L13/Verdicts.lean), [verdicts.tsv](../experiments/l13-formal-2026-12-17/evidence/verdicts.tsv). `e00f27110`.
 

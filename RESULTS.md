@@ -144,8 +144,8 @@ residual rows over 154 states. [math.md](math.md) §3 and §6 give the details.
 read the budget-64 search data (4,096 context trees and the campaign log) from a fixed absolute directory of the
 machine that ran them (`assemble_final310.sh` line 118, `coverage_es310.py` line 80, `drive_es310.py` line 100,
 `export_es310.py` line 98), and they reuse the residual export and the geometric chain of A2 from the checker's
-git-ignored `build/` directory. The search data are not in this repository. A public deposit of them is planned, and
-its identifier will be added here; without them the search must be run again (1,982 contexts were closed on one
+git-ignored `build/` directory. The search data are not in this repository; they are held by the author. Without them the search must be run
+again (1,982 contexts were closed on one
 machine and 2,114 on another).
 
 ## B. Library theorems
