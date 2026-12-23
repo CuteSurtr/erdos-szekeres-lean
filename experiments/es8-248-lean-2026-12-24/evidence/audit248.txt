@@ -1,0 +1,49 @@
+ES248.forces_248_of_texts : N857Enc.TextUnsat (OneLetter.Enc.cnf 2 13).dimacs →
+  N857Enc.TextUnsat (OneLetter.Enc.cnf 3 17).dimacs →
+    N857Enc.TextUnsat (OneLetter.Enc.cnf 4 20).dimacs →
+      N857Enc.TextUnsat (OneLetter.Enc.cnf 5 22).dimacs →
+        ∀ {accept : String → Prop},
+          (∀ (t : String), accept t → N857Enc.TextUnsat t) →
+            N66R15Enc.CubesUnsat105R →
+              N66R15Geo.RowCertsUnsat →
+                L13.CubeVerdicts accept →
+                  L13.RowVerdicts accept →
+                    (∀ P ∈ B5Text.patterns B5Text.cores4, N857Enc.TextUnsat (B5Text.cube4 P).dimacs) →
+                      (∀ P ∈ B5Text.patterns B5Text.cores5, N857Enc.TextUnsat (B5Text.cube5 P).dimacs) →
+                        N857Enc.TextUnsat LockPts.lockText →
+                          N857Enc.TextUnsat SixPts.ll.text →
+                            N857Enc.TextUnsat SixPts.ml.text →
+                              N857Enc.TextUnsat Five.l4m2 →
+                                N857Enc.TextUnsat Five.l3m3 → ErdosSzekeres.ForcesConvexNGon 248 8
+TwoCase.Wide.forces_248_of_verdicts : OneLetter.LabelVerdicts →
+  ∀ {accept : String → Prop},
+    (∀ (t : String), accept t → N857Enc.TextUnsat t) →
+      N66R15Enc.CubesUnsat105R →
+        N66R15Geo.RowCertsUnsat →
+          L13.CubeVerdicts accept →
+            L13.RowVerdicts accept →
+              B5Text.B5Verdicts →
+                N857Enc.TextUnsat LockPts.lockText →
+                  N857Enc.TextUnsat SixPts.ll.text →
+                    N857Enc.TextUnsat SixPts.ml.text →
+                      N857Enc.TextUnsat Five.l4m2 → N857Enc.TextUnsat Five.l3m3 → ErdosSzekeres.ForcesConvexNGon 248 8
+TwoCase.Wide.esNumber_eight_le_248_of_verdicts : OneLetter.LabelVerdicts →
+  ∀ {accept : String → Prop},
+    (∀ (t : String), accept t → N857Enc.TextUnsat t) →
+      N66R15Enc.CubesUnsat105R →
+        N66R15Geo.RowCertsUnsat →
+          L13.CubeVerdicts accept →
+            L13.RowVerdicts accept →
+              B5Text.B5Verdicts →
+                N857Enc.TextUnsat LockPts.lockText →
+                  N857Enc.TextUnsat SixPts.ll.text →
+                    N857Enc.TextUnsat SixPts.ml.text →
+                      N857Enc.TextUnsat Five.l4m2 → N857Enc.TextUnsat Five.l3m3 → ErdosSzekeres.esNumber 8 ≤ 248
+'ES248.forces_248_of_texts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCase.Wide.forces_248_of_verdicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCase.Wide.esNumber_eight_le_248_of_verdicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ErdosSzekeres.ForcesConvexNGon : ℕ → ℕ → Prop :=
+fun N n =>
+  ∀ (s : Finset ErdosSzekeres.Point), ErdosSzekeres.GeneralPosition s → N ≤ s.card → ErdosSzekeres.HasConvexNGon n s
+def N857Enc.TextUnsat : String → Prop :=
+fun text => ∀ (nv : ℕ) (F : List (List ℤ)), EncB.parseDimacs text = some (nv, F) → ¬EncB.DimacsSatisfiable F
