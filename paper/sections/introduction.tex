@@ -66,7 +66,7 @@ printer comparisons match these inputs to the certified files.}
 For every formula in $\mathcal F$, a solver produced a refutation, a proof that no truth assignment
 satisfies the formula. A formally verified checker accepted each refutation, and the records identify each
 formula and proof by their hashes. Every verdict is therefore \emph{CERTIFIED}.\footnote{This status
-requires all three conditions. CaDiCaL~2.1.3~\cite{CaDiCaL} produced an LRAT refutation~\cite{LRAT17} of
+requires all three conditions. CaDiCaL~\cite{CaDiCaL} produced an LRAT refutation~\cite{LRAT17} of
 the formula. The formally verified checker \cakelpr{}~\cite{THM21,CakeLPR} accepted it and printed
 \texttt{s VERIFIED UNSAT}. The record includes the SHA-256 hashes of the formula and the refutation.}
 A second checker with a soundness proof in Lean also accepted every refutation. Both checks ran outside
