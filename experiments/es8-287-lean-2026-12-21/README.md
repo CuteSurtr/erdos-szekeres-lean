@@ -55,11 +55,12 @@ read all of it. The projective reduction and the state words come from Michael S
 |---|---|---|
 | cold build of the seven modules, 23 December | all compile, no `sorry`, no new axiom | [build.txt](evidence/build.txt) |
 | statements and axioms of the end theorems | `propext`, `Classical.choice`, `Quot.sound` only | [audit287.txt](evidence/audit287.txt) |
-| kernel replay at trust level 0, 21 December | 847 declarations, 0 skipped | [replay.txt](evidence/replay.txt) |
+| kernel replay at trust level 0, 23 December | 845 declarations, 0 skipped | [replay.txt](evidence/replay.txt) |
 | sources | SHA-256 | [sources.sha256](evidence/sources.sha256) |
 
 Both runs were on one machine. The build and the replay import compiled files of the earlier records and do not check
 those again.
+On 23 December 2026 we removed two conditional instantiations that lay outside the reported results.
 
 ## Build
 

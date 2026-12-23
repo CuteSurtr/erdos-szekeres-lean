@@ -68,10 +68,6 @@ ES8H3.forces_289_of_n66_texts : N66R15Enc.CubesUnsat105R →
   N66R15Geo.RowCertsUnsat → ErdosSzekeres.ForcesConvexNGon 289 8
 ES8H3.forces_326_zero_sat : ErdosSzekeres.ForcesConvexNGon 326 8
 ES8H3.esNumber_326_zero_sat : ErdosSzekeres.esNumber 8 ≤ 326
-ES8H3.forces_286_of_n66_53_n857_42 : ES301Rows.N66Bound 53 →
-  ES301Rows.N857Bound 42 → ErdosSzekeres.ForcesConvexNGon 286 8
-ES8H3.forces_286_of_n66_54_n857_41 : ES301Rows.N66Bound 54 →
-  ES301Rows.N857Bound 41 → ErdosSzekeres.ForcesConvexNGon 286 8
 'ES8H3.exact_708_reversal_lock_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ES8H3.reversal_lock_asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ES8H3.forces_287_of_n66_n857' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -87,5 +83,3 @@ ES8H3.forces_286_of_n66_54_n857_41 : ES301Rows.N66Bound 54 →
 'ES8H3.forces_289_of_n66_texts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ES8H3.forces_326_zero_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ES8H3.esNumber_326_zero_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ES8H3.forces_286_of_n66_53_n857_42' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ES8H3.forces_286_of_n66_54_n857_41' depends on axioms: [propext, Classical.choice, Quot.sound]

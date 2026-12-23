@@ -19,7 +19,7 @@ Headline results (ZERO new SAT certificates, ZERO `E302ZZ`, ZERO Baek `22`, ZERO
   `ForcesConvexNGon 287 8` and `esNumber 8 ≤ 287` from the exact 4 verified SAT families of `Verdicts288`.
 - `ES8H3.forces_289_of_n66_54`: `ForcesConvexNGon 289 8` from `N66Bound 54` ALONE (734 obligations, zero `N857`, zero Baek).
 - `ES8H3.forces_326_zero_sat`: `ForcesConvexNGon 326 8` with ZERO SAT certificates (`u = 70, T = 126`).
-- `ES8H3.forces_287_of_n66_n857`: parametric forcing bound instantiating to `287` at `(54, 42)` and `286` at `(53, 42)` or `(54, 41)`.
+- `ES8H3.forces_287_of_n66_n857`: parametric forcing bound giving `287` at `(54, 42)`.
 -/
 
 open ErdosSzekeres ErdosSzekeres.Omission ErdosSzekeres.Omission.ActualRanks
@@ -326,13 +326,13 @@ theorem hybrid_asymmetric_of_n66_n67 {u T : ℕ} (hu : N66Bound u) (hT : N67Boun
     (reversal_lock_asymmetric hu hT n c nc noOct)
 
 /-- Parametric forcing bound from `N66Bound u` and `N857Bound C`:
-instantiates to `287` at `(54, 42)`, `286` at `(53, 42)` or `(54, 41)`, and `285` at `(53, 41)`. -/
+instantiates to `287` at `(54, 42)`. -/
 theorem forces_287_of_n66_n857 {u C : ℕ} (hu : N66Bound u) (hC : N857Bound C) :
     ForcesConvexNGon
       (min ((882 + 5 * u + 6 * (9 * C / 4)) / 6) ((28959 + 195 * u + 118 * (9 * C / 4)) / 177) + 2) 8 :=
   forces_of_asymmetric_bound (hybrid_asymmetric_of_n66_n67 hu (n67_of_n857 hC))
 
-/-! ### Headline Theorems (`ES(8) ≤ 287`, `H1 -> 289`, `Zero-SAT -> 326`, Future `286`) -/
+/-! ### Headline Theorems (`ES(8) ≤ 287`, `H1 -> 289`, `Zero-SAT -> 326`) -/
 
 theorem asymmetric_285_of_bounds (h66 : N66Bound 54) (h857 : N857Bound 42) :
     AsymmetricBound 285 :=
@@ -400,15 +400,5 @@ theorem forces_326_zero_sat : ForcesConvexNGon 326 8 :=
 
 theorem esNumber_326_zero_sat : esNumber 8 ≤ 326 :=
   esNumber_le_of_forces forces_326_zero_sat
-
-/-- **Next-Step Instantiations (`ES(8) ≤ 286`):**
-Dropping EITHER `N(8, 6, 6) ≤ 53` OR `N(8, 5, 7) ≤ 41` immediately yields `ForcesConvexNGon 286 8`. -/
-theorem forces_286_of_n66_53_n857_42 (h66 : N66Bound 53) (h857 : N857Bound 42) :
-    ForcesConvexNGon 286 8 :=
-  forces_287_of_n66_n857 h66 h857
-
-theorem forces_286_of_n66_54_n857_41 (h66 : N66Bound 54) (h857 : N857Bound 41) :
-    ForcesConvexNGon 286 8 :=
-  forces_287_of_n66_n857 h66 h857
 
 end ES8H3

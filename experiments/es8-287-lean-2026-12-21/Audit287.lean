@@ -18,8 +18,6 @@ import ES8H3.Verdicts287
 #check @ES8H3.forces_289_of_n66_texts
 #check @ES8H3.forces_326_zero_sat
 #check @ES8H3.esNumber_326_zero_sat
-#check @ES8H3.forces_286_of_n66_53_n857_42
-#check @ES8H3.forces_286_of_n66_54_n857_41
 
 #print axioms ES8H3.exact_708_reversal_lock_identity
 #print axioms ES8H3.reversal_lock_asymmetric
@@ -36,5 +34,3 @@ import ES8H3.Verdicts287
 #print axioms ES8H3.forces_289_of_n66_texts
 #print axioms ES8H3.forces_326_zero_sat
 #print axioms ES8H3.esNumber_326_zero_sat
-#print axioms ES8H3.forces_286_of_n66_53_n857_42
-#print axioms ES8H3.forces_286_of_n66_54_n857_41
