@@ -37,7 +37,7 @@
     \group_begin:
     \normalfont\ttfamily
     \tl_set:Nn \l_es_paper_code_tl {#1}
-    \regex_replace_all:nnN { ([a-z0-9]) ([A-Z]) } { \1 \c{allowbreak} \2 } \l_es_paper_code_tl
+    \regex_replace_all:nnN { ([a-z]) ([A-Z]) } { \1 \c{allowbreak} \2 } \l_es_paper_code_tl
     \tl_replace_all:Nnn \l_es_paper_code_tl {.} {.\allowbreak}
     \tl_replace_all:Nnn \l_es_paper_code_tl {/} {/\allowbreak}
     \tl_replace_all:Nnn \l_es_paper_code_tl {-} {-\allowbreak}
