@@ -1,0 +1,13 @@
+# Source this file in Bash. All import directories below are read-only inputs.
+: "${L13_WORK:?}" "${L13_PRIOR:?}"
+formal_legacy=${L13_LEGACY:?}
+formal_fv=${L13_FV:?}
+formal_legacy_path=${L13_OLD_PATH_FILE:?}
+formal_path=$(cat "$formal_legacy_path")
+# Lean selects one root per package. Choose the full legacy CompactChecker,
+# Residual32Bridge2650 and ErdosSzekeres trees before their partial December copies.
+export LEAN_PATH="$L13_WORK/olean:$formal_fv/olean:$formal_path"
+export LEAN_PATH="$LEAN_PATH:$formal_legacy/combined/links:$formal_legacy/n66-level15/build/olean"
+export LEAN_PATH="$LEAN_PATH:$formal_legacy/n66-l15-rows/build/olean"
+export LEAN_PATH="$LEAN_PATH:$L13_PRIOR/work_res116/olean:$L13_PRIOR/work_res117/olean"
+export LEAN_PATH="$LEAN_PATH:$L13_PRIOR/work_n857/olean:$L13_PRIOR/work_e3/olean"

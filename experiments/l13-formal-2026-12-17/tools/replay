@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+P=$(cd "$(dirname "$0")/.." && pwd)
+source "$P/tools/formal-env"
+replay="$P/../../archive/es7-2026-10-19/results/THMA20261201/tools/ReplayMod.lean"
+ulimit -s 65536
+mkdir -p "$L13_WORK/logs/replay"
+for mod in "$@"; do
+  dest="$L13_WORK/logs/replay/$mod.log"
+  lean -j1 -s65536 --run "$replay" "$mod" > "$dest.tmp" 2>&1 || { cat "$dest.tmp"; exit 1; }
+  rg -F "$mod constants " "$dest.tmp" | rg -F 'axioms #[] not-added(safe) [] unsafe/partial []'
+  mv "$dest.tmp" "$dest"
+done

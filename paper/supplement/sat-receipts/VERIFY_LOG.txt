@@ -1,0 +1,83 @@
+SAT evidence deposit verification, 2026-12-22T23:45:36Z
+Python 3.14.4. Zstandard 1.5.7. All timestamps below are UTC.
+
+Receipt export
+The exporter joined both uncompressed input hashes for every verdict row and checked the checker success records.
+5,185 exact cake_lpr lines, 629 complete Lean core checker lines and 4,556 exact streaming verdicts.
+All 4,556 original streaming lines matched their full expected syntax, input filename, CNF byte count and positive step count.
+Full original second lines were hashed without their line terminators. Both checkers have evidence for all 5,185 rows.
+For the eight shared rows, 8/8 CNFs and 8/8 LRATs matched the full digests represented in the dated transcript.
+SHA-256 of receipts.tsv              e67eea95a567bb0329915ea51cb49f5546da01dd2df0dfe983005e498dd8cc2c
+SHA-256 of second-line-details.tsv   ccfffc12db5ef8d70898bb7f34e3750bbf0d1851ed0a78fc62d4447713d30daa
+
+Ledger and receipt verification
+python3 verify_deposit.py
+Checked 5185 ordered ledger rows and the eight-cell diff. The reference differs in 0 date cells.
+Matched 5185 primary and 5185 second successes for 5178 distinct CNF/LRAT pairs.
+Counted 105 N66 cubes, 629 N66 rows, 416 L13 cubes and 4035 L13 rows.
+Matched 521 lrats, 4035 LratS, 628 leanlrat and 1 leanlrat2 receipts.
+Matched both digest prefixes and verdict text for eight N66 leaves at 2026-12-17T16:49:35Z.
+Checked printer records for 97/97 N66 and 416/416 L13 matches across 27751013614 DIMACS bytes.
+Exit 0.
+
+python3 verify_deposit.py --ledger verdicts.tsv --members descriptors.members.tsv
+The reference was the original public verdict ledger.
+Checked 5185 ordered ledger rows and the eight-cell diff. The reference differs in 8 date cells.
+Matched 5185 primary and 5185 second successes for 5178 distinct CNF/LRAT pairs.
+Counted 105 N66 cubes, 629 N66 rows, 416 L13 cubes and 4035 L13 rows.
+Matched 521 lrats, 4035 LratS, 628 leanlrat and 1 leanlrat2 receipts.
+Matched both digest prefixes and verdict text for eight N66 leaves at 2026-12-17T16:49:35Z.
+Checked printer records for 97/97 N66 and 416/416 L13 matches across 27751013614 DIMACS bytes.
+Checked 513 ordered external members totaling 908456809 descriptor bytes in the manifest.
+Exit 0.
+
+Applying verdicts.diff to the original ledger produced all 833,194 bytes of verdicts.corrected.tsv.
+The eight changed UTC dates were 2026-12-23 and are now 2026-12-17.
+SHA-256 of original ledger           a4830f19c6af6520a1b9919d9ea94f34a86fa21aa12ce867c26f56ff265015b4
+SHA-256 of corrected ledger          6e534b529b2eac4098c3f8e7e5ef8b9e7499e94a0569ae8f00e89a3f45dc2d64
+
+External archive
+513 regular members, one per indexed descriptor. All 513 unpacked lengths and SHA-256 values matched.
+N66 level-15 text files                97       371,041,951 bytes
+L13 binary sequences                  416       537,414,858 bytes
+All member payloads                   513       908,456,809 bytes
+Compressed descriptors.tar.zst                   75,994,684 bytes
+SHA-256 of descriptors.tar.zst        a14ca89adbbf9610277f4da01f759528973b6a930882b9227cc51894451dac52
+SHA-256 of descriptors.members.tsv    87e155bc825391a121606845aacf783e9c205790510f927e5bf97ae6b25e385d
+sha256sum -c SHA256SUMS returned OK for both files.
+
+Native printer runs
+2026-12-22T23:32:19Z to 2026-12-22T23:38:59Z, including archive creation and verification.
+CPU allocation 8–11, memory limit 4,096 MB, time limit 3,600 seconds, one Lean runtime thread per process.
+The execution unit recorded 400.176 seconds of wall time and 1,104.104 seconds of CPU time.
+Each exit status was zero. Every printed byte count and stdout SHA-256 matched the certified CNF.
+Printer      Invocation                  Matches      Mismatches    DIMACS bytes
+n66r15print  trim INDEX DESCRIPTOR         97/97                0    1,860,487,559
+n857print    13 cube INDEX DESCRIPTOR    416/416                0   25,890,526,055
+Total                                    513/513                0   27,751,013,614
+SHA-256 of n66r15print                65865b1e8e57dfe204ac8bbe3fa31cedb0e0cb6f52d6d53e1c7e69cf40104884
+SHA-256 of n857print                  86a781cc966c0af73ddf6dcd23989ef03d34786459d274fbdb4c4062b53cbbc2
+SHA-256 of printer-checks.tsv         9402641e722ac55b73e5b0435c5d2597cd4dd95624cd0d18d3bd39dc850873a9
+
+An additional run exercised the published verifier's live-printer interface with Python optimization enabled.
+python3 -O verify_deposit.py --members descriptors.members.tsv --descriptor-root . \
+  --n66-printer ./n66r15print --l13-printer ./n857print \
+  --id c15_oooooo_40o_52o_46o_44o_45o_39o --id hhhhh
+Matched 2 live printer outputs against the manifest and ledger.
+Exit 0.
+
+Negative controls using altered copies and Python optimization
+An altered CNF digest was rejected.
+An altered LRAT digest was rejected.
+A primary line with appended text was rejected.
+A truncated streaming verdict was rejected.
+A missing receipt row was rejected.
+An altered printer digest was rejected.
+An unrelated reference date was rejected.
+An altered full-line digest was rejected.
+A changed shared transcript was rejected.
+
+Publication checks
+GNU grep searched all nine public files for machine paths, host and account identifiers, email addresses and restricted project names.
+Files searched 9. Matching lines 0. Grep exit status 1.
+Total size of the nine uncompressed files 3,572,985 bytes. Publication limit 50,000,000 bytes.

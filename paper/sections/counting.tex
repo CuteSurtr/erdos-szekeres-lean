@@ -1,0 +1,742 @@
+\section{The bound \texorpdfstring{$\ES(8)\le 287$}{ES(8) <= 287}}\label{sec:h287}
+
+The counting argument bounds the size of an ordered configuration in terms of two capacities,
+$N(8;6,6)\le u$ and $N(8;6,7)\le T$. Theorems~\ref{sat:n66} and~\ref{sat:n857} of
+Section~\ref{sat:sec}, together with Theorem~\ref{fer:n67}, give $u=54$ and
+$T=\lfloor9\cdot42/4\rfloor=94$. The count uses neither an omission tree nor Baek's theorem.
+
+\begin{theorem}[Counting bound from two capacities]\label{h287:main}
+Let $u$ and $T$ be nonnegative integers with $N(8;6,6)\le u$ and $N(8;6,7)\le T$. Every ordered configuration of $n$ points with
+no $7$-cap and no convex octagon satisfies
+\[
+  177\,n\;\le\;28{,}959+195\,u+118\,T .
+\]
+\end{theorem}
+
+\begin{corollary}\label{h287:es287}
+Assume the $734$ unsatisfiability verdicts behind Theorem~\ref{sat:n66} and the $4{,}451$ verdicts behind
+Theorem~\ref{sat:n857}. Then $\ES(8)\le 287$: every set of $287$ points in general position in the plane contains
+eight points in convex position.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{sat:n66}, $N(8;6,6)\le 54$. By Theorem~\ref{sat:n857}, $N(8;5,7)\le 42$, so Theorem~\ref{fer:n67} gives
+$N(8;6,7)\le\lfloor 9\cdot 42/4\rfloor=94$. Theorem~\ref{h287:main} with $u=54$ and $T=94$ gives
+$177n\le 28{,}959+10{,}530+11{,}092=50{,}581$. Since $177\cdot 286=50{,}622>50{,}581$, we get $n\le 285$. Applying
+Corollary~\ref{geo:cor-rootforcing} (root deletion, Theorem~\ref{geo:rootdeletion}, with the empty-set case $N=0$
+immediate) at $Q=285$ shows that every octagon-free general-position set has at most $286$ points, and hence
+$\ES(8)\le 287$.
+\end{proof}
+
+\paragraph{Status.} The bound $\ES(8)\le287$ is Lean-checked modulo $5{,}185$ CERTIFIED verdicts.
+Two external checkers accepted each refutation. The argument has not been refereed.\footnote{Section~\ref{sec:lean}
+describes the checks and the project's kernel replay of all $845$ declarations in the seven new counting
+modules. The axiom audit reported only the three standard axioms.}
+
+\paragraph{Idea of the proof.} Three counts enter the proof.
+\begin{enumerate}
+\item \emph{Shifted rows and the sector budget.} The outgoing profile at each point $v$ has an $11$-letter
+  boundary word. The $\binom{11}{5}=462$ words form $126$ overlapping shifted rows. The points whose
+  words lie in a given row are in convex position, so there are at most $7$ such points.
+  The number of rows through a point depends on whether it starts a $7$-cup, a $6$-cap, both, or neither.
+  Counting incidences and comparing the sectors with $u$ and $T$ introduces three nonnegative
+  slack variables $\rho,\varepsilon,\delta$. Corollary~\ref{h287:budget} gives
+  \[6n+\rho+\varepsilon+5\delta=882+5u+6T.\]
+  At $u=54$ and $T=94$, the nonnegative slacks give $6n\le 1{,}716$, hence $n\le 286$ and $\ES(8)\le 288$.
+\item \emph{Exchange.} Counting incoming words in a balanced subconfiguration bounds $10T$ by
+  $490+8u+\ell+5\varepsilon+5\delta$, where $\ell$ is the number of distinct locks (Proposition~\ref{h287:exchange}).
+  The three-chain lemma (Lemma~\ref{geo:threechain}) forces the locks.
+\item \emph{Packing.} Every lock comes with an interval of at least five points of a fixed type. The same holds for the
+  mirror image $(x,y)\mapsto(-x,y)$ of the configuration, and the intervals of the two directions are disjoint
+  (Proposition~\ref{h287:packing}).
+\end{enumerate}
+Combining the two budget identities, the two exchange inequalities and the packing inequality cancels the lock
+counts and the two $\varepsilon$ terms. The remaining slack terms are nonnegative and give Theorem~\ref{h287:main}.
+
+\paragraph{Credit.} The $126$ shifted rows, the sector budget, the augmentation by locks, the exchange step and the
+packing of the lock intervals in one direction (at least five points per lock) follow the public repository
+\texttt{math-rsi}~\cite{MathRSI26}. There they serve a working bound $\ES(8)\le 294$ that its authors mark as
+unreviewed. This work adds three things: the capacities $54$ and $94$ as inputs; the mirror image together with the
+disjointness of the lock intervals of the two directions (Lemma~\ref{h287:twodir}); and complete proofs, checked in
+Lean. A keyword search of that repository found no counterpart of the two-direction step, but we did not read all of
+it. The state words go back to Schroeder's omission method~\cite{Sch26}; see Section~\ref{sec:omission}.
+
+\subsection{Conventions}\label{h287:conv}
+
+Throughout this section $X=(p_0,\dots,p_{n-1})$ is an ordered configuration. We identify each point
+with its index and use the signs $\chi(i,j,k)$ of Definition~\ref{geo:def-config}. We write $[r,s]$
+for the integer interval $\{r,\dots,s\}$. By Lemma~\ref{geo:consecutive}, the signs of consecutive
+triples determine whether a chain is a cup or a cap. An $8$-cup is a convex octagon.
+
+A cup \emph{starts} at its first vertex and \emph{ends} at its last vertex; likewise for caps. Every subset $Y\subseteq X$
+is again an ordered configuration, and a cup or cap of $Y$ is a cup or cap of $X$. We therefore apply the capacity
+hypotheses to subsets: if $Y$ has no $6$-cap, no $6$-cup and no convex octagon, then $|Y|\le u$; if $Y$ has no $6$-cap,
+no $7$-cup and no convex octagon, then $|Y|\le T$.
+
+Reflecting across the $y$-axis by $(x,y)\mapsto(-x,y)$ and reversing the indices gives the
+\emph{mirror image} $X'$. Write $v'=n-1-v$. By Proposition~\ref{geo:symmetry}, this map
+preserves cups and caps and exchanges their starting and ending vertices. For $i<j<k$,
+$\chi'(k',j',i')=\chi(i,j,k)$. If $X$ has no $7$-cap and no convex octagon, neither does $X'$.
+
+\emph{From now on, $X$ has no $7$-cap and no convex octagon, and $n=|X|$.} Two short facts are used repeatedly.
+
+\begin{lemma}[seams]\label{h287:seam}
+\begin{enumerate}
+\item[(a)] A point that ends a $7$-cup does not start a $6$-cap.
+\item[(b)] A point that ends a $6$-cap does not start a $7$-cup.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $a_1<\dots<a_6<t$ be a $7$-cup and $t<q<r_3<\dots<r_6$ a $6$-cap. If $\chi(a_6,t,q)=+$, then
+$a_1,\dots,a_6,t,q$ is an $8$-cup. If $\chi(a_6,t,q)=-$, then $a_6,t,q,r_3,\dots,r_6$ is a $7$-cap. Both are excluded.
+(b) Let $a_1<\dots<a_5<t$ be a $6$-cap and $t<w<w_3<\dots<w_7$ a $7$-cup. If $\chi(a_5,t,w)=-$, then
+$a_1,\dots,a_5,t,w$ is a $7$-cap. If $\chi(a_5,t,w)=+$, then $a_5,t,w,w_3,\dots,w_7$ is an $8$-cup.
+\end{proof}
+
+\subsection{Sectors and outgoing words}\label{h287:words}
+
+The letters $S,B,O$ denote local sets of vertices in this section.
+\begin{definition}[sectors]\label{h287:sectors}
+Let $S$ be the set of points that start a $7$-cup and $B$ the set of points that start a $6$-cap. Let
+$O=X\setminus(S\cup B)$. Write
+\[
+a=|S\setminus B|,\qquad z=|B\setminus S|,\qquad b=|S\cap B|,\qquad p=|O|,\qquad\text{so } n=a+z+b+p .
+\]
+\end{definition}
+
+For an outgoing diagram, start with the whole box and cross out the cells weakly above and to the right
+of each label on an edge leaving $v$. The cells left over form $\operatorname{Out}(v)$. The incoming
+diagrams used later in Section~\ref{h287:exchangesec} are built by filling downwards from incoming labels.
+
+For $u<v$ let $F_-(u,v)$ and $F_+(u,v)$ be the largest $k$ such that some $k$-cap, respectively $k$-cup, starts with the two
+points $u,v$. Then $2\le F_-(u,v)\le 6$, since there is no $7$-cap, and $2\le F_+(u,v)\le 7$, since there is no
+$8$-cup.
+
+\begin{definition}[outgoing labels and states]\label{h287:outlabel}
+For $u<v$ the \emph{outgoing label} is
+$\lambda(u,v)=(\lambda_1,\lambda_2)=\bigl(7-F_-(u,v),\;8-F_+(u,v)\bigr)\in[1,5]\times[1,6]$. The \emph{outgoing state}
+of a point $v$ is
+\[
+\operatorname{Out}(v)=\{\,z\in[1,5]\times[1,6]\;:\;\text{no } w>v \text{ has } \lambda(v,w)\le z\,\},
+\]
+where $\le$ is the componentwise order.
+\end{definition}
+
+The outgoing state $\operatorname{Out}(v)$ is a down-set of $[1,5]\times[1,6]$. Its \emph{outgoing profile}
+is the antitone height function $h_v:[1,5]\to[0,6]$, where
+$h_v(\alpha)=\max\{\beta\in[0,6]:\beta=0\text{ or }(\alpha,\beta)\in\operatorname{Out}(v)\}$.
+Thus $(\alpha,\beta)\in\operatorname{Out}(v)$ exactly when $\beta\le h_v(\alpha)$. The
+\emph{outgoing word} $\omega(v)\in\{\mathsf R,\mathsf D\}^{11}$ is the Ferrers boundary word of this profile
+in the $5\times6$ box (Definition~\ref{fer:word}). It has five letters $\mathsf R$ and six letters $\mathsf D$, indexed by
+positions $0,\dots,10$. Let $\operatorname{pos}(v)\subseteq\{0,\dots,10\}$ be the set of positions of the letters
+$\mathsf R$, so $|\operatorname{pos}(v)|=5$. Let $X_v(m)$ be the number of letters $\mathsf R$ among the first $m$ letters. By
+the diagonal rule (Proposition~\ref{fer:diagonal}), for $1\le\alpha\le 5$ and $1\le\beta\le 6$,
+\begin{equation}\label{h287:diag}
+  (\alpha,\beta)\in\operatorname{Out}(v)\iff h_v(\alpha)\ge\beta\iff X_v(\alpha+6-\beta)\ge\alpha .
+\end{equation}
+
+\begin{lemma}[growth and separation]\label{h287:outsep}
+\begin{enumerate}
+\item[(a)] If $u<v<w$ and $\chi(u,v,w)=-$, then $\lambda_1(u,v)<\lambda_1(v,w)$. If $\chi(u,v,w)=+$, then
+  $\lambda_2(u,v)<\lambda_2(v,w)$.
+\item[(b)] If $u<v$ and $\lambda(u,v)=(\alpha,\beta)$, then $(\alpha,\beta)\in\operatorname{Out}(v)\setminus\operatorname{Out}(u)$.
+  Equivalently, with $m=\alpha+6-\beta\in[1,10]$, we have $X_u(m)<\alpha\le X_v(m)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Suppose $\chi(u,v,w)=-$. Put $u$ in front of a longest cap starting with $v,w$. The result is a cap, since its first
+consecutive triple $(u,v,w)$ is $-$. So $F_-(u,v)\ge F_-(v,w)+1$, that is, $\lambda_1(u,v)<\lambda_1(v,w)$. The cup case
+is the same with $F_+$.
+(b) Taking $w=v$ in the definition shows $\lambda(u,v)\notin\operatorname{Out}(u)$. If $\lambda(u,v)\notin\operatorname{Out}(v)$,
+some $w>v$ has $\lambda(v,w)\le\lambda(u,v)$ in both coordinates. This contradicts (a), whichever sign $\chi(u,v,w)$ has.
+The second form is \eqref{h287:diag}, applied at $u$ and at $v$.
+\end{proof}
+
+\begin{lemma}[corner letters]\label{h287:corners}
+For every point $v$: the first letter of $\omega(v)$ is $\mathsf D$ (that is, $0\notin\operatorname{pos}(v)$) if and only if
+$v\in B$. The last letter of $\omega(v)$ is $\mathsf R$ (that is, $10\in\operatorname{pos}(v)$) if and only if $v\in S$.
+\end{lemma}
+
+\begin{proof}
+The boundary path starts at the top-left corner $(0,6)$. Its first step goes right exactly when $h_v(1)=6$, that is,
+when $(1,6)\in\operatorname{Out}(v)$. Since $\lambda_1(v,w)=7-F_-(v,w)\ge1$, this holds exactly when there is no $w>v$ with $F_-(v,w)=6$.
+Thus the path starts with $\mathsf R$ exactly when $v$ starts no $6$-cap, and with $\mathsf D$ exactly when it starts one.
+
+The path ends at $(5,0)$. Its last step goes right exactly when $h_v(5)=0$, that is, when $(5,1)\notin\operatorname{Out}(v)$.
+This holds exactly when some $w>v$ has $\lambda(v,w)\le(5,1)$, that is, $\lambda_2(v,w)=1$, which means $F_+(v,w)=7$. So
+the last letter is $\mathsf R$ exactly when $v$ starts a $7$-cup.
+\end{proof}
+
+\subsection{Convexity of a shifted row}\label{h287:rowlemma}
+
+A shifted row is a family of boundary words obtained from a common set of interior positions $\Gamma$.
+Example~\ref{access:row-example} lists one such family in the outgoing box. We prove the row lemma for a
+general box so that Section~\ref{h287:exchangesec} can also use it for incoming words in a $5\times5$ box.
+
+\begin{lemma}[Convexity of a shifted row]\label{h287:row}
+Let $A,B\ge 1$ and let $Y$ be an ordered configuration. Each point $v\in Y$ carries a word
+$\omega(v)\in\{\mathsf R,\mathsf D\}^{A+B}$ with exactly $A$ letters $\mathsf R$; write $X_v(m)$ and $\operatorname{pos}(v)$ as
+above. Each pair $u<v$ carries a label $(\alpha,\beta)\in[1,A]\times[1,B]$. Assume:
+\begin{enumerate}
+\item[(i)] \textup{(separation)} if $u<v$ have label $(\alpha,\beta)$ and $m=\alpha+B-\beta$, then $X_u(m)<\alpha\le X_v(m)$;
+\item[(ii)] \textup{(growth)} if $u<v<w$ and $\chi(u,v,w)=-$, then the first coordinate of the label of $(u,v)$ is smaller
+  than that of $(v,w)$; if $\chi(u,v,w)=+$, the same holds for the second coordinates.
+\end{enumerate}
+Let $\Gamma\subseteq\{1,\dots,A+B-2\}$ with $|\Gamma|=A-1$, and let
+\[
+  \mathcal R_\Gamma=\{\,v\in Y:\ \Gamma\subseteq\operatorname{pos}(v)\ \text{ or }\ \operatorname{pos}(v)\subseteq\Gamma\cup\{0,A+B-1\}\,\}.
+\]
+Then $\mathcal R_\Gamma$ is in convex position. In particular $|\mathcal R_\Gamma|\le 7$ if $Y$ has no convex octagon.
+\end{lemma}
+
+\begin{proof}
+Put $e=A+B-1$, the last position. Because $|\operatorname{pos}(v)|=A=|\Gamma|+1$, the condition
+$\Gamma\subseteq\operatorname{pos}(v)$ means $\operatorname{pos}(v)=\Gamma\cup\{j\}$ for some $j\in\{0,\dots,e\}\setminus\Gamma$.
+We call these words \emph{red}. The condition $\operatorname{pos}(v)\subseteq\Gamma\cup\{0,e\}$ means
+$\operatorname{pos}(v)=(\Gamma\cup\{0,e\})\setminus\{k\}$ for some $k\in\Gamma\cup\{0,e\}$; we call these \emph{blue}. The words
+$\Gamma\cup\{0\}$ and $\Gamma\cup\{e\}$ are both red and blue.
+
+For $1\le m\le e$ put $\gamma(m)=|\Gamma\cap[1,m-1]|$ and write $[P]$ for the indicator of $P$.
+In a red word the extra position $j$ contributes just when $j<m$. In a blue word the prefix includes
+position $0$ and excludes position $e$, and the missing position $k$ must be subtracted if $k<m$. Thus
+\[
+  X_v(m)=\gamma(m)+[\,j<m\,]\ \text{ for red } \Gamma\cup\{j\},\qquad X_v(m)=\gamma(m)+1-[\,k<m\,]\ \text{ for blue }(\Gamma\cup\{0,e\})\setminus\{k\}.
+\]
+So $X_v(m)\in\{\gamma(m),\gamma(m)+1\}$ for every $v\in\mathcal R_\Gamma$. Let
+$\Delta(v)=\{m\in[1,e]:X_v(m)=\gamma(m)+1\}$. Then $\Delta(v)=[j+1,e]$ for red $v$ and $\Delta(v)=[1,k]$ for blue $v$. In
+particular $\Delta=\varnothing$ for the word $\Gamma\cup\{e\}$ and $\Delta=[1,e]$ for the word $\Gamma\cup\{0\}$.
+
+Now let $u<v$ in $\mathcal R_\Gamma$ have label $(\alpha,\beta)$ and put $m=\alpha+B-\beta\in[1,e]$. By (i),
+$\gamma(m)\le X_u(m)<\alpha\le X_v(m)\le\gamma(m)+1$. Hence
+\begin{equation}\label{h287:rowedge}
+  m\in\Delta(v)\setminus\Delta(u),\qquad \alpha=\gamma(m)+1,\qquad \beta=\gamma(m)+1+B-m .
+\end{equation}
+Both $\alpha$ and $\beta$ are functions of $m$. As $m$ increases, $\alpha$ is nondecreasing, and $\beta$ is
+nonincreasing because $\beta(m+1)-\beta(m)=[m\in\Gamma]-1\le 0$.
+
+\emph{First and last points.} If $\operatorname{pos}(v)=\Gamma\cup\{e\}$, then $\Delta(v)=\varnothing$, so by \eqref{h287:rowedge} no
+$u<v$ lies in $\mathcal R_\Gamma$; that is, $v$ is the first point of $\mathcal R_\Gamma$. Likewise, a point with
+$\operatorname{pos}(v)=\Gamma\cup\{0\}$ has $\Delta=[1,e]$ and is the last point. Consequently every \emph{interior} point of $\mathcal R_\Gamma$, that is, every point other than its first and last points, is red only, with
+$j\in[1,e-1]\setminus\Gamma$, or blue only, with $k\in\Gamma$. A row need not contain either of the two words shared by both colors.
+
+\emph{Red interior points are lower.} Let $u<v<w$ in $\mathcal R_\Gamma$ with $v$ red, $\Delta(v)=[j+1,e]$. Let $m$ belong
+to the pair $(u,v)$ and $m'$ to the pair $(v,w)$. Then $m\in\Delta(v)$ gives $m>j$, and $m'\notin\Delta(v)$ gives $m'\le j$.
+So $m'<m$, and the first coordinate of the label of $(u,v)$, namely $\gamma(m)+1$, is at least that of $(v,w)$, namely
+$\gamma(m')+1$. By (ii) the triple is not a cap triple, so $\chi(u,v,w)=+$.
+
+\emph{Blue interior points are upper.} If $v$ is blue with $\Delta(v)=[1,k]$, the same reasoning gives $m\le k<m'$, so the
+second coordinate of the label of $(u,v)$ is at least that of $(v,w)$. By (ii), $\chi(u,v,w)=-$.
+
+If $|\mathcal R_\Gamma|\le 3$, then $\mathcal R_\Gamma$ is in convex position trivially (any set of at most $2$ points is
+in convex position, and any $3$ points of the ordered configuration $Y$ are noncollinear). For $|\mathcal R_\Gamma|\ge 4$,
+every interior point $v$ of $\mathcal R_\Gamma$ has the same sign $\chi(u,v,w)$ for all $u<v<w$ in $\mathcal R_\Gamma$,
+so Proposition~\ref{geo:lowerupper} shows that $\mathcal R_\Gamma$ is in convex position.
+\end{proof}
+
+\begin{example}\label{access:row-example}
+Take $A=5$, $B=6$ and $\Gamma=\{2,4,6,8\}$. The eleven words of the row, written as strings of letters at positions
+$0,\dots,10$, are the seven red words $\Gamma\cup\{j\}$ with $j\in\{0,1,3,5,7,9,10\}$ and the four further blue words
+$(\Gamma\cup\{0,10\})\setminus\{k\}$ with $k\in\Gamma$. For instance $j=0$ gives
+$\mathsf{RDRDRDRDRDD}$, which can only be the last point of the row; $j=10$ gives $\mathsf{DDRDRDRDRDR}$, which can
+only be the first; $j=3$ gives the red interior word $\mathsf{DDRRRDRDRDD}$; and $k=4$ gives the blue interior word
+$\mathsf{RDRDDDRDRDR}$.
+\end{example}
+
+\subsection{The shifted rows and the bound for \texorpdfstring{$B\setminus S$}{B \textbackslash{} S}}\label{h287:rows}
+
+\begin{proposition}[shifted rows]\label{h287:rows882}
+$n+5a+4z\le 882$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{h287:outsep}, the outgoing words and labels satisfy the hypotheses of the row lemma with $A=5$, $B=6$.
+There are $\binom{9}{4}=126$ sets $\Gamma\subseteq\{1,\dots,9\}$ with $|\Gamma|=4$, and each row $\mathcal R_\Gamma$ has at
+most $7$ points. Hence $\sum_\Gamma|\mathcal R_\Gamma|\le 882$.
+
+Fix a point $v$ and let $P=\operatorname{pos}(v)$ and $P^\circ=P\cap\{1,\dots,9\}$. We count the rows that contain $v$,
+using Lemma~\ref{h287:corners}.
+\begin{itemize}
+\item If $v\in S\cap B$, then $0\notin P$ and $10\in P$, so $|P^\circ|=4$. Both conditions defining the row mean
+  $\Gamma=P^\circ$: one row.
+\item If $v\in O$, then $0\in P$ and $10\notin P$; again one row, $\Gamma=P^\circ$.
+\item If $v\in S\setminus B$, then $0,10\in P$ and $|P^\circ|=3$. The condition $\Gamma\subseteq P$ is impossible, and
+  $P\subseteq\Gamma\cup\{0,10\}$ means $P^\circ\subseteq\Gamma$: six rows.
+\item If $v\in B\setminus S$, then $0,10\notin P$ and $|P|=5$. The condition $\Gamma\subseteq P$ gives five rows, and
+  $P\subseteq\Gamma\cup\{0,10\}$ is impossible: five rows.
+\end{itemize}
+Summing over $v$ gives $\sum_\Gamma|\mathcal R_\Gamma|=b+p+6a+5z=n+5a+4z$.
+\end{proof}
+
+\begin{lemma}\label{h287:zT}
+$z\le T$.
+\end{lemma}
+
+\begin{proof}
+We first show that $B\setminus S$ contains no $6$-cup. Let $x_1<\dots<x_6$ be a $6$-cup inside $B\setminus S$. Since
+$x_6\in B$, there is a $6$-cap $x_6<r_2<\dots<r_6$. If $\chi(x_5,x_6,r_2)=+$, then $x_1,\dots,x_6,r_2$ is a $7$-cup and
+$x_1\in S$, a contradiction. Otherwise $x_5,x_6,r_2,\dots,r_6$ is a $7$-cap. So $B\setminus S$ has no $6$-cup, no
+$7$-cap and no convex octagon. Its reflection in the $x$-axis (Proposition~\ref{geo:symmetry}) has no $6$-cap, no $7$-cup and
+no convex octagon, so $|B\setminus S|\le N(8;6,7)\le T$.
+\end{proof}
+
+Define the first two slacks
+\[
+  \rho=882-n-5a-4z\ \ge 0,\qquad \varepsilon=T-z\ \ge 0 .
+\]
+
+\subsection{Locks and the sector budget}\label{h287:locks}
+
+The third slack $\delta$ measures how far the sectors $S\cap B$ and $O$ fall short of the capacities $u$ and $T$. To
+define it, one deals with the points of $S\cap B$ that also end a $6$-cup. For these, the three-chain lemma
+(Lemma~\ref{geo:threechain}) applies. In the form used here it reads:
+\emph{if $x_1<\dots<x_5<s$ is a $6$-cup, $s<q<r_3<\dots<r_6$ is a $6$-cap and $s<a_2<\dots<a_6<t$ is a $7$-cup, then $t=q$.}
+
+\begin{definition}[Lock owners]\label{h287:owners}
+The \emph{lock owners} form the set $K$ of points of $S\cap B$ that end a $6$-cup.
+\end{definition}
+
+\begin{lemma}[locks]\label{h287:lock}
+For every $s\in K$ there is a unique point $q=\operatorname{lock}(s)>s$ with these properties: every $7$-cup that starts at
+$s$ ends at $q$; every $6$-cap that starts at $s$ has $q$ as its second point; and $s$ starts at least one $7$-cup
+ending at $q$ and at least one $6$-cap with second point $q$.
+\end{lemma}
+
+\begin{proof}
+Fix a $6$-cup ending at $s$, a $7$-cup $s,\dots,t_0$ (as $s\in S$) and a $6$-cap $s,q_0,\dots$ (as $s\in B$). The
+three-chain lemma gives $t_0=q_0=:q$. Any $7$-cup $s,\dots,t$ satisfies $t=q_0$ by the lemma applied with the cap
+$s,q_0,\dots$. Any $6$-cap $s,y,\dots$ satisfies $y=t_0$ by the lemma applied with the cup $s,\dots,t_0$.
+\end{proof}
+
+Let $L=\{\operatorname{lock}(s):s\in K\}$ be the set of \emph{locks} and $\ell=|L|$. Since a lock ends a $7$-cup,
+Lemma~\ref{h287:seam}(a) gives
+\begin{equation}\label{h287:LB}
+  L\cap B=\varnothing .
+\end{equation}
+For $q\in L$ let the \emph{latest owner} $s_q$ be the largest $s\in K$ with $\operatorname{lock}(s)=q$. Let $V_q$ be the set of
+points $v$ that are the sixth point of some $7$-cup $s_q,a_2,\dots,a_5,v,q$ from $s_q$ to $q$. Lemma~\ref{h287:lock}
+shows $V_q\neq\varnothing$.
+
+\begin{lemma}[penultimate points]\label{h287:penult}
+Let $q\in L$ and $v\in V_q$.
+\begin{enumerate}
+\item[(a)] $v$ starts a $6$-cap with second point $q$; in particular $v\in B$.
+\item[(b)] Every $6$-cap that starts at $v$ has second point $q$.
+\item[(c)] $v\notin S$.
+\item[(d)] The sets $V_q$, $q\in L$, are pairwise disjoint.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $s_q,a_2,a_3,a_4,a_5,v,q$ be a $7$-cup and $s_q,q,r_3,\dots,r_6$ a $6$-cap.
+(a) If $\chi(v,q,r_3)=+$, then $s_q,a_2,\dots,a_5,v,q,r_3$ is an $8$-cup. So $\chi(v,q,r_3)=-$, and $v,q,r_3,\dots,r_6$ is a
+$6$-cap.
+(b) Let $v,y,y_3,\dots,y_6$ be a $6$-cap. If $\chi(a_5,v,y)=-$, then $a_5,v,y,y_3,\dots,y_6$ is a $7$-cap. So
+$\chi(a_5,v,y)=+$, and $s_q,a_2,\dots,a_5,v,y$ is a $7$-cup starting at $s_q$. By Lemma~\ref{h287:lock} it ends at $q$, so
+$y=q$.
+(c) Suppose $v\in S$. By (a), $v\in B$, and $v$ ends the $6$-cup $s_q,a_2,\dots,a_5,v$, so $v\in K$. By (a) and
+Lemma~\ref{h287:lock}, $\operatorname{lock}(v)=q$. But $v>s_q$, which contradicts the choice of $s_q$ as the latest owner.
+(d) If $v\in V_q\cap V_{q'}$, then (a) for $q$ gives a $6$-cap from $v$ with second point $q$, and (b) for $q'$ forces
+$q=q'$.
+\end{proof}
+
+Let $V=\bigcup_{q\in L}V_q$. Define the two \emph{ordinary domains}
+\[
+  I=(S\cap B)\setminus K,\qquad Y=(O\cup K\cup V)\setminus L .
+\]
+
+\begin{lemma}\label{h287:domains}
+$|I|\le u$ and $|Y|\le T$.
+\end{lemma}
+
+\begin{proof}
+\emph{$I$ has no $6$-cap}: a $6$-cap inside $I$ ends at a point of $I\subseteq S$, which contradicts
+Lemma~\ref{h287:seam}(b). \emph{$I$ has no $6$-cup}: the last point of such a cup would lie in $K$. So $|I|\le u$.
+
+\emph{$Y$ has no $6$-cap.} Let $v,y,\dots$ be a $6$-cap inside $Y$. Then $v\in B$, so $v\notin O$. If $v\in K$, then
+$y=\operatorname{lock}(v)\in L$ by Lemma~\ref{h287:lock}. If $v\in V_q$, then $y=q\in L$ by Lemma~\ref{h287:penult}(b).
+Both contradict $y\in Y$, because $Y\cap L=\varnothing$.
+
+\emph{$Y$ has no $7$-cup.} Let $v,\dots,t$ be a $7$-cup inside $Y$. Then $v\in S$, so $v\notin O$, and
+$v\notin V\subseteq B\setminus S$ by Lemma~\ref{h287:penult}. If $v\in K$, then $t=\operatorname{lock}(v)\in L$, again a
+contradiction. So $|Y|\le T$.
+\end{proof}
+
+\begin{proposition}[deficit identity]\label{h287:deficit}
+Let
+\[
+  \delta=(u-|I|)+(T-|Y|)+\sum_{q\in L}\bigl(|V_q|-1\bigr)+|L\setminus O| .
+\]
+Each summand is nonnegative, and $u+T=b+p+\delta$.
+\end{proposition}
+
+\begin{proof}
+Non-negativity follows from Lemma~\ref{h287:domains} and $V_q\ne\varnothing$. The sets $O$, $K$ and $V$ are pairwise
+disjoint: $K,V\subseteq B$, $O\cap B=\varnothing$, $K\subseteq S$ and $V\cap S=\varnothing$. By \eqref{h287:LB},
+$L\cap(K\cup V)=\varnothing$. Hence
+\[
+|Y|=|O|+|K|+|V|-|L\cap O|=p+|K|+\sum_{q\in L}\bigl(|V_q|-1\bigr)+|L|-|L\cap O| ,
+\]
+using Lemma~\ref{h287:penult}(d). Together with $|I|=b-|K|$ this gives
+\[
+|I|+|Y|=b+p+\sum_{q\in L}\bigl(|V_q|-1\bigr)+|L\setminus O| ,
+\]
+and adding $(u-|I|)+(T-|Y|)$ to both sides gives the claim.
+\end{proof}
+
+\begin{corollary}[sector budget]\label{h287:budget}
+$6n+\rho+\varepsilon+5\delta=882+5u+6T$. In particular $n\le\lfloor(882+5u+6T)/6\rfloor$.
+\end{corollary}
+
+\begin{proof}
+From $n=a+z+b+p$, $z=T-\varepsilon$ and $b+p=u+T-\delta$ we get $a=n-2T-u+\varepsilon+\delta$. Substitute this and
+$z=T-\varepsilon$ into $n+5a+4z+\rho=882$.
+\end{proof}
+
+\begin{remark}
+With $u=54$ and $T=94$, Corollary~\ref{h287:budget} alone gives $n\le 286$, hence $\ES(8)\le 288$
+(\lean{ES8H3.esNumber\_eight\_le\_288}). The rest of the section removes one more point.
+\end{remark}
+
+\subsection{The exchange inequality}\label{h287:exchangesec}
+
+\paragraph{Incoming words of balanced configurations.} Let $Z$ be a balanced configuration
+(Definition~\ref{geo:def-junction}) with $m=|Z|$. For $u<v$ in $Z$, the ending ranks of
+Definition~\ref{geo:def-config} satisfy $2\le E_\pm(u,v)\le6$. Write
+$\mu(u,v)=(E_-(u,v)-1,\,E_+(u,v)-1)\in[1,5]^2$. The incoming state of $v$ is
+$\operatorname{In}(v)=\{z\in[1,5]^2:z\le\mu(u,v)\text{ for some }u<v\}$
+(Definition~\ref{omission:def-incoming}). On a cap triple $u<v<w$, appending $w$ to a longest cap ending
+with $u,v$ gives $E_-(v,w)>E_-(u,v)$. Appending $w$ on a cup triple gives the corresponding cup
+inequality. Thus $\mu$ satisfies growth condition (ii) of the row lemma. For $u<v$, $\mu(u,v)$
+belongs to $\operatorname{In}(v)$ by definition, and growth excludes it from $\operatorname{In}(u)$.
+The incoming word $\omega_{\mathrm{in}}(v)$ encodes the boundary of this state in the $5\times5$ box.
+Its positions are $0,\dots,9$. In Section~\ref{omission:states}, $\pi(v)$ is the catalog index of the
+state's profile. The diagonal rule gives separation (i) with $A=B=5$. As in Lemma~\ref{h287:corners},
+the corner letters record chain endings. In particular,
+position $0$ carries $\mathsf R$ if and only if $v$ ends a $6$-cup, and position $9$ carries $\mathsf D$ if and only if $v$
+ends a $6$-cap.
+
+For a balanced $Z$ define
+\[
+  \mathrm{EN}(Z),\ \mathrm{EB}(Z),\ \mathrm{SB}(Z)
+\]
+as the sets of points that end neither a $6$-cup nor a $6$-cap, that end both, and that start both, respectively.
+
+\begin{lemma}[balanced exception bound]\label{h287:balexc}
+If $Z$ is balanced and $N(8;6,6)\le u$, then $5|Z|+4\,|\mathrm{EN}(Z)\setminus\mathrm{SB}(Z)|\le 490+8u$.
+\end{lemma}
+
+\begin{proof}
+Apply the row lemma with $A=B=5$ to the incoming words of a balanced configuration $W$. The $\binom84=70$ rows
+$\Gamma\subseteq\{1,\dots,8\}$, $|\Gamma|=4$, have at most $7$ points each. We count the rows through a point $v$ with
+$P=\operatorname{pos}(\omega_{\mathrm{in}}(v))$ and $P^\circ=P\cap\{1,\dots,8\}$, exactly as in Proposition~\ref{h287:rows882}:
+\begin{itemize}
+\item $0\in P$, $9\in P$ ($v$ ends a $6$-cup but no $6$-cap): $|P^\circ|=3$, five rows;
+\item $0\notin P$, $9\notin P$ ($v$ ends a $6$-cap but no $6$-cup): $|P^\circ|=5$, five rows;
+\item $v\in\mathrm{EN}(W)$ or $v\in\mathrm{EB}(W)$: $|P^\circ|=4$, one row.
+\end{itemize}
+So $5|W|-4|\mathrm{EN}(W)|-4|\mathrm{EB}(W)|\le 490$.
+
+Apply this to the mirror image $W=Z'$. Then $\mathrm{EB}(Z')$ corresponds to $\mathrm{SB}(Z)$, and $\mathrm{EN}(Z')$ corresponds
+to the points of $Z$ that start neither a $6$-cup nor a $6$-cap. Neither $\mathrm{EN}(Z)$ nor $\mathrm{EN}(Z')$ contains a
+$6$-cup or a $6$-cap, since the last point of such a chain would end it. So both have at most $u$ points, and
+$5|Z|\le 490+4u+4|\mathrm{SB}(Z)|$.
+
+Finally $\mathrm{SB}(Z)\subseteq\mathrm{EN}(Z)$. Suppose $v$ starts a $6$-cup $v,w,\dots$ and a $6$-cap $v,w',\dots$, and ends a
+$6$-cup $x_1,\dots,x_5,v$. If $\chi(x_5,v,w')=+$, then $x_1,\dots,x_5,v,w'$ is a $7$-cup. Otherwise
+$x_5,v,w',\dots$ is a $7$-cap. Both are impossible in $Z$. Symmetrically, $v$ ends no $6$-cap. Hence
+$|\mathrm{SB}(Z)|=|\mathrm{EN}(Z)|-|\mathrm{EN}(Z)\setminus\mathrm{SB}(Z)|\le u-|\mathrm{EN}(Z)\setminus\mathrm{SB}(Z)|$. Substitute this.
+\end{proof}
+
+\paragraph{The minimum-slope partition.} Assume $n\ge 2$. For each point $v$ choose a point $\nu(v)\ne v$ that minimizes
+the slope of the segment $p_vp_{\nu(v)}$. This is Schroeder's partition (Theorem~\ref{geo:partition}; to avoid clashes
+with the locks $L$ and the residual bound $R$, we write $\nu,\mathrm{Up},\mathrm{Down},J,H,D$ here for the objects
+$m,U,L,G,H,R$ of Theorem~\ref{geo:partition}). Let
+$\mathrm{Up}=\{v:\nu(v)>v\}$ and $\mathrm{Down}=\{v:\nu(v)<v\}$. For $a<b<c$, let $x_a$ be
+the $x$-coordinate of $p_a$ and $\operatorname{sl}(a,b)$ the slope of $p_ap_b$.
+Equation~\eqref{geo:eq-slope-orient} gives
+\[
+\orient(p_a,p_b,p_c)=(x_b-x_a)(x_c-x_b)\bigl(\operatorname{sl}(b,c)-\operatorname{sl}(a,b)\bigr).
+\]
+General position now gives the two extension properties below.
+\begin{itemize}
+\item if $\nu(s)<s<w$, then $\chi(\nu(s),s,w)=+$;
+\item if $w<r<\nu(r)$, then $\chi(w,r,\nu(r))=-$.
+\end{itemize}
+Let $J$ be the set of points of $\mathrm{Up}$ that end a $6$-cup lying in $\mathrm{Up}$ and start a $5$-cap lying in
+$\mathrm{Up}$. Put $H=\mathrm{Down}\cup J$ and $D=\mathrm{Up}\setminus J$, so that $X=H\sqcup D$.
+
+\begin{lemma}[partition facts]\label{h287:pf}
+\begin{enumerate}
+\item[(a)] No point of $\mathrm{Down}$ starts a $7$-cup.
+\item[(b)] Every point of $J$ ends a $6$-cup and starts a $6$-cap.
+\item[(c)] $\mathrm{Up}$, and hence $D$, contains no $6$-cap.
+\item[(d)] $H\cap S\subseteq K$, and therefore $S\setminus B\subseteq D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $s\in\mathrm{Down}$ starts a $7$-cup $s,w,\dots$, then $\chi(\nu(s),s,w)=+$ and $\nu(s),s,w,\dots$ is an $8$-cup.
+(b) Let $s,b_2,r_3,r_4,r_5$ be a $5$-cap in $\mathrm{Up}$. Since $r_5\in\mathrm{Up}$, we have
+$\chi(r_4,r_5,\nu(r_5))=-$, so $s,b_2,r_3,r_4,r_5,\nu(r_5)$ is a $6$-cap.
+(c) The same extension turns a $6$-cap inside $\mathrm{Up}$ into a $7$-cap.
+(d) If $s\in H\cap S$, then $s\notin\mathrm{Down}$ by (a), so $s\in J$. By (b), $s\in B$ and $s$ ends a $6$-cup, so
+$s\in K$. Hence a point of $S\setminus B$ is not in $H$.
+\end{proof}
+
+\begin{proposition}[exchange]\label{h287:exchange}
+If $n\ge 2$, then $10\,T\le 490+8u+\ell+5\varepsilon+5\delta$.
+\end{proposition}
+
+\begin{proof}
+We will form a balanced set $Z$ by removing certain lock endpoints. For each endpoint removed, we will
+exhibit a distinct point counted by $\mathrm{EN}(Z)\setminus\mathrm{SB}(Z)$, so that
+Lemma~\ref{h287:balexc} controls the cost of removing it. The set in which a chain must lie matters:
+$K$ was defined using chains in $X$, whereas $M$ below uses a cup lying in $D$.
+
+Let $G^*=H\cap S$, $E_0=D\setminus S$, and let $M$ be the set of points of $D\cap S\cap B$ that end a $6$-cup lying
+entirely in $D$. Then $G^*\subseteq K$ by Lemma~\ref{h287:pf}(d), and $M\subseteq K$ by definition.
+
+\emph{Step 1: $n\le |H|+|E_0|+|M|+a+u$.} We have $D=E_0\sqcup(D\cap S)$, and $D\cap S=(S\setminus B)\sqcup(D\cap S\cap B)$ by
+Lemma~\ref{h287:pf}(d). The set $A_D=(D\cap S\cap B)\setminus M$ contains no $6$-cap, by Lemma~\ref{h287:pf}(c). It
+contains no $6$-cup either: the last point of such a cup would belong to $M$. So $|A_D|\le u$ and
+$|D|\le|E_0|+a+u+|M|$.
+
+\emph{Step 2: the balanced set $Z$.} Let $L_0=\operatorname{lock}(G^*\cup M)\subseteq L$ and $Z=(H\cup E_0\cup M)\setminus L_0$. Since
+$H$, $E_0$ and $M$ are pairwise disjoint, $|H|+|E_0|+|M|\le|Z|+|L_0|$. Three facts about $Z$ follow:
+\begin{itemize}
+\item $Z\cap S\subseteq G^*\cup M$, because $E_0\cap S=\varnothing$.
+\item $Z$ has no $7$-cup. A $7$-cup $v_1,\dots,v_7$ inside $Z$ has $v_1\in Z\cap S\subseteq G^*\cup M$, so
+  $v_7=\operatorname{lock}(v_1)\in\operatorname{lock}(G^*\cup M)=L_0$; but $Z\cap L_0=\varnothing$.
+\item $G^*\cup M\subseteq Z$. These points lie in $K\subseteq B$, and $L_0\cap B=\varnothing$ by \eqref{h287:LB}.
+\end{itemize}
+Hence $Z$ is balanced.
+
+\emph{Step 3: $|L_0|\le|\mathrm{EN}(Z)\setminus\mathrm{SB}(Z)|$.} For $q\in L_0$ let $s(q)$ be the smallest point of $G^*\cup M$
+with lock $q$; then $q\mapsto s(q)$ is injective. Fix $q$ and $s=s(q)\in Z$. This choice uses the earliest eligible owner in $G^*\cup M$.
+The later interval argument uses the latest owner $s_q$ in $K$. The following three facts concern $s(q)$.
+\begin{itemize}
+\item \emph{$s$ ends no $6$-cup of $Z$.} Let $x_1<\dots<x_5<s$ be such a cup. By Lemma~\ref{h287:lockfacts}(F1) below (its proof uses only Lemma~\ref{h287:lock}),
+  $\chi(x_5,s,q)=+$. So $x_1,\dots,x_5,s,q$ is a $7$-cup, and $x_1\in Z\cap S\subseteq G^*\cup M$ has lock $q$ with
+  $x_1<s$. This contradicts the minimality of $s$.
+\item \emph{$s$ ends no $6$-cap} at all, by Lemma~\ref{h287:seam}(b), since $s\in S$.
+\item \emph{$s$ starts no $6$-cap of $Z$.} Its second point would be $\operatorname{lock}(s)=q\notin Z$.
+\end{itemize}
+So $s\in\mathrm{EN}(Z)\setminus\mathrm{SB}(Z)$.
+
+\emph{Step 4.} By Lemma~\ref{h287:balexc} and Step 3, $5|Z|+4|L_0|\le 490+8u$. With Steps 1 and 2,
+\[
+5n\le 5|Z|+5|L_0|+5a+5u\le 490+13u+|L_0|+5a\le 490+13u+\ell+5a .
+\]
+Substitute $a=n-2T-u+\varepsilon+\delta$ from the proof of Corollary~\ref{h287:budget}.
+\end{proof}
+
+\subsection{Lock intervals in two directions}\label{h287:packsec}
+
+\begin{lemma}[Orientation signs around a lock]\label{h287:lockfacts}
+Let $s\in K$ and $q=\operatorname{lock}(s)$.
+\begin{enumerate}
+\item[(F1)] $\chi(x,s,q)=+$ for every $x<s$.
+\item[(F2)] $\chi(s,q,t)=-$ for every $t>q$.
+\item[(F3)] $\chi(s,x,q)=+$ for every $x$ with $s<x<q$.
+\item[(F4)] $\chi(x,q,t)=-$ for every $x$ with $s<x<q$ and every $t>q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix a $6$-cap $s,q,r_3,\dots,r_6$, a $7$-cup $s,a_2,\dots,a_6,q$ and a $6$-cup $x_1,\dots,x_5,s$.
+(F1) If $\chi(x,s,q)=-$, then $x,s,q,r_3,\dots,r_6$ is a $7$-cap.
+(F2) By (F1), $\chi(x_5,s,q)=+$. If $\chi(s,q,t)=+$, then $x_1,\dots,x_5,s,q,t$ is an $8$-cup.
+(F3) If $\chi(s,x,q)=-$, then $x$ is not a point of the $7$-cup and lies above its chord $sq$. By Proposition~\ref{geo:cupcap}(2),
+the $7$-cup together with $x$ is in convex position, a convex octagon.
+(F4) If $\chi(x,q,t)=+$, then $\chi(s,x,q)=\chi(x,q,t)=+$ by (F3), and Lemma~\ref{geo:consecutive} gives
+$\chi(s,q,t)=+$, contrary to (F2).
+\end{proof}
+
+\begin{lemma}[lock intervals]\label{h287:interval}
+Let $s\in K$, $q=\operatorname{lock}(s)$, and $s\le v<q$.
+\begin{enumerate}
+\item[(a)] $v\in B$.
+\item[(b)] Every $7$-cup that starts at $v$ ends at $q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $v=s$ this holds by definition. For $v>s$, fix a $6$-cap $s,q,r_3,\dots,r_6$ starting at $s$; its second point is
+$q$ by Lemma~\ref{h287:lock}. (F4) with $x=v$ and $t=r_3$ gives $\chi(v,q,r_3)=-$, so $v,q,r_3,\dots,r_6$ is a $6$-cap.
+(b) Let $v,\dots,t$ be a $7$-cup with $t\ne q$. If $t<q$, then $t\in B$ by (a), although $t$ ends a $7$-cup; this
+contradicts Lemma~\ref{h287:seam}(a). If $t>q$, then $\chi(v,q,t)=-$, by (F2) if $v=s$ and by (F4) if $v>s$. So $q$ is not a
+point of the cup and lies above its chord, and Proposition~\ref{geo:cupcap}(2) gives a convex octagon.
+\end{proof}
+
+For $q\in L$ let $I_q=\{v:s_q<v<q\}$ be the open \emph{lock interval}, and let $W=\bigcup_{q\in L}I_q$.
+
+\begin{lemma}[five points per lock]\label{h287:five}
+The intervals $I_q$, $q\in L$, are pairwise disjoint, and each contains at least five points of $B\setminus S$. Hence
+$5\ell\le|W\cap(B\setminus S)|$.
+\end{lemma}
+
+\begin{proof}
+Let $q\ne q'$ in $L$, and suppose $v\in I_q\cap I_{q'}$ with, say, $s_q\le s_{q'}$. Then $s_q\le s_{q'}<v<q$, so by
+Lemma~\ref{h287:interval}(b), applied to $s_q$, the $7$-cup from $s_{q'}$ to $q'$ ends at $q$. So $q'=q$.
+
+A $7$-cup from $s_q$ to $q$ has seven distinct points, so $q\ge s_q+6$. The positions used for the count are the five immediate predecessors of $q$ in $X$. Hence the points $q-5,\dots,q-1$ lie in
+$I_q$. Each lies in $B$ by Lemma~\ref{h287:interval}(a). None lies in $S$: by Lemma~\ref{h287:interval}(b), a $7$-cup
+starting at $v\in[q-5,q-1]$ would end at $q$ and so have at most $q-v+1\le 6$ points.
+\end{proof}
+
+\paragraph{The mirror image.} Everything above applies to the mirror image $X'$. Translated back to the indices of $X$,
+we write $S'$ for the points that \emph{end} a $7$-cup, $B'$ for those that end a $6$-cap, $O'=X\setminus(S'\cup B')$,
+and $a',z',b',p',\rho',\varepsilon',\delta',L',\ell'$ for the quantities of $X'$. A lock of $X'$ with its latest owner
+gives two points $\bar q<\bar s$ of $X$. The point $\bar s$ ends a $7$-cup, ends a $6$-cap and starts a $6$-cup; every
+$7$-cup that ends at $\bar s$ starts at $\bar q$. The reflected facts needed below are F1, F3, F4 and Lemma~\ref{h287:interval}(a), all written in the original left-to-right order.
+\begin{itemize}
+\item[(F1$'$)] $\chi(\bar q,\bar s,y)=+$ for $y>\bar s$;
+\item[(F3$'$)] $\chi(\bar q,x,\bar s)=+$ for $\bar q<x<\bar s$;
+\item[(F4$'$)] $\chi(t,\bar q,x)=-$ for $t<\bar q<x<\bar s$;
+\item[(a$'$)] every $v$ with $\bar q<v\le\bar s$ lies in $B'$.
+\end{itemize}
+For each mirror lock $\bar q$ and the vertex $\bar s$ corresponding to its latest owner in $X'$, write $I'_{\bar q}=\{v:\bar q<v<\bar s\}$ for its open mirror lock interval, and let $W'$ be the union of these intervals. Lemma~\ref{h287:five} for $X'$ gives
+$5\ell'\le|W'\cap(B'\setminus S')|$. Lemma~\ref{h287:seam} gives the two \emph{seams} $S'\cap B=\varnothing$ and
+$S\cap B'=\varnothing$.
+
+\begin{lemma}[two-direction disjointness]\label{h287:twodir}
+$W\cap W'=\varnothing$.
+\end{lemma}
+
+\begin{proof}
+Let $w\in I_q\cap I'_{\bar q}$ and write $s=s_q$, so that $s<w<q$ and $\bar q<w<\bar s$.
+
+\emph{$q\le\bar s$.} Otherwise $s<w<\bar s<q$, so $\bar s\in B$ by Lemma~\ref{h287:interval}(a). But $\bar s\in S'$, and
+$S'\cap B=\varnothing$.
+
+\emph{$s\le\bar q$.} Otherwise $\bar q<s<w<\bar s$, so $s\in B'$ by (a$'$). But $s\in S$, and $S\cap B'=\varnothing$.
+
+Thus $s\le\bar q<w<q\le\bar s$. The two intervals can be read on the same axis:
+\[
+\begin{array}{c@{\quad}ccccc}
+   &s&\bar q&w&q&\bar s\\
+\text{forward}&\text{owner}&&\text{inside}&\text{lock}&\\
+\text{reflected}&&\text{lock}&\text{inside}&&\text{owner}
+\end{array}
+\]
+The two left endpoints may coincide, as may the two right endpoints. Let $s,q,r_3,\dots$ be a $6$-cap
+from $s$, so $r_3>q$, and let $x_5<s$ be the fifth point of a $6$-cup ending at $s$.
+\begin{itemize}
+\item \emph{$s=\bar q$ and $q=\bar s$.} (F2) gives $\chi(s,q,r_3)=-$, while (F1$'$) with $y=r_3>\bar s$ gives
+  $\chi(\bar q,\bar s,r_3)=+$.
+\item \emph{$s<\bar q$ and $q=\bar s$.} (F4) with $x=\bar q$ and $t=r_3$ gives $\chi(\bar q,q,r_3)=-$, while (F1$'$) gives
+  $\chi(\bar q,\bar s,r_3)=+$.
+\item \emph{$s=\bar q$ and $q<\bar s$.} (F1) gives $\chi(x_5,s,q)=+$, while (F4$'$) with $t=x_5<\bar q$ and the point $q\in I'_{\bar q}$ gives $\chi(x_5,\bar q,q)=-$.
+\item \emph{$s<\bar q$ and $q<\bar s$.} (F4) with $x=\bar q$ and $t=\bar s$ gives $\chi(\bar q,q,\bar s)=-$, while (F3$'$)
+  with the point $q\in I'_{\bar q}$ gives $\chi(\bar q,q,\bar s)=+$.
+\end{itemize}
+Each case is a contradiction.
+\end{proof}
+
+\begin{proposition}[packing]\label{h287:packing}
+$12(\ell+\ell')+\varepsilon+\varepsilon'+2u\le 4T+\delta+\delta'$.
+\end{proposition}
+
+\begin{proof}
+Write $BS=B\setminus S$ and $BS'=B'\setminus S'$, so $|BS|=z$ and $|BS'|=z'$. By Lemmas~\ref{h287:five} and~\ref{h287:twodir},
+\[
+5\ell+5\ell'\le|W\cap BS|+|W'\cap BS'|\le|BS\cup BS'| .
+\]
+\emph{Seam bounds.} We claim $BS\setminus BS'\subseteq O'$ and $S\cap B\subseteq O'$. A point of $B$ is not in $S'$, by the seam
+$S'\cap B=\varnothing$. Let $v\in BS\setminus BS'$. Then $v\notin S'$, and $v\notin B'\setminus S'=BS'$, so $v\notin B'$;
+hence $v\in O'$. A point of $S\cap B$ is neither in $S'$ (it is in $B$) nor in $B'$ (it is in $S$, and $S\cap B'=\varnothing$).
+Since $BS\setminus BS'\subseteq B\setminus S$ is disjoint from $S\cap B$, both sets fit disjointly into $O'$, so
+$|BS\cup BS'|=|BS'|+|BS\setminus BS'|\le z'+p'-b$. Symmetrically, $|BS\cup BS'|\le z+p-b'$.
+
+Adding, and using $p=u+T-b-\delta$ (Proposition~\ref{h287:deficit}), $z=T-\varepsilon$ and their mirror versions,
+\[
+10(\ell+\ell')\le 4T+2u-2b-2b'-\varepsilon-\varepsilon'-\delta-\delta' .
+\]
+Finally $b=|I|+|K|\ge(u-\delta)+\ell$, because $u-|I|\le\delta$ and $\operatorname{lock}$ maps $K$ onto $L$. Likewise
+$b'\ge u-\delta'+\ell'$. Substituting gives the claim.
+\end{proof}
+
+\subsection{The final count}\label{h287:proof}
+
+\begin{proof}[Proof of Theorem~\ref{h287:main}]
+For $n\le1$ the claimed inequality follows from $u,T\ge0$. Suppose $n\ge2$. For $X$ and its mirror image $X'$,
+Corollary~\ref{h287:budget} gives the two budget identities
+\begin{align*}
+  6n+\rho+\varepsilon+5\delta &= 882+5u+6T,\\
+  6n+\rho'+\varepsilon'+5\delta' &= 882+5u+6T.
+\end{align*}
+Propositions~\ref{h287:exchange} and~\ref{h287:packing} give the other three relations
+\begin{align*}
+  \sigma  &:= 490+8u+\ell+5\varepsilon+5\delta-10T \ge 0,\\
+  \sigma' &:= 490+8u+\ell'+5\varepsilon'+5\delta'-10T \ge 0,\\
+  \tau    &:= 4T+\delta+\delta'-12(\ell+\ell')-\varepsilon-\varepsilon'-2u \ge 0 .
+\end{align*}
+The coefficient $12$ of the lock counts in the packing inequality fixes the multiplier of the two exchange
+slacks. Their combined contribution with $\tau$ then has coefficient $5\cdot12-1=59$ on each of
+$\varepsilon,\varepsilon'$, fixing the budget multiplier. Take $59$ times the sum of the two budget identities, then add $12(\sigma+\sigma')+\tau$. The variables $\ell,\ell'$,
+$\varepsilon,\varepsilon'$ cancel, and $\delta,\delta'$ keep coefficient $59\cdot5-12\cdot5-1=234$ on the left. The
+result is the identity
+\[
+708\,n+59(\rho+\rho')+234(\delta+\delta')+12(\sigma+\sigma')+\tau=115{,}836+780\,u+472\,T .
+\]
+The other terms on the left are nonnegative. Hence $708n\le115{,}836+780u+472T$.
+Dividing by $4$ gives Theorem~\ref{h287:main}.
+\end{proof}
+
+\begin{remark}[alternative capacity inputs]\label{h287:other}
+Theorem~\ref{h287:main} is stated for any valid capacity bounds $u$ and $T$.
+The classical cups-caps theorem (Theorem~\ref{geo:cupscaps}) gives $N(8;6,6)\le\binom84=70$
+and $N(8;6,7)\le\binom94=126$. The Lean proofs count distinct incoming words
+(\lean{ES8H3.n66\_classical}, \lean{ES8H3.n67\_classical}).
+One can also bound $T$ from $u$ alone. In a configuration counted by $N(8;6,7)$, each word
+$\mathrm{path}(4,5,h_v)$ of Theorem~\ref{fer:n67} has five letters $\mathsf D$.
+For each of the nine positions, select the vertices with $\mathsf D$ in that position.
+Theorem~\ref{fer:word-deletion} gives each selected set a $(4,4)$-admissible assignment after deleting
+the prescribed letter. Lemma~\ref{fer:chain-free} excludes $6$-caps and $6$-cups in that set.
+Since each vertex is selected five times and each selected set has at most $u$ vertices,
+$5n\le9u$ and $N(8;6,7)\le\lfloor9u/5\rfloor$ (\lean{ES8H3.n67\_of\_n66}).
+\end{remark}
+
+\subsection{Correspondence with the Lean development}\label{h287:leanmap}
+
+The table pairs the statements of the counting argument with their Lean declarations. Module names
+refer to \texttt{experiments/\allowbreak{}es8-\allowbreak{}287-\allowbreak{}lean-\allowbreak{}2026-\allowbreak{}12-\allowbreak{}21/\allowbreak{}ES8\allowbreak{}H3/\allowbreak{}} unless a library path is given.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.42\textwidth}p{0.53\textwidth}@{}}
+\hline
+statement & Lean declaration (file)\\
+\hline
+sectors $S,B,O$ & \lean{srcCup7}, \lean{srcCap6}, \lean{sectorO} (OutgoingDiagram)\\
+labels, states, words; Lemma~\ref{h287:outsep} & \lean{outLabel}, \lean{OutState}, \lean{outWord}, \lean{outWord\_admissible}\\
+Lemma~\ref{h287:corners} & \lean{outBit\_zero\_iff}, \lean{outBit\_ten\_iff}\\
+row lemma, $A=5,B=6$ & \lean{row\_triple\_red}, \lean{row\_triple\_blue}, \lean{row\_card\_le\_seven}\\
+Proposition~\ref{h287:rows882} & \lean{shifted\_rows\_bound}\\
+Lemma~\ref{h287:zT} & \lean{card\_B\_sdiff\_S\_le}\\
+Lemma~\ref{h287:seam} & \lean{not\_srcCap6\_of\_endCup7}, \lean{not\_srcCup7\_of\_endCap6} (SectorDeficit)\\
+three-chain lemma & \lean{ErdosSzekeres.Omission.ThreeChain.three\_chain}\\
+Lemmas~\ref{h287:lock}, \ref{h287:penult} & \lean{exists\_unique\_lock}, \lean{lockSet\_disjoint\_B}, \lean{penult\_props}, \lean{penultSet\_pairwiseDisjoint}\\
+Lemma~\ref{h287:domains}, Proposition~\ref{h287:deficit} & \lean{domainI\_card\_le}, \lean{domainY\_card\_le}, \lean{exact\_sector\_deficit\_identity}\\
+Corollary~\ref{h287:budget} & \lean{exact\_budget\_identity}\\
+incoming words, Lemma~\ref{h287:balexc} & \lean{inWord55\_admissible}, \lean{bal\_row\_card\_le\_seven}, \lean{balanced\_row\_sum\_bound}, \lean{balanced\_exception\_bound} (BalancedException)\\
+Lemma~\ref{h287:pf} & \lean{seven\_cup\_start\_not\_lower}, \lean{junction\_chains} (Omission/Partition), \lean{residual\_no\_six\_cap} (Omission/SlopePartition)\\
+Proposition~\ref{h287:exchange} & \lean{universal\_exchange\_bound} (BalancedException)\\
+Lemmas~\ref{h287:lockfacts}--\ref{h287:five} & \lean{lock\_fact\_F1}--\lean{lock\_fact\_F4}, \lean{lock\_interval\_subset\_B}, \lean{lock\_interval\_cup7\_end}, \lean{five\_mul\_lockSet\_le} (LockDisjoint)\\
+mirror image, seams & \lean{horizReflect} (HorizReflect); \lean{seam\_S'\_disjoint\_B}, \lean{seam\_S\_disjoint\_B'} (LockDisjoint)\\
+Lemma~\ref{h287:twodir}, Proposition~\ref{h287:packing} & \lean{lockUnion\_disjoint\_rev}, \lean{reversal\_lock\_collision\_bound} (LockDisjoint)\\
+final identity & \lean{exact\_708\_reversal\_lock\_identity}, \lean{reversal\_lock\_asymmetric} (Verdicts287)\\
+Corollary~\ref{h287:es287} & \lean{esNumber\_287\_of\_texts} (four verdict families)\\
+capacity form of Corollary~\ref{h287:es287} & \lean{esNumber\_eight\_le\_287} (two capacity bounds)\\
+\hline
+\end{tabular}
+\end{center}
+
+The Lean development proves the seven-point bounds used here for the outgoing $5\times6$ rows and the incoming $5\times5$ rows under their respective avoidance hypotheses. Lemma~\ref{h287:row} above proves row convexity for arbitrary positive $A,B$. The formal proofs differ in three places. First,
+Lean proves the convexity of eight selected row points with the positive-cycle criterion
+of Lemma~\ref{geo:lem-poscycle} (\lean{hasConvexNGon\_of\_positive\_cycle}). Second, for the outgoing rows Lean obtains the sign rule for interior points by a case analysis through word deletion
+(\lean{L13.WordDeletion.delete\_prescribed}). For the incoming rows, \texttt{Balanced\allowbreak{}Exception} uses the prefix argument of Lemma~\ref{h287:row}. Third, Lean proves Lemma~\ref{h287:zT} by word deletion at the first and last
+positions rather than by the direct argument given here. The hypotheses \lean{N66Bound}, \lean{N67Bound} and \lean{N857Bound} are exactly
+$N(8;6,6)\le u$, $N(8;6,7)\le T$ and $N(8;5,7)\le C$, with the cap length written first.

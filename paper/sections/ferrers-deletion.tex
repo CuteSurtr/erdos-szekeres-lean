@@ -1,0 +1,657 @@
+\section{Ferrers word deletion and capacity bounds}
+\label{fer:sec}
+
+This section presents the Ferrers word-deletion method and uses it to deduce two capacity bounds from an upper bound $N(8;5,7)\le C$:
+\begin{enumerate}
+  \item[(a)] $N(8;6,7)\le \lfloor 9C/4\rfloor$ (Theorem~\ref{fer:n67}), which yields $N(8;6,7)\le 94$ at $C=42$ (Theorem~\ref{sat:n857}) and enters the proof of $\ES(8)\le 287$ (Section~\ref{sec:h287});
+  \item[(b)] every residual configuration has at most $\lfloor 9C/4\rfloor + 22$ points (Theorem~\ref{fer:residual}), which yields $116$ at $C=42$ and enters the proof of $\ES(8)\le 300$ (Section~\ref{sec:composition}).
+\end{enumerate}
+
+We use the ordered configurations of Definition~\ref{geo:def-config}, the consecutive-triple criterion
+(Lemma~\ref{geo:consecutive}) and the reflections of Proposition~\ref{geo:symmetry}.
+For the residual bound, recall that a residual configuration has no $6$-cap, no convex octagon and no
+vertex that ends a $6$-cup and starts a $5$-cap. The formal counterparts of the capacity bounds are
+listed in Section~\ref{sec:lean}.
+
+Let $d$ assign to each pair $u<v$ a label $d(u,v)=(d_1(u,v),d_2(u,v))$ in
+$\{1,\dots,A\}\times\{1,\dots,B\}$. Write $I(v)$ for the incoming state of
+Definition~\ref{omission:def-incoming}. Its Ferrers profile $h_v:\{1,\dots,A\}\to\{0,\dots,B\}$ gives
+the column heights denoted by $f_a(v)$ in Sections~\ref{sec:omission}--\ref{sat:sec}. Thus
+\[
+  h_v(a) := \max\bigl(\{0\}\cup\{b\in\{1,\dots,B\} : (a,b)\in I(v)\}\bigr).
+\]
+The profile is antitone, and a grid cell $(a,b)$ belongs to $I(v)$ exactly when $h_v(a)\ge b$.
+If $d_1$ increases strictly along cap triples and $d_2$ increases strictly along cup triples, then each pair
+$u<v$ satisfies $d(u,v)\in I(v)\setminus I(u)$ by Lemma~\ref{omission:separation}
+(\lean{ErdosSzekeres.Omission.StateInterface.incoming\_admissible}).
+
+\subsection{Ferrers boundary words and the diagonal membership rule}
+\label{fer:boundary}
+
+Read the boundary of a Ferrers diagram in an $A\times B$ rectangle from $(0,B)$ to $(A,0)$.
+Write $R$ for a unit step to the right and $D$ for a unit step down. The word positions are
+$0,\dots,A+B-1$. The columns are $1,\dots,A$ and the rows $1,\dots,B$. The height $h(a)$ of column $a$ lies between $0$ and $B$.
+A cut of length $m$ is immediately before the letter at position $m$ when that letter exists.
+
+\begin{definition}[Ferrers boundary word]
+\label{fer:word}
+Let $A,B\in\mathbb{N}$ and let $h:\{1,\dots,A\}\to\{0,\dots,B\}$ be antitone.
+The \emph{Ferrers boundary word} $\mathrm{path}(A,B,h)\in\{R,D\}^*$ is defined by recursion on $A$:
+\begin{align*}
+  \mathrm{path}(0,B,h) &:= D^B,\\
+  \mathrm{path}(A+1,B,h) &:= D^{B-h(1)}\, R\, \mathrm{path}\bigl(A,\,h(1),\,h^+\bigr),
+\end{align*}
+where $h^+:\{1,\dots,A\}\to\{0,\dots,h(1)\}$ is the shifted profile $h^+(a):=h(a+1)$.
+\end{definition}
+
+Here $R$ and $D$ are the right and down steps written $\mathsf R$ and $\mathsf D$ in Section~\ref{sec:h287}.
+Geometrically, $\mathrm{path}(A,B,h)$ traces the northeast boundary of the Ferrers diagram $\{(a,b)\in\{1,\dots,A\}\times\{1,\dots,B\} : b\le h(a)\}$ from $(0,B)$ to $(A,0)$: it drops $B-h(1)$ steps to height $h(1)$, crosses column $1$ by one step $R$, drops $h(1)-h(2)$ steps, crosses column $2$, and so on, ending with $h(A)$ downward steps after the last $R$.
+
+For any word $s\in\{R,D\}^*$ and any integer cut $m\ge 0$ (measuring the length of the prefix before the cut), define the prefix right-count and suffix down-count (\lean{L13.WordDeletion.x}, \lean{L13.WordDeletion.y}):
+\[
+  X_s(m) := \#_R(s[0..m-1]),\qquad Y_s(m) := \#_D(s[m..|s|-1]),
+\]
+where $s[0..m-1]$ is the prefix of $s$ of length $\min(m,|s|)$ and $s[m..|s|-1]$ is the complementary suffix obtained by dropping the first $m$ letters.
+
+\begin{lemma}[Step counts]
+\label{fer:boundary-counts}
+If $h:\{1,\dots,A\}\to\{0,\dots,B\}$ is antitone, then $\mathrm{path}(A,B,h)$ contains exactly $A$ letters $R$ and $B$ letters $D$, and therefore has length $A+B$.
+\end{lemma}
+
+\begin{proof}
+We induct on $A$ for all $B$ and $h$ simultaneously.
+For $A=0$, $\mathrm{path}(0,B,h)=D^B$ has $0$ letters $R$ and $B$ letters $D$.
+For $A+1$, the shifted profile $h^+$ is antitone and maps $\{1,\dots,A\}$ into $\{0,\dots,h(1)\}$, because $h^+(a)=h(a+1)\le h(1)$ for every $1\le a\le A$ by antitonicity (when $A=0$ the domain of $h^+$ is empty and there is nothing to check).
+By the induction hypothesis, $\mathrm{path}(A,h(1),h^+)$ has $A$ letters $R$ and $h(1)$ letters $D$.
+Prepending $D^{B-h(1)}R$ (with $B-h(1)\ge 0$ since $h(1)\le B$) adds one $R$ and $B-h(1)$ letters $D$, giving $A+1$ letters $R$ and $(B-h(1))+h(1)=B$ letters $D$.
+\end{proof}
+
+\begin{lemma}[Right-step positions]
+\label{fer:prefix-right}
+Let $h:\{1,\dots,A\}\to\{0,\dots,B\}$ be antitone.
+For every column $1\le a\le A$ and every integer $m\ge 0$,
+\[
+  X_{\mathrm{path}(A,B,h)}(m) \ge a \iff (a-1)+B-h(a) < m.
+\]
+In particular, the $a$-th right step of $\mathrm{path}(A,B,h)$ occupies the $0$-based position $(a-1)+B-h(a)$.
+\end{lemma}
+
+\begin{proof}
+First observe that for any integer $d\ge 0$, any word $t\in\{R,D\}^*$, and any $m\ge 0$,
+\begin{equation}
+\label{fer:x-step}
+  X_{D^d R\, t}(m) =
+  \begin{cases}
+    0 & \text{if } m\le d,\\
+    1 + X_t\bigl(m-(d+1)\bigr) & \text{if } m>d
+  \end{cases}
+\end{equation}
+(\lean{L13.Boundary.x\_step}), since the first $d$ letters are all $D$ and the letter at $0$-based index $d$ is $R$.
+
+We now prove the equivalence by induction on $A$, quantifying over all $B,h,a,m$.
+For $A=0$, the hypothesis $1\le a\le 0$ is vacuous.
+Assume the claim for $A$, and consider $\mathrm{path}(A+1,B,h)=D^d R\,\mathrm{path}(A,h(1),h^+)$, where $d=B-h(1)\ge 0$ and $h^+(j)=h(j+1)$.
+If $a=1$, then by~\eqref{fer:x-step} we have $X_{D^d R\,\mathrm{path}(A,h(1),h^+)}(m)\ge 1$ if and only if $m>d=(1-1)+B-h(1)$.
+If $a=a'+1$ with $1\le a'\le A$, note that $h(a'+1)\le h(1)\le B$ by antitonicity.
+If $m\le d$, then on the left $X_{\mathrm{path}(A+1,B,h)}(m)=0<a'+1$, while on the right
+\[
+  m \le B-h(1) \le a'+B-h(a'+1) = (a-1)+B-h(a),
+\]
+so both sides are false.
+If $m>d$, then by~\eqref{fer:x-step} and the induction hypothesis applied to $(A,h(1),h^+,a',m-(d+1))$,
+\begin{align*}
+  X_{\mathrm{path}(A+1,B,h)}(m) \ge a'+1
+  &\iff X_{\mathrm{path}(A,h(1),h^+)}\bigl(m-(d+1)\bigr) \ge a'\\
+  &\iff (a'-1)+h(1)-h(a'+1) < m-(B-h(1)+1).
+\end{align*}
+Since $h(a'+1)\le h(1)\le B$ and $m\ge B-h(1)+1$, adding $B-h(1)+1$ to both sides yields $a'+B-h(a'+1)<m$, i.e., $(a-1)+B-h(a)<m$.
+\end{proof}
+
+\begin{proposition}[Diagonal membership rule]
+\label{fer:diagonal}
+Let $h:\{1,\dots,A\}\to\{0,\dots,B\}$ be antitone.
+For every cell $(a,b)$ with $1\le a\le A$ and $1\le b\le B$ (and in fact $0\le b\le B$),
+\[
+  h(a) \ge b \iff X_{\mathrm{path}(A,B,h)}(a+B-b) \ge a.
+\]
+\end{proposition}
+
+\begin{proof}
+Set $m=a+B-b$ in Lemma~\ref{fer:prefix-right}:
+\[
+  X_{\mathrm{path}(A,B,h)}(a+B-b) \ge a \iff (a-1)+B-h(a) < a+B-b.
+\]
+Because $h(a)\le h(1)\le B$ and $b\le B$, both subtractions are nonnegative, and the right-hand inequality rearranges in $\mathbb{Z}$ to $b-1<h(a)$, which is equivalent to $h(a)\ge b$.
+\end{proof}
+
+We also record two immediate evaluations of the leading letters in the $4\times 6$ box (\lean{L13.Boundary.first}, \lean{L13.Boundary.second\_of\_high}): if $h(1)\le 6$, then the letter at position $0$ of $\mathrm{path}(4,6,h)$ is $R$ if and only if $h(1)=6$ (otherwise $6-h(1)\ge 1$ so the word begins with $D$); and if $h(1)=h(2)=6$, then $\mathrm{path}(4,6,h)$ begins with $RR$.
+
+Figure~\ref{geo:fig-ferrers} illustrates the diagonal rule.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig3_ferrers.tex}
+  \caption{A Ferrers diagram in a $5\times 6$ box ($h=(5,5,3,2,0)$), its boundary word in $\{R,D\}^{11}$, and the diagonal membership rule.}
+  \label{geo:fig-ferrers}
+\end{figure}
+
+\subsection{Simultaneous Ferrers word deletion}
+\label{fer:word-deletion-sec}
+
+Imagine placing the boundary words one under another. Choose positions where every word has the same
+letter and strike out those positions in every word. The vertices and the order of the other letters stay
+in place. A common $R$ need not cross the same grid column in different diagrams, as
+Example~\ref{fer:ex-4x5} illustrates. The argument allows adjacent deleted positions and either endpoint. The theorem shows that the shortened words still satisfy the separation and growth conditions in the smaller rectangle.
+
+\begin{definition}[Slots, full words, shortened words, and cuts]
+\label{fer:slots}
+Let $V$ be a vertex set.
+A \emph{slot} over $V$ (\lean{Slot}) is either a \emph{fixed slot} $\mathrm{fixed}(c)$ carrying a prescribed letter $c\in\{R,D\}$, or a \emph{kept slot} $\mathrm{keep}(f)$ carrying a vertex-dependent letter $f:V\to\{R,D\}$.
+Given a list of slots $w=(s_0,\dots,s_{L-1})$ over $V$ and a vertex $v\in V$:
+\begin{itemize}
+  \item the \emph{full word} $\mathrm{word}(w,v)\in\{R,D\}^L$ (\lean{word}) has $r$-th letter $c$ if $s_r=\mathrm{fixed}(c)$ and $f(v)$ if $s_r=\mathrm{keep}(f)$;
+  \item the \emph{shortened word} $\mathrm{short}(w,v)\in\{R,D\}^{L'}$ is obtained from $\mathrm{word}(w,v)$ by deleting every fixed slot and retaining the letters of all kept slots in order. Here $L'$ is the number of kept slots.
+\end{itemize}
+Write $r_{\mathrm{fix}}(w):=\#\{r : s_r=\mathrm{fixed}(R)\}$ and $d_{\mathrm{fix}}(w):=\#\{r : s_r=\mathrm{fixed}(D)\}$ (\lean{fixed}).
+For every cut $m\in\{0,\dots,L\}$ (counting the first $m$ slots $w[0..m-1]$), define:
+\begin{align*}
+  \mathrm{cut}(w,m) &:= \#\{0\le r<m : s_r\text{ is kept}\},\\
+  p(w,m) &:= \#\{0\le r<m : s_r=\mathrm{fixed}(R)\},\\
+  q(w,m) &:= \#\{m\le r<L : s_r=\mathrm{fixed}(D)\}.
+\end{align*}
+\end{definition}
+
+Note that $\mathrm{cut}(w,m)$ and $p(w,m)$ are prefix counts (hence nondecreasing in $m$), whereas $q(w,m)$ is a suffix count (hence nonincreasing in $m$).
+Similarly, for any word $s\in\{R,D\}^*$, $X_s(m)$ is nondecreasing in $m$ and $Y_s(m)$ is nonincreasing in $m$ (\lean{prefix\_mono}, \lean{suffix\_anti}).
+
+\begin{definition}[Admissible word assignment]
+\label{fer:admissible}
+Let $V$ be a set equipped with a binary relation $\prec$ and two ternary relations $\mathrm{Cap},\mathrm{Cup}\subseteq V^3$, and let $A,B\in\mathbb{N}$.
+A pair $(s,\ell)$ consisting of a word map $s:V\to\{R,D\}^*$ and a pair-label map $\ell:V\times V\to\mathbb{N}\times\mathbb{N}$ is \emph{$(A,B)$-admissible} if:
+\begin{enumerate}
+  \item[(i)] (\emph{Fixed step counts}) For every $v\in V$, $s(v)$ has exactly $A$ letters $R$ and $B$ letters $D$ (so $|s(v)|=A+B$).
+  \item[(ii)] (\emph{Edge separation}; \lean{Edge}) Whenever $u\prec v$, writing $(a,b)=\ell(u,v)$, we have $1\le a\le A$, $1\le b\le B$, and at the diagonal cut $k=a+B-b$,
+  \[
+    X_{s(u)}(k) < a \le X_{s(v)}(k).
+  \]
+  \item[(iii)] (\emph{Strict cap growth}) Whenever $u\prec v\prec z$ and $\mathrm{Cap}(u,v,z)$, we have $\ell_1(u,v)<\ell_1(v,z)$.
+  \item[(iv)] (\emph{Strict cup growth}) Whenever $u\prec v\prec z$ and $\mathrm{Cup}(u,v,z)$, we have $\ell_2(u,v)<\ell_2(v,z)$.
+\end{enumerate}
+\end{definition}
+
+When $s(v)=\mathrm{path}(A,B,h_v)$ is the Ferrers boundary word of an incoming state $I(v)$, Proposition~\ref{fer:diagonal} says that condition~(ii) is equivalent to $(a,b)\in I(v)\setminus I(u)$.
+
+At the diagonal cut for a pair label, its first coordinate is compared with a count of $R$'s in the prefix,
+and its second with a count of $D$'s in the suffix. Deletion therefore subtracts fixed letters on opposite
+sides of the cut. Given $w$ and $B$, define the \emph{projected pair label} $\pi_{w,B}:\mathbb N^2\to\mathbb N^2$ by
+\[
+  \pi_{w,B}(a,b) := \bigl(a - p(w,k),\; b - q(w,k)\bigr),\qquad k := a+B-b.
+\]
+In this definition all three subtractions are in $\mathbb N$, truncated at zero.
+For prefix or suffix counts on $w$, a cut $m>L$ means the cut at $L$.
+These conventions define $\pi_{w,B}$ even on labels of pairs outside $\prec$.
+On an edge, Step~2 of the proof of Theorem~\ref{fer:word-deletion} shows that $0\le k\le L$, $p(w,k)<a$ and $q(w,k)<b$.
+
+\begin{theorem}[Simultaneous Ferrers word deletion]
+\label{fer:word-deletion}
+Let $w$ be a list of slots over $V$, let $A,B\in\mathbb{N}$ satisfy $r_{\mathrm{fix}}(w)\le A$ and $d_{\mathrm{fix}}(w)\le B$, and suppose $(\mathrm{word}(w,\cdot),\,\ell)$ is $(A,B)$-admissible.
+Set $A':=A-r_{\mathrm{fix}}(w)$ and $B':=B-d_{\mathrm{fix}}(w)$.
+Then $(\mathrm{short}(w,\cdot),\,\pi_{w,B}\circ\ell)$ is $(A',B')$-admissible.
+\end{theorem}
+
+The inequalities $r_{\mathrm{fix}}(w)\le A$ and $d_{\mathrm{fix}}(w)\le B$ hold automatically whenever $V\neq\emptyset$ (by~\eqref{fer:count-split} below); in Lean they are omitted because truncated natural-number subtraction makes the empty-$V$ case vacuous.
+
+\begin{proof}
+We verify the four axioms of Definition~\ref{fer:admissible} after establishing three elementary identities.
+
+\emph{Step 1: Splitting counts at a cut.}
+For any slot list $w$, any $v\in V$, and any $c\in\{R,D\}$, every occurrence of $c$ in $\mathrm{word}(w,v)$ comes either from a kept slot or from a fixed slot of value $c$, so
+\begin{equation}
+\label{fer:count-split}
+  \#_c(\mathrm{word}(w,v)) = \#_c(\mathrm{short}(w,v)) + \#\{r : s_r=\mathrm{fixed}(c)\}
+\end{equation}
+(\lean{count\_split}).
+In particular, if $v\in V$ then $\#_R(\mathrm{word}(w,v))=A$ and $\#_D(\mathrm{word}(w,v))=B$ imply
+\[
+  \#_R(\mathrm{short}(w,v)) = A',\qquad \#_D(\mathrm{short}(w,v)) = B'
+\]
+(\lean{short\_counts}), which establishes condition~(i).
+
+For any cut $m\ge 0$, splitting $w$ into its prefix $w[0..m-1]$ and suffix $w[m..L-1]$ splits $\mathrm{short}(w,v)$ into $\mathrm{short}(w[0..m-1],v)$ followed by $\mathrm{short}(w[m..L-1],v)$.
+Since $|\mathrm{short}(w[0..m-1],v)|=\mathrm{cut}(w,m)$ (\lean{kept\_length}), the prefix of $\mathrm{short}(w,v)$ of length $\mathrm{cut}(w,m)$ is $\mathrm{short}(w[0..m-1],v)$ and the complementary suffix is $\mathrm{short}(w[m..L-1],v)$ (\lean{cuts}).
+Applying~\eqref{fer:count-split} to the prefix (with $c=R$) and to the suffix (with $c=D$) yields the \emph{axis-splitting identities} (\lean{axis\_split}):
+\begin{equation}
+\label{fer:axis-split}
+\begin{aligned}
+  X_{\mathrm{word}(w,v)}(m) &= X_{\mathrm{short}(w,v)}\bigl(\mathrm{cut}(w,m)\bigr) + p(w,m),\\
+  Y_{\mathrm{word}(w,v)}(m) &= Y_{\mathrm{short}(w,v)}\bigl(\mathrm{cut}(w,m)\bigr) + q(w,m).
+\end{aligned}
+\end{equation}
+
+\emph{Step 2: Diagonal identity and simultaneous crossing.}
+For any word $s\in\{R,D\}^*$ and any $0\le m\le |s|$, the length-$m$ prefix $s[0..m-1]$ consists of $X_s(m)$ letters $R$ and $m-X_s(m)$ letters $D$.
+Adding the $Y_s(m)$ letters $D$ in the suffix $s[m..|s|-1]$ gives the \emph{diagonal identity} (\lean{diagonal}):
+\begin{equation}
+\label{fer:diag-id}
+  Y_s(m) + m = X_s(m) + \#_D(s).
+\end{equation}
+
+Now take any edge $u\prec v$, write $(a,b)=\ell(u,v)$, and put $k=a+B-b$ and $j=\mathrm{cut}(w,k)$.
+Because $1\le a\le A$ and $1\le b\le B$, we have $0\le k\le A+B=|\mathrm{word}(w,t)|$ for every $t\in V$, and $k+b=a+B$.
+Applying~\eqref{fer:diag-id} to $\mathrm{word}(w,t)$ (which has $\#_D=B$) gives
+\[
+  Y_{\mathrm{word}(w,t)}(k) + (a+B-b) = X_{\mathrm{word}(w,t)}(k) + B,
+\]
+so $Y_{\mathrm{word}(w,t)}(k)-b = X_{\mathrm{word}(w,t)}(k)-a$.
+Therefore, the horizontal separation $X_{\mathrm{word}(w,u)}(k)<a\le X_{\mathrm{word}(w,v)}(k)$ is equivalent to the vertical separation
+\[
+  Y_{\mathrm{word}(w,u)}(k) < b \le Y_{\mathrm{word}(w,v)}(k).
+\]
+Substituting~\eqref{fer:axis-split} into both pairs of inequalities shows first that
+\[
+  p(w,k) \le X_{\mathrm{word}(w,u)}(k) < a,\qquad
+  q(w,k) \le Y_{\mathrm{word}(w,u)}(k) < b,
+\]
+so $a':=a-p(w,k)\ge 1$ and $b':=b-q(w,k)\ge 1$ without underflow; subtracting $p(w,k)$ and $q(w,k)$ then gives the four \emph{crossing inequalities} (\lean{crossing}):
+\begin{equation}
+\label{fer:crossing}
+\begin{aligned}
+  X_{\mathrm{short}(w,u)}(j) &< a' \le X_{\mathrm{short}(w,v)}(j),\\
+  Y_{\mathrm{short}(w,u)}(j) &< b' \le Y_{\mathrm{short}(w,v)}(j).
+\end{aligned}
+\end{equation}
+
+\emph{Step 3: Shortened edge admissibility and exact diagonal recovery.}
+Continuing with $u\prec v$, we already have $a'\ge 1$ and $b'\ge 1$.
+Since a prefix right-count never exceeds total $R$'s and a suffix down-count never exceeds total $D$'s (\lean{axes\_bound}),~\eqref{fer:crossing} gives
+\[
+  a' \le X_{\mathrm{short}(w,v)}(j) \le A',\qquad
+  b' \le Y_{\mathrm{short}(w,v)}(j) \le B'.
+\]
+Next, because $j=\mathrm{cut}(w,k)\le |\mathrm{short}(w,u)|$, we may apply the diagonal identity~\eqref{fer:diag-id} to both $\mathrm{word}(w,u)$ at $k$ and $\mathrm{short}(w,u)$ at $j$:
+\[
+  Y_{\mathrm{word}(w,u)}(k)+k = X_{\mathrm{word}(w,u)}(k)+B,\qquad
+  Y_{\mathrm{short}(w,u)}(j)+j = X_{\mathrm{short}(w,u)}(j)+B'.
+\]
+Subtracting the second equation from the first and using~\eqref{fer:axis-split} yields
+\[
+  q(w,k) + k - j = p(w,k) + (B - B').
+\]
+Substituting $k=a+B-b$ eliminates $B$ and gives the exact shortened diagonal cut
+\[
+  j = (a+B-b) + q(w,k) - p(w,k) - B + B' = (a-p(w,k)) + B' - (b-q(w,k)) = a' + B' - b'
+\]
+(\lean{edge\_project}).
+Notice that this identity holds uniformly even when $k$ falls inside a contiguous block of fixed (deleted) slots: combinatorially, $B-B'=d_{\mathrm{fix}}(w)$ splits into $q(w,k)$ fixed $D$'s after $k$ plus $d_{\mathrm{fix}}(w)-q(w,k)$ fixed $D$'s before $k$, so $k-p(w,k)-(B-B'-q(w,k))$ subtracts all fixed slots before $k$ and leaves precisely $\mathrm{cut}(w,k)=j$.
+Inserting $j=a'+B'-b'$ into the first line of~\eqref{fer:crossing} completes condition~(ii).
+
+\emph{Step 4: Strict cap growth.}
+Let $u\prec v\prec z$ satisfy $\mathrm{Cap}(u,v,z)$.
+Write $(a,b)=\ell(u,v)$ with cut $k=a+B-b$, and $(c,d)=\ell(v,z)$ with cut $l=c+B-d$.
+By hypothesis, $a<c$, and we must prove $a-p(w,k)<c-p(w,l)$.
+The horizontal crossing inequalities~\eqref{fer:crossing} at the middle vertex $v$ for the two edges $(u,v)$ and $(v,z)$ read
+\[
+  a - p(w,k) \le X_{\mathrm{short}(w,v)}\bigl(\mathrm{cut}(w,k)\bigr),\qquad
+  X_{\mathrm{short}(w,v)}\bigl(\mathrm{cut}(w,l)\bigr) < c - p(w,l).
+\]
+We consider the two possible orderings of $k$ and $l$:
+\begin{itemize}
+  \item \emph{Case $k\le l$.} Since $\mathrm{cut}(w,\cdot)$ and $X_{\mathrm{short}(w,v)}(\cdot)$ are both nondecreasing, $\mathrm{cut}(w,k)\le\mathrm{cut}(w,l)$ and therefore
+  \[
+    a - p(w,k) \le X_{\mathrm{short}(w,v)}\bigl(\mathrm{cut}(w,k)\bigr) \le X_{\mathrm{short}(w,v)}\bigl(\mathrm{cut}(w,l)\bigr) < c - p(w,l).
+  \]
+  \item \emph{Case $l<k$.} Since $p(w,\cdot)$ is nondecreasing, $p(w,l)\le p(w,k)$. Together with $a<c$ (and $p(w,k)<a$), this immediately yields
+  \[
+    a - p(w,k) < c - p(w,k) \le c - p(w,l).
+  \]
+\end{itemize}
+This establishes condition~(iii).
+
+\emph{Step 5: Strict cup growth.}
+Let $u\prec v\prec z$ satisfy $\mathrm{Cup}(u,v,z)$, with the same notation $(a,b)=\ell(u,v)$, $k=a+B-b$, $(c,d)=\ell(v,z)$, $l=c+B-d$.
+By hypothesis, $b<d$, and we must prove $b-q(w,k)<d-q(w,l)$.
+The vertical crossing inequalities~\eqref{fer:crossing} at the middle vertex $v$ give
+\[
+  b - q(w,k) \le Y_{\mathrm{short}(w,v)}\bigl(\mathrm{cut}(w,k)\bigr),\qquad
+  Y_{\mathrm{short}(w,v)}\bigl(\mathrm{cut}(w,l)\bigr) < d - q(w,l).
+\]
+Again we split on the order of $k$ and $l$:
+\begin{itemize}
+  \item \emph{Case $l\le k$.} Then $\mathrm{cut}(w,l)\le\mathrm{cut}(w,k)$ by monotonicity of $\mathrm{cut}(w,\cdot)$. Because $Y_{\mathrm{short}(w,v)}(\cdot)$ is a suffix count, it is nonincreasing, so
+  \[
+    b - q(w,k) \le Y_{\mathrm{short}(w,v)}\bigl(\mathrm{cut}(w,k)\bigr) \le Y_{\mathrm{short}(w,v)}\bigl(\mathrm{cut}(w,l)\bigr) < d - q(w,l).
+  \]
+  \item \emph{Case $k<l$.} Because $q(w,\cdot)$ is nonincreasing, $q(w,l)\le q(w,k)$. Combined with $b<d$ (and $q(w,k)<b$), this yields
+  \[
+    b - q(w,k) < d - q(w,k) \le d - q(w,l).
+  \]
+\end{itemize}
+This establishes condition~(iv) and finishes the proof.
+\end{proof}
+
+To extract chain-exclusion bounds on ordered configurations from Theorem~\ref{fer:word-deletion}, we use the following pigeonhole lemma.
+
+\begin{lemma}[Chain exclusion from admissibility]
+\label{fer:chain-free}
+Let $p=(p_0,\dots,p_{n-1})$ be an ordered configuration of size $n$.
+Suppose there exist $s:\{0,\dots,n-1\}\to\{R,D\}^*$ and $\ell:\{0,\dots,n-1\}^2\to\mathbb{N}^2$ such that $(s,\ell)$ is $(A,B)$-admissible with respect to the usual order $<$, cap triples $\mathrm{Cap}(u,v,z)\iff \chi(u,v,z)=-$, and cup triples $\mathrm{Cup}(u,v,z)\iff \chi(u,v,z)=+$.
+Then $p$ contains no $(A+2)$-cap and no $(B+2)$-cup.
+\end{lemma}
+
+\begin{proof}
+Suppose $v_0<v_1<\dots<v_{A+1}$ is an $(A+2)$-cap in $p$.
+The $A+1$ consecutive pairs $(v_i,v_{i+1})$ ($0\le i\le A$) have first label coordinates $r_i:=\ell_1(v_i,v_{i+1})$ satisfying $1\le r_i\le A$ by Definition~\ref{fer:admissible}(ii) and $r_0<r_1<\dots<r_A$ by Definition~\ref{fer:admissible}(iii).
+This defines a strictly increasing map $\{0,\dots,A\}\to\{1,\dots,A\}$, which is impossible by cardinality.
+For a $(B+2)$-cup the second coordinates of the $B+1$ consecutive pairs would, by
+Definition~\ref{fer:admissible}(iv), be strictly increasing in $\{1,\dots,B\}$. The same cardinality argument applies.
+\end{proof}
+
+\subsection{The bound for \texorpdfstring{$N(8;6,7)$}{N(8;6,7)} from nine fibers}
+\label{fer:n67-sec}
+
+Here a \emph{fiber} consists of the vertices whose word has an $R$ at a given position. There are nine
+positions, and each vertex belongs to four fibers. Deleting their common $R$ bounds each fiber by $C$.
+This incidence count explains the factor $9/4$ in the next theorem.
+
+\begin{theorem}[Compression on nine fibers]
+\label{fer:n67}
+For every integer $C\ge 0$, if $N(8;5,7)\le C$, then
+\[
+  N(8;6,7) \le \left\lfloor \frac{9C}{4} \right\rfloor.
+\]
+In particular, $N(8;5,7)\le 42$ (Theorem~\ref{sat:n857}) implies $N(8;6,7)\le 94$ (\lean{ES8H3.n67\_94}).
+\end{theorem}
+
+\begin{proof}
+\emph{Admissibility of the boundary words.} Let $p=(p_0,\dots,p_{n-1})$ be an ordered configuration of size $n$ containing no $6$-cap, no $7$-cup, and no convex octagon.
+For each ordered pair $u<v$ in $\{0,\dots,n-1\}$, let $E_-(u,v)$ and $E_+(u,v)$ be the maximum lengths of a cap and of a cup ending with the pair $(u,v)$ (\lean{ActualRanks.rank}), and define the pair label (\lean{ActualRanks.labels})
+\[
+  d(u,v) := \bigl(E_-(u,v)-1,\; E_+(u,v)-1\bigr).
+\]
+Every pair $(u,v)$ itself forms a $2$-cap and a $2$-cup, so $E_-(u,v)\ge 2$ and $E_+(u,v)\ge 2$.
+Because $p$ contains no $6$-cap and no $7$-cup, every attained ending path has length at most $5$ for caps and at most $6$ for cups (\lean{ActualRanks.rank\_lt\_of\_avoids}).
+Hence
+\[
+  d(u,v) \in \{1,2,3,4\}\times\{1,2,3,4,5\} \qquad (0\le u<v<n).
+\]
+By Lemma~\ref{geo:consecutive}, extending an attaining path by one vertex shows that for every $u<v<z$, if $\chi(u,v,z)=-$ then $E_-(u,v)<E_-(v,z)$ and thus $d_1(u,v)<d_1(v,z)$, while if $\chi(u,v,z)=+$ then $E_+(u,v)<E_+(v,z)$ and thus $d_2(u,v)<d_2(v,z)$ (\lean{ActualRanks.labels\_increasing}).
+By state separation (\lean{ActualRanks.actual\_incoming\_admissible}), every pair $u<v$ satisfies $d(u,v)\in I(v)\setminus I(u)$.
+
+For each vertex $v\in\{0,\dots,n-1\}$, let $h_v:\{1,\dots,4\}\to\{0,\dots,5\}$ be the incoming column-height function (\lean{ES8H3.inCol}):
+\[
+  h_v(a) := \max\bigl(\{0\}\cup\{b\in\{1,\dots,5\} : (a,b)\in I(v)\}\bigr).
+\]
+Then $h_v$ is antitone with $h_v(1)\le 5$, and for every $(a,b)\in\{1,\dots,4\}\times\{1,\dots,5\}$ we have $(a,b)\in I(v)\iff h_v(a)\ge b$ (\lean{inCol\_antitone}, \lean{inCol\_le\_five}, \lean{inCol\_incoming\_iff}).
+Define the length-$9$ Ferrers boundary word (\lean{ES8H3.inWord})
+\[
+  w(v) := \mathrm{path}(4,5,h_v) \in \{R,D\}^9.
+\]
+By Lemma~\ref{fer:boundary-counts}, each $w(v)$ contains exactly $4$ letters $R$ and $5$ letters $D$ (\lean{inWord\_counts}, \lean{inWord\_length}).
+For every $u<v$, writing $(a,b)=d(u,v)\in\{1,\dots,4\}\times\{1,\dots,5\}$, Proposition~\ref{fer:diagonal} gives
+\[
+  X_{w(t)}(a+5-b) \ge a \iff h_t(a) \ge b \iff (a,b)\in I(t)
+\]
+for every $t\in\{0,\dots,n-1\}$.
+Since $(a,b)\in I(v)\setminus I(u)$, we obtain $X_{w(u)}(a+5-b)<a\le X_{w(v)}(a+5-b)$.
+Therefore $(w,d)$ is $(4,5)$-admissible on $p$ (\lean{ES8H3.inWord\_admissible}).
+
+\emph{Capacity of each fiber.} Group the incidences of $R$-steps by position. For $t\in\{0,\dots,8\}$,
+define the fiber (\lean{ES8H3.inFibre})
+\[
+  S_t := \bigl\{v\in\{0,\dots,n-1\} : w(v)_t = R\bigr\}.
+\]
+Fix $t\in\{0,\dots,8\}$ and consider the induced ordered configuration $p|_{S_t}$ of size $|S_t|$ (\lean{Subsets.restrict}), which inherits the vertex order and all triple orientations from $p$.
+Construct a length-$9$ slot list $W_t$ over $S_t$ (\lean{ES8H3.mkSlots}) by placing $\mathrm{fixed}(R)$ at position $t$ and $\mathrm{keep}(v\mapsto w(v)_r)$ at every position $r\in\{0,\dots,8\}\setminus\{t\}$.
+By definition of $S_t$, we have $\mathrm{word}(W_t,v)=w(v)$ for every $v\in S_t$ (\lean{word\_mkSlots}).
+Restricting $(w,d)$ to $S_t$ therefore gives a $(4,5)$-admissible word assignment $(\mathrm{word}(W_t,\cdot),\,d|_{S_t})$ on $p|_{S_t}$.
+Here $W_t$ has $r_{\mathrm{fix}}(W_t)=1\le 4$ fixed $R$ and $d_{\mathrm{fix}}(W_t)=0\le 5$ fixed $D$'s (\lean{fixed\_mkSlots}).
+Applying Theorem~\ref{fer:word-deletion} yields a $(4-1,5-0)=(3,5)$-admissible word assignment on $p|_{S_t}$.
+By Lemma~\ref{fer:chain-free}, $p|_{S_t}$ contains no $(3+2)=5$-cap and no $(5+2)=7$-cup.
+Moreover, $p|_{S_t}$ contains no convex octagon because $p$ does not (\lean{Subsets.restrict\_no\_octagon}).
+The hypothesis $N(8;5,7)\le C$ therefore implies
+\[
+  |S_t| \le C \qquad (t=0,1,\dots,8)
+\]
+(\lean{ES8H3.inFibre\_card\_le}).
+
+\emph{Counting incidences.} Count the pairs $(v,t)\in\{0,\dots,n-1\}\times\{0,\dots,8\}$ with $w(v)_t=R$.
+Each vertex $v$ has exactly $4$ letters $R$ in $w(v)$, so
+\[
+  4n = \sum_{v=0}^{n-1} \#\{t\in\{0,\dots,8\} : w(v)_t=R\}
+     = \sum_{t=0}^{8} |S_t|
+     \le \sum_{t=0}^{8} C = 9C.
+\]
+Since $n$ is an integer, $n\le \lfloor 9C/4\rfloor$.
+For $C=42$, we compute $9\times 42 = 378 = 4\times 94 + 2$, hence $\lfloor 378/4\rfloor = 94$.
+\end{proof}
+
+\subsection{The residual population bound}
+\label{fer:residual-sec}
+
+To bound residual configurations, we combine the Ferrers word-deletion method with Baek's finite bound on configurations avoiding a $4$-cap and a convex octagon~\cite{Bae25}.
+
+\begin{lemma}[Baek's capacity bound~\cite{Bae25}]
+\label{fer:baek-22}
+Every ordered configuration of size $n$ containing no $4$-cap and no convex octagon satisfies $n\le 22$.
+\end{lemma}
+
+\begin{proof}
+This is Corollary~\ref{omission:baek22} applied to the full index set $X=\{0,\dots,n-1\}$: Baek's combinatorial theorem (Theorem~\ref{omission:baek} at $t=5$; \lean{ErdosSzekeres.Omission.Baek.four\_cap\_or\_eight\_gon}, \lean{capacity22}) yields either a $4$-cap or an $8$-vertex cup--cap boundary among any $23$ points, and Proposition~\ref{geo:cupcap}(1) (\lean{BaekGeometry.hasNGon\_octagon}) shows that such a boundary is a convex octagon.
+\end{proof}
+
+\begin{theorem}[Residual population bound]
+\label{fer:residual}
+For every integer $C\ge 0$, if $N(8;5,7)\le C$, then every residual configuration of size $n$ satisfies
+\[
+  n \le \left\lfloor \frac{9C}{4} \right\rfloor + 22.
+\]
+In particular, $N(8;5,7)\le 42$ (Theorem~\ref{sat:n857}) implies that every residual configuration has at most $94+22=116$ points (\lean{L13.ShortResidual.residual\_116}).
+\end{theorem}
+
+\begin{proof}
+Let $p=(p_0,\dots,p_{n-1})$ be a residual ordered configuration of size $n$, so $p$ has no $6$-cap, no convex octagon (hence no $8$-cup), and no junction.
+For each ordered pair $u<v$ in $V:=\{0,\dots,n-1\}$, let $F_-(u,v)$ be the maximum length of a cap in $p$ starting with the pair $(u,v)$ (\lean{ResidualRanks.rank}), and let $E_+(u,v)$ be the maximum length of a cup in $p$ ending with $(u,v)$ (\lean{ActualRanks.rank}).
+Define the two-sided residual pair label (\lean{ResidualRanks.labels})
+\[
+  d_R(u,v) := \bigl(6 - F_-(u,v),\; E_+(u,v)-1\bigr).
+\]
+Since every pair $(u,v)$ has length $2$ and $p$ contains no $6$-cap and no $8$-cup, we have $2\le F_-(u,v)\le 5$ and $2\le E_+(u,v)\le 7$, hence
+\[
+  d_R(u,v) \in \{1,2,3,4\}\times\{1,2,3,4,5,6\} \qquad (0\le u<v<n)
+\]
+(\lean{ResidualRanks.label\_bounds}).
+For any triple $u<v<z$: if $\chi(u,v,z)=-$, prepending $u$ to a longest cap starting with $(v,z)$ (by Lemma~\ref{geo:consecutive}) gives $F_-(v,z)<F_-(u,v)$ and hence $6-F_-(u,v)<6-F_-(v,z)$; if $\chi(u,v,z)=+$, appending $z$ to a longest cup ending with $(u,v)$ gives $E_+(u,v)<E_+(v,z)$ and hence $E_+(u,v)-1<E_+(v,z)-1$ (\lean{ResidualRanks.labels\_increasing}).
+State separation (\lean{StateInterface.incoming\_admissible}) therefore gives $d_R(u,v)\in I(v)\setminus I(u)$ for every $u<v$.
+
+Let $h_v:\{1,\dots,4\}\to\{0,\dots,6\}$ be the incoming column-height function of $v$ (\lean{ResidualStates.column}, \lean{column\_antitone}, \lean{column\_le\_six}, \lean{incoming\_iff\_column}), so $h_v$ is antitone, $h_v(1)\le 6$, and for $(a,b)\in\{1,\dots,4\}\times\{1,\dots,6\}$, $(a,b)\in I(v)\iff h_v(a)\ge b$.
+Define the length-$10$ Ferrers boundary word (\lean{L13.WordOwners.Residual.full})
+\[
+  w(v) := \mathrm{path}(4,6,h_v) \in \{R,D\}^{10}.
+\]
+By Lemma~\ref{fer:boundary-counts}, each $w(v)$ has $4$ letters $R$ and $6$ letters $D$ (\lean{counts}, \lean{length}).
+By Proposition~\ref{fer:diagonal} and state separation, $(w,d_R)$ is $(4,6)$-admissible on $p$ (\lean{L13.WordOwners.Residual.assignment}).
+
+We also verify the \emph{top-cell constraint} (\lean{ResidualStates.top\_cell\_constraint}): for every $v\in V$,
+\begin{equation}
+\label{fer:top-cell}
+  h_v(1)=6 \implies h_v(2)=6.
+\end{equation}
+Indeed, if $h_v(1)=6$, then $(1,6)\in I(v)$, so there exists $u<v$ with $d_{R,1}(u,v)\ge 1$ and $d_{R,2}(u,v)\ge 6$.
+Since $d_{R,2}(u,v)\le 6$, we have $d_{R,2}(u,v)=6$, meaning $E_+(u,v)=7$.
+If $d_{R,1}(u,v)=1$, then $F_-(u,v)=5$, so $p$ contains a $5$-cap starting with $(u,v)$ and a $7$-cup ending with $(u,v)$.
+Dropping the final vertex $v$ from that $7$-cup yields a $6$-cup ending at $u$ (\lean{ResidualRanks.ending\_seven\_prefix}), creating a junction at $u$, contrary to the residual hypothesis (\lean{ResidualRanks.forbidden\_label}).
+Thus $d_{R,1}(u,v)\ge 2$, which implies $(2,6)\in I(v)$ and hence $h_v(2)=6$.
+
+Now partition $V$ according to the first column height into
+\[
+  V_{\mathrm{low}} := \{v\in V : h_v(1)\le 5\},\qquad
+  V_{\mathrm{high}} := \{v\in V : h_v(1)=6\}
+\]
+(\lean{L13.ShortResidual.low} and its complement).
+We bound the two parts separately.
+
+\emph{Part 1: $|V_{\mathrm{low}}|\le \lfloor 9C/4\rfloor$.}
+By \lean{L13.Boundary.first} (\lean{L13.WordOwners.Residual.prefix\_high}), a vertex $v\in V$ belongs to $V_{\mathrm{low}}$ if and only if $w(v)_0 = D$.
+For every $v\in V_{\mathrm{low}}$, the word $w(v)\in\{R,D\}^{10}$ begins with $D$ and contains $4$ letters $R$ in total; hence all $4$ letters $R$ of $w(v)$ appear among the $9$ positions $j\in\{1,\dots,9\}$.
+For each $j\in\{1,\dots,9\}$, define the fiber
+\[
+  F_j := \bigl\{v\in V : w(v)_0 = D\text{ and } w(v)_j = R\bigr\}
+\]
+(\lean{L13.WordOwners.Residual.fibre} with $i=0$, $a=D$, $b=R$).
+Fix $j\in\{1,\dots,9\}$ and restrict $p$ to $F_j$.
+Form a length-$10$ slot list $W_j$ over $F_j$ with $\mathrm{fixed}(D)$ at slot $0$, $\mathrm{fixed}(R)$ at slot $j$, and $\mathrm{keep}(v\mapsto w(v)_r)$ at all remaining $8$ slots $r\notin\{0,j\}$.
+Then $\mathrm{word}(W_j,v)=w(v)$ for every $v\in F_j$, and $r_{\mathrm{fix}}(W_j)=1\le 4$, $d_{\mathrm{fix}}(W_j)=1\le 6$.
+Restricting the $(4,6)$-admissible assignment $(w,d_R)$ to $F_j$ and applying Theorem~\ref{fer:word-deletion} yields a $(4-1,6-1)=(3,5)$-admissible assignment on $p|_{F_j}$ (\lean{L13.WordOwners.Residual.avoids}).
+By Lemma~\ref{fer:chain-free}, $p|_{F_j}$ contains no $5$-cap and no $7$-cup; since $p|_{F_j}$ also contains no convex octagon, the hypothesis $N(8;5,7)\le C$ gives $|F_j|\le C$ (\lean{L13.WordOwners.Residual.mixed\_capacity}).
+Double counting incidences $(v,j)\in V_{\mathrm{low}}\times\{1,\dots,9\}$ with $w(v)_j=R$ yields
+\[
+  4\,|V_{\mathrm{low}}| = \sum_{v\in V_{\mathrm{low}}} \#\{j\in\{1,\dots,9\} : w(v)_j=R\}
+  = \sum_{j=1}^{9} |F_j| \le 9C,
+\]
+and therefore $|V_{\mathrm{low}}|\le \lfloor 9C/4\rfloor$.
+
+\emph{Part 2: $|V_{\mathrm{high}}|\le 22$ (\lean{L13.ShortResidual.high\_capacity}).}
+We claim that $p|_{V_{\mathrm{high}}}$ contains no $4$-cap.
+Suppose for contradiction that $a<b<d<e$ is a $4$-cap in $V_{\mathrm{high}}$.
+Because $a\in V_{\mathrm{high}}$, we have $h_a(1)=6$, and hence $h_a(2)=6$ by~\eqref{fer:top-cell}.
+By definition of $h_a(2)$, there exists a vertex $u<a$ with $d_{R,1}(u,a)\ge 2$ and $d_{R,2}(u,a)\ge 6$ (\lean{Res117.f0\_eq\_six\_witness}).
+Unpacking $d_R(u,a)=(6-F_-(u,a),\,E_+(u,a)-1)$, we have:
+\begin{itemize}
+  \item $F_-(u,a)\le 4$ (no $5$-cap in $p$ starts with $(u,a)$), and
+  \item $E_+(u,a)\ge 7$, so $p$ contains a $7$-cup ending with the pair $(u,a)$.
+\end{itemize}
+Now consider the orientation $\chi(u,a,b)$ (valid since $u<a<b$):
+\begin{itemize}
+  \item If $\chi(u,a,b)=-$, then by Lemma~\ref{geo:consecutive} prepending $u$ to the $4$-cap $(a,b,d,e)$ produces a $5$-cap $(u,a,b,d,e)$ in $p$ starting with $(u,a)$, giving $F_-(u,a)\ge 5$, a contradiction.
+  \item If $\chi(u,a,b)=+$, then by Lemma~\ref{geo:consecutive} appending $b$ to the $7$-cup ending with $(u,a)$ produces an $8$-cup in $p$, which forms a convex octagon, contradicting the residual hypothesis.
+\end{itemize}
+In both cases we reach a contradiction.
+Thus $p|_{V_{\mathrm{high}}}$ contains no $4$-cap and no convex octagon, so Lemma~\ref{fer:baek-22} yields $|V_{\mathrm{high}}|\le 22$.
+
+\emph{Conclusion.}
+Summing the two bounds gives
+\[
+  n = |V_{\mathrm{low}}| + |V_{\mathrm{high}}| \le \left\lfloor \frac{9C}{4}\right\rfloor + 22.
+\]
+At $C=42$, this is $\lfloor 378/4\rfloor + 22 = 94 + 22 = 116$.
+\end{proof}
+
+\begin{remark}[Direct height-function formulation in \lean{L13.ShortResidual}]
+\label{fer:short-residual-direct}
+In the repository, \lean{L13.ShortResidual.four\_mul\_low} proves the identical inequality $4|V_{\mathrm{low}}|\le 9C$ directly on the $4\times 5$ height functions of $V_{\mathrm{low}}$ via \lean{L13.Ferrers}, without invoking the general word-deletion module.
+Specifically, for $v\in V_{\mathrm{low}}$ the boundary word $\mathrm{path}(4,6,h_v)=D\,\mathrm{path}(4,5,h_v)$ has its four $R$-steps in the suffix $\mathrm{path}(4,5,h_v)$ at $0$-based positions $r_a(v):=(a-1)+5-h_v(a)\in\{0,\dots,8\}$ ($a\in\{1,2,3,4\}$; \lean{Ferrers.rightPos} with $0$-based index $j=a-1$), so $F_{t+1}$ is literally \lean{ShortResidual.fibre c t}.
+On $F_{t+1}$, $7$-cups are excluded directly because a $7$-cup ending at $(u,v)$ forces $h_v(1)\ge 6$ (\lean{ES301Rows.six\_le\_res\_col0\_of\_cup}), while $5$-caps are excluded using the single-right-step projection $\tilde{a}(u,v)=a-\mathbf{1}_{t+b<a+5}$ (\lean{Ferrers.capLabel}, \lean{lower}, \lean{upper}, \lean{growth}).
+Notice that Part~1 does not use the no-junction hypothesis at all; no-junction enters only in Part~2 through~\eqref{fer:top-cell}.
+\end{remark}
+
+\subsection{The crossed-fiber refinement}
+\label{fer:crossed-sec}
+
+\begin{remark}[Refined residual bound and rigidity; \lean{L13.WordOwners.Residual.crossed\_residual}, \lean{rigid\_116}]
+\label{fer:crossed}
+Theorem~\ref{fer:word-deletion} permits deletion of a prescribed $R$ and $D$ at any two positions. We obtain a second bound, with additional information in the equality case, by pairing the first two positions of the length-$10$ residual word $w(v)=\mathrm{path}(4,6,h_v)$ with the remaining eight positions $j\in\{2,\dots,9\}$.
+By~\eqref{fer:top-cell} and \lean{L13.Boundary.second\_of\_high}, whenever $w(v)_0=R$ we have $h_v(1)=h_v(2)=6$ and hence $w(v)_1=R$ (\lean{L13.WordOwners.Residual.no\_RD}).
+The prefix $RD$ is therefore impossible. Write $\mathrm{DD},\mathrm{DR},\mathrm{RR}$ for the respective
+\emph{numbers of vertices} whose words begin with those prefixes. Then
+\[
+  \mathrm{DD} + \mathrm{DR} + \mathrm{RR} = n
+\]
+(\lean{partition}), where $\mathrm{RR}=|V_{\mathrm{high}}|\le 22$ (\lean{rr\_capacity}).
+Every mixed fiber $\{v : w(v)_i=a,\, w(v)_j=b\}$ with $i\neq j$ and $a\neq b$ has size at most $C$ by Theorem~\ref{fer:word-deletion} and Lemma~\ref{fer:chain-free} (\lean{mixed\_capacity}).
+Double counting over $j\in\{2,\dots,9\}$ yields two inequalities (\lean{first\_count}, \lean{crossed\_count}, \lean{bounds}):
+\begin{itemize}
+  \item Each of the $\mathrm{DD}+\mathrm{DR}$ words starting with $D$ contributes four $R$-incidences.
+  Exactly the $\mathrm{DR}$ words contribute an incidence at position $1$. Counting the other incidences gives
+  \[
+    4(\mathrm{DD}+\mathrm{DR}) = \mathrm{DR} + \sum_{j=2}^{9}\bigl|\{v : w(v)_0=D,\, w(v)_j=R\}\bigr| \le \mathrm{DR} + 8C,
+  \]
+  so $4\,\mathrm{DD} + 3\,\mathrm{DR} \le 8C$.
+  \item Among the $\mathrm{DR}+\mathrm{RR}$ words with $w(v)_1=R$, each $\mathrm{DR}$ word has $5$ letters $D$ in $\{2,\dots,9\}$ and each $\mathrm{RR}$ word has all $6$ letters $D$ in $\{2,\dots,9\}$:
+  \[
+    5\,\mathrm{DR} + 6\,\mathrm{RR} = \sum_{j=2}^{9}\bigl|\{v : w(v)_1=R,\, w(v)_j=D\}\bigr| \le 8C.
+  \]
+\end{itemize}
+Taking $5(4\,\mathrm{DD}+3\,\mathrm{DR}) + (5\,\mathrm{DR}+6\,\mathrm{RR}) + 14\,\mathrm{RR} \le 40C + 8C + 308$ gives $20n\le 48C+308$, hence $5n\le 12C+77$ and
+\[
+  n \le \left\lfloor \frac{12C+77}{5} \right\rfloor.
+\]
+At $C=42$ this again yields $\lfloor 581/5\rfloor = 116$ (\lean{L13.WordOwners.Residual.residual\_116}).
+Moreover, introducing the three nonnegative integer slacks
+\[
+  s_1 := 8C - (4\,\mathrm{DD}+3\,\mathrm{DR}),\qquad
+  s_2 := 8C - (5\,\mathrm{DR}+6\,\mathrm{RR}),\qquad
+  s_3 := 22 - \mathrm{RR},
+\]
+we have $5s_1 + s_2 + 14s_3 = (48C+308) - 20n$.
+At $C=42$ and $n=116$, the right-hand side equals $2{,}324 - 2{,}320 = 4$.
+Because $14>4$ and $5>4$, this forces $s_3=0$ and $s_1=0$, leaving $s_2=4$.
+Consequently $\mathrm{RR}=22$, then $5\,\mathrm{DR}=8\cdot 42 - 6\cdot 22 - 4 = 200$ gives $\mathrm{DR}=40$, and finally $4\,\mathrm{DD}=8\cdot 42 - 3\cdot 40 = 216$ gives $\mathrm{DD}=54$ (\lean{rigid\_116}).
+Deleting the two leading $D$'s of the $\mathrm{DD}$ class via Theorem~\ref{fer:word-deletion} yields a $(4,4)$-admissible assignment and hence the unconditional bound $\mathrm{DD}\le N(8;6,6)$ (\lean{dd\_capacity}), which matches this saturation value $54$ under Theorem~\ref{sat:n66}.
+\end{remark}
+
+\subsection{Worked examples}
+\label{fer:examples-sec}
+
+We conclude with two concrete illustrations at the actual box dimensions $(4,5)$ and $(4,6)$ of Theorems~\ref{fer:n67} and~\ref{fer:residual}.
+
+\begin{example}[Single-letter deletion in the $4\times 5$ box]
+\label{fer:ex-4x5}
+Consider three vertices $u<v<z$ forming a cap triple $\mathrm{Cap}(u,v,z)$ in the $4\times 5$ setting of Theorem~\ref{fer:n67}, with antitone column-height profiles $(h(1),h(2),h(3),h(4))$ given by
+\[
+  h_u = (3,2,0,0),\qquad h_v = (4,3,3,1),\qquad h_z = (5,5,4,4).
+\]
+By Definition~\ref{fer:word}, their length-$9$ Ferrers boundary words $\mathrm{path}(4,5,h)$ (each with $4$ letters $R$ and $5$ letters $D$) are:
+\begin{align*}
+  w(u) &= D\,D\,R\,D\,\underline{R}\,D\,D\,R\,R,\\
+  w(v) &= D\,R\,D\,R\,\underline{R}\,D\,D\,R\,D,\\
+  w(z) &= R\,R\,D\,R\,\underline{R}\,D\,D\,D\,D.
+\end{align*}
+All three words share $R$ at $0$-based index $t=4$ (underlined), so $u,v,z\in S_4$.
+Notice that this single word position corresponds to three different columns in the three diagrams: column $2$ for $u$ ($(2-1)+5-2=4$), column $3$ for $v$ ($(3-1)+5-3=4$), and column $4$ for $z$ ($(4-1)+5-4=4$).
+Deleting the fixed $R$ at slot $4$ produces length-$8$ shortened words in the $3\times 5$ box:
+\begin{align*}
+  \mathrm{short}(W_4,u) &= D\,D\,R\,D\,D\,D\,R\,R && (\text{heights }(3,0,0)),\\
+  \mathrm{short}(W_4,v) &= D\,R\,D\,R\,D\,D\,R\,D && (\text{heights }(4,3,1)),\\
+  \mathrm{short}(W_4,z) &= R\,R\,D\,R\,D\,D\,D\,D && (\text{heights }(5,5,4)).
+\end{align*}
+Take admissible pair labels $\ell(u,v)=(2,3)$, $\ell(v,z)=(4,2)$, and $\ell(u,z)=(3,3)$.
+Each satisfies $(a,b)\in I(\text{target})\setminus I(\text{source})$, and projects via $\pi_{W_4,5}(a,b)=(a-p(W_4,k),\,b)$ (since $q\equiv 0$):
+\begin{itemize}
+  \item Edge $(u,v)$: $(a,b)=(2,3)$ has cut $k=2+5-3=4$. Since slot $4$ is not in the prefix of length $4$, $p(W_4,4)=0$ and $\mathrm{cut}(W_4,4)=4$, giving $\pi(2,3)=(2,3)$ at shortened cut $2+5-3=4$.
+  Indeed, $X_{\mathrm{short}(W_4,u)}(4)=1<2\le 2=X_{\mathrm{short}(W_4,v)}(4)$.
+  \item Edge $(v,z)$: $(c,d)=(4,2)$ has cut $l=4+5-2=7$. Slot $4$ lies in the prefix of length $7$, so $p(W_4,7)=1$ and $\mathrm{cut}(W_4,7)=6$, giving $\pi(4,2)=(3,2)$ at shortened cut $3+5-2=6$.
+  Indeed, $X_{\mathrm{short}(W_4,v)}(6)=2<3\le 3=X_{\mathrm{short}(W_4,z)}(6)$.
+  \item Edge $(u,z)$: $(3,3)$ has cut $m=3+5-3=5$, immediately after the deleted slot $4$. Here $p(W_4,5)=1$ and $\mathrm{cut}(W_4,5)=4$, giving $\pi(3,3)=(2,3)$ at shortened cut $2+5-3=4$, with $X_{\mathrm{short}(W_4,u)}(4)=1<2\le 3=X_{\mathrm{short}(W_4,z)}(4)$.
+\end{itemize}
+Along the cap triple $(u,v,z)$, we are in the non-trivial Case~$k\le l$ ($4\le 7$) of Step~4 of Theorem~\ref{fer:word-deletion}, where $p(W_4,k)=0$ while $p(W_4,l)=1$.
+Monotonicity of the middle shortened word $v$ forces strict cap growth:
+\[
+  a' = 2 \le X_{\mathrm{short}(W_4,v)}(4) = 2 \le X_{\mathrm{short}(W_4,v)}(6) = 2 < 3 = c'.
+\]
+This also shows why the gap $c-a$ could not collapse to $a'=c'$: to have $c=3$ and $p(W_4,l)=1$ would require $l=3+5-d>4$, i.e., $d\le 3$; yet $h_v(3)=3$, so every cell $(3,d)$ with $d\le 3$ already lies inside $I(v)$ and cannot be a valid label for $(v,z)$.
+\end{example}
+
+\begin{example}[Simultaneous two-letter deletion in the $4\times 6$ box]
+\label{fer:ex-4x6}
+Consider two vertices $u<v$ in the $4\times6$ residual box of Theorem~\ref{fer:residual} and
+Remark~\ref{fer:crossed}. Their profiles are $h_u=(5,4,2,0)$ and $h_v=(6,6,4,3)$.
+The corresponding boundary words begin with $DR$ and $RR$, respectively, and are given by
+\begin{align*}
+  w(u) &= D\,\underline{R}\,D\,R\,D\,D\,R\,\underline{D}\,D\,R,\\
+  w(v) &= R\,\underline{R}\,D\,D\,R\,D\,R\,\underline{D}\,D\,D.
+\end{align*}
+Both vertices belong to the fiber with $R$ at slot $1$ and $D$ at slot $7$. The underlining marks these slots.
+Deleting both fixed slots reduces $(4,6)$ to $(3,5)$ with shortened words
+\[
+  \mathrm{short}(W,u) = D\,D\,R\,D\,D\,R\,D\,R,\qquad
+  \mathrm{short}(W,v) = R\,D\,D\,R\,D\,R\,D\,D
+\]
+(column heights $(3,1,0)$ and $(5,3,2)$ in the $3\times 5$ box).
+For the admissible edge label $\ell(u,v)=(3,4)\in I(v)\setminus I(u)$, the cut is $k=3+6-4=5$.
+Here the fixed $R$ at slot $1<5$ gives $p(W,5)=1$, the fixed $D$ at slot $7\ge 5$ gives $q(W,5)=1$, and $\mathrm{cut}(W,5)=4$.
+Hence both coordinates drop: $\pi_{W,6}(3,4)=(3-1,\,4-1)=(2,3)$, the shortened diagonal cut is $2+5-3=4=\mathrm{cut}(W,5)$, and both crossing inequalities hold:
+\begin{align*}
+  X_{\mathrm{short}(W,u)}(4) &= 1 < 2 \le 2 = X_{\mathrm{short}(W,v)}(4),\\
+  Y_{\mathrm{short}(W,u)}(4) &= 2 < 3 \le 3 = Y_{\mathrm{short}(W,v)}(4).
+\end{align*}
+\end{example}

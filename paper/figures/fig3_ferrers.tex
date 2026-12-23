@@ -1,0 +1,85 @@
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize},
+  tiny/.style={font=\scriptsize}
+]
+
+\begin{scope}[x=0.84cm, y=0.74cm]
+\fill[blue!12] (0,0) rectangle (2,5);
+  \fill[blue!12] (2,0) rectangle (3,3);
+  \fill[blue!12] (3,0) rectangle (4,2);
+
+\fill[green!28] (2,1) rectangle (3,2);
+  \fill[red!22]   (3,3) rectangle (4,4);
+
+\draw[gray!45, thin] (0,0) grid (5,6);
+  \draw[black, thick] (0,0) rectangle (5,6);
+
+\draw[green!55!black, dashed, thick] (1,0) -- (5,4);
+  \draw[red!70!black, dashed, thick]   (0,0) -- (5,5);
+
+\draw[blue!80!black, line width=2pt]
+    (0,6) -- (0,5) -- (1,5) -- (2,5) -- (2,4) -- (2,3) -- (3,3) -- (3,2) -- (4,2) -- (4,1) -- (4,0) -- (5,0);
+
+\foreach \x/\y in {0/6, 0/5, 1/5, 2/5, 2/4, 2/3, 3/3, 3/2, 4/2, 4/1, 4/0, 5/0}{
+    \fill[blue!80!black] (\x,\y) circle (2.2pt);
+  }
+  \fill[red!75!black]   (3,3) circle (3.2pt);
+  \fill[green!55!black] (3,2) circle (3.2pt);
+
+\node[tiny, right=1.5pt, blue!80!black] at (0,5.5)   {$\mathalttext{00442080}{D_{0}}$};
+  \node[tiny, below=1.5pt, blue!80!black] at (0.5,5)   {$\mathalttext{00522081}{R_{1}}$};
+  \node[tiny, above=1.5pt, blue!80!black] at (1.5,5)   {$\mathalttext{00522082}{R_{2}}$};
+  \node[tiny, right=1.5pt, blue!80!black] at (2,4.5)   {$\mathalttext{00442083}{D_{3}}$};
+  \node[tiny, left=1.5pt,  blue!80!black] at (2,3.5)   {$\mathalttext{00442084}{D_{4}}$};
+  \node[tiny, above=1.5pt, blue!80!black] at (2.5,3)   {$\mathalttext{00522085}{R_{5}}$};
+  \node[tiny, left=1.5pt,  blue!80!black, fill=blue!12, inner sep=0.8pt] at (3,2.5)   {$\mathalttext{00442086}{D_{6}}$};
+  \node[tiny, below=1.5pt, blue!80!black] at (3.5,2)   {$\mathalttext{00522087}{R_{7}}$};
+  \node[tiny, right=1.5pt, blue!80!black] at (4,1.5)   {$\mathalttext{00442088}{D_{8}}$};
+  \node[tiny, left=1.5pt,  blue!80!black] at (4,0.5)   {$\mathalttext{00442089}{D_{9}}$};
+  \node[tiny, above=1.5pt, blue!80!black] at (4.5,0)   {$\mathalttext{005220812080}{R_{10}}$};
+
+\node[tiny, green!40!black, fill=green!28, inner sep=1pt] at (2.5,1.5) {$(3,2)$};
+  \node[tiny, red!60!black,   fill=red!22,   inner sep=1pt] at (3.5,3.5) {$(4,4)$};
+
+\foreach \a in {1,...,5}{
+    \node[tiny] at (\a-0.5,-0.45) {$\a$};
+  }
+  \foreach \b in {1,...,6}{
+    \node[tiny] at (-0.42,\b-0.5) {$\b$};
+  }
+  \node[lbl] at (2.5,-1.05) {column $a \in \{1,\dots,5\}$};
+  \node[lbl, rotate=90] at (-1.05,3) {row $b \in \{1,\dots,6\}$};
+
+\node[tiny, above left=1pt] at (0,6) {$(0,6)$};
+  \node[tiny, below right=1pt] at (5,0) {$(5,0)$};
+  \node[tiny, red!70!black, right=2pt] at (5,5) {$m=6$};
+  \node[tiny, green!50!black, right=2pt] at (5,4) {$m=7$};
+\end{scope}
+
+\begin{scope}[xshift=5.75cm, yshift=0.35cm]
+  \node[anchor=west, lbl, font=\small\bfseries] at (0,4.05) {Boundary word ($A=5$, $B=6$)};
+  \node[anchor=west, lbl] at (0,3.52) {Heights $h=(5,5,3,2,0)$};
+
+\foreach \k/\ch/\col in {0/D/gray!15, 1/R/blue!18, 2/R/blue!18, 3/D/gray!15, 4/D/gray!15,
+                           5/R/blue!18, 6/D/gray!15, 7/R/blue!18, 8/D/gray!15, 9/D/gray!15, 10/R/blue!18}{
+    \fill[\col] (\k*0.58, 2.15) rectangle (\k*0.58+0.54, 2.72);
+    \draw[black!70] (\k*0.58, 2.15) rectangle (\k*0.58+0.54, 2.72);
+    \node[lbl] at (\k*0.58+0.27, 2.435) {$\ch$};
+    \node[tiny, gray!80!black] at (\k*0.58+0.27, 1.92) {$\k$};
+  }
+\draw[red!70!black, very thick]   (6*0.58-0.02, 2.08) -- (6*0.58-0.02, 2.86) node[above left=0pt, tiny] {$m{=}6$};
+  \draw[green!55!black, very thick] (7*0.58-0.02, 2.08) -- (7*0.58-0.02, 2.86) node[above right=0pt, tiny] {$m{=}7$};
+
+\node[anchor=north west, align=left, lbl, draw=black!40, rounded corners=2pt, inner sep=5pt, fill=gray!5] at (0,1.5) {\textbf{Diagonal rule:}\\[2pt]
+    $h(a)\ge b \iff X_s(a+B-b)\ge a$\\[4pt]
+    \textcolor{green!45!black}{\textbullet\ Cell $(3,2)$:} $m=3+6-2=7$,\\
+    \phantom{\textbullet\ }$X_s(7)=3\ge 3 \implies (3,2)$ inside.\\[2pt]
+    \textcolor{red!65!black}{\textbullet\ Cell $(4,4)$:} $m=4+6-4=6$,\\
+    \phantom{\textbullet\ }$X_s(6)=3 < 4 \implies (4,4)$ outside.
+  };
+\end{scope}
+
+\end{tikzpicture}
+\end{adjustbox}

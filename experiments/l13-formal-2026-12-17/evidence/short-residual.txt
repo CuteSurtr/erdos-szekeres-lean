@@ -1,0 +1,9 @@
+L13.Ferrers constants 27 axioms #[] not-added(safe) [] unsafe/partial []
+L13.ShortResidual constants 30 axioms #[] not-added(safe) [] unsafe/partial []
+Checked 19036 transitive constants and the geometric dependency guards.
+experiments/l13-formal-2026-12-17/controls/BadResidual.lean:4:56: error: Type mismatch
+  L13.ShortResidual.residual_116
+has type
+  N857Bound 42 → Partition.ResidualBound 116
+but is expected to have type
+  N857Bound 42 → Partition.ResidualBound 115

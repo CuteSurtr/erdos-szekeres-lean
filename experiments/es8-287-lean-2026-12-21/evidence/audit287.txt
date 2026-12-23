@@ -1,0 +1,85 @@
+@ES8H3.exact_708_reversal_lock_identity : ∀ {n u T : ℕ},
+  ES301Rows.N66Bound u →
+    ES8H3.N67Bound T →
+      ∀ (c : ErdosSzekeres.Omission.Configuration n),
+        2 ≤ n →
+          ∀ (nc : ¬c.HasCap 7) (noOct : ¬ErdosSzekeres.HasConvexNGon 8 (Finset.image c.point Finset.univ)),
+            have nc' := ⋯;
+            have noOct' := ⋯;
+            have L := ES8H3.lockSet c nc noOct;
+            have L' := ES8H3.lockSet (ES8H3.horizReflect c) nc' noOct';
+            have ρ :=
+              882 - (n + 5 * (ES8H3.srcCup7 c \ ES8H3.srcCap6 c).card + 4 * (ES8H3.srcCap6 c \ ES8H3.srcCup7 c).card);
+            have ρ' :=
+              882 -
+                (n + 5 * (ES8H3.srcCup7 (ES8H3.horizReflect c) \ ES8H3.srcCap6 (ES8H3.horizReflect c)).card +
+                  4 * (ES8H3.srcCap6 (ES8H3.horizReflect c) \ ES8H3.srcCup7 (ES8H3.horizReflect c)).card);
+            have ε := T - (ES8H3.srcCap6 c \ ES8H3.srcCup7 c).card;
+            have ε' := T - (ES8H3.srcCap6 (ES8H3.horizReflect c) \ ES8H3.srcCup7 (ES8H3.horizReflect c)).card;
+            have δ :=
+              u - (ES8H3.domainI c).card + (T - (ES8H3.domainY c nc noOct).card) +
+                  ∑ q ∈ L, ((ES8H3.penultSet c nc noOct q).card - 1) +
+                (L \ ES8H3.sectorO c).card;
+            have δ' :=
+              u - (ES8H3.domainI (ES8H3.horizReflect c)).card +
+                    (T - (ES8H3.domainY (ES8H3.horizReflect c) nc' noOct').card) +
+                  ∑ q ∈ L', ((ES8H3.penultSet (ES8H3.horizReflect c) nc' noOct' q).card - 1) +
+                (L' \ ES8H3.sectorO (ES8H3.horizReflect c)).card;
+            ∃ σ_ex σ'_ex σ_coll,
+              σ_ex + 10 * T = 490 + 8 * u + L.card + 5 * ε + 5 * δ ∧
+                σ'_ex + 10 * T = 490 + 8 * u + L'.card + 5 * ε' + 5 * δ' ∧
+                  σ_coll + 12 * (L.card + L'.card) + ε + ε' + 2 * u = 4 * T + δ + δ' ∧
+                    708 * n + 59 * (ρ + ρ') + 234 * (δ + δ') + 12 * (σ_ex + σ'_ex) + σ_coll = 115836 + 780 * u + 472 * T
+@ES8H3.reversal_lock_asymmetric : ∀ {u T : ℕ},
+  ES301Rows.N66Bound u → ES8H3.N67Bound T → ErdosSzekeres.Omission.AsymmetricBound ((28959 + 195 * u + 118 * T) / 177)
+@ES8H3.hybrid_asymmetric_of_n66_n67 : ∀ {u T : ℕ},
+  ES301Rows.N66Bound u →
+    ES8H3.N67Bound T →
+      ErdosSzekeres.Omission.AsymmetricBound (min ((882 + 5 * u + 6 * T) / 6) ((28959 + 195 * u + 118 * T) / 177))
+@ES8H3.forces_287_of_n66_n857 : ∀ {u C : ℕ},
+  ES301Rows.N66Bound u →
+    ES301Rows.N857Bound C →
+      ErdosSzekeres.ForcesConvexNGon
+        (min ((882 + 5 * u + 6 * (9 * C / 4)) / 6) ((28959 + 195 * u + 118 * (9 * C / 4)) / 177) + 2) 8
+ES8H3.asymmetric_285_of_bounds : ES301Rows.N66Bound 54 →
+  ES301Rows.N857Bound 42 → ErdosSzekeres.Omission.AsymmetricBound 285
+ES8H3.esNumber_eight_le_287_of_bounds : ES301Rows.N66Bound 54 →
+  ES301Rows.N857Bound 42 → ErdosSzekeres.ForcesConvexNGon 287 8
+ES8H3.esNumber_eight_le_287 : ES301Rows.N66Bound 54 → ES301Rows.N857Bound 42 → ErdosSzekeres.esNumber 8 ≤ 287
+@ES8H3.forces_287_of_verdicts : ∀ {accept : String → Prop},
+  (∀ (t : String), accept t → N857Enc.TextUnsat t) →
+    N66R15Enc.CubesUnsat105R →
+      N66R15Geo.RowCertsUnsat → L13.CubeVerdicts accept → L13.RowVerdicts accept → ErdosSzekeres.ForcesConvexNGon 287 8
+ES8H3.forces_287_of_texts : N66R15Enc.CubesUnsat105R →
+  N66R15Geo.RowCertsUnsat →
+    L13.CubeVerdicts N857Enc.TextUnsat → L13.RowVerdicts N857Enc.TextUnsat → ErdosSzekeres.ForcesConvexNGon 287 8
+ES8H3.forces_287_of_leanLrat : N66R15Enc.CubesUnsat105R →
+  N66R15Geo.RowCertsUnsat →
+    L13.CubeVerdicts L13.LeanLratVerdict → L13.RowVerdicts L13.LeanLratVerdict → ErdosSzekeres.ForcesConvexNGon 287 8
+ES8H3.esNumber_287_of_texts : N66R15Enc.CubesUnsat105R →
+  N66R15Geo.RowCertsUnsat →
+    L13.CubeVerdicts N857Enc.TextUnsat → L13.RowVerdicts N857Enc.TextUnsat → ErdosSzekeres.esNumber 8 ≤ 287
+ES8H3.esNumber_287_of_leanLrat : N66R15Enc.CubesUnsat105R →
+  N66R15Geo.RowCertsUnsat →
+    L13.CubeVerdicts L13.LeanLratVerdict → L13.RowVerdicts L13.LeanLratVerdict → ErdosSzekeres.esNumber 8 ≤ 287
+ES8H3.forces_289_of_n66_54 : ES301Rows.N66Bound 54 → ErdosSzekeres.ForcesConvexNGon 289 8
+ES8H3.esNumber_289_of_n66_54 : ES301Rows.N66Bound 54 → ErdosSzekeres.esNumber 8 ≤ 289
+ES8H3.forces_289_of_n66_texts : N66R15Enc.CubesUnsat105R →
+  N66R15Geo.RowCertsUnsat → ErdosSzekeres.ForcesConvexNGon 289 8
+ES8H3.forces_326_zero_sat : ErdosSzekeres.ForcesConvexNGon 326 8
+ES8H3.esNumber_326_zero_sat : ErdosSzekeres.esNumber 8 ≤ 326
+'ES8H3.exact_708_reversal_lock_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES8H3.reversal_lock_asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES8H3.forces_287_of_n66_n857' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES8H3.esNumber_eight_le_287_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES8H3.esNumber_eight_le_287' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES8H3.forces_287_of_verdicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES8H3.forces_287_of_texts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES8H3.forces_287_of_leanLrat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES8H3.esNumber_287_of_texts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES8H3.esNumber_287_of_leanLrat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES8H3.forces_289_of_n66_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES8H3.esNumber_289_of_n66_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES8H3.forces_289_of_n66_texts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES8H3.forces_326_zero_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES8H3.esNumber_326_zero_sat' depends on axioms: [propext, Classical.choice, Quot.sound]

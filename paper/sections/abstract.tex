@@ -1,0 +1,24 @@
+\begin{abstract}\phantomsection
+For $n\ge 3$, let $\ES(n)$ be the least integer $N$ such that every set of $N$ points in general position in the plane contains
+$n$ points in convex position. Erd\H{o}s and Szekeres conjectured that $\ES(n)=2^{n-2}+1$. The conjecture is known
+for $n\le 6$. For $n=8$ the best bounds in the refereed literature that we know of are $65\le\ES(8)\le 408$.
+
+We prove $\ES(8)\le 310$ by a computer-assisted refinement of Schroeder's omission method. The Lean~4 kernel
+checks the geometric proof and the finite-search certificates, yielding the theorem with no additional hypotheses.
+
+We then prove $\ES(8)\le 287$ if $5{,}185$ explicit propositional formulas are unsatisfiable. The Lean
+kernel checks this implication. For each formula, the formally verified checker \cakelpr{} and a second
+checker proved sound in Lean accepted a proof in LRAT format that no truth assignment satisfies it.
+In left-to-right order, an $a$-cap is a chain of $a$ points with strictly decreasing edge slopes and a $b$-cup is
+a chain of $b$ points with strictly increasing edge slopes. Write $N(8;a,b)$ for the largest size of an ordered
+configuration avoiding an $a$-cap, a $b$-cup and a convex octagon. The verdicts give $N(8;6,6)\le 54$
+and $N(8;5,7)\le 42$ because a counterexample would supply a satisfying assignment to one of the formulas.
+Deleting letters from the boundary words of Ferrers diagrams gives $N(8;6,7)\le 94$ from the second bound.
+
+For the bound $287$, the longest cups and caps starting with each edge from a point to its right determine
+its profile. We count how many of $126$ overlapping families, the shifted rows, contain each point's profile.
+A reversal lock is a vertex forced to be both the last vertex of every $7$-cup and the second vertex of
+every $6$-cap from a particular starting point. The argument uses these locks, an exchange step and reflection, and builds on work
+in the SII MathRSI Team's public repository. The same two capacity bounds give $\ES(8)\le 300$ by bounding
+the balanced and residual parts separately. This work has not been refereed.
+\end{abstract}

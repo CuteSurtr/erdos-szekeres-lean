@@ -1,0 +1,146 @@
+\appendix
+\section{Public research history}\label{hist:sec-history}
+
+Between October and December 2026, the project improved Schroeder's unrefereed omission bound
+$\ES(8)\le319$~\cite{Sch26}. The prior published bound was $\ES(8)\le408$, due to
+Nassajian Mojarrad and Vlachos~\cite{MV16}. The project reached $\ES(8)\le310$
+(Lean-checked~\cite{Lean4,Mathlib}) and $\ES(8)\le287$ (Lean-checked modulo $5{,}185$ CERTIFIED
+SAT verdicts~\cite{CaDiCaL,LRAT17,CakeLPR}).
+
+The public accounts in \texttt{docs/\allowbreak{}RESEARCH\_\allowbreak{}HISTORY.\allowbreak{}md}, \texttt{docs/\allowbreak{}PROGRESS.\allowbreak{}md} and
+\texttt{docs/\allowbreak{}FAILED\_\allowbreak{}APPROACHES.\allowbreak{}md} give the milestones, their hashes and the superseded approaches.\footnote{The records below are on \texttt{origin/main}, \texttt{history} (tag \texttt{history-\allowbreak{}2026-\allowbreak{}11-\allowbreak{}14}),
+\texttt{es8-\allowbreak{}300-\allowbreak{}287-\allowbreak{}20261223}, \texttt{origin/\allowbreak{}papers-\allowbreak{}2026-\allowbreak{}12-\allowbreak{}03}, \texttt{origin/\allowbreak{}es-\allowbreak{}mac-\allowbreak{}2026-\allowbreak{}11-\allowbreak{}21}
+and \texttt{origin/\allowbreak{}mac-\allowbreak{}finish-\allowbreak{}2026-\allowbreak{}12-\allowbreak{}01}.}
+
+\subsection{Four groups of public milestones}\label{hist:subsec-routes}
+
+The chronology groups the milestones under G1--G4. The proofs of $310$, $300$ and $287$
+(Routes~1, 2 and~3 of Section~\ref{sec:overview}) belong to G1, G3 and G4, respectively.
+G2 supplied the budget-$69$ balanced certificate later used for $300$.
+The names of the catalog partitions (Lemmas~A and~B), the cover identity (Lemma~S) and the checks
+of the $302$ computation (Checks~A and~B) come from the project records.
+\begin{enumerate}[label=\textbf{G\arabic*.},leftmargin=*]
+  \item \textbf{Omission without SAT ($317 \to 310$, 5 Oct--10 Nov 2026).}
+  The project used Schroeder's formulation and Lean implementation~\cite{Sch26} of projective root
+  deletion, which goes back to T\'oth and Valtr~\cite{TV98}. It also adapted Schroeder's minimum-slope partition,
+  $252$-state balanced catalog and $154$-state residual catalog, including Baek's block capacity
+  $N(8;4,8)\le22$~\cite{Bae25}. It formalized the geometric argument in Lean~4 and used Lean-checked rounded cover cuts to compress
+  the weighted branch-and-bound trees. On 10~October these trees established the bounds from $317$ through $314$.
+  Coupled-owner obstructions and occupancy of state $0$ enlarged the residual catalog to $2{,}650$
+  Lean-checked rows. On 12~October the tree excluded residual budget $32$, giving $R\le121$ and
+  $\ES(8)\le313$. Exact Boolean witnesses with $33$ holes show that this row system is tight.
+  Balanced budgets $62$ and $63$ on $3{,}131$ rows gave $\ES(8)\le312$ on 14~October and $311$
+  on 19~October. The latter check used $18{,}066$ per-leaf Lean parts and about $500$\,GB.
+
+  On 6~November a compact reflective checker (\lean{CompactChecker.checkF2\_sound}) rechecked $311$
+  in about $10$\,CPU-h using $6.5$\,GB. It then verified the budget-$64$ balanced certificate
+  ($4{,}096$ contexts, $7{,}048{,}218$ leaves), proving $\ES(8)\le310$ on 10~November in $36.7$\,CPU-h
+  (\lean{ErdosSzekeres.Omission.Compact310.forces\_convex\_octagon\_310}). Exact $71$-hole balanced
+  witnesses satisfy all $3{,}131$ rows, so going beyond $304$ by this route requires new geometric rows.
+  The project's strongest unconditional Lean-checked bound is $310$.
+  \item \textbf{Level sets, slice trees and Lemmas $Z$ and $Z^*$ ($309 \to 302$, 13--26 Nov 2026).}
+  Level-set partitions of the catalogs (Lemmas~A and~B) and the $9$-block $3$-cover identity
+  $h(F)\ge18$ (Lemma~S) reduced the residual problem to one-dimensional capacity slices and bounds on
+  $N(8;6,6)$~\cite{ETV96}. CERTIFIED verdicts for lazy monolithic SAT encodings with adaptive cube-and-conquer
+  gave successive upper bounds of $57$, $56$, $55$ and $54$ for $N(8;6,6)$. The compiled C++ branch-and-bound
+  program \texttt{fastbb2} and residual coupled-row verdicts gave $R\le120$ ($309$, 13--14~Nov),
+  $R\le119$ ($308$, 14~Nov) and $R\le118$ ($307$, 18~Nov).
+  On 19--20~November the project transferred the $N(8;6,6)$ bound to the two disjoint $70$-state
+  classes $Z$ and $Z^*$ (Lean-checked in \texttt{LemmaZ.lean} and \texttt{Lemma\allowbreak{}ZStar.\allowbreak{}lean}).
+  This reduced the size of the balanced trees by a factor of about $10^4$. The project set aside
+  the budget-$65$/budget-$36$ attempt at $306$. The bounds were $305$ and $304$ on 19~November,
+  $303$ on 22~November and $302$ on 24~November, the last with balanced budget $69$ and $N(8;6,6)\le54$.
+  By 26~November Lean had checked every tree and encoder for $302$. The result
+  (\lean{Combined.es302\_verdicts}) was Lean-checked modulo $2{,}759$ \cakelpr{} verdicts and
+  trust items E1--E6.
+
+  \item \textbf{Elementary rows and Ferrers word deletion ($301 \to 300$, 16--17 Dec 2026).}
+  The work on $301$ introduced an exact-level diagonal SAT encoding for $N(8;5,7)$ and proved ten new elementary down-set rows in Lean, four residual and six balanced. The residual tree used the four new residual rows together with the two bounds on $\mathrm{Lo}$ and $F$ listed in Remark~\ref{composition:rem-301}. In an ordered configuration with no $5$-cap and no $7$-cup, every convex octagon
+  decomposes uniquely into a $4$-cap and a $6$-cup. The verdicts on $96$ cubes and $2{,}364$ rows gave
+  $N(8;5,7)\le43$. The resulting bound $\ES(8)\le301$
+  (16~December) used $208{,}118$ residual leaves and no external residual coupled-row verdicts.
+  The proof for $302$ had used $2{,}025$ such verdicts. The $416$ cubes and $4{,}035$ rows for
+  $N(8;5,7)\le42$, together with simultaneous Ferrers word deletion
+  (\lean{L13.WordDeletion.delete\_prescribed}), gave $R\le\lfloor9C/4\rfloor+22=116$ without a
+  residual tree. This gave $\ES(8)\le300$ on 17~December
+  (\lean{L13.esNumber\_eight\_le\_300\_short\_of\_texts}, Lean-checked modulo $5{,}185$ \cakelpr{} verdicts).
+
+  \item \textbf{Counting and reversal locks ($287$, 21--23 Dec 2026).}
+  The public \texttt{math-rsi} archive~\cite{MathRSI26} used the $126$ shifted rows, the sector
+  budget, lock exchange and one-directional lock packing for its unreviewed working bound
+  $\ES(8)\le294$. The project added reflection across the $y$-axis and proved that lock intervals
+  in the two directions are disjoint. It used the Ferrers deletion bound
+  $N(8;6,7)\le\lfloor9C/4\rfloor=94$ and formalized the count $177n\le28{,}959+195u+118T$ in Lean~4
+  (\lean{ES8H3.esNumber\_287\_of\_texts}). The archive had already used $\lfloor9u/5\rfloor$
+  at $u=56$. Its Lean formalization here gives $97$ at $u=54$. The count uses the minimum-slope
+  partition only in the exchange step. It uses no separate balanced and residual population bounds,
+  omission tree or appeal to Baek's theorem. The seven new Lean modules compiled in $42.30$ seconds
+  against prebuilt dependencies. The same $5{,}185$ verdicts give $\ES(8)\le287$.
+\end{enumerate}
+
+\paragraph{Audits, status revisions, and companion results.}
+On 25~November 2026, an adversarial audit of all claims (\texttt{09e430d09}) found no false theorem, confirmed eleven major label or stale-record findings, and lowered or qualified the affected labels: notably, $\ES(8) \le 303$ stands only through $302$ because its budget-68 tree was deleted on 24~November before independent re-check; Check~A's raw finder contexts for $302$ were likewise deleted (superseded by Check~B and Lean \texttt{FV302}); and the 105 deleted $N(8;6,6) \le 54$ cube proofs were re-solved with proofs kept on 26~November. Every kept SAT proof behind $302$, $300$, and $287$ was also accepted by a second Lean-verified LRAT checker (Lean core's \texttt{LRAT.check} on 25~Nov, the streaming checker \texttt{lrats} on 30~Nov for the $N(8;6,6)$ cubes, and a streaming Lean-verified checker for the $N(8;5,7)$ formulas), and trust item~E3 was formally proved in Lean for Lean core's LRAT checker on 16~December (\texttt{E3\allowbreak{}LEAN20261216}). The audit of 25~November was an internal project review. On 26~November,
+\texttt{WORDING20261126.\allowbreak{}md} identified the internal reviews as automated checks and recorded that none
+of the results had been refereed.
+
+Alongside the $\ES(8)$ upper bounds, the repository formalized the classical lower bound $\ES(8) \ge 65$~\cite{ES61} (11~Oct, \lean{sixtyFive\_le\_esNumber\_eight}), Suk's~\cite{Suk17} and HMPT's~\cite{HMPT20} asymptotic upper bounds for real point sets (4--5~Oct), a 22-point counterexample to unconditional mixed-cap addition in HMPT (5~Oct), and exact symmetric-set maxima for heptagons and octagons (including 6-fold $60$, 7-fold $64$, mirror $46$, and Theorem~A for symmetric heptagons, building on~\cite{SMQH25,Bae25}).
+
+\subsection{Chronology of the public bounds}\label{hist:tab-bounds}
+
+Table~\ref{hist:table-milestones} gives the public $\ES(8)$ milestones, including the classical lower
+bound $65$ and the earlier upper bounds. In the method column, \texttt{b} followed by a number denotes
+the hole budget for the indicated part. Section~\ref{lean:subsec:defs} defines the verification statuses.
+
+\begin{landscape}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\setlength{\LTcapwidth}{.85\linewidth}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.12\linewidth}
+  >{\raggedright\arraybackslash}p{.10\linewidth}>{\raggedright\arraybackslash}p{.07\linewidth}
+  >{\raggedright\arraybackslash}p{.19\linewidth}>{\raggedright\arraybackslash}p{.29\linewidth}
+  >{\raggedright\arraybackslash}p{.17\linewidth}@{}}
+\caption{Public $\ES(8)$ milestones before and during October--December 2026, with their proof
+methods, verification status and repository records. Lean-checked entries use Lean~4.24.0 and
+Mathlib~v4.24.0 with the standard axioms. CERTIFIED verdicts have pinned hashes and a
+\cakelpr{} receipt reading \texttt{s VERIFIED UNSAT}. The project results have not been refereed.}\label{hist:table-milestones}\\
+\toprule
+Date & Bound & Group & Verification status & Inputs and method & Record or commit \\
+\midrule
+\endfirsthead
+\toprule
+Date & Bound & Group & Verification status & Inputs and method & Record or commit \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{\emph{Continued on next page}} \\
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+1961 / 2026-10-11 & $\ES(8) \ge 65$ & Lower & Lean-checked & Erd\H{o}s--Szekeres~\cite{ES61} construction (\lean{sixtyFive\_le\_esNumber\_eight}) & \texttt{LowerBound/}, \texttt{7f0868fdb} \\
+2016 (prior) & $\ES(8) \le 408$ & Prior & Published literature & Nassajian Mojarrad and Vlachos~\cite{MV16} $\binom{11}{6}-\binom{8}{5}+2$ & \texttt{RELATED\_\allowbreak{}WORK} \\
+2026-09-19 (prior) & $\ES(8) \le 319$ & Prior & Unrefereed preprint & Schroeder~\cite{Sch26} omission v1 ($B \le 193$, $R \le 124$) & \texttt{schroeder-\allowbreak{}2026-\allowbreak{}10-\allowbreak{}05} \\
+2026-10-05 & $\ES(8) \le 317$ & G1 & EXACT TREE (candidate, arithmetic only) & Balanced b59 ($9{,}862$ leaves) + residual b30 ($145{,}474$ leaves) & \texttt{RESEARCH.md}, \texttt{e8d014f20} \\
+2026-10-10 & $\ES(8) \le 317$ & G1 & Lean-checked (superseded) & Rounded cuts, balanced b59 (711 leaves) + residual b30 ($4{,}686$ leaves) & \texttt{Final\allowbreak{}Cover317}, \texttt{4dbd288c6} \\
+2026-10-10 & $\ES(8) \le 316$ & G1 & Lean-checked (superseded) & Balanced b60 ($3{,}954$ leaves) + residual b30 ($4{,}686$ leaves) & \texttt{Final\allowbreak{}Cover316}, \texttt{02ee2227f} \\
+2026-10-10 & $\ES(8) \le 315$ & G1 & Lean-checked (superseded) & Balanced b61 ($22{,}318$ fused leaves, $3{,}131$ rows) + residual b30 & \texttt{Final\allowbreak{}Cover315}, \texttt{415f2ab8b} \\
+2026-10-10 & $\ES(8) \le 314$ & G1 & Lean-checked (superseded) & Balanced b61 ($190$) + residual b31 ($50{,}945$ fused leaves, $122$) & \texttt{Final\allowbreak{}Cover314}, \texttt{7444c8e6f} \\
+2026-10-12 & $\ES(8) \le 313$ & G1 & Lean-checked (superseded) & Balanced $190$ + residual b32 ($437{,}579$ leaves, $2{,}650$ rows, $h_0=0$) & \texttt{final313}, \texttt{1639fdfb3} \\
+2026-10-14 & $\ES(8) \le 312$ & G1 & Lean-checked (superseded) & Balanced b62 ($93{,}988$ leaves, $189$) + residual $121$ & \texttt{final312}, \texttt{117dc4c35} \\
+2026-10-19 & $\ES(8) \le 311$ & G1 & Lean-checked (rechecked 6~Nov, superseded) & Balanced b63 ($782{,}437$ leaves, $188$) + residual $121$; compact recheck $\approx 10$\,CPU-h & \texttt{final311}, \texttt{c019a542b}, \texttt{36b22c422} \\
+\textbf{2026-11-10} & \textbf{$\ES(8) \le 310$} & \textbf{G1} & \textbf{Lean-checked (strongest unconditional bound)} & Balanced b64 ($4{,}096$ contexts, $7{,}048{,}218$ leaves, $187$) + residual $121$; \lean{checkF2\_sound} & \texttt{compact-\allowbreak{}checker}, \texttt{408c08856} \\
+2026-11-13/14 & $\ES(8) \le 309$ & G2 & Written proof + CERTIFIED + EXACT TREE (superseded) & Balanced $187$ + Lemmas~A/S + $N(8;6,6) \le 57$ (3 slices) or $\le 56$ (2 Lean-row slices) & \texttt{ES309\allowbreak{}N20261113}, \texttt{0ad8f6ee1} \\
+2026-11-14 & $\ES(8) \le 308$ & G2 & Written proof + CERTIFIED + EXACT TREE (superseded) & Balanced $187$ + $N(8;6,6) \le 56$ + b34 slices 18--20 ($1{,}020$ coupled rows, N5-free) & \texttt{budget34}, \texttt{VERIFY308}, \texttt{0ad8f6ee1} \\
+2026-11-18 & $\ES(8) \le 307$ & G2 & Written proof + CERTIFIED + EXACT TREE (superseded) & Balanced $187$ + $N(8;6,6) \le 55$ (132 cubes) + b35 slices 18--20 ($1{,}990$ coupled rows) & \texttt{ES307\allowbreak{}N20261118}, \texttt{0ad8f6ee1} \\
+2026-11-19 & $\ES(8) \le 305$ & G2 & Lean composition modulo EXACT TREE + CERTIFIED (superseded) & Lemma~$Z$ ($h(Z) \ge 15$) + balanced b66 ($185$, 1.29 million nodes) + residual $118$ & \texttt{ES305\allowbreak{}N20261119}, \texttt{2d1cb6baa} \\
+2026-11-19 (26~Nov) & $\ES(8) \le 304$ & G2 & Lean-checked modulo $2{,}759$ CERTIFIED verdicts (26~Nov, superseded) & Lemma~$Z$ + balanced b67 ($184$, 10.94 million leaves; FV304 Lean 22~Nov) + residual $118$ & \texttt{ES304\allowbreak{}N20261119}, \texttt{7c1562871}, \texttt{54908d4ad} \\
+2026-11-20 (prior) & $\ES(8) \le 294$ & Prior & External unreviewed archive & \texttt{math-rsi}~\cite{MathRSI26} 126 shifted rows + one-direction lock packing (no Lean) & \texttt{es8-287-lean} (\S Credit) \\
+2026-11-22 & $\ES(8) \le 303$ & G2 & Follows from $302$ (b68 tree deleted 24~Nov, audit 25~Nov) & Lemmas~$Z, Z^*$ + balanced b68 ($183$, 123.2 million leaves, $h_0=0$) + residual $118$ & \texttt{ES303\allowbreak{}N20261120}, \texttt{708f7c917}, \texttt{09e430d09} \\
+2026-11-24 (26~Nov) & $\ES(8) \le 302$ & G2 & Lean-checked modulo $2{,}759$ CERTIFIED verdicts (superseded) & $N(8;6,6) \le 54$ (734 verdicts) + balanced b69 ($182$, FV302) + residual $118$ ($2{,}025$ rows); second checks on 25/30~Nov & \texttt{ES302\allowbreak{}N20261124}, \texttt{54908d4ad}, \texttt{39efab4b7} \\
+2026-12-16 & $\ES(8) \le 301$ & G3 & Lean-checked components modulo $3{,}194$ CERTIFIED verdicts (superseded) & Balanced $182$ + $N(8;5,7) \le 43$ ($2{,}460$ verdicts) + 6 elementary rows ($208{,}118$ leaves, 0 external residual coupled-row verdicts) & \texttt{ES301\allowbreak{}N20261216}, \texttt{925307098}, \texttt{29f6b4dd6} \\
+2026-12-17 (23~Dec) & $\ES(8) \le 300$ & G3 & Lean-checked modulo $5{,}185$ CERTIFIED verdicts (superseded) & Balanced $182$ + $N(8;5,7) \le 42$ ($4{,}451$ verdicts) + Ferrers word deletion ($R \le 116$ without a residual tree) & \texttt{l13-formal}, \texttt{e00f27110} \\
+\textbf{2026-12-21 (23~Dec)} & \textbf{$\ES(8) \le 287$} & \textbf{G4} & \textbf{Lean-checked modulo $5{,}185$ CERTIFIED verdicts} & Reversal-lock counting ($177n \le 28{,}959 + 195u + 118T$), $u=54$, $T=\lfloor 9C/4\rfloor=94$; no balanced tree or Baek bound & \texttt{es8-287-lean}, \texttt{e00f27110}, \texttt{5f76befe7} \\
+\end{longtable}
+\endgroup
+\end{landscape}

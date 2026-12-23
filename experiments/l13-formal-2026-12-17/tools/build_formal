@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+P=$(cd "$(dirname "$0")/.." && pwd)
+source "$P/tools/formal-env"
+ulimit -s 65536
+mkdir -p "$L13_WORK/olean/L13" "$L13_WORK/logs"
+for m in "$@"; do
+  dest="$L13_WORK/olean/L13/$m.olean"
+  /usr/bin/time -f 'RSS_KiB %M wall_s %e exit %x' \
+    lean -j1 -s65536 -R "$P" -o "$dest.tmp" "$P/L13/$m.lean" > "$L13_WORK/logs/$m.log" 2>&1 || {
+      cat "$L13_WORK/logs/$m.log"; exit 1; }
+  mv "$dest.tmp" "$dest"
+  echo "compiled L13.$m"
+done

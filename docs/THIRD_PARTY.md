@@ -302,3 +302,29 @@ proofs and finite witnesses are project additions. The independent RUP checker
 adapts `scripts/check_omission_coupled_core.py`; no external solver source or
 binary is committed. The case-2/case-7 partial trees and failed repair searches
 are research diagnostics, not new bounds attributed to any paper.
+
+## Counting argument of ES(8) ≤ 287
+
+The [ES(8) ≤ 287 record](../experiments/es8-287-lean-2026-12-21/README.md) follows the shifted rows, sector budget, lock
+augmentation, exchange step and one-direction packing of lock intervals of the public
+[math-rsi](https://github.com/lisresearchgroup/math-rsi) repository (MIT;
+`plugins/happy-ending/archive/nmrs-20261120`, commit `cf63f01219cbc120ca07ae186f7c301f57c5d5e9`). This is a mathematical
+attribution. No file of that repository is included; the Lean proofs were written for this project.
+
+## Tools
+
+The finite certificates, the geometry theorem statements and the checking software have separate provenance. The tool versions used in the record can be identified from the replay receipts and the dependency pins. The repository’s licensing notice describes the scope of its own license. [Re-certification record](../archive/es7-2026-10-19/results/RECERT20261125/README.md), [project licensing](LICENSING.md).
+
+| Tool | Role in the recorded checks | License evidence |
+| --- | --- | --- |
+| CaDiCaL 2.1.3 | Produced LRAT refutations in the certificate runs whose records name this version. [Version and run flags](../archive/es7-2026-10-19/results/RECERT20261125/README.md). | **MIT License** for the upstream solver. Verified against the copyright file of Debian package `cadical` version `2.1.3-2`. [Debian copyright file](https://sources.debian.org/src/cadical/2.1.3-2/debian/copyright/). |
+| `cake_lpr` | Checked the emitted LRAT proofs. The published re-certification record identifies the binary by its SHA-256 prefix `c14ff498`. [Checker identity](../archive/es7-2026-10-19/results/RECERT20261125/README.md). | **BSD 3-Clause License** for the binary release, as stated in its bundled `LICENSE`, which includes the CakeML notice. [Release license text](https://github.com/tanyongkiam/cake_lpr/blob/033aad53d1733bd4b8ca41cf6f1b5fb5d84f8de2/LICENSE). |
+| Lean core LRAT checker | An additional checker for finite proof files. The public N66 records identify the standard-library-based row checkers and the streaming cube checker separately. [Row checks](../archive/es7-2026-10-19/results/LEANLRAT20261125/README.md), [streaming checks](../archive/es7-2026-10-19/results/LEANLRAT20261125/stream/README.md). | **Apache License 2.0** for the Lean core checker. Verified against the Lean 4.24.0 distribution’s `LICENSE` and the `Std.Tactic.BVDecide.LRAT.Checker` source header. [Lean license](https://github.com/leanprover/lean4/blob/v4.24.0/LICENSE), [checker source](https://github.com/leanprover/lean4/blob/v4.24.0/src/Std/Tactic/BVDecide/LRAT/Checker.lean). |
+| Mathlib v4.24.0 | Library dependency of the geometric formalization, at revision `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. [Pinned dependency](../lake-manifest.json). | **license not verified here**. The release pin identifies the exact upstream source. [Pinned source tree](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7). |
+
+
+### Mathematical provenance and checker attribution
+
+The projective reduction goes back to Tóth and Valtr. Schroeder adapted the reduction for the omission argument, introduced the omission method and minimum-slope partition, and supplied the original catalogues. Baek’s result supplies the capacity 22 in the omission and short residual routes. For 287 the SII MathRSI Team’s unreviewed working manuscripts supplied shifted sectors, exchange and one-direction lock packing. The later argument combines horizontal reflection and disjointness of forward and reverse lock intervals. [Projective literature](RELATED_WORK_2026-10-14.md), [root transfer](../ErdosSzekeres/Omission/ProjectiveTransfer.lean), [Baek geometry](../ErdosSzekeres/Omission/BaekGeometry.lean), [source-specific counting credit](../experiments/es8-287-lean-2026-12-21/README.md).
+
+For the N66 inputs, `lrats` is documented for the 105 cube proofs, and `leanlrat` or `leanlrat2` for the 629 rows. The public level-13 summary reports a streaming checker proved sound in Lean for its 4,451 proofs. The receipt table in the paper supplement names the implementation as `lrats` and gives its executable digest for every job. The public level-13 summary names `lrats` but gives no digest, and the raw job logs are held by the author. [N66 cube checks](../archive/es7-2026-10-19/results/LEANLRAT20261125/stream/README.md), [N66 row checks](../archive/es7-2026-10-19/results/LEANLRAT20261125/README.md), [level-13 summary](../experiments/l13-formal-2026-12-17/README.md).

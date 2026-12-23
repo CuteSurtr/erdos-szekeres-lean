@@ -1,0 +1,133 @@
+\section{Overview of the three routes}\label{sec:overview}
+
+All three proofs begin with root deletion. In Figure~\ref{geo:fig-routes}, an arrow points from
+an input to a result that uses it.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig6_routes.tex}
+  \caption{Logical dependency diagram of the three $\ES(8)$ upper-bound routes ($310$, $300$, and $287$) and their geometric, SAT, Ferrers, and certificate-tree inputs.}
+  \label{geo:fig-routes}
+\end{figure}
+
+\subsection{Root deletion}
+
+Let $S$ be a finite set of points in general position with no convex octagon. The cardinality bound is immediate
+when $S$ is empty. For nonempty $S$, root deletion
+(Theorem~\ref{geo:rootdeletion}) picks an extreme point $a$ of $S$. A projective map sends the remaining points to an
+ordered configuration $c$ of $n=|S|-1$ points with no $7$-cap and no convex octagon. Let $Q$ be the maximum
+size of an ordered configuration with these two avoidance properties. Then $|S|\le Q+1$, and
+Corollary~\ref{geo:cor-rootforcing} gives $\ES(8)\le Q+2$. The three routes give the following bounds on $Q$:
+\[
+  \text{Route 1: } Q\le 187+121=308,\qquad
+  \text{Route 2: } Q\le 182+116=298,\qquad
+  \text{Route 3: } Q\le 285 .
+\]
+
+\subsection{Routes 1 and 2: partition and omission}
+
+For $n\le 1$ the desired bound on $n$ is immediate. For $n\ge2$, Routes~1 and~2 apply Schroeder's
+minimum-slope partition (Theorem~\ref{geo:partition}) to $c$. The two parts are balanced and residual,
+respectively, in the sense of Definition~\ref{geo:def-junction}. Both inherit octagon-freeness from $c$. Hence
+\[
+  Q\le B+R ,
+\]
+where $B$ bounds balanced configurations and $R$ bounds residual ones (Proposition~\ref{omission:composition}).
+
+The omission method bounds $B$ and $R$. For each edge ending at a point $v$ in a balanced configuration,
+mark the cell $(E_--1,E_+-1)$ in the $5\times5$ box, using the cap and cup ending ranks of that edge.
+The incoming state of $v$ is the down-set consisting of every cell weakly below and to the left of at
+least one mark. The five column heights decrease weakly from left to right and lie in $\{0,\ldots,5\}$,
+giving $\binom{10}{5}=252$ possible states. Proposition~\ref{omission:catalogs} gives the corresponding count for the residual part.
+Distinct points have distinct states. The number of points is therefore $252$ minus the number of
+unoccupied states, or \emph{holes}. A \emph{capacity row} gives an upper bound $c_K$ on the number of
+occupied states in a family $K$, so $K$ contains at least $|K|-c_K$ holes. Cycle rows have $c_K=7$
+because eight owners would form a convex octagon. Residual block rows use $c_K=22$
+(Proposition~\ref{omission:block-row}).
+
+A branch-and-bound tree tests a proposed upper limit, or \emph{budget}, on the total number of holes. Each branch fixes a
+state as occupied or empty. A leaf closes when its fixed holes already exceed the budget or when a weighted combination
+of rows yields an exact arithmetic contradiction. When all leaves close, every configuration needs more holes
+than the budget allows. The residual part uses the same principle with $154$ states.
+
+\begin{itemize}
+\item Route~1 (Section~\ref{sec:omission}) establishes the upper bounds $B=187$ and $R=121$ with trees of budget $64$ and $32$ holes. It uses
+  no SAT input.
+\item Route~2 (Section~\ref{sec:composition}) improves the balanced side to $B=182$ with two new rows. Both are consequences
+  of $N(8;6,6)\le 54$:
+  \begin{itemize}
+  \item the $70$ states in which neither a $6$-cup nor a $6$-cap ends hold at most $54$ points;
+  \item so do the $70$ states in which both end.
+  \end{itemize}
+  It replaces the residual tree by a direct bound, $R=\lfloor 9C/4\rfloor+22=116$ with $C=42$
+  (Section~\ref{fer:sec}), obtained from Ferrers word deletion and Baek's $22$-point theorem.
+\end{itemize}
+
+\subsection{Route 3: counting the root-deleted configuration}
+
+Route~3 (Section~\ref{sec:h287}) bounds $Q$ directly, by double counting. It needs only two numbers:
+\begin{itemize}
+\item an upper bound $u$ for $N(8;6,6)$;
+\item an upper bound $T$ for $N(8;6,7)$.
+\end{itemize}
+For a point $v$, the cells of the $5\times6$ box that dominate no outgoing pair label form its
+\emph{outgoing state} (Definition~\ref{h287:outlabel}). The column heights of the state give its \emph{outgoing profile}.
+The Ferrers boundary word of this profile is the \emph{outgoing word} of $v$.
+
+\begin{enumerate}
+\item \emph{Rows and sectors.} There are $126$ shifted rows, each consisting of $11$ words. At most $7$ points can
+  have words in a given row. The four sectors distinguish points that start only a $7$-cup, only a $6$-cap,
+  both, or neither. Counting incidences between points and rows, with coefficients that depend on the sector of each point, gives one equation; item 2 turns it into the \emph{budget identity}.
+\item \emph{Locks.} Points that end a $6$-cup and start both a $7$-cup and a $6$-cap are rigid: all their $7$-cups end
+  at one point, the \emph{lock}, which is also the second point of all their $6$-caps. Locks let us compare the sector
+  sizes with $u$ and $T$ exactly, which gives the budget identity.
+\item \emph{Exchange.} A second count, over the $70$ incoming rows of a balanced subconfiguration built with the help
+  of the minimum-slope partition, trades lock points against the sectors. This gives the \emph{exchange inequality}.
+\item \emph{Packing and reflection.} Every lock is preceded by five points of one sector, and the lock intervals of the
+  configuration and of its mirror image are disjoint. This gives the \emph{packing inequality}.
+\end{enumerate}
+
+The budget identity and the exchange inequality hold for the configuration and for its mirror image. Use weight $59$ on each budget identity, $12$ on each exchange inequality, and $1$ on the packing inequality.
+Dropping the remaining nonnegative terms and dividing by $4$ gives
+\[
+  177n\le 28{,}959+195u+118T .
+\]
+With $u=54$ and $T=94$ the right side is $50{,}581<177\cdot 286$. So $n\le 285$, and therefore $\ES(8)\le 287$.
+
+Route~3 uses neither the omission trees nor Baek's theorem. The bound $T=94$ comes from $N(8;5,7)\le 42$ by Ferrers
+word deletion (Theorem~\ref{fer:n67}).
+
+\subsection{Dependencies of the three routes}
+
+The table lists the inputs to each proof. For an omission tree, the entry gives the hole budget it rules out.
+\begin{center}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{.33\linewidth}p{.20\linewidth}p{.19\linewidth}p{.22\linewidth}@{}}
+\toprule
+ingredient & Route 1 ($310$) & Route 2 ($300$) & Route 3 ($287$) \\
+\midrule
+root deletion (Thm.~\ref{geo:rootdeletion}) & yes & yes & yes \\
+minimum-slope partition (Thm.~\ref{geo:partition}) & yes & yes & in the exchange step only \\
+three-chain lemma (Lemma~\ref{geo:threechain}) & yes & yes & yes (locks) \\
+Baek's $22$-point theorem~\cite{Bae25} & yes (block rows) & yes (residual bound) & no \\
+omission trees (exact, replayed in Lean) & balanced $64$, residual $32$ & balanced $69$ & no \\
+$N(8;6,6)\le 54$ ($734$ verdicts) & no & yes & yes \\
+$N(8;5,7)\le 42$ ($4{,}451$ verdicts) & no & yes & yes \\
+Ferrers word deletion (Section~\ref{fer:sec}) & no & yes ($R\le116$) & yes ($T\le94$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{How to read the rest of the paper}
+
+\begin{itemize}
+\item For $310$: Sections~\ref{geo:sec} and~\ref{sec:omission}.
+\item For $300$: read the partition in Section~\ref{geo:sec-partition} and the states and tree certificates in
+  Section~\ref{sec:omission}. Take the two capacity bounds from Theorems~\ref{sat:n66} and~\ref{sat:n857}.
+  Section~\ref{fer:sec} supplies the residual bound, and Section~\ref{sec:composition} combines it with the balanced bound.
+\item For $287$: Section~\ref{geo:sec} (root deletion, reflections, the three-chain lemma, the minimum-slope
+  partition), then the statements of Theorems~\ref{sat:n66} and~\ref{sat:n857}, then Theorem~\ref{fer:n67}, then
+  Section~\ref{sec:h287}.
+\item For the trust model of the SAT inputs: Section~\ref{sat:sec}, then Section~\ref{sec:lean}.
+\end{itemize}

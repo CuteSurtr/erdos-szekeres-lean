@@ -1,0 +1,24 @@
+\edef\esackpenalty{\the\csname @secpenalty\endcsname}\csname @secpenalty\endcsname=10000\relax
+\section*{Acknowledgments}
+\csname @secpenalty\endcsname=\esackpenalty\relax
+
+\paragraph{Use of AI systems.} The author directed this project. Large-language-model coding agents did most of the
+technical work under the author's direction:
+\begin{itemize}
+\item Anthropic's Claude models (through Claude Code), OpenAI's Codex and Google's Antigravity agents wrote most of
+  the software, the SAT encodings, the Lean proofs and the first drafts of this manuscript;
+\item the same systems were used to audit the drafts.
+\end{itemize}
+The author takes responsibility for the content. The mathematical claims rest on the machine checks described in
+Section~\ref{sec:lean}, not on the AI systems, with exceptions listed there; for example, the fidelity of the Lean
+definitions (E5) and the binding of the printed formulas to the Lean statements (E1) also rest on code that these
+systems wrote. Lean's kernel checks the formal deductions. For the two
+bounds that use SAT, \cakelpr{} and a second LRAT checker proved sound in Lean check the external refutations.
+No AI system is an author of this paper.
+
+\paragraph{Contributors.} The author thanks the following contributors for making their work publicly available.
+\begin{itemize}
+\item Michael Schroeder, for the preprint, state catalogs, certificates and Lean code;
+\item the SII MathRSI Team, for the \texttt{math-rsi} archive;
+\item Jineon Baek, for the Lean formalization of the $22$-point theorem.
+\end{itemize}

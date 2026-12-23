@@ -1,0 +1,6 @@
+experiments/l13-formal-2026-12-17/controls/BadN857.lean:5:2: error: Type mismatch
+  n857_of_verdicts fun x h => h
+has type
+  CubeVerdicts TextUnsat → RowVerdicts TextUnsat → ES301Rows.N857Bound 42
+but is expected to have type
+  CubeVerdicts TextUnsat → RowVerdicts TextUnsat → ES301Rows.N857Bound 41
