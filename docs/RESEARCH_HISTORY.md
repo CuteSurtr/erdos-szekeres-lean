@@ -1444,6 +1444,18 @@ The inputs are upper bounds N(8;6,6) ≤ u = 54, N(8;5,7) ≤ C = 42 and N(8;6,7
 
 **Evidence and public commits.** [es8-287-lean-2026-12-21](../experiments/es8-287-lean-2026-12-21/README.md), [l13-formal-2026-12-17](../experiments/l13-formal-2026-12-17/README.md), [verdicts.tsv](../experiments/l13-formal-2026-12-17/evidence/verdicts.tsv), [rows_used15.txt](../archive/es7-2026-10-19/results/FORMAL20261122/n66-level15/lean/N66E15/data/rows_used15.txt). `e00f27110`, `5f76befe7`, `0d0242703`.
 
+### 2026-12-24 · Linear-programming bound of 248
+
+**Previous result.** The counting argument gave 287. **New result.** ES(8) ≤ 248 modulo 5,466 certified verdicts, the 5,185 of 287 and 281 new ones.
+
+**Main idea.** Every point gets a word from its longest caps and cups. Deleting classes of edges leaves such a labelled system, so every proved capacity of a family of words gives many linear inequalities. A linear-programming certificate combines 4,539 of them and gives at most 246 points after root deletion.
+
+**Status.** Lean-checked modulo certified verdicts, class B. On 25 December all 281 new proofs also passed a second checker proved sound in Lean. The paper does not contain this bound.
+
+**Limitations.** The audit is still in progress; the [status page](../experiments/es8-248-lean-2026-12-24/STATUS.md) lists the open points. Nobody outside the project has reviewed it. The proof files are held by the author.
+
+**Evidence and public commits.** [es8-248-lean-2026-12-24](../experiments/es8-248-lean-2026-12-24/README.md). `0f505e97d`.
+
 ## Chronological table
 
 | Date | Milestone | Evidence |
@@ -1549,6 +1561,7 @@ The inputs are upper bounds N(8;6,6) ≤ u = 54, N(8;5,7) ≤ C = 42 and N(8;6,7
 | 2026-12-21 | Sector counting variant at 288 | [es8-287-lean-2026-12-21](../experiments/es8-287-lean-2026-12-21/README.md) |
 | 2026-12-21 | Two-direction lock bound of 287 | [es8-287-lean-2026-12-21](../experiments/es8-287-lean-2026-12-21/README.md) |
 | 2026-12-23 | Public release and input-file repair | [es8-287-lean-2026-12-21](../experiments/es8-287-lean-2026-12-21/README.md) |
+| 2026-12-24 | Linear-programming bound of 248 | [es8-248-lean-2026-12-24](../experiments/es8-248-lean-2026-12-24/README.md) |
 
 ## Logical dependencies of the final theorems
 

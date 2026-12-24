@@ -1,6 +1,6 @@
 # Status of ES(8) ≤ 248
 
-24 December 2026. **Audit still in progress.**
+25 December 2026. **Audit still in progress.**
 
 - **Lean-checked modulo SAT verdicts.** The Lean kernel checks the whole argument with the axioms `propext`,
   `Classical.choice` and `Quot.sound` only. The theorem has 5,466 unsatisfiability statements as hypotheses, and the kernel
@@ -11,9 +11,9 @@
 
 Open in the audit:
 
-1. For the 277 new formulas on lock points and five rows, `cake_lpr` is the only checker so far (at least two accepted runs
-   each). The 5,185 older verdicts and the four label formulas also passed a second, different checker. The older proofs
-   were not run again for 248.
+1. Closed on 25 December: all 281 new formulas have now also passed a second, different checker, proved sound in Lean
+   ([table](evidence/second_checker248.tsv)). The 5,185 older verdicts passed two checkers earlier. Their proofs were not
+   run again for 248.
 2. The linear-programming certificate was evaluated again by separate programs with the same result, but this second
    evaluation was not blind, and nobody outside the project has done one.
 3. That the printed formulas are the texts in the Lean statements rests on Lean's printer and SHA-256, not on the kernel.

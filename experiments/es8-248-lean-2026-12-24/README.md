@@ -63,8 +63,16 @@ again, and no proof trusts them.
 | statements and axioms of the end theorems | `propext`, `Classical.choice`, `Quot.sound` only | [audit248.txt](evidence/audit248.txt) |
 | sources | SHA-256 | [sources.sha256](evidence/sources.sha256) |
 | the 281 new formulas | SHA-256 of text and proof, number of accepted `cake_lpr` runs | [verdicts248.tsv](evidence/verdicts248.tsv) |
+| second checker | 281 of 281 proofs accepted, same hashes | [second_checker248.tsv](evidence/second_checker248.tsv) |
 
-All runs were on one machine on 23 and 24 December 2026. Before this build, the seven `ES8H3` modules were compiled again
+The second checker is `lrats`, a streaming LRAT checker proved sound in Lean 4
+([source and controls](../../archive/es7-2026-10-19/results/LEANLRAT20261125/stream/README.md); SHA-256 of the program
+`79f0aa0291552ee23236e20d164a1ab2da5250ad8008b53e6caeb699fbbded66`). It ran on 25 December 2026 as a compiled program outside
+the kernel. What it proves about a text is, word for word, the hypothesis `TextUnsat` of the theorem above. Its 16 controls
+gave the expected answers before the run. In a first pass the pipe to the checker broke off for four proofs, so that it read
+no proof steps and refused them; the table shows the complete second pass over all 281.
+
+All other runs were on 23 and 24 December 2026, and all runs were on one machine. Before this build, the seven `ES8H3` modules were compiled again
 from this branch. The other prerequisites are the compiled modules of a fresh clone of the public repository; their sources
 are the same as on this branch, and they were not compiled again here.
 

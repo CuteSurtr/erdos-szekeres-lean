@@ -29,10 +29,14 @@ tree (`Res116.excludes_2656_zero`) and conditional `Res116.residual_bound_116` /
 (where `N(8,5,7) ≤ 42` was not yet certified). On 17 December the L = 13 verdicts for N(8,5,7) ≤ 42 were certified and gave
 **ES(8) ≤ 300**, and on 21 December a counting argument gave **ES(8) ≤ 287** from the same verdicts, both Lean-checked modulo
 5,185 CERTIFIED verdicts.
-Results after 12 November (ES(8) ≤ 309 to 287) are in the ES30xN records and the STATUS pages, not yet in this table.
+Results after 12 November (ES(8) ≤ 309 to 248) are in the ES30xN records, the STATUS pages and `experiments/`, not yet in this table.
 
-**The ES(8) upper bounds (status of 23 December 2026; nothing is refereed):**
+**The ES(8) upper bounds (status of 25 December 2026; nothing is refereed):**
 - **ES(8) ≤ 310** (row A1): unconditional Lean-checked, standard axioms only, no hypotheses.
+- **ES(8) ≤ 248** (`ES248.forces_248_of_texts`,
+  [es8-248-lean-2026-12-24](experiments/es8-248-lean-2026-12-24/README.md)): **Lean-checked modulo 5,466 CERTIFIED SAT
+  verdicts**, the 5,185 of 287 and 281 new ones. Every new proof was accepted by cake_lpr and by a second checker. **The audit
+  is still in progress** ([open points](experiments/es8-248-lean-2026-12-24/STATUS.md)). Not reviewed by any person.
 - **ES(8) ≤ 287** (`ES8H3.esNumber_287_of_texts` / `ES8H3.forces_287_of_texts`,
   [es8-287-lean-2026-12-21](experiments/es8-287-lean-2026-12-21/README.md)): **Lean-checked modulo 5,185 CERTIFIED SAT
   verdicts**, the 734 of `N66Bound 54` (105 cubes + 629 rows) and the 4,451 of `N857Bound 42` (416 cubes + 4,035 rows). Every

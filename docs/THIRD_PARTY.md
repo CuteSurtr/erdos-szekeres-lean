@@ -311,6 +311,10 @@ augmentation, exchange step and one-direction packing of lock intervals of the p
 `plugins/happy-ending/archive/nmrs-20261120`, commit `cf63f01219cbc120ca07ae186f7c301f57c5d5e9`). This is a mathematical
 attribution. No file of that repository is included; the Lean proofs were written for this project.
 
+The [ES(8) ≤ 248 record](../experiments/es8-248-lean-2026-12-24/README.md) uses the shifted rows and the locks of the same
+repository, Schroeder's projective reduction and words of points, and Baek's bound of 22 points
+([credit](../experiments/es8-248-lean-2026-12-24/STATUS.md)).
+
 ## Tools
 
 The finite certificates, the geometry theorem statements and the checking software have separate provenance. The tool versions used in the record can be identified from the replay receipts and the dependency pins. The repository’s licensing notice describes the scope of its own license. [Re-certification record](../archive/es7-2026-10-19/results/RECERT20261125/README.md), [project licensing](LICENSING.md).
