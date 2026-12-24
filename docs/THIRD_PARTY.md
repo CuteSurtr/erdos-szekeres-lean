@@ -312,7 +312,7 @@ augmentation, exchange step and one-direction packing of lock intervals of the p
 attribution. No file of that repository is included; the Lean proofs were written for this project.
 
 The [ES(8) ≤ 248 record](../experiments/es8-248-lean-2026-12-24/README.md) uses the shifted rows and the locks of the same
-repository, Schroeder's projective reduction and words of points, and Baek's bound of 22 points
+repository, the projective reduction of Tóth and Valtr in Schroeder's form, Schroeder's words of points, and Baek's bound of 22 points
 ([credit](../experiments/es8-248-lean-2026-12-24/STATUS.md)).
 
 ## Tools

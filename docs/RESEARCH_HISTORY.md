@@ -1,6 +1,6 @@
 # Research history of the convex octagon bounds
 
-The release proves **ES(8) ≤ 310** in Lean with standard axioms. It proves **ES(8) ≤ 300** and **ES(8) ≤ 287** from the same four families of externally certified SAT statements. The lower bound **ES(8) ≥ 65** has a separate geometric construction. [Final310Compact.lean](../experiments/omission-compact-checker-2026-11-05/assembly/Final310Compact.lean), [Number.lean](../experiments/l13-formal-2026-12-17/L13/Number.lean), [Verdicts287.lean](../experiments/es8-287-lean-2026-12-21/ES8H3/Verdicts287.lean), [Number.lean](../ErdosSzekeres/LowerBound/Number.lean).
+The release proves **ES(8) ≤ 310** in Lean with standard axioms. It proves **ES(8) ≤ 300** and **ES(8) ≤ 287** from the same four families of externally certified SAT statements. The lower bound **ES(8) ≥ 65** has a separate geometric construction. The bound **ES(8) ≤ 248** was added on 24 December, after the release; its audit is still in progress. [Final310Compact.lean](../experiments/omission-compact-checker-2026-11-05/assembly/Final310Compact.lean), [Number.lean](../experiments/l13-formal-2026-12-17/L13/Number.lean), [Verdicts287.lean](../experiments/es8-287-lean-2026-12-21/ES8H3/Verdicts287.lean), [Number.lean](../ErdosSzekeres/LowerBound/Number.lean).
 
 After rotation to distinct x-coordinates, deleting the leftmost root of a nonempty octagon-free set gives an ordered configuration with one fewer point, no 7-cap and no convex octagon. An upper bound Q there gives forcing size Q+2. For a configuration of at least two points, Schroeder’s minimum-slope partition gives a balanced part (no 7-cup, 7-cap or octagon) and a residual part (no 6-cap, octagon or junction). A junction ends a 6-cup and starts a 5-cap. [Projective transfer](../ErdosSzekeres/Omission/ProjectiveTransfer.lean), [partition](../ErdosSzekeres/Omission/Partition.lean).
 
@@ -1448,7 +1448,7 @@ The inputs are upper bounds N(8;6,6) ≤ u = 54, N(8;5,7) ≤ C = 42 and N(8;6,7
 
 **Previous result.** The counting argument gave 287. **New result.** ES(8) ≤ 248 modulo 5,466 certified verdicts, the 5,185 of 287 and 281 new ones.
 
-**Main idea.** Every point gets a word from its longest caps and cups. Deleting classes of edges leaves such a labelled system, so every proved capacity of a family of words gives many linear inequalities. A linear-programming certificate combines 4,539 of them and gives at most 246 points after root deletion.
+**Main idea.** Every point gets a word from its longest caps and cups. Deleting classes of edges leaves such a labelled system, so every proved capacity of a family of words gives many linear inequalities. A linear-programming certificate combines 4,539 inequalities on the words with the capacity 54 and the bound of five on the lock points and gives at most 246 points after root deletion.
 
 **Status.** Lean-checked modulo certified verdicts, class B. On 25 December all 281 new proofs also passed a second checker proved sound in Lean. The paper does not contain this bound.
 

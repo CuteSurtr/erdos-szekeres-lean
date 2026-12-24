@@ -28,8 +28,9 @@ theorem ES248.forces_248_of_texts
 | `h4`, `h5` | 16 + 256 | certain sets of four and five rows hold at most 20 and 23 points | the same |
 | `l5`, `ll`, `ml`, `l4m2`, `l3m3` | 5 | a set and its mirror image have at most five lock points together | the same |
 
-Here N(8;a,b) is the largest size of a set with no a-cap, no b-cup and no convex octagon. CaDiCaL wrote an LRAT proof for
-every new formula, and `cake_lpr` printed `s VERIFIED UNSAT` for it. The Lean files `ES248/Dimacs.lean` and
+Here N(8;a,b) is the largest size of a set with no a-cap, no b-cup and no convex octagon. CaDiCaL 2.1.3 wrote an LRAT proof for
+every new formula, and `cake_lpr` (SHA-256 `c14ff49853e890436d6a2fbf66a85b9492dad1dcd2d76254f16a89f2236c8a54`) printed
+`s VERIFIED UNSAT` for it. The Lean files `ES248/Dimacs.lean` and
 `ES248/Main.lean` prove that the parser reads the printed texts back, so none of the new hypotheses is true for free.
 
 ## The argument
@@ -45,12 +46,12 @@ every new formula, and `cake_lpr` printed `s VERIFIED UNSAT` for it. The Lean fi
    not delete still form a labelled system, with changed words (`Typed/Interval.lean`, `Wide/Interval.lean`).
 5. **Capacities.** In every labelled system a family of words holds a limited number of points: one-letter windows
    (`OneLetter/`), five-row families (`B5Text/`, `Tree/`), boxes, and the lock points (`LockPts/`, `SixPts/`, `Five/`).
-6. **Count.** Steps 4 and 5 give linear inequalities. A certificate from linear programming combines 4,539 of them and gives
+6. **Count.** Steps 4 and 5 give linear inequalities. A certificate from linear programming combines 4,539 inequalities on the words
+   with the capacity 54 and the bound of five on the lock points and gives
    |X| ≤ 246.971541310, so |X| ≤ 246. The kernel recomputes the certificate in exact integers (`Wide/A248*.lean`,
    `Wide/Sound.lean`).
 
-Some comments use the names of the author's written notes (Theorem A, B, E, K6, F, Lemma 1, and so on). The notes are not
-part of this directory, and the Lean statements do not need them. The generators named in some comments
+Some comments use internal labels (Theorem A, B, E, K6, F, Lemma 1, and so on). The Lean statements do not need them. The generators named in some comments
 (`gen_rows.py`, `gentab.py`, `gsq14.cpp`, `gsqh.cpp`) are not included: their output is in the Lean files, or Lean prints it
 again, and no proof trusts them.
 
@@ -67,20 +68,21 @@ again, and no proof trusts them.
 
 The second checker is `lrats`, a streaming LRAT checker proved sound in Lean 4
 ([source and controls](../../archive/es7-2026-10-19/results/LEANLRAT20261125/stream/README.md); SHA-256 of the program
-`79f0aa0291552ee23236e20d164a1ab2da5250ad8008b53e6caeb699fbbded66`). It ran on 25 December 2026 as a compiled program outside
+`79f0aa0291552ee23236e20d164a1ab2da5250ad8008b53e6caeb699fbbded66`). It ran on 25 December 2026 (Korean time) as a compiled program outside
 the kernel. What it proves about a text is, word for word, the hypothesis `TextUnsat` of the theorem above. Its 16 controls
-gave the expected answers before the run. In a first pass the pipe to the checker broke off for four proofs, so that it read
-no proof steps and refused them; the table shows the complete second pass over all 281.
+gave the expected answers before the run ([output](evidence/second_checker_controls.txt)). In a first pass the pipe to the
+checker broke off for four proofs, so that it read no proof steps and refused them (record held by the author); the table
+shows the complete second pass over all 281.
 
-All other runs were on 23 and 24 December 2026, and all runs were on one machine. Before this build, the seven `ES8H3` modules were compiled again
-from this branch. The other prerequisites are the compiled modules of a fresh clone of the public repository; their sources
-are the same as on this branch, and they were not compiled again here.
+All other runs were on 23 and 24 December 2026, and all runs were on one machine. Before this build, the
+seven `ES8H3` modules were compiled again from the same sources. The other prerequisites are the compiled modules of a fresh clone of the public repository; their sources
+are the same as in this repository, and they were not compiled again here.
 
 ## Build
 
 Lean 4.24.0 and Mathlib v4.24.0. Build the prerequisites first with the block *Conditional theorem for 287* of the
-[main README](../../README.md#conditional-theorem-for-287). Keep its directory `$work/olean`, and set `LEAN_PATH` as in its
-last lines. Then, in this directory:
+[main README](../../README.md#conditional-theorem-for-287). Replace its `work=$(mktemp -d)` by a
+fixed new directory, so that `$work/olean` is kept, and set `LEAN_PATH` as in its last lines. Then, in this directory:
 
 ```sh
 ./build.sh OUT        # compile; about 17 minutes on one core, 6 GB of memory

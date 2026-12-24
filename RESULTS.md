@@ -156,7 +156,7 @@ machine and 2,114 on another).
 
 These are in the default library build, which the hosted CI workflow compiles. The theorems named in this section
 are among the 587 whose axioms the CI audit checks (`scripts/AxiomAudit.lean`). Check them with the commands of
-[README.md](README.md#build-and-verify).
+[README.md](README.md#reproducing-the-checks).
 
 | # | Result | Status | Lean declaration | Record | Reproduce |
 |---|---|---|---|---|---|
@@ -211,9 +211,10 @@ octagon-free rotationally symmetric sets; it is a dated search, not a priority c
 
 ## Open problems
 
-- **ES(8).** 65 ≤ ES(8) ≤ 310 (unconditional Lean-checked; B3, A1); **ES(8) ≤ 287** (Lean-checked modulo
-  5,185 CERTIFIED SAT verdicts, unrefereed; [record](experiments/es8-287-lean-2026-12-21/README.md); see the top of this
-  file). Within the omission method:
+- **ES(8).** 65 ≤ ES(8) ≤ 310 (unconditional Lean-checked; B3, A1); **ES(8) ≤ 248** (Lean-checked modulo
+  5,466 CERTIFIED SAT verdicts, unrefereed, audit in progress; [status](experiments/es8-248-lean-2026-12-24/STATUS.md)). The
+  paper has **ES(8) ≤ 287** (modulo 5,185 of them; [record](experiments/es8-287-lean-2026-12-21/README.md)); see the top of
+  this file. Within the omission method:
   - balanced budget 65 has not been attempted;
   - an exact 71-hole vector satisfies all 3,131 balanced rows, so these rows cannot give better than ES(8) ≤ 304
     ([ES8UPPER20261105](archive/es7-2026-10-19/results/ES8UPPER20261105/README.md));
@@ -229,7 +230,7 @@ octagon-free rotationally symmetric sets; it is a dated search, not a priority c
   Erdős–Tuza–Valtr case (7, 5, 7), is open; C9 connects it with splits of heptagon-free sets.
 - **Octagons, other symmetry types.** The 3-, 4- and 5-fold maxima are open: the known sets have 61, 52 and 56
   points (D4), the next possible sizes are 63 or 64, 56, and 60 or 61, and the only upper bounds are ES(8) ≤ 310
-  (unconditional Lean-checked) and ES(8) ≤ 287 (modulo SAT verdicts, see the top of this file).
+  (unconditional Lean-checked) and ES(8) ≤ 248 (modulo SAT verdicts, audit in progress, see the top of this file).
   Searches for larger sets found none
   ([LBK8SYM20261111](archive/es7-2026-10-19/results/LBK8SYM20261111/README.md), computational evidence), and the
   solver runs on the 5- and 4-fold threshold formulas closed no cube

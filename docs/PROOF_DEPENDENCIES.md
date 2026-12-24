@@ -1,6 +1,6 @@
 # Proof dependencies for the convex octagon bounds
 
-The arrows below point from a theorem to the statements it needs. A capacity is an ordinary geometric hypothesis. Two N66 families assert unsatisfiability of selected clause lists. Two level-13 families use the printed-text predicate `N857Enc.TextUnsat`. These are the four SAT premises. The 300 and 287 proofs use those same four families. The final 310 proof has none. [310 assembly](../experiments/omission-compact-checker-2026-11-05/assembly/Final310Compact.lean), [300 endpoints](../experiments/l13-formal-2026-12-17/L13/Number.lean), [287 endpoints](../experiments/es8-287-lean-2026-12-21/ES8H3/Verdicts287.lean).
+The arrows below point from a theorem to the statements it needs. A capacity is an ordinary geometric hypothesis. Two N66 families assert unsatisfiability of selected clause lists. Two level-13 families use the printed-text predicate `N857Enc.TextUnsat`. These are the four SAT premises. The 300 and 287 proofs use those same four families, and the proof of 248 has eleven more hypotheses. The final 310 proof has none. [310 assembly](../experiments/omission-compact-checker-2026-11-05/assembly/Final310Compact.lean), [300 endpoints](../experiments/l13-formal-2026-12-17/L13/Number.lean), [287 endpoints](../experiments/es8-287-lean-2026-12-21/ES8H3/Verdicts287.lean).
 
 ## 310 — the unconditional omission proof
 
@@ -47,6 +47,12 @@ The public printer records give direct byte comparisons for 105 N66 cubes, 629 N
 | Asymmetric population and forcing | `ES8H3.exact_708_reversal_lock_identity`, `ES8H3.reversal_lock_asymmetric`, `ES8H3.asymmetric_285_of_bounds`, `Omission.forces_of_asymmetric_bound` | 177n ≤ 28,959+195u+118T. With u = 54 and T = 94 this bounds the **root-deleted configuration** by 285. Restoring the root and taking the next size gives 287. [Counting and transfer call](../experiments/es8-287-lean-2026-12-21/ES8H3/Verdicts287.lean), [projective lemma](../ErdosSzekeres/Omission/ProjectiveTransfer.lean). |
 
 The sole use of the minimum-slope partition on the 287 route is within exchange. The 287 proof requires neither a balanced nor a residual search tree, and it does not use Baek’s bound. The 287 file-level import closure includes `Res117` through `N857Geo.Main`. The proof term uses the encoder theorem and does not call the residual tree or Baek. The shared `L13.Number` file for 300 imports `Res116.Main` even for its short endpoint. The conditional numerical bridge accepts the budget-69 exclusion as an argument, whereas the fully specialized numeric endpoint imports the checked root. [Proof term](../experiments/es8-287-lean-2026-12-21/ES8H3/Verdicts287.lean), [exchange](../experiments/es8-287-lean-2026-12-21/ES8H3/BalancedException.lean).
+
+## 248 — the linear-programming proof (audit in progress, not in the paper)
+
+| Theorem or subgoal | Required lemma and Lean declaration | Input to this step |
+| --- | --- | --- |
+| Every 248-point set in general position contains a convex octagon | `ES248.forces_248_of_texts` | The four SAT families of 287 and eleven more hypotheses, which cover 281 printed formulas. [End module](../experiments/es8-248-lean-2026-12-24/ES248/Main.lean), [argument](../experiments/es8-248-lean-2026-12-24/README.md#the-argument). |
 
 ## Weaker public specializations of the counting route
 
