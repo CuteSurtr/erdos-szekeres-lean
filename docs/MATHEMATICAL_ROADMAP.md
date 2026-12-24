@@ -8,6 +8,7 @@ Let ES(8) be the least number of points in general position that forces eight po
 | 300 | The balanced population from a checked tree and the residual population from word deletion and Baek’s theorem | `L13.esNumber_eight_le_300_short_of_texts` | Four SAT families, 5,185 recorded entries. [Numeric endpoint](../experiments/l13-formal-2026-12-17/L13/Number.lean), [ledger](../experiments/l13-formal-2026-12-17/evidence/verdicts.tsv). |
 | 287 | The entire root-deleted population, using sectors, exchange and disjoint intervals | `ES8H3.esNumber_287_of_texts` | The same four families. [Counting proof](../experiments/es8-287-lean-2026-12-21/ES8H3/Verdicts287.lean). |
 | 248 (audit in progress, not in the paper) | The entire root-deleted population, using words of points, lock points, typed deletion of edges and a linear-programming certificate | `ES248.forces_248_of_texts` | The same four families and 281 new verdicts. [Record](../experiments/es8-248-lean-2026-12-24/README.md). |
+| 247 (audit in progress, not in the paper) | The same, with classes of edges split by 44 facts about the two ends of an edge | `TwoCase.Split.esNumber_eight_le_247_of_texts` | The inputs of 248 and 43 new verdicts. [Record](../experiments/es8-247-lean-2026-12-25/README.md). |
 
 ## Why a population bound is two below a forcing size
 

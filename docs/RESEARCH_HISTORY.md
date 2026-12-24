@@ -1,6 +1,6 @@
 # Research history of the convex octagon bounds
 
-The release proves **ES(8) ≤ 310** in Lean with standard axioms. It proves **ES(8) ≤ 300** and **ES(8) ≤ 287** from the same four families of externally certified SAT statements. The lower bound **ES(8) ≥ 65** has a separate geometric construction. The bound **ES(8) ≤ 248** was added on 24 December, after the release; its audit is still in progress. [Final310Compact.lean](../experiments/omission-compact-checker-2026-11-05/assembly/Final310Compact.lean), [Number.lean](../experiments/l13-formal-2026-12-17/L13/Number.lean), [Verdicts287.lean](../experiments/es8-287-lean-2026-12-21/ES8H3/Verdicts287.lean), [Number.lean](../ErdosSzekeres/LowerBound/Number.lean).
+The release proves **ES(8) ≤ 310** in Lean with standard axioms. It proves **ES(8) ≤ 300** and **ES(8) ≤ 287** from the same four families of externally certified SAT statements. The lower bound **ES(8) ≥ 65** has a separate geometric construction. The bounds **ES(8) ≤ 248** (24 December) and **ES(8) ≤ 247** (25 December) were added after the release; their audit is still in progress. [Final310Compact.lean](../experiments/omission-compact-checker-2026-11-05/assembly/Final310Compact.lean), [Number.lean](../experiments/l13-formal-2026-12-17/L13/Number.lean), [Verdicts287.lean](../experiments/es8-287-lean-2026-12-21/ES8H3/Verdicts287.lean), [Number.lean](../ErdosSzekeres/LowerBound/Number.lean).
 
 After rotation to distinct x-coordinates, deleting the leftmost root of a nonempty octagon-free set gives an ordered configuration with one fewer point, no 7-cap and no convex octagon. An upper bound Q there gives forcing size Q+2. For a configuration of at least two points, Schroeder’s minimum-slope partition gives a balanced part (no 7-cup, 7-cap or octagon) and a residual part (no 6-cap, octagon or junction). A junction ends a 6-cup and starts a 5-cap. [Projective transfer](../ErdosSzekeres/Omission/ProjectiveTransfer.lean), [partition](../ErdosSzekeres/Omission/Partition.lean).
 
@@ -1456,6 +1456,18 @@ The inputs are upper bounds N(8;6,6) ≤ u = 54, N(8;5,7) ≤ C = 42 and N(8;6,7
 
 **Evidence and public commits.** [es8-248-lean-2026-12-24](../experiments/es8-248-lean-2026-12-24/README.md). `0f505e97d`.
 
+### 2026-12-25 · Split classes of edges give 247
+
+**Previous result.** The certificate for 248. **New result.** ES(8) ≤ 247 modulo 5,509 certified verdicts, the 5,466 of 248 and 43 new ones.
+
+**Main idea.** A fact about the two ends of an edge says what the word of one end implies for the word of the other end. One such fact is proved by hand and 43 follow from small unsatisfiable formulas. They split the 345 classes of edges into 1,563, so a choice of classes deletes points more precisely. The words of the last two points are known and are used too. The certificate combines 4,349 inequalities on the words and gives at most 245 points after root deletion.
+
+**Status.** Lean-checked modulo certified verdicts, class B. Both checkers accepted the 43 new proofs. The paper does not contain this bound.
+
+**Limitations.** The audit is still in progress; the [status page](../experiments/es8-247-lean-2026-12-25/STATUS.md) lists the open points. Nobody outside the project has reviewed it. The proof files are held by the author.
+
+**Evidence and public commits.** [es8-247-lean-2026-12-25](../experiments/es8-247-lean-2026-12-25/README.md). `0acd3f8de`.
+
 ## Chronological table
 
 | Date | Milestone | Evidence |
@@ -1562,6 +1574,7 @@ The inputs are upper bounds N(8;6,6) ≤ u = 54, N(8;5,7) ≤ C = 42 and N(8;6,7
 | 2026-12-21 | Two-direction lock bound of 287 | [es8-287-lean-2026-12-21](../experiments/es8-287-lean-2026-12-21/README.md) |
 | 2026-12-23 | Public release and input-file repair | [es8-287-lean-2026-12-21](../experiments/es8-287-lean-2026-12-21/README.md) |
 | 2026-12-24 | Linear-programming bound of 248 | [es8-248-lean-2026-12-24](../experiments/es8-248-lean-2026-12-24/README.md) |
+| 2026-12-25 | Split classes of edges give 247 | [es8-247-lean-2026-12-25](../experiments/es8-247-lean-2026-12-25/README.md) |
 
 ## Logical dependencies of the final theorems
 

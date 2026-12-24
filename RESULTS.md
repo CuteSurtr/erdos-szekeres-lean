@@ -29,10 +29,14 @@ tree (`Res116.excludes_2656_zero`) and conditional `Res116.residual_bound_116` /
 (where `N(8,5,7) ≤ 42` was not yet certified). On 17 December the L = 13 verdicts for N(8,5,7) ≤ 42 were certified and gave
 **ES(8) ≤ 300**, and on 21 December a counting argument gave **ES(8) ≤ 287** from the same verdicts, both Lean-checked modulo
 5,185 CERTIFIED verdicts.
-Results after 12 November (ES(8) ≤ 309 to 248) are in the ES30xN records, the STATUS pages and `experiments/`, not yet in this table.
+Results after 12 November (ES(8) ≤ 309 to 247) are in the ES30xN records, the STATUS pages and `experiments/`, not yet in this table.
 
 **The ES(8) upper bounds (status of 25 December 2026; nothing is refereed):**
 - **ES(8) ≤ 310** (row A1): unconditional Lean-checked, standard axioms only, no hypotheses.
+- **ES(8) ≤ 247** (`TwoCase.Split.esNumber_eight_le_247_of_texts`,
+  [es8-247-lean-2026-12-25](experiments/es8-247-lean-2026-12-25/README.md)): **Lean-checked modulo 5,509 CERTIFIED SAT
+  verdicts**, the 5,466 of 248 and 43 new ones. Every new proof was accepted by cake_lpr and by a second checker. **The audit
+  is still in progress** ([open points](experiments/es8-247-lean-2026-12-25/STATUS.md)). Not reviewed by any person.
 - **ES(8) ≤ 248** (`ES248.forces_248_of_texts`,
   [es8-248-lean-2026-12-24](experiments/es8-248-lean-2026-12-24/README.md)): **Lean-checked modulo 5,466 CERTIFIED SAT
   verdicts**, the 5,185 of 287 and 281 new ones. Every new proof was accepted by cake_lpr and by a second checker. **The audit
@@ -211,8 +215,8 @@ octagon-free rotationally symmetric sets; it is a dated search, not a priority c
 
 ## Open problems
 
-- **ES(8).** 65 ≤ ES(8) ≤ 310 (unconditional Lean-checked; B3, A1); **ES(8) ≤ 248** (Lean-checked modulo
-  5,466 CERTIFIED SAT verdicts, unrefereed, audit in progress; [status](experiments/es8-248-lean-2026-12-24/STATUS.md)). The
+- **ES(8).** 65 ≤ ES(8) ≤ 310 (unconditional Lean-checked; B3, A1); **ES(8) ≤ 247** (Lean-checked modulo
+  5,509 CERTIFIED SAT verdicts, unrefereed, audit in progress; [status](experiments/es8-247-lean-2026-12-25/STATUS.md)). The
   paper has **ES(8) ≤ 287** (modulo 5,185 of them; [record](experiments/es8-287-lean-2026-12-21/README.md)); see the top of
   this file. Within the omission method:
   - balanced budget 65 has not been attempted;
@@ -230,7 +234,7 @@ octagon-free rotationally symmetric sets; it is a dated search, not a priority c
   Erdős–Tuza–Valtr case (7, 5, 7), is open; C9 connects it with splits of heptagon-free sets.
 - **Octagons, other symmetry types.** The 3-, 4- and 5-fold maxima are open: the known sets have 61, 52 and 56
   points (D4), the next possible sizes are 63 or 64, 56, and 60 or 61, and the only upper bounds are ES(8) ≤ 310
-  (unconditional Lean-checked) and ES(8) ≤ 248 (modulo SAT verdicts, audit in progress, see the top of this file).
+  (unconditional Lean-checked) and ES(8) ≤ 247 (modulo SAT verdicts, audit in progress, see the top of this file).
   Searches for larger sets found none
   ([LBK8SYM20261111](archive/es7-2026-10-19/results/LBK8SYM20261111/README.md), computational evidence), and the
   solver runs on the 5- and 4-fold threshold formulas closed no cube
