@@ -1466,7 +1466,7 @@ The inputs are upper bounds N(8;6,6) ≤ u = 54, N(8;5,7) ≤ C = 42 and N(8;6,7
 
 **Limitations.** The audit is still in progress; the [status page](../experiments/es8-247-lean-2026-12-25/STATUS.md) lists the open points. Nobody outside the project has reviewed it. The proof files are held by the author.
 
-**Evidence and public commits.** [es8-247-lean-2026-12-25](../experiments/es8-247-lean-2026-12-25/README.md). `0acd3f8de`.
+**Evidence and public commits.** [es8-247-lean-2026-12-25](../experiments/es8-247-lean-2026-12-25/README.md). `0acd3f8de`; its pages were corrected in `9cce22681`.
 
 ## Chronological table
 
