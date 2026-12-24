@@ -140,7 +140,7 @@ theorem real_split {Fs : List Fact} (hF : ∀ F ∈ Fs, F.Holds) {P : List Wide.
   have mem : (Wide.cls c kd kd' u v, l) ∈ ents P T := List.mem_flatMap.mpr ⟨_, hz, List.mem_map_of_mem hl⟩
   exact ⟨(_, l), rfl, ⟨mem, V, l1⟩, ⟨mem, Y, l2⟩⟩
 
-/-! ### Two facts: G1 (proved in `Typed.TwoEnds`) and T1 (not used for 247) -/
+/-! ### Two facts: G1 (proved in `Typed.TwoEnds`) and T1 (a definition only: not proved here and not used) -/
 
 /-- G1: `(5,1)` in the set, `(5,2)` not; then `(2,5)` is in the set of the other end. -/
 def gP (w : List ℕ) (_ : Kind) : Bool := Nat.beq (hgt w 0) 5
@@ -148,7 +148,7 @@ def gQ (w : List ℕ) (_ : Kind) : Bool := Nat.blt (hgt w 3) 2
 def G1L : Fact := ⟨fun e => Nat.beq e.q 6, true, false, gP, false, gQ⟩
 def G1R : Fact := ⟨fun e => Nat.beq e.qs 6, false, true, gP, true, gQ⟩
 
-/-- T1: `(1,6)` and `(5,1)` in the set; then the set of the other end contains one of
+/-- T1, not proved here and not used: `(1,6)` and `(5,1)` in the set; then the set of the other end contains one of
 `{(2,3),(5,2)}`, `{(2,4),(4,3)}`, `{(3,4),(4,2)}`, `{(2,5),(3,2)}`, `{(1,6),(2,2)}`. -/
 def tP (w : List ℕ) (_ : Kind) : Bool := Nat.blt (hgt w 4) 1 && Nat.blt (hgt w 0) 6
 def tQ (w : List ℕ) (_ : Kind) : Bool :=

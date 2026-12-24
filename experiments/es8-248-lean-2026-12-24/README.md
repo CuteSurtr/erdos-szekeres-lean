@@ -47,7 +47,8 @@ every new formula, and `cake_lpr` (SHA-256 `c14ff49853e890436d6a2fbf66a85b9492da
 5. **Capacities.** In every labelled system a family of words holds a limited number of points: one-letter windows
    (`OneLetter/`), five-row families (`B5Text/`, `Tree/`), boxes, and the lock points (`LockPts/`, `SixPts/`, `Five/`).
 6. **Count.** Steps 4 and 5 give linear inequalities. A certificate from linear programming combines 4,539 inequalities on the words
-   with the capacity 54 and the bound of five on the lock points and gives
+   with the capacity 54, the bound of five on the lock points and an inequality between the numbers of points of two kinds
+   (`|L| ≤ |V|`, `Typed/Count.lean`) and gives
    |X| ≤ 246.971541310, so |X| ≤ 246. The kernel recomputes the certificate in exact integers (`Wide/A248*.lean`,
    `Wide/Sound.lean`).
 

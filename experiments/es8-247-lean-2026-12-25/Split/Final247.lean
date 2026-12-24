@@ -12,7 +12,7 @@ open ErdosSzekeres ErdosSzekeres.Omission ES301Rows ES8H3 N857Enc TwoCase.Typed
 
 namespace TwoCase.Split
 
-/-- **ES(8) ≤ 247.** Every external input is a named verdict of the solver; the facts of the split classes follow from theirs. -/
+/-- **ES(8) ≤ 247.** Every external input is a named unsatisfiability statement; the facts of the split classes follow from theirs. -/
 theorem forces_247_of_verdicts (V : OneLetter.LabelVerdicts) {accept} (sound : ∀ t, accept t → TextUnsat t)
     (c : N66R15Enc.CubesUnsat105R) (r : N66R15Geo.RowCertsUnsat)
     (hc : L13.CubeVerdicts accept) (hr : L13.RowVerdicts accept)

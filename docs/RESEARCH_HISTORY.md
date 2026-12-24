@@ -1460,7 +1460,7 @@ The inputs are upper bounds N(8;6,6) ≤ u = 54, N(8;5,7) ≤ C = 42 and N(8;6,7
 
 **Previous result.** The certificate for 248. **New result.** ES(8) ≤ 247 modulo 5,509 certified verdicts, the 5,466 of 248 and 43 new ones.
 
-**Main idea.** A fact about the two ends of an edge says what the word of one end implies for the word of the other end. One such fact is proved by hand and 43 follow from small unsatisfiable formulas. They split the 345 classes of edges into 1,563, so a choice of classes deletes points more precisely. The words of the last two points are known and are used too. The certificate combines 4,349 inequalities on the words and gives at most 245 points after root deletion.
+**Main idea.** A fact about the two ends of an edge says what the word of one end implies for the word of the other end, for some facts under a condition on the edge. One such fact is proved in Lean without a SAT verdict and 43 follow from small unsatisfiable formulas. They split the 345 classes of edges into 2,274, so a choice of classes deletes points more precisely. The words of the last two points are known and are used too. The certificate combines 4,349 inequalities on the words and gives at most 245 points after root deletion.
 
 **Status.** Lean-checked modulo certified verdicts, class B. Both checkers accepted the 43 new proofs. The paper does not contain this bound.
 
