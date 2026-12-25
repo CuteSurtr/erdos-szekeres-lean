@@ -313,7 +313,7 @@ attribution. No file of that repository is included; the Lean proofs were writte
 
 The [ES(8) ≤ 248 record](../experiments/es8-248-lean-2026-12-24/README.md) uses the shifted rows and the locks of the same
 repository, the projective reduction of Tóth and Valtr in Schroeder's form, Schroeder's words of points, and Baek's bound of 22 points
-([credit](../experiments/es8-248-lean-2026-12-24/STATUS.md)). The [ES(8) ≤ 247 record](../experiments/es8-247-lean-2026-12-25/README.md) builds on it and uses nothing further from others.
+([credit](../experiments/es8-248-lean-2026-12-24/STATUS.md)). The [ES(8) ≤ 247 record](../experiments/es8-247-lean-2026-12-25/README.md) and the [ES(8) ≤ 246 record](../experiments/es8-246-lean-2026-12-25/README.md) build on it and use nothing further from others.
 
 ## Tools
 
