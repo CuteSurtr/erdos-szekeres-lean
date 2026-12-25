@@ -6,7 +6,8 @@ import MidH.Run212
 
 `XL`: a list of families with their capacities; `HX`: they are valid in all labelled systems of the root box that obey rule H5 (every row
 satisfies the rule, see `Split.Cover`). `chkX`: the words of the row lie in one of them. `High212`: the six windows of class (2,1,2) with `D`
-above `F = {3,4,5,6}` hold at most 27 points under the rule; this follows from 93 verdicts (`high212_of_run`).
+above `F = {3,4,5,6}` hold at most 27 points under the rule; this follows from the 93 formulas
+(`high212_of_run`), which `MidH/Split.lean` derives from the 408 verdicts.
 -/
 
 open ErdosSzekeres ErdosSzekeres.Omission ES301Rows ES8H3 TwoCase.Typed
@@ -126,7 +127,7 @@ theorem High212.valid (H : High212) : ∀ x ∈ high212, ValidH 1 5 6 x.1 x.2 :=
   obtain ⟨D, hD, rfl⟩ := List.mem_map.mp hx
   exact H D hD
 
-/-- **The six windows from 93 verdicts** -/
+/-- **The six windows from the 93 formulas** -/
 theorem high212_of_run (h2 : WindowCap 2 12) (h3 : WindowCap 3 16) (V : Mid.RunH ⟨2, 1, 2, 0⟩ B5Text.R6 B5Text.caps0 27 Mid.cubes212H) :
     High212 := (Mid.caps212H_of_run h2 h3 V).up
 

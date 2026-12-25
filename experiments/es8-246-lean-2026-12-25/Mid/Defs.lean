@@ -6,7 +6,7 @@ import Tree.Model
 
 A window of the box `A × B` (`S = A + B` letters): `D` has `A - 3` letters of {2, …, S-1}, the block is {f, …, f+3}; its six rows are `D` and
 two letters of the block. `clsOf S D f` is its class, `word A S D f x` the word (heights) with the name `x`, `inMid S D f` a membership test
-that a certificate can evaluate. `tab A B D f` collects the finite checks for one window; the kernel evaluates it.
+that a certificate can evaluate. `Tab A B D f` collects the finite checks for one window; the kernel evaluates it.
 -/
 
 open ErdosSzekeres ErdosSzekeres.Omission ErdosSzekeres.Omission.Subsets ES301Rows ES8H3 TwoCase
@@ -106,12 +106,12 @@ structure Tab : Prop where
 
 end
 
-/-- the windows of the root box whose class has at most one letter of `D` above the block, without the end windows -/
+/-- the windows of the root box whose class has at most one letter of `D` above the block, without the end windows; one of each mirror pair (not used) -/
 def rootWin : List (List ℕ × ℕ) :=
   [([2, 3], 6), ([2, 4], 6), ([2, 5], 6), ([3, 4], 6), ([3, 5], 6), ([4, 5], 6), ([2, 3], 5), ([2, 4], 5), ([3, 4], 5), ([2, 3], 4),
     ([2, 7], 3), ([2, 8], 3), ([2, 9], 3), ([2, 10], 3), ([2, 8], 4), ([2, 9], 4), ([2, 10], 4), ([3, 8], 4), ([3, 9], 4), ([3, 10], 4)]
 
-/-- the windows of the box 4 × 6 with the letter of `D` below the block -/
+/-- the windows of the box 4 × 6 with the letter of `D` below the block (not used) -/
 def faceWin : List (List ℕ × ℕ) :=
   [([2], 6), ([3], 6), ([4], 6), ([5], 6), ([2], 5), ([3], 5), ([4], 5), ([2], 4), ([3], 4), ([2], 3)]
 

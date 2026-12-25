@@ -4,7 +4,7 @@ import Mid.Reduce
 import B5Text.H5
 
 /-!
-# The clauses of rule H5 = 2 are sound, and a refuted run bounds the systems that obey the rule
+# The clauses of the mirror form of rule H5 are sound, and a refuted run bounds the systems that obey the rule
 
 `Mod.H5`: the rule for the types of a model on names. `rawH_sound`: every clause `rawH` is true in such a model. `windowH`: from a run with the
 rule to `ValidH 2` (labels that leave a point, `H5m`) for the window, and by reflection to `ValidH 1` (`H5`: labels that enter a point; the
@@ -43,7 +43,7 @@ open B5M (inI)
 section
 variable {κ : Cls} {R : Rows} {K : List (Rows × ℕ)} {m n : ℕ} {M : Mod κ R K n} {Bs : Array Block}
 
-/-- rule H5 = 2 for the types of a model -/
+/-- the mirror form of rule H5 for the types of a model -/
 def Mod.H5 (M : Mod κ R K n) : Prop := ∀ u v w, u < v → v < w → okH (M.cap u v w) (M.lab u w) (M.lab u v) = true
 
 /-- **The clause schema is sound.** -/
@@ -80,7 +80,7 @@ theorem refuteH {G : GenOut} {I : Array InstH} {P : List (ℕ × Bool)} (V : (bo
     obtain ⟨x, hx, hd⟩ := List.mem_filterMap.mp hd
     exact clause_sound (Bs := blocks κ R K m) hd ⟨_, List.mem_singleton_self _, (val_oLit x).mpr (hP x hx)⟩
 
-/-- **The verdict of a run with rule H5 = 2**: every cube of the list `PP` for `m + 1` points is unsatisfiable. -/
+/-- **The verdict of a run with the mirror form of rule H5**: every cube of the list `PP` for `m + 1` points is unsatisfiable. -/
 def RunH (κ : Cls) (R : Rows) (K : List (Rows × ℕ)) (m : ℕ) (PP : List (List (ℕ × Bool))) : Prop := ∀ P ∈ PP, (cubeH κ R K (m + 1) P).Unsat
 
 theorem RunH.le {PP : List (List (ℕ × Bool))} (V : RunH κ R K m PP) (hN : (names κ R).Nodup) {vs : List ℕ} (hc : covers vs PP = true)

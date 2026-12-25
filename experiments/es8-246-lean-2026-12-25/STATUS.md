@@ -13,9 +13,11 @@
 
 Open in the audit:
 
-1. Separate programs evaluated the linear-programming certificate again with the same result, once without knowing the value
-   beforehand (records held by the author). Nobody outside the project has done this.
+1. Separate programs evaluated the linear-programming certificate again and got the same bound |X| ≤ 244, once without knowing the
+   value beforehand: 244.98076943, for the certificate before its numbers were rounded for Lean (records held by the author). Nobody outside the project has done this.
 2. That the printed formulas are the texts in the Lean statements rests on Lean's printer and SHA-256, not on the kernel.
+   Five of the 408 new texts were printed from this version of the modules. The hashes of all 408 come from an earlier version, whose
+   end theorem and all definitions in its statement are the same.
 3. The proof files are too large for Git and are held by the author. [verdicts246.tsv](evidence/verdicts246.tsv) gives the
    SHA-256 of every new formula and proof.
 4. Everything that is open for [247](../es8-247-lean-2026-12-25/STATUS.md) and [248](../es8-248-lean-2026-12-24/STATUS.md) is also

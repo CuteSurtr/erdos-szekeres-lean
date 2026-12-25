@@ -5,8 +5,9 @@ import Mid.T212b
 /-!
 # The twelve root windows of class (2,1,2) from the verdict of one run
 
-`Cubes κ PP`: a list of cubes for the six rows; `PP` may be any list that covers all cases (checked by `covers`), so patterns with stars and
-splits by further names are allowed. The bound 246 uses only `win212` and `tab212`; its run has rule H5 (`MidH.Main212`). `mid212` needs no helper cap; `square212` proves the cap 20 for the rows 13, 14, 23, 24 from its own run.
+`PP`: a list of cubes for the six rows; it may be any list that covers all cases (checked by `covers`), so patterns with stars and
+splits by further names are allowed. The bound 246 uses only `win212` and `tab212`; its run has rule H5 (`MidH.Main212`). `mid212` needs no helper cap; `mid212_27_square` uses a further cap 20 for the
+rows 13, 14, 23, 24 from its own run (no verdict here).
 -/
 
 open ErdosSzekeres ErdosSzekeres.Omission ES301Rows ES8H3 TwoCase

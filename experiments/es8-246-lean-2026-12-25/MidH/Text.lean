@@ -1,10 +1,10 @@
 import Mid.Formula
 
 /-!
-# The middle windows with rule H5 = 2
+# The middle windows with the mirror form of rule H5
 
 An extension of `Mid.Formula`: the text of `Mid.cube` with one more block of clauses in front of the four-point clauses.
-Rule H5 = 2: for names `a, b, c` in this order, `s` the label type of `a c`, `t` that of `a b`: if `a b c` is a cup, the column of `t` is not
+The mirror form of rule H5: for names `a, b, c` in this order, `s` the label type of `a c`, `t` that of `a b`: if `a b c` is a cup, the column of `t` is not
 smaller and its row not larger than those of `s`; for a cap the other way round. Two labels Σ0 or two labels Σ1 are not compared.
 -/
 
@@ -50,7 +50,7 @@ def bodyH (κ : Cls) (R : Rows) (K : List (Rows × Nat)) (m : Nat) (G : GenOut) 
   let f := fun i => (raw κ C Bs G.reach cl i).bind G.clause
   (G.insts.toList.takeWhile early).filterMap f ++ (H.toList.filterMap (fun i => G.clause (rawH C i)) ++ (G.insts.toList.dropWhile early).filterMap f)
 
-/-- **The formula of a cube with rule H5 = 2.** -/
+/-- **The formula of a cube with the mirror form of rule H5.** -/
 def cubeH (κ : Cls) (R : Rows) (K : List (Rows × Nat)) (m : Nat) (P : List (Nat × Bool)) : Std.Sat.CNF Nat :=
   let G := gen κ R K m
   bodyH κ R K m G (genH (mkCtx κ R)) ++ units G P

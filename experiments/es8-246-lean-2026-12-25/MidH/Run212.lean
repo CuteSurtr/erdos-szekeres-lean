@@ -3,7 +3,7 @@ import MidH.Main212
 /-!
 # The 93 cubes for 28 points
 
-The formulas for 28 points in the six rows, with rule H5 = 2, for the 93 patterns of `pats93`: all patterns of the eight core names
+The formulas for 28 points in the six rows, with the mirror form of rule H5, for the 93 patterns of `pats93`: all patterns of the eight core names
 `t1, …, t4, r1, …, r4` with at most two ones; for the others the first three ones and the zeros between them are fixed.
 -/
 
