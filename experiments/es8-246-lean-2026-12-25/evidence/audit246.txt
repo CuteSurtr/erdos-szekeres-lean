@@ -1,0 +1,233 @@
+TwoCase.Split.esNumber_eight_le_246_of_texts : N857Enc.TextUnsat (OneLetter.Enc.cnf 2 13).dimacs →
+  N857Enc.TextUnsat (OneLetter.Enc.cnf 3 17).dimacs →
+    N857Enc.TextUnsat (OneLetter.Enc.cnf 4 20).dimacs →
+      N857Enc.TextUnsat (OneLetter.Enc.cnf 5 22).dimacs →
+        (∀ l ∈ N66E15.leaves105,
+            ∃ ds L,
+              N66R15Enc.printClauses l ds = some L ∧
+                N66R15Enc.litsBounded N66E15.nvHeader L = true ∧ N857Enc.TextUnsat (EncB.render N66E15.nvHeader L)) →
+          (∀ t ∈ N66R15Enc.templates, t = N66R15Enc.tmpl208 ∨ N857Enc.TextUnsat (N66R15Enc.certText t)) →
+            (∃ i F,
+                N66R15Enc.subCnfChecked N66R15Enc.tmpl208 i = some F ∧
+                  N857Enc.TextUnsat (EncB.render (N66R15Enc.nvOf N66R15Enc.tmpl208.n) F)) →
+              (∀ k ∈ N66R15Enc.cores, N857Enc.TextUnsat (N66R15Enc.certText k)) →
+                L13.CubeVerdicts N857Enc.TextUnsat →
+                  L13.RowVerdicts N857Enc.TextUnsat →
+                    (∀ P ∈ B5Text.patterns B5Text.cores4, N857Enc.TextUnsat (B5Text.cube4 P).dimacs) →
+                      (∀ P ∈ B5Text.patterns B5Text.cores5, N857Enc.TextUnsat (B5Text.cube5 P).dimacs) →
+                        N857Enc.TextUnsat LockPts.lockText →
+                          N857Enc.TextUnsat SixPts.ll.text →
+                            N857Enc.TextUnsat SixPts.ml.text →
+                              N857Enc.TextUnsat Five.l4m2 →
+                                N857Enc.TextUnsat Five.l3m3 →
+                                  (∀ t ∈ Ends.TableL1.G1p1.ts, N857Enc.TextUnsat (Ends.TableL1.G1p1.text t)) →
+                                    (∀ t ∈ Ends.TableL1.L10.ts, N857Enc.TextUnsat (Ends.TableL1.L10.text t)) →
+                                      (∀ t ∈ Ends.TableL1.L2.ts, N857Enc.TextUnsat (Ends.TableL1.L2.text t)) →
+                                        (∀ t ∈ Ends.TableL1.L3.ts, N857Enc.TextUnsat (Ends.TableL1.L3.text t)) →
+                                          (∀ t ∈ Ends.TableL1.L4.ts, N857Enc.TextUnsat (Ends.TableL1.L4.text t)) →
+                                            (∀ t ∈ Ends.TableL1.L5.ts, N857Enc.TextUnsat (Ends.TableL1.L5.text t)) →
+                                              (∀ t ∈ Ends.TableL1.L6.ts, N857Enc.TextUnsat (Ends.TableL1.L6.text t)) →
+                                                (∀ t ∈ Ends.TableL1.L7.ts, N857Enc.TextUnsat (Ends.TableL1.L7.text t)) →
+                                                  (∀ t ∈ Ends.TableL1.L9.ts,
+                                                      N857Enc.TextUnsat (Ends.TableL1.L9.text t)) →
+                                                    (∀ t ∈ Ends.TableL2.L12.ts,
+                                                        N857Enc.TextUnsat (Ends.TableL2.L12.text t)) →
+                                                      (∀ t ∈ Ends.TableL2.L13.ts,
+                                                          N857Enc.TextUnsat (Ends.TableL2.L13.text t)) →
+                                                        (∀ t ∈ Ends.TableL2.L14.ts,
+                                                            N857Enc.TextUnsat (Ends.TableL2.L14.text t)) →
+                                                          (∀ t ∈ Ends.TableL2.L15.ts,
+                                                              N857Enc.TextUnsat (Ends.TableL2.L15.text t)) →
+                                                            (∀ t ∈ Ends.TableL2.L16.ts,
+                                                                N857Enc.TextUnsat (Ends.TableL2.L16.text t)) →
+                                                              (∀ t ∈ Ends.TableL2.L17.ts,
+                                                                  N857Enc.TextUnsat (Ends.TableL2.L17.text t)) →
+                                                                (∀ t ∈ Ends.TableL2.L18.ts,
+                                                                    N857Enc.TextUnsat (Ends.TableL2.L18.text t)) →
+                                                                  (∀ t ∈ Ends.TableL2.L19.ts,
+                                                                      N857Enc.TextUnsat (Ends.TableL2.L19.text t)) →
+                                                                    (∀ t ∈ Ends.TableL2.L20.ts,
+                                                                        N857Enc.TextUnsat (Ends.TableL2.L20.text t)) →
+                                                                      (∀ t ∈ Ends.TableL2.L21.ts,
+                                                                          N857Enc.TextUnsat (Ends.TableL2.L21.text t)) →
+                                                                        (∀ t ∈ Ends.TableL4.L24.ts,
+                                                                            N857Enc.TextUnsat
+                                                                              (Ends.TableL4.L24.text t)) →
+                                                                          (∀ t ∈ Ends.TableL4.L25.ts,
+                                                                              N857Enc.TextUnsat
+                                                                                (Ends.TableL4.L25.text t)) →
+                                                                            (∀ t ∈ Ends.TableL4.L26.ts,
+                                                                                N857Enc.TextUnsat
+                                                                                  (Ends.TableL4.L26.text t)) →
+                                                                              (∀ t ∈ Ends.TableL4.L27.ts,
+                                                                                  N857Enc.TextUnsat
+                                                                                    (Ends.TableL4.L27.text t)) →
+                                                                                (∀ t ∈ Ends.TableL4.L28.ts,
+                                                                                    N857Enc.TextUnsat
+                                                                                      (Ends.TableL4.L28.text t)) →
+                                                                                  (∀ t ∈ Ends.TableU.U02.ts,
+                                                                                      N857Enc.TextUnsat
+                                                                                        (Ends.TableU.U02.text t)) →
+                                                                                    (∀ t ∈ Ends.TableU.U03.ts,
+                                                                                        N857Enc.TextUnsat
+                                                                                          (Ends.TableU.U03.text t)) →
+                                                                                      (∀ t ∈ Ends.TableU.U05.ts,
+                                                                                          N857Enc.TextUnsat
+                                                                                            (Ends.TableU.U05.text t)) →
+                                                                                        (∀ t ∈ Ends.TableU.U06.ts,
+                                                                                            N857Enc.TextUnsat
+                                                                                              (Ends.TableU.U06.text
+                                                                                                t)) →
+                                                                                          (∀ t ∈ Ends.TableU.U07.ts,
+                                                                                              N857Enc.TextUnsat
+                                                                                                (Ends.TableU.U07.text
+                                                                                                  t)) →
+                                                                                            (∀ t ∈ Ends.TableU.U08.ts,
+                                                                                                N857Enc.TextUnsat
+                                                                                                  (Ends.TableU.U08.text
+                                                                                                    t)) →
+                                                                                              (∀ t ∈ Ends.TableU.U09.ts,
+                                                                                                  N857Enc.TextUnsat
+                                                                                                    (Ends.TableU.U09.text
+                                                                                                      t)) →
+                                                                                                (∀
+                                                                                                    t ∈
+                                                                                                      Ends.TableU.U10.ts,
+                                                                                                    N857Enc.TextUnsat
+                                                                                                      (Ends.TableU.U10.text
+                                                                                                        t)) →
+                                                                                                  (∀
+                                                                                                      t ∈
+                                                                                                        Ends.TableU.U11.ts,
+                                                                                                      N857Enc.TextUnsat
+                                                                                                        (Ends.TableU.U11.text
+                                                                                                          t)) →
+                                                                                                    (∀
+                                                                                                        t ∈
+                                                                                                          Ends.TableU.U12.ts,
+                                                                                                        N857Enc.TextUnsat
+                                                                                                          (Ends.TableU.U12.text
+                                                                                                            t)) →
+                                                                                                      (∀
+                                                                                                          t ∈
+                                                                                                            Ends.TableU.U13.ts,
+                                                                                                          N857Enc.TextUnsat
+                                                                                                            (Ends.TableU.U13.text
+                                                                                                              t)) →
+                                                                                                        (∀
+                                                                                                            t ∈
+                                                                                                              Ends.TableU.U14.ts,
+                                                                                                            N857Enc.TextUnsat
+                                                                                                              (Ends.TableU.U14.text
+                                                                                                                t)) →
+                                                                                                          (∀
+                                                                                                              t ∈
+                                                                                                                Ends.TableU.U15.ts,
+                                                                                                              N857Enc.TextUnsat
+                                                                                                                (Ends.TableU.U15.text
+                                                                                                                  t)) →
+                                                                                                            (∀
+                                                                                                                t ∈
+                                                                                                                  Ends.TableU.U16.ts,
+                                                                                                                N857Enc.TextUnsat
+                                                                                                                  (Ends.TableU.U16.text
+                                                                                                                    t)) →
+                                                                                                              (∀
+                                                                                                                  t ∈
+                                                                                                                    Ends.TableU.U17.ts,
+                                                                                                                  N857Enc.TextUnsat
+                                                                                                                    (Ends.TableU.U17.text
+                                                                                                                      t)) →
+                                                                                                                (∀
+                                                                                                                    t ∈
+                                                                                                                      Ends.TableU.U18.ts,
+                                                                                                                    N857Enc.TextUnsat
+                                                                                                                      (Ends.TableU.U18.text
+                                                                                                                        t)) →
+                                                                                                                  (∀
+                                                                                                                      t ∈
+                                                                                                                        Ends.TableU.U23.ts,
+                                                                                                                      N857Enc.TextUnsat
+                                                                                                                        (Ends.TableU.U23.text
+                                                                                                                          t)) →
+                                                                                                                    (∀
+                                                                                                                        t ∈
+                                                                                                                          Ends.TableU.U26.ts,
+                                                                                                                        N857Enc.TextUnsat
+                                                                                                                          (Ends.TableU.U26.text
+                                                                                                                            t)) →
+                                                                                                                      (∀
+                                                                                                                          t ∈
+                                                                                                                            Ends.TableU.U28.ts,
+                                                                                                                          N857Enc.TextUnsat
+                                                                                                                            (Ends.TableU.U28.text
+                                                                                                                              t)) →
+                                                                                                                        (∀
+                                                                                                                            P ∈
+                                                                                                                              Mid.cubesX
+                                                                                                                                Mid.split5,
+                                                                                                                            N857Enc.TextUnsat
+                                                                                                                              (Mid.cubeH
+                                                                                                                                  {
+                                                                                                                                    p :=
+                                                                                                                                      2,
+                                                                                                                                    q :=
+                                                                                                                                      1,
+                                                                                                                                    r :=
+                                                                                                                                      2,
+                                                                                                                                    a :=
+                                                                                                                                      0 }
+                                                                                                                                  B5Text.R6
+                                                                                                                                  B5Text.caps0
+                                                                                                                                  28
+                                                                                                                                  P).dimacs) →
+                                                                                                                          ErdosSzekeres.esNumber
+                                                                                                                              8 ≤
+                                                                                                                            246
+'TwoCase.Split.A244.asymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCase.Split.forces_246_of_verdicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCase.Split.esNumber_eight_le_246_of_verdicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCase.Split.forces_246_of_texts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoCase.Split.esNumber_eight_le_246_of_texts' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ErdosSzekeres.esNumber : ℕ → ℕ :=
+fun n => sInf {N | ErdosSzekeres.ForcesConvexNGon N n}
+def ErdosSzekeres.ForcesConvexNGon : ℕ → ℕ → Prop :=
+fun N n =>
+  ∀ (s : Finset ErdosSzekeres.Point), ErdosSzekeres.GeneralPosition s → N ≤ s.card → ErdosSzekeres.HasConvexNGon n s
+def N857Enc.TextUnsat : String → Prop :=
+fun text => ∀ (nv : ℕ) (F : List (List ℤ)), EncB.parseDimacs text = some (nv, F) → ¬EncB.DimacsSatisfiable F
+def Mid.cubesX : List (List (ℕ × Bool)) → List (List (ℕ × Bool)) :=
+fun X => List.filter (fun P => !X.contains P) Mid.cubes212H ++ List.flatMap Mid.splitP X
+def Mid.split5 : List (List (ℕ × Bool)) :=
+List.map (fun j => List.map (fun a => (a.1, a.2 == j)) (Mid.cores { p := 2, q := 1, r := 2, a := 0 } B5Text.R6).zipIdx)
+  [99, 3, 4, 5, 7]
+def Mid.splitP : List (ℕ × Bool) → List (List (ℕ × Bool)) :=
+fun P => List.map (fun s => P ++ (Mid.b2 { p := 2, q := 1, r := 2, a := 0 } B5Text.R6).zip s) (Mid.signs 6)
+def Mid.cubes212H : List (List (ℕ × Bool)) :=
+List.map
+  (fun s =>
+    List.filterMap (fun x => Option.map (fun x_1 => (x.1, x_1)) x.2)
+      ((Mid.cores { p := 2, q := 1, r := 2, a := 0 } B5Text.R6).zip s))
+  Mid.pats93
+def Mid.pats93 : List (List (Option Bool)) :=
+Mid.exact 8 0 ++ Mid.exact 8 1 ++ Mid.exact 8 2 ++ Mid.stars 8 3
+def Mid.cubeH : Mid.Cls → B5Text.Rows → List (B5Text.Rows × ℕ) → ℕ → List (ℕ × Bool) → Std.Sat.CNF ℕ :=
+fun κ R K m P =>
+  have G := Mid.gen κ R K m;
+  Mid.bodyH κ R K m G (Mid.genH (Mid.mkCtx κ R)) ++ Mid.units G P
+def Mid.bodyH : Mid.Cls → B5Text.Rows → List (B5Text.Rows × ℕ) → ℕ → Mid.GenOut → Array Mid.InstH → Std.Sat.CNF ℕ :=
+fun κ R K m G H =>
+  have C := Mid.mkCtx κ R;
+  have Bs := Mid.blocks κ R K m;
+  have cl := Mid.closed C G.reach;
+  have f := fun i => (Mid.raw κ C Bs G.reach cl i).bind G.clause;
+  List.filterMap f (List.takeWhile Mid.early G.insts.toList) ++
+    (List.filterMap (fun i => G.clause (Mid.rawH C i)) H.toList ++
+      List.filterMap f (List.dropWhile Mid.early G.insts.toList))
+def B5Text.R6 : B5Text.Rows :=
+[(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)]
+def B5Text.caps0 : List (B5Text.Rows × ℕ) :=
+List.map (fun x => ([x], 7)) B5Text.R6 ++
+  [([(1, 2), (1, 3)], 12), ([(1, 3), (1, 4)], 12), ([(1, 3), (2, 3)], 12), ([(1, 4), (2, 4)], 12),
+    ([(2, 3), (2, 4)], 12), ([(2, 4), (3, 4)], 12), ([(1, 2), (1, 3), (1, 4)], 16), ([(1, 2), (1, 3), (2, 3)], 16),
+    ([(2, 3), (2, 4), (3, 4)], 16), ([(1, 4), (2, 4), (3, 4)], 16)]
