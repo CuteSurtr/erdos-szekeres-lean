@@ -13,8 +13,8 @@
 
 Open in the audit:
 
-1. Separate programs evaluated the linear-programming certificate again with the same result, once without knowing the value
-   beforehand (records held by the author). Nobody outside the project has done this.
+1. Separate programs evaluated the linear-programming certificate again and got the same bound |X| ≤ 245, once without knowing the
+   value beforehand: 245.99895431, for the certificate before its numbers were rounded for Lean (records held by the author). Nobody outside the project has done this.
 2. That the printed formulas are the texts in the Lean statements rests on Lean's printer and SHA-256, not on the kernel.
 3. The proof files are held by the author. [verdicts247.tsv](evidence/verdicts247.tsv) gives the SHA-256 of every new
    formula and proof.
