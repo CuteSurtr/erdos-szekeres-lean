@@ -1,0 +1,30 @@
+OK  scheduler form gz-true expected True got (result, STOP, exit, heap.log, other item touched) (True, False, 0, False, False) LANE DONE S0 
+OK  scheduler form gz-half expected False got (result, STOP, exit, heap.log, other item touched) (False, True, 2, False, False) REFUSED k 
+OK  scheduler form gz-empty expected False got (result, STOP, exit, heap.log, other item touched) (False, True, 2, False, False) REFUSED k 
+OK  scheduler form zst-true expected True got (result, STOP, exit, heap.log, other item touched) (True, False, 0, False, False) LANE DONE S0 
+OK  scheduler form zst-half expected False got (result, STOP, exit, heap.log, other item touched) (False, True, 2, False, False) REFUSED k 
+OK  scheduler form gz-container-cut expected False got (result, STOP, exit, heap.log, other item touched) (False, True, 2, False, False) REFUSED k zstd: /home/jay/research/data/verify246-20261227/ctl_final/cut-container.lrat.gz: premature gz end 
+
+OK  scheduler form gz-wronghash-proof expected False got (result, STOP, exit, heap.log, other item touched) (False, True, 2, False, False) REFUSED k 
+OK  scheduler form text-cut expected False got (result, STOP, exit, heap.log, other item touched) (False, True, 2, False, False) REFUSED k 
+OK  scheduler form text-empty expected False got (result, STOP, exit, heap.log, other item touched) (False, True, 2, False, False) REFUSED k 
+OK  scheduler form text-half-of-clauses expected False got (result, STOP, exit, heap.log, other item touched) (False, True, 2, False, False) REFUSED k 
+OK  scheduler form heap-too-small expected HEAP got (result, STOP, exit, heap.log, other item touched) (False, False, 4, True, False) HEAP k 150 
+OK  label_k5_m22-true expected True got ACCEPTED | s VERIFIED UNSAT | s VERIFIED UNSAT steps 95888 
+OK  label_k5_m22-half expected False got REFUSED | c empty clause not derived at end of proof | s NOT VERIFIED (end of proof after 49691 steps, no empty cla 
+OK  label_k5_m22-empty expected False got REFUSED | c empty clause not derived at end of proof | s NOT VERIFIED (end of proof after 0 steps, no empty clause) 
+OK  label_k5_m22-wronghash-proof expected False got HASH | s VERIFIED UNSAT | s VERIFIED UNSAT steps 95888 
+OK  label_k5_m22-wronghash-text expected False got HASH | s VERIFIED UNSAT | s VERIFIED UNSAT steps 95888 
+OK  label_k5_m22-wronghint expected False got REFUSED | c Checking failed at line: 28. Reason: clause not empty or s | s NOT VERIFIED (step 13416 rejected) 
+  satisfiable text: 13070 of 13387 clauses
+OK  label_k5_m22-satisfiable expected False got REFUSED | c Checking failed at line: 0. Reason: clause not empty or si | s NOT VERIFIED (step 13388 rejected) 
+OK  L28-true expected True got ACCEPTED | s VERIFIED UNSAT | s VERIFIED UNSAT steps 257 
+OK  L28-half expected False got REFUSED | c empty clause not derived at end of proof | s NOT VERIFIED (end of proof after 112 steps, no empty claus 
+OK  L28-empty expected False got REFUSED | c empty clause not derived at end of proof | s NOT VERIFIED (end of proof after 0 steps, no empty clause) 
+OK  L28-wronghash-proof expected False got HASH | s VERIFIED UNSAT | s VERIFIED UNSAT steps 257 
+OK  L28-wronghash-text expected False got HASH | s VERIFIED UNSAT | s VERIFIED UNSAT steps 257 
+OK  L28-wronghint expected False got REFUSED | c Checking failed at line: 0. Reason: clause index has no re | s NOT VERIFIED (step 214 rejected) 
+  satisfiable text: 190 of 213 clauses
+OK  L28-satisfiable expected False got REFUSED | c Checking failed at line: 0. Reason: clause not empty or si | s NOT VERIFIED (step 214 rejected) 
+OK  foreign-proof expected False got REFUSED | c Checking failed at line: 0. Reason: clause index unavailab | s NOT VERIFIED (step 142244 rejected) 
+CONTROLS 26 of 26

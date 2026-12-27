@@ -1,0 +1,24 @@
+heap.log 2026-12-27 12:24:55 rows 947ce77a5ea231e1 heap MB 1200 -> accepted later
+superseded results 659: {'new result with the same proof bytes and steps': 659}
+incident 2026-12-27 10:01:22 l13cube 0 HASH c DIMACS parse failed at line: 0. Reason: failed to find header -> in the queue: l13cube -> accepted from a new run, same bytes and steps
+incident 2026-12-27 10:23:43 n66cube 52 REFUSED CakeML heap space exhausted. -> in the queue: n66cube -> accepted from a new run, same bytes and steps
+incident 2026-12-27 10:19:33 n66cube 74 REFUSED CakeML heap space exhausted. -> in the queue: n66cube -> accepted from a new run, same bytes and steps
+incident 2026-12-27 10:24:42 n66cube 28 REFUSED CakeML heap space exhausted. -> in the queue: n66cube -> accepted from a new run, same bytes and steps
+incident 2026-12-27 10:24:50 n66cube 85 REFUSED CakeML heap space exhausted. -> in the queue: n66cube -> accepted from a new run, same bytes and steps
+incident 2026-12-27 10:22:04 n66cube 25 REFUSED CakeML heap space exhausted. -> in the queue: n66cube -> accepted from a new run, same bytes and steps
+as of 2026-12-27 13:00:32
+queue lines: 5910
+result files: 5910
+proof bytes compared with the size stored in the packed file: 5860
+result lines without deviation: 5910
+lrats steps compared with the public table: 451
+proof bytes compared with the unpacked file: 50
+claims without a result (running or interrupted): 0
+heap.log lines: 1
+proof bytes compared with an earlier record: 880
+different texts accepted 5910 of 5910 | entries of the theorem covered 5917 of 5917
+pending per queue {'rows': 0, 'five': 0, 'l13cube': 0, 'mid': 0, 'n66cube': 0} sum 0
+results per scheduler run {'s4': {'rows': 2651, 'five': 136, 'l13cube': 400, 'mid': 408, 'n66cube': 29}, 's1': {'rows': 965, 'five': 11, 'n66cube': 15}, 'c5': {'rows': 585, 'five': 57, 'l13cube': 16, 'n66cube': 31}, 's2': {'rows': 211, 'five': 4, 'n66cube': 1}, 's3': {'rows': 304, 'five': 64, 'n66cube': 4}, 's5': {'n66cube': 18}}
+scheduler runs [('c1', '09:46:38', '09:46:40'), ('c1', '09:47:01', '09:47:03'), ('c1', '09:49:32', '09:49:36'), ('c1', '09:59:05', '09:59:35'), ('c1', '10:01:02', '10:03:30'), ('c2', '10:03:31', '10:08:30'), ('c3', '10:08:31', '10:09:29'), ('c4', '10:09:30', '10:25:06'), ('c5', '10:25:07', '10:41:19'), ('s1', '10:42:18', '10:49:39'), ('s2', '10:49:45', '10:54:02'), ('s3', '10:54:24', '11:02:16'), ('s4', '11:02:36', '12:43:44'), ('s5', '12:44:04', '12:53:14')]
+check.py last changed 10:20:08 {'started after the last change of check.py': 5910}
+DEVIATIONS 0

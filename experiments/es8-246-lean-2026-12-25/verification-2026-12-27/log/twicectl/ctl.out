@@ -1,0 +1,13 @@
+TWICE Nat.add_comm
+as expected | honest second copy | accepted
+as expected | same statement, proof of another theorem | refused: (kernel) declaration type mismatch, 'SecondCopy.Nat.add_comm' has type
+as expected | same statement, proof is True.intro | refused: (kernel) declaration type mismatch, 'SecondCopy.Nat.add_comm' has type
+as expected | same statement, proof with an unknown constant | refused: (kernel) unknown constant 'Nowhere'
+as expected | another statement with its own right proof | refused: Nat.add_comm is imported with another statement
+as expected | another list of universe parameters | refused: Nat.add_comm is imported with another statement
+as expected | a definition under the name of an imported theorem | refused: (kernel) constant has already been declared 'Nat.add_comm'
+as expected | a theorem under the name of an imported definition | refused: Nat.pred is imported with another statement
+as expected | a second copy of a definition | refused: (kernel) constant has already been declared 'Nat.pred'
+as expected | an axiom under the name of an imported theorem | refused: (kernel) constant has already been declared 'Nat.add_comm'
+TWICECTL 10 of 10
+exit 0

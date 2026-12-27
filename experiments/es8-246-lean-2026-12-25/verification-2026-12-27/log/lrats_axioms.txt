@@ -1,0 +1,6 @@
+LratS.report : String → (text : String) → HT.TextUnsat text → Nat → IO Unit
+'LratS.report' does not depend on any axioms
+'LratS.checkText' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LratS.feed' depends on axioms: [propext, Quot.sound]
+def HT.TextUnsat : String → Prop :=
+fun s => ∀ (nv : Nat) (G : List (List Int)), EncB.parseDimacs s = some (nv, G) → ¬EncB.DimacsSatisfiable G
