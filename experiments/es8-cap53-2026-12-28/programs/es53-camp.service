@@ -1,0 +1,20 @@
+[Unit]
+Description=N(8;6,6) <= 53 campaign driver (resumes by itself; stop with: touch /home/jay/research/data/es8-cap53-20261228/STOP)
+StartLimitIntervalSec=3600
+StartLimitBurst=4
+ConditionPathExists=!/home/jay/research/data/es8-cap53-20261228/STOP
+[Service]
+ExecStart=/home/jay/research/data/six10-linux-20261105/venv.disk/bin/python -B /home/jay/research/data/es8-cap53-20261228/camp.py
+WorkingDirectory=/home/jay/research/data/es8-cap53-20261228
+Environment=PYTHONDONTWRITEBYTECODE=1
+MemoryMax=54G
+MemorySwapMax=0
+TasksMax=200
+Nice=10
+Restart=on-failure
+RestartSec=30
+OOMPolicy=continue
+KillMode=mixed
+TimeoutStopSec=60
+[Install]
+WantedBy=default.target
