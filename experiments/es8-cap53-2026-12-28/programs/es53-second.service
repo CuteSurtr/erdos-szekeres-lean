@@ -1,0 +1,10 @@
+[Unit]
+Description=second check (lrats) of every stored certificate of the campaign N(8;6,6) <= 53
+[Service]
+Slice=es53.slice
+ExecStart=/home/jay/research/data/es8-cap53-20261228/second/lanes.sh
+MemoryMax=8G
+MemorySwapMax=0
+OOMPolicy=continue
+[Install]
+WantedBy=default.target

@@ -1,0 +1,41 @@
+==> port_a/log <==
+built l13
+l13row path 2 0 4035 [] 4035 run 4035 EQUAL {'nv': 15081, 'zero': 0, 'beyond': 0, 'maxlit': 15081} rc 0
+
+==> port_c1/log <==
+built l13
+numVars 85749 middle block 318098 sinz 1316
+l13cube path 2 0 104 [] 104 run 104 EQUAL {'nv': 85749, 'zero': 0, 'beyond': 0, 'maxlit': 85749, 'prefix': 411022, 'descriptors': 22442237, 'empty': 0, 'bad': 0} rc 0
+
+==> port_c2/log <==
+built l13
+numVars 85749 middle block 318098 sinz 1316
+l13cube path 2 104 208 [] 104 run 104 EQUAL {'nv': 85749, 'zero': 0, 'beyond': 0, 'maxlit': 85749, 'prefix': 412134, 'descriptors': 22382606, 'empty': 0, 'bad': 0} rc 0
+
+==> port_c3/log <==
+built l13
+numVars 85749 middle block 318098 sinz 1316
+l13cube path 2 208 312 [] 104 run 104 EQUAL {'nv': 85749, 'zero': 0, 'beyond': 0, 'maxlit': 85749, 'prefix': 414636, 'descriptors': 22381283, 'empty': 0, 'bad': 0} rc 0
+
+==> port_c4/log <==
+built l13
+numVars 85749 middle block 318098 sinz 1316
+l13cube path 2 312 416 [] 104 run 104 EQUAL {'nv': 85749, 'zero': 0, 'beyond': 0, 'maxlit': 85749, 'prefix': 419501, 'descriptors': 22362185, 'empty': 0, 'bad': 0} rc 0
+
+==> port_d/log <==
+built n66e
+n66cube path 2 [] 105 of 105 run; 105 EQUAL; descriptors without a clause 0 zero literals 0 literals beyond nvHeader 0 | eager 1489581 card 1628 sb 79 alloc 1647847 rows 10859 leaves 105 rc 0
+
+==> port_e/log <==
+built n66gen
+n66tmpl path 2 421 of 421 run; 421 EQUAL; zero literals 0 literals beyond nv 0 clauses 257890349 dropped by finClause 0 27 s
+subCnfChecked tmpl208: 245753 nv=30247 clauses=7475 dropped=0 zero=0 beyond=0 maxlit=30218 all_clauses=5140022 indices=7475 none=0 EQUAL
+control 208, last index 5140022 : none=1 DIFFERENT, as expected
+control 208, two neighbours exchanged : none=0 DIFFERENT, as expected
+control n66tmpl 0 thresh : DIFFERENT, as expected nv=4012 clauses=532278 dropped=0 zero=0 beyond=0 maxlit=4012
+control n66tmpl 0 number : DIFFERENT, as expected nv=4012 clauses=532550 dropped=0 zero=0 beyond=0 maxlit=4012
+control n66tmpl 0 unalloc : DIFFERENT, as expected nv=4012 clauses=532550 dropped=0 zero=10653 beyond=0 maxlit=4012
+n66core path 2 208 of 208 run; 208 EQUAL; zero literals 0 literals beyond nv 0 clauses 215910577 dropped by finClause 0 19 s
+control n66core 0 thresh : DIFFERENT, as expected nv=10472 clauses=1610096 dropped=0 zero=0 beyond=0 maxlit=10472
+control n66core 0 number : DIFFERENT, as expected nv=10472 clauses=1610558 dropped=0 zero=0 beyond=0 maxlit=10472
+control n66core 0 unalloc : DIFFERENT, as expected nv=10472 clauses=1610558 dropped=0 zero=19016 beyond=0 maxlit=10472

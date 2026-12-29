@@ -1,0 +1,9 @@
+ES245.asymmetric53 : TwoCase.Inputs 6 →
+  ES301Rows.N66Bound 53 →
+    TwoCase.B5Cap → LockSum 5 → High212 → (∀ F ∈ A245N.E.Fs, F.Holds) → ErdosSzekeres.Omission.AsymmetricBound 243
+ES245.value53 : (2 * (241743467721 + 54 * ↑A244.A.yI + 94 * ↑A244.A.yY) + 908022980 * 5 + 41061282 -
+        2 * (99586071 + 99586071)) /
+      2000000000 =
+    121917446317 / 500000000 ∧
+  121917446317 / 500000000 < 244
+TIME 9.28 s wall 8.60 user 0.60 sys 4056388 KB

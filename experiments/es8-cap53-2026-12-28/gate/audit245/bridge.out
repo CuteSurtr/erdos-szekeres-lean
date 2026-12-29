@@ -1,0 +1,10 @@
+@N66L16.leafUnsat_of_text : ∀ {c : N66E15.Cube} {nv : ℕ} {ds : List N66L16.Desc} {L : List (List ℤ)},
+  N66L16.certOk c nv ds L = true →
+    (∀ (n : ℕ) (F : List (List ℤ)), EncB.parseDimacs (EncB.render nv L) = some (n, F) → ¬EncB.DimacsSatisfiable F) →
+      ¬EncB.DimacsSatisfiable (N66L16.fullCnf16 N66L16.R16 c)
+'N66L16.leafUnsat_of_text' depends on axioms: [propext, Quot.sound]
+def N66L16.certOk : N66E15.Cube → ℕ → List N66L16.Desc → List (List ℤ) → Bool :=
+fun c nv ds L => (ds.length == L.length && (ds.zip L).all fun p => N66L16.clauseOk c p.1 p.2) && N66L16.litsBounded nv L
+def N66L16.fullCnf16 : List (List (Fin 70)) → N66E15.Cube → List (List ℤ) :=
+fun R c => List.map N66L16.toDimacs16 (N66L16.fullS16 R c)
+Bridge.lean:7:7: error(lean.unknownIdentifier): Unknown constant `N857Enc.TextUnsat`

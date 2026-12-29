@@ -1,0 +1,5 @@
+AXIOM propext : forall {a : Prop} {b : Prop}, (Iff a b) -> (Eq.{1} Prop a b)
+BRIDGE String.ofList := String.mk
+AXIOM Quot.sound : forall {α : Sort.{u}} {r : α -> α -> Prop} {a : α} {b : α}, (r a b) -> (Eq.{u} (Quot.{u} α r) (Quot.mk.{u} α r a) (Quot.mk.{u} α r b))
+AXIOM Classical.choice : forall {α : Sort.{u}}, (Nonempty.{u} α) -> α
+ACCEPTED root TwoCase.Split.esNumber_eight_le_246_of_texts by Lean 4.33.1 plan kernel2/run/19.plan: declarations 51607 planned 1434 checked 2325 refused 0 only added 49282 inductive types 714 recursors equal 197 of 197 false theorem refused true lines 6470018 seconds 28

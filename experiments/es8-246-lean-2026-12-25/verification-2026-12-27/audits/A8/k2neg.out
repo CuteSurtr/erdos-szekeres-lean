@@ -1,0 +1,14 @@
+proof start 1 exit 1 ['13:57:34 KERNEL2 NOT OK checked 2357 of 2357 refused 1 missing 0 controls 5 of 5'] parts with exit 1: 1 
+proof start 2 exit 1 [] parts with exit 1: 0 ax([int(f.split('.')[0]) for f in os.listdir(W) if f.endswith('.plan')],default=0); log=open(W+'/k2.log','a')
+           ~~~^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'ctl'
+
+recursor start 1 exit 1 ['13:58:12 KERNEL2 NOT OK checked 2357 of 2357 refused 0 missing 0 controls 5 of 5'] parts with exit 1: 36 
+recursor start 2 exit 1 [] parts with exit 1: 0 ax([int(f.split('.')[0]) for f in os.listdir(W) if f.endswith('.plan')],default=0); log=open(W+'/k2.log','a')
+           ~~~^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'ctl'
+
+
+real	1m16.224s
+user	0m17.404s
+sys	0m0.490s
