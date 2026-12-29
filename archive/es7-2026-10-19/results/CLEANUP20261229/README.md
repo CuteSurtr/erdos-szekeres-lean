@@ -1,7 +1,6 @@
 # CLEANUP20261229: work folders deleted after their Google Drive copies were checked
 
-29 Dec 2026, KST. **Status at this commit: part 1 (200.5 GB freed) is deleted; part 2 (about 259 GB) is approved and is deleted after
-this commit; §6 will give the result.** Every file with content has a copy in the author's private Google Drive, except 24 git pack
+29 Dec 2026, KST. **Both parts are deleted: part 1 freed 200.5 GB, part 2 259.4 GB (§6).** Every file with content has a copy in the author's private Google Drive, except 24 git pack
 files of public Lean packages (0.6 GB), which can be fetched again. No file of this repository is deleted, and no result, label or
 number in it changes. The author approved both parts; the folders with the older ES(8) results, which until then had to stay on the
 machine, were approved separately and by group. Earlier the same day about 230 GB of duplicate build files and scratch folders were
@@ -40,8 +39,9 @@ larger than the space that became free.
    30 November and 27 December, and the SHA-256 of every member was compared. Single files stored without an archive were compared by MD5.
    On 29 December four of the archives (`verify-LO`, `verify-G`, `lo33`, `erdos810-20261106`) were downloaded and unpacked again: 8,122
    files, all equal.
-5. **Texts of ES(8) ≤ 246:** on 29 December the printers printed all 5,865 texts again (12 min 18 s). Every one had the recorded
-   SHA-256 and size.
+5. **Texts of ES(8) ≤ 246:** on 29 December the printers printed all 5,865 texts again, once before the older ES(8) folders were
+   deleted (12 min 18 s) and once after (11 min 49 s). Every one had the recorded SHA-256 and size both times. The texts were deleted
+   after the second run.
 6. **Not needed by other files:** no file was open, and no symbolic link that stays points to a deleted file.
 
 Not done: the files of part 1 were not hashed again on 29 December, and not every archive was unpacked to disk as a test. Earlier
@@ -77,4 +77,15 @@ and `6698f80914181389845f59f5df4e86ecd759c85e145e289f698f7651430da70c` (part 2, 
 
 ## 6. Result of part 2
 
-Open at this commit.
+| Step (29 December, KST) | Files | Bytes in files | Free space on the disk |
+|---|---:|---:|---|
+| Older ES(8) folders, `verify*`, `c6upper-*`, Erdős 810 (16:01) | 418,900 | 191.5 GB | 754.3 → 907.4 GB |
+| Texts of ES(8) ≤ 246 (16:14) | 5,865 | 106.3 GB | 907.4 → 1,013.7 GB |
+
+- No file was skipped: all 424,765 files of the list are gone, with 129,316 symbolic links and empty files.
+- **One interruption:** the first run stopped after 3,498 files at a write-protected folder of `es308-20261114`. The folder was unlocked
+  and the run finished. Seven write-protected folders of the texts were unlocked before their deletion.
+- **After the deletion:** all 5,917 proof files named in the proof list of ES(8) ≤ 246 are still on the machine. This looks at the paths;
+  the proofs were not checked again.
+- **Kept on purpose** (about 1 GB), because it was not clear that a finished record covers them: `es308-20261114/sat`,
+  `n66-20261113/p2/b14h2`, `n66-20261113/p2/c14/zpart_r6*`, `bal186-20261119/zrow/leanz` and `leanzs`, and `erdos810-20261106/cadical`.

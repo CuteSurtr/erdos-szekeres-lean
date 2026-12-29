@@ -87,6 +87,11 @@ written. Later records supersede some earlier ones, and some early labels were r
 where a record calls one of the project's written proofs "refereed" (for example in `C2ENC`, `C2FINAL` and
 `C4CUT`), that means an internal review by AI models, not by a person and not by a journal.
 
+Places are also those of that day. Where a record says that a file is "kept", "on disk" or "retained", or gives an
+absolute path, the folder may have been deleted later, after its Google Drive copy had been checked. The lists are in
+[CLEANUP20261130](es7-2026-10-19/results/CLEANUP20261130/README.md) and
+[CLEANUP20261229](es7-2026-10-19/results/CLEANUP20261229/README.md).
+
 Experiments and notes outside this directory were not moved, even where they are superseded, so that relative
 links and Lean imports keep working.
 

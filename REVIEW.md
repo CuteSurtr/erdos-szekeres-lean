@@ -88,8 +88,9 @@ Times and memory were measured on one machine: AMD Ryzen 9 9950X3D (16 cores), a
 | second check of the 105 cube verdicts (H-N66C) | `LEANLRAT20261125/stream` (`lrats`, proved sound in Lean) on the kept proofs | 9,215 s of checker time | 1.0 GB peak |
 | E1 bindings | the printers' hash checks (`res118-rowblocks` and `n66-l15-rows` M9) | minutes | up to 2.5 GB |
 
-The trees that regenerate the chunk sources are kept on the project machine and, since 26 Nov, in the owner's private
-archive (release `trees-302-20261126`: 46 parts, 85.9 GB; GitHub's SHA-256 of every part equals the local one; record
+The trees that regenerate the chunk sources were on the project machine until 29 December 2026. They are now in the
+author's Google Drive archive (`archive/es7-2026-10-19/results/CLEANUP20261229/README.md`), together with residual-row
+proofs that lay in the same work folders, and, since 26 Nov, in the owner's private archive (release `trees-302-20261126`: 46 parts, 85.9 GB; GitHub's SHA-256 of every part equals the local one; record
 `archive/es7-2026-10-19/results/CLEANUP20261126/README.md`, "Trees upload").
 
 ## 5. What is not checked

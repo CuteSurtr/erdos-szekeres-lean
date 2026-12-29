@@ -110,6 +110,8 @@ such that every N such points contain a convex k-gon.
   an outside reviewer.
 - **Computational evidence**: searches and solver runs without a certificate. Never a proof.
 - **Superseded**: valid, but implied by a stronger result in this file.
+- **Kept** or **held by the author** (proofs, trees, formulas): the author has a copy, in some cases only in a Google
+  Drive archive ([CLEANUP20261229](archive/es7-2026-10-19/results/CLEANUP20261229/README.md)).
 
 ## Paths and commands
 
